@@ -1,0 +1,19 @@
+{
+  "task": "DEV-043",
+  "runtime": "ready",
+  "health": {
+    "ready": true,
+    "mode": "local"
+  },
+  "previewOrigin": "http://127.0.0.1:8787",
+  "caseGuideHttpStatus": 200,
+  "databaseMigration": "040_original_case_reviews.sql",
+  "catalogRevision": "local-v1.19",
+  "nativeApiSha256": "f4698e0e3212578d264f59930a538d4e500988801f50cc844724ed9971a8c181",
+  "siteManifestSha256": "b0ab47bea0bc51c931efb4bd8d289af95b3ff46b7b79b262fad1a4a41a06ad49",
+  "protectedConfigurationUnchanged": true,
+  "applicationCountsRetained": true,
+  "limitations": [
+    "Application readiness and published guide verified; actual case/review browser mutations were exercised only in disposable fixtures."
+  ]
+}

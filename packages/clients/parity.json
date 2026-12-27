@@ -1,0 +1,1427 @@
+[
+  {
+    "operation": "environment.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/overview",
+      "description": "Current environment and current authority",
+      "renderer": "/w/pilot/e/local/overview"
+    },
+    "typescript": "client.call(\"environment.get\", ...)",
+    "python": "client.call(\"environment.get\", ...)",
+    "cli": "lab call --operation environment.get",
+    "mcp": "environment_get",
+    "docs": "/docs/api/reference#operation-environment-get"
+  },
+  {
+    "operation": "fleet.stations",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/inventory/stations",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Current source-separated fleet query, availability, filters and paging",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleet.stations\", ...)",
+    "python": "client.call(\"fleet.stations\", ...)",
+    "cli": "lab call --operation fleet.stations",
+    "mcp": "fleet_stations",
+    "docs": "/docs/api/reference#operation-fleet-stations"
+  },
+  {
+    "operation": "stations.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/stations",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Saved configurations; also used in Overview and run selection",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"stations.list\", ...)",
+    "python": "client.call(\"stations.list\", ...)",
+    "cli": "lab call --operation stations.list",
+    "mcp": "stations_list",
+    "docs": "/docs/api/reference#operation-stations-list"
+  },
+  {
+    "operation": "testtariffs.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/test-tariffs",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "typescript": "client.call(\"testtariffs.list\", ...)",
+    "python": "client.call(\"testtariffs.list\", ...)",
+    "cli": "lab call --operation testtariffs.list",
+    "mcp": "testtariffs_list",
+    "docs": "/docs/api/reference#operation-testtariffs-list"
+  },
+  {
+    "operation": "testtariffs.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/test-tariffs/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "typescript": "client.call(\"testtariffs.get\", ...)",
+    "python": "client.call(\"testtariffs.get\", ...)",
+    "cli": "lab call --operation testtariffs.get",
+    "mcp": "testtariffs_get",
+    "docs": "/docs/api/reference#operation-testtariffs-get"
+  },
+  {
+    "operation": "testtariffs.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/test-tariffs",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "typescript": "client.call(\"testtariffs.create\", ...)",
+    "python": "client.call(\"testtariffs.create\", ...)",
+    "cli": "lab call --operation testtariffs.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-testtariffs-create"
+  },
+  {
+    "operation": "testtariffs.revise",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/test-tariffs/{id}/revisions",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "typescript": "client.call(\"testtariffs.revise\", ...)",
+    "python": "client.call(\"testtariffs.revise\", ...)",
+    "cli": "lab call --operation testtariffs.revise",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-testtariffs-revise"
+  },
+  {
+    "operation": "testtariffs.retire",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/test-tariffs/{id}/retire",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "typescript": "client.call(\"testtariffs.retire\", ...)",
+    "python": "client.call(\"testtariffs.retire\", ...)",
+    "cli": "lab call --operation testtariffs.retire",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-testtariffs-retire"
+  },
+  {
+    "operation": "testtariffassociations.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/test-tariff-associations",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "typescript": "client.call(\"testtariffassociations.list\", ...)",
+    "python": "client.call(\"testtariffassociations.list\", ...)",
+    "cli": "lab call --operation testtariffassociations.list",
+    "mcp": "testtariffassociations_list",
+    "docs": "/docs/api/reference#operation-testtariffassociations-list"
+  },
+  {
+    "operation": "testtariffassociations.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/test-tariff-associations/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "typescript": "client.call(\"testtariffassociations.get\", ...)",
+    "python": "client.call(\"testtariffassociations.get\", ...)",
+    "cli": "lab call --operation testtariffassociations.get",
+    "mcp": "testtariffassociations_get",
+    "docs": "/docs/api/reference#operation-testtariffassociations-get"
+  },
+  {
+    "operation": "testtariffassociations.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/test-tariff-associations",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "typescript": "client.call(\"testtariffassociations.create\", ...)",
+    "python": "client.call(\"testtariffassociations.create\", ...)",
+    "cli": "lab call --operation testtariffassociations.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-testtariffassociations-create"
+  },
+  {
+    "operation": "testtariffassociations.revise",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/test-tariff-associations/{id}/revisions",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "typescript": "client.call(\"testtariffassociations.revise\", ...)",
+    "python": "client.call(\"testtariffassociations.revise\", ...)",
+    "cli": "lab call --operation testtariffassociations.revise",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-testtariffassociations-revise"
+  },
+  {
+    "operation": "testtariffassociations.retire",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/test-tariff-associations/{id}/retire",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "typescript": "client.call(\"testtariffassociations.retire\", ...)",
+    "python": "client.call(\"testtariffassociations.retire\", ...)",
+    "cli": "lab call --operation testtariffassociations.retire",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-testtariffassociations-retire"
+  },
+  {
+    "operation": "testtariffs.validate",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/test-tariffs/validate",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "typescript": "client.call(\"testtariffs.validate\", ...)",
+    "python": "client.call(\"testtariffs.validate\", ...)",
+    "cli": "lab call --operation testtariffs.validate",
+    "mcp": "testtariffs_validate",
+    "docs": "/docs/api/reference#operation-testtariffs-validate"
+  },
+  {
+    "operation": "testtariffs.preview",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/test-tariffs/preview",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "typescript": "client.call(\"testtariffs.preview\", ...)",
+    "python": "client.call(\"testtariffs.preview\", ...)",
+    "cli": "lab call --operation testtariffs.preview",
+    "mcp": "testtariffs_preview",
+    "docs": "/docs/api/reference#operation-testtariffs-preview"
+  },
+  {
+    "operation": "sessioncost.preview",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/session-history/{id}/cost-preview",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions/{sessionId}",
+      "renderer": "/w/pilot/e/local/session-detail",
+      "description": "Explicit retrospective retained-session preview, immutable estimate review/sealing and entitled export"
+    },
+    "typescript": "client.call(\"sessioncost.preview\", ...)",
+    "python": "client.call(\"sessioncost.preview\", ...)",
+    "cli": "lab call --operation sessioncost.preview",
+    "mcp": "sessioncost_preview",
+    "docs": "/docs/api/reference#operation-sessioncost-preview"
+  },
+  {
+    "operation": "sessioncost.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/session-history/{id}/cost-estimates",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions/{sessionId}",
+      "renderer": "/w/pilot/e/local/session-detail",
+      "description": "Explicit retrospective retained-session preview, immutable estimate review/sealing and entitled export"
+    },
+    "typescript": "client.call(\"sessioncost.create\", ...)",
+    "python": "client.call(\"sessioncost.create\", ...)",
+    "cli": "lab call --operation sessioncost.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-sessioncost-create"
+  },
+  {
+    "operation": "sessioncost.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/session-history/{id}/cost-estimates",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions/{sessionId}",
+      "renderer": "/w/pilot/e/local/session-detail",
+      "description": "Explicit retrospective retained-session preview, immutable estimate review/sealing and entitled export"
+    },
+    "typescript": "client.call(\"sessioncost.list\", ...)",
+    "python": "client.call(\"sessioncost.list\", ...)",
+    "cli": "lab call --operation sessioncost.list",
+    "mcp": "sessioncost_list",
+    "docs": "/docs/api/reference#operation-sessioncost-list"
+  },
+  {
+    "operation": "sessioncost.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/session-cost-estimates/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions/{sessionId}",
+      "renderer": "/w/pilot/e/local/session-detail",
+      "description": "Explicit retrospective retained-session preview, immutable estimate review/sealing and entitled export"
+    },
+    "typescript": "client.call(\"sessioncost.get\", ...)",
+    "python": "client.call(\"sessioncost.get\", ...)",
+    "cli": "lab call --operation sessioncost.get",
+    "mcp": "sessioncost_get",
+    "docs": "/docs/api/reference#operation-sessioncost-get"
+  },
+  {
+    "operation": "sessioncost.export",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/session-cost-estimates/{id}/export",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions/{sessionId}",
+      "renderer": "/w/pilot/e/local/session-detail",
+      "description": "Explicit retrospective retained-session preview, immutable estimate review/sealing and entitled export"
+    },
+    "typescript": "client.call(\"sessioncost.export\", ...)",
+    "python": "client.call(\"sessioncost.export\", ...)",
+    "cli": "lab call --operation sessioncost.export",
+    "mcp": "sessioncost_export",
+    "docs": "/docs/api/reference#operation-sessioncost-export"
+  },
+  {
+    "operation": "authorizationcatalog.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/authorization-catalogs",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-authorizations",
+      "renderer": "/w/pilot/e/local/test-authorizations",
+      "description": "Scoped synthetic alias catalog validation, immutable revisions and source availability"
+    },
+    "typescript": "client.call(\"authorizationcatalog.list\", ...)",
+    "python": "client.call(\"authorizationcatalog.list\", ...)",
+    "cli": "lab call --operation authorizationcatalog.list",
+    "mcp": "authorizationcatalog_list",
+    "docs": "/docs/api/reference#operation-authorizationcatalog-list"
+  },
+  {
+    "operation": "authorizationcatalog.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/authorization-catalogs/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-authorizations",
+      "renderer": "/w/pilot/e/local/test-authorizations",
+      "description": "Scoped synthetic alias catalog validation, immutable revisions and source availability"
+    },
+    "typescript": "client.call(\"authorizationcatalog.get\", ...)",
+    "python": "client.call(\"authorizationcatalog.get\", ...)",
+    "cli": "lab call --operation authorizationcatalog.get",
+    "mcp": "authorizationcatalog_get",
+    "docs": "/docs/api/reference#operation-authorizationcatalog-get"
+  },
+  {
+    "operation": "authorizationcatalog.validate",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/authorization-catalogs/validate",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-authorizations",
+      "renderer": "/w/pilot/e/local/test-authorizations",
+      "description": "Scoped synthetic alias catalog validation, immutable revisions and source availability"
+    },
+    "typescript": "client.call(\"authorizationcatalog.validate\", ...)",
+    "python": "client.call(\"authorizationcatalog.validate\", ...)",
+    "cli": "lab call --operation authorizationcatalog.validate",
+    "mcp": "authorizationcatalog_validate",
+    "docs": "/docs/api/reference#operation-authorizationcatalog-validate"
+  },
+  {
+    "operation": "authorizationcatalog.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/authorization-catalogs",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-authorizations",
+      "renderer": "/w/pilot/e/local/test-authorizations",
+      "description": "Scoped synthetic alias catalog validation, immutable revisions and source availability"
+    },
+    "typescript": "client.call(\"authorizationcatalog.create\", ...)",
+    "python": "client.call(\"authorizationcatalog.create\", ...)",
+    "cli": "lab call --operation authorizationcatalog.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-authorizationcatalog-create"
+  },
+  {
+    "operation": "authorizationcatalog.revise",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/authorization-catalogs/{id}/revisions",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-authorizations",
+      "renderer": "/w/pilot/e/local/test-authorizations",
+      "description": "Scoped synthetic alias catalog validation, immutable revisions and source availability"
+    },
+    "typescript": "client.call(\"authorizationcatalog.revise\", ...)",
+    "python": "client.call(\"authorizationcatalog.revise\", ...)",
+    "cli": "lab call --operation authorizationcatalog.revise",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-authorizationcatalog-revise"
+  },
+  {
+    "operation": "authorizationstate.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/runs/{id}/authorization",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/runs/{id}",
+      "renderer": "/w/pilot/e/local/run-detail",
+      "description": "Retained synthetic authorization/cache observations and actual fixture-reset journal"
+    },
+    "typescript": "client.call(\"authorizationstate.get\", ...)",
+    "python": "client.call(\"authorizationstate.get\", ...)",
+    "cli": "lab call --operation authorizationstate.get",
+    "mcp": "authorizationstate_get",
+    "docs": "/docs/api/reference#operation-authorizationstate-get"
+  },
+  {
+    "operation": "stationinvestigation.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/stations/{id}/investigation",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations/{id}",
+      "renderer": "/w/pilot/e/local/station-detail",
+      "description": "Source-labelled saved configuration, current connection observations and retained run/session investigation"
+    },
+    "typescript": "client.call(\"stationinvestigation.get\", ...)",
+    "python": "client.call(\"stationinvestigation.get\", ...)",
+    "cli": "lab call --operation stationinvestigation.get",
+    "mcp": "stationinvestigation_get",
+    "docs": "/docs/api/reference#operation-stationinvestigation-get"
+  },
+  {
+    "operation": "stations.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/stations/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations/{id}",
+      "description": "Station detail and original repeat-run station review",
+      "renderer": "/w/pilot/e/local/station-detail"
+    },
+    "typescript": "client.call(\"stations.get\", ...)",
+    "python": "client.call(\"stations.get\", ...)",
+    "cli": "lab call --operation stations.get",
+    "mcp": "stations_get",
+    "docs": "/docs/api/reference#operation-stations-get"
+  },
+  {
+    "operation": "stations.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/stations",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations/new",
+      "description": "Explicit station creation",
+      "renderer": "/w/pilot/e/local/stations/new"
+    },
+    "typescript": "client.call(\"stations.create\", ...)",
+    "python": "client.call(\"stations.create\", ...)",
+    "cli": "lab call --operation stations.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-stations-create"
+  },
+  {
+    "operation": "modelcatalog.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/model-catalog",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/models",
+      "renderer": "/w/pilot/e/local/models",
+      "description": "Original simulator template discovery/review, unchanged immutable materialization, explicit authored prefill and exact saved-model station handoff; no physical or OEM qualification claim."
+    },
+    "typescript": "client.call(\"modelcatalog.list\", ...)",
+    "python": "client.call(\"modelcatalog.list\", ...)",
+    "cli": "lab call --operation modelcatalog.list",
+    "mcp": "modelcatalog_list",
+    "docs": "/docs/api/reference#operation-modelcatalog-list"
+  },
+  {
+    "operation": "modelcatalog.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/model-catalog/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/models",
+      "renderer": "/w/pilot/e/local/models",
+      "description": "Original simulator template discovery/review, unchanged immutable materialization, explicit authored prefill and exact saved-model station handoff; no physical or OEM qualification claim."
+    },
+    "typescript": "client.call(\"modelcatalog.get\", ...)",
+    "python": "client.call(\"modelcatalog.get\", ...)",
+    "cli": "lab call --operation modelcatalog.get",
+    "mcp": "modelcatalog_get",
+    "docs": "/docs/api/reference#operation-modelcatalog-get"
+  },
+  {
+    "operation": "modelcatalog.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/model-catalog/{id}/models",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/models",
+      "renderer": "/w/pilot/e/local/models",
+      "description": "Original simulator template discovery/review, unchanged immutable materialization, explicit authored prefill and exact saved-model station handoff; no physical or OEM qualification claim."
+    },
+    "typescript": "client.call(\"modelcatalog.create\", ...)",
+    "python": "client.call(\"modelcatalog.create\", ...)",
+    "cli": "lab call --operation modelcatalog.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-modelcatalog-create"
+  },
+  {
+    "operation": "models.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/models",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/models",
+      "description": "Immutable revision list and station model choices",
+      "renderer": "/w/pilot/e/local/models"
+    },
+    "typescript": "client.call(\"models.list\", ...)",
+    "python": "client.call(\"models.list\", ...)",
+    "cli": "lab call --operation models.list",
+    "mcp": "models_list",
+    "docs": "/docs/api/reference#operation-models-list"
+  },
+  {
+    "operation": "models.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/models/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/models",
+      "description": "Load a revision for editing; station choice compatibility inspection",
+      "renderer": "/w/pilot/e/local/models"
+    },
+    "typescript": "client.call(\"models.get\", ...)",
+    "python": "client.call(\"models.get\", ...)",
+    "cli": "lab call --operation models.get",
+    "mcp": "models_get",
+    "docs": "/docs/api/reference#operation-models-get"
+  },
+  {
+    "operation": "models.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/models",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/models",
+      "description": "Save a new model family",
+      "renderer": "/w/pilot/e/local/models"
+    },
+    "typescript": "client.call(\"models.create\", ...)",
+    "python": "client.call(\"models.create\", ...)",
+    "cli": "lab call --operation models.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-models-create"
+  },
+  {
+    "operation": "models.revise",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/models/{id}/revisions",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/models",
+      "description": "Save an immutable revision",
+      "renderer": "/w/pilot/e/local/models"
+    },
+    "typescript": "client.call(\"models.revise\", ...)",
+    "python": "client.call(\"models.revise\", ...)",
+    "cli": "lab call --operation models.revise",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-models-revise"
+  },
+  {
+    "operation": "sites.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/sites",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sites",
+      "description": "Sites and station metadata choices",
+      "renderer": "/w/pilot/e/local/sites"
+    },
+    "typescript": "client.call(\"sites.list\", ...)",
+    "python": "client.call(\"sites.list\", ...)",
+    "cli": "lab call --operation sites.list",
+    "mcp": "sites_list",
+    "docs": "/docs/api/reference#operation-sites-list"
+  },
+  {
+    "operation": "sites.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/sites/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sites",
+      "description": "Current site editor inspection",
+      "renderer": "/w/pilot/e/local/sites"
+    },
+    "typescript": "client.call(\"sites.get\", ...)",
+    "python": "client.call(\"sites.get\", ...)",
+    "cli": "lab call --operation sites.get",
+    "mcp": "sites_get",
+    "docs": "/docs/api/reference#operation-sites-get"
+  },
+  {
+    "operation": "sites.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/sites",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sites",
+      "description": "Explicit site creation",
+      "renderer": "/w/pilot/e/local/sites"
+    },
+    "typescript": "client.call(\"sites.create\", ...)",
+    "python": "client.call(\"sites.create\", ...)",
+    "cli": "lab call --operation sites.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-sites-create"
+  },
+  {
+    "operation": "sites.update",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/sites/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sites",
+      "description": "Site revision/archive/restore editor",
+      "renderer": "/w/pilot/e/local/sites"
+    },
+    "typescript": "client.call(\"sites.update\", ...)",
+    "python": "client.call(\"sites.update\", ...)",
+    "cli": "lab call --operation sites.update",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-sites-update"
+  },
+  {
+    "operation": "stations.assignsite",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/stations/site-assignment",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sites",
+      "description": "Explicit atomic station assignment form",
+      "renderer": "/w/pilot/e/local/sites"
+    },
+    "typescript": "client.call(\"stations.assignsite\", ...)",
+    "python": "client.call(\"stations.assignsite\", ...)",
+    "cli": "lab call --operation stations.assignsite",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-stations-assignsite"
+  },
+  {
+    "operation": "stations.update",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/stations/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations/{id}",
+      "description": "Revision-guarded metadata/site/archive save",
+      "renderer": "/w/pilot/e/local/station-detail"
+    },
+    "typescript": "client.call(\"stations.update\", ...)",
+    "python": "client.call(\"stations.update\", ...)",
+    "cli": "lab call --operation stations.update",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-stations-update"
+  },
+  {
+    "operation": "suites.validate",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/suites/validate",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/suites",
+      "description": "Validate edited suite without execution",
+      "renderer": "/w/pilot/e/local/suites"
+    },
+    "typescript": "client.call(\"suites.validate\", ...)",
+    "python": "client.call(\"suites.validate\", ...)",
+    "cli": "lab call --operation suites.validate",
+    "mcp": "suites_validate",
+    "docs": "/docs/api/reference#operation-suites-validate"
+  },
+  {
+    "operation": "suites.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/suites/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/suites",
+      "description": "Load saved revision, export definition and repeat-run review",
+      "renderer": "/w/pilot/e/local/suites"
+    },
+    "typescript": "client.call(\"suites.get\", ...)",
+    "python": "client.call(\"suites.get\", ...)",
+    "cli": "lab call --operation suites.get",
+    "mcp": "suites_get",
+    "docs": "/docs/api/reference#operation-suites-get"
+  },
+  {
+    "operation": "targets.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/targets/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations/new",
+      "description": "Inspect the explicitly selected sealed target",
+      "renderer": "/w/pilot/e/local/stations/new"
+    },
+    "typescript": "client.call(\"targets.get\", ...)",
+    "python": "client.call(\"targets.get\", ...)",
+    "cli": "lab call --operation targets.get",
+    "mcp": "targets_get",
+    "docs": "/docs/api/reference#operation-targets-get"
+  },
+  {
+    "operation": "targets.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/targets",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations/new",
+      "description": "Approved internal target choices",
+      "renderer": "/w/pilot/e/local/stations/new"
+    },
+    "typescript": "client.call(\"targets.list\", ...)",
+    "python": "client.call(\"targets.list\", ...)",
+    "cli": "lab call --operation targets.list",
+    "mcp": "targets_list",
+    "docs": "/docs/api/reference#operation-targets-list"
+  },
+  {
+    "operation": "suites.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/suites",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/suites",
+      "description": "Saved revisions and run selection",
+      "renderer": "/w/pilot/e/local/suites"
+    },
+    "typescript": "client.call(\"suites.list\", ...)",
+    "python": "client.call(\"suites.list\", ...)",
+    "cli": "lab call --operation suites.list",
+    "mcp": "suites_list",
+    "docs": "/docs/api/reference#operation-suites-list"
+  },
+  {
+    "operation": "suites.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/suites",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/suites",
+      "description": "Save an immutable suite",
+      "renderer": "/w/pilot/e/local/suites"
+    },
+    "typescript": "client.call(\"suites.create\", ...)",
+    "python": "client.call(\"suites.create\", ...)",
+    "cli": "lab call --operation suites.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-suites-create"
+  },
+  {
+    "operation": "suites.revise",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/suites/{id}/revisions",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/suites",
+      "description": "Save an immutable revision",
+      "renderer": "/w/pilot/e/local/suites"
+    },
+    "typescript": "client.call(\"suites.revise\", ...)",
+    "python": "client.call(\"suites.revise\", ...)",
+    "cli": "lab call --operation suites.revise",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-suites-revise"
+  },
+  {
+    "operation": "runs.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/runs",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/runs",
+      "description": "Actual run history",
+      "renderer": "/w/pilot/e/local/runs"
+    },
+    "typescript": "client.call(\"runs.list\", ...)",
+    "python": "client.call(\"runs.list\", ...)",
+    "cli": "lab call --operation runs.list",
+    "mcp": "runs_list",
+    "docs": "/docs/api/reference#operation-runs-list"
+  },
+  {
+    "operation": "runs.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/runs",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/runs",
+      "description": "Explicit review and run admission",
+      "renderer": "/w/pilot/e/local/runs"
+    },
+    "typescript": "client.call(\"runs.create\", ...)",
+    "python": "client.call(\"runs.create\", ...)",
+    "cli": "lab call --operation runs.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-runs-create"
+  },
+  {
+    "operation": "cases.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/cases",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/suites",
+      "description": "Original case catalog and unchanged draft workflow selection in the suite editor.",
+      "renderer": "/w/pilot/e/local/suites"
+    },
+    "typescript": "client.call(\"cases.list\", ...)",
+    "python": "client.call(\"cases.list\", ...)",
+    "cli": "lab call --operation cases.list",
+    "mcp": "cases_list",
+    "docs": "/docs/api/reference#operation-cases-list"
+  },
+  {
+    "operation": "cases.results",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/cases/{id}/results",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/suites",
+      "description": "Bounded latest/historical case evidence inspection in the suite catalog.",
+      "renderer": "/w/pilot/e/local/suites"
+    },
+    "typescript": "client.call(\"cases.results\", ...)",
+    "python": "client.call(\"cases.results\", ...)",
+    "cli": "lab call --operation cases.results",
+    "mcp": "cases_results",
+    "docs": "/docs/api/reference#operation-cases-results"
+  },
+  {
+    "operation": "runs.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/runs/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/runs/{id}",
+      "description": "Actual result, repeat review and authorized evidence manifest",
+      "renderer": "/w/pilot/e/local/run-detail"
+    },
+    "typescript": "client.call(\"runs.get\", ...)",
+    "python": "client.call(\"runs.get\", ...)",
+    "cli": "lab call --operation runs.get",
+    "mcp": "runs_get",
+    "docs": "/docs/api/reference#operation-runs-get"
+  },
+  {
+    "operation": "runs.frames",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/runs/{id}/frames",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/runs/{id}",
+      "description": "Retained captured protocol messages; manifest-capable detail can use embedded evidence",
+      "renderer": "/w/pilot/e/local/run-detail"
+    },
+    "typescript": "client.call(\"runs.frames\", ...)",
+    "python": "client.call(\"runs.frames\", ...)",
+    "cli": "lab call --operation runs.frames",
+    "mcp": "runs_frames",
+    "docs": "/docs/api/reference#operation-runs-frames"
+  },
+  {
+    "operation": "runs.cancel",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/runs/{id}/cancel",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/runs/{id}",
+      "description": "Explicit authorized cancellation",
+      "renderer": "/w/pilot/e/local/run-detail"
+    },
+    "typescript": "client.call(\"runs.cancel\", ...)",
+    "python": "client.call(\"runs.cancel\", ...)",
+    "cli": "lab call --operation runs.cancel",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-runs-cancel"
+  },
+  {
+    "operation": "runs.report",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/runs/{id}/report",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/runs/{id}",
+      "description": "Entitled JSON/JUnit evidence download",
+      "renderer": "/w/pilot/e/local/run-detail"
+    },
+    "typescript": "client.call(\"runs.report\", ...)",
+    "python": "client.call(\"runs.report\", ...)",
+    "cli": "lab call --operation runs.report",
+    "mcp": "runs_report",
+    "docs": "/docs/api/reference#operation-runs-report"
+  },
+  {
+    "operation": "traces.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/traces",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/traces",
+      "description": "Scoped filters and retained frame investigation",
+      "renderer": "/w/pilot/e/local/traces"
+    },
+    "typescript": "client.call(\"traces.list\", ...)",
+    "python": "client.call(\"traces.list\", ...)",
+    "cli": "lab call --operation traces.list",
+    "mcp": "traces_list",
+    "docs": "/docs/api/reference#operation-traces-list"
+  },
+  {
+    "operation": "schedules.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/schedules",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/schedules",
+      "description": "Bounded local schedules and tick history",
+      "renderer": "/w/pilot/e/local/schedules"
+    },
+    "typescript": "client.call(\"schedules.list\", ...)",
+    "python": "client.call(\"schedules.list\", ...)",
+    "cli": "lab call --operation schedules.list",
+    "mcp": "schedules_list",
+    "docs": "/docs/api/reference#operation-schedules-list"
+  },
+  {
+    "operation": "schedules.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/schedules",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/schedules",
+      "description": "Create using explicit scoped service authority",
+      "renderer": "/w/pilot/e/local/schedules"
+    },
+    "typescript": "client.call(\"schedules.create\", ...)",
+    "python": "client.call(\"schedules.create\", ...)",
+    "cli": "lab call --operation schedules.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-schedules-create"
+  },
+  {
+    "operation": "schedules.update",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/schedules/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/schedules",
+      "description": "Revision-guarded enable/disable",
+      "renderer": "/w/pilot/e/local/schedules"
+    },
+    "typescript": "client.call(\"schedules.update\", ...)",
+    "python": "client.call(\"schedules.update\", ...)",
+    "cli": "lab call --operation schedules.update",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-schedules-update"
+  },
+  {
+    "operation": "events.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/events",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/traces",
+      "description": "Bounded live event checkpoints; selected run filter when applicable",
+      "renderer": "/w/pilot/e/local/traces"
+    },
+    "typescript": "client.call(\"events.list\", ...)",
+    "python": "client.call(\"events.list\", ...)",
+    "cli": "lab call --operation events.list",
+    "mcp": "events_list",
+    "docs": "/docs/api/reference#operation-events-list"
+  },
+  {
+    "operation": "runs.events",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/runs/{id}/events",
+    "ui": {
+      "state": "not-exposed",
+      "route": null,
+      "description": "Per-run event feed is available to API/CLI/SDK/MCP; the current trace UI consumes the environment feed with runId filtering.",
+      "renderer": null
+    },
+    "typescript": "client.call(\"runs.events\", ...)",
+    "python": "client.call(\"runs.events\", ...)",
+    "cli": "lab call --operation runs.events",
+    "mcp": "runs_events",
+    "docs": "/docs/api/reference#operation-runs-events"
+  },
+  {
+    "operation": "operations.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/operations/{id}",
+    "ui": {
+      "state": "not-exposed",
+      "route": null,
+      "description": "Generic clients can poll the durable operation; the console reads the associated run directly.",
+      "renderer": null
+    },
+    "typescript": "client.call(\"operations.get\", ...)",
+    "python": "client.call(\"operations.get\", ...)",
+    "cli": "lab call --operation operations.get",
+    "mcp": "operations_get",
+    "docs": "/docs/api/reference#operation-operations-get"
+  },
+  {
+    "operation": "analytics.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/analytics",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/analytics",
+      "description": "Observed run outcomes and denominators",
+      "renderer": "/w/pilot/e/local/analytics"
+    },
+    "typescript": "client.call(\"analytics.get\", ...)",
+    "python": "client.call(\"analytics.get\", ...)",
+    "cli": "lab call --operation analytics.get",
+    "mcp": "analytics_get",
+    "docs": "/docs/api/reference#operation-analytics-get"
+  },
+  {
+    "operation": "sessions.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/sessions",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions",
+      "description": "Retained virtual charging-session correlations",
+      "renderer": "/w/pilot/e/local/sessions"
+    },
+    "typescript": "client.call(\"sessions.list\", ...)",
+    "python": "client.call(\"sessions.list\", ...)",
+    "cli": "lab call --operation sessions.list",
+    "mcp": "sessions_list",
+    "docs": "/docs/api/reference#operation-sessions-list"
+  },
+  {
+    "operation": "sessionhistory.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/session-history",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions",
+      "renderer": "/w/pilot/e/local/sessions",
+      "description": "Current retained-attempt query and original measurement detail, accessible chart/table/JSON and entitled audited export; whole release acceptance remains open."
+    },
+    "typescript": "client.call(\"sessionhistory.list\", ...)",
+    "python": "client.call(\"sessionhistory.list\", ...)",
+    "cli": "lab call --operation sessionhistory.list",
+    "mcp": "sessionhistory_list",
+    "docs": "/docs/api/reference#operation-sessionhistory-list"
+  },
+  {
+    "operation": "sessionhistory.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/session-history/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions/{id}",
+      "renderer": "/w/pilot/e/local/session-detail",
+      "description": "Current retained-attempt query and original measurement detail, accessible chart/table/JSON and entitled audited export; whole release acceptance remains open."
+    },
+    "typescript": "client.call(\"sessionhistory.get\", ...)",
+    "python": "client.call(\"sessionhistory.get\", ...)",
+    "cli": "lab call --operation sessionhistory.get",
+    "mcp": "sessionhistory_get",
+    "docs": "/docs/api/reference#operation-sessionhistory-get"
+  },
+  {
+    "operation": "sessionhistory.export",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/session-history/{id}/export",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions/{id}",
+      "renderer": "/w/pilot/e/local/session-detail",
+      "description": "Current retained-attempt query and original measurement detail, accessible chart/table/JSON and entitled audited export; whole release acceptance remains open."
+    },
+    "typescript": "client.call(\"sessionhistory.export\", ...)",
+    "python": "client.call(\"sessionhistory.export\", ...)",
+    "cli": "lab call --operation sessionhistory.export",
+    "mcp": "sessionhistory_export",
+    "docs": "/docs/api/reference#operation-sessionhistory-export"
+  },
+  {
+    "operation": "health.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/health",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/health",
+      "description": "Observed status, source times and explicit refresh",
+      "renderer": "/w/pilot/e/local/health"
+    },
+    "typescript": "client.call(\"health.get\", ...)",
+    "python": "client.call(\"health.get\", ...)",
+    "cli": "lab call --operation health.get",
+    "mcp": "health_get",
+    "docs": "/docs/api/reference#operation-health-get"
+  },
+  {
+    "operation": "retention.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/retention",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/settings",
+      "description": "Read retention policy/activity",
+      "renderer": "/w/pilot/e/local/settings"
+    },
+    "typescript": "client.call(\"retention.get\", ...)",
+    "python": "client.call(\"retention.get\", ...)",
+    "cli": "lab call --operation retention.get",
+    "mcp": "retention_get",
+    "docs": "/docs/api/reference#operation-retention-get"
+  },
+  {
+    "operation": "protocol.actions",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/protocol/actions",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/playground",
+      "description": "Private offline action forms and original examples",
+      "renderer": "/w/pilot/e/local/playground"
+    },
+    "typescript": "client.call(\"protocol.actions\", ...)",
+    "python": "client.call(\"protocol.actions\", ...)",
+    "cli": "lab call --operation protocol.actions",
+    "mcp": "protocol_actions",
+    "docs": "/docs/api/reference#operation-protocol-actions"
+  },
+  {
+    "operation": "protocol.validate",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/protocol/validate",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/playground",
+      "description": "Offline validation without protocol dispatch",
+      "renderer": "/w/pilot/e/local/playground"
+    },
+    "typescript": "client.call(\"protocol.validate\", ...)",
+    "python": "client.call(\"protocol.validate\", ...)",
+    "cli": "lab call --operation protocol.validate",
+    "mcp": "protocol_validate",
+    "docs": "/docs/api/reference#operation-protocol-validate"
+  },
+  {
+    "operation": "models201.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/models",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/models",
+      "description": "List independent immutable OCPP 2.0.1 model revisions.",
+      "renderer": "/w/pilot/e/local/ocpp201/models"
+    },
+    "typescript": "client.call(\"models201.list\", ...)",
+    "python": "client.call(\"models201.list\", ...)",
+    "cli": "lab call --operation models201.list",
+    "mcp": "models201_list",
+    "docs": "/docs/api/reference#operation-models201-list"
+  },
+  {
+    "operation": "models201.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/models/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/models",
+      "description": "Load an exact original model revision for review.",
+      "renderer": "/w/pilot/e/local/ocpp201/models"
+    },
+    "typescript": "client.call(\"models201.get\", ...)",
+    "python": "client.call(\"models201.get\", ...)",
+    "cli": "lab call --operation models201.get",
+    "mcp": "models201_get",
+    "docs": "/docs/api/reference#operation-models201-get"
+  },
+  {
+    "operation": "models201.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/models",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/models",
+      "description": "Save a separate 201 model family.",
+      "renderer": "/w/pilot/e/local/ocpp201/models"
+    },
+    "typescript": "client.call(\"models201.create\", ...)",
+    "python": "client.call(\"models201.create\", ...)",
+    "cli": "lab call --operation models201.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-models201-create"
+  },
+  {
+    "operation": "models201.revise",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/models/{id}/revisions",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/models",
+      "description": "Save an immutable 201 model revision; full browser conflict matrix remains open.",
+      "renderer": "/w/pilot/e/local/ocpp201/models"
+    },
+    "typescript": "client.call(\"models201.revise\", ...)",
+    "python": "client.call(\"models201.revise\", ...)",
+    "cli": "lab call --operation models201.revise",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-models201-revise"
+  },
+  {
+    "operation": "targets201.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/targets",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Choose an exact selected internal 201 target.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "typescript": "client.call(\"targets201.list\", ...)",
+    "python": "client.call(\"targets201.list\", ...)",
+    "cli": "lab call --operation targets201.list",
+    "mcp": "targets201_list",
+    "docs": "/docs/api/reference#operation-targets201-list"
+  },
+  {
+    "operation": "stations201.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/stations",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "List selected-profile virtual stations independently of legacy inventory.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "typescript": "client.call(\"stations201.list\", ...)",
+    "python": "client.call(\"stations201.list\", ...)",
+    "cli": "lab call --operation stations201.list",
+    "mcp": "stations201_list",
+    "docs": "/docs/api/reference#operation-stations201-list"
+  },
+  {
+    "operation": "stations201.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/stations/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Inspect exact station identity, bindings and revision.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "typescript": "client.call(\"stations201.get\", ...)",
+    "python": "client.call(\"stations201.get\", ...)",
+    "cli": "lab call --operation stations201.get",
+    "mcp": "stations201_get",
+    "docs": "/docs/api/reference#operation-stations201-get"
+  },
+  {
+    "operation": "stations201.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/stations",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Create a 201 virtual station using reviewed immutable references.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "typescript": "client.call(\"stations201.create\", ...)",
+    "python": "client.call(\"stations201.create\", ...)",
+    "cli": "lab call --operation stations201.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-stations201-create"
+  },
+  {
+    "operation": "stations201.rebind",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/stations/{id}/rebind",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Explicitly rebind with the retained quoted If-Match precondition.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "typescript": "client.call(\"stations201.rebind\", ...)",
+    "python": "client.call(\"stations201.rebind\", ...)",
+    "cli": "lab call --operation stations201.rebind",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-stations201-rebind"
+  },
+  {
+    "operation": "stations201.archive",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/stations/{id}/archive",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Explicitly archive the exact station revision.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "typescript": "client.call(\"stations201.archive\", ...)",
+    "python": "client.call(\"stations201.archive\", ...)",
+    "cli": "lab call --operation stations201.archive",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-stations201-archive"
+  },
+  {
+    "operation": "suites201.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/suites",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/suites",
+      "description": "List independent immutable 201 suite revisions and run choices.",
+      "renderer": "/w/pilot/e/local/ocpp201/suites"
+    },
+    "typescript": "client.call(\"suites201.list\", ...)",
+    "python": "client.call(\"suites201.list\", ...)",
+    "cli": "lab call --operation suites201.list",
+    "mcp": "suites201_list",
+    "docs": "/docs/api/reference#operation-suites201-list"
+  },
+  {
+    "operation": "suites201.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/suites/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/suites",
+      "description": "Load the exact original suite definition for review.",
+      "renderer": "/w/pilot/e/local/ocpp201/suites"
+    },
+    "typescript": "client.call(\"suites201.get\", ...)",
+    "python": "client.call(\"suites201.get\", ...)",
+    "cli": "lab call --operation suites201.get",
+    "mcp": "suites201_get",
+    "docs": "/docs/api/reference#operation-suites201-get"
+  },
+  {
+    "operation": "suites201.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/suites",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/suites",
+      "description": "Save a 201 suite after separately labelled local typed draft checks.",
+      "renderer": "/w/pilot/e/local/ocpp201/suites"
+    },
+    "typescript": "client.call(\"suites201.create\", ...)",
+    "python": "client.call(\"suites201.create\", ...)",
+    "cli": "lab call --operation suites201.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-suites201-create"
+  },
+  {
+    "operation": "suites201.revise",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/suites/{id}/revisions",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/suites",
+      "description": "Save an immutable 201 suite revision; full browser conflict matrix remains open.",
+      "renderer": "/w/pilot/e/local/ocpp201/suites"
+    },
+    "typescript": "client.call(\"suites201.revise\", ...)",
+    "python": "client.call(\"suites201.revise\", ...)",
+    "cli": "lab call --operation suites201.revise",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-suites201-revise"
+  },
+  {
+    "operation": "runs201.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/runs",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "List recorded metadata; current gates are not inferred from list rows.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "typescript": "client.call(\"runs201.list\", ...)",
+    "python": "client.call(\"runs201.list\", ...)",
+    "cli": "lab call --operation runs201.list",
+    "mcp": "runs201_list",
+    "docs": "/docs/api/reference#operation-runs201-list"
+  },
+  {
+    "operation": "runs201.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/runs/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Inspect current retained proof separately from historical outcomes.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "typescript": "client.call(\"runs201.get\", ...)",
+    "python": "client.call(\"runs201.get\", ...)",
+    "cli": "lab call --operation runs201.get",
+    "mcp": "runs201_get",
+    "docs": "/docs/api/reference#operation-runs201-get"
+  },
+  {
+    "operation": "runs201.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/runs",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Admit the reviewed exact station/suite/seed; receipt is not completion.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "typescript": "client.call(\"runs201.create\", ...)",
+    "python": "client.call(\"runs201.create\", ...)",
+    "cli": "lab call --operation runs201.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-runs201-create"
+  },
+  {
+    "operation": "runs201.cancel",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/runs/{id}/cancel",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Request scoped cancellation separately from terminal cleanup.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "typescript": "client.call(\"runs201.cancel\", ...)",
+    "python": "client.call(\"runs201.cancel\", ...)",
+    "cli": "lab call --operation runs201.cancel",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-runs201-cancel"
+  },
+  {
+    "operation": "runs201.frames",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/runs/{id}/frames",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Inspect original redacted frames and validation provenance.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "typescript": "client.call(\"runs201.frames\", ...)",
+    "python": "client.call(\"runs201.frames\", ...)",
+    "cli": "lab call --operation runs201.frames",
+    "mcp": "runs201_frames",
+    "docs": "/docs/api/reference#operation-runs201-frames"
+  },
+  {
+    "operation": "runs201.journal",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/runs/{id}/journal",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "renderer": "/w/pilot/e/local/ocpp201",
+      "description": "Explicit retained terminal journal with original cores, attempts, authored expected/actual comparisons and source references; separate exact grant."
+    },
+    "typescript": "client.call(\"runs201.journal\", ...)",
+    "python": "client.call(\"runs201.journal\", ...)",
+    "cli": "lab call --operation runs201.journal",
+    "mcp": "runs201_journal",
+    "docs": "/docs/api/reference#operation-runs201-journal"
+  },
+  {
+    "operation": "runs201.report",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/runs/{id}/report",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Request an explicitly entitled, audited original JSON report.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "typescript": "client.call(\"runs201.report\", ...)",
+    "python": "client.call(\"runs201.report\", ...)",
+    "cli": "lab call --operation runs201.report",
+    "mcp": "runs201_report",
+    "docs": "/docs/api/reference#operation-runs201-report"
+  },
+  {
+    "operation": "protocol201.validate",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201/protocol/validate",
+    "ui": {
+      "state": "not-exposed",
+      "description": "Independent selected five-action payload validation is available through API/CLI/SDK/read-only MCP; the 201 suite editor performs explicitly local typed checks and does not call this operation.",
+      "route": null,
+      "renderer": null
+    },
+    "typescript": "client.call(\"protocol201.validate\", ...)",
+    "python": "client.call(\"protocol201.validate\", ...)",
+    "cli": "lab call --operation protocol201.validate",
+    "mcp": "protocol201_validate",
+    "docs": "/docs/api/reference#operation-protocol201-validate"
+  }
+]

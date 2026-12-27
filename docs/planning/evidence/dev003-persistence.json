@@ -1,0 +1,410 @@
+{
+  "task": "DEV-003",
+  "startedAt": "2026-12-24T05:02:03.515957+00:00",
+  "passed": true,
+  "completeQualification": true,
+  "sources": {
+    "apps/api/store.ts": "a8f0b1f3b1dd1f592eabc7858a690a68e7ae6315dc889b544bc9380847be2b90",
+    "apps/api/main.ts": "6071f7b0b4a58e12bae0127ea2d162722fe220dfeb1aa3e3a18c6e9bf6e88968",
+    "apps/api/run_store.ts": "2a4c6f51bfe43c15700ff23676c96af8197c48c07cce9c478dbd84ec1e7a0d7d",
+    "apps/api/persistence-qualification.ts": "cf21bfb68758c295672abd150933bf87d050b5ec7b2a4aec6c207bf7ac1a9280",
+    "apps/api/ocpp16.ts": "e12c0aba1db9c1754b1f279fea7b488ed9394484aa45ff0a8669cb753fbb15a2",
+    "scripts/local_db.py": "5a74a855d78ff600103017e1083169283a10ab1f28ba18d638644841c71fb0cd",
+    "scripts/build_native.py": "0af72336fcd44955a4b24a1a036bfac4937f1c5844ce205d7249efcc6c83013d",
+    "scripts/runtime_compat.py": "1b5035b0218d8dc3637429e5672699a6fea2a819ebff0c1000d4c31cbf7a0eda",
+    "scripts/qualify_persistence.py": "aa0bf5f9aed2e36046a91c5e439ee56c308fe5be7e6b6f18f988fcd43e95f793",
+    "package.json": "1c52be7e0f10c9b86c9053a19d2cfcaf78e1a7b575a758ec509ebc48b6955e95",
+    "package-lock.json": "7a6289347e953aad308e2586f43f764c2b05203fa52f77a8d10907c05b37af46",
+    "docs/standards/ocpp16-baseline-candidate.json": "819127cccb37d8b2fe0daaa61d562fdfca1e0669ab3e7eab73160d435c15523e",
+    "apps/api/migrations/001_workspace.sql": "6ceddb05fc70d38ce0fad901a27b53a06fe92646e9177c8826937170cf31e968",
+    "apps/api/migrations/002_local_seed.sql": "4f4e5aae04037023340f80a6aa396c408edefb2d0149065fc6db65405f0951b8",
+    "apps/api/migrations/003_runs.sql": "26d277df229e5d1df2aad1abe25f0c93881ae4926becf3cdd4e05166aa1a2a6a",
+    "apps/api/migrations/004_local_suite.sql": "bd686f2687091085980a83391984a9a0157d0f5fbc2523e2e00a7062923e4972",
+    "apps/api/migrations/005_local_exports.sql": "f6dafd292bfa1f3840d161d0d22c117273e7fda3a8720790aba731f159e441dc",
+    "apps/api/migrations/006_operations.sql": "e515600e0cbe369604eaf7b9e1e7f927e49293bf8953ebf4efedde2b171b5bf1",
+    "apps/api/migrations/007_identity.sql": "6fb830120fe6c3ccf27568ca3ebfa29269ccf633d2e3549dbd099e7bfadb4a83",
+    "apps/api/migrations/008_membership.sql": "7b1c08190ed3af74d47db19b8cbfdcc1e4f9a81a4d0f69c37281f95cf1562545",
+    "apps/api/migrations/009_account_security.sql": "150b18e9a34ff8b7b3b65f7b5d23a8eaf2f8401d4e680be2d0812ed1293963b0",
+    "apps/api/migrations/010_developer_credentials.sql": "71db2ab784650faaad504c7f81b5e933ab53596a5196e168be020ffcd6dd7885",
+    "apps/api/migrations/011_catalog_and_sites.sql": "bf96c0790c19d2affaf4cb8e94dac917734ac0ba43068f1a9d9547aea910bee7",
+    "apps/api/migrations/012_run_events.sql": "08e85f17056ffe23dd84ce8af5fe97775fa9723e8eed9daee85a70528765d5e7",
+    "apps/api/migrations/013_run_schedules.sql": "3eea5b6518136cd7692b4429dd7feef02b024b5d34275add5fdab9a22ec37815",
+    "apps/api/migrations/014_credential_operations.sql": "595b2fa16b3cf7b1b91a3687997c3577bb55d48803d2dc204a99834dea56b2cf",
+    "apps/api/migrations/015_run_integrity.sql": "238b7f86a7427d9bf2de1ed59189983b0cc92c58009683d7e7671b94f5b81e5d"
+  },
+  "checks": [
+    {
+      "title": "isolated cluster and durable settings",
+      "passed": true,
+      "seconds": 0.716,
+      "result": {
+        "port": 51400,
+        "dataDirectory": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev003-m1dekble/workspace/.local/postgres",
+        "fsync": "on",
+        "synchronousCommit": "on"
+      }
+    },
+    {
+      "title": "installed native dependency and validator graph",
+      "passed": true,
+      "seconds": 0.461,
+      "result": {
+        "nativeCompilePackageInventory": [
+          {
+            "package": "pg",
+            "version": "8.16.3",
+            "dependencies": {
+              "pg-connection-string": "^2.9.1",
+              "pg-pool": "^3.10.1",
+              "pg-protocol": "^1.10.3",
+              "pg-types": "2.2.0",
+              "pgpass": "1.0.5"
+            },
+            "manifestSha256": "f7b678a8055c234669e8dd272dd624771e29d9f0e3a3353f15c3005ab1a5fd29"
+          },
+          {
+            "package": "pg-cloudflare",
+            "version": "1.4.1",
+            "dependencies": {},
+            "manifestSha256": "93b30ce3bed1ce3b836aa344c8afdaab74a42c03720e8d5baa801b6ae84ca3e7"
+          },
+          {
+            "package": "pg-connection-string",
+            "version": "2.14.1",
+            "dependencies": {},
+            "manifestSha256": "53d453c5a426e69a11ff479e0d8a293505faa1833e6eb3ff7ceefdaac569e3ea"
+          },
+          {
+            "package": "pg-pool",
+            "version": "3.14.0",
+            "dependencies": {},
+            "manifestSha256": "0a9924def9e06f791b09a44eaefb227f323a39199887f6ce17b44cb5a9193134"
+          },
+          {
+            "package": "pg-protocol",
+            "version": "1.16.1",
+            "dependencies": {},
+            "manifestSha256": "a4a4e23027b26c72be7729d045d0100ad9329959db0449c535fa7b2ba2e717c6"
+          },
+          {
+            "package": "pg-types",
+            "version": "2.2.0",
+            "dependencies": {
+              "pg-int8": "1.0.1",
+              "postgres-array": "~2.0.0",
+              "postgres-bytea": "~1.0.0",
+              "postgres-date": "~1.0.4",
+              "postgres-interval": "^1.1.0"
+            },
+            "manifestSha256": "3ec0293cb38cc8d9475e3eb32ac5f19d195bf9fccc8b19a0714e6ecd6e7c2cf0"
+          },
+          {
+            "package": "pgpass",
+            "version": "1.0.5",
+            "dependencies": {
+              "split2": "^4.1.0"
+            },
+            "manifestSha256": "d75240eb4fe759c10db9f903838275348676a8bdc1f329e20a833713cd7c99bd"
+          },
+          {
+            "package": "postgres-array",
+            "version": "2.0.0",
+            "dependencies": {},
+            "manifestSha256": "dcd6a505fcbc032b409ee2838ab2c776dea3a9cfe02b736364b6cb82a946665f"
+          },
+          {
+            "package": "postgres-bytea",
+            "version": "1.0.1",
+            "dependencies": {},
+            "manifestSha256": "9125568c5fb51a65b8f11adb0080c2775b99ee82822d73bff8b56b2a9d47d7aa"
+          },
+          {
+            "package": "postgres-date",
+            "version": "1.0.7",
+            "dependencies": {},
+            "manifestSha256": "03f9edefa96697072075e02df045cc61ed4ca2f8dfffb1ff87f4070bc3404151"
+          },
+          {
+            "package": "postgres-interval",
+            "version": "1.2.0",
+            "dependencies": {
+              "xtend": "^4.0.0"
+            },
+            "manifestSha256": "cc3056db105e66c9128cb8a387cda782d5f1ae9281be90de0b8d26a90af89c57"
+          },
+          {
+            "package": "split2",
+            "version": "4.2.0",
+            "dependencies": {},
+            "manifestSha256": "87b734c3087c8d9ed5d76d1bff00db30f960831ba8705dd18d73b180d08d2140"
+          },
+          {
+            "package": "xtend",
+            "version": "4.0.2",
+            "dependencies": {},
+            "manifestSha256": "b02ffef8cda96c5c3ee00a00390e63f608362c2ddfb3ed754e181d013a45d48a"
+          },
+          {
+            "package": "pg-int8",
+            "version": "1.0.1",
+            "dependencies": {},
+            "manifestSha256": "147155887a41bb6f69ff98b3dde827b7e6a8214c3a71938da4babf8e12adff2e"
+          },
+          {
+            "package": "ws",
+            "version": "8.23.4",
+            "dependencies": {},
+            "manifestSha256": "70fb17fd7402375eae4abad2807c0fde68f00f63b94b73597d5cb41b23cca9cf"
+          },
+          {
+            "package": "jsonschema",
+            "version": "1.5.0",
+            "dependencies": {},
+            "manifestSha256": "2127f29395b1c163c1408b19cbb18dd1426a0e2577e3c04a1d7173858d7ed7bb"
+          }
+        ],
+        "validator": {
+          "package": "jsonschema",
+          "version": "1.5.0",
+          "sourceFilesInspected": 5,
+          "evalOrFunctionConstructorSitesMatched": [],
+          "callerSchemasOrRemoteSchemaRetrieval": "Not accepted by the API"
+        },
+        "browserOnlyIdentityAdapter": "keycloak-js",
+        "nodeRole": "Development tools and controlled test peers only"
+      }
+    },
+    {
+      "title": "concurrent fresh migrations",
+      "passed": true,
+      "seconds": 1.654,
+      "result": {
+        "workers": 3,
+        "migrations": 15,
+        "oneRecordPerMigration": true
+      }
+    },
+    {
+      "title": "migration rollback, checksum and interruption",
+      "passed": true,
+      "seconds": 4.37,
+      "result": {
+        "failedDDLAndRecordRolledBack": true,
+        "retryOnce": true,
+        "checksumMutationRefused": true,
+        "innerTransactionTextPreserved": true,
+        "wrongDirectoryRefusedBeforeWrites": true,
+        "interruptedBackendRolledBackAndRecovered": true,
+        "parentDeathRetainsLockUntilChildTransactionEnds": true
+      }
+    },
+    {
+      "title": "native commit, rollback, exact values and binding",
+      "passed": true,
+      "seconds": 0.651,
+      "result": {
+        "passed": true,
+        "mode": "transactions",
+        "rows": 1,
+        "parameterCanaryPreserved": true,
+        "exactBigintAndNumeric": true,
+        "timestampAndBytes": true,
+        "connection": "5s"
+      }
+    },
+    {
+      "title": "two native API processes",
+      "passed": true,
+      "seconds": 0.408,
+      "result": {
+        "processes": 2,
+        "runtime": "Perry",
+        "databasePort": 51400
+      }
+    },
+    {
+      "title": "concurrent durable writes and scope",
+      "passed": true,
+      "seconds": 0.109,
+      "result": {
+        "parallelRequests": 24,
+        "apiProcesses": 2,
+        "oneStationAndAudit": true,
+        "conflictAndForeignScopeRefused": true,
+        "failedCreationRolledBack": true
+      }
+    },
+    {
+      "title": "database outage during idle request",
+      "passed": true,
+      "seconds": 1.556,
+      "result": {
+        "idleConnectionLossSurvived": true,
+        "bounded503AndLiveness": true,
+        "noFalseWrite": true,
+        "sameKeyRecovery": true,
+        "committedNativeRecordSurvivedCrash": true
+      }
+    },
+    {
+      "title": "statement deadline and rollback recovery",
+      "passed": true,
+      "seconds": 5.136,
+      "result": {
+        "boundedFailureSeconds": 5.009,
+        "noPartialSuite": true,
+        "sameKeyRetryAfterLockRelease": true
+      }
+    },
+    {
+      "title": "runtime pinned-schema validation",
+      "passed": true,
+      "seconds": 0.154,
+      "result": {
+        "nativeCases": 31,
+        "pinnedActionRequestResponseSchemas": 7,
+        "noPersistenceOrProtocolTraffic": true
+      }
+    },
+    {
+      "title": "cross-process run admission and quota bounds",
+      "passed": true,
+      "seconds": 6.736,
+      "result": {
+        "concurrentRequests": 30,
+        "logicalRuns": 10,
+        "apiProcesses": 2,
+        "sampleCount": 118,
+        "peakRunning": 2,
+        "peakOnline": 2,
+        "peakPerStationAdmission": 1,
+        "oneRunAndAuditPerLogicalKey": true
+      }
+    },
+    {
+      "title": "sustained concurrency and bounded resources",
+      "passed": true,
+      "seconds": 60.285,
+      "result": {
+        "seconds": 60.175,
+        "workers": 6,
+        "apiProcesses": 2,
+        "warmupRequestsExcluded": 20,
+        "readsMs": {
+          "samples": 1610,
+          "p50": 12.728,
+          "p95": 20.513,
+          "p99": 35.7
+        },
+        "validationMs": {
+          "samples": 1610,
+          "p50": 6.354,
+          "p95": 10.42,
+          "p99": 19.846
+        },
+        "errors": 0,
+        "peakApplicationRssBytes": 173408256,
+        "peakDatabaseConnections": 7,
+        "peakFileDescriptors": 24,
+        "targetMaximumRequestsPerSecond": 60,
+        "fullTenMinuteReferenceWorkload": false
+      }
+    },
+    {
+      "title": "clean API/database restart persistence",
+      "passed": true,
+      "seconds": 0.547,
+      "result": {
+        "cleanApiAndDatabaseRestart": true,
+        "committedNativeAndApiRowsPreserved": true
+      }
+    }
+  ],
+  "builds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "2744b36fa568a465ea6d4d5f77147ad1b7af5e4347d9e5db5570bb33b1576029"
+    },
+    "persistence-qualification": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/persistence-qualification.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "6c54f73c959d6fd3269e556ee2b78a9126b54966871be932920c4506d85a3726"
+    }
+  },
+  "limitations": [
+    "Owned disposable PostgreSQL cluster and current supported local host only.",
+    "This bounded workload is not the full ten-minute reference profile or complete NFR/release acceptance."
+  ],
+  "resourceDiagnostics": {
+    "errors": [],
+    "seconds": 60.175,
+    "readSamples": 1610,
+    "validationSamples": 1610,
+    "peakApplicationRssBytes": 173408256,
+    "peakFileDescriptors": 24,
+    "apiExitCodes": [
+      null,
+      null
+    ]
+  },
+  "finishedAt": "2026-12-24T05:03:37.387045+00:00",
+  "host": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "logicalCpuCount": 11,
+    "physicalMemoryBytes": 19327352832,
+    "python": "3.11.6",
+    "postgresTools": "pg_ctl (PostgreSQL) 18.6 (Homebrew)"
+  },
+  "recordedAt": "2026-12-24T05:07:00.572597+00:00",
+  "closedTasks": [
+    "DEV-003"
+  ],
+  "review": "Codex bounded engineering verification; no whole release/SCN/AC/NFR acceptance promotion.",
+  "applicationRegressions": {
+    "api": {
+      "passed": true,
+      "cases": 30,
+      "log": ".local/dev003-api-tests.log"
+    },
+    "identity": {
+      "passed": true,
+      "cases": 7,
+      "log": ".local/dev003-identity-tests.log"
+    }
+  },
+  "workloadAuthentication": "Explicit local development fixtures; real Keycloak qualification is separate and OAuth/provider latency is not included."
+}

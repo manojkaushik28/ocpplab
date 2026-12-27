@@ -1,0 +1,50 @@
+{
+  "task": "DEV-045",
+  "recordedAt": "2026-12-26T03:38:51.140493+00:00",
+  "status": "Partial: isolated nativePG/socket/terminal proof checkpoint qualified; shared worker/HTTP/client/UI integration pending",
+  "methodsPassed": 42,
+  "durationSeconds": 50.787,
+  "nativeSha256": "065466620e149ff0a6d2b9f9d3a3b67d3b9964816760c53711db4c1d12fc86f9",
+  "privateEvidence": {
+    ".local/dev045-execution/checkpoint42/postgres-receipt.json": "670120fb3350ce7d3fa282c0b18722aa9e7e98ac1fa89a5a33584206afa132fb",
+    ".local/dev045-execution/checkpoint42/native": "065466620e149ff0a6d2b9f9d3a3b67d3b9964816760c53711db4c1d12fc86f9",
+    ".local/dev045-execution/checkpoint42/native.build.json": "688dd0b746202a4f88549e72a01d7c6e0705290140db85969c7778e3631a4074",
+    ".local/dev045-execution/checkpoint42/cases.json": "ea71075bde7bd425da9401e101d1d2dabe6dcfda1772312cd4ca7391bd40b7e4",
+    ".local/dev045-execution/checkpoint42/tests.log": "5f7737238526ef51b38b8de7c5cea3413cc6c5a1d2aab7409c3dea2a1db9b335"
+  },
+  "scopedSourceHashes": {
+    "apps/api/ocpp201_execution.ts": "19755c5670f7169ea899f4751616565ba3a9945d92f229e74a0498e5621df9df",
+    "apps/api/ocpp201_assertions.ts": "f0bce9ee0a3e4733c9bf6409a350d74260a17df9daa62a64a58bf0150f532ceb",
+    "apps/api/ocpp201_assertion_store.ts": "c8f58abe8d191423c48cfdcd7722cbe43381d63d27e73a1c59db837b577ec869",
+    "apps/api/ocpp201_result_gate.ts": "e2d0e8a7f33a698470efd6e98fc63cb82062e6d121939055bc9ad622af94d8c2",
+    "apps/api/ocpp201_result_store.ts": "768cb975eb33633bee5b803be82b2c55ad17341f6418442071a6a53f104ba4cd",
+    "apps/api/ocpp201_retention.ts": "072fcb4c46b4d324a6c0a12b36c62aafb77976086df4d299a232837bc3551418",
+    "apps/api/operations.ts": "69b1b0e040715a53aefc92c299a95b63b82645ec2f641668d951829cc9fb5b5a",
+    "apps/api/ocpp201-execution-qualification.ts": "97cccfe822c25ff761719c7fe7b5978b0a838abe299378fc3055ac61917d9acb",
+    "tests/ocpp201_execution_test.py": "341a50b343d755118ef72b9b1684ccfe18830ece87fa2f6e7b2fe1b806da5f64"
+  },
+  "migrationHashes": {
+    "apps/api/migrations/045_ocpp_event_journals.sql": "44f7d8ac9710a49d037a3eed9037a728e0d7c89ff81039895657d87235647071",
+    "apps/api/migrations/046_ocpp_frame_context.sql": "de14e3ce61268348f3845fc0d8c3bb79ff3ca4005bf6cbf13f0351e4d56b421a",
+    "apps/api/migrations/047_ocpp_execution_checkpoints.sql": "b1b9538b2fe28c076b34695ed456b23831161d7be8086e88e1d7cdaacf5f7f7e",
+    "apps/api/migrations/048_ocpp_assertion_sources.sql": "b333fd444b6a0f9383b7f578dce0ce579408213e9af093da87ef78ee2056d3f4",
+    "apps/api/migrations/049_ocpp_terminal_inventory.sql": "52cbb5b0e1d5425bc0c75a61193ea7169ed94ddcd562f3770551118a22d970e5"
+  },
+  "additionalObserved": [
+    "Actual terminal inventory seal, outcome and audit commit atomically under the cleanup fence",
+    "Independent historical reader verifies whole retained inventory and per-checkpoint comparisons",
+    "Proven negative Boot with zero cores passes; unended transactions and missing required comparisons force a blocked terminal outcome",
+    "Recorded blocked status never upgrades; immutable original facts survive disagreement with a changed run row",
+    "Later station reconfiguration and absent reconstruction seed do not rewrite historical proof",
+    "Deleted frame/comparison payload and expiry block current proof without changing original recorded pass",
+    "Actual retention also purges terminal private payload while preserving expected terminal inventory metadata"
+  ],
+  "normalApplication": "DEV-053/local-v1.26/migration044; unchanged",
+  "mainPlatformEnabled": false,
+  "notRun": [
+    "Shared queue/worker lease/capacity/termination and current real-account HTTP read/report/export authority",
+    "Explicit201 catalog/generated CLI/SDK/read-only MCP and console browser integration",
+    "Full lifecycle/high-water/source-pressure/legacy regression and complete release acceptance",
+    "Automatic retention scheduler and physical/external/hosted execution"
+  ]
+}

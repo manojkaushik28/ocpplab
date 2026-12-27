@@ -1,0 +1,329 @@
+{
+  "kind": "evlab-parallel-public-ui-review@1",
+  "reviewedAtUtc": "2026-12-25T23:42:46.007876+00:00",
+  "task": "DEV052 independent public UI review against frozen qualified DEV051 site",
+  "status": "Partial",
+  "summary": "Frozen DEV051 public samples passed listed actual-zoom, workflow and reduced-motion checks. Mobile navigation forward tab order was fixed in bridge.ts and rechecked on the rebuilt DEV052 public homepage. Overall scope remains Partial, with pending disabled-copy readability and broader untested areas.",
+  "qualificationBoundary": {
+    "referenceReport": "docs/planning/evidence/dev051-station-investigation.json",
+    "siteManifestSha256": "87394ee5fba7b685b18262980788787067e39a577f521402fcf8e4ee63993bec",
+    "snapshot": ".local/dev052-parallel/ui/site",
+    "manifestEntriesVerified": 131,
+    "manifestMismatchCount": 0,
+    "snapshotFilesSha256": {
+      "site-manifest.json": "87394ee5fba7b685b18262980788787067e39a577f521402fcf8e4ee63993bec",
+      "index.html": "6d60c471b069637bdc88167764a7747dfea9f8183de2ab563fa63975b25eb4f9",
+      "docs/index.html": "40aec901fd4289feb525cb4ce3f32462097b9ed3ef8661400ed42af3e3741e3e",
+      "demo/index.html": "5955c40327d8de6bb84a91f2f86ab9fc36b6efac1191575ec894c406b7c44859",
+      "assets/tokens.css": "0a9c21887926c0aacad4155bec4f966262d8a8ed646433fb0110fdedf09e5b4b",
+      "assets/site.css": "ffbce104462e811e27dae593a262f76ee053f9286dcc4b735cce1fe3cc2eda4d",
+      "assets/perry-demo.js": "62c36b045ffa78ce2643c2572f2d3cbcb443275fcf84e73850fa0831cac6aee3",
+      "assets/apps/website/src/bridge.js": "b4647df41304dc6fc345c7012c715cf2cf588e0ed47b7e5ffe77fe4f83345ef6",
+      "assets/packages/test-fixtures/charging.js": "a4e6dfcb340292717b8e17160819bca145fd7e7aa78428f0155f8fda117827f6"
+    },
+    "productSourceEdited": false,
+    "newerDev052BuildReviewed": false,
+    "notes": "Snapshot copied before the root agent rebuilt newer assets. Findings apply to this exact frozen site and must be rechecked after product fixes."
+  },
+  "environment": {
+    "interaction": "Native Google Chrome App through CUA accessibility tree, keyboard and screenshots",
+    "browserProvider": "Dedicated browser provider unavailable in this child; native Chrome surface used",
+    "origin": "http://evlab-ui-parallel.localhost:54147",
+    "server": "Owned instance of scripts/dev.py PreviewHandler with DIST replaced by frozen snapshot; no api_port configured",
+    "routesVisited": [
+      "/",
+      "/#main-content",
+      "/docs",
+      "/docs#main-content",
+      "/demo",
+      "/demo#main-content"
+    ],
+    "startingTheme": "light",
+    "cssViewportDimensions": "Not measured",
+    "zoomMethod": "Native Chrome Cmd-plus five times from Actual Size; native addressbar explicitly reported Zoom: 200%. No CSS transform, CSS zoom or viewport substitution.",
+    "screenshots": "Observed inline CUA screenshots; no persistent screenshot files retained."
+  },
+  "checks": [
+    {
+      "id": "UI-PUBLIC-ZOOM-200",
+      "status": "Pass",
+      "scope": "Representative public homepage, docs landing and synthetic workflow",
+      "actions": [
+        "Verified Actual Size initially disabled in Chrome View menu",
+        "Pressed Cmd-plus five times",
+        "Observed native Zoom: 200% indicator",
+        "Inspected page layout and keyboard use at actual 200% browser zoom"
+      ],
+      "observed": [
+        "Header switched to collapsed navigation",
+        "Homepage hero text and description reflowed visibly",
+        "Docs heading, description and workflow cards remained exposed in AX tree",
+        "Synthetic message rows and controls remained readable in screenshot",
+        "Reset keyboard focus ring visibly distinct"
+      ],
+      "limits": [
+        "No automated page scrollWidth measurement",
+        "No exhaustive reflow check on every section, table or viewport",
+        "Actual mobile device and separate 320 CSS pixel check not run"
+      ]
+    },
+    {
+      "id": "UI-PUBLIC-KEYBOARD",
+      "status": "Partial",
+      "actions": [
+        "Tab to Skip to content and press Enter on homepage, docs and demo",
+        "Open collapsed header navigation with keyboard Space",
+        "Check forward and reverse Tab traversal",
+        "Use docs first local-installation card by keyboard",
+        "Use demo Step with Space through Authorize, Start, Meter, Stop and Inspect",
+        "Tab to Reset and activate with Space"
+      ],
+      "observed": [
+        "Skip links focused main content and changed hash",
+        "First docs main card focused after skip",
+        "Keyboard stepping correlated station status, transaction and protocol messages",
+        "Meter step showed 7.4 kW and 123 Wh; final inspect showed Available, Transaction 41 Completed, 123 Wh and 12 correlated frames",
+        "Reset restored no active session, 0 kW, 0 Wh and three initial frames",
+        "At final Inspect, Step became disabled; following Tab reached Reset"
+      ],
+      "findingIds": [
+        "UI-NAV-001"
+      ],
+      "limits": [
+        "Screen reader announcement behavior not tested",
+        "Focus trap, form error and every route not exhaustively tested"
+      ]
+    },
+    {
+      "id": "UI-REDUCED-MOTION",
+      "status": "Pass",
+      "scope": "Rendered /demo synthetic workflow",
+      "actions": [
+        "Opened Chrome DevTools Rendering through command palette",
+        "Changed prefers-reduced-motion from No emulation to reduce",
+        "Observed resulting page AX tree",
+        "Activated manual Step",
+        "Restored No emulation"
+      ],
+      "observed": [
+        "Play workflow became disabled with value 0",
+        "Explicit Reduced motion: static preview message and static-report link appeared",
+        "Step remained enabled and advanced authorization to five correlated frames",
+        "Restoring No emulation re-enabled Play and removed motion note"
+      ],
+      "limits": [
+        "This is browser media emulation, not an OS setting change",
+        "No continuous video, timing trace or screen reader test"
+      ]
+    },
+    {
+      "id": "UI-RENDERED-CONTRAST",
+      "status": "Partial",
+      "scope": "Chrome DevTools CSS overview capture of light /demo at Authorize, including pending disabled assertions",
+      "actions": [
+        "Captured actual rendered CSS overview",
+        "Opened all seven reported contrast groups",
+        "Followed low-contrast small element into live Elements inspector to confirm disabled assertion ancestor and button:disabled opacity .55"
+      ],
+      "observedRatios": [
+        {
+          "foreground": "#666666",
+          "background": "#ffffff",
+          "ratio": 5.74,
+          "elements": 24,
+          "assessment": "Meets 4.5:1 normal-text AA threshold; below 7:1 AAA"
+        },
+        {
+          "foreground": "#666666",
+          "background": "#f9f9f9",
+          "ratio": 5.45,
+          "elements": 20,
+          "assessment": "Meets 4.5:1 normal-text AA threshold; below 7:1 AAA"
+        },
+        {
+          "foreground": "#666666",
+          "background": "#f0f0f0",
+          "ratio": 5.03,
+          "elements": 1,
+          "assessment": "Meets 4.5:1 normal-text AA threshold; below 7:1 AAA"
+        },
+        {
+          "foreground": "#216744",
+          "background": "#edf7f0",
+          "ratio": 6.2,
+          "elements": 2,
+          "assessment": "Meets 4.5:1 normal-text AA threshold; below 7:1 AAA"
+        },
+        {
+          "foreground": "#6666668c",
+          "background": "#f0f0f0",
+          "ratio": 2.18,
+          "elements": 2,
+          "assessment": "Opacity affected pending disabled assertion badges"
+        },
+        {
+          "foreground": "#2020208c",
+          "background": "#ffffff",
+          "ratio": 3.72,
+          "elements": 3,
+          "assessment": "Opacity affected disabled assertion text"
+        },
+        {
+          "foreground": "#6666668c",
+          "background": "#ffffff",
+          "ratio": 2.3,
+          "elements": 2,
+          "assessment": "Opacity affected pending disabled assertion helper text; inspector confirmed disabled meter-finding ancestor"
+        }
+      ],
+      "notes": [
+        "CSS overview labels groups as contrast issues for AA or AAA, so its seven groups are not seven proven AA failures",
+        "Inactive controls are outside normal text contrast requirement, but their pending explanatory copy has a readability limitation worth improving",
+        "This capture is representative and does not prove every text pair, focus indicator, non-text control boundary or dark theme meets WCAG"
+      ],
+      "limits": [
+        "Dark theme capture not run",
+        "Full website and signed-in platform contrast audit not run",
+        "No blanket WCAG compliance claim"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "UI-NAV-001",
+      "severity": "moderate",
+      "status": "Resolved in focused DEV052 homepage recheck",
+      "title": "Expanded mobile navigation links are skipped by forward Tab",
+      "route": "/ at actual Chrome 200% zoom",
+      "reproduction": [
+        "Use keyboard to focus Open navigation",
+        "Press Space; label changes to Close navigation and links appear",
+        "Press Tab; focus moves directly to hero Open Platform",
+        "Reverse Tab reaches Close navigation, header Open Platform, theme, Sign in, Docs and other expanded links"
+      ],
+      "impact": "Navigation can be opened by keyboard, but its main links are behind the trigger in tab order and undiscoverable through the expected forward traversal. Links remain reachable in reverse order; no keyboard trap was observed.",
+      "recommendation": "Place trigger before expanded navigation in DOM/tab order, or move focus into expanded links on open with deliberate return to trigger on close. Retest forward/backward Tab and Escape behavior.",
+      "resolution": "Public bridge relocates nav immediately after trigger below800px and restores original desktop slot at desktop width; forward/reverse Tab and Escape verified against central site manifest 7ae4f8888c7ca22b728ddddc003216647406e4fd799f839501315a1b5f7ef7f8",
+      "remainingLimit": "Automatic focus transfer desktop-to-collapsed was not deterministic across isolated/current runs. No keyboard trap observed; further keyboard-navigation regression checks remain useful."
+    },
+    {
+      "id": "UI-PENDING-READABILITY",
+      "severity": "advisory",
+      "status": "Observed",
+      "title": "Pending disabled assertion descriptions inherit low opacity",
+      "route": "/demo",
+      "evidence": "Rendered helper text ratio 2.3:1; live Elements inspector confirmed .finding meter button disabled with inherited button:disabled opacity .55.",
+      "recommendation": "Keep pending descriptions readable independently from their disabled action styling. Do not count this sample alone as an AA failure for inactive controls."
+    }
+  ],
+  "notRun": [
+    "Signed-in operational pages, account access, forms and authenticated workspace data",
+    "DEV052 public routes other than homepage and broader post-fix UI/accessibility regression",
+    "Dark theme and exhaustive mobile screen-size checks",
+    "Screen readers, full WCAG conformance, all loading/error/empty states and release acceptance",
+    "Live charger, external provider, SMTP, OAuth, AI or hosted deployment activation"
+  ],
+  "cleanup": {
+    "serverStopped": true,
+    "ownedServerPid": 19302,
+    "ownedServerPort": 54147,
+    "browserZoomRestored": "100% native Chrome indicator observed",
+    "reducedMotionEmulationRestored": "No emulation native DevTools selector observed",
+    "temporaryDevToolsPanelsClosed": true,
+    "temporaryBrowserTabClosed": true
+  },
+  "scopeSafety": {
+    "apiBound": false,
+    "ownerAccountsOrCredentialsUsed": false,
+    "physicalOrExternalTargetsUsed": false,
+    "providerActivationPerformed": false,
+    "onlyOwnedTemporaryServerStopped": true,
+    "onlyOwnedBrowserTabClosed": true,
+    "privateApiOrPlatformRequestsInOwnedServerLog": false
+  },
+  "sourcePatchFollowup": {
+    "sourceFile": "apps/website/src/bridge.ts",
+    "sourceSha256": "e54dc7df8c54492c2cfe74b4749a02c5ec3c6b4569e577a3b081b3116345984c",
+    "scope": "Only public navigation block; no pages.py, CONSOLE_NAV, CSS, API, contracts or central generated assets changed by UI agent",
+    "change": "Mobile nav moves after disclosure trigger for natural forward/reverse tab order; a comment anchor restores its original desktop slot. Breakpoint changes close disclosure and keep focus on a visible control. Escape closes and returns focus to trigger.",
+    "candidateFixture": {
+      "scope": "Candidate bridge compiled into copied DEV051 site; not a central build or release qualification",
+      "bridgeSourceSha256": "e54dc7df8c54492c2cfe74b4749a02c5ec3c6b4569e577a3b081b3116345984c",
+      "candidateJavaScriptSha256": "965b77f4ba7d26d1acfb30f47230876207d6da149333fe09aad1459743a5c521",
+      "compileCommand": [
+        "node_modules/.bin/tsc",
+        "--target",
+        "ES2022",
+        "--module",
+        "ESNext",
+        "--moduleResolution",
+        "Bundler",
+        "--lib",
+        "ES2022,DOM,DOM.Iterable",
+        "--skipLibCheck",
+        "--strict",
+        "--rootDir",
+        ".",
+        "--outDir",
+        ".local/dev052-parallel/ui/navigation-fixture/assets",
+        "apps/website/src/bridge.ts"
+      ],
+      "frozenBaselineSiteManifestSha256": "87394ee5fba7b685b18262980788787067e39a577f521402fcf8e4ee63993bec",
+      "sourcePatch": ".local/dev052-parallel/ui/navigation-source.patch",
+      "sourceChangedLines": "Public navigation behavior block only",
+      "candidateKeyboardChecks": [
+        "Desktop natural Tab reaches Product after brand",
+        "Actual 200% Chrome zoom collapses header and moves focused desktop nav link to visible disclosure trigger",
+        "Space opens expanded navigation; Tab reaches Product",
+        "Shift+Tab from Product reaches Close navigation",
+        "Forward traversal reaches Docs and Sign in",
+        "Escape closes navigation and focuses Open navigation",
+        "Actual100% zoom while disclosure open restores desktop nav and focuses Product; hidden mobile trigger absent from AX tree"
+      ],
+      "candidateVerification": "Pass for listed actions in isolated copied DEV051 site with candidate bridge; current central build check pending",
+      "browserZoomAfterCandidate": "100% confirmed native Chrome indicator"
+    },
+    "centralBuildPostFixReview": {
+      "origin": "http://evlab-authorization-052.localhost:52424/",
+      "siteManifestSha256": "7ae4f8888c7ca22b728ddddc003216647406e4fd799f839501315a1b5f7ef7f8",
+      "bridgeJavaScriptSha256": "965b77f4ba7d26d1acfb30f47230876207d6da149333fe09aad1459743a5c521",
+      "bridgeSourceSha256": "e54dc7df8c54492c2cfe74b4749a02c5ec3c6b4569e577a3b081b3116345984c",
+      "homepageSha256": "6d60c471b069637bdc88167764a7747dfea9f8183de2ab563fa63975b25eb4f9",
+      "scope": "Public homepage only; root-owned preview; no private routes or API actions",
+      "reviewedAtUtc": "2026-12-25T23:54:05.964137+00:00",
+      "status": "Pass for UI-NAV-001 forward/reverse traversal and Escape; broader public UI review remains Partial",
+      "routesVisited": [
+        "/"
+      ],
+      "observations": [
+        "Desktop keyboard Tab after brand reaches Product; collapsed trigger absent in desktop AX tree",
+        "Native Chrome addressbar explicitly reported Zoom: 200%",
+        "Keyboard Space on Open navigation expands disclosure",
+        "Tab after Close navigation reaches Product",
+        "Shift+Tab from Product returns to Close navigation",
+        "Further forward Tabs reach Protocols, Docs and Sign in",
+        "Escape closes disclosure and returns keyboard focus to Open navigation",
+        "Screenshot shows expanded menu within page width and visible trigger focus ring",
+        "Actual Cmd0 from focused open trigger restores native Zoom: 100%, original desktop navigation slot and Product focus"
+      ],
+      "limitation": "Desktop Product to collapsed200% transition reported HTML focus in this central run; nextTab reached theme. Isolated candidate run had moved directly to trigger. Automatic focus transfer in this direction is therefore not claimed deterministic. Forward/reverse disclosure and Escape checks passed.",
+      "zoomAfterReview": "100% native Chrome indicator confirmed",
+      "ownedBrowserTabClosed": true,
+      "rootOwnedPreviewStopped": false,
+      "privateRoutesOrApiActionsPerformed": false,
+      "manifestSha256AfterReview": "7ae4f8888c7ca22b728ddddc003216647406e4fd799f839501315a1b5f7ef7f8",
+      "sourceEditsDuringReview": false
+    },
+    "acceptancePromotion": false,
+    "focusedFindingStatus": "UI-NAV-001 resolved for natural forward/reverse disclosure traversal and Escape on pinned current homepage; no broad acceptance promotion",
+    "cleanup": {
+      "candidateServerStopped": true,
+      "candidateServerPort": 63191,
+      "ownedBrowserTabClosed": true,
+      "zoomRestored": "100%",
+      "viewportEmulationUsed": false,
+      "preferenceEmulationActive": false,
+      "rootOwnedPreviewLeftRunning": true
+    }
+  }
+}

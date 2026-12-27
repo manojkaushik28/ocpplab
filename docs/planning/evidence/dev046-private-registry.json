@@ -1,0 +1,107 @@
+{
+  "format": "local-device201-private-registry-evidence@1",
+  "status": "IgnoredCandidateActualNodePostgres15Passed",
+  "canonicalPromotion": false,
+  "normalActivated": false,
+  "receiptSha256": "484b705702f706633e3c9aeaa733a72fefb1bd1145f00d71ce6f52f28b7a7af9",
+  "qualification": {
+    "format": "device201-private-registry-pg-qualification@1",
+    "status": "Passed finite ignored candidate scope",
+    "report": ".local/dev046-worker-lifecycle/pg/round-9a4ea7ea0da8/report.json",
+    "reportSha256": "fc1437c8c40ba55222b95886385754d338eee58d977f09db4a395e248cb7472a",
+    "observedCheckpointCount": 15,
+    "passedCheckpointCount": 15,
+    "orderedNamesExact": true,
+    "stderrBytes": 0,
+    "seconds": 33.756,
+    "bundleSha256": "dc8f257cd0d044d5bc6f7971d9a20ff1f0642ec643504940aed1d99797056958",
+    "metadataSha256": "5a1570e0b487c49421ff4fbb56c653258105bebaccb0573a9066670f2efedfbe",
+    "driverSha256": "1ca3aa25b18398750b94506ecf4758a05ea2d368a8347a559bc553d4051a2a1f",
+    "attestationSha256": "c8c796d8b4253693300fb97edc0cbc2d94da10688191c41474ba93d4dd7cc150",
+    "patchSha256": "33f5bd280fae2a0f8a5a1b9d6b42fc1c1ff497fbddb51591bb112b203f178165",
+    "inputCount": 475,
+    "sourcePinsUnchanged": true,
+    "canonicalProductModules": 158,
+    "bundledCandidateProductModules": 6,
+    "candidatePatchTargets": 8,
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "actualMigrations": 49,
+    "PostgreSQL": "18.6 (Homebrew)",
+    "actual": [
+      "Original assessed queue admission with real member/account SQL",
+      "Registry exact closed key derives original claimed fence/source",
+      "Concurrent same-key one original start with SQL single execution/identity/Boot",
+      "Three actual retained cases/current dispatcher distinct from plan author",
+      "Factory-owned actual close/independent whole result+historical reread",
+      "Actual payload share lock/absence cannot borrow Passed",
+      "Early/active ACKed unended/cancel completion derive Blocked with original cleanup",
+      "Actual missing-row sticky failure/capacity64"
+    ],
+    "controlled": [
+      "Original immutable plan authored via SQL",
+      "Common queue claim via SQL",
+      "Opaque identity registry",
+      "Prospective catalog",
+      "Route action and internal completion gates",
+      "Scoped export entitlement inserted via SQL"
+    ],
+    "positiveSourceCount": 197,
+    "positiveFrameCount": 16,
+    "positiveComparisonCount": 4,
+    "completionNegatives": [
+      {
+        "kind": "Early",
+        "code": null,
+        "commonState": "InfrastructureError",
+        "resultGate": "Blocked",
+        "actualCleanupRows": 1
+      },
+      {
+        "kind": "ActiveTransaction",
+        "code": null,
+        "commonState": "InfrastructureError",
+        "resultGate": "Blocked",
+        "actualCleanupRows": 1
+      },
+      {
+        "kind": "Cancellation",
+        "code": null,
+        "commonState": "Cancelled",
+        "resultGate": "Blocked",
+        "actualCleanupRows": 1
+      }
+    ],
+    "separateControlledImplementation": {
+      "count": 58,
+      "report": "outputs/report.json",
+      "reportSha256": "369e65337368a17f068f0a699ac805c258d058818b5aa6b54b7b7497921bfdf1"
+    },
+    "separatePureDriverPolicy": {
+      "count": 11,
+      "logSha256": "3e5e13e45c5679793abc28956a6df70007e21db734fe0b654ea32d652c337f49"
+    },
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "ownedPort": 59891,
+      "normalPortsExcluded": true,
+      "output": ".local/qualification/dev046-volume-68ad495fcad2"
+    },
+    "normalActivated": false,
+    "notRun": [
+      "Native registry workflow",
+      "Real OIDC/exact production device grant",
+      "Lease renewal/original5min automatic deadline worker loop",
+      "Queued never-executed SQL transition",
+      "Interrupted recovery SQL adapter",
+      "Public idle Finish/private idle proof",
+      "Terminal retirement proof",
+      "Creator loss blocked finalizer",
+      "Exploratory worker dispatch",
+      "All4control commands through registry",
+      "Shared retention sweeper integration"
+    ]
+  },
+  "limitations": "The actual registry test exercises the factory and current membership/account SQL with controlled plan creation, queue claim, opaque identity/catalog and internal gates. It does not implement or qualify the automatic worker lifetime, native registry, production IAM, idle proof or activation. Controlled counts are separate, not additive whole-release proof."
+}

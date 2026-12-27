@@ -1,0 +1,9 @@
+# Diagnostic reader qualification
+
+`python3 tests/device201_diagnostic_results_test.py` runs45 controlled cases against actual private reader/semantic/writer classes. SQL/owned/current authority interfaces are explicitly controlled. Actual selected validator artifacts are required; absence is Not run, with no substitute/download. Metadata and closed auth/private-alias gates are checked before executing the bundle.
+
+Reader tests prove Info/Ignored versus Blocking/Rejected classification and original metadata/private-body identity, context/fence/source/epoch/bytes/hash/ordinal checks. Info cannot repair missing capture, uncertain cleanup, unknown source kinds or expired current read lifetime. Actual SemanticDeviceResult tests retain uncertain cleanup and absent authorship; they do not manufacture a full authored Passed result. RetainedDeviceDiagnostics class coupling here uses controlled SQL/owned interfaces.
+
+Separate actual retained PostgreSQL9/eight-birth qualification establishes natural owned-socket diagnostic production through the actual same factory/private writer, actual membership/account SQL/ledger/cut/semantic/current reader/parser, and exact private purge/read lock witnesses. That separate report does not convert these45 cases into PG/IAM/native proof. Its registry/catalog/plan/cleanup adapter/claim source/faults are explicitly controlled. No public/API/catalog/migrator activation.
+
+Builders resolve exact private aliases first even when PROJECT=TOOLS (normal canonical invocation), then enforce all app/contracts inputs inside the declared project. Permanent test code imports only canonical-relative files; there is no ignored candidate source fallback. Optional project/tool environment variables support explicit isolated qualification copies; defaults are this actual checkout.

@@ -1,0 +1,76 @@
+{
+  "format": "local-device201-reconnect-reader-review@1",
+  "canonicalEdits": false,
+  "patch": {
+    "path": ".local/dev046-reconnect-reader/portable.patch",
+    "sha256": "7c21c2ef926c2d2915a9eeb7c09d4c3bff7de20b5ade7c8bed64ae6c23558f20",
+    "gitApplyCheck": "Passed",
+    "pins": {
+      "apps/api/device201/steps/reader.ts": {
+        "base": "da838f34588be18d06b2961e53e1c4e8cee37292a016613fc303a7fc159d3c9d",
+        "proposed": "b20d2fada928bc652fc6e7c3c5e44a5a8984ff660f8a6393fe7fb996b32b9e2f"
+      },
+      "tests/fixtures/device201_step_retained/reader-tests.ts": {
+        "base": "2beccf760fedd1e41443933d20123e4a07505d6566e8024948c1fff7d715b1a8",
+        "proposed": "1448891421274965493d5ce87bc1f0fc272ea155a42250865e5baa8b68d28e97"
+      },
+      "tests/device201_step_retained_test.py": {
+        "base": "84738b8972f4840191fd1df6abd6384e0d0246bdd31628e9072921fda6dde091",
+        "proposed": "6f67a5beff9fe8bce49934c286ea5e5094bdf80eb6c91eac05d64bd799a53119"
+      }
+    }
+  },
+  "actualCause": {
+    "path": ".local/dev046-offline-proof/checkpoint-pg7/qualification-pg-round1/OfflineReplay.stderr",
+    "phase": "Entering",
+    "beforeEpoch": 1,
+    "afterEpoch": 1,
+    "branchAttempts": 0,
+    "historicalOutcomes": [
+      "Prepared",
+      "Written",
+      "Acknowledged"
+    ],
+    "newReplayStarted": false
+  },
+  "semanticDelta": "Only actual successor wire epoch can create Reconnect coordinator membership. Sameepoch is historical read only and cannot claim append refs; skipped/backwards epochs refuse. All original evidence parsing and current successor append-return membership retained.",
+  "qualification": {
+    "before": {
+      "existingPassed": 12,
+      "newFailed": 4,
+      "milliseconds": 301.032792
+    },
+    "after": {
+      "passed": 16,
+      "failed": 0,
+      "milliseconds": 269.38325
+    },
+    "strictFixtureTypeScript": "Passed",
+    "regressions": {
+      "store21": {
+        "passed": true,
+        "logSha256": "122cf4d020e1ef53d88dd7c198f6839cc00d58cf520d2453d3bc8afa700c3c29"
+      },
+      "policy73": {
+        "passed": true,
+        "logSha256": "a5b010dd2dc4613ff7c5855439d0977f71a8e1a1dde532bd4e8be62105129862"
+      }
+    }
+  },
+  "notRun": [
+    "Actual successful full retained offline replay on this patched graph",
+    "Native/Perry",
+    "Real IAM",
+    "API/worker/normal activation"
+  ],
+  "candidateReportSha256": "e116044d6690fce1eed14c1b709f7bc8d5ea742047fde7698b8b02c19a32a3f0",
+  "rootPromotion": {
+    "canonical": true,
+    "readerCases": 16,
+    "storeCases": 21,
+    "ownedVolatileCases": 6,
+    "combinedWrapperSeconds": 8.184,
+    "productionTypeScript": "Passed",
+    "normalActivated": false
+  }
+}

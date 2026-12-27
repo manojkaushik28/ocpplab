@@ -1,0 +1,266 @@
+{
+  "task": "DEV-037",
+  "qualifiedAt": "2026-12-25T16:42:43.186963+00:00",
+  "sources": {
+    "apps/api/developer_authorization.ts": "23914a41b81a2d29e9f388a61a7bcea2c296c7eae92b24c5a915c242f2a7a77c",
+    "apps/api/credentials.ts": "83cf3e44a0ce366e095d0f970c1f3cca9b15aeee15849af789f6b4e77f6745b1",
+    "apps/api/main.ts": "916237a9363a93974c51c58632ea7c19c1397b8b862f042b0b33a17b092e190a",
+    "apps/api/operations.ts": "c5e154c01da859b7ecec739f869b0ba6ea568a6646e4a2fa88c47cc2e19897a0",
+    "apps/api/migrations/037_developer_authorizations.sql": "6394f910629dde2b0ca1b79a03ddc24e146d85f4d5662f383292c1624c7ffce4",
+    "apps/cli/main.ts": "a1ac17dc34fbec5c106c36390da3bb516d3f747559c5ddeeb3769162e2ff31b4",
+    "apps/cli/keyring.ts": "c69a130893e2c8c139d139b24c502137ec5982ba73dfa4156761b35d42a30f3d",
+    "apps/cli/developer_login.ts": "31463f04dbaa5e9136ddf7e58977f50a8e0f80b0c455af0195c12d9dc577b6b5",
+    "apps/cli/private_process.ts": "e898f3f57765d8377f8287aa439f25e2f7a91b8be06ba6ebb9020424473c9fa9",
+    "apps/console/developer_consent.ts": "e12d548f6d1a0a91812cb67534d10f0af0807fd25ad2558a169d4adde010d10a",
+    "apps/console/developers.ts": "c6c8a84e8ecaae06a579e834828763021c1da39b612f225d1254cf0108a10d9f",
+    "packages/contracts/console_workflow.ts": "28edea29dd2daf11d9a2cf81c6ddaf1ae21e1aa112c850a9711899f2ba32055d",
+    "scripts/pages.py": "2e3a7d761f6b20419c486806af8984c2aa42a133132081ad80f4cc23956b1e9f",
+    "scripts/dev.py": "410ae1aebf9e558d6f6affb5e6d9605ffe4fd22abeb2987ee79af8d7a5f09ddf",
+    "scripts/build.py": "baea4731eb8152c9e76b39c46365e4b7781731f34c8cf0a85458b40c56615902",
+    "scripts/website_content.py": "cb9971deb27d7961e9c215331e723b9edb93359e1b37994611cf35b3a6fbc069",
+    "scripts/owned_keychain.py": "e75c006a26b1abaa7fd0574b3efdec14c987940af7f33b059fd0345c2fd0d62c",
+    "scripts/qualify_developer_login.py": "4fc61f02478d13abc2dee33012536ada73b99c7fd5374922b0e5272118ff866b",
+    "tests/developer_authorization_test.py": "68917fd2416fde0088fc2d5c00a333e485e05dafb7c095aece7b5a2c0dc00f55",
+    "tests/cli_keyring_native.ts": "963e8c36f7b74fda6df3866878eeb8975b00c264e1bbb024854806c960bc96e2",
+    "tests/console_workflow_test.py": "10a74c8d72073fb2416665884bb9b723c37d156e146035a47eaadfe8968c378f",
+    "tests/native_api_test.py": "b263ebcc05d17c9e23a7e9cbf217456b712ee893edfdb10e04143fddd7b9cb55",
+    "tests/identity_lifecycle_test.py": "8f39bba05b5ddac39c854fa3147c6b24bd03dc97fdb1a58418feb6ff6c664c0a",
+    "tests/identity_integration.py": "09ccf3482fdd6d27b77b898372b6789ca4cbc3f6c63d1ef5cfc9abcb6da47e87"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "bc7361f85e3d30676b607c9b91c85b934824ad0c2c90896fd9f412919f8da90f"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "d457be2b216c4a22c4e708f37d168dc3bd53dd3bc7839f8d34913fac8e9ea8e4"
+    }
+  },
+  "siteManifestSha256": "fe68a0e2d3157fb75abcd251509b694409579d9d0ce54e4cd90861b7a8cd7913",
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "node_modules/.bin/tsc",
+        "--noEmit"
+      ],
+      "tests": null,
+      "log": ".local/dev037/qualification-types.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "unit",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 70,
+      "log": ".local/dev037/qualification-unit.log",
+      "logSha256": "d50b8e93f476bc39004c610ac03b1a08d98ead377b8bede5f1796171e0315dc1",
+      "exitCode": 0
+    },
+    {
+      "name": "developer-authorization",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/developer_authorization_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev037/qualification-developer-authorization.log",
+      "logSha256": "276969cf0e2e7f74adbee7458ede28f435b7f3de585b7804466f0b6f401f7980",
+      "exitCode": 0
+    },
+    {
+      "name": "native-keyring",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/qualify_native_keyring.py"
+      ],
+      "tests": null,
+      "log": ".local/dev037/qualification-native-keyring.log",
+      "logSha256": "3069d868bf940ffcf008244bafb56947e5562cf2b903b3452dd3797979ed90e8",
+      "exitCode": 0
+    },
+    {
+      "name": "native-private-pipes",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/qualify_cli_pipes.py",
+        "--no-build"
+      ],
+      "tests": null,
+      "log": ".local/dev037/qualification-native-private-pipes.log",
+      "logSha256": "85be08a8844f5315d408748b1b8db236adaaeb1de348d1165ec946ec306a8a58",
+      "exitCode": 0
+    },
+    {
+      "name": "native-api",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "native_api_test.py"
+      ],
+      "tests": 30,
+      "log": ".local/dev037/qualification-native-api.log",
+      "logSha256": "f4da97561033fab9cc3b72ebe2f819b06c6a0d422c8cb74cc291bcc621f3c167",
+      "exitCode": 0
+    },
+    {
+      "name": "authority",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/identity_lifecycle_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev037/qualification-authority.log",
+      "logSha256": "14cd910d66cc21e666623e0cb28cb576a012bd491d2120a688d36f0a54fe2d39",
+      "exitCode": 0
+    },
+    {
+      "name": "identity-clients",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/identity_integration.py"
+      ],
+      "tests": 8,
+      "log": ".local/dev037/qualification-identity-clients.log",
+      "logSha256": "f523b77b912e07332fbaa56ed980089d6696ea23b85ae4fbee519d297889a966",
+      "exitCode": 0
+    },
+    {
+      "name": "control",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/control_contracts_test.py"
+      ],
+      "tests": 5,
+      "log": ".local/dev037/qualification-control.log",
+      "logSha256": "4ca54e653916ef1e7e7a173d2b24dc3cb542b109029db5c84ec39848c647e862",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/catalog_discovery_test.py"
+      ],
+      "tests": 3,
+      "log": ".local/dev037/qualification-catalog.log",
+      "logSha256": "638767da8a7b09f492768cf2ff5bb34600f59b2a629999da2d0e02a93533b423",
+      "exitCode": 0
+    },
+    {
+      "name": "browser-workflow",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/console_workflow_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev037/qualification-browser-workflow.log",
+      "logSha256": "eda11066f137ec50d71af8f31b0a44e35f2cdb571e116617f7027b77617e9db8",
+      "exitCode": 0
+    },
+    {
+      "name": "publication",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/check.py"
+      ],
+      "tests": null,
+      "log": ".local/dev037/qualification-publication.log",
+      "logSha256": "ce3ef1c83e07aacf0c8877d37199b5d6ab49d8586c22029dec8f75d6bc64986c",
+      "exitCode": 0
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "log": ".local/dev037/qualification-docs.log",
+      "logSha256": "b70a4283d3826d8e32ea69c259191eb644bd8b124994ed30fe96f7091939cab4",
+      "exitCode": 0
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev037/qualification-viewer.log",
+      "logSha256": "ab4a6e548815e446b483b49c6be25042a62c1844a31d2941d5fa81e36f8f9966",
+      "exitCode": 0
+    }
+  ],
+  "totalTests": 165,
+  "nativeKeyringCases": 6,
+  "nativePrivatePipeCases": 6,
+  "coverage": [
+    "Actual local verified-account/MFA consent, S256/code/context proof, one-use concurrent exchange, denied/expired/restarted/logout/changed-role/export authority, no stored code/verifier/token, and bounded pending request cleanup.",
+    "Actual native CLI ephemeral callback, wrong-state denial, same-request code exchange, macOS encrypted storage, current-account status, CI-token precedence, empty-token refusal, explicit logout and callback timeout cleanup.",
+    "Actual storage failure revokes only the new connection; malformed OS entries do not become plaintext or fixture fallback; unrelated manual credentials remain active.",
+    "Six isolated native OS-store cases and six native private-pipe cases are separate from unittest totals. Test keychains are removed and default/search-list observations remain unchanged after cleanup.",
+    "Existing actual scoped grants/authority/native API, SDK/MCP, discovery/revision and browser-workflow regressions remain qualified."
+  ],
+  "limitations": [
+    "Local first-party native client only; remote third-party OAuth registration, hosted access and additional OS credential providers are not activated.",
+    "Browser review used a real fixture account/session prepared through backend OIDC/MFA. Explicit browser approval, interactive password/enrollment, locked owner-store prompts, full AT/zoom/motion and complete release acceptance remain open.",
+    "No owner login keychain, Google/GitHub/SMTP/model credentials, external target, package publication or cloud deployment was changed."
+  ]
+}

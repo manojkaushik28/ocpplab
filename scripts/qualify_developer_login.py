@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Qualify local native-client consent, scoped credentials and isolated OS storage."""
+from pathlib import Path
+from datetime import datetime,timezone
+import argparse,hashlib,json,subprocess,sys
+from build_artifacts import verify_native,verify_site
+from qualification_results import test_count
+ROOT=Path(__file__).resolve().parents[1]
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--no-native-build',action='store_true');args=p.parse_args()
+ if not args.no_native_build:
+  for command in [[sys.executable,'scripts/build_native.py'],[sys.executable,'scripts/build_native.py','--source','apps/cli/main.ts','--output','.local/native/lab']]:subprocess.run(command,cwd=ROOT,check=True)
+ subprocess.run([sys.executable,'scripts/build.py'],cwd=ROOT,check=True)
+ names=['apps/api/developer_authorization.ts','apps/api/credentials.ts','apps/api/main.ts','apps/api/operations.ts','apps/api/migrations/037_developer_authorizations.sql','apps/cli/main.ts','apps/cli/keyring.ts','apps/cli/developer_login.ts','apps/cli/private_process.ts','apps/console/developer_consent.ts','apps/console/developers.ts','packages/contracts/console_workflow.ts','scripts/pages.py','scripts/dev.py','scripts/build.py','scripts/website_content.py','scripts/owned_keychain.py','scripts/qualify_developer_login.py','tests/developer_authorization_test.py','tests/cli_keyring_native.ts','tests/console_workflow_test.py','tests/native_api_test.py','tests/identity_lifecycle_test.py','tests/identity_integration.py']
+ sources={name:sha(ROOT/name) for name in names};native={name:verify_native(ROOT/'.local/native'/name) for name in ('control-api','lab')};verify_site(ROOT/'dist');checks=[]
+ for name,command,minimum in [('types',['node_modules/.bin/tsc','--noEmit'],None),('unit',[sys.executable,'-m','unittest','discover','-s','tests','-p','test_*.py'],70),('developer-authorization',[sys.executable,'tests/developer_authorization_test.py'],12),('native-keyring',[sys.executable,'scripts/qualify_native_keyring.py'],None),('native-private-pipes',[sys.executable,'scripts/qualify_cli_pipes.py','--no-build'],None),('native-api',[sys.executable,'-m','unittest','discover','-s','tests','-p','native_api_test.py'],30),('authority',[sys.executable,'tests/identity_lifecycle_test.py'],13),('identity-clients',[sys.executable,'tests/identity_integration.py'],8),('control',[sys.executable,'tests/control_contracts_test.py'],5),('catalog',[sys.executable,'tests/catalog_discovery_test.py'],3),('browser-workflow',[sys.executable,'tests/console_workflow_test.py'],13),('publication',[sys.executable,'scripts/check.py'],None),('docs',['npm','run','docs:build'],None),('viewer',[sys.executable,'-m','unittest','discover','-s','docs/_viewer','-p','test_*.py'],11)]:
+  path=ROOT/'.local/dev037'/('qualification-'+name+'.log')
+  with path.open('w') as log:result=subprocess.run(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,timeout=240)
+  if result.returncode:raise RuntimeError('Failed '+str(path.relative_to(ROOT)))
+  checks.append({'name':name,'command':command,'tests':test_count(path.read_text(),minimum),'log':str(path.relative_to(ROOT)),'logSha256':sha(path),'exitCode':result.returncode});print(name+' passed',flush=True)
+ assert sources=={name:sha(ROOT/name) for name in names},'Qualification sources changed.'
+ report={'task':'DEV-037','qualifiedAt':datetime.now(timezone.utc).isoformat(),'sources':sources,'nativeBuilds':native,'siteManifestSha256':sha(ROOT/'dist/site-manifest.json'),'checks':checks,'totalTests':sum(c['tests'] or 0 for c in checks),'nativeKeyringCases':6,'nativePrivatePipeCases':6,'coverage':['Actual local verified-account/MFA consent, S256/code/context proof, one-use concurrent exchange, denied/expired/restarted/logout/changed-role/export authority, no stored code/verifier/token, and bounded pending request cleanup.','Actual native CLI ephemeral callback, wrong-state denial, same-request code exchange, macOS encrypted storage, current-account status, CI-token precedence, empty-token refusal, explicit logout and callback timeout cleanup.','Actual storage failure revokes only the new connection; malformed OS entries do not become plaintext or fixture fallback; unrelated manual credentials remain active.','Six isolated native OS-store cases and six native private-pipe cases are separate from unittest totals. Test keychains are removed and default/search-list observations remain unchanged after cleanup.','Existing actual scoped grants/authority/native API, SDK/MCP, discovery/revision and browser-workflow regressions remain qualified.'],'limitations':['Local first-party native client only; remote third-party OAuth registration, hosted access and additional OS credential providers are not activated.','Browser review used a real fixture account/session prepared through backend OIDC/MFA. Explicit browser approval, interactive password/enrollment, locked owner-store prompts, full AT/zoom/motion and complete release acceptance remain open.','No owner login keychain, Google/GitHub/SMTP/model credentials, external target, package publication or cloud deployment was changed.']}
+ (ROOT/'docs/planning/evidence/dev037-developer-login.json').write_text(json.dumps(report,indent=2)+'\n');print('Recorded DEV-037 local developer login checkpoint.',flush=True)
+if __name__=='__main__':
+ try:main()
+ except (RuntimeError,AssertionError,subprocess.SubprocessError) as error:print(str(error),file=sys.stderr);sys.exit(1)

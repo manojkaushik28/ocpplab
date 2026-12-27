@@ -1,0 +1,36 @@
+{
+  "format": "dev046-public-admission-contract@1",
+  "title": "Closed public initialization and queued-admission receipts",
+  "description": "Pure immutable response parsing distinguishes Queued/not-ready from actual startup; assessed and exploratory admission shapes remain separate. No routes, grants or runtime activated.",
+  "status": "CanonicalUnmountedPure48Passed",
+  "normalActivated": false,
+  "cases": 48,
+  "productionTypeScript": "Passed",
+  "dependencyClosure": [
+    "packages/contracts/ocpp201_device_admission.ts",
+    "tests/fixtures/ocpp201_device_admission_contract/tests.ts"
+  ],
+  "inputs": {
+    "packages/contracts/ocpp201_device_admission.ts": "24a6fbca074f4a950deb4163cf2c21a43cabf9b202b536a5f4d591f99d6e30c4",
+    "tests/fixtures/ocpp201_device_admission_contract/tests.ts": "d8ce121c9b48537cd416a9c262b245f73abf4a42d04a2c035fef473ada11e042",
+    "tests/ocpp201_device_admission_contract_test.py": "65725773950366be972e440edfee8ff71e5a0c541a94bf39c5749ed547278d7a"
+  },
+  "limitations": [
+    "Pure DTO shape/coherence tests only; parsing establishes no current-access, source, startup, protocol delivery or effect proof.",
+    "Actual server-admission coupling, HTTP202/Location/size bounds, current identity/grants, native and installed client integration NotRun.",
+    "Initial wrapper expected48 instead of actual45 cases; corrected the wrapper count. All45 original assertions passed without product changes."
+  ],
+  "priorCheckpoint": {
+    "cases": 45,
+    "passed": true,
+    "note": "Before three extra terminal-newline rejection regressions; original wrapper count correction is retained in limitations."
+  },
+  "actualAssessedCoupling": {
+    "report": ".local/dev046-cleanup-ownership-diagnostic/round-14e4205d73ca/report.json",
+    "reportSha256": "3bf78a27ce807698c67e4243b6352f7d4d35e804a6b0ec711cb98313ce9d3199",
+    "completedNamedCheckpoint": "ReadyOriginalHandoff",
+    "initializationParsed": true,
+    "assessedAdmissionParsed": true,
+    "scope": "Actual canonical initialization/admission PostgreSQL services before claim; catalog/opaque registry controlled; later diagnostic failed Pending. No HTTP/native/IAM/whole-run acceptance."
+  }
+}

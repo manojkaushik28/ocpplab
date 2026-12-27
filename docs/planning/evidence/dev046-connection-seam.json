@@ -1,0 +1,58 @@
+{
+  "format": "dev046-connection-seam@1",
+  "status": "Tracked inactive component; retained/native integration pending",
+  "scope": "Actual owned WebSocket runtime with explicit volatile authority/source/connection/effect/drain adapters. Existing oldfive namespace remains unchanged.",
+  "overlay": {
+    "strictFullAppTypeScript": "Passed",
+    "controlledCoreCases": 67,
+    "controlledSourceCases": 73,
+    "ownedWebsocketRuntimeCases": 31,
+    "ownedWebsocketConnectionCases": 21,
+    "groupsOverlapNotWholeProductTotal": true
+  },
+  "promotedCanonical": {
+    "strictTypeScript": "Passed",
+    "connectionPythonMethods": 1,
+    "ownedConnectionCases": 21,
+    "pythonDriverSeconds": 45.651
+  },
+  "sourceSha256": {
+    "apps/api/device201-source-qualification.ts": "64161e4859a40000b4b2a20ca143b16b98d0a6bd414ef479383e9280b36d6970",
+    "apps/api/device201/connection-types.ts": "9d278c7196eb605b33b16218c8c48f89c949d48a0ad393e699ff819f7e343881",
+    "apps/api/device201/reference-state.ts": "9c3782b96873e212e406745e37eb9276a1fceb7099a099561b5d2e9e1ab42e43",
+    "apps/api/device201/runtime-connection-types.ts": "f732ac8d4927067d63278748d206eecbf5b6408f8b566e741a3eca7a582a7c9a",
+    "apps/api/device201/runtime-ports.ts": "446f9e1f23fa149008e443352581fadd6c48cbd09b3488d48509d58a94b95f54",
+    "apps/api/device201/runtime.ts": "7cbc4cedb8d502e3ef51057ef53962353fca8b7eb4815b3956bff0417415a973",
+    "apps/api/device201/source/policy.ts": "4d740259cafad8a08fd379af62afffda3b68217028e4f3884662a515e10f09f0",
+    "apps/api/device201/source/store.ts": "69fa7426e04c781b191b66dbeee51f3fc33acdc36b1b440c047763efe58954c8",
+    "apps/api/device201/station.ts": "4b43d618020c1a743f0e238fcd6a996748014e54e9e82445fcff3e3067286735",
+    "apps/api/device201/transactions.ts": "669eba654ba800cbbb5fb08f7f85f98628c3db73aa7224d1c642f57f2ae0f653",
+    "tests/device201_connection_test.py": "6cf4b5f8c567cbe7f8d61c2263edc7e12050c643193894571add23d0baa4fac4",
+    "tests/device201_runtime_test.py": "4b61c3ccc6e921e3d7836854cd4a3315e7e887746e5149e11d99bcee4ff45cba",
+    "tests/fixtures/device201/fixture.ts": "9e1d1d059565114522b6dde594073be2a0dba9fcc4dd704bcbe89e8dcee825a6",
+    "tests/fixtures/device201_connection/tests.ts": "5016d75f5cedeb37a7fc40a4b0dd3515f5723f7d21c5056c49bd470bd6d5fb7d",
+    "tests/fixtures/device201_runtime/fixture.ts": "6ba1845f61ceacad00f377b0416fd2b6f559a353f3aa0dd17e62d7108c198d08",
+    "tests/fixtures/device201_runtime/tests.ts": "ff349de8a2d689b77c5c5ee210223ecb43c46c9ca7b1620ba825863fb24a0dfd",
+    "tests/fixtures/device201_source/fixture.ts": "4cbe806399b4fa98e73a4ad5603c639e4301ce05816a7b13e631574e8e6013ba",
+    "tests/fixtures/device201_source/tests.ts": "1c1dcc4841f17a5f50e666a8df699c86aff695fe5e36725858c15448cdf53fab"
+  },
+  "patchSha256": "81a0e1e522661af95bcd501b44e4214036c3db6f31f592edcbdd83d1c392a1c4",
+  "observed": [
+    "Same actor/model/transaction/private helper/clock across ordinary reconnect",
+    "No ordinary reconnect Boot or runtime StartupMode application",
+    "Original event/effect owner plus reconnect-step owner on fresh-RPC replay",
+    "Active Unplug exact EVDeparted/EVDisconnected event and actual status",
+    "Scheduled original epoch1 Reset after reconnect2 can reset3 only with current attached proof",
+    "Original model before-reset state tied to actual request/written reply"
+  ],
+  "normalApplicationChanged": false,
+  "newApiOrCatalogActive": false,
+  "notRun": [
+    "Native/Perry and retained PostgreSQL connection/effect/drain composition",
+    "Current real identity/exact-grant and shared worker qualification",
+    "Full B04 OfflineThreshold-aware behavior; no setting/value invented",
+    "Whole terminal inventory/restart/API/client/console qualification",
+    "Physical or external targets"
+  ],
+  "historical": "Earlier Node26 and runner-selection setup failures executed zero product checks. Source/nativeSQL15 evidence is its earlier pinned graph; new proof branch is not qualified by those binaries."
+}

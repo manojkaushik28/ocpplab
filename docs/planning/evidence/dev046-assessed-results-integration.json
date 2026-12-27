@@ -1,0 +1,507 @@
+{
+  "format": "local-device201-assessed-results-integration@1",
+  "status": "CanonicalInactiveScopedPostgres11PassedWithFinalObserver",
+  "canonicalPromotion": true,
+  "normalActivated": false,
+  "componentChecks": {
+    "cases": 274,
+    "seconds": 6.721,
+    "strictTypeScript": "Passed",
+    "classification": "Controlled/pure components plus12selected-validator owned Node WebSocket cases with volatile persistence",
+    "actorRegressionCases": 84,
+    "actorRegressionScope": "Earlier same bound-current base before removing one adjacent duplicate synchronous case-current call; separate graph",
+    "rootReadExportCases": 42,
+    "rootReadExportScope": "Controlled SQL and private-reader fixture; not whole retained-source proof",
+    "canonicalGroups": 21,
+    "canonicalSeconds": 6.799,
+    "rootReadExportSeconds": 0.281,
+    "rootObserverCases": 25,
+    "rootObserverSeconds": 0.564,
+    "rootPlanAccessCases": 19,
+    "rootPlanAccessSeconds": 0.275,
+    "canonicalStrictTypeScript": "Passed"
+  },
+  "firstActualPostgres": {
+    "format": "dev046-assessed-retained-pg-phase@1",
+    "passed": false,
+    "stage": "OriginalNamedCase:authorize",
+    "actualMigrations": 49,
+    "normalActivated": false,
+    "scope": "Actual Node/PostgreSQL/retained adapters/owned loopback with controlled original plan SQL/queue claim/opaque registry/catalog",
+    "notRun": [
+      "Native Perry",
+      "Real OIDC",
+      "Physical/external charger",
+      "Queued no-execution result"
+    ],
+    "postgresqlVersion": "18.6 (Homebrew)",
+    "observed": {
+      "format": "device201-assessed-retained-pg@1",
+      "ok": false,
+      "stage": "OriginalNamedCase:authorize",
+      "code": "STORAGE_UNAVAILABLE",
+      "cases": [
+        {
+          "name": "OriginalPlanBeforeActualAssessedAdmission",
+          "passed": true
+        },
+        {
+          "name": "ActualRetainedInitialReady",
+          "passed": true
+        },
+        {
+          "name": "OriginalNamedCase:plug",
+          "passed": true
+        }
+      ],
+      "sqlFailures": [
+        {
+          "code": "STORAGE_UNAVAILABLE",
+          "constraint": null,
+          "routine": null
+        }
+      ],
+      "sourceCount": 0,
+      "normalActivated": false
+    },
+    "fixturePgPort": 62086,
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "ownedPort": 62086,
+      "normalPortsExcluded": true,
+      "output": ".local/qualification/dev046-volume-8dc56a8f13b4"
+    },
+    "seconds": 8.794,
+    "protectedFileCount": 164,
+    "protectedUnchanged": true,
+    "sourcePinsUnchanged": true,
+    "attestationSha256": "7bbb1af18202d9c4ca4d4134b7078a430a42cdcef5ae0b010979e2e9196094df"
+  },
+  "firstActualPostgresReportSha256": "691696bf3dc639f867396dca8879333fd197c432dc9076a96f259163d66440d5",
+  "diagnosis": {
+    "component": "case-order.ts",
+    "cause": "Predecessor reader required checkpoint@1 while the actual writer and reviewed schema retain checkpoint@2. Controlled predecessor fixture also used the stale version.",
+    "correction": "Require only checkpoint@2, use a full valid current predecessor fixture and explicitly reject old version. Add actual same-client private payload SHARE lock and exact body/hash check.",
+    "state": "Corrected and scoped actual11 passed; preserved first failure and subsequent rounds remain above."
+  },
+  "notRun": [
+    "Mismatch/rejection/NotReached/transaction/reconnect/deferred Reset scenarios",
+    "Native assessed result",
+    "Real OIDC/API/worker/installed clients/console activation",
+    "Final integrated fresh install",
+    "Whole DEV-046 acceptance",
+    "Result finalization after original Session creator authority loss"
+  ],
+  "productPatchSha256": "ca1530d12a3a7b8ebc125535bedda9cd89c541cc1bd1025491f2b0a7b4127706",
+  "separateObserverPatchSha256": "5338bc96fcf439622cc71862fd9afb02529b4a87e42302200e28eb64e1fd9980",
+  "stagedActualPostgresQualification": {
+    "format": "dev046-assessed-retained-pg-phase@1",
+    "passed": true,
+    "stage": "Complete",
+    "actualMigrations": 49,
+    "normalActivated": false,
+    "scope": "Actual Node/PostgreSQL/retained adapters/owned loopback with controlled original plan SQL/queue claim/opaque registry/catalog",
+    "notRun": [
+      "Native Perry",
+      "Real OIDC",
+      "Physical/external charger",
+      "Queued no-execution result"
+    ],
+    "postgresqlVersion": "18.6 (Homebrew)",
+    "observed": {
+      "format": "device201-assessed-retained-pg@1",
+      "ok": true,
+      "cases": [
+        {
+          "name": "OriginalPlanBeforeActualAssessedAdmission",
+          "passed": true
+        },
+        {
+          "name": "ActualRetainedInitialReady",
+          "passed": true
+        },
+        {
+          "name": "OriginalNamedCase:plug",
+          "passed": true
+        },
+        {
+          "name": "OriginalNamedCase:authorize",
+          "passed": true
+        },
+        {
+          "name": "OriginalNamedCase:get",
+          "passed": true
+        },
+        {
+          "name": "ActualCleanupAndDerivedAtomicFinalization",
+          "passed": true
+        },
+        {
+          "name": "IndependentFinishedWholeSourceReevaluation",
+          "passed": true
+        },
+        {
+          "name": "ExactReaderAndExportAuditOnActualSameSource",
+          "passed": true
+        },
+        {
+          "name": "ActualPayloadShareLockBlocksConcurrentPurge",
+          "passed": true
+        },
+        {
+          "name": "MissingOriginalResultBodyCannotBorrowRecordedPassed",
+          "passed": true
+        },
+        {
+          "name": "CurrentSevenDayExpiryDeniesBeforePrivateProof",
+          "passed": true
+        }
+      ],
+      "caseCount": 11,
+      "actual": {
+        "PostgreSQL": true,
+        "retainedAdapters": true,
+        "ownedSockets": true,
+        "selectedValidator": true,
+        "wholeAssessedResult": true,
+        "independentReevaluation": true
+      },
+      "controlled": {
+        "originalPlanSQL": true,
+        "queueClaimSQL": true,
+        "opaqueRegistry": true,
+        "catalog": true,
+        "scopedExportGrantSQL": true
+      },
+      "sourceCount": 197,
+      "frames": 16,
+      "comparisons": 4,
+      "missingBodyProof": {
+        "code": "RESULT_ORIGINAL_OUTPUT_LEDGER_MISMATCH",
+        "absentBeforeRollback": true,
+        "reconstructionClientWrites": 0,
+        "restoredByRollback": true
+      },
+      "normalActivated": false,
+      "notRun": [
+        "Native Perry",
+        "Real OIDC",
+        "Physical/external station",
+        "Concurrent source-fault/expiry before locking",
+        "Never-executed queued cancellation",
+        "Session creator logout/revocation at result seal"
+      ]
+    },
+    "fixturePgPort": 54425,
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "ownedPort": 54425,
+      "normalPortsExcluded": true,
+      "output": ".local/qualification/dev046-volume-5634f75d8959"
+    },
+    "seconds": 12.957,
+    "protectedFileCount": 164,
+    "protectedUnchanged": true,
+    "sourcePinsUnchanged": true,
+    "attestationSha256": "81457883cd667d276f3838e1c8b32a4902157148f3905b9dcf948a50dd1b9b7a"
+  },
+  "stagedActualPostgresReportSha256": "2bfc915403d2ebd434ba70ac3e195b04aedcf6397e01a985ac33c0b1873ca3c8",
+  "qualificationDelta": "The final-identity observer delta is now qualified on the current159-product-module Node/PostgreSQL graph. Native and real IAM/API/worker/client/console branches remain open.",
+  "preservedRounds": [
+    {
+      "path": ".local/dev046-device-results/pg/round-e9f969c39453/report.json",
+      "passed": 3,
+      "failure": "Stale predecessor@1 reader versus actual checkpoint@2; fixed with current-only version and explicit private payload SHARE lock."
+    },
+    {
+      "path": ".local/dev046-device-results/pg/round-fec1111afa13/report.json",
+      "passed": 5,
+      "failure": "Raw PostgreSQL Date ledger could not be canonicalized; fixed with exact to_jsonb(v) locked row, no timestamp coercion."
+    },
+    {
+      "path": ".local/dev046-device-results/pg/round-5fac4318d641/report.json",
+      "passed": 9,
+      "failure": "Fixture expected later missing-body error; earlier unchanged output-ledger guard correctly denied. Exact earlier error/no reconstruction/rollback restoration now verified."
+    }
+  ],
+  "readFixtureImportBoundary": {
+    "correctedExactEdges": 3,
+    "realAuthModuleBundled": false,
+    "closedImportCases": 42,
+    "seconds": 0.09897,
+    "history": "Earlier controlled reader test bundles included the real authentication module through generic run_store imports. The explicit test registry now covers those exact edges and the builder refuses real auth.ts before invocation. No secret content was emitted; earlier runs are not evidence of a closed import boundary."
+  },
+  "currentCanonicalPostgresQualification": {
+    "format": "dev046-assessed-retained-pg-current-canonical@1",
+    "passed": true,
+    "stage": "Complete",
+    "actualMigrations": 49,
+    "normalActivated": false,
+    "scope": "Actual Node/PostgreSQL/retained adapters/owned loopback with controlled original plan SQL/queue claim/opaque registry/catalog",
+    "notRun": [
+      "Native Perry",
+      "Real OIDC",
+      "Physical/external charger",
+      "Queued no-execution result"
+    ],
+    "postgresqlVersion": "18.6 (Homebrew)",
+    "observed": {
+      "format": "device201-assessed-retained-pg@1",
+      "ok": true,
+      "cases": [
+        {
+          "name": "OriginalPlanBeforeActualAssessedAdmission",
+          "passed": true
+        },
+        {
+          "name": "ActualRetainedInitialReady",
+          "passed": true
+        },
+        {
+          "name": "OriginalNamedCase:plug",
+          "passed": true
+        },
+        {
+          "name": "OriginalNamedCase:authorize",
+          "passed": true
+        },
+        {
+          "name": "OriginalNamedCase:get",
+          "passed": true
+        },
+        {
+          "name": "ActualCleanupAndDerivedAtomicFinalization",
+          "passed": true
+        },
+        {
+          "name": "IndependentFinishedWholeSourceReevaluation",
+          "passed": true
+        },
+        {
+          "name": "ExactReaderAndExportAuditOnActualSameSource",
+          "passed": true
+        },
+        {
+          "name": "ActualPayloadShareLockBlocksConcurrentPurge",
+          "passed": true
+        },
+        {
+          "name": "MissingOriginalResultBodyCannotBorrowRecordedPassed",
+          "passed": true
+        },
+        {
+          "name": "CurrentSevenDayExpiryDeniesBeforePrivateProof",
+          "passed": true
+        }
+      ],
+      "caseCount": 11,
+      "actual": {
+        "PostgreSQL": true,
+        "retainedAdapters": true,
+        "ownedSockets": true,
+        "selectedValidator": true,
+        "wholeAssessedResult": true,
+        "independentReevaluation": true
+      },
+      "controlled": {
+        "originalPlanSQL": true,
+        "queueClaimSQL": true,
+        "opaqueRegistry": true,
+        "catalog": true,
+        "scopedExportGrantSQL": true
+      },
+      "sourceCount": 197,
+      "frames": 16,
+      "comparisons": 4,
+      "missingBodyProof": {
+        "code": "RESULT_ORIGINAL_OUTPUT_LEDGER_MISMATCH",
+        "absentBeforeRollback": true,
+        "reconstructionClientWrites": 0,
+        "restoredByRollback": true
+      },
+      "normalActivated": false,
+      "notRun": [
+        "Native Perry",
+        "Real OIDC",
+        "Physical/external station",
+        "Concurrent source-fault/expiry before locking",
+        "Never-executed queued cancellation",
+        "Session creator logout/revocation at result seal"
+      ]
+    },
+    "fixturePgPort": 57706,
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "ownedPort": 57706,
+      "normalPortsExcluded": true,
+      "output": ".local/qualification/dev046-volume-933d71a88b47"
+    },
+    "seconds": 14.129,
+    "protectedFileCount": 164,
+    "protectedUnchanged": true,
+    "sourcePinsUnchanged": true,
+    "attestationSha256": "597ae21fd2485bafc0579f6a81984342d08b906883aee7673858229c0d9ec762",
+    "currentCanonicalVerifiedModules": 159,
+    "observerDeltaModules": [
+      "apps/api/device201/identity-owned.ts",
+      "apps/api/device201/runtime-bound-current.ts"
+    ]
+  },
+  "currentCanonicalPostgresReportSha256": "5ca711af44c67353f3d45c32cf3e017d188e74fd3541b806aaebfd58fb06c72a",
+  "currentCanonicalProductModules": 159,
+  "currentCanonicalAttestedInputs": 395,
+  "nativeAttempt": {
+    "binarySha256": "71941cf3ddb1968945ad7a2d8d7d8c2fe6dac091f2d77f1cef406c92495a0f2a",
+    "status": "FailedAtDerivedResultAssertion",
+    "passedCheckpoints": 5,
+    "seconds": 17.642,
+    "stage": "DerivedAtomicResultSeal",
+    "code": "ASSESSED_RESULT_DID_NOT_PASS",
+    "getSemanticOrTransportSuccess": "NotInferredFromCheckpoint",
+    "receiptGateCommonStateCountReasons": "Captured in separate nativePostSealDiagnostic; original attempt unchanged.",
+    "protectedFiles": 164,
+    "preparedSourcePins": 847,
+    "unchanged": true,
+    "ownedPostgresStoppedAndDataRemoved": true,
+    "startupAliasFailure": "Earlier copied package.json changed compiler root; preserved failedfixture. Newownednamespace omitted unnecessary package.json and keptRoot tooling/pins; no global tool change."
+  },
+  "nativePostSealDiagnostic": {
+    "reportSha256": "fc5d47b092555750aca3a45ce3fb23bc184f0d71b30537c10e856bb24d95ca20",
+    "binarySha256": "735339a64e3dc443648176d6a70100d091fe7ca4c4fc8eabb1a3fac42c652780",
+    "status": "FailedOriginalAssertionDiagnosticCollected",
+    "seconds": 18.227,
+    "passedCheckpoints": 5,
+    "diagnostic": {
+      "format": "dev046-assessed-final-diagnostic@1",
+      "phase": "AfterSealReturn",
+      "acceptanceProof": false,
+      "receipt": {
+        "gate": "Blocked",
+        "commonState": "InfrastructureError",
+        "comparisonCount": 4
+      },
+      "actualGetOutcomes": [
+        {
+          "transport": "TimedOut",
+          "response": "Unavailable",
+          "effect": "Pending"
+        }
+      ],
+      "diagnosticRead": "Collected",
+      "storedResult": {
+        "gate": "Blocked",
+        "comparisonCount": 4,
+        "authored": "Bound",
+        "source": "Complete",
+        "comparisons": "Unconfirmed",
+        "cleanup": "Complete",
+        "termination": "Completed",
+        "reasons": [
+          "RESULT_UNRESOLVED_DIAGNOSTIC",
+          "RESULT_COMPARISON_UNPROVEN"
+        ]
+      },
+      "storedChecks": [
+        {
+          "ordinal": 1,
+          "status": "Matched",
+          "reason": null,
+          "expected": "Applied",
+          "actual": "Applied"
+        },
+        {
+          "ordinal": 2,
+          "status": "Matched",
+          "reason": null,
+          "expected": "Applied",
+          "actual": "Applied"
+        },
+        {
+          "ordinal": 3,
+          "status": "Unconfirmed",
+          "reason": "RESULT_CONTROL_RESPONSE_UNAVAILABLE",
+          "expected": "PerItem",
+          "actual": {
+            "state": "Unavailable"
+          }
+        },
+        {
+          "ordinal": 4,
+          "status": "Unconfirmed",
+          "reason": "RESULT_SETTING_RESPONSE_UNAVAILABLE",
+          "expected": {
+            "status": "Accepted",
+            "value": "25"
+          },
+          "actual": {
+            "state": "Unavailable"
+          }
+        }
+      ],
+      "extraChecks": false,
+      "getJournal": [
+        {
+          "kind": "ControlCore",
+          "count": 1,
+          "code": null,
+          "written": null,
+          "wireReported": null
+        },
+        {
+          "kind": "ControlUncertain",
+          "count": 1,
+          "code": "TIMEOUT",
+          "written": true,
+          "wireReported": true
+        },
+        {
+          "kind": "ControlWritten",
+          "count": 1,
+          "code": null,
+          "written": null,
+          "wireReported": null
+        }
+      ],
+      "getProtocolStages": [
+        {
+          "role": "CSMS",
+          "direction": "Inbound",
+          "stage": "Received",
+          "type": 3,
+          "count": 1
+        },
+        {
+          "role": "CSMS",
+          "direction": "Outbound",
+          "stage": "Written",
+          "type": 2,
+          "count": 1
+        },
+        {
+          "role": "Station",
+          "direction": "Inbound",
+          "stage": "Received",
+          "type": 2,
+          "count": 1
+        },
+        {
+          "role": "Station",
+          "direction": "Outbound",
+          "stage": "Written",
+          "type": 3,
+          "count": 1
+        }
+      ]
+    },
+    "diagnosticIsAcceptanceProof": false,
+    "sourceCountZeroIsInitializedNotMeasured": true,
+    "protectedFiles": 164,
+    "sourcePins": 847,
+    "unchanged": true,
+    "ownedPostgresStoppedAndDataRemoved": true,
+    "conclusion": "The actual Get timed out. The original writer derived Blocked/InfrastructureError and unconfirmed comparisons despite retained request/response frame-stage observations. No result-writer relaxation is justified; original3s control timing remains blocking."
+  }
+}

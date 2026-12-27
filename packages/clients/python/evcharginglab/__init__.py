@@ -1,0 +1,97 @@
+"""EV Charging Lab local SDK: explicit scoped credentials; no automatic mutation retries."""
+import json
+import time
+from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
+from urllib.error import HTTPError
+from urllib.parse import urlencode, urlsplit
+import re
+from .operations import OPERATIONS
+
+class LabError(Exception):
+    def __init__(self, code, message, status=0, field_errors=None, request_id='', retryable=False):
+        super().__init__(message)
+        self.code,self.status,self.field_errors,self.request_id,self.retryable=code,status,field_errors or {},request_id,retryable
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs):
+        raise LabError('REDIRECT_DENIED','API redirects are not followed with credentials.')
+
+class Resource:
+    def __init__(self,client,name):self.client,self.name=client,name
+    def list(self,**query):return self.client.call(self.name+'.list',query=query)
+    def get(self,id):return self.client.call(self.name+'.get',id=id)
+    def create(self,body,*,idempotency_key):return self.client.call(self.name+'.create',body=body,idempotency_key=idempotency_key)
+    def wait(self,id,*,timeout_seconds=120):return self.client.wait_run(id,timeout_seconds=timeout_seconds)
+    def cancel(self,id):return self.client.call(self.name+'.cancel',id=id,body={})
+    def frames(self,id):return self.client.call(self.name+'.frames',id=id)
+    def report(self,id,*,format='json'):return self.client.call(self.name+'.report',id=id,query={'format':format})
+
+class Client:
+    def __init__(self,*,base_url,token,workspace_id,environment_id,request_timeout=10):
+        url=urlsplit(base_url)
+        if url.username or url.password or url.query or url.fragment or (url.scheme!='https' and not(url.scheme=='http' and url.hostname in ('localhost','127.0.0.1','::1'))):raise LabError('CLIENT_CONFIG','Use HTTPS or a loopback development API URL.')
+        if not all(re.fullmatch(r'[A-Za-z0-9_.-]{1,64}',v or '') for v in (workspace_id,environment_id)):raise LabError('CLIENT_CONFIG','Explicit workspace/environment IDs are required.')
+        self.base_url,self.token,self.workspace_id,self.environment_id=base_url.rstrip('/'),token,workspace_id,environment_id
+        self.origin=f'{url.scheme}://{url.netloc}';self.request_timeout=request_timeout
+        self.opener=build_opener(ProxyHandler({}),NoRedirect())
+        self.stations=Resource(self,'stations');self.suites=Resource(self,'suites');self.runs=Resource(self,'runs')
+    def call(self,operation_id,*,id=None,body=None,query=None,idempotency_key=None,headers=None):
+        op=next((o for o in OPERATIONS if o['id']==operation_id),None)
+        if not op:raise LabError('UNKNOWN_OPERATION','Operation is absent from the released catalog.')
+        if '{id}' in op['path'] and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}',id or ''):raise LabError('VALIDATION_FAILED','A valid resource ID is required.')
+        if op.get('idempotency') and not re.fullmatch(r'[A-Za-z0-9_.:-]{1,128}',idempotency_key or ''):raise LabError('VALIDATION_FAILED','Use the original logical request idempotency key.')
+        if bool(op.get('body')) != (body is not None):raise LabError('VALIDATION_FAILED','Body does not match this operation contract.')
+        extra={}
+        if headers is not None and (not op.get('headers') or not isinstance(headers,dict)):raise LabError('VALIDATION_FAILED','Headers must match the declared operation contract.')
+        for name,value in (headers or {}).items():
+            if name!='If-Match' or name not in op.get('headers',{}).get('properties',{}) or not isinstance(value,str) or not re.fullmatch(r'"[1-9][0-9]{0,9}"',value) or int(value[1:-1])>2147483646:raise LabError('VALIDATION_FAILED','Use only a declared quoted If-Match revision.')
+            extra[name]=value
+        if any(name not in extra for name in op.get('headers',{}).get('required',[])):raise LabError('VALIDATION_FAILED','Required operation headers are missing.')
+        version201=op['path']=='ocpp201' or op['path'].startswith('ocpp201/')
+        query={k:('true' if v else 'false') if isinstance(v,bool) else v for k,v in dict(query or {}).items()}
+        if any(key not in op.get('query',[]) for key in query):raise LabError('VALIDATION_FAILED','Unknown query parameter.')
+        path=op['path'].replace('{id}',id or '')
+        url=self.base_url+f'/v1/workspaces/{self.workspace_id}/environments/{self.environment_id}'+('/'+path if path else '')+('?' + urlencode(query) if query else '')
+        token=self.token() if callable(self.token) else self.token
+        if not isinstance(token,str) or not token or '\r' in token or '\n' in token:raise LabError('CLIENT_CONFIG','An explicit credential is required.')
+        headers={'Authorization':'Bearer '+token,'Accept':'application/json','Origin':self.origin}
+        raw=None
+        if body is not None:
+            raw=json.dumps(body).encode();headers['Content-Type']='application/json'
+            if len(raw)>(65536 if version201 else 16384):raise LabError('VALIDATION_FAILED','Request exceeds this operation byte limit.')
+        if idempotency_key:headers['Idempotency-Key']=idempotency_key
+        headers.update(extra)
+        try:response=self.opener.open(Request(url,data=raw,headers=headers,method=op['method']),timeout=self.request_timeout)
+        except HTTPError as error:response=error
+        with response:
+            limit=16777216 if version201 else 5242880
+            text=response.read(limit+1)
+            if len(text)>limit:raise LabError('RESULT_TOO_LARGE','Narrow the requested evidence.')
+            try:value=json.loads(text)
+            except (ValueError,UnicodeError):
+                if response.status<400 and operation_id=='runs.report' and query.get('format')=='junit':return text.decode()
+                raise LabError('INVALID_RESPONSE','Unreadable API response.',response.status)
+            if response.status>=400:
+                e=value.get('error',{});raise LabError(e.get('code','API_ERROR'),e.get('message','Request rejected.'),response.status,e.get('fieldErrors'),e.get('requestId',''),e.get('retryable',False))
+            return value
+    def pages(self,operation_id,**query):
+        op=next((o for o in OPERATIONS if o['id']==operation_id),None)
+        if not op or not op.get('paginated'):raise LabError('VALIDATION_FAILED','Operation is not paginated.')
+        seen=set();query=dict(query)
+        while True:
+            page=self.call(operation_id,query=query);yield page
+            cursor=page.get('nextCursor')
+            if not cursor:return
+            if cursor in seen:raise LabError('CURSOR_LOOP','Server repeated a cursor.')
+            seen.add(cursor);query['cursor']=cursor
+    def wait_run(self,id,*,timeout_seconds=120):
+        if not isinstance(timeout_seconds,(float,int)) or timeout_seconds<=0 or timeout_seconds>3600:raise LabError('VALIDATION_FAILED','Use a bounded positive wait timeout.')
+        deadline=time.monotonic()+timeout_seconds
+        while time.monotonic()<deadline:
+            run=self.runs.get(id)
+            if run['state'] not in ('Queued','Running'):return run
+            time.sleep(min(.25,max(0,deadline-time.monotonic())))
+        raise LabError('WATCH_TIMEOUT','Client wait expired; the server run was not cancelled.')
+
+def require_complete_pass(run):
+    if run.get('state')!='Passed' or run.get('gate')!='Passed' or run.get('cleanup') not in ('Complete','NotNeeded') or run.get('evidenceState')!='Available' or not run.get('checks') or any(not c.get('passed') or not c.get('frameSequence') for c in run['checks']):raise LabError('RUN_GATE_BLOCKED','Run did not satisfy execution, evidence and cleanup gates.')

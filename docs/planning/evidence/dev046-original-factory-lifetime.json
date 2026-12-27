@@ -1,0 +1,235 @@
+{
+  "format": "dev046-original-factory-lifetime@1",
+  "title": "Bind worker shutdown to the original retained factory",
+  "description": "Ignored candidate consumes one atomic process handle and constructs the actual factory directly. A private registered lifetime capability seals startup synchronously on stop and closes the same actor.",
+  "status": "IgnoredCandidateControlled21AndPostgres7Passed",
+  "normalActivated": false,
+  "canonicalPromotion": false,
+  "reportSha256": "d317341f94556b8d32f58a412c9e1957539da55ce04f38e02a45c152b3f4def5",
+  "controlledReport": {
+    "format": "device201-original-factory-step1-controlled@1",
+    "passed": true,
+    "seconds": 3.11,
+    "phases": [
+      {
+        "name": "prepare",
+        "exitCode": 0,
+        "stderrBytes": 0
+      },
+      {
+        "name": "strict-ts",
+        "exitCode": 0,
+        "stderrBytes": 0
+      },
+      {
+        "name": "bundle",
+        "exitCode": 0,
+        "stderrBytes": 0
+      },
+      {
+        "name": "controlled-tests",
+        "exitCode": 0,
+        "stderrBytes": 0
+      }
+    ],
+    "counts": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "classification": "Controlled SQL/timers and actual factory construction/selected validator; no PG/live-actor/current-IAM proof",
+    "sourcePins": "9b1c2979dd1713a87c99a6c920490a8309d66b615476a805d2244bc087894919",
+    "limitations": [
+      "Late committed first execution remains Uncertain unless independently proved",
+      "Full cleanup ownership unavailable",
+      "No public Finish, recovery, result sealing or activation",
+      "No PostgreSQL, native or owned-socket test run"
+    ]
+  },
+  "reviewCorrection": "An initial 20/21 run exposed a microtask gap before startup sealing; the candidate now invokes its private stop synchronously. The failed run remains preserved.",
+  "notRun": [
+    "Native Perry and real OIDC/device grants",
+    "Full original cleanup ownership handoff",
+    "Spontaneous post-Ready actor failure",
+    "Long Pending and original duration wall soak",
+    "First-cause projection correction",
+    "Public Finish/finalization/recovery/activation"
+  ],
+  "actualPostgresReportSha256": "d05e50a957ab2b0783359262851a3c979abcbb725b4058d80244a44efe426e3c",
+  "actualPostgres": {
+    "format": "device201-factory-step1-pg-v2@1",
+    "passed": true,
+    "stage": "Complete",
+    "normalActivated": false,
+    "scope": "Actual factory/Node/PG/owned sockets; controlled catalog/opaque registry/plan/ack faults",
+    "postgresqlVersion": "18.6 (Homebrew)",
+    "migrations": 49,
+    "fsync": "on",
+    "synchronousCommit": "on",
+    "processGroup": {
+      "started": true,
+      "mainExited": true,
+      "gone": true,
+      "termSent": false,
+      "killSent": false
+    },
+    "stderrBytes": 0,
+    "observed": {
+      "format": "device201-factory-step1-pg@1",
+      "ok": true,
+      "caseCount": 7,
+      "cases": [
+        {
+          "name": "OriginalAtomicHandleFactory",
+          "passed": true,
+          "witnesses": {
+            "claimCommitted": true,
+            "factoryConstructed": true,
+            "secondFactoryDenied": true,
+            "exactOriginalBinding": true,
+            "executionRows": 0,
+            "wireRows": 0
+          }
+        },
+        {
+          "name": "StopBeforeLaunch",
+          "passed": true,
+          "witnesses": {
+            "startupSealed": true,
+            "bootstrapQueries": 0,
+            "executionRows": 0,
+            "identityRows": 0,
+            "wireRows": 0,
+            "frameRows": 0,
+            "runtimeCleanupRows": 0,
+            "noComplete": true
+          }
+        },
+        {
+          "name": "CurrentAuthorityBootstrapDenied",
+          "passed": true,
+          "witnesses": {
+            "actualCurrentMemberRevoked": true,
+            "authorityQueryObserved": true,
+            "currentAuthorityDenied": true,
+            "startupError": "CURRENT_RUN_SOURCE_UNAVAILABLE",
+            "executionRows": 0,
+            "identityRows": 0,
+            "wireRows": 0,
+            "frameRows": 0,
+            "uncertain": true
+          }
+        },
+        {
+          "name": "ActualReadyOriginalClose",
+          "passed": true,
+          "witnesses": {
+            "executionRows": 1,
+            "actualReadySources": true,
+            "retainedFrameCount": 8,
+            "peerEpochs": 1,
+            "exactStartupTuples": true,
+            "commandRows": 0,
+            "stepRows": 0,
+            "noDeviceCommands": true,
+            "actualOriginalCloseReceipt": true,
+            "originalDrainFinish": true,
+            "bothPeersClosed": true,
+            "capturesDrained": true,
+            "sameOriginalFence": true,
+            "originalOnlineReleased": true,
+            "leaseLiveAtClosure": true,
+            "fullCleanupHandoff": false,
+            "resultRows": 0
+          }
+        },
+        {
+          "name": "FirstExecutionCommitHoldStopRace",
+          "passed": true,
+          "witnesses": {
+            "forwardedFirstExecutionCommits": 1,
+            "executionVisibleWhileAckHeld": true,
+            "stoppedBeforeAckReleased": true,
+            "startupError": "RUNTIME_DISPOSED",
+            "executionRows": 1,
+            "sameOriginalFence": true,
+            "identityRows": 0,
+            "wireRows": 0,
+            "frameRows": 0,
+            "runtimeCleanupRows": 0,
+            "resultRows": 0,
+            "uncertain": true,
+            "retryCount": 0
+          }
+        },
+        {
+          "name": "FirstExecutionCommitAcknowledgementLoss",
+          "passed": true,
+          "witnesses": {
+            "forwardedFirstExecutionCommits": 1,
+            "ackLossAfterActualCommit": true,
+            "startupError": "COMMIT_UNCONFIRMED",
+            "executionRows": 1,
+            "sameOriginalFence": true,
+            "identityRows": 0,
+            "wireRows": 0,
+            "frameRows": 0,
+            "runtimeCleanupRows": 0,
+            "resultRows": 0,
+            "uncertain": true,
+            "retryCount": 0
+          }
+        },
+        {
+          "name": "AtomicClaimCommitAcknowledgementLoss",
+          "passed": true,
+          "witnesses": {
+            "forwardedClaimCommits": 1,
+            "ackLossAfterActualCommit": true,
+            "claimError": "WORKER_LEASE_COMMIT_UNCONFIRMED",
+            "runningOriginalVisible": true,
+            "handleReturned": false,
+            "factoryCreated": false,
+            "executionRows": 0,
+            "identityRows": 0,
+            "wireRows": 0,
+            "frameRows": 0,
+            "resultRows": 0,
+            "retryCount": 0,
+            "freshStoreAdoptionDenied": true
+          }
+        }
+      ],
+      "stage": "Complete"
+    },
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "ownedPort": 53994,
+      "normalPortsExcluded": true,
+      "ownedOutput": ".local/qualification/dev046-volume-1889d9dac171"
+    },
+    "seconds": 7.471,
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "sourceAndArtifactsUnchanged": true,
+    "notRun": [
+      "Native Perry",
+      "Real OIDC/device grants",
+      "Full cleanup-only ownership",
+      "Spontaneous post-Ready actor failure",
+      "Long Pending/wall soak",
+      "Public Finish/finalization/recovery/activation"
+    ]
+  },
+  "rootIndependentVerification": {
+    "sevenWitnessContractsValid": true,
+    "runtimeInputsUnchanged": 739,
+    "preparedInputsUnchanged": 375,
+    "ownedPgdataAbsent": true,
+    "ownedPortNotAcceptingConnection": true,
+    "servicesStartedByVerification": false
+  }
+}

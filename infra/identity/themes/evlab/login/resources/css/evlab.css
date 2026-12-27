@@ -1,0 +1,15 @@
+/* Shared EV Charging Lab identity: system typography, green actions, clear focus. */
+:root{--pf-v5-global--FontFamily--sans-serif:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--pf-v5-global--primary-color--100:#16784b;--pf-v5-global--primary-color--200:#115f3b;--pf-v5-global--active-color--100:#16784b;--pf-v5-global--link--Color:#16784b;--pf-v5-global--link--Color--hover:#115f3b}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f7fa;color:#192333}
+.pf-v5-c-login{--pf-v5-c-login__main--BackgroundColor:#fff}
+.pf-v5-c-login__main{border:1px solid #e0e5ed;border-radius:12px;box-shadow:0 8px 32px #19233306}
+.pf-v5-c-button.pf-m-primary{--pf-v5-c-button--m-primary--BackgroundColor:#16784b;--pf-v5-c-button--m-primary--hover--BackgroundColor:#115f3b;--pf-v5-c-button--m-primary--focus--BackgroundColor:#115f3b}
+a{color:#16784b}a:hover{color:#115f3b}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #16784b;outline-offset:3px}
+.kc-logo-text{background-image:url('../img/logo.svg')!important;background-size:contain!important;width:260px!important;height:48px!important;margin:auto}
+.kc-logo-text span{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html.login-pf body#keycloak-bg{background:#f6f7fa!important}
+.pf-v5-c-login{background:none!important;--pf-v5-c-login__main--BorderTopColor:#16784b}
+.pf-v5-c-login__main{border-top:3px solid #16784b!important}
+#kc-header-wrapper{color:#192333!important;letter-spacing:.02em;font-weight:700}
+.pf-v5-c-form-control:focus-within{border-bottom-color:#16784b!important}

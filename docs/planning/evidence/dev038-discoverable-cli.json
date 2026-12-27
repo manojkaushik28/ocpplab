@@ -1,0 +1,215 @@
+{
+  "task": "DEV-038",
+  "qualifiedAt": "2026-12-25T16:51:15.223665+00:00",
+  "host": {
+    "os": "Darwin",
+    "architecture": "arm64"
+  },
+  "sources": {
+    "apps/cli/call.ts": "1152ae74b2fddbf10283fc18628f17aec2f3f06031adeb8acf2024004dedd0c9",
+    "apps/cli/developer_login.ts": "702671ba9ce641be01b3302c12bcc027fda78c5f7247099e80d19aecdedd66c6",
+    "apps/cli/input.ts": "464e1bf184d1eb0b8b3527d7c35144c23fde826a6e4aef32d956ed08377c7692",
+    "apps/cli/keyring.ts": "c69a130893e2c8c139d139b24c502137ec5982ba73dfa4156761b35d42a30f3d",
+    "apps/cli/main.ts": "f0a0dea7a986fee56c8e2fd9747316afb81c459cf64216b8ef00d58ab9763f11",
+    "apps/cli/output.ts": "94f1f31306cef58121f0edba1bcc8958a773ea66b6661d648fdb34913cd0a388",
+    "apps/cli/private_process.ts": "e898f3f57765d8377f8287aa439f25e2f7a91b8be06ba6ebb9020424473c9fa9",
+    "apps/cli/skills.ts": "2b2607979f77abda6f1faba5b4ccc7f33735598351356e7fe3830e8e458e59e2",
+    "packages/contracts/catalog.ts": "fe8d31b61ed28613840b7eff7ffb911c0e8f719f736afa02abf1c8c4917d297b",
+    "packages/contracts/local.ts": "f645bdf4740ceb8526af04b6cb15568ec3fcd761d041477a67a27f1fe660a762",
+    "packages/contracts/runs.ts": "78998a6164ee7197f82bec8088a899182560f32cfd9806624ab0f8e95904b357",
+    "packages/contracts/results.ts": "01b2b214cd200978145bd53a115a011469726807a3d94bd218f281d6a1b81960",
+    "packages/contracts/operation_schemas.ts": "df801bfee12717462df69c1ab39f8ce458a21043c0d72a9a6b3c5d1a23206498",
+    "tests/cli_contract_test.py": "e5dd5b8dfe1b6bf314917177ed183a82c044e21abe26b815161a0aa76f7dfe0a",
+    "scripts/qualify_discoverable_cli.py": "51cd0824377da8efe039485f609306f3e9265e5154d8fc901dcfc1968605c1a7",
+    "scripts/website_content.py": "5e8c3f8e8057dbcd576a0797cd4841977e9c5487aa94ac80cadb6258052ff718"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "bc7361f85e3d30676b607c9b91c85b934824ad0c2c90896fd9f412919f8da90f"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "b06482d19c48c4075704bf315f0b998b6db6ea51cffbcc34f049852c2a9ac509"
+    }
+  },
+  "siteManifestSha256": "616fb23b78793fca06e8c57daa225090699cdb08b830f52aedfb5219768b98a2",
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "node_modules/.bin/tsc",
+        "--noEmit"
+      ],
+      "tests": null,
+      "log": ".local/dev038/qualification-types.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "unit",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 70,
+      "log": ".local/dev038/qualification-unit.log",
+      "logSha256": "a1a3f6ebcec0bfa759998e1bede3af85f72707fd8c11a70a923dbd435a833cbd",
+      "exitCode": 0
+    },
+    {
+      "name": "native-cli",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/cli_contract_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev038/qualification-native-cli.log",
+      "logSha256": "3fa6b09af06ac63ba606dea2075ee0db854560c7b15771433edfce21ad434106",
+      "exitCode": 0
+    },
+    {
+      "name": "developer-login",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/developer_authorization_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev038/qualification-developer-login.log",
+      "logSha256": "6f4fff10adb3d5a84b218efe327cb74e07ce1129ccec7af088ff0ae7e131d93c",
+      "exitCode": 0
+    },
+    {
+      "name": "native-api",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "native_api_test.py"
+      ],
+      "tests": 30,
+      "log": ".local/dev038/qualification-native-api.log",
+      "logSha256": "293ec9b8f95f00f490029d6f46a4352e35f44a944be5daf635510304b2afb1e3",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/catalog_discovery_test.py"
+      ],
+      "tests": 3,
+      "log": ".local/dev038/qualification-catalog.log",
+      "logSha256": "d8c44ee175f6177d0d0306081c82f1a5bb547641ae28684b60326fcddff5fb49",
+      "exitCode": 0
+    },
+    {
+      "name": "client-generation",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/generate_clients.py",
+        "--check"
+      ],
+      "tests": null,
+      "log": ".local/dev038/qualification-client-generation.log",
+      "logSha256": "c96e2db8abda66bc92966e8e27fc2036e9e5344728588a9306c340f6c6c069cc",
+      "exitCode": 0
+    },
+    {
+      "name": "publication",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/check.py"
+      ],
+      "tests": null,
+      "log": ".local/dev038/qualification-publication.log",
+      "logSha256": "ce3ef1c83e07aacf0c8877d37199b5d6ab49d8586c22029dec8f75d6bc64986c",
+      "exitCode": 0
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "log": ".local/dev038/qualification-docs.log",
+      "logSha256": "885aa735e7ff92e10d92db8c3cc1c08e48a60923205aa4c61e8c5d91a15c6bb7",
+      "exitCode": 0
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev038/qualification-viewer.log",
+      "logSha256": "76254faada352eec725c31b1d1e74b56add9045b969976e166a9b3505975f7d5",
+      "exitCode": 0
+    }
+  ],
+  "totalTests": 138,
+  "coverage": [
+    "Exact JSON catalog and human/command help require no credentials; unsupported/duplicate discovery flags fail.",
+    "Actual native bounded UTF-8 stdin/file, five-second EOF timeout, symlink/FIFO/device/oversize refusal and generic input validation precede keyring/authentication dispatch. Original keys survive alias/file/stdin replay and conflict safely.",
+    "Human/JSON scoped reads and actual passing, failed, missing-capture and queued-timeout runs preserve 0/1/2 exits. A timeout leaves the run queued; cancel remains explicit. JUnit stays XML.",
+    "Human summary tables/qualification preserve result distinctions and neutralize terminal control characters; known credential patterns/fields are redacted. Explicit CI/default JSON/keyring/native login regressions remain exercised."
+  ],
+  "limitations": [
+    "Only this local macOS architecture is offered for source-built native use; Linux/Windows/installers/signing/download and named client compatibility remain unqualified under D12.",
+    "Full every-operation/every-client DX matrix, whole release and accessibility acceptance remain open.",
+    "No owner keychain, external provider credentials, physical target, model activation, package publication or deployment was changed."
+  ]
+}

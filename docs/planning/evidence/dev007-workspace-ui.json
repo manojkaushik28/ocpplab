@@ -1,0 +1,30 @@
+{
+  "task": "DEV-007",
+  "reviewedAt": "2026-12-24T09:43:35.811806+00:00",
+  "scope": "Isolated disposable UI fixture with explicit test Administrator; real application and identity data unchanged",
+  "sources": {
+    "apps/console/workspaces.ts": "21cfce81c344fd53d973f761c2e9606e87caccdd52b5f5ab81d6dbc4e1a898b6",
+    "apps/console/client.ts": "de5037cddfa6c93a9529e4d4298f99d95a04e7ee74c470520df6b5708e131832",
+    "packages/ui/tokens.css": "6b1b09b5f90dee2e442cfce144996d28b98a610fdac1ee9685f80e5a5e78d712"
+  },
+  "passed": [
+    "Whitespace-only name rejected server-side; aria-invalid=true and focus returned to the named field.",
+    "Keyboard Enter creates a project and focuses the environment name; new project is selected automatically.",
+    "Keyboard Enter creates an environment; success status and Open environment link are shown and focused.",
+    "Rename shows the new name and success status.",
+    "Archive retains records and reports success; archiving the parent then restoring the child is denied with a focused alert and re-enabled control.",
+    "Restoring the parent and then its environment succeeds with focus on the status region.",
+    "All input controls had associated labels; table column and row headers are explicit.",
+    "At 1280 and 390 CSS-pixel widths the document width equals the viewport; mobile create fields are 316px wide.",
+    "Shared controls have a 3px focus-visible outline; shared reduced-motion CSS disables animation and transitions."
+  ],
+  "notRun": [
+    "Actual 200-percent browser zoom: in-app shortcuts did not change zoom; native Chrome accessibility automation timed out and the driver stopped responding. No passing zoom result is inferred from viewport testing."
+  ],
+  "cleanup": [
+    "Temporary viewport override reset before the driver failure.",
+    "Owned UI API/preview/PostgreSQL processes stopped; data/logs retained in the qualification directory.",
+    "In-app control recovered after reset and the temporary review tab was closed."
+  ],
+  "acceptance": "UI checkpoint only. DEV-007 remains Partial until the explicit zoom check is completed; full release acceptance unchanged."
+}

@@ -1,0 +1,63 @@
+{
+  "format": "local-device201-retained-initial-integration@1",
+  "status": "PassedScopedControlledAdmissionRegistry",
+  "seconds": 11.269,
+  "observed": {
+    "format": "local-device201-retained-initial-pg@1",
+    "ok": true,
+    "stage": "ReadyAndOwnedClose",
+    "actual": {
+      "PostgreSQL": true,
+      "ownedStationCsmsSockets": true,
+      "selectedValidator": true,
+      "retainedAdapters": true
+    },
+    "controlled": {
+      "admissionSQL": true,
+      "currentIdentityRegistry": true,
+      "commonCleanupIntentSQL": true
+    },
+    "frames": 8,
+    "wires": 2,
+    "classification": "RetainedPort",
+    "databaseScopes": 63,
+    "commonDeadlineFractionMicroseconds": 123,
+    "deadlineDenials": [
+      "23505",
+      "23514",
+      "23514"
+    ],
+    "normalActivated": false,
+    "notRun": [
+      "Real IAM",
+      "Manual Steps and device controls",
+      "Common terminal bridge and result gate",
+      "Native integrated runtime"
+    ]
+  },
+  "schemaPins": {
+    "apps/api/device201/source/schema.proposal.sql": "a4d5dcf0933bc387173f37a08791a8997eba1a9e079c294966e8ecdbe3ec02a6",
+    "apps/api/device201/authority/schema.proposal.sql": "1597d91005a11d0ae38c0b30e9737e9c73856a565b6059be4fa535d305725589",
+    "apps/api/device201/effects/schema.proposal.sql": "ec8254d2074607a350596e842bc66cbc82ba3585ed4f3d4fc142a597aa264038",
+    "apps/api/device201/provenance.schema.proposal.sql": "c4dd2edf2db5d66eb72d097c1e6c51da9a15fe7c3a9f987afef6093667e6389b",
+    "apps/api/device201/connection/schema.proposal.sql": "55fd8c9a1fddffc3eef9fa3f7d78301699da9eef93adadbacd7489fbd3615bc1",
+    "apps/api/device201/steps/schema.proposal.sql": "4199b3c11568ca390814e01605ee3b332e109b052985ca60d1a3e60ca4f8898d"
+  },
+  "sourceFiles": 125,
+  "sourceInventorySha256": "a37856a637d8023024cbd56daa649d693ac69d471cfb7141b355b2680bb68b64",
+  "normalProtectedUnchanged": true,
+  "protectedFiles": 164,
+  "normalActivated": false,
+  "cleanup": {
+    "stopped": true,
+    "dataRemoved": true,
+    "port": 61700
+  },
+  "rootWrapperSeconds": 11.666,
+  "strictFixtureTypeScript": "Passed",
+  "historicalFailures": {
+    "initialClose": "Original effects SQL required exact microsecond common deadline while source body used canonical milliseconds; three failed qualification attempts retained in ignored output. No failed test was counted as passing.",
+    "fix": "Require exact conservative date_trunc(milliseconds, original common deadline); preserve common deadline and reject +/-1ms alternatives."
+  },
+  "sourceReportSha256": "83574ac0303aecfd3d2e2972a1c315f08d5d24e0547910a2bf181529bfb506ae"
+}

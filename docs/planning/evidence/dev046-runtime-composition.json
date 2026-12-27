@@ -1,0 +1,33 @@
+{
+  "format": "dev046-runtime-composition@1",
+  "status": "Portable inactive component qualified with volatile adapters",
+  "classification": "VolatileFixture",
+  "checks": {
+    "actualOwnedWebsocketCases": 30,
+    "failed": 0,
+    "skipped": 0,
+    "pythonDriverMethods": 1,
+    "pythonDriverSeconds": 16.466,
+    "strictTypeScript": "Passed"
+  },
+  "scope": "Actual owned local WebSocket and selected private validator; source, authority, effect and drain adapters are explicit volatile fixtures. Not retained SQL/current IAM qualification.",
+  "sourceSha256": {
+    "apps/api/device201/runtime-ports.ts": "47926c17b36e9fe9399ee5eb778075d69267a31a799a62bc698f75125ddf7311",
+    "apps/api/device201/runtime-primitives.ts": "dd56a7a49e5f4a135a93443f4ef95f2a0264a63dbda49a0fc07a5f980aaee021",
+    "apps/api/device201/runtime.ts": "427b6a76695d2ea518e5f7a8d7d64ab6fe0860abb1d0f48784be1df07d74c1be",
+    "tests/fixtures/device201_runtime/fixture.ts": "08fea976d836231d060c0149d1802aab36ace28bad84750ea8512d90019c6a8e",
+    "tests/fixtures/device201_runtime/tests.ts": "6ea3d2a5e5d5a654dacbed2fed9e014b0df114133d2169859e6af730d38e1ff1",
+    "tests/device201_runtime_test.py": "8bf229276829ad30e869d27971bdf2749540cb51b28b0abe5cfc44bb85b4d93c"
+  },
+  "normalApplicationChanged": false,
+  "newApiOrCatalogActive": false,
+  "historicalGroups": "16/26/28/30 and failed original phases overlap and remain separately recorded; no cumulative total.",
+  "notRun": [
+    "Native full runtime composition",
+    "Retained PostgreSQL authority/effect/cleanup composition",
+    "State-preserving connection seam canonical promotion",
+    "Shared queue/current real credentials/terminal inventory",
+    "API/client/console activation",
+    "Physical/external devices"
+  ]
+}

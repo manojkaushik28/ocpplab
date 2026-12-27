@@ -1,0 +1,14 @@
+{
+  "task": "DEV-047",
+  "status": "Focused browser review in progress",
+  "observations": [
+    "Actual native first page showed 25 of 32 configurations; keyboard Next showed seven on page 2 and focused the status.",
+    "Editing an unapplied identity filter disabled both paging actions and identified the displayed rows as belonging to the prior query.",
+    "Applying FLEET-01 returned exactly one row; station-detail navigation and Return to inventory query restored that filter.",
+    "All sources retained the real simulated row, marked Physical and Proxy NotImplemented with unknown counts and showed Partial completeness."
+  ],
+  "limitations": [
+    "Owned browser fault-controller form did not complete; server fixture diagnosis pending. No browser outage/recovery claim yet.",
+    "Complete accessibility, actual zoom, motion and all role/state checks remain open."
+  ]
+}

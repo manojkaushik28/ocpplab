@@ -1,0 +1,120 @@
+{
+  "format": "evlab-workflow-editor-finite-ui@1",
+  "recordedAt": "2026-12-26T11:54:22.638511+00:00",
+  "task": "DEV-042",
+  "status": "Partial; finite UI-only cases observed, no new defect/source fix",
+  "scope": "Bounded rendered production editor/tab-draft behavior in a minimal static host. Not integrated real-account/API/client/immutable-revision/execution/SCN36/AC36/release acceptance.",
+  "sources": {
+    "apps/console/suite_builder.ts": "d457c5c5394126abf3fca1054a9475b49edc71fe981b62d3d9205ec4995150c1",
+    "apps/console/workflow_draft.ts": "36bbf633048c8b22bb1edf429ac6bcd0cb3bc61672b4e953ee451cf92237db12",
+    "packages/contracts/workflow.ts": "14dae536fff1e97c11f0ea58766845691aff1265440ee945aaf59492f7d1f1d0",
+    "apps/console/runs.ts": "03a7193f263be3511d37665f0eea8fc47d5fcb40305743897402b43438936a72",
+    "dist/assets/site.css": "c69bb500f94d778890d7fdda79fccf74dec5fe38289b7c183cb4d07a46c2fa34",
+    "dist/assets/tokens.css": "0a9c21887926c0aacad4155bec4f966262d8a8ed646433fb0110fdedf09e5b4b"
+  },
+  "normalArtifactContext": {
+    "dist/site-manifest.json": "4ec23c4dea8540a634da3ba123774de4383d25b03194457bdd126e1d098f5cd2",
+    ".local/native/control-api": "8b6c4d96c7b123956f21c45a04232a587c6787a25a44454bc3d2213fcffedbc0",
+    ".local/native/lab": "251bad15440d54bd73c50e157f45ccbbe277da8b2d696f1f12a0a1b047824f15"
+  },
+  "fixture": {
+    "origin": "http://127.0.0.1:61522",
+    "manifestSha256": "ff746d3661cce056a1c099070173552bbda7506022bce014a9d8a58c23e482c7",
+    "assets": {
+      "denied.html": "6194a1493df9e43efaa55c3d1d0e36eff2555c37c038725ef5e63a32604dbf36",
+      "editor.js": "a6a61aa825212973781a2b9fbb2e4ae2cf199f9fb12877d543f3153f085e3ecc",
+      "index.html": "4792500e4f37b16822775bc7ee2cfbe148fed2d1a7531de86b543387468a1ff0",
+      "site.css": "c69bb500f94d778890d7fdda79fccf74dec5fe38289b7c183cb4d07a46c2fa34",
+      "tokens.css": "0a9c21887926c0aacad4155bec4f966262d8a8ed646433fb0110fdedf09e5b4b"
+    },
+    "host": "Explicit minimal form identifiers from runs.ts, actual builderMarkup/referenceMarkup/bindSuiteBuilder/bindWorkflowDraft/graph contracts. Local helper malformed/repair controls and local check are identified as fixture-only.",
+    "networkBoundary": "Static directory only; CSP connect-src none/form-action none. No API mock success or native service.",
+    "opaqueStorageDenial": "Dedicated sandbox iframe with allow-scripts only; no owner browser policy or security setting changed. UI unavailable response observed; no raw DOMException value exposed or quota-recovery claim."
+  },
+  "checksBeforeBrowser": {
+    "targetedStrictTS": "Passed suite_builder.ts/workflow_draft.ts",
+    "testOnlyEsbuild": "Passed isolated static fixture; no product/site/native build"
+  },
+  "observations": [
+    {
+      "id": "production-modules-clear-fixture",
+      "result": "Observed",
+      "detail": "Actual production builder/draft/contracts bundled in explicit isolated UI-only host, with copied qualified tokens/CSS; no API-backed validation, save, identity, run or persistence claim. Own origin and opaque sandbox only."
+    },
+    {
+      "id": "keyboard-reference-safety",
+      "result": "Observed",
+      "detail": "Natural Tab sequence reached Remove step2 heartbeat. Return retained seven nodes and announced referenced actions cannot be removed. Next assertion Up remained blocked before source; valid assertion Down moved stable node_3 to position4 and announced preserved references."
+    },
+    {
+      "id": "json-last-valid-view",
+      "result": "Observed",
+      "detail": "Explicit fixture malformed-text control dispatched input to real editor. Product reported line2/column11, retained reordered last-valid graph and disabled structured/reference fields. Fixture local graph-reader action rejected invalid draft; not a server validator."
+    },
+    {
+      "id": "invalid-tab-restore",
+      "result": "Observed",
+      "detail": "Invalid raw text saved in own tab. Actual browser reload offered explicit Restore; no automatic replacement occurred. Restore focused Workflow JSON, retained original invalid text and parser error. Explicit fixture repair re-enabled graph and tab autosave."
+    },
+    {
+      "id": "discard-focus",
+      "result": "Observed",
+      "detail": "Production Discard stored draft removed only this own scoped entry, retained current text and focused explicit removal status. This supplements the historical browser gap for discard focus."
+    },
+    {
+      "id": "opaque-storage-denial",
+      "result": "Observed",
+      "detail": "An own iframe with allow-scripts but no allow-same-origin provided opaque-origin denied storage without changing browser security settings. Product showed stored-draft unavailable. Edited name and matching JSON remained in memory; subsequent save reported storage unavailable. Explicit Retry retained message and button focus, without claiming save success."
+    },
+    {
+      "id": "named-code-region",
+      "result": "Observed",
+      "detail": "Natural Tab/ShiftTab reached named Step3 typed assertion code region; structured controls expose per-step action names and visible keyboard focus."
+    },
+    {
+      "id": "actual200",
+      "result": "Observed",
+      "detail": "Native Chrome Zoom200% control verified. Selected node controls and assertion/code region readable with vertical scrolling and visible focus. No CSS zoom substitute."
+    },
+    {
+      "id": "genuine390-light-dark",
+      "result": "Observed",
+      "detail": "DevTools Responsive390x672, browser100/devicepreview100 verified. Light/dark node controls wrapped, assertion code remained in named bounded region, native focus outline visible. Dark malformed-JSON textarea/diagnostic/next local-check control fit viewport; no observed clipping. No whole-layout computed overflow measurement claimed."
+    }
+  ],
+  "defectsFound": [],
+  "productionChanges": [],
+  "historicalEvidenceRetainedSeparate": [
+    "docs/planning/evidence/dev042-workflow-graph.json",
+    "docs/planning/evidence/dev042-graph-browser.json"
+  ],
+  "notRun": [
+    "Real-account/full API publish/validation/run/immutable-parent conflict and graph/file execution equivalence in this phase; historical evidence remains separate",
+    "Recovered-storage Retry success and hidden-button focus branch; opaque-denied fixture remains denied",
+    "Quota exhaustion, policy-regrant, simultaneous browsers, server-synchronized drafts/ETag collaboration",
+    "Every role/state/loading/network/client path and import/export/download lifecycle",
+    "New template/duplicate behavior in this phase; historical original-template proof separate",
+    "Full assistive technology/screen-reader/measured contrast/WCAG/motion conformance",
+    "Complete SCN36/AC36/release/task closure"
+  ],
+  "screenshots": "Observed inline native CUA only; no local export or fabricated screenshot hash.",
+  "interactionNotes": "Native AX sometimes omitted focus summary after field traversal; actual screenshots verified visible intended controls before Return. First offscreen name edit in sandbox was corrected only after observing exact focused field; no product defect inferred from initial input mismatch.",
+  "cleanup": {
+    "serverStopped": true,
+    "onlyOwnedIncognitoWindowClosed": true,
+    "cuaReleased": true,
+    "preferencesRestored": "Light, browser100%, Responsive400/auto/Fit/deviceoff, DevTools bottom/Network/closed; motion unchanged.",
+    "sourceAndQualifiedCssPinsUnchanged": true,
+    "normalApiCliSiteUnchanged": true,
+    "protectedSevenConfigurationsUnchanged": true,
+    "fixtureAssetsStable": true,
+    "services": "Static61522 only; no PG/API/IdP/credentials created. Browser in-memory/sessionStorage test data ended with own Incognito closure."
+  },
+  "evidencePins": {
+    ".local/dev042-ui-finite/SPEC.md": "abe61378b3d405a89ddedd072c5d2ac25b458f40282e0342062ffe2089bf09a5",
+    ".local/dev042-ui-finite/protection-before.json": "7fd267d413b8b5e35be2ba5a94ecdfda00e739344c518d771b6809660c97a5d2",
+    ".local/dev042-ui-finite/protection-after.json": "7fd267d413b8b5e35be2ba5a94ecdfda00e739344c518d771b6809660c97a5d2",
+    ".local/dev042-ui-finite/fixture-manifest.json": "ff746d3661cce056a1c099070173552bbda7506022bce014a9d8a58c23e482c7"
+  },
+  "noWholeAcceptancePromotion": true
+}

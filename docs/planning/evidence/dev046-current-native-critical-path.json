@@ -1,0 +1,108 @@
+{
+  "format": "local-device201-current-native-critical-path@1",
+  "status": "DiagnosticCollectedNodePassedNativeTimedOut",
+  "sourceComparisonSha256": "c400e8881b59a0392fcef7fdbde57e74068e335267f5697187add7f8f518f82f",
+  "findingsSha256": "60055f66b30afb439a6d7f50b6b23dfae3663b22e1dcef462a05d5ce407e9769",
+  "nodeReportSha256": "96cd8c49048db31b6d941b199dc7cfafe1f2a92d9cc1df0323a219a714171ca7",
+  "nativeReportSha256": "3c508b6bdee77dc5d57a0b1c63f871e3584f868d56b1adbf2be088246dbc5d51",
+  "sourceClosure": 141,
+  "copiedFiles": 144,
+  "observerValidBoth": true,
+  "nativeObserverCalibration": "Actual native Promise/receiver/argument/result/error identity and2client4query-boundary mechanics passed;noSQL/noactor",
+  "node": {
+    "outcomePassed": true,
+    "phaseMs": 2750.355,
+    "phaseProcessCpuMs": 1608.248,
+    "actualRpcTimerToFinishMs": 2026.919,
+    "originalDeadlineRemainingAtTimerMs": 2905.794,
+    "actualResponseCaptureRemainingMs": 878.87,
+    "temporalRpcStartedQueryCount": 8644
+  },
+  "native": {
+    "binarySha256": "799fdd6f49db7dc49903cd458a7b169672352cae740c1a1e507234813d797c6f",
+    "outcomePassed": false,
+    "phaseMs": 3593.57,
+    "phaseProcessCpuMs": 2488.13,
+    "actualRpcTimerToTimeoutMs": 2817.114,
+    "originalDeadlineRemainingAtTimerMs": 2816.35,
+    "timeoutRemainingMs": -0.764,
+    "responseSendOrIngressOrCaptureOrReplyGuardObserved": false,
+    "temporalRpcStartedQueryCount": 6166
+  },
+  "interpretation": [
+    "Native cutoff occurs before a recorded response write; original full identity final hooks complete.",
+    "Total submit duration is not the actual RPC span.",
+    "Native completes less work before timeout; query totals are not equal-work comparisons or causal ownership.",
+    "Nested method/query waits overlap; disjoint occupancy bins are temporal only and are not subtracted from process CPU.",
+    "Adapter final marker callback is below1ms; its inclusive bound-current body includes original owner/source work.",
+    "HashSelf47.132ms native versus66.315ms Node occurs over different completed counts; no hash/cache change justified.",
+    "Observer overhead is included; FinalCleanup diagnostics are not successful product outcomes."
+  ],
+  "originalRpcMs": 3000,
+  "sameClockAndFsync": true,
+  "protectedFiles": 164,
+  "protectedAndSourcesUnchanged": true,
+  "ownedClustersStoppedAndDataRemoved": true,
+  "normalActivated": false,
+  "nextCandidate": {
+    "scope": "Fresh authority snapshot projection only; same joins/locks/request/body/current/final checks and5params;newpreparedname",
+    "controlledCases": 34,
+    "actualPostgresGroups": 12,
+    "actualPostgresSeconds": 4.698,
+    "decodedSnapshotBytes": [
+      777,
+      2
+    ],
+    "namedMedianMs": [
+      0.111625,
+      0.108458
+    ],
+    "textMedianMs": [
+      0.224833,
+      0.238209
+    ],
+    "speedupClaim": false,
+    "nativeWorkflow": "NotRun",
+    "canonicalPromoted": false,
+    "sourcePatchSha256": "acad0162ede26feaba12be1e886c929eb10174474cf13f852dfc08a983b79b68",
+    "actualPostgresReportSha256": "52dc4a1589a4e9491969a8703dff08b054b60393f91e4636e31a74ae93a841cd"
+  },
+  "notRun": [
+    "Successful native four-control workflow",
+    "Native current offline replay",
+    "Real IAM/API/worker/client/console acceptance",
+    "Whole task/release acceptance"
+  ],
+  "projectionOnlyWorkflow": {
+    "source": "Original141/copied144 plus only reviewed snapshot projection v2 and fixture namespace literal",
+    "canonicalPromoted": false,
+    "node": {
+      "passed": 3,
+      "seconds": 25.463,
+      "reportSha256": "2c928bfabd76f26e8b127e21594752b432078185c16e5b097b336b1dab4b644c"
+    },
+    "perry": {
+      "passed": 2,
+      "cases": 3,
+      "seconds": 17.174,
+      "binarySha256": "9c59c96fa7bcf8f9ca33a2f7de800cd44ce19313b58f8745fe73eeb2bbf4d38a",
+      "reportSha256": "37439271ca40c8a4f1b57be1a47d92c25edd80190002f4cb889d4ece9e0b3685",
+      "firstSet": {
+        "transport": "TimedOut",
+        "response": "Unavailable",
+        "submitAwaitMs": 3524.655208,
+        "submitIsRpcSpan": false
+      },
+      "laterControls": "ReadSettings, Availability, Reset NotRun",
+      "positiveTerminalComplete": "NotProven",
+      "positiveCreatorCurrentFalse": "Initialized fixture field; not measured creator revocation"
+    },
+    "independentOwnerNegatives": "Both actual before-wire denials with Complete cleanup/released reservation; creator current",
+    "sourceAndArtifactsUnchanged": true,
+    "protectedFiles": 164,
+    "protectedUnchanged": true,
+    "ownedPostgresStoppedAndDataRemoved": true,
+    "normalActivated": false,
+    "conclusion": "Projection preserves the finite Node workflow but does not resolve native3s timeout. Different single-run submit times are not a demonstrated causal speedup."
+  }
+}

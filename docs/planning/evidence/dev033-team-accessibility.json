@@ -1,0 +1,255 @@
+{
+  "format": "evlab-admin-accessibility-ui-evidence@1",
+  "recordedAt": "2026-12-26T11:16:09.004417+00:00",
+  "status": "Partial",
+  "scope": "Finite rendered administration UI qualification for Settings/project/environment/team/target-choice/capacity-health workflows. This supplements earlier DEV007–010/DEV033 evidence; it does not close whole-product or complete accessibility acceptance.",
+  "method": "Documented native CUA in owned Incognito Chrome; disposable own PostgreSQL/API/preview/Keycloak accounts with pre-provisioned MFA. Original UI/API flows and explicit read-only fault injection. No owner credentials/keychain/provider configuration/normal database used.",
+  "apiArtifactSha256": "8b6c4d96c7b123956f21c45a04232a587c6787a25a44454bc3d2213fcffedbc0",
+  "backendBoundary": "Immutable previously qualified API artifact8b was used throughout. These browser observations do not qualify newer authentication source, public signup, social login, SMTP or a new backend source build.",
+  "finalSiteManifestSha256": "4ec23c4dea8540a634da3ba123774de4383d25b03194457bdd126e1d098f5cd2",
+  "sourcePins": {
+    "apps/console/team.ts": "3d2a178c0148fe173679baf6c5400da7ef5a4f10f11de5322613f8db09578d3f",
+    "tests/team_accessibility_test.py": "f9799e4cafaad8112845c9b853ba653996a8219eb1f235d8387c971b1400fd9e"
+  },
+  "phases": [
+    {
+      "id": "settings-project-team-baseline",
+      "siteManifestSha256": "ce157f677515ad9b04ef428cdf5269b2268ba710596351d6559bf289e13dec15",
+      "localReceipt": ".local/dev033-admin-accessibility/baseline-project-team/observation.json",
+      "receiptSha256": "64e303e6780224224ec4473455f698a45e7b6de3762092745c848a90ae678c5c",
+      "cleanup": {
+        "apiStopped": true,
+        "postgresStopped": true,
+        "ownedPgdataRemoved": true,
+        "identityContainersVolumesNetworksRemoved": true,
+        "ownedUsersDeleted": 1,
+        "privateCredentialFilesRemoved": true,
+        "normalArtifactsUnchanged": true,
+        "protectedConfigurationsUnchanged": true,
+        "candidatePinsStable": true
+      }
+    },
+    {
+      "id": "station-health-layout-baseline",
+      "siteManifestSha256": "ce157f677515ad9b04ef428cdf5269b2268ba710596351d6559bf289e13dec15",
+      "localReceipt": ".local/dev033-admin-accessibility/baseline-target-health-layout/observation.json",
+      "receiptSha256": "ade7a8577ea7212ec0fb798394f11f61c47be7b3654bdda0cd4a3feacbdd71d7",
+      "cleanup": {
+        "apiStopped": true,
+        "postgresStopped": true,
+        "ownedPgdataRemoved": true,
+        "identityContainersVolumesNetworksRemoved": true,
+        "ownedUsersDeleted": 2,
+        "privateCredentialFilesRemoved": true,
+        "normalArtifactsUnchanged": true,
+        "protectedConfigurationsUnchanged": true,
+        "candidatePinsStable": true
+      }
+    },
+    {
+      "id": "team-feedback-and-viewer",
+      "siteManifestSha256": "93169a88849effd7f1950c80468088de48046ae6d1cfcc079c13e252b0001945",
+      "localReceipt": ".local/dev033-admin-accessibility/corrected-team-93169/observation.json",
+      "receiptSha256": "358beaf701555f45fd0650019d934c533557b7d3c1421f555d7283fdde5af3a3",
+      "cleanup": {
+        "apiStopped": true,
+        "postgresStopped": true,
+        "ownedPgdataRemoved": true,
+        "identityContainersVolumesNetworksRemoved": true,
+        "ownedUsersDeleted": 2,
+        "privateCredentialFilesRemoved": true,
+        "normalArtifactsUnchanged": true,
+        "protectedConfigurationsUnchanged": true,
+        "candidatePinsStable": true
+      }
+    },
+    {
+      "id": "team-data-cell-rendering",
+      "siteManifestSha256": "cbcf0b772f5b4a9d90018950782da2179d30a8cf0990a90a32582c9844d40240",
+      "localReceipt": ".local/dev033-admin-accessibility/final-team-cbcf/observation.json",
+      "receiptSha256": "53c9920602b703a85b2be54451e1ac8825b00943f88b73e833afa834401a8024",
+      "cleanup": {
+        "apiStopped": true,
+        "postgresStopped": true,
+        "ownedPgdataRemoved": true,
+        "identityContainersVolumesNetworksRemoved": true,
+        "ownedUsersDeleted": 2,
+        "privateCredentialFilesRemoved": true,
+        "normalArtifactsUnchanged": true,
+        "protectedConfigurationsUnchanged": true,
+        "candidatePinsStable": true
+      }
+    },
+    {
+      "id": "team-recipient-status-wrapping",
+      "siteManifestSha256": "4ec23c4dea8540a634da3ba123774de4383d25b03194457bdd126e1d098f5cd2",
+      "localReceipt": ".local/dev033-admin-accessibility/wrapped-team-4ec23/observation.json",
+      "receiptSha256": "986140bdba23bacec480e738e839fdcddacab80c5566f72ce6c9ea58daef5251",
+      "cleanup": {
+        "apiStopped": true,
+        "postgresStopped": true,
+        "ownedPgdataRemoved": true,
+        "identityContainersVolumesNetworksRemoved": true,
+        "ownedUsersDeleted": 2,
+        "privateCredentialFilesRemoved": true,
+        "normalArtifactsUnchanged": true,
+        "protectedConfigurationsUnchanged": true,
+        "candidatePinsStable": true
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "public-sdk-copy",
+      "phase": "settings-project-team-baseline",
+      "result": "Observed",
+      "detail": "Visible explicit clients:build-before-install examples and Copy action announcing Example copied. Packaging/native SDK execution is separate evidence."
+    },
+    {
+      "id": "settings-policy-retention",
+      "phase": "settings-project-team-baseline",
+      "result": "Observed",
+      "detail": "Actual approved policy values, zero eligible retention count and disabled sweep action inspected; no policy editor or purge claim."
+    },
+    {
+      "id": "project-environment-keyboard",
+      "phase": "settings-project-team-baseline",
+      "result": "Observed",
+      "detail": "Whitespace error focused named project input; project creation selected exact project and focused environment name. Create/rename/archive/restore, blocked child restore and explicit environment switch were exercised with disposable scopes."
+    },
+    {
+      "id": "team-empty-and-form",
+      "phase": "settings-project-team-baseline",
+      "result": "Observed",
+      "detail": "Empty invitation state, native invalid-email error, Viewer invitation creation and labeled readonly private result were observed. Private link redacted. Invitation acceptance was only setup API, not a browser acceptance test."
+    },
+    {
+      "id": "station-choice-and-create",
+      "phase": "station-health-layout-baseline",
+      "result": "Observed",
+      "detail": "Natural keyboard identity/model/protocol/target/Create path on actual original model and internal target. Native200% creation saved NeverConnected configuration; no physical connection inferred."
+    },
+    {
+      "id": "station-source-failure",
+      "phase": "station-health-layout-baseline",
+      "result": "Observed",
+      "detail": "Owned exact target GET503 showed Workspace unavailable/Try again without fallback. Explicit recovery restored exact choices and heading focus."
+    },
+    {
+      "id": "health-capacity-observation",
+      "phase": "station-health-layout-baseline",
+      "result": "Observed",
+      "detail": "Actual idle reservation/usage counts and explicit denominators/meaning inspected. One legitimate native internal setup run completed; no browser admission/full capacity exhaustion claim."
+    },
+    {
+      "id": "health-source-failure",
+      "phase": "station-health-layout-baseline",
+      "result": "Observed",
+      "detail": "Owned Health GET503 marked previous values historical/Last observed. Refresh retained focus; explicit recovery produced new actual nonzero usage. Named health table keyboard entry inspected."
+    },
+    {
+      "id": "baseline-layout-and-motion",
+      "phase": "station-health-layout-baseline",
+      "result": "Observed",
+      "detail": "Actual Chrome200%, genuine390x672, light/dark forms/tables and visible keyboard focus inspected. DevTools prefers-reduced-motion:reduce selected and static Team/Settings/Health remained usable; no computed animation conformance claim."
+    },
+    {
+      "id": "team-focused-feedback",
+      "phase": "team-feedback-and-viewer",
+      "result": "Observed",
+      "detail": "Actual role change, invitation revoke and member removal each updated rows and explicit recipient-specific success; focus moved to status and subsequent natural Tab continued at invitations. Recipient-specific action names and distinct table regions/captions exposed."
+    },
+    {
+      "id": "team-committed-write-list-failure",
+      "phase": "team-feedback-and-viewer",
+      "result": "Observed",
+      "detail": "One explicit role change committed while member-list GET503 hid workspace. Explicit Retry after recovery showed committed current Viewer role. No repeated mutation was clicked."
+    },
+    {
+      "id": "viewer-fresh-screens",
+      "phase": "team-feedback-and-viewer",
+      "result": "Observed",
+      "detail": "Correctly mapped own Viewer fresh station-new showed read-only guidance/no create form; Team showed Administrator guidance/no member mutations; Health remained readable/no write controls; Settings omitted project/environment/retention mutation controls."
+    },
+    {
+      "id": "restored-data-cell-layout",
+      "phase": "team-data-cell-rendering",
+      "result": "Observed",
+      "detail": "Member name/email separate lines and normal data-cell weight, invitation recipient normal cell. Desktop/genuine390 light-dark/native200 verified; named scroll-region focus and recipient button auto-scroll retained."
+    },
+    {
+      "id": "wrapped-recipient-receipt",
+      "phase": "team-recipient-status-wrapping",
+      "result": "Observed",
+      "detail": "Actual natural-keyboard role action at390 yielded focused success with complete long recipient address wrapping inside card. Next Tab reached invitations region. Dark390 and native200 desktop receipt remained readable; no further finite rendering defect found."
+    }
+  ],
+  "controlledPrerequisite": {
+    "methodsPassed": 1,
+    "groupsPassed": 10,
+    "elapsedSeconds": 0.153,
+    "targetedStrictTypecheck": "Passed",
+    "scope": "Rendered markup and asynchronous focus lifecycle with explicit mock auth/context/DOM ports; not real browser/API/AT proof."
+  },
+  "defects": [
+    {
+      "id": "TEAM-A11Y-001",
+      "baseline": "Revoke/role updates replaced Team DOM, focus fell to HTML and next Tab restarted Account email without explicit success.",
+      "resolution": "Explicit safe recipient status and focus lifecycle; actual93169 actions and final wrapped keyboard result observed."
+    },
+    {
+      "id": "TEAM-A11Y-002",
+      "baseline": "Identical Remove access action names and indistinct table-region labels.",
+      "resolution": "Recipient-specific action names, distinct table captions/scroll-region labels and column scopes; native AX and actual table keyboard paths observed."
+    },
+    {
+      "id": "TEAM-VISUAL-002",
+      "baseline": "Added tbody row headers caused bold inline/conjoined member name/email under existing td small styles on93169.",
+      "resolution": "Only data-cell wrappers restored; cbcf actual name/email desktop/390/200/light-dark recheck observed."
+    },
+    {
+      "id": "TEAM-VISUAL-003",
+      "baseline": "New success paragraph with long recipient clipped at390 oncbcf.",
+      "resolution": "Scoped overflow-wrap:anywhere; final4ec23 actual390/light-dark full receipt/focus and selected native200 recheck observed."
+    }
+  ],
+  "historicalInterruptions": [
+    {
+      "phase": "settings-project-team-baseline",
+      "detail": "Own add-member setup helper initially reused enrollment-only login for an existing MFA account and failed safely; helper changed to refresh-token. Not product failure."
+    },
+    {
+      "phase": "station-health-layout-baseline",
+      "detail": "Initial Viewer fixture role update matched zero rows due IdP subject/local principal mismatch, then corrected exact join. Browser module loads subsequently failed/time out while independent selected asset HTTP reads were200; Viewer branch Interrupted/Not run in that phase. Fresh93169 Viewer routes later passed; no cause invented for old module failure."
+    }
+  ],
+  "notRun": [
+    "Full assistive-technology/screen-reader qualification",
+    "Whole-page measured contrast/compositing/WCAG conformance",
+    "Complete physical-device/browser-engine/role/state matrix",
+    "Full motion/animation conformance; reduced-motion observation is finite static usability only",
+    "All loading states: one bootstrap Loading state with module failure is not counted as healthy loading-transition qualification",
+    "All settings/member concurrent conflicts and full capacity-exhaustion workflows",
+    "Browser invitation acceptance/public self-signup/social-provider/SMTP workflows",
+    "Current newer authentication-source/native integration acceptance"
+  ],
+  "screenshots": "Native screenshots observed inline in CUA. No supported local export was used; no screenshot artifact or hash is fabricated.",
+  "cleanup": {
+    "allPhaseReceiptsSuccessful": true,
+    "finalOwnedUsersDeleted": 2,
+    "ownedPortsNotListening": {
+      "61410": true,
+      "61411": true,
+      "61412": true,
+      "61413": true,
+      "61414": true
+    },
+    "normalThreeArtifactsUnchangedEachPhase": true,
+    "protectedSevenConfigurationsUnchangedEachPhase": true,
+    "privateCredentialFilesRemoved": true,
+    "ownedPgdataContainersVolumesNetworkRemoved": true,
+    "browserPrefsRestored": "Light, browser100%, Responsive400/auto/Fit/deviceoff, DevTools bottom/Network/closed; motion restored to No emulation in baseline and unchanged in later phases. Only owned Incognito windows closed.",
+    "cuaReleased": true
+  },
+  "noWholeReleasePromotion": true
+}

@@ -1,0 +1,449 @@
+{
+  "format": "local-device201-source-owned-run-guard-evidence@1",
+  "title": "Fresh source-owned run-check batching with original wrapper guards",
+  "description": "Combines three fresh SQL reads within each existing run-check pass while preserving source ownership, lock dependencies, cleanup wrappers and independent repeated checks.",
+  "status": "CanonicalInactiveControlled127AndPostgres20Passed_FixtureCompatibilityCorrected",
+  "canonicalPromotion": true,
+  "normalActivated": false,
+  "productTargets": 9,
+  "productPatchSha256": "2199ef4d65be9f338b69adf18704988b54eeb0f1084058d701a7dd36bb1c126e",
+  "actualPostgresReportSha256": "0917c93d21b7e71fd46aacc48425cf7e2213f555e2185f1be22513f1d335c57f",
+  "actualPostgres": {
+    "format": "dev046-source-owned-run-guard-postgresql@1",
+    "passed": true,
+    "stage": "Complete",
+    "actualPG": true,
+    "native": "Not run",
+    "actorOrRpcActions": 0,
+    "normalActivated": false,
+    "scope": "Actual PostgreSQL source-owned fixed-query facts/leaf guards/lock witness with synthetic admission and ControlledFixture epoch; no live IAM, actor or full retained workflow",
+    "observed": {
+      "ok": true,
+      "cases": [
+        {
+          "name": "OwnedVersionsAndSelectedOriginalValidator",
+          "passed": true,
+          "selectedValidatorActual": true,
+          "syntheticAdmissionAndEpoch": true,
+          "actorOrRpcActions": 0
+        },
+        {
+          "name": "ExactOriginalAndFusedFactsShareDecoder",
+          "passed": true,
+          "equal": true,
+          "privateBodiesLogged": false
+        },
+        {
+          "name": "BothOriginalGuardPassesAndEpochTailRemain",
+          "passed": true,
+          "prior": {
+            "admission": 2,
+            "presence": 2,
+            "creator": 2,
+            "fused": 0,
+            "epoch": 1,
+            "tail": 1
+          },
+          "candidate": {
+            "admission": 0,
+            "presence": 0,
+            "creator": 0,
+            "fused": 2,
+            "epoch": 1,
+            "tail": 1
+          }
+        },
+        {
+          "name": "CreatorBlockedWhileAllEightSourceSharesAlreadyHeld",
+          "passed": true,
+          "sourceRowsLockedBeforeCreatorRelease": 8,
+          "privateDeletesBlocked": 2,
+          "sourceLocksReleasedAfterCommit": 8,
+          "privatePurgesRestoredByRollback": 2,
+          "concreteBlockingWitness": true
+        },
+        {
+          "name": "MissingSourceSkipsCreatorAndReservationLocks",
+          "passed": true,
+          "finishedWithoutCreatorRelease": true,
+          "reservationNotLocked": true,
+          "presenceCount": 0,
+          "explainSupplementalOnly": true,
+          "elapsedMs": 6.103416999999922
+        },
+        {
+          "name": "InvalidAdmissionSkipsCreatorAndReservationLocks",
+          "passed": true,
+          "finishedWithoutCreatorRelease": true,
+          "reservationNotLocked": true,
+          "presenceCount": 1,
+          "explainSupplementalOnly": true,
+          "elapsedMs": 5.045999999999935
+        },
+        {
+          "name": "PositiveExplainRowsAndLoopsSupplementLocks",
+          "passed": true,
+          "fullPlanPrivate": false,
+          "onlyStaticCteCounts": true
+        },
+        {
+          "name": "OriginalContextCannotBeBorrowedOnSameClient",
+          "passed": true,
+          "independentFields": 4
+        },
+        {
+          "name": "MissingSourceBodyRetainsOriginalLeafDomain",
+          "passed": true,
+          "prior": "ORIGINAL_RUN_SOURCE_MISSING",
+          "candidate": "ORIGINAL_RUN_SOURCE_MISSING",
+          "rolledBack": true
+        },
+        {
+          "name": "InvalidAdmissionStationRetainsOriginalLeafDomain",
+          "passed": true,
+          "prior": "ORIGINAL_ADMISSION_MISSING",
+          "candidate": "ORIGINAL_ADMISSION_MISSING",
+          "rolledBack": true
+        },
+        {
+          "name": "MissingCreatorReservationRetainsOriginalLeafDomain",
+          "passed": true,
+          "prior": "CURRENT_RUN_SOURCE_UNAVAILABLE",
+          "candidate": "CURRENT_RUN_SOURCE_UNAVAILABLE",
+          "rolledBack": true
+        },
+        {
+          "name": "SourcePurgeAcrossEpochAwaitRetainsBothPasses",
+          "passed": true,
+          "prior": "ORIGINAL_RUN_SOURCE_MISSING",
+          "candidate": "ORIGINAL_RUN_SOURCE_MISSING",
+          "noDecisionReuse": true
+        },
+        {
+          "name": "MembershipRevokedAcrossEpochAwaitRetainsBothPasses",
+          "passed": true,
+          "prior": "CURRENT_RUN_SOURCE_UNAVAILABLE",
+          "candidate": "CURRENT_RUN_SOURCE_UNAVAILABLE",
+          "noDecisionReuse": true
+        },
+        {
+          "name": "LeaseExpiredAcrossEpochAwaitRetainsBothPasses",
+          "passed": true,
+          "prior": "CURRENT_RUN_SOURCE_UNAVAILABLE",
+          "candidate": "CURRENT_RUN_SOURCE_UNAVAILABLE",
+          "noDecisionReuse": true
+        },
+        {
+          "name": "CancelledAcrossEpochAwaitRetainsBothPasses",
+          "passed": true,
+          "prior": "CURRENT_RUN_SOURCE_UNAVAILABLE",
+          "candidate": "CURRENT_RUN_SOURCE_UNAVAILABLE",
+          "noDecisionReuse": true
+        },
+        {
+          "name": "SourceExpiredAcrossEpochAwaitRetainsBothPasses",
+          "passed": true,
+          "prior": "CURRENT_ADMISSION_SOURCE_UNAVAILABLE",
+          "candidate": "CURRENT_ADMISSION_SOURCE_UNAVAILABLE",
+          "noDecisionReuse": true
+        },
+        {
+          "name": "ActualSourceScopeMandatoryReadCannotEscapeClose",
+          "passed": true,
+          "sameUnderlyingClient": true,
+          "closedDenied": true
+        },
+        {
+          "name": "ActualHistoricalReadRepeatsOriginalCheck",
+          "passed": true,
+          "checks": 2,
+          "deniedAfterRealSQL": true
+        },
+        {
+          "name": "ActualCommitReceiptLossRemainsUncertainWithoutRetry",
+          "passed": true,
+          "uncertain": true,
+          "actualCommitIndependentlyObserved": true,
+          "commitCalls": 1,
+          "retries": 0
+        },
+        {
+          "name": "FreshThreeReadVsSourceOwnedOneReadMicrobenchmark",
+          "passed": true,
+          "correctnessPrecedesMeasurement": true
+        }
+      ],
+      "caseCount": 20,
+      "explain": [
+        {
+          "label": "MissingSource",
+          "planningMs": 0.995,
+          "executionMs": 0.116,
+          "ctes": [
+            {
+              "cte": "locked_source",
+              "node": "LockRows",
+              "actualRows": 0,
+              "actualLoops": 1
+            },
+            {
+              "cte": "admission",
+              "node": "Result",
+              "actualRows": 0,
+              "actualLoops": 1
+            },
+            {
+              "cte": "locked_source",
+              "node": "CTE Scan",
+              "actualRows": 0,
+              "actualLoops": 1
+            },
+            {
+              "cte": "creator",
+              "node": "Result",
+              "actualRows": 0,
+              "actualLoops": 1
+            },
+            {
+              "cte": "admission",
+              "node": "CTE Scan",
+              "actualRows": 0,
+              "actualLoops": 1
+            },
+            {
+              "cte": "locked_source",
+              "node": "CTE Scan",
+              "actualRows": 0,
+              "actualLoops": 1
+            },
+            {
+              "cte": "admission",
+              "node": "CTE Scan",
+              "actualRows": 0,
+              "actualLoops": 1
+            },
+            {
+              "cte": "creator",
+              "node": "CTE Scan",
+              "actualRows": 0,
+              "actualLoops": 1
+            }
+          ]
+        },
+        {
+          "label": "InvalidAdmission",
+          "planningMs": 1.024,
+          "executionMs": 0.2,
+          "ctes": [
+            {
+              "cte": "locked_source",
+              "node": "LockRows",
+              "actualRows": 1,
+              "actualLoops": 1
+            },
+            {
+              "cte": "admission",
+              "node": "Result",
+              "actualRows": 0,
+              "actualLoops": 1
+            },
+            {
+              "cte": "locked_source",
+              "node": "CTE Scan",
+              "actualRows": 1,
+              "actualLoops": 1
+            },
+            {
+              "cte": "creator",
+              "node": "Result",
+              "actualRows": 0,
+              "actualLoops": 1
+            },
+            {
+              "cte": "admission",
+              "node": "CTE Scan",
+              "actualRows": 0,
+              "actualLoops": 1
+            },
+            {
+              "cte": "locked_source",
+              "node": "CTE Scan",
+              "actualRows": 1,
+              "actualLoops": 1
+            },
+            {
+              "cte": "admission",
+              "node": "CTE Scan",
+              "actualRows": 0,
+              "actualLoops": 1
+            },
+            {
+              "cte": "creator",
+              "node": "CTE Scan",
+              "actualRows": 0,
+              "actualLoops": 1
+            }
+          ]
+        },
+        {
+          "label": "Present",
+          "planningMs": 0.859,
+          "executionMs": 0.202,
+          "ctes": [
+            {
+              "cte": "locked_source",
+              "node": "LockRows",
+              "actualRows": 1,
+              "actualLoops": 1
+            },
+            {
+              "cte": "admission",
+              "node": "Result",
+              "actualRows": 1,
+              "actualLoops": 1
+            },
+            {
+              "cte": "locked_source",
+              "node": "CTE Scan",
+              "actualRows": 1,
+              "actualLoops": 1
+            },
+            {
+              "cte": "creator",
+              "node": "Result",
+              "actualRows": 1,
+              "actualLoops": 1
+            },
+            {
+              "cte": "admission",
+              "node": "CTE Scan",
+              "actualRows": 1,
+              "actualLoops": 1
+            },
+            {
+              "cte": "locked_source",
+              "node": "CTE Scan",
+              "actualRows": 1,
+              "actualLoops": 1
+            },
+            {
+              "cte": "admission",
+              "node": "CTE Scan",
+              "actualRows": 1,
+              "actualLoops": 1
+            },
+            {
+              "cte": "creator",
+              "node": "CTE Scan",
+              "actualRows": 1,
+              "actualLoops": 1
+            }
+          ]
+        }
+      ],
+      "microbenchmark": {
+        "status": "MeasuredScopedOnly",
+        "passesPerMode": 120,
+        "limitsChanged": false,
+        "OriginalThreeReads": {
+          "medianMs": 0.37675000000001546,
+          "p95Ms": 0.6639579999999796,
+          "totalMs": 49.125328999997464,
+          "timedSQL": {
+            "admission": 120,
+            "presence": 120,
+            "creator": 120,
+            "fused": 0
+          },
+          "verificationReadsOutsideTiming": 360
+        },
+        "SourceOwnedFusedRead": {
+          "medianMs": 0.2509580000000824,
+          "p95Ms": 0.33562499999993634,
+          "totalMs": 33.00487400000111,
+          "timedSQL": {
+            "admission": 0,
+            "presence": 0,
+            "creator": 0,
+            "fused": 120
+          },
+          "verificationReadsOutsideTiming": 360
+        }
+      },
+      "scope": "Actual PostgreSQL source-owned fixed-query fusion and original leaf guards; synthetic admission/reservation metadata and ControlledFixture epoch; no current IAM, actor, native or RPC qualification",
+      "actorOrRpcActions": 0,
+      "normalActivated": false
+    },
+    "stderrBytes": 0,
+    "migrationsApplied": 49,
+    "postgresVersion": "18.6 (Homebrew)",
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "ownedPort": 61700,
+      "normalPortsExcluded": true,
+      "fixtureOutput": ".local/qualification/dev046-volume-aefab7b47007"
+    },
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "sourcePinsUnchanged": true,
+    "seconds": 5.903
+  },
+  "historicalControlled": {
+    "cases": 127,
+    "classification": "Controlled SQL/auth/owned ports; actual selected cleanup validator",
+    "importBoundaryLimitation": "Two cleanup bundles loaded the real auth module top-level bootstrap and read .local/identity/app.json, which can contain client-secret configuration. No configuration values were emitted, no live authentication/network call ran, and no files changed. Earlier closed-import claims do not apply to these bundles.",
+    "correction": "New portable builder maps the capture import explicitly and rejects real auth in each metafile before execution; corrected 127-case handoff pending."
+  },
+  "notRun": [
+    "Successful native four-control workflow and complete phase profiling on this source-owned graph",
+    "Whole retained assessed/worker workflows on the promoted graph",
+    "Real OIDC",
+    "Public activation",
+    "Final integrated fresh install"
+  ],
+  "limitsChanged": false,
+  "portableImplementationPatchSha256": "2199ef4d65be9f338b69adf18704988b54eeb0f1084058d701a7dd36bb1c126e",
+  "portableFixturePatchSha256": "2599b36e922b3cf7f8d7596860da3217471f054faf6e38fa58d43177834f0c2d",
+  "canonicalVerification": {
+    "guardedPythonMethods": 3,
+    "controlledCases": 127,
+    "seconds": 5.617,
+    "globalTypeScript": "Passed",
+    "resultComponentCases": 274,
+    "resultComponentSeconds": 7.528,
+    "broaderFixtureRegression": "Initial failures preserved. Reviewed test-only compatibility patch corrected exact fused SQL row doubles and import gates; original assertions unchanged."
+  },
+  "isolationCorrection": {
+    "status": "Portable guarded build rejects real-auth imports before execution",
+    "priorBootstrapRead": "Earlier rejected fixture bundles read local app configuration at bootstrap. No values emitted or live network calls; those runs are excluded from clean isolation evidence."
+  },
+  "fixtureCompatibility": {
+    "patchSha256": "e84f56c35396bd3365a238bffc25f775c5e01e40e2706d30681c88398b071533",
+    "rootRerun": {
+      "executionScopeCases": 34,
+      "executionScopeSeconds": 0.794,
+      "boundCurrentCases": 50,
+      "boundCurrentSeconds": 1.412,
+      "guardedCompatibilityPythonGroups": 3,
+      "guardedCompatibilitySeconds": 0.779,
+      "globalTypeScript": "Passed"
+    },
+    "negativeImportChecks": "Missing capture mapping and missing run_store/operation_authority mappings reject real-auth metadata before execution, including exact relative apps/api/auth.ts paths.",
+    "normalActivated": false
+  },
+  "dependentRegressions": {
+    "initialWrappers": 14,
+    "initialPassed": 12,
+    "initialFailed": 2,
+    "failures": "Epoch-tail and independent origin-selection SQL doubles did not map the fused creator fields. Initial logs preserved.",
+    "correction": "Test-only exact RUN_GUARD_SQL alias and final-header hooks; original assertions retained. Both corrected wrappers pass.",
+    "controlledEpochCases": 15,
+    "controlledOriginSelectionCases": 40,
+    "importBoundary": "Both additional builders reject exact relative real-auth metadata before execution; deliberate missing-boundary negative bundles never run.",
+    "globalTypeScript": "Passed",
+    "guardedCompatibilityPythonGroups": 4,
+    "guardedCompatibilitySeconds": 1.152
+  },
+  "wholeControlComparison": "See dev046-source-owned-controls.json: Node3 pass; native2/3 firstSetTimedOut, later3NotRun. Standalone query speedup does not establish native improvement."
+}

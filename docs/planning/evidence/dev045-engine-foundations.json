@@ -1,0 +1,40 @@
+{
+  "task": "DEV-045",
+  "recordedAt": "2026-12-26T02:28:37.155701+00:00",
+  "status": "Partial: see newer scoped native/storage execution evidence; platform integration remains pending",
+  "ownerScope": "Five selected internal actions only",
+  "transport": {
+    "casesPassed": 37,
+    "nativeSha256": "9678e69f21dba27e64e83aa53cfb4ab82ece2e6bac00edd3a6417da0a724dde5",
+    "privateEvidence": ".local/dev045-transport201/transport-test-results.json",
+    "privateEvidenceSha256": "d28f45015788acbb8b282a8b39971701be4e7a1989db756d69c7b8e058bfa286",
+    "platformIntegrated": false
+  },
+  "lifecycle": {
+    "methodsPassed": 24,
+    "scenarioInvocations": 41,
+    "actualOwnedLoopbackScenarios": 15,
+    "inMemoryPortJournalScenarios": 26,
+    "privateEvidence": ".local/dev045-lifecycle/report.json",
+    "privateEvidenceSha256": "fd9239b68b013566cce780c5f905f2f0df6086ca98d6067065957ec64e529cb0",
+    "databaseDurabilityProven": false
+  },
+  "recordedInputsMatchCurrentFiles": false,
+  "sourceQualificationNote": "These record the observed isolated builds. Further capture/timestamp/server integration changes require a new frozen qualification; no main-platform capability is activated.",
+  "normalApplicationCheckpoint": "DEV-053 / local-v1.26 / migration044",
+  "protocolActionsAvailableInMainPlatform": false,
+  "notRun": [
+    "Durable PostgreSQL journal, source-frame foreign-key, retention-worker and process-kill integration",
+    "Version-qualified platform admission/model/target/suite/run worker and current authority lifecycle",
+    "Integrated API/CLI/SDK/MCP/client/schema/result parity and UI states",
+    "All remaining lifecycle/compression/reconnect/history/pressure cases and full frozen product/release acceptance"
+  ],
+  "specifications": [
+    "docs/76_ocpp201_internal_lifecycle_contract.md",
+    "docs/77_ocpp201_admission_and_evidence_contract.md",
+    "docs/78_ocpp201_console_and_results_contract.md",
+    "docs/79_ocpp201_control_and_journal_contract.md"
+  ],
+  "historicalCheckpointNote": "The earlier isolated37/24 counts and hashes below remain historical. Later scoped checkpoints supersede their implementation status; see storage-execution evidence. They are not a summed whole-product qualification.",
+  "latestCheckpoint": "docs/planning/evidence/dev045-storage-execution.json"
+}

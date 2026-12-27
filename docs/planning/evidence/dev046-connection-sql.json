@@ -1,0 +1,143 @@
+{
+  "format": "evlab-device201-connection-sql-candidate@1",
+  "recordedAt": "2026-12-26T15:33:44.386608+00:00",
+  "status": "Ignored RuntimeConnectionPort SQL implementation and inactive schema proposal; finite controlled SQL/authority/actor groups with actual selected schema verdicts qualified. Actual PostgreSQL/IAM/owned retained actor/native and central composition Not run",
+  "patch": "connection-sql-portable.patch",
+  "patchSha256": "aa0ba6df7ed00a14520faead88bbe2ded2a071774fc8c3e1308a74bf13ba782d",
+  "canonicalRelativePins": {
+    "apps/api/device201/connection/postgres.ts": "3ee3390a860403e87fbbbc5fa35d3f0ba8b5cf6f9baceee2e11f8d107730d462",
+    "apps/api/device201/connection/schema.proposal.sql": "55fd8c9a1fddffc3eef9fa3f7d78301699da9eef93adadbacd7489fbd3615bc1",
+    "apps/api/device201/source/producer.ts": "f49ce466408712c06635598c37a7c29c5c5119cf1c637beb23581df652814727",
+    "tests/fixtures/device201_connection_sql/producer_fixture.ts": "7dede447b90f19d92acf89900215465ec4cb999597c46c0cb6f543fe01589b00",
+    "tests/fixtures/device201_connection_sql/fixture.ts": "735a290cb9a8b0843928e03ed32aa670e2a36becb4beb2ad7302ed620bbd114d",
+    "tests/fixtures/device201_connection_sql/tests.ts": "88606c41c80c272b5606f0bd5ef3992bdc7a17517ebb29e72cd936f869bd0450",
+    "tests/device201_connection_sql_test.py": "8b5e2cf80687664013ce95ba73df8d14cc209cb6e928489e6ea333c2d411507e"
+  },
+  "inactiveSchema": {
+    "path": "schema.proposal.sql",
+    "sha256": "55fd8c9a1fddffc3eef9fa3f7d78301699da9eef93adadbacd7489fbd3615bc1",
+    "inPatchOutsideMigrator": true,
+    "sqlParseApplyExecution": "Not run"
+  },
+  "historicalProducerLoader": {
+    "name": "PgProducerBindings.readOriginalBinding",
+    "baselineCanonicalSha256": "38b805238152bc321a3338f914e05f9f714602da7f90b8c6e46da519aebd63c9",
+    "scope": "Check-only original metadata/private subject+wire+request+authority+claim integrity. Does not invoke former-author current guards, stage writes, backfill or return a grant; caller must already be in authorized same execution scope."
+  },
+  "inputInventory": {
+    "path": "qualified-input-pins.json",
+    "files": 219,
+    "sha256": "0bc6b76c5733ad2b50cd35582bfe5b6732ea6d6bf452e878055c7f3667b2b208"
+  },
+  "selectedValidationInputs": {
+    "path": "selected-validation-input-pins.json",
+    "sha256": "723f464035c0675d3acf9ee08f50b403708937fd820c0a9c2915c2542469f828",
+    "scope": "Original selected validator used for actual Boot/Status payload verdicts only. No new/fake Qualified validator or artifact redistribution."
+  },
+  "checks": {
+    "strictTypeScript": {
+      "passed": true,
+      "log": "typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "connectionSqlControlled": {
+      "tests": 46,
+      "pass": 46,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 571.77925,
+      "log": "tests.log",
+      "sha256": "2525783421b3547a8e9dc849dbbd1c4663fc7dcc83a32e804e638fa7ac424184"
+    },
+    "currentProducerRegression": {
+      "tests": 70,
+      "pass": 70,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 272.250166,
+      "log": "producer-regression.log",
+      "sha256": "362dbc210d34a118a8d46c6620fad3f921c31f1682293035a6de50afa48b74b6"
+    },
+    "portableRunner": {
+      "passed": true,
+      "methods": 1,
+      "controlledGroups": 46,
+      "elapsedSeconds": 0.767,
+      "log": "portable-runner.log",
+      "sha256": "a12108887965dbe55f1115aa7d67b2970b14a75035db971545b78a1571155c40"
+    },
+    "gitApplyCheck": "Passed without applying; seven targets, schema outside migrator"
+  },
+  "mandatoryComposition": [
+    "Actual PgExecutionTransactions.active with same guarded scope.source/scope.client and original authority tails",
+    "Actual factory OwnedRuntime epoch guard for internal current operation; no default grant",
+    "Bind-once owned original/connection/connectionStep/snapshot and exact cached StepAdmission claim-returned original reference; cache alone not permission",
+    "Actual PrivateIdentityEvidencePort.requireOriginal on same scope, imported type from canonical identity-owned.ts; no generic frame identity source",
+    "Actual source registry context for resetWireProof inside SourceStore, with no nested execution transaction"
+  ],
+  "semantics": [
+    "Creator Session and actual current connection Step/Reset remain current; historical prerequisite former authors are immutable facts, never substituted live grants",
+    "Exact initial ownedConnection observation remains pinned across all awaits and final synchronous check, including actor cursor revision/phase and actual Status source pointer",
+    "base uses exact actual acceptedBootSource/statusResponseSource; optional supplied Status pointer must equal it; no max-Status selection fallback",
+    "Original same-run Boot supersession + schema/source/private-wire integrity; exact current Status pair, global order and clocks",
+    "Complete close may be historical beyond capture expiry only if finish recorded within original deadline and source/run remain current; exact SQL finish booleans prevent sub-ms truncation permit",
+    "Proof/handshake metadata/private payload same birth, canonical-ms timestamps, immutable originals and FK/deferred-complete proposal; private originals never backfilled",
+    "Pair-token to safe observation-id mapping installed only after confirmed transaction receipt; COMMIT uncertainty cannot hydrate a live pair from persisted rows",
+    "Reset1/currentAttached2 callback reuses exact source scope, original current Reset/effect, original retained Attached/close/Status/private binding; no epoch-number permission"
+  ],
+  "controlledCoverage": [
+    "Current selected Boot/Status base and required identity evidence",
+    "Original live Disconnect intent; Complete closure and retained proof; exact current Reconnect handshake and original close; Unplug without fabricated termination",
+    "Historical capture deadline expiry and former Disconnect/Reco author revocation without granting current work",
+    "Current creator/Step/Reset revocation, cached cloned/inactive original witness, source slot/private identity/frames/private wire/request/claim/proof loss",
+    "Schema-valid later Rejected Boot; exact Status pointer mismatch/replacement and positive new post-Reset pointers",
+    "Runtime cursor changed during source waits or after final original-step await; same Reset alias/epoch with replaced effect fingerprint",
+    "Source-registry loss and no nested Reset callback transaction; atomic insert failure rollback; COMMIT uncertainty",
+    "Exact original frame/cap metadata/payload integrity, no insert in read paths; read-only final checks and all independent current-work tails"
+  ],
+  "pendingNextHelperTrack": [
+    "same-scope assertOpenPredecessor(scope,ticket,actualOwnedOpening)",
+    "same-scope assertReady(scope,ticket,actualOwnedConnection), respecting old-actor/new-DB CAS ledger",
+    "Separate actual identity SourceIntegrity helper for transition proof; do not reuse normal current-cursor identity helper blindly across CAS"
+  ],
+  "notRun": [
+    "SQL parse/schema application/trigger/FK/rollback on actual PostgreSQL",
+    "Established IAM/human/developer credential authority and original account/session behavior in this combined adapter",
+    "Actual retained owned WebSocket runtime/factory and native Perry execution",
+    "ExecutionPort ready/open helper implementation, central API/catalog/worker/client activation or complete product acceptance"
+  ],
+  "protection": {
+    "normal": {
+      "dist/site-manifest.json": "6ba86f93f8ce1d51c749f814e55b21dc2fb6aeb339638fc733e891111cd2b3c7",
+      ".local/native/control-api": "8b6c4d96c7b123956f21c45a04232a587c6787a25a44454bc3d2213fcffedbc0",
+      ".local/native/lab": "251bad15440d54bd73c50e157f45ccbbe277da8b2d696f1f12a0a1b047824f15"
+    },
+    "protected": {
+      ".local/identity/app.json": "36a607eee81c819cddf1fa189f23e60576b14a65a16714729bdcb824505c313e",
+      ".local/identity/providers.json": "550f0a9990f3a3fb7e43e9680e9ef30fa4a7a31763c720fc58ebaaae64277c40",
+      ".local/identity/secrets.json": "4a57b9344c95f42a5eea798df4e1ac521061f3aeed4ed7618ef8e83e501d6e91",
+      ".local/identity/smtp.json": "922427346123764b13fa5f9b983c0c85a5787355a710a30db877ca6659c977be",
+      ".local/assistant/config.json": "346aeadf5effd2ef6c6e5de6265b56c0916c3c7e8df0271f3a9feb9edd5c1661",
+      ".local/assistant/native-qualification.json": "bfc61e1bc136ce764609cdcb0aeb03bc1b2ab3b3d7fc06ed49705a0c42effdb3",
+      ".local/identity/compose.env": "2495a73dcebba9f9b05584a7604fdb06d41663966bcca75af3a6cb0a18768ee2"
+    }
+  },
+  "normalThreeAndProtectedSevenUnchanged": true,
+  "oldProvenanceSchemaUnchangedSha256": "c4dd2edf2db5d66eb72d097c1e6c51da9a15fe7c3a9f987afef6093667e6389b",
+  "cleanup": {
+    "servicesCreated": false,
+    "actualSqlConnection": false,
+    "nativeCompiler": false,
+    "canonicalEdits": false,
+    "processes": "All test Node/Python processes exited",
+    "temporaryRunnerBundle": "Removed by TemporaryDirectory"
+  },
+  "canonicalPromotion": {
+    "promoted": true,
+    "controlled46RootWrapperSeconds": 0.928,
+    "producer70RootRegressionSeconds": 0.581,
+    "fullProjectTypeScript": "Passed",
+    "schemaApplied": false,
+    "actualPGIAMNative": "Not run"
+  }
+}

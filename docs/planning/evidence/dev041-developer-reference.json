@@ -1,0 +1,199 @@
+{
+  "task": "DEV-041",
+  "qualifiedAt": "2026-12-25T18:10:30.651480+00:00",
+  "sources": {
+    "apps/website/public/site.css": "ce93255c0c3ea7f0c68978230ed6c92e73f6956dee5a6f2d956d755769266d36",
+    "apps/website/src/bridge.ts": "ff819775da45be31a4e0038aa335dbbc7c5f852ad5823b139d967de387260ba9",
+    "packages/clients/catalog-provenance.json": "25d3046d50278bd0da445de416c7d398e5e0b62254f32b29188bcbe7e034e036",
+    "packages/clients/operations.json": "db65b4b2045fcf8107cb43c7e744165b2b2f8d1370a530ab555ead419fc462b0",
+    "packages/contracts/catalog.ts": "9ddbc4d019fac915578c20441372454d49ab02ab2be6d0a8fef4723a6c68d4ef",
+    "packages/contracts/client_dispositions.json": "0f3fdf7e5290b055f6c6fd094dc7ee2269ef32d035d0f55a78818fdfd4ed06e9",
+    "packages/contracts/local.ts": "f645bdf4740ceb8526af04b6cb15568ec3fcd761d041477a67a27f1fe660a762",
+    "packages/contracts/operation_schemas.ts": "162a7842a127ab8806ee35885924b8164ead6078d5217cae046389ff0812d755",
+    "packages/contracts/reference.ts": "8640772d172bc6166c4f3c82782f24baabffb8a7e486b036a105f69d40698148",
+    "packages/contracts/triggers.ts": "6b242a77da26c65491b8582b8c68f04ff077f5ba14fff83a0fd2afdd68895c07",
+    "scripts/developer_reference.py": "91f95fdffa6d5ad245152a2a81de283a3598625c5607bd8b85601cf2c805141c",
+    "scripts/generate_clients.py": "90b472b82d387c9d3a1a17c9c882e243d7f5665091effe2323f9f34f9b9efa26",
+    "scripts/qualify_developer_reference.py": "3865e3d650735ae24f28576d3a938ec910a97b2a54ba3cc887370e0f0e285e9e",
+    "scripts/website_content.py": "343df9e1a58ba596ac4bb1f8349a0edc2d4b8698f3182f50eed249ac39f83176",
+    "tests/test_client_discovery.py": "62c43879180d8d116c0a0ed913f3b3cc36e90190d19080502076ec40928f74f8",
+    "tests/test_developer_reference.py": "dd43598b848825ff3668e851f85b24425798b1f80e3cf81e85ef9167a3539783",
+    "tests/website_examples_test.py": "bf32229428a730e32c929e8ab1b9cf46664059745d5b321025dc3788d3da5c8c"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "d92c15adfd520b227fe883ba15c64c968d7e48911a5a1144ab90ceb424d3dd38"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "4caa6a63ad28cc8928d33563dadcbfd31672cba97fedce0a1b631ae1771af411"
+    }
+  },
+  "siteManifestSha256": "75a5ba046e704cc0ba9e52f90386e68ef6cb22cfe926c66ce6f7ff02c9492373",
+  "catalogRevision": "local-v1.17",
+  "operations": 37,
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "node_modules/.bin/tsc",
+        "--noEmit"
+      ],
+      "tests": null,
+      "log": ".local/dev041/qualification-types.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "unit",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 74,
+      "log": ".local/dev041/qualification-unit.log",
+      "logSha256": "478af33584d9bb10d53a75970b04669ea521eaa5342db204736c0dd64c9fdba6",
+      "exitCode": 0
+    },
+    {
+      "name": "published-examples",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/website_examples_test.py"
+      ],
+      "tests": 1,
+      "log": ".local/dev041/qualification-published-examples.log",
+      "logSha256": "de3fb2ede62999c421acb8113bca1cd139ff6fb5976da4a97895ff57132e5d76",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/catalog_discovery_test.py"
+      ],
+      "tests": 3,
+      "log": ".local/dev041/qualification-catalog.log",
+      "logSha256": "1c250a37280df48f7c467d6ebb99627e7dd569d65c44c31db1d6067c34762478",
+      "exitCode": 0
+    },
+    {
+      "name": "client-generation",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/generate_clients.py",
+        "--check"
+      ],
+      "tests": null,
+      "log": ".local/dev041/qualification-client-generation.log",
+      "logSha256": "602420c7c041f8819c648fbcd5c7b0161fc652031864fed0a620ed0014963141",
+      "exitCode": 0
+    },
+    {
+      "name": "publication",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/check.py",
+        "--http"
+      ],
+      "tests": null,
+      "log": ".local/dev041/qualification-publication.log",
+      "logSha256": "fcae97ad68b5456eb4013c97743fbf741f627613f8e279b40d01b0f2528c91bc",
+      "exitCode": 0
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "exec",
+        "--ignore-scripts",
+        "--yes",
+        "--package=npm@10.8.2",
+        "--",
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "log": ".local/dev041/qualification-docs.log",
+      "logSha256": "7bb5a292e2bb7d7b1ba80de8097c1a5538b6793db8c5913e35dd1db649027b46",
+      "exitCode": 0
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev041/qualification-viewer.log",
+      "logSha256": "505003228c797f38c412123d11d358abdea1ddb0658bac3aa3004792430d1b70",
+      "exitCode": 0
+    }
+  ],
+  "totalTests": 89,
+  "historicalCheckpoint": {
+    "path": "docs/planning/evidence/dev040-result-webhooks.json",
+    "sha256": "270b99390fe08f797b8c5ed83344d281da29b81c12d096a370d7963a375c4cf6",
+    "sameNativeBuilds": true
+  },
+  "coverage": [
+    "All 37 current operation anchors and exact query/body/response contracts, administrative exclusions and compatibility boundaries are generated from original reviewed control DTOs.",
+    "Source/catalog drift and unreviewed provenance paths refuse publication; six generated outputs are checked without silently rewriting drift.",
+    "Actual published Python and TypeScript station-list examples use disposable real-account/MFA scopes and the qualified current native API; actual native catalog discovery remains consistent.",
+    "Current public routes, assets, fragments, publication boundary, documentation and viewer checks pass. Native transport/result mutations are unchanged and not recounted."
+  ],
+  "limitations": [
+    "Focused browser observations are recorded separately; complete screen-reader, actual browser zoom, motion and every-role/state acceptance remain open.",
+    "These are incremental current-checkout examples; clean package installation, every operation/client, additional OS, installers and full SCN/AC/release acceptance remain unqualified.",
+    "No registry publication, hosted deployment, external destination/provider activation, owner credential access or paid model call occurred."
+  ],
+  "editorialCorrection": "Generation produces six files; corrected the earlier prose count of seven against the recorded client-generation log. Test/source/build observations are unchanged."
+}

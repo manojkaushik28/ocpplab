@@ -1,0 +1,11 @@
+/* Layout only; shared codex-neutral@1 tokens supply typography and color. */
+[data-offline-trace]{display:grid;gap:16px;min-width:0}
+[data-offline-trace]>section{min-width:0}
+[data-offline-trace] h2,[data-offline-trace] p{margin:0}
+[data-offline-trace]>p{min-width:0;overflow-wrap:anywhere}
+[data-offline-trace] label{display:grid;gap:8px;min-width:0}
+[data-offline-trace] textarea{box-sizing:border-box;width:100%;min-height:9rem}
+[data-offline-trace] select{max-width:100%}
+[data-offline-trace] table{min-width:38rem}
+[data-offline-trace] .table-scroll{max-width:100%;overflow-x:auto}
+[data-offline-trace] tr[aria-current=step]{background:var(--soft)}

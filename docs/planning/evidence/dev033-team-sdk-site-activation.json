@@ -1,0 +1,55 @@
+{
+  "task": "DEV-033 / DEV-041",
+  "recordedAt": "2026-12-26T11:20:04.606930+00:00",
+  "status": "Qualified Team and SDK-copy site active in normal local application",
+  "siteManifestSha256": "4ec23c4dea8540a634da3ba123774de4383d25b03194457bdd126e1d098f5cd2",
+  "apiSha256": "8b6c4d96c7b123956f21c45a04232a587c6787a25a44454bc3d2213fcffedbc0",
+  "cliSha256": "251bad15440d54bd73c50e157f45ccbbe277da8b2d696f1f12a0a1b047824f15",
+  "apiOrCliRestarted": false,
+  "schemaMigrationPerformed": false,
+  "normalTableHashesUnchanged": true,
+  "normalTablesCompared": 19,
+  "normalCounts": {
+    "runs": 3,
+    "users": 1,
+    "frames": 58,
+    "models": 4,
+    "suites": 3,
+    "members": 5,
+    "targets": 6,
+    "projects": 3,
+    "stations": 2,
+    "run_checks": 17,
+    "invitations": 0,
+    "environments": 3,
+    "export_grants": 3,
+    "organizations": 1,
+    "onboarding_requests": 1,
+    "organization_members": 1,
+    "developer_connections": 0,
+    "developer_credentials": 0,
+    "developer_authorizations": 0
+  },
+  "protectedConfigurationsUnchanged": true,
+  "protectedConfigurationCount": 7,
+  "checks": [
+    {
+      "path": "/health/ready",
+      "status": 200
+    },
+    {
+      "path": "/developers/sdk",
+      "status": 200
+    },
+    {
+      "path": "/assets/apps/console/team.js",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/config",
+      "status": 200
+    }
+  ],
+  "previousSiteRetained": true,
+  "wholeTaskOrReleaseAccepted": false
+}

@@ -1,0 +1,98 @@
+{
+  "format": "local-device201-reply-close-review@1",
+  "createdAt": "2026-12-26T18:25:37.217848+00:00",
+  "state": "ReviewReady",
+  "classification": "ActualOwnedNodeWebSocketSelectedValidatorVolatileCaptureAndAuthority",
+  "productionIntegration": "Not run",
+  "nativePerry": "Not run",
+  "PostgreSQL": "Not run",
+  "realCurrentIAM": "Not run",
+  "baseline": {
+    "path": "apps/api/device201/transport.ts",
+    "sha256": "1fce5d8b8d3bf8344b0ba7a970f2f07605641d264ce5e6958117b66c62775687"
+  },
+  "patch": {
+    "path": ".local/dev046-device-results/transport-race/portable.patch",
+    "sha256": "018af038311936bcc4c2adea2dbe7493db1f936444334f83dcbd533d04085e48",
+    "gitApplyCheck": "Passed",
+    "files": 3
+  },
+  "portableTransportSha256": "7fa4a35796c01fd3eda3204d29d57b32d3264dc2bac2c654009735e240631fce",
+  "strictTypeScript": "Passed",
+  "frozenInputs": {
+    "path": ".local/dev046-device-results/transport-race/frozen-inputs.json",
+    "count": 54,
+    "sha256": "78298ae6adb4049f47888c33fc51e4f6178fb9e98c2b575cc1048c56ab286d2f"
+  },
+  "qualified": [
+    {
+      "path": ".local/dev046-device-results/transport-race/tests-final17.log",
+      "sha256": "9ef546cbb3d32c678a1f1c0d93322a1fa2a3b7750a0ebdd61f69eb8fbd3149bd",
+      "tests": 17,
+      "pass": 17,
+      "fail": 0
+    },
+    {
+      "path": ".local/dev046-device-results/transport-race/regression26-final.log",
+      "sha256": "412b0cf2cfdcb751b3588fc006ffd1c5aebbdc0d092a379e3fae5a38d6431025",
+      "tests": 26,
+      "pass": 26,
+      "fail": 0
+    },
+    {
+      "path": ".local/dev046-device-results/runtime-case-causal-final.log",
+      "sha256": "f13a5d9b7e9e727f8948f251ec80ec8253ba731c364b6b47ee04097b12f34ab6",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0
+    }
+  ],
+  "historical": {
+    "unchangedCanonicalNewCases": {
+      "path": ".local/dev046-device-results/transport-race/baseline15.log",
+      "tests": 15,
+      "pass": 10,
+      "fail": 5
+    },
+    "overbroadInitialPreservationOriginalCases": {
+      "path": ".local/dev046-device-results/transport-race/regression26-round1.log",
+      "tests": 26,
+      "pass": 25,
+      "fail": 1
+    },
+    "ingressOnlyCombinedReset": {
+      "path": ".local/dev046-device-results/runtime-case-causal-round1.log",
+      "tests": 7,
+      "pass": 5,
+      "fail": 2
+    }
+  },
+  "invariants": [
+    "No timer or local deadline increased.",
+    "Only successful original send callback plus complete correlated ingress can preserve graceful-close settlement.",
+    "Actual request Written and response validation/capture must finish before original deadline.",
+    "Unresolved send callback, missing/invalid capture, schema failure, wrong RPC and expired waits cannot fabricate acknowledgement or upgrade settled outcomes.",
+    "ws CLOSING denies new calls immediately; only existing replies/capture survive until physical close.",
+    "New reverse CALLs queued during close are not admitted.",
+    "Undelayed combined Reset retains original epoch1 command and actual epoch2 Boot/status sources.",
+    "Duplicate correlated replies cannot replace original pending capture; actual onWritten authority failure after close denies acknowledgement."
+  ],
+  "limitations": [
+    "Seven combined actor cases use ignored command-case actor overlay and volatile source/effect/authority ports.",
+    "Portable patch includes only transport plus focused15-case fixture/driver, not command-case actor additions.",
+    "No retained PostgreSQL, native transport, real-account or public device capability claim."
+  ],
+  "rootCanonicalPromotion": {
+    "canonical": true,
+    "transportSha256": "7fa4a35796c01fd3eda3204d29d57b32d3264dc2bac2c654009735e240631fce",
+    "focusedActualOwnedNodeVolatileCases": 17,
+    "focusedWrapperSeconds": 1.654,
+    "originalTransportCases": 26,
+    "structuralChecks": 2,
+    "regressionWrapperSeconds": 5.608,
+    "productionTypeScript": "Passed",
+    "native": "Not run on this transport graph",
+    "retainedPG": "Not yet run on this transport graph",
+    "normalActivated": false
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "task": "DEV-036",
+  "title": "Exact operation selection activated in the normal local application",
+  "description": "Paired actual Root native API/CLI and corrected browser build, with unchanged original records, protected configuration and schema049.",
+  "recordedAt": "2026-12-26T09:33:33.469753+00:00",
+  "status": "Active bounded local feature; whole task/release remains Partial",
+  "catalogRevision": "local-v1.28",
+  "operations": 95,
+  "schemaMigrationPerformed": false,
+  "normalTableHashesUnchanged": 19,
+  "normalCounts": {
+    "models": 4,
+    "stations": 2,
+    "suites": 3,
+    "runs": 3,
+    "frames": 58,
+    "run_checks": 17,
+    "targets": 6,
+    "environments": 3,
+    "users": 1,
+    "organizations": 1,
+    "organization_members": 1,
+    "onboarding_requests": 1,
+    "members": 5,
+    "projects": 3,
+    "developer_credentials": 0,
+    "developer_authorizations": 0,
+    "developer_connections": 0,
+    "invitations": 0,
+    "export_grants": 3
+  },
+  "protectedConfigurationHashesUnchanged": true,
+  "protectedConfigurationCount": 7,
+  "managedState": "ready",
+  "exactOperationFeatureAdvertised": true,
+  "nativeCliSchemaAndLoginHelp": "Passed",
+  "checks": [
+    {
+      "route": "/health/ready",
+      "status": 200,
+      "apiRevision": "local-v1.28"
+    },
+    {
+      "route": "/login",
+      "status": 200,
+      "apiRevision": null
+    },
+    {
+      "route": "/developers/cli",
+      "status": 200,
+      "apiRevision": null
+    },
+    {
+      "route": "/assets/apps/console/operation_selection_ui.js",
+      "status": 200,
+      "apiRevision": null
+    },
+    {
+      "route": "/api/auth/config",
+      "status": 200,
+      "apiRevision": "local-v1.28"
+    }
+  ],
+  "temporaryOwnedDatabaseRollbackCopyRemoved": true,
+  "previousQualifiedArtifactsRetained": true,
+  "artifacts": {
+    ".local/native/control-api": "8b6c4d96c7b123956f21c45a04232a587c6787a25a44454bc3d2213fcffedbc0",
+    ".local/native/control-api.build.json": "059794b39f89a14285a5202e1de4721180e85fbee065b72b0b9adcbc1dbe73ce",
+    ".local/native/lab": "251bad15440d54bd73c50e157f45ccbbe277da8b2d696f1f12a0a1b047824f15",
+    ".local/native/lab.build.json": "95cb83367d89ebfba56dcb047b29d95647f3f5843ec8404f5306bd0851e6cd7f",
+    "dist/site-manifest.json": "4be0b420062b0521a7301a89ccd77f62fc655a8dd7b047b384b1032a443f1f57"
+  },
+  "limitations": [
+    "No normal credential/account/protocol run was created by this activation smoke; real-account/browser flows use separate qualified owned fixtures.",
+    "Whole every-operation/client/accessibility/release and hosted/provider activation remain separate."
+  ]
+}

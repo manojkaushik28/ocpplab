@@ -1,0 +1,21 @@
+{
+  "task": "DEV-049",
+  "refreshedAt": "2026-12-25T21:04:52.641683+00:00",
+  "runtime": "ready",
+  "health": {
+    "ready": true,
+    "mode": "local"
+  },
+  "previewOrigin": "http://127.0.0.1:8787",
+  "catalogRevision": "local-v1.22",
+  "apiReferenceHttpStatus": 200,
+  "sessionDetailShellHttpStatus": 200,
+  "nativeApiSha256": "3562141dfe2e9cbe81c3e4ab716b60fc659bcabb656ff3e625ada899065caec4",
+  "siteManifestSha256": "bf36af95fbe24bcaad628db115c496a98d8360bd95faf5d516d25906f64ce993",
+  "databaseMigration": "041_site_lifecycle.sql (unchanged)",
+  "protectedConfigurationUnchanged": true,
+  "applicationCountsRetained": true,
+  "limitations": [
+    "Normal readiness/reference/nested HTML shell verified. Session mutations, actual captures/measurement/export/authority faults and focused browser review were confined to owned disposable workspaces."
+  ]
+}

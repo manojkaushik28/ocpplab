@@ -1,0 +1,35 @@
+{
+  "baselineId": "ocpp201-ed4-errata-2026-11-app15",
+  "task": "DEV-044",
+  "status": "Owner selected for local internal implementation; runtime not implemented or enabled",
+  "selectedAt": "2026-12-26T00:21:33.668302+00:00",
+  "approver": "Product owner (user in this conversation)",
+  "decision": "A \u2014 Select the pinned OCPP 2.0.1 candidate (recommended)",
+  "edition": "OCPP 2.0.1 Edition 4, 2025-12-03",
+  "errata": "2026-11",
+  "appendices": "Part 2 appendices v1.5",
+  "candidateManifest": "docs/standards/ocpp201-baseline-candidate.json",
+  "candidateManifestSha256": "d990a144dfc340b3cea0426b9a71d416afd2aa39d0e1abe585286fbf0afd9c94",
+  "archives": [
+    {
+      "archive": "appendices-v1.5.zip",
+      "sha256": "2a2f49b6138bc09d7467580639656bd738be0693e572d4c6a96313053df90780"
+    },
+    {
+      "archive": "edition4.zip",
+      "sha256": "b9d4f2aa7a8064662b5bf68108b73dd91dc6279bcdb6033fed1bd31563c98109"
+    },
+    {
+      "archive": "errata-2026-11.zip",
+      "sha256": "f48904cecffde9cf30cecebcd0cc2fba072d16a194053f92bf5df1c7c840ede7"
+    }
+  ],
+  "approvedScope": "Exact baseline for local internal implementation and independent qualification",
+  "runtimeEnabled": false,
+  "publicRedistributionApproved": false,
+  "remainingGates": [
+    "D03 version-specific action/profile selection",
+    "Independent draft-06/native validator and behavior/errata implementation and qualification",
+    "External/physical/hosted activation and public normative redistribution remain separate"
+  ]
+}

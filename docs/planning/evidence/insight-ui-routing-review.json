@@ -1,0 +1,37 @@
+{
+  "reviewedAt": "2026-12-24T08:53:03.684675+00:00",
+  "kind": "Observed browser and HTTP routing checkpoint, not complete accessibility acceptance",
+  "sources": {
+    "scripts/dev.py": "7a8832f36b924bbeab19d8c8980f9124ceb59a0ab22c9a964c344ea97fc73052",
+    "scripts/build.py": "4d431db7541bf030f5f34a578200495b0d3af0520c13013a9ac37ead548e7113",
+    "scripts/pages.py": "54757f3b23c966bf3b52c0286bb66aa915a529b331a4f141d7eba5abd489566b",
+    "apps/console/assistant.ts": "26c39ed135030d4ae63b9e6b541df157f989779087afecc263558a8d69b4bebd",
+    "apps/console/workspaces.ts": "26d359060c8442265b36c0934e473aabdb1410852daeda5532f531781581833c",
+    "tests/test_http.py": "a1da461727f3226d272096cbb83b95331ae482f13780bed9e537e04afe8e1613"
+  },
+  "observations": [
+    "Real-account stack at 8787 redirects /platform to Keycloak sign-in.",
+    "Separate temporary fixture used the test DB and explicit development identities; owner configuration and real application authentication remained separate.",
+    "Project/environment forms rendered with labels and revisions.",
+    "Environment selector navigated to the chosen environment and updated scoped links.",
+    "Fleet insight initially exposed an omitted preview route. Server/build now derive navigation routes from the shared list.",
+    "Seven real HTTP tests pass, including every generated private console screen and publication boundaries.",
+    "Fleet insight unconfigured state rendered after the fix, with routes to test runs and actual analytics.",
+    "No horizontal document overflow at 746px or temporary 390px viewport. Viewport reset after review.",
+    "Temporary review tab and fixture processes closed; normal real-account stack remains running."
+  ],
+  "checks": {
+    "rootUnitTests": 36,
+    "viewerTests": 11,
+    "publicRoutes": 37,
+    "localLinksAndAssets": 841,
+    "realAppReady": 200,
+    "realAppInsightShell": 200,
+    "unauthenticatedWorkspaceData": 401,
+    "realAppFixtureLogin": 404
+  },
+  "limits": [
+    "Configured positive-answer browser flow, full keyboard/contrast/200-percent-zoom acceptance and live providers remain open.",
+    "These observations do not promote SCN/AC/DX registers."
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "task": "DEV-036",
+  "qualifiedAt": "2026-12-25T15:12:42.098904+00:00",
+  "sources": {
+    "packages/contracts/catalog.ts": "fe8d31b61ed28613840b7eff7ffb911c0e8f719f736afa02abf1c8c4917d297b",
+    "packages/contracts/client_dispositions.json": "0f3fdf7e5290b055f6c6fd094dc7ee2269ef32d035d0f55a78818fdfd4ed06e9",
+    "apps/api/control_contracts.ts": "8521d9a056643814108bc4c18aeba34e422054e3e76e73b1da483b3f0b70450a",
+    "scripts/generate_clients.py": "a7c03216c8e23f2ceca1b0f548c57587363fe551b3f8d32ed4f249eede73e6a9",
+    "scripts/qualify_client_discovery.py": "1ec37d663a4bbab07fa8cc4a9f0aee2a8b4b3bb6fffca9a7dd2784d812a0dc40",
+    "tests/test_client_discovery.py": "731c09448bc80a3aeb3b95a6f0a60f41488b3bd9c3961098f6dad2fbd320ae6c",
+    "tests/catalog_discovery_test.py": "5a69915e342c7d07211aa77a424f4a248b5da5e6825ee7f52b4b69fe802c4ee3"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "34cdf1496e42b573844c08d4ca80743c0bc9d71e4b56a181667c7f97b567f90e"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "ab96b0972fa6d6920510df11905bcc8d709971ff9149e5f5f3af58806c3daba7"
+    }
+  },
+  "checks": [
+    {
+      "name": "generated",
+      "command": [
+        "python3",
+        "scripts/generate_clients.py",
+        "--check"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev036-qualification-generated.log",
+      "logSha256": "c96e2db8abda66bc92966e8e27fc2036e9e5344728588a9306c340f6c6c069cc"
+    },
+    {
+      "name": "types",
+      "command": [
+        "node_modules/.bin/tsc",
+        "--noEmit"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev036-qualification-types.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "unit",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 70,
+      "exitCode": 0,
+      "log": ".local/dev036-qualification-unit.log",
+      "logSha256": "00dba65c5640eb65fac459c0ea05ff5759f5f44b55fc4f9aa757d284f8e33026"
+    },
+    {
+      "name": "native-discovery",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/catalog_discovery_test.py"
+      ],
+      "tests": 3,
+      "exitCode": 0,
+      "log": ".local/dev036-qualification-native-discovery.log",
+      "logSha256": "5bcc46607aa50ef3986f3e9d3b3d2aa4ecc4a3dad89e3566dab0f41380a60269"
+    },
+    {
+      "name": "control",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/control_contracts_test.py"
+      ],
+      "tests": 5,
+      "exitCode": 0,
+      "log": ".local/dev036-qualification-control.log",
+      "logSha256": "7258bb2d0b1126e10f87334d30cb9f144cd1a1a56416a317778e69c846815870"
+    },
+    {
+      "name": "native-api",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "native_api_test.py"
+      ],
+      "tests": 30,
+      "exitCode": 0,
+      "log": ".local/dev036-qualification-native-api.log",
+      "logSha256": "2ab467c2d8062b63e0c2985f566f1339009136c71927462a7eea5930926986bc"
+    },
+    {
+      "name": "identity-sdk-mcp",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/identity_integration.py"
+      ],
+      "tests": 8,
+      "exitCode": 0,
+      "log": ".local/dev036-qualification-identity-sdk-mcp.log",
+      "logSha256": "d061aa904fa9105cff6a081ac36f6edc7bb99a8db65fbf47879bdb800ea148c6"
+    }
+  ],
+  "totalTests": 116,
+  "catalogRevision": "local-v1.15",
+  "operations": 37,
+  "generatedArtifacts": {
+    "operations.json": "b187304b3fd2cdfc328f5773750fedc4da4c28af265b613b25dcac44c2ebd278",
+    "openapi.json": "54d3b10f238124fce807b61ce9d9c00a39078f420c4ec30c11e3507b9c75f927",
+    "parity.json": "9492dffb44a525dfcc2a6484f0a858d27db21c2a577f6c9c5090b9f862495b71",
+    "typescript/src/operations.ts": "7aa0255d7f389ed1c7f6a81e0b25d0c94aebb51098f816124d01ad77fc444d17",
+    "python/evcharginglab/operations.py": "ff3933cc694c0406a78c812143948971ee1d2f379d241676150045132a9f77ec"
+  },
+  "coverage": [
+    "Actual generation checks drift without rewriting shipped output; duplicate IDs/routes, lifecycle contradictions and missing/extra reviewed dispositions refuse.",
+    "All 37 released operations have explicit UI, CLI, TypeScript, Python, read-only MCP and documentation dispositions.",
+    "Native API, unchanged native CLI and generated catalog are equal. Every advertised revision is actually exercised; local-v1.14 rejection was fixed by a shared revision list. Unsupported revision remains a typed 406 with request correlation.",
+    "Existing actual native control/status/error/replay and real verified-account/scoped SDK/MCP regressions pass."
+  ],
+  "limitations": [
+    "This is a bounded discovery checkpoint, not success/error equivalence for all 37 operations through every client.",
+    "Current UI disposition names a shipped renderer/behavior; it does not prove every UI state or accessible interaction.",
+    "CLI remains the unchanged qualified binary because its schema output is byte-semantically equal to the generated catalog.",
+    "Registry publication, hosted developer OAuth, confirmed MCP writes, new operation grants, model/external target activation and full release remain outside this checkpoint."
+  ]
+}

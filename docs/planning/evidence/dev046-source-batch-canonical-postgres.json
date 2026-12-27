@@ -1,0 +1,80 @@
+{
+  "format": "local-device201-source-batch-pg@1",
+  "status": "PassedScopedSQLOnly",
+  "seconds": 4.98,
+  "observed": {
+    "ok": true,
+    "format": "local-device201-source-batch-pg@1",
+    "cases": [
+      {
+        "id": "01_exact_scoped_order_and_same_client",
+        "queries": 11
+      },
+      {
+        "id": "02_missing_original_payload_denied",
+        "queries": 9
+      },
+      {
+        "id": "03_new_member_after_independent_original_snapshot",
+        "queries": 12
+      },
+      {
+        "id": "04_payload_purge_after_independent_snapshot",
+        "queries": 10
+      },
+      {
+        "id": "05_payload_share_blocks_concurrent_purge_then_releases",
+        "queries": 17
+      },
+      {
+        "id": "06_metadata_share_blocks_concurrent_exclusive_lock",
+        "queries": 15
+      },
+      {
+        "id": "07_fresh_final_seen_detects_same_transaction_payload_loss_and_rolls_back",
+        "queries": 12
+      },
+      {
+        "id": "08_get_scope_and_final_seen_boundaries",
+        "queries": 12
+      }
+    ],
+    "caseCount": 8,
+    "actual": {
+      "postgresql": true,
+      "canonicalRepository": true,
+      "sameClient": true,
+      "nestedShareLockQuery": true
+    },
+    "controlled": {
+      "authoredAdmission": true,
+      "syntheticEntryPayloads": true,
+      "testBoundaryMutations": true
+    },
+    "notRun": [
+      "Current IAM",
+      "Owned actor/socket protocol",
+      "Native/Perry",
+      "Whole retained control latency improvement"
+    ],
+    "queries": 98
+  },
+  "sourceInventorySha256": "d733dea4f7cffef59ea06a760e8858c80b622a53fa4cc5f4c18e788244640d1b",
+  "sourceFiles": 21,
+  "normalProtectedUnchanged": true,
+  "protectedFiles": 164,
+  "notRun": [
+    "Native/Perry",
+    "Current IAM",
+    "Owned actor/socket protocol",
+    "Whole retained control latency improvement"
+  ],
+  "rootWrapperSeconds": 5.367,
+  "cleanup": {
+    "stopped": true,
+    "dataRemoved": true,
+    "port": 58761,
+    "normalExcluded": true
+  },
+  "sourceReportSha256": "e0a3e6b0e0c87471be2a119e7ffce06e0ae6702de693da9cbf94101774bd6a5a"
+}

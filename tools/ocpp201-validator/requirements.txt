@@ -1,0 +1,3 @@
+# Independent qualification oracle only; no Python product service.
+jsonschema==4.24.0
+rfc3339-validator==0.1.4

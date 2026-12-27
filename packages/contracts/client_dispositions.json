@@ -1,0 +1,576 @@
+{
+  "version": 1,
+  "description": "Reviewed UI URLs use explicit workspace/environment/resource placeholders. renderer identifies the shipped private HTML template; it is not a customer navigation URL.",
+  "operations": {
+    "environment.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/overview",
+      "description": "Current environment and current authority",
+      "renderer": "/w/pilot/e/local/overview"
+    },
+    "stations.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Saved configurations; also used in Overview and run selection",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "stations.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations/{id}",
+      "description": "Station detail and original repeat-run station review",
+      "renderer": "/w/pilot/e/local/station-detail"
+    },
+    "stations.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations/new",
+      "description": "Explicit station creation",
+      "renderer": "/w/pilot/e/local/stations/new"
+    },
+    "models.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/models",
+      "description": "Immutable revision list and station model choices",
+      "renderer": "/w/pilot/e/local/models"
+    },
+    "models.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/models",
+      "description": "Load a revision for editing; station choice compatibility inspection",
+      "renderer": "/w/pilot/e/local/models"
+    },
+    "models.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/models",
+      "description": "Save a new model family",
+      "renderer": "/w/pilot/e/local/models"
+    },
+    "models.revise": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/models",
+      "description": "Save an immutable revision",
+      "renderer": "/w/pilot/e/local/models"
+    },
+    "sites.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sites",
+      "description": "Sites and station metadata choices",
+      "renderer": "/w/pilot/e/local/sites"
+    },
+    "sites.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sites",
+      "description": "Explicit site creation",
+      "renderer": "/w/pilot/e/local/sites"
+    },
+    "stations.update": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations/{id}",
+      "description": "Revision-guarded metadata/site/archive save",
+      "renderer": "/w/pilot/e/local/station-detail"
+    },
+    "suites.validate": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/suites",
+      "description": "Validate edited suite without execution",
+      "renderer": "/w/pilot/e/local/suites"
+    },
+    "suites.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/suites",
+      "description": "Load saved revision, export definition and repeat-run review",
+      "renderer": "/w/pilot/e/local/suites"
+    },
+    "targets.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations/new",
+      "description": "Inspect the explicitly selected sealed target",
+      "renderer": "/w/pilot/e/local/stations/new"
+    },
+    "targets.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations/new",
+      "description": "Approved internal target choices",
+      "renderer": "/w/pilot/e/local/stations/new"
+    },
+    "suites.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/suites",
+      "description": "Saved revisions and run selection",
+      "renderer": "/w/pilot/e/local/suites"
+    },
+    "suites.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/suites",
+      "description": "Save an immutable suite",
+      "renderer": "/w/pilot/e/local/suites"
+    },
+    "suites.revise": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/suites",
+      "description": "Save an immutable revision",
+      "renderer": "/w/pilot/e/local/suites"
+    },
+    "runs.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/runs",
+      "description": "Actual run history",
+      "renderer": "/w/pilot/e/local/runs"
+    },
+    "runs.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/runs",
+      "description": "Explicit review and run admission",
+      "renderer": "/w/pilot/e/local/runs"
+    },
+    "runs.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/runs/{id}",
+      "description": "Actual result, repeat review and authorized evidence manifest",
+      "renderer": "/w/pilot/e/local/run-detail"
+    },
+    "runs.frames": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/runs/{id}",
+      "description": "Retained captured protocol messages; manifest-capable detail can use embedded evidence",
+      "renderer": "/w/pilot/e/local/run-detail"
+    },
+    "runs.cancel": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/runs/{id}",
+      "description": "Explicit authorized cancellation",
+      "renderer": "/w/pilot/e/local/run-detail"
+    },
+    "runs.report": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/runs/{id}",
+      "description": "Entitled JSON/JUnit evidence download",
+      "renderer": "/w/pilot/e/local/run-detail"
+    },
+    "traces.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/traces",
+      "description": "Scoped filters and retained frame investigation",
+      "renderer": "/w/pilot/e/local/traces"
+    },
+    "schedules.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/schedules",
+      "description": "Bounded local schedules and tick history",
+      "renderer": "/w/pilot/e/local/schedules"
+    },
+    "schedules.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/schedules",
+      "description": "Create using explicit scoped service authority",
+      "renderer": "/w/pilot/e/local/schedules"
+    },
+    "schedules.update": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/schedules",
+      "description": "Revision-guarded enable/disable",
+      "renderer": "/w/pilot/e/local/schedules"
+    },
+    "events.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/traces",
+      "description": "Bounded live event checkpoints; selected run filter when applicable",
+      "renderer": "/w/pilot/e/local/traces"
+    },
+    "runs.events": {
+      "state": "not-exposed",
+      "route": null,
+      "description": "Per-run event feed is available to API/CLI/SDK/MCP; the current trace UI consumes the environment feed with runId filtering.",
+      "renderer": null
+    },
+    "operations.get": {
+      "state": "not-exposed",
+      "route": null,
+      "description": "Generic clients can poll the durable operation; the console reads the associated run directly.",
+      "renderer": null
+    },
+    "analytics.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/analytics",
+      "description": "Observed run outcomes and denominators",
+      "renderer": "/w/pilot/e/local/analytics"
+    },
+    "sessions.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions",
+      "description": "Retained virtual charging-session correlations",
+      "renderer": "/w/pilot/e/local/sessions"
+    },
+    "health.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/health",
+      "description": "Observed status, source times and explicit refresh",
+      "renderer": "/w/pilot/e/local/health"
+    },
+    "retention.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/settings",
+      "description": "Read retention policy/activity",
+      "renderer": "/w/pilot/e/local/settings"
+    },
+    "protocol.actions": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/playground",
+      "description": "Private offline action forms and original examples",
+      "renderer": "/w/pilot/e/local/playground"
+    },
+    "protocol.validate": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/playground",
+      "description": "Offline validation without protocol dispatch",
+      "renderer": "/w/pilot/e/local/playground"
+    },
+    "cases.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/suites",
+      "description": "Original case catalog and unchanged draft workflow selection in the suite editor.",
+      "renderer": "/w/pilot/e/local/suites"
+    },
+    "cases.results": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/suites",
+      "description": "Bounded latest/historical case evidence inspection in the suite catalog.",
+      "renderer": "/w/pilot/e/local/suites"
+    },
+    "fleet.stations": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Current source-separated fleet query, availability, filters and paging",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "sites.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sites",
+      "description": "Current site editor inspection",
+      "renderer": "/w/pilot/e/local/sites"
+    },
+    "sites.update": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sites",
+      "description": "Site revision/archive/restore editor",
+      "renderer": "/w/pilot/e/local/sites"
+    },
+    "stations.assignsite": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sites",
+      "description": "Explicit atomic station assignment form",
+      "renderer": "/w/pilot/e/local/sites"
+    },
+    "sessionhistory.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions",
+      "renderer": "/w/pilot/e/local/sessions",
+      "description": "Current retained-attempt query and original measurement detail, accessible chart/table/JSON and entitled audited export; whole release acceptance remains open."
+    },
+    "sessionhistory.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions/{id}",
+      "renderer": "/w/pilot/e/local/session-detail",
+      "description": "Current retained-attempt query and original measurement detail, accessible chart/table/JSON and entitled audited export; whole release acceptance remains open."
+    },
+    "sessionhistory.export": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions/{id}",
+      "renderer": "/w/pilot/e/local/session-detail",
+      "description": "Current retained-attempt query and original measurement detail, accessible chart/table/JSON and entitled audited export; whole release acceptance remains open."
+    },
+    "modelcatalog.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/models",
+      "renderer": "/w/pilot/e/local/models",
+      "description": "Original simulator template discovery/review, unchanged immutable materialization, explicit authored prefill and exact saved-model station handoff; no physical or OEM qualification claim."
+    },
+    "modelcatalog.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/models",
+      "renderer": "/w/pilot/e/local/models",
+      "description": "Original simulator template discovery/review, unchanged immutable materialization, explicit authored prefill and exact saved-model station handoff; no physical or OEM qualification claim."
+    },
+    "modelcatalog.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/models",
+      "renderer": "/w/pilot/e/local/models",
+      "description": "Original simulator template discovery/review, unchanged immutable materialization, explicit authored prefill and exact saved-model station handoff; no physical or OEM qualification claim."
+    },
+    "stationinvestigation.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations/{id}",
+      "renderer": "/w/pilot/e/local/station-detail",
+      "description": "Source-labelled saved configuration, current connection observations and retained run/session investigation"
+    },
+    "authorizationcatalog.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-authorizations",
+      "renderer": "/w/pilot/e/local/test-authorizations",
+      "description": "Scoped synthetic alias catalog validation, immutable revisions and source availability"
+    },
+    "authorizationcatalog.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-authorizations",
+      "renderer": "/w/pilot/e/local/test-authorizations",
+      "description": "Scoped synthetic alias catalog validation, immutable revisions and source availability"
+    },
+    "authorizationcatalog.validate": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-authorizations",
+      "renderer": "/w/pilot/e/local/test-authorizations",
+      "description": "Scoped synthetic alias catalog validation, immutable revisions and source availability"
+    },
+    "authorizationcatalog.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-authorizations",
+      "renderer": "/w/pilot/e/local/test-authorizations",
+      "description": "Scoped synthetic alias catalog validation, immutable revisions and source availability"
+    },
+    "authorizationcatalog.revise": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-authorizations",
+      "renderer": "/w/pilot/e/local/test-authorizations",
+      "description": "Scoped synthetic alias catalog validation, immutable revisions and source availability"
+    },
+    "authorizationstate.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/runs/{id}",
+      "renderer": "/w/pilot/e/local/run-detail",
+      "description": "Retained synthetic authorization/cache observations and actual fixture-reset journal"
+    },
+    "testtariffs.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "testtariffs.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "testtariffs.validate": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "testtariffs.preview": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "testtariffs.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "testtariffs.revise": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "testtariffs.retire": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "testtariffassociations.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "testtariffassociations.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "testtariffassociations.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "testtariffassociations.revise": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "testtariffassociations.retire": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/test-tariffs",
+      "renderer": "/w/pilot/e/local/test-tariffs",
+      "description": "Original test tariff and connector association definitions, immutable revisions and availability history"
+    },
+    "sessioncost.preview": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions/{sessionId}",
+      "renderer": "/w/pilot/e/local/session-detail",
+      "description": "Explicit retrospective retained-session preview, immutable estimate review/sealing and entitled export"
+    },
+    "sessioncost.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions/{sessionId}",
+      "renderer": "/w/pilot/e/local/session-detail",
+      "description": "Explicit retrospective retained-session preview, immutable estimate review/sealing and entitled export"
+    },
+    "sessioncost.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions/{sessionId}",
+      "renderer": "/w/pilot/e/local/session-detail",
+      "description": "Explicit retrospective retained-session preview, immutable estimate review/sealing and entitled export"
+    },
+    "sessioncost.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions/{sessionId}",
+      "renderer": "/w/pilot/e/local/session-detail",
+      "description": "Explicit retrospective retained-session preview, immutable estimate review/sealing and entitled export"
+    },
+    "sessioncost.export": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/sessions/{sessionId}",
+      "renderer": "/w/pilot/e/local/session-detail",
+      "description": "Explicit retrospective retained-session preview, immutable estimate review/sealing and entitled export"
+    },
+    "models201.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/models",
+      "description": "List independent immutable OCPP 2.0.1 model revisions.",
+      "renderer": "/w/pilot/e/local/ocpp201/models"
+    },
+    "models201.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/models",
+      "description": "Load an exact original model revision for review.",
+      "renderer": "/w/pilot/e/local/ocpp201/models"
+    },
+    "models201.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/models",
+      "description": "Save a separate 201 model family.",
+      "renderer": "/w/pilot/e/local/ocpp201/models"
+    },
+    "models201.revise": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/models",
+      "description": "Save an immutable 201 model revision; full browser conflict matrix remains open.",
+      "renderer": "/w/pilot/e/local/ocpp201/models"
+    },
+    "targets201.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Choose an exact selected internal 201 target.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "stations201.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "List selected-profile virtual stations independently of legacy inventory.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "stations201.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Inspect exact station identity, bindings and revision.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "stations201.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Create a 201 virtual station using reviewed immutable references.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "stations201.rebind": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Explicitly rebind with the retained quoted If-Match precondition.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "stations201.archive": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Explicitly archive the exact station revision.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "suites201.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/suites",
+      "description": "List independent immutable 201 suite revisions and run choices.",
+      "renderer": "/w/pilot/e/local/ocpp201/suites"
+    },
+    "suites201.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/suites",
+      "description": "Load the exact original suite definition for review.",
+      "renderer": "/w/pilot/e/local/ocpp201/suites"
+    },
+    "suites201.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/suites",
+      "description": "Save a 201 suite after separately labelled local typed draft checks.",
+      "renderer": "/w/pilot/e/local/ocpp201/suites"
+    },
+    "suites201.revise": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201/suites",
+      "description": "Save an immutable 201 suite revision; full browser conflict matrix remains open.",
+      "renderer": "/w/pilot/e/local/ocpp201/suites"
+    },
+    "runs201.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "List recorded metadata; current gates are not inferred from list rows.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "runs201.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Inspect current retained proof separately from historical outcomes.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "runs201.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Admit the reviewed exact station/suite/seed; receipt is not completion.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "runs201.cancel": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Request scoped cancellation separately from terminal cleanup.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "runs201.frames": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Inspect original redacted frames and validation provenance.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "runs201.report": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "description": "Request an explicitly entitled, audited original JSON report.",
+      "renderer": "/w/pilot/e/local/ocpp201"
+    },
+    "protocol201.validate": {
+      "state": "not-exposed",
+      "description": "Independent selected five-action payload validation is available through API/CLI/SDK/read-only MCP; the 201 suite editor performs explicitly local typed checks and does not call this operation.",
+      "route": null,
+      "renderer": null
+    },
+    "runs201.journal": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
+      "renderer": "/w/pilot/e/local/ocpp201",
+      "description": "Explicit retained terminal journal with original cores, attempts, authored expected/actual comparisons and source references; separate exact grant."
+    }
+  }
+}

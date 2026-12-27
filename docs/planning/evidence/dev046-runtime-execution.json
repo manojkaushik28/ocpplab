@@ -1,0 +1,78 @@
+{
+  "format": "local-device201-execution-port@1",
+  "status": "ControlledFixtureOnly",
+  "initial20": {
+    "caseCount": 20,
+    "actualClasses": [
+      "AsyncDeviceRuntime",
+      "RetainedRuntimeClaim",
+      "createOwnedRuntimeBinding",
+      "PgOwnedDeviceIdentityLoader",
+      "PgExecutionTransactions"
+    ],
+    "boundary": "Actual first opening and reservation; deliberately stopped BEFORE socket",
+    "controlled": [
+      "SQL",
+      "current registry"
+    ]
+  },
+  "cas20": {
+    "caseCount": 20,
+    "actualClasses": [
+      "PgRuntimeExecution.transition",
+      "PgRuntimeExecutionEvidence",
+      "PgConnectionOriginals",
+      "Device201Validation"
+    ],
+    "controlled": [
+      "private owned intent/observations",
+      "SQL",
+      "transaction runner"
+    ],
+    "actualActorSocketRetainedProof": false
+  },
+  "wrapper": {
+    "groups": 2,
+    "pass": 2,
+    "checks": 40,
+    "elapsedSeconds": 2.441
+  },
+  "strictTypescript": "Passed",
+  "sourcePins": {
+    "module": "bf27a570171a6da4b4f7ccf04fefff0aaa5bda6405165af41fc9c5bb648b0371",
+    "portablePatch": "5bada7ba8308f8712ad0cfd9f741a42ee77b05a2e970c4f6b7daf03161b523c3",
+    "snapshotManifest": "97956aeece2a7dbf0836e09261cef9fee8bba874a92e740c54521209821a1500",
+    "importInventory": "0a88a58e91c124ed5415bf3c488b9046f607d1d90e6dd50f2cbd1abf9d58839f"
+  },
+  "externalPrerequisite": {
+    "helperPatch": ".local/dev046-execution-evidence/runtime-evidence-portable.patch",
+    "sha256": "931933747c523ea8a45109b980920db7c9c552b1cdf679b02dab089d37dbc9b1",
+    "sameSourceVerified": true
+  },
+  "notRun": [
+    "Actual retained producer/source factory composition",
+    "Actual PostgreSQL capacity concurrency",
+    "Native runtime lifecycle",
+    "Real identity authority",
+    "Actual Ready Reset/Reconnect transition composition",
+    "Common Cleaning/Terminal gate",
+    "Full owned-socket runtime"
+  ],
+  "normalChanges": false,
+  "compilerStarted": false,
+  "servicesStarted": false,
+  "preservedPriorCheckpoints": [
+    "checkpoint-initial20",
+    "checkpoint-final-read-lock-failure",
+    "cas-round1.log"
+  ],
+  "rootIntegration": {
+    "canonicalPromoted": true,
+    "wrapperGroups": 2,
+    "sameCases": 40,
+    "elapsedSeconds": 2.32,
+    "fixtureDelta": "Mandatory denied steps.enter placeholder added to pre-socket fixture after Step interface promotion; no production guard relaxation.",
+    "currentHelper": "docs/planning/evidence/dev046-runtime-evidence.json",
+    "scope": "Controlled SQL and registry; initial actual actor deliberately stops before socket; CAS uses controlled owned intent. No real PostgreSQL/IAM/native/full retained runtime proof."
+  }
+}

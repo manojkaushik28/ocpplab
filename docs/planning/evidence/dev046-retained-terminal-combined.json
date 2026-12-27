@@ -1,0 +1,76 @@
+{
+  "format": "local-device201-retained-initial-integration@1",
+  "status": "PassedScopedControlledAdmissionRegistry",
+  "seconds": 7.131,
+  "observed": {
+    "format": "local-device201-retained-initial-pg@1",
+    "ok": true,
+    "stage": "ReadyAndOwnedClose",
+    "mode": "CommonTerminal",
+    "actual": {
+      "PostgreSQL": true,
+      "ownedStationCsmsSockets": true,
+      "selectedValidator": true,
+      "retainedAdapters": true,
+      "commonTerminalBridge": true
+    },
+    "controlled": {
+      "admissionSQL": true,
+      "currentIdentityRegistry": true,
+      "commonCleanupIntentSQL": false
+    },
+    "frames": 8,
+    "wires": 2,
+    "controls": [],
+    "stepOutcomes": [],
+    "terminalReceipt": {
+      "source": {
+        "kind": "RuntimeCleanup",
+        "id": "terminal",
+        "fingerprint": "e1fc0b1ae642a499f286fe5122aa08b3fd30e11a973dd23679fda7e885a8baf7",
+        "classification": "RetainedPort"
+      },
+      "cleanup": "Complete",
+      "reason": null,
+      "runtimeRevision": 4,
+      "onlineReleased": true,
+      "termination": {
+        "state": "Cancelled",
+        "reason": "OWNER_REQUESTED_CLOSE",
+        "cancelRequested": false
+      }
+    },
+    "classification": "RetainedPort",
+    "databaseScopes": 62,
+    "commonDeadlineFractionMicroseconds": null,
+    "deadlineDenials": [],
+    "normalActivated": false,
+    "notRun": [
+      "Real IAM",
+      "Protocol Steps and active transaction controls",
+      "Common run result finalization and device gate",
+      "Native integrated runtime"
+    ]
+  },
+  "schemaPins": {
+    "apps/api/device201/source/schema.proposal.sql": "a4d5dcf0933bc387173f37a08791a8997eba1a9e079c294966e8ecdbe3ec02a6",
+    "apps/api/device201/authority/schema.proposal.sql": "1597d91005a11d0ae38c0b30e9737e9c73856a565b6059be4fa535d305725589",
+    "apps/api/device201/effects/schema.proposal.sql": "70f005a5cc72476d5f0e3f9bc144e84c3e300bb7e57ed7cb1c32b72b8ff14014",
+    "apps/api/device201/provenance.schema.proposal.sql": "c4dd2edf2db5d66eb72d097c1e6c51da9a15fe7c3a9f987afef6093667e6389b",
+    "apps/api/device201/connection/schema.proposal.sql": "55fd8c9a1fddffc3eef9fa3f7d78301699da9eef93adadbacd7489fbd3615bc1",
+    "apps/api/device201/steps/schema.proposal.sql": "4199b3c11568ca390814e01605ee3b332e109b052985ca60d1a3e60ca4f8898d"
+  },
+  "sourceFiles": 132,
+  "sourceInventorySha256": "7a48c3ce19cfda72625ccac2eef896d32c2704bcfe75597c1adedb91c6e195b9",
+  "normalProtectedUnchanged": true,
+  "protectedFiles": 164,
+  "normalActivated": false,
+  "rootWrapperSeconds": 7.529,
+  "cleanup": {
+    "stopped": true,
+    "dataRemoved": true,
+    "port": 58283
+  },
+  "sourceReportSha256": "3e5f29781950413ce342ab99bbab41583968d2d0bc87e1adbd85163673ecf5c4",
+  "scope": "Combined canonical compact@2/batched source/transaction-local planner/retained Step graph; actual PostgreSQL/owned-socket common terminal lifecycle; controlled admission/current registry; common gate remains Pending"
+}

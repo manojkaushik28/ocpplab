@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 1,
+  "title": "Complete task implementation specifications",
+  "description": "Task-specific interface/data/invariant contracts; canonical task scope and linked domain requirements are merged by scripts/specs.py. Documentation never marks execution complete.",
+  "reviewedOn": "2026-12-27 UTC",
+  "contracts": {
+    "DEV-001": {
+      "interface": "Native HTTP listener, /health/live, startup/shutdown signals",
+      "dataContract": "Pinned Perry build manifest, request/response fixture and owned port lifecycle",
+      "verification": "Listen on 127.0.0.1 only; answer a real request, stop the process, then prove the port is released; compiler success alone fails acceptance."
+    },
+    "DEV-002": {
+      "interface": "OCPP-J WebSocket client/server handshake and bounded peer lifecycle",
+      "dataContract": "Connection epoch, pending CALL map, receive queue, timeout and capture sink",
+      "verification": "Inject wrong protocol, duplicate/late response, binary/oversize frame and disconnect; none may settle another CALL or survive bounded close."
+    },
+    "DEV-003": {
+      "interface": "Native PostgreSQL repository and draft-04 validation boundaries",
+      "dataContract": "Owned migration/checksum ledger, committed records, exact values and fixture-only failure cluster",
+      "verification": "Commit and rollback exact values, race two API processes, crash only the disposable database and verify truthful 503/recovery without duplicate admission."
+    },
+    "DEV-004": {
+      "interface": "Official STD-01 archive acquisition and local validator input",
+      "dataContract": "Immutable archive/artifact digests, 56 schema identities, action-to-clause and usage register",
+      "verification": "Verify all 64 archive members and seven implemented-action provenance; changed bytes fail; local artifact approval never enables public redistribution."
+    },
+    "DEV-005": {
+      "interface": "Doctor, build/start/stop/no-build and isolated clean qualification commands",
+      "dataContract": "Owned data/service namespaces, build manifests, protected identity configuration and retained canaries",
+      "verification": "Fresh source without local outputs/credentials builds and starts; killed publication recovers; application and Keycloak records survive explicit service stop/restart."
+    },
+    "DEV-006": {
+      "interface": "Environment /v1 catalog, every released resource handler, /events and run event replay",
+      "dataContract": "Versioned request/response/error schemas, operation classification, opaque cursor binding and versioned event envelope",
+      "verification": "Prove catalog/handler/status/schema parity, cross-scope and changed-filter cursor rejection, response-loss idempotency, per-run ordering and explicit replay gaps; do not advertise unimplemented handlers."
+    },
+    "DEV-007": {
+      "interface": "Workspace projects/environments list/create/detail and scoped repositories",
+      "dataContract": "Project/environment identities, composite foreign keys and membership/environment seed transaction",
+      "verification": "Create two environments and attempt every direct/indirect foreign reference; setup rollback leaves no half-seeded environment and revoked membership is checked on every read/write."
+    },
+    "DEV-008": {
+      "interface": "Explicit local fixture sign-in, service identity grants and administrator membership operations",
+      "dataContract": "Monotonic member/account policy revisions, exact scoped credential generation/ceiling, durable grant revocation, recipient/membership-bound invitation consumption and serialized last-admin lock",
+      "verification": "Queued/active role or MFA remove/restore, token rotation/revocation/expiry, owner disable/logout and exact dispatch scope deny new effects while bounded run-owned cleanup remains possible; schedules and ADK jobs reauthorize; concurrent last-admin removals cannot both commit."
+    },
+    "DEV-009": {
+      "interface": "Internal target discovery/detail and run admission target resolution",
+      "dataContract": "Immutable internal target revision and deny-default target kind policy",
+      "verification": "Forge foreign/external or changed target IDs through UI/API/CLI; all fail before WebSocket creation; existing snapshots retain the original approved revision."
+    },
+    "DEV-010": {
+      "interface": "Run/schedule/bulk admission budget reservation and usage observation",
+      "dataContract": "Durable per-run station reservation; executing and online leases; explicit release/quarantine; observed operational wall-clock usage, with workspace serialization at capacity acquisition.",
+      "verification": "Race two native API/runner processes for the final executing slot; concurrent API/scheduler/retry admission never exceeds two running jobs or ten online reservations. Cancel, queue expiry, lease loss and cleanup release exactly once, and uncertain online ownership stays quarantined until the approved cleanup bound."
+    },
+    "DEV-011": {
+      "interface": "Durable job admission, worker claims, heartbeats and transition outbox",
+      "dataContract": "Atomic job/snapshot/reservation/event admission; row-locked active fence with expiry evaluated after lock waits; per-run ordered durable metadata outbox and separate terminal cleanup state.",
+      "verification": "Kill before/after admission, claim, outbound capture, response capture and terminal commit; no partial admission or uncertain replay, one logical run after response loss, no stale/expired writes after lock waits, and durable events replay the committed state with stable IDs."
+    },
+    "DEV-012": {
+      "interface": "Protocol capture, error/audit logging, reports and AI retrieval sanitization",
+      "dataContract": "Original volatile schema verdict; bounded per-run stable aliases and versioned redaction; sanitized frame/assertion/error/report/model data; payload-free blocking capture gaps and nonblocking diagnostics.",
+      "verification": "Native wire peers receive original identifiers while database/JSON/JUnit/CLI/model/log views contain only scoped aliases; nested keys, free error text, malformed frames and bounded redaction failure record safe diagnostics and block incomplete evidence. Legacy local-v1.3 headers are explicitly rechecked."
+    },
+    "DEV-013": {
+      "interface": "Retention reads, fixed-policy sweep and export/download invalidation",
+      "dataContract": "Seven-day evidence and 90-day audit expiry; metadata-only durable tombstones and bounded transactional batches; source-bound AI derivative invalidation; private owned backup manifests expire at the earliest retained-data deadline, never later than seven days.",
+      "verification": "Before sweeping, expired frames/exports/model derivatives are inaccessible. Kill native sweeps mid-transaction and restart; bounded retries remove frames, check payloads, gap/index references and derived AI copies without touching live/foreign scope. Verify old audit boundaries and resumable batches. Test owned backup expiry, private permissions, interrupted cleanup, symlink rejection and tombstone-safe restore."
+    },
+    "DEV-014": {
+      "interface": "Immutable model create/revise/detail and station configuration selection",
+      "dataContract": "Versioned original AC/DC/Custom model with explicit kW bounds and one local EVSE 1 / connector 1 mapping; bounded simulated vendor/wire-model/firmware metadata, schema revision, original configuration fingerprint, known parent lineage and simulated source. Preserve legacy configuration and label any read/runtime normalization; never rewrite historical snapshots.",
+      "verification": "Reject duplicate/unsupported topology IDs, mismatched kW bounds and combinations outside the selected local simulator compatibility matrix. Race family revisions and idempotent retries; enforce database revision immutability. Seal model identity/configuration on admission, revise the family, then prove existing station references and prior snapshots remain unchanged; queued reference substitution must stop dispatch before frames. Exercise API/CLI and create/revise/select/detail UI with actual outcomes and error states."
+    },
+    "DEV-015": {
+      "interface": "Version-specific OCPP 1.6J parse/validate/send/receive adapter",
+      "dataContract": "Approved schema ID/path/hash and validation-scope metadata; connection-local capture-attempt ordinal distinct from database sequence/network delivery; bounded original-wire error category; explicit null legacy provenance and selected-action evidence registry.",
+      "verification": "Native positive, invalid request/preflight, invalid response, business-negative and reconnect cases cover every selected action. Preserve the approved 1.6 error spellings, distinguish action-payload validation from RPC-error envelope validation, verify original payload/correlation and schema hashes, and block new-transport completeness when provenance/ordinal inventory is missing. Repeat full transport and durable redaction/recovery regressions without reconstructing legacy facts."
+    },
+    "DEV-016": {
+      "interface": "Saved immutable suite-owned reference fixture revisions through suites.create/revise/get and the run-owned loopback server; no separate external CSMS endpoint",
+      "dataContract": "local-reference-fixture@2 normalized accepted/rejected profiles, bounded per-action occurrence error/delay rules, explicit synthetic logical clock and seed; scoped original fixture seal; retained run-owned station/session state observation without private authorization values",
+      "verification": "Repeat the same saved revision and seed and compare logical replies/state; change seed/revision without mutating old history. Exercise accepted/pending/rejected/blocked profiles, explicit errors, real bounded delays/timeouts, unsupported actions and close during a delay. Reject malformed/schema-invalid response configuration before activation. Verify atomic rejection leaves connector/transaction/meter state unchanged, and concurrent run instances cannot share state. Preserve legacy suite/request replay and deny missing or altered fixture seals before ordinary dispatch; retain owned cleanup. Verify scoped create/read/UI/CLI, immutable DB revision, expiry and all affected regression boundaries."
+    },
+    "DEV-017": {
+      "interface": "Run-owned station connection/boot/heartbeat/reconnect observations surfaced through station list/detail and run evidence",
+      "dataContract": "Connection epoch and owner run, observed boot status, readiness/freshness, negotiated heartbeat interval, last actual response and recorded-versus-current connection state; explicit safe pre-authorization reconnect step with bounded handshake attempts",
+      "verification": "Accepted original BootNotification reply alone enables Ready while the matching run owner lease and response freshness remain live. Pending/rejected/schema-invalid/missing replies never enable readiness. Verify manual and interval-driven heartbeats use wall time, remain serialized with workflow commands and cannot steal assertion evidence. Explicit pre-authorization reconnect closes/drains the old connection, observes a fresh boot/epoch with bounded backoff and never replays a transaction; active/uncertain transaction reconnect is denied. Kill only owned workers/transport, retain Unknown until new admission, and verify lists/details/analytics expose the same current state. Preserve original legacy connection records without inferring readiness; new observation writes remain fenced and retained payload references expire."
+    },
+    "DEV-018": {
+      "interface": "Plug/authorize/start/meter/stop/unplug workflow execution, run-owned cleanup and retained session evidence",
+      "dataContract": "One active transaction per connector, acknowledged original start/base meter, monotonic aggregate Wh/kWh decimal normalization with whole-Wh start/stop bases and explicit meter units; correlated request/normal reply/error/absence; separate intent, acknowledged state and uncertain outcome",
+      "verification": "Exercise accepted/rejected and concurrent/duplicate starts, actual stop errors and lost acknowledgments, nonzero meter bases, multi-sample atomicity, unit conversion and unsupported signed/phase samples. Session summaries require uniquely correlated normal replies with matching transaction/epoch; CALLERROR or an outbound request cannot prove start, metering or stop success. Compute delivered Wh from acknowledged register minus original start, without inferring missing payloads or legacy correlations. Preserve current legacy workflow semantics and original admission history; interrupted cleanup remains bounded and cannot make a failed or uncertain run pass. Verify native protocol/API/session/report/UI/CLI and scoped retention, no transaction after rejected authorization, safe explicit virtual plug/unplug and no blind replay."
+    },
+    "DEV-019": {
+      "interface": "Immutable suite create/revise/read, non-persisting scoped validation, original JSON import/export and one-case typed run admission; detailed contract docs/41_typed_suite_authoring_contract.md",
+      "dataContract": "local-suite@2 ordered steps, eight unit-typed integer parameters, sixteen explicitly enumerated cases, sealed original/resolved suite and selected input set; typed payload/state/capture-latency/envelope/schema assertions and persisted expected negative outcomes",
+      "verification": "Exercise actual native positive/negative assertion evidence, canonical legacy replay, bounded defaults/inputs/cases and exact immutable JSON round-trip. Reject unsupported actions/types, wrong units, unknown/future references, unsafe paths and invalid resolved sequences before save/admission. A single run executes only one selected case. Missing original evidence cannot pass; unsealed new-policy dispatch sends zero frames. Preserve typed drafts, safe field paths, current access checks and keyboard focus; retain full release acceptance as separate."
+    },
+    "DEV-020": {
+      "interface": "Idempotent POST runs and immutable admission manifest",
+      "dataContract": "Canonical principal/scope/operation/key binding plus suite/model/target/fixture/schema/engine snapshots",
+      "verification": "Race identical requests and drop a response; one run/reservation/audit exists; changed body with the same key conflicts and later configuration edits cannot mutate the admitted snapshot."
+    },
+    "DEV-021": {
+      "interface": "Native executor, stable required assertion inventory and classification projection, explicit no-case selection, run/report/CLI/UI gates; detailed contract docs/42_assertion_classification_contract.md",
+      "dataContract": "Sealed local assertion policy/check IDs/required applicability and authored step; recorded Passed/Failed/Inconclusive versus derived Pending/NotRun/Skipped; original expected/actual/capture references and independent execution/cleanup/current gate",
+      "verification": "Exercise actual native matched negatives and mismatches, no selection, interrupted/unrecorded checks, missing/duplicate/foreign inventory, unavailable evidence and original capture completeness. Required missing, inconclusive or skipped work blocks pass. Enforce real database/worker wall deadlines, stable live-fenced terminalization and denial of late results; preserve committed historical outcomes and explicit legacy metadata. Verify current scope, retention, report/API/CLI/UI parity and safe owned-fault boundaries."
+    },
+    "DEV-022": {
+      "interface": "Existing runs.cancel, fenced runner cleanup and expired-lease reconciliation; additive intent/phase/deadline/recovery fields specified in docs/43_run_termination_and_cleanup_contract.md.",
+      "dataContract": "First durable non-success termination state/reason/time, execution phase, one shared 30-second cleanup start/deadline/finish, cleanup reason and separate worker-loss recovery reason; untouched legacy metadata stays unavailable.",
+      "verification": "Cancel each actual protocol boundary and cleanup; kill only owned disposable workers; preserve the first committed cause and original comparisons, refuse normal dispatch after cleanup, enforce one transport cleanup deadline and reclaim capacity without replaying uncertain effects."
+    },
+    "DEV-023": {
+      "interface": "Existing runs.report JSON/JUnit export and native runs watch verification; detailed contract docs/44_machine_result_contract.md. No new provider or physical action.",
+      "dataContract": "Compatible report schemaVersion 1 with explicit versioned verification policy, consistent observation time and bounded blocker codes; original required comparison/cleanup/termination/recovery/current gate fields and stable process exit 0/1/2.",
+      "verification": "Exercise actual local Passed/Failed/Skipped/Cancelled/TimedOut/InfrastructureError and inconclusive/incomplete/expired evidence, current authority/export denial and result retrieval failures. Compare API/JSON/parsed JUnit/native CLI facts and exit status. A deterministic owned database interleaving must not combine an older passing summary with newer missing evidence."
+    },
+    "DEV-024": {
+      "interface": "Existing scoped traces search and evidence deep links, explicit live/pause event updates and bounded loading/retry; detailed contract docs/45_trace_investigation_contract.md.",
+      "dataContract": "Authorized canonical query/page-size binding, bounded committed frame-identity snapshot and opaque continuation, current retention/gap metadata, existing per-run event checkpoints and exact run/frame/filter return context.",
+      "verification": "Exercise actual lower-ID/later-commit ordering, frozen pagination, scope/filter/authority/revision mismatch, restart and retention gaps. Use CUA for actual native live/pause/resume, source/related-request links, filter return, access/outage/loading recovery and preserved keyboard focus. Never broaden a failed cursor or invent expired evidence."
+    },
+    "DEV-025": {
+      "interface": "Independent source/runner/station/reference observations, scoped local alerts and manual UI recovery; detailed contract docs/46_internal_health_contract.md. D11 external delivery remains disabled without routing and credentials.",
+      "dataContract": "local-health-observation@1, consistent evaluation/source timestamps, negotiated heartbeat freshness, recorded versus current readiness, exact retained run/frame links and separate NotConfigured delivery with zero attempts.",
+      "verification": "Exercise actual Unknown/fresh/Stale/degraded/closed observations, original slow heartbeat, lost owner, missing or expired evidence and only owned source faults. Verify deduplication, independent source/UI states, scope/current-access denial and browser recovery without invented target health or external delivery."
+    },
+    "DEV-026": {
+      "interface": "Coherent included-evidence human run inspection, compatible versioned JSON/JUnit manifests and bounded entitled browser delivery; detailed contract docs/47_report_manifest_and_delivery_contract.md. No public sharing activation.",
+      "dataContract": "One scoped inspection observation, versioned source/revision/inventory/completeness manifest, separate historical result/current gate, export preparation/audit identity and honest browser download-request status.",
+      "verification": "Race an actual owned evidence prune against inspection, compare human/export/parsed JUnit/native source facts, and save actual browser artifacts. Deny foreign/revoked/expired or failed-audit access; handle body/format interruption without a file or false success and preserve explicit retry/focus."
+    },
+    "DEV-027": {
+      "interface": "Private scoped protocol.actions metadata and compatible protocol.validate; generated fields, explicit JSON synchronization and reusable synthetic example files",
+      "dataContract": "Checksum-bound form/example projection for all 28 request schemas, safe structured field diagnostics, no raw normative bodies and no draft persistence",
+      "verification": "Validate all original examples and negative schema/envelope/authority/size cases through the actual native API; prove zero protocol/job/capture/URL dispatch; review browser edit/save/import/error/retry/mobile/focus states. Detailed contract: docs/48_offline_playground_contract.md"
+    },
+    "DEV-028": {
+      "interface": "Real-account organization/workspace context, exact station preparation, reviewed repeat-run inputs and safe sign-in return context",
+      "dataContract": "Authorized original admitted configuration, current exact station/model/target/suite eligibility, explicit new-run intent and account-scoped temporary onboarding drafts",
+      "verification": "Exercise original default/case/override/no-case preparation, pagination-independent source lookup, current authority and revision/archive refusal, idempotency and safe URL contexts; qualify real-data browser navigation without demo fallback. Detailed contract: docs/49_signed_in_workflow_and_rerun_contract.md"
+    },
+    "DEV-029": {
+      "interface": "Public product overview and six current-feature guides, four local developer-tool pages, scoped customer documentation and truthful next actions. Detailed contract: docs/50_public_product_website_contract.md",
+      "dataContract": "codex-neutral@1 shared tokens, actual public route registry, source-backed availability/coverage labels and original examples; public synthetic data remains separate from private evidence.",
+      "verification": "HTTP-crawl all generated public links/fragments, verify current catalog/protocol/client claims and publication exclusion, and review desktop/mobile/themes/keyboard/copy and isolated no-API paths. Keep unexecuted full accessibility/hosted acceptance open."
+    },
+    "DEV-030": {
+      "interface": "Isolated Perry/WASM preview, correlated synthetic message dialog and static report. Detailed contract: docs/51_isolated_public_preview_contract.md",
+      "dataContract": "Six logical stages, bounded action queue, explicit pending/failure/pass sample checks, preference/visibility pause and bounded initialization/recovery states; no private transport.",
+      "verification": "Run actual compiled WASM with denied network transports and shipped bridge under controlled preference/visibility/load failure. Review real browser failure/frame/report/reset/focus/mobile and owned asset outage recovery; record actual observed request boundaries and unexecuted full acceptance separately."
+    },
+    "DEV-031": {
+      "interface": "Disabled-by-default public enquiry configuration and bounded local callback delivery with real validated receipt; detailed contract docs/52_enquiry_delivery_contract.md",
+      "dataContract": "Strict minimal input kept only in memory/receiver, opaque durable salted request binding, current configuration binding, fenced attempts and seven-day metadata deduplication. External D11 activation remains deferred.",
+      "verification": "Use owned native API/database/callback fixtures for receipt, denial, missing config, exact-key concurrency/restart/uncertain ack, bounded time/size/rates and privacy; browser form states never infer success or substitute a new key."
+    },
+    "DEV-032": {
+      "interface": "Allowlisted customer local-setup/first-run/recovery guide, distinct real-account and explicit engineering-fixture modes; detailed contract docs/53_customer_local_onboarding_contract.md",
+      "dataContract": "Actual commands, prerequisite/port/ownership checks, clean source inventory, exact published examples and real native identity/charging evidence without inherited private runtime state.",
+      "verification": "Execute doctor/locked install/artifact/build/start and actual account/tenant/station/run/evidence/failure/restart checks in an owned independent source/runtime snapshot; verify public guide routes and publication exclusions. Keep unexecuted browser enrollment/full accessibility and external activation separate."
+    },
+    "DEV-033": {
+      "interface": "Shared public/account/operational screen and state matrix, codex-neutral@1 controls, focus/announcement and responsive behavior; detailed contract docs/54_operational_accessibility_contract.md",
+      "dataContract": "Actual screen/state/role/source/viewport/theme/focus/contrast evidence; separate true 200-percent resize, 320px reflow, browser motion and assistive-technology qualification.",
+      "verification": "Inspect real rendered screen states and authority-aware recovery in disposable origins; fix measured defects and recheck affected controls. Keep unsupported/manual/full conformance rows explicitly unexecuted rather than replacing them with viewport or API proxies."
+    },
+    "DEV-034": {
+      "interface": "Owned coordinator journal and status/stop/explicit orphan recovery CLI; existing migrate/seed/start tools; docs/55_local_runtime_recovery_contract.md",
+      "dataContract": "Private bounded runtime phase/port/PID/start-time/user/command/cwd journal and exclusive checkout lock; retained application and identity state; protected expiry-bound rollback artifacts",
+      "verification": "Verify actual startup, interruption, retained restart and killed-coordinator child recovery; changed/foreign process identities refuse before signals. Exercise an isolated real dump/restore. Destructive reset and live restore remain unavailable pending their complete contract."
+    },
+    "DEV-035": {
+      "interface": "Assertion-level R0 release matrix and bounded ten-minute native workload; docs/56_local_release_qualification_contract.md",
+      "dataContract": "Exact artifact/fixture/source identities, per-path latency sample counts and nearest-rank percentiles, sampled native RSS/CPU/capacity, errors and unresolved acceptance rows",
+      "verification": "Measure at least 600 seconds and 1000 samples per reported latency path within two concurrent runs and ten configured stations; capture-to-API timing is separate from rendered display. Missing assertions, accessibility or reviewer evidence keep the release unaccepted."
+    },
+    "DEV-036": {
+      "interface": "Reviewed95-operation discovery and generated UI/CLI/SDK/read-only MCP dispositions; exact operation-selection refinement retains historical omission and frozen ceilings",
+      "dataContract": "Stable operation/schema/status/scope and shared supported-revision list; closed contract-only generator and exact stale-artifact detection",
+      "verification": "Native API/CLI/generated discovery are equal; exercise every advertised revision and typed unsupported rejection; drift check refuses without rewriting files. Broader all-operation/all-client success/error equivalence remains open."
+    },
+    "DEV-037": {
+      "interface": "Scoped show-once grants; local first-party browser consent/code exchange and native macOS OS-store login/status/logout; docs/58_developer_login_and_keyring_contract.md",
+      "dataContract": "Exact callback/state/S256/client/context, five-minute and 64-live request bounds, current MFA/membership/export/operation ceilings, atomic one-use issuance, no raw token/code/verifier persistence, explicit CI precedence and context-isolated OS storage.",
+      "verification": "165 regression tests plus six native keyring and six native pipe cases passed; real backend approval and native login/store/use/logout exercised. Focused rendered details/deny/terminal/mobile/theme/keyboard review passed. Full interactive browser approval, locked-store prompts, complete accessibility and release acceptance remain open; owner keychain unchanged."
+    },
+    "DEV-038": {
+      "interface": "Native account-free help/schema, aliases/generic catalog calls, bounded regular-file/stdin and explicit human/default JSON output; docs/59_discoverable_cli_contract.md",
+      "dataContract": "16 KiB ordinary/65 KiB offline request bound, 2 KiB generic envelope allowance, five-second stdin EOF, original idempotency keys, typed pre-authentication validation, safe result/diagnostics and stable 0/1/2 exits. JUnit remains XML.",
+      "verification": "138 current-host regression tests passed, including actual stdin/file/replay/conflict/invalid/oversize/FIFO/symlink/EOF, human/JSON reads and pass/fail/incomplete/timeout/cancel/JUnit, real browser/keyring/CI precedence regressions and exact catalog. Full every-client/D12 installer and additional OS compatibility remain open."
+    },
+    "DEV-039": {
+      "interface": "runs.create optional typed CI provenance, immutable snapshot/result/UI; local CLI/SDK/CI helper; durable schedule admission/recovery; docs/60_ci_trigger_and_schedule_recovery_contract.md",
+      "dataContract": "Caller-supplied provider/pipeline/execution/lowercase commit identity, canonical-input digest, 10,000 retained identity limit, atomic run/tick linkage, original canonical millisecond tick/key, fresh leases/fences, current scoped service authority and unchanged complete evidence gate.",
+      "verification": "193 affected regression tests passed, including sixteen actual owned-cluster/real-account/native cases for six-way identity/key races, conflict/lost-response/restart/expiry/current authority, SDK/CLI/CI helper, cap refusal, missed intervals/overlap/disabled/stale/competing/killed/finalizer-failure/storage-failure and observed lock-wait lease expiry. Full rendered/client/release acceptance remains open."
+    },
+    "DEV-040": {
+      "interface": "Human-MFA environment webhooks administration, stable event/attempt history and exact event inspection; signed local worker and protected owner bootstrap; docs/61_result_webhook_delivery_contract.md",
+      "dataContract": "Exact scope/approved destination+key revision/current owner read-grant generation; minimal immutable body/event ID; native crypto HMAC-SHA256, five-minute receiver window and transactional consumer deduplication; fresh fenced leases, bounded requests/five attempts, 90-day payload/attempt expiry and retained identity tombstones. Notification never changes the test gate.",
+      "verification": "211 affected regression tests and eight separate native signature cases passed, including eighteen actual owned-cluster/real-account/receiver/SQLite/crypto/race/kill/expiry/revision/retention/bootstrap tests. Focused 1280/320/light/dark/keyboard/event/configuration review passed within recorded limitations; notification mutations/full accessibility/external D11/release acceptance remain open."
+    },
+    "DEV-041": {
+      "interface": "Public API/CLI quickstarts, reference/errors/quotas and compatibility/changelog pages",
+      "dataContract": "Generated released schemas, tested command snippets and original documentation provenance",
+      "verification": "Execute every offered quickstart from a clean supported setup; changed commands or unsupported installs fail publication checks and auth examples contain no usable token."
+    },
+    "DEV-042": {
+      "interface": "Accessible suite canvas/text editor, validate/import/export/autosave/publish",
+      "dataContract": "local-suite@3 finite typed graph and immutable executable revision; current-parent conflict plus principal/environment-scoped tab draft. Server-synchronized draft revision/ETag collaboration remains unimplemented.",
+      "verification": "Round-trip graph/text preserving meaning; line/column errors retain the last valid canvas; stale autosave conflicts and disconnected/unbounded/unsupported graphs cannot run."
+    },
+    "DEV-043": {
+      "interface": "Case/module catalog, selection, manual evidence and reviewer withdrawal APIs/UI",
+      "dataContract": "Three original evlab-original-regressions@1 cases; exact local-suite-execution@3 original definition/source binding; human-only independent MFA review with append-only revisions, withdrawal and seven-day reason/evidence privacy. Detailed contract docs/65_original_case_catalog_and_review_contract.md; broader catalog/module acceptance remains open.",
+      "verification": "Required skipped/inconclusive cases block module pass; withdrawing review invalidates current acceptance without rewriting old runs and every offered case resolves to a reviewed source."
+    },
+    "DEV-044": {
+      "interface": "STD-02 OCPP 2.0.1 independent artifact/coverage review",
+      "dataContract": "Edition/errata/schema checksums, usage disposition, selected action clauses and original fixtures",
+      "verification": "Resolve the official baseline and require independent 2.0.1 validators/cases; neither 1.6 schemas nor its accepted evidence may establish 2.0.1 support."
+    },
+    "DEV-045": {
+      "interface": "OCPP 2.0.1 virtual station/reference adapter and TransactionEvent workflow",
+      "dataContract": "Per-version boot/heartbeat/transaction sequence, schema identity and retry/interrupt evidence",
+      "verification": "Execute accepted/rejected/reconnect/interrupted sessions with correct sequence semantics; no 1.6 StartTransaction assumption may substitute for TransactionEvent evidence."
+    },
+    "DEV-046": {
+      "interface": "Separate local reset/availability/settings controls and response/effect views; detailed approved contract docs/specs/ocpp201_device_controls.md",
+      "dataContract": "Immutable separate device receipt/profile, nonsecret typed settings, command/core/attempt and configured-versus-effective observations; exact new write grants including GetVariables",
+      "verification": "Wrong-version/unselected action fails before send. Verify Reset, ChangeAvailability, GetVariables and SetVariables responses and independently observed effects under the unchanged 3-second RPC and 30-second Step limits on native Perry. Verify original same-process claim/renewal/cleanup ownership, no Running-row adoption, private diagnostic classification and source-coupled journal/results under source/access/expiry/purge races. Qualify shared runner isolation/capacity, blocked finalization/recovery/retirement, exact new grants and every client, then source-only fresh installation of the integrated artifact. Component and Node passes never substitute for native or full release acceptance."
+    },
+    "DEV-047": {
+      "interface": "Fleet list/detail filters, sort/keyset paging and source/status summaries",
+      "dataContract": "local-fleet-inventory@1 actual scoped virtual rows, independently labelled unavailable physical/proxy sources, saved model topology, current connection and unknown fault observations, strict canonical query and principal/authority/environment-bound process-local paging. Detailed contract docs/67_source_separated_inventory_contract.md.",
+      "verification": "Mixed-source and failed-adapter fixtures preserve successful rows, label omissions and distinguish NeverConnected/Unknown/zero faults; paging cannot hide a source failure."
+    },
+    "DEV-048": {
+      "interface": "Sites CRUD/assignment, favorites, accessible map/list filters and optional map adapter",
+      "dataContract": "Revision-checked local virtual site with paired optional supplied coordinates and private country/operator grouping, safe recoverable archive/reference guards, explicit bounded atomic station assignment receipts and human-only principal-scoped favorites. Shared offline grid/list/cluster contract: docs/68_site_lifecycle_and_coordinate_map_contract.md; external map/geocoder/partner activation remains separate.",
+      "verification": "A coordinate-free station remains reachable; map/list scope and filters agree; a map/geocoder outage preserves the list and never changes roaming publication state."
+    },
+    "DEV-049": {
+      "interface": "Session list/detail, power chart/table/JSON and trace links",
+      "dataContract": "Versioned retained session-attempt identity, original correlated measurement projection, explicit capture/payload timestamps, decimal units, gap/unknown power/cost semantics and scoped denominators. Detailed contract: docs/69_session_history_and_measurement_contract.md.",
+      "verification": "The same range yields matching chart/table/JSON; absent measurements stay null/gapped, active-to-completed observations retain trace provenance and missing cost is not zero."
+    },
+    "DEV-050": {
+      "interface": "Versioned project-original model catalog list/detail, exact immutable materialization, explicit authored customization and saved-model station prefill; see docs/70_original_model_catalog_and_prefill_contract.md",
+      "dataContract": "Versioned project-original simulator templates and attribution, exact original definitions and immutable saved provenance, compatible existing local OCPP 1.6 role only, explicit unchanged-template materialization/custom authored prefill, unchanged legacy snapshot/fingerprint behavior and station creation handoff. Detailed contract: docs/70_original_model_catalog_and_prefill_contract.md.",
+      "verification": "Update a model without rewriting past stations/runs; unsupported properties remain Unknown and a simulation template cannot claim vendor endorsement or physical qualification."
+    },
+    "DEV-051": {
+      "interface": "Version-aware station investigation and source/prerequisite panels; detailed bounded read-only local contract in docs/71_station_investigation_contract.md; selected command modules remain gated",
+      "dataContract": "Read/write-only property metadata, scoped inventory observations and operation/result/effect links",
+      "verification": "Missing/offline/unsupported data has an explicit state; credential/configuration secrets stay hidden and command queued/accepted status cannot display observed success."
+    },
+    "DEV-052": {
+      "interface": "Independent synthetic station/proxy/roaming authorization fixture revisions and explicit isolated test-cache actions; detailed specification and baseline-review-first order in docs/72_synthetic_authorization_catalog_contract.md",
+      "dataContract": "Store kind, immutable token alias/status/expiry/concurrent-use policy and cache observation",
+      "verification": "Test accepted/blocked/expired/invalid/concurrent use by selected version; changing one store or its cache cannot mutate another and cleartext identifiers never enter exports."
+    },
+    "DEV-053": {
+      "interface": "Versioned test tariff CRUD/association and session estimate breakdown; detailed local contract and original arithmetic/authority/retention acceptance matrix in docs/73_test_tariff_cost_contract.md",
+      "dataContract": "Currency, decimal energy/time components, rounding revision, unknown prices and party association",
+      "verification": "Known fixtures reproduce each arithmetic component with the pinned revision; party changes invalidate incompatible associations and missing price remains Unknown rather than free."
+    },
+    "DEV-054": {
+      "interface": "Reviewed external target enrollment/approval/revocation and dispatch checks",
+      "dataContract": "Authorization attestation, immutable destination/credential reference, independent approver and network policy",
+      "verification": "Owned negative fixtures cover redirects, substituted destinations, DNS changes and revoked grants before any actual staging request; unapproved targets fail before connection."
+    },
+    "DEV-055": {
+      "interface": "Individually selected OCPP 1.6 remote/device/profile adapters and cases",
+      "dataContract": "STD-01 clause/schema/fixture coverage per optional action, command/response/effect lifecycle",
+      "verification": "Qualify each selected profile with positive/denial/recovery fixtures; virtual success cannot imply physical effects or automatically enable every optional Core-related feature."
+    },
+    "DEV-056": {
+      "interface": "Physical device registry, assignment/credential references and bounded lab ingress",
+      "dataContract": "Device identity, assigned workspace/environment/operator grant, transport epoch and observed source",
+      "verification": "Reject unknown/unassigned/revoked devices and controls; an assigned charger connects through exactly one reviewed authority and physical evidence never uses a simulated source label."
+    },
+    "DEV-057": {
+      "interface": "Route create/review/activate/drain/rollback and device route resolution",
+      "dataContract": "Immutable route revision, independent review, precedence, target eligibility and connection epoch",
+      "verification": "Refuse unreviewed or active-session cutover; drain, rollback and upstream failure preserve one command authority and exact route revision on each frame."
+    },
+    "DEV-058": {
+      "interface": "Single-upstream OCPP forwarding and redacted capture/backpressure",
+      "dataContract": "Original wire direction/order/correlation, bounded buffers, capture-gap metadata and route epoch",
+      "verification": "Owned peers inject loss, slow sinks and disconnects; forwarding never duplicates commands or rewrites wire payload and lost capture is visible rather than marked complete."
+    },
+    "DEV-059": {
+      "interface": "Proxy device/group/admission/backend profile management and reviewed fallback",
+      "dataContract": "Known-device allowlist, enabled state, scoped token reference and version-specific fallback revision",
+      "verification": "Unknown/disabled/revoked devices cannot connect; unavailable upstream defaults to denial and any approved fallback fixture cannot expand another device or group grant."
+    },
+    "DEV-060": {
+      "interface": "External path health and permissioned playground invocation/polling",
+      "dataContract": "Independent freshness, approved target/action/schema, deadline, actual reply/callback and uncertainty",
+      "verification": "Offline validate remains zero-send; stale/unapproved target and invalid payload refuse sends; valid invocation links real final evidence rather than a queued acknowledgment."
+    },
+    "DEV-061": {
+      "interface": "STD-05 OCPI 2.2.1 baseline, role/module/direction and validator review",
+      "dataContract": "Resolved document edition, immutable source revision, module/method schemas and usage provenance",
+      "verification": "Resolve the d2/d3-pre1 ambiguity before adapters; every offered CPO/eMSP interface must bind an independently reviewed method/module/edition artifact."
+    },
+    "DEV-062": {
+      "interface": "Roaming business identity create/revise/preview and association validation",
+      "dataContract": "Country/party/role identifiers, display/legal fields and immutable partner identity revision",
+      "verification": "Reject incompatible role/country mappings; changing party identity creates a reviewed revision and invalidates incompatible associations without relabeling history."
+    },
+    "DEV-063": {
+      "interface": "Bilateral versions/endpoints discovery, module selection and registration operations",
+      "dataContract": "Peer revision, local/remote role, module direction, bootstrap secret reference and endpoint approval",
+      "verification": "Owned CPO/eMSP peers onboard both ways; unapproved discovered/callback URLs and missing required modules block credential exchange before traffic to that destination."
+    },
+    "DEV-064": {
+      "interface": "Partner bootstrap/exchange/rotation/revoke operations and status",
+      "dataContract": "Bootstrap/Exchanging/Active/Rotating/Revoked credential generations with bounded overlap",
+      "verification": "Fail and restart exchange at each boundary; retain only confirmed authority, hide secret values, and ensure expired/revoked generations cannot access or publish partner data."
+    },
+    "DEV-065": {
+      "interface": "OCPI role/version-specific push/pull synchronization and per-page resume",
+      "dataContract": "Peer/version/module/native object identity, timestamp/conflict, page checkpoint and completed watermark",
+      "verification": "Inject duplicate, older and invalid records or a failed intermediate page; do not skip missing data or advance the completed synchronization window past a failure."
+    },
+    "DEV-066": {
+      "interface": "OCPI command submission, immediate result, command-specific callback and final polling",
+      "dataContract": "Authenticated peer/response URL binding, command identity, deadline and conflicting/late callback evidence",
+      "verification": "Acceptance without callback times out; forged peers fail; duplicates dedupe by command/result and late/conflicting results remain evidence without rewriting terminal cause."
+    },
+    "DEV-067": {
+      "interface": "OCPP transaction-to-OCPI Session/CDR reconciliation and mismatch report",
+      "dataContract": "Immutable source/tariff revisions, decimal energy/time/tax/rounding components and discrepancy evidence",
+      "verification": "Known duplicates, missing sources, changed tariff and unit/cost mismatch yield named failures; never mutate a captured immutable CDR or claim payment settlement."
+    },
+    "DEV-068": {
+      "interface": "Roaming delivery queue/history, exact retry/rebuild/cancel and receipts",
+      "dataContract": "Exact peer/object revision, attempt/deadline/backoff, accepted/refused/expired and dedup key",
+      "verification": "Restart after request/receipt loss; one explainable delivery remains, changed-source rebuild creates a new reviewed revision and local queue acceptance never means peer success."
+    },
+    "DEV-069": {
+      "interface": "Role-aware OCPI suite nodes, typed variables and final-effect checks",
+      "dataContract": "Push/pull/command/wait-session/wait-result/check-CDR nodes with edition-specific correlation",
+      "verification": "Wrong role/version or incomplete handshake cannot publish/run; command acceptance alone cannot pass a session/CDR scenario and proprietary extensions remain separately named."
+    },
+    "DEV-070": {
+      "interface": "Keycloak OIDC/PKCE, protected browser sessions, logout and dependency readiness",
+      "dataContract": "Pinned identity artifacts, issuer+subject principal, audience/client/MFA assurance and session revocation",
+      "verification": "Wrong issuer/audience, expired/revoked token, outage and fixture login outside local mode fail closed; recovery retains current membership and never merges accounts by email."
+    },
+    "DEV-071": {
+      "interface": "Public email/password, Google and GitHub registration/login/link/recovery",
+      "dataContract": "Verified contact, explicit account-link proof, bounded onboarding state and isolated workspace admission",
+      "verification": "All three configured providers create/access the correct account; denied consent/unverified or missing email/duplicate email cannot silently merge identities; unconfigured providers are unavailable truthfully."
+    },
+    "DEV-072": {
+      "interface": "Creator/admin promotion MFA gates and optional non-admin enrollment/recovery",
+      "dataContract": "Required assurance level, enrollment/recovery/session revision and current administrator membership",
+      "verification": "Exercise every login provider with weak, promoted, revoked and recovered sessions; no administrative access is possible until the selected MFA assurance is satisfied."
+    },
+    "DEV-073": {
+      "interface": "Organization/workspace switch, invitation lifecycle, role/profile/session administration",
+      "dataContract": "Single-use expiring invitations, last-admin invariant, expected revision and current membership",
+      "verification": "Race invitation acceptance and last-admin changes; reused/expired/foreign invites fail, revocation affects existing sessions and failed mail delivery is not reported as sent."
+    },
+    "DEV-074": {
+      "interface": "Privacy preferences, own-data export/deletion and progress/ownership review",
+      "dataContract": "Optional consent, account/shared-record ownership, resumable deletion/tombstone and backup policy",
+      "verification": "Opt-out disables optional analytics; deletion/export is scoped and resumable, preserves others' shared records/last administration and does not claim purge complete while required stores remain."
+    },
+    "DEV-075": {
+      "interface": "Authorized evidence share create/list/revoke and delivery links",
+      "dataContract": "Scope-bound grant, recipient/access mode, opaque locator, expiry and artifact retention",
+      "verification": "Valid authorized share delivers redacted evidence; revoked/expired/foreign/predictable locators and cached download attempts fail at delivery time."
+    },
+    "DEV-076": {
+      "interface": "Deferred AWS India deployment package and isolated staging review",
+      "dataContract": "Owner-selected account/region/compute/budget, pinned Compose/TLS/DNS/secret references, volumes and health/resource controls",
+      "verification": "Render/review configuration without provisioning; after explicit resumption, qualify only approved isolated staging resources and require explicit deployment authorization."
+    },
+    "DEV-077": {
+      "interface": "Off-host backup/restore drill and hosted identity/provider-outage release checks",
+      "dataContract": "Encrypted established backup tooling, app/identity/evidence manifest, revocations/tombstones and measured recovery targets",
+      "verification": "Restore into an isolated approved host and prove permitted data, revoked access and deletion state; no hosted acceptance without actual off-host recovery and all configured login paths."
+    },
+    "DEV-078": {
+      "interface": "Generated typed Python/TypeScript resource clients and package/compatibility manifests",
+      "dataContract": "Resource/response/error models, page iteration, polling/cancel/download and declared safe retry",
+      "verification": "Install clean offered packages and compare UI/CLI/Python/TS request/results, including timeout/revocation/response loss; unsupported runtimes remain unoffered and mutations never retry blindly."
+    },
+    "DEV-079": {
+      "interface": "Workspace-scoped read-only MCP consent/discovery/tools/resources",
+      "dataContract": "Narrowed operation catalog, client consent/grant expiry, bounded paging and citation references",
+      "verification": "Discovery omits writes and forged direct calls refuse them; revoked consent and foreign IDs cannot retrieve evidence or resume a private stream across supported tested clients."
+    },
+    "DEV-080": {
+      "interface": "Versioned generated skill packages and project/user install/update/remove",
+      "dataContract": "Released operation IDs, managed file hashes, agent-path compatibility and original workflow examples",
+      "verification": "Install/update/remove preserve unrelated and user-edited files, stale commands block release and no generated skill contains a credential or confers execution authority."
+    },
+    "DEV-081": {
+      "interface": "Separate SDK/MCP/skills onboarding/troubleshooting/compatibility pages",
+      "dataContract": "Tested released package/version/operation examples and changelog/source provenance",
+      "verification": "Execute each offered quickstart and revoked/failed-access example on the supported matrix; missing packages and internal architecture files cannot appear as a working public install."
+    },
+    "DEV-082": {
+      "interface": "Selected write-tool proposals, exact confirmation and idempotent dispatch",
+      "dataContract": "Principal/scope/resource/target revision, canonical input fingerprint, expiry and budget bound confirmation",
+      "verification": "Changed/expired/replayed/revoked proposals cannot dispatch; an approved exact confirmation yields at most one effect and existing read-only grants never gain write capability."
+    },
+    "DEV-083": {
+      "interface": "Independent STD-03/04/06 later baseline and action/module scope review",
+      "dataContract": "Per-version immutable edition/errata/schema/derived-validator/usage and fixture provenance",
+      "verification": "Resolve each later baseline independently before adapters; no approval, validator, case or coverage claim can be inherited from another version or a moving branch tip."
+    },
+    "DEV-084": {
+      "interface": "OCPP 2.1 connection/TransactionEvent and individually selected device adapters",
+      "dataContract": "Independent 2.1 schema/state/sequence/capability coverage and original error/recovery cases",
+      "verification": "Qualify the selected lifecycle and failure/reconnect paths; bidirectional/DER behavior remains unavailable until its own reviewed clauses and actual evidence pass."
+    },
+    "DEV-085": {
+      "interface": "Independent OCPI 2.1.1 and 2.3.0 bilateral lifecycle adapters",
+      "dataContract": "Version/role/module schemas, identifiers, pagination/command callbacks and tariff/CDR differences",
+      "verification": "Execute onboarding-to-session/CDR plus negative cases separately for both versions; later fields or callback assumptions cannot be borrowed by legacy adapters."
+    },
+    "DEV-086": {
+      "interface": "Selected hub topology, HubClientInfo/ChargingProfiles or packaged extension adapters",
+      "dataContract": "Reviewed hub routing identities, role/direction, independently named extension artifacts and coverage",
+      "verification": "Bilateral core peers reject unselected hub/optional modules; each offered topology/module needs its own positive/negative lifecycle evidence and provenance."
+    },
+    "DEV-087": {
+      "interface": "Versioned case catalog expansion, latest/historical results and review withdrawal",
+      "dataContract": "Per-version case/source/engine/suite revision, applicability and immutable prior verdict",
+      "verification": "Add/withdraw a case without rewriting old results; new current coverage reflects exact executed/required cases rather than historical passing evidence."
+    },
+    "DEV-088": {
+      "interface": "Bounded sanitized trace import, preview and deterministic offline replay",
+      "dataContract": "Original input identity, alias/time/correlation mapping revision, parse limits and replay manifest",
+      "verification": "Malformed/oversize/secret-bearing traces fail safely; repeated playback is deterministic and zero live transport/egress occurs even when trace text contains endpoint or instruction data."
+    },
+    "DEV-089": {
+      "interface": "Comparison job for two independently approved virtual CSMS builds",
+      "dataContract": "Paired equivalent input/seed/suite, normalization revision and linked semantic diff",
+      "verification": "Normalize declared IDs/timestamps only; preserve changed business outcomes, flag incomplete pairs and prohibit physical fan-out or live shadow commands."
+    },
+    "DEV-090": {
+      "interface": "Multi-backend investigation, receive-only shadows and controlled route cutover",
+      "dataContract": "Primary/default/device route, source-labelled health, suppressed shadow commands and drain epoch",
+      "verification": "Shadow commands never reach devices; ambiguous sends, upstream failure and active-session cutover cannot create a second authority; reviewed rollback retains correlation."
+    },
+    "DEV-091": {
+      "interface": "Fleet deployment preview/job/pause/resume/stop/retry-failed and per-item polling",
+      "dataContract": "Unique station identity reservation, bounded capacity, immutable model/target and durable item stages",
+      "verification": "Race/restart jobs and close the browser; no duplicate identities or overshoot, partial success lists actual created/connected items and stop does not pretend to undo completed items."
+    },
+    "DEV-092": {
+      "interface": "Deterministic roaming dataset preview/generate/clear and optional explicit delivery",
+      "dataContract": "Seed/input/edition/object-family revisions, generated-source tag and dependency-ordered identities",
+      "verification": "Same inputs reproduce/idempotently return one dataset; safe clear preserves captured/live rows and generation issues no partner publication without a separate authorized action."
+    },
+    "DEV-093": {
+      "interface": "Virtual EV arrival/state-of-charge/site allocation plan and timeline",
+      "dataContract": "Bounded logical clock, connector/site kW limits, energy integration and reproducible seed",
+      "verification": "Infeasible limits fail validation; simultaneous arrivals respect power/energy invariants and requested allocation is not labelled measured power or qualified physical/DER behavior."
+    },
+    "DEV-094": {
+      "interface": "Reviewed scoped energy-limit set/clear operation and measured power inspection",
+      "dataContract": "Version/profile/target grant, unit/timezone/validity, freshness/gaps and queued/acknowledged/observed outcomes",
+      "verification": "Expired/unreviewed profile or unavailable measurement cannot succeed; acknowledged limit is not compliance until fresh observations prove the reviewed assertion."
+    },
+    "DEV-095": {
+      "interface": "Separately named sandbox booking create/get/list/update/cancel and fulfillment tracking",
+      "dataContract": "Versioned booking window, expected revision, idempotency, confirmed/rejected/expired/no-show/fulfilled state and reasons",
+      "verification": "Concurrent/replayed/expired transitions preserve one correct state; booking acceptance is distinct from a charger reservation or charging effect and never advertised as core OCPI."
+    },
+    "DEV-096": {
+      "interface": "Read-only failed-assertion explanation using official Google ADK JavaScript SDK",
+      "dataContract": "Authorized redacted evidence bundle, allowed citation IDs, model/provider adapter and draft-only scenario suggestions",
+      "verification": "Use real ADK JS orchestration with an offline custom model; validate citations and prompt-injection/foreign-sentinel denial; no write, arbitrary SQL or unapproved model delivery exists."
+    },
+    "DEV-097": {
+      "interface": "Scoped fleet-chat questions and constrained typed read views with accessible tables/charts",
+      "dataContract": "Reviewed query kind, workspace/time range, units/denominators, freshness and evidence citations",
+      "verification": "Known-answer fixtures match source values; ambiguous scope requests clarification, missing data stays No data and model text cannot alter tools, scope, query authority or records."
+    },
+    "DEV-098": {
+      "interface": "Conversation list/create/turn/stream/cancel/delete and provider configuration/budgets",
+      "dataContract": "Scope-bound conversation revision, per-turn reauthorized citations, redacted history, budget and incomplete stream state",
+      "verification": "Switch scope or revoke evidence during follow-up/stream; no old context leaks, cancellation/budget/model failure preserves the draft and incomplete output never appears final."
+    },
+    "DEV-099": {
+      "interface": "Operator-chat draft proposals through the selected confirmation interface",
+      "dataContract": "Same scoped proposal/confirmation/canonical-input contract as developer write tools",
+      "verification": "A station reset/unlock proposal remains a draft until the exact authorized confirmation; changed target/revision or revoked access stops dispatch and read-only chat stays incapable of writes."
+    },
+    "DEV-100": {
+      "interface": "Usage observation ledger, reconciliation and configurable estimates",
+      "dataContract": "Approved units/clocks/rounding/rates, late-event dedup, source reference and observation/estimate/quota/invoice classification",
+      "verification": "Replay/reorder/restart produces one auditable usage effect; missing measurements remain Unknown and estimates never become definitive invoices or copied prices."
+    },
+    "DEV-101": {
+      "interface": "Configured plan comparison/checkout/change/cancel/invoice/portal and verified provider events",
+      "dataContract": "Owner-approved offerings/provider, effective-dated subscription/entitlement and deduplicated event reconciliation",
+      "verification": "Duplicate/reordered/delayed/failed payment fixtures do not falsely activate a purchase; entitlement never creates membership and unconfigured UI cannot claim payment success."
+    },
+    "DEV-102": {
+      "interface": "Commercial privacy/deletion/export and retained obligation progress",
+      "dataContract": "Approved legal retention, account/shared commercial ownership, usage/invoice/provider tombstones and audit",
+      "verification": "Delete/export one account without exposing another or deleting required shared invoices; unfinished retention/purge remains visible under the approved policy."
+    },
+    "DEV-103": {
+      "interface": "Scoped private runner enrollment, outbound job polling/renewal/revoke and result commit",
+      "dataContract": "Short-lived grant, environment/target constraints, lease epoch and bounded typed job payload",
+      "verification": "Foreign/stale/revoked runner cannot acquire, dispatch or commit; lost lease reconciles as partial infrastructure failure and scenario data never becomes an arbitrary shell job."
+    },
+    "DEV-104": {
+      "interface": "Bounded authorized ramp/hold/cooldown load plan and resilience report",
+      "dataContract": "Selected ceilings/thresholds, wall-time samples/p50/p95/p99, errors/resources and recovery observations",
+      "verification": "Owned fixture breach stops growth within the declared control interval, performs bounded cooldown and reports denominators; no traffic to unapproved targets or unlimited load is possible."
+    },
+    "DEV-105": {
+      "interface": "Selected dedicated/private-runner/residency/identity enterprise deployment policy",
+      "dataContract": "Owner-approved topology/location/access/backup/export boundary and measured restore/revocation evidence",
+      "verification": "Offer only the actually selected/measured profile; cross-customer isolation, restore and revocation pass without deriving an enterprise SLA from the initial AWS India choice."
+    },
+    "DEV-106": {
+      "interface": "Original solutions/integrations/resources/authors/searchable docs/security/contact/legal portal",
+      "dataContract": "Owned content/source/author, released route/capability metadata, configured destinations and approved commercial claims",
+      "verification": "Audit all navigation, snippets and capability/legal/price claims; active CTAs work, missing/unconfigured content is truthful and no internal documents or copied articles are public."
+    }
+  }
+}

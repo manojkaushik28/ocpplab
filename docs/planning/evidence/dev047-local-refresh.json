@@ -1,0 +1,20 @@
+{
+  "task": "DEV-047",
+  "refreshedAt": "2026-12-25T19:53:58.186872+00:00",
+  "runtime": "ready",
+  "health": {
+    "ready": true,
+    "mode": "local"
+  },
+  "previewOrigin": "http://127.0.0.1:8787",
+  "apiReferenceHttpStatus": 200,
+  "catalogRevision": "local-v1.20",
+  "nativeApiSha256": "8ff05ee9e39218e42fc810c0dfd2ad7d49e256e5faae8bdcc23db6499e533a27",
+  "siteManifestSha256": "74f2c774d90ecaa22968d9a0d3dcb3906650bbdb10b5daa81b9bb6b6a92e02f6",
+  "databaseMigration": "040_original_case_reviews.sql (unchanged)",
+  "protectedConfigurationUnchanged": true,
+  "applicationCountsRetained": true,
+  "limitations": [
+    "Normal app readiness and generated reference verified. Actual inventory browser mutations/faults/authority were exercised only in owned disposable workspaces."
+  ]
+}

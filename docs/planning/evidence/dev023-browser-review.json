@@ -1,0 +1,36 @@
+{
+  "task": "DEV-023",
+  "reviewedAt": "2026-12-25T07:01:56.592188+00:00",
+  "method": "Approved CUA review of actual native pass/fail runs, real browser downloads and a guarded disposable export-entitlement revocation.",
+  "sources": {
+    "apps/console/runs.ts": "fbed147d3944dbdbca0590248ae92254c3b4e3aaf05335d8267b65091082b054",
+    "apps/api/run_store.ts": "b92681f86a946370dd4d456785204396d22939390e1531538f7fad98fc572816",
+    "apps/api/reports.ts": "2cfe908ab8ea323e7dcaf86172502f1227c14adf74478dac65c11821dc5bdfc1",
+    "packages/contracts/results.ts": "01b2b214cd200978145bd53a115a011469726807a3d94bd218f281d6a1b81960",
+    "packages/ui/tokens.css": "86518e86b7a142a9cce9c10f67a92e180a175212949b9bfa0369768a119fc515"
+  },
+  "fixtureOutput": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-svco0kbt",
+  "downloadArtifacts": {
+    "json": {
+      "path": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-svco0kbt/browser-result.json",
+      "sha256": "115863b18dbb496f718ba02407201cee5c7a8ce789cd67b18edd7fa1351e8f67"
+    },
+    "xml": {
+      "path": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-svco0kbt/browser-result.xml",
+      "sha256": "b7ce9949db7976c916ec7945a150b03800e17fc166f1670460cf6732bb12a13f"
+    }
+  },
+  "observed": [
+    "Actual Failed/Complete/Blocked run shows human-readable verification blockers and the evaluation timestamp separately from historical execution and cleanup.",
+    "Keyboard JSON and JUnit downloads both saved actual files. Parsed JSON is Failed/Blocked under local-result-verification@1; parsed JUnit has one observed failure and one blocked gate error.",
+    "At 390 px document width remains 390 px; padded neutral light/dark verification and cleanup panels were reviewed.",
+    "After revoking only the disposable engineer export grant, the stale download control is denied by the backend. The safe entitlement error is visible, run-status receives focus and no new download file is created.",
+    "Refresh rechecks access and removes both export controls, showing the explicit entitlement requirement.",
+    "Actual Passed/Complete/Passed run displays no blocked verification panel. A repeated history-to-passing-result navigation completed successfully."
+  ],
+  "limitations": [
+    "One navigation remained on loading until reload; reload recovered it and a subsequent repeated navigation passed. A cause was not established, so complete navigation/recovery acceptance remains open.",
+    "Focused browser evidence only. Actual 200-percent browser zoom and complete rendered reduced-motion/contrast/screen-reader acceptance remain pending.",
+    "No external endpoint, provider activation or deployment was used."
+  ]
+}

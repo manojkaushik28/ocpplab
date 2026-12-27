@@ -1,0 +1,88 @@
+{
+  "classification": "ActualPostgreSqlOriginalInventoryReader",
+  "cases": [
+    {
+      "id": "test01_actual300_allocation_inventory_and_first_last_capture_membership",
+      "seconds": 0.5769
+    },
+    {
+      "id": "test02_fixed_count_digest_excludes_later_real_allocation",
+      "seconds": 0.6922
+    },
+    {
+      "id": "test03_highest_id_alone_cannot_replace_full_original_sequence",
+      "seconds": 0.144
+    },
+    {
+      "id": "test04_missing_private_body_preserves_metadata_but_denies_reader",
+      "seconds": 0.4922
+    },
+    {
+      "id": "test05_missing_source_payload_denies_without_reconstruction",
+      "seconds": 0.5017
+    },
+    {
+      "id": "test06_original_metadata_source_tuple_mismatch_denied",
+      "seconds": 0.4688
+    },
+    {
+      "id": "test07_current_epoch_membership_preserves_global_original_count",
+      "seconds": 0.5565
+    },
+    {
+      "id": "test08_private_source_share_locks_block_purge_until_reader_commit",
+      "seconds": 0.4969
+    },
+    {
+      "id": "test09_wrong_original_source_fingerprint_cannot_read_existing_inventory",
+      "seconds": 0.4368
+    },
+    {
+      "id": "test10_wrong_original_execution_fence_cannot_read_existing_inventory",
+      "seconds": 0.4304
+    },
+    {
+      "id": "test11_orphan_source_inventory_is_not_hidden_by_complete_allocation_join",
+      "seconds": 0.536
+    },
+    {
+      "id": "test12_later_orphan_source_cannot_hide_outside_existing_fixed_frontier",
+      "seconds": 0.6178
+    }
+  ],
+  "caseCount": 12,
+  "elapsed": 9.812,
+  "observedProtectedFiles": 10,
+  "observedProtectionUnchanged": true,
+  "actorIamNative": "Not run",
+  "loadedSchemaPins": {
+    "apps/api/device201/source/schema.proposal.sql": "a4d5dcf0933bc387173f37a08791a8997eba1a9e079c294966e8ecdbe3ec02a6",
+    "apps/api/device201/authority/schema.proposal.sql": "1597d91005a11d0ae38c0b30e9737e9c73856a565b6059be4fa535d305725589",
+    "apps/api/device201/effects/schema.proposal.sql": "70f005a5cc72476d5f0e3f9bc144e84c3e300bb7e57ed7cb1c32b72b8ff14014",
+    "apps/api/device201/provenance.schema.proposal.sql": "c4dd2edf2db5d66eb72d097c1e6c51da9a15fe7c3a9f987afef6093667e6389b",
+    "apps/api/device201/connection/schema.proposal.sql": "55fd8c9a1fddffc3eef9fa3f7d78301699da9eef93adadbacd7489fbd3615bc1",
+    "apps/api/device201/steps/schema.proposal.sql": "4199b3c11568ca390814e01605ee3b332e109b052985ca60d1a3e60ca4f8898d"
+  },
+  "loadedVolumeSchemaSha256": "e64742a62f303b6e00be922fe88387dc7de4bb4fddaa65316fef0bbccbf97679",
+  "probeBundleSha256": "5d203c95f24c101701365164bbf0440faa9d79aa408e592e93532d80be42cd54",
+  "sourcePins": {
+    "apps/api/device201/effects/drain-members.ts": "557ed4805a9549cd2bd15bcc9fac1dec7c75894d4265565cdd0ea6a653b94b95",
+    "apps/api/device201/effects/drain-frontier.ts": "5076335be367ddc8caac0fc4ce224fbe99c059bde08be4ff2d7ea1e3ed510776",
+    "apps/api/device201/effects/drain-policy.ts": "ae5e498003f7339efdc123a73831a70f24e43d1b646714b3107ba562af98ef03",
+    "apps/api/device201/effects/cleanup.ts": "43858391ebf7b71160c7ab3ce347e41b93a7441a44e5448ceeed2f02d5e13007",
+    "apps/api/device201/effects/cleanup-transactions.ts": "b658ddbe3023c34b36f47658fc68a22fd9836c3ea4c921c241274c5c2e335dbe",
+    "tests/fixtures/device201_drain_frontier/sql_probe.ts": "b0f5ed61faa93893364beb2ba657e6075656079c83b692fb887852fb6b6421d6"
+  },
+  "sourcePinsUnchanged": true,
+  "schemaSourceUnchanged": true,
+  "scope": "Actual query/locking/cardinality/fingerprint SQL path on original synthetic admitted allocations; no actual actor-produced RPCs",
+  "rootWrapperSeconds": 9.96,
+  "cleanup": {
+    "port": 59144,
+    "stopped": true,
+    "dataRemoved": true,
+    "noApiIdpNative": true,
+    "output": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev046-volume-55d9d1bf9142"
+  },
+  "sourceReportSha256": "db9e21085f8767fd1736c509ac93fdeb4b5fc0fceb8c5953d01f791a1e57e985"
+}

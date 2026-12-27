@@ -1,0 +1,3 @@
+import {createRequire} from 'node:module';import path from 'node:path';
+const [root,out,privateRoot]=process.argv.slice(2),require=createRequire(path.join(root,'package.json')),esbuild=require('esbuild');
+await esbuild.build({entryPoints:[path.join(root,'tests/fixtures/device201_terminal_owned/tests.ts')],bundle:true,platform:'node',format:'cjs',outfile:out,external:['ws'],alias:{'@evlab/ocpp201-private-validator':path.join(privateRoot,'.local/ocpp201-runtime/runtime/private-validations.js'),'@evlab/ocpp201-private-build':path.join(privateRoot,'.local/ocpp201-runtime/runtime/pinned_build.js')}});

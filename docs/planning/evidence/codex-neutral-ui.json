@@ -1,0 +1,180 @@
+{
+  "change": "codex-neutral@1",
+  "status": "Implemented; browser visual review blocked by declined local-origin permission",
+  "checks": [
+    {
+      "theme": "light",
+      "foreground": "ink",
+      "background": "surface",
+      "ratio": 16.29,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "muted",
+      "background": "surface",
+      "ratio": 5.57,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "muted",
+      "background": "bg",
+      "ratio": 5.29,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "ink",
+      "background": "soft",
+      "ratio": 12.93,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "on-accent",
+      "background": "accent",
+      "ratio": 16.29,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "accent",
+      "background": "surface",
+      "ratio": 16.29,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "field-border",
+      "background": "surface",
+      "ratio": 3.5,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "success",
+      "background": "success-bg",
+      "ratio": 6.21,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "warning",
+      "background": "warning-bg",
+      "ratio": 6.01,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "ratio": 5.91,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "ink",
+      "background": "surface",
+      "ratio": 14.13,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "muted",
+      "background": "surface",
+      "ratio": 7.18,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "muted",
+      "background": "bg",
+      "ratio": 7.91,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "ink",
+      "background": "soft",
+      "ratio": 10.92,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "on-accent",
+      "background": "accent",
+      "ratio": 15.58,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "accent",
+      "background": "surface",
+      "ratio": 14.13,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "foreground": "field-border",
+      "background": "surface",
+      "ratio": 4.08,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "foreground": "success",
+      "background": "success-bg",
+      "ratio": 7.67,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "warning",
+      "background": "warning-bg",
+      "ratio": 8.43,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "ratio": 8.45,
+      "minimum": 4.5
+    }
+  ],
+  "scope": [
+    "Public website and preview",
+    "Signed-in platform sidebar, account access and shared components",
+    "Offline documentation viewer",
+    "Canonical UI/UX specification and generated task briefs"
+  ],
+  "browserReview": "Not run: local-origin permission was declined; no alternate browser or origin attempted.",
+  "limitations": [
+    "Source-token contrast verification does not replace a rendered full-screen accessibility audit.",
+    "Desktop/mobile/dark rendered screenshot review and actual 200-percent zoom remain pending.",
+    "DEV-016 source is in progress; the running application remains on the qualified DEV-015 native backend."
+  ],
+  "validation": {
+    "typecheck": "Passed",
+    "websiteBuild": {
+      "routes": 37,
+      "browserAssets": 87
+    },
+    "localLinkChecks": 879,
+    "unitTests": 45,
+    "viewerTests": 11,
+    "sourceTokenContrastPairs": 20,
+    "specificationChecks": "106 task briefs, canonical plan and viewer structural checks passed"
+  },
+  "sources": {
+    "packages/ui/tokens.css": "ad5dcc527b3a1eabe230e8dc25838299b29b0c60afcd329b8dfce477b74bfafe",
+    "apps/website/public/site.css": "e84988baa6a1239334276bea08e48adb161dad3a5c33cfd4907c8891a78d0f89",
+    "docs/_viewer/style.css": "e1e0b66199677f90e6cd30efe157366c92c6948c4898020c0c6129061619cdf8",
+    "scripts/pages.py": "f65592f3cf5c389f7d001654ecd6e1557e14d64e4807b07432e9f1722cdafed2",
+    "scripts/specs.py": "0ae2ee39c963f2c0f7426e0e76d8c61ab4392f0c17e646cecb789583064c2620",
+    "apps/console/client.ts": "adfbdb593513854963d3e76238cc723eb1361e2a5859808fa4eccb866168aa1f",
+    "scripts/build.py": "f8ce1cf86a99946b91652d0ee200ef0d4c70e48352b6603c37111a74a52301b5",
+    "docs/93_ui_ux_guidelines.md": "a439410c6d23c1f5e6ecbbc62221b260554407a65daac64f0d5576fb57767d6d"
+  }
+}

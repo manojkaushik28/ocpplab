@@ -1,0 +1,80 @@
+{
+  "revision": "dev036-exact-operation-selection-evidence-proposal@1",
+  "title": "Exact developer operation selection \u2014 Native and realaccount qualification",
+  "description": "A real MFA human and native OAuth client can request an explicit frozen subset through public operations fields, preserving omission defaults, old ceilings, rotation, readonlyMCP and current expiry denial. Isolated evidence only until central promotion.",
+  "state": "Production source promoted; current normal activation/browser qualification pending",
+  "catalogRevision": "local-v1.28",
+  "environmentOperationCount": 95,
+  "operationsAdded": 0,
+  "migrationAdded": false,
+  "protocolActionsActivated": false,
+  "qualification": {
+    "mainNativeRealAccount": {
+      "methodsPassed": 16,
+      "failed": 0,
+      "seconds": 55.349,
+      "directHarnessHttpObserved": 173,
+      "report": ".local/dev036-operation-selection/native-final16-report.json",
+      "sha256": "54d36bee58b8c4d7df3a55882c14f1baa65abf4d195d40fc2fde03b4044ea5d9"
+    },
+    "newNativeCliOldServer": {
+      "methodsPassed": 1,
+      "failed": 0,
+      "seconds": 30.456,
+      "directHarnessHttpObserved": 12,
+      "defaultReadOperationCount": 59,
+      "explicitUnsupportedSelection": "Failsbeforepending/keychain/callbackeffects",
+      "report": ".local/dev036-operation-selection/native-fallback17-report.json",
+      "sha256": "d27dcab8c0ed0abff07d4489dc766b4abca4037c6a77a9a579400e705e3ea76e"
+    },
+    "controlledPolicyBackendCliUi": {
+      "methodsPassed": 25,
+      "failed": 0,
+      "seconds": 1.567,
+      "log": ".local/dev036-operation-selection/tests-ui-final.log",
+      "sha256": "93eba2c1ea95739d3648b5603673a30a86a39701e8bf29af4c0f08d7f5a9db54"
+    },
+    "controlledRenderedDom": {
+      "methodsPassed": 20,
+      "failed": 0,
+      "seconds": 0.932,
+      "boundary": "ControlledDOM/typedports; actualbrowserNotrun",
+      "testSourceSha256": "08ad0a75a67379d9a5044ee80bc0a54bec023092d38d96c4a42e4ccf1d649ab8"
+    }
+  },
+  "countBoundary": "Separate16+1 actual scopes and25/20controlledscopes. HTTPcounts exclude nativeCLI network calls; no universal every-operation passclaim.",
+  "keyResults": [
+    "Public singleton journalread credential needs no fixtureSQL narrowing or extra get/frames/export entitlement",
+    "Stored exactconsent/rotation ceiling preserved, original defaults and oldCLI retained",
+    "Actual pending/credentialclock waits and preCOMMIT auditsequence expiry checks rollback no secret/status/audit/grant/connection effects",
+    "Inherited rotation expiry reproducedhistorically then fixedactual404/no token/generation/audit change; expired revocation retained",
+    "Actual newCLI exactflag oldserverfailsclosed; omission completes actual original59read consent/callback/ownedOSstore/logout",
+    "RealViewer/write/export/weakMFA denials and concurrent singleuse exchange passed"
+  ],
+  "cleanup": {
+    "ownPgApiIdentityMailStopped": true,
+    "ownPgdataRemoved": true,
+    "ownIdentityContainersVolumesNetworksRemaining": 0,
+    "protected7NormalHashesUnchanged": true,
+    "ownerKeychainEntriesAccessed": false,
+    "disposableKeychainDefaultSearchListUnchanged": true
+  },
+  "nativePins": {
+    "api": "3f34ef341a8e2364ed9f930ebbc60ce84e9abc56e1fa1d3aa0c72dc36b1960ad",
+    "cli": "5ca65911c7895c9b500bf681b981f4eb1307e5546452593e0ccd1ea28bb4e7ad",
+    "old95Api": "7274f6c9244021b1334b8efbcdfd7c3597329498f56c872de6fc9cc74c2ee697",
+    "old95Cli": "8df7632b5ac85021a3db6edae1d9278b34700dba17b1edefb919691945eda650"
+  },
+  "promotionPatch": {
+    "path": ".local/dev036-operation-selection/promotion-final.patch",
+    "sha256": "b89d4ca593907b01861e7d2e4c16d76af7d9f128e3fc87389c4358ea827ee339"
+  },
+  "historicalFailureDisclosure": "Original15-run14pass/1fixtureenvfailure preserved; separate inheritedexpiryprobe reproduced defect without counting that observation as functionalitypass; a diskfloor startup refused before services.",
+  "notRunByThisCheckpoint": [
+    "Productionpromotion/normalrefresh",
+    "Actualbrowseraccessibility/mobile/MFAreturn/uncertainnetwork",
+    "Exhaustive95operationresourceeligibility",
+    "DEV046officialschema/nativewire/durabledeviceeffect qualification",
+    "Physical/external/hosted/provideractivation"
+  ]
+}

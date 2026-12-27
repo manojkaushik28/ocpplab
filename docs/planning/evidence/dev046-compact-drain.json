@@ -1,0 +1,182 @@
+{
+  "format": "device201-compact-drain-portable@1",
+  "recordedAt": "2026-12-26T17:03:58.348635+00:00",
+  "status": "Ignored explicit compact drain@2 proposal; finite controlled and actual SQL-reader qualification complete; actual retained actor/native integration Not run",
+  "patch": "compact-drain-portable.patch",
+  "patchSha256": "1d2f7ece5983c91633ee4b580089929902e053d46445b74cfc41565eac406d0a",
+  "canonicalRelativePins": {
+    "apps/api/device201/effects/drain-members.ts": "557ed4805a9549cd2bd15bcc9fac1dec7c75894d4265565cdd0ea6a653b94b95",
+    "apps/api/device201/effects/drain-frontier.ts": "5076335be367ddc8caac0fc4ce224fbe99c059bde08be4ff2d7ea1e3ed510776",
+    "apps/api/device201/effects/drain-policy.ts": "ae5e498003f7339efdc123a73831a70f24e43d1b646714b3107ba562af98ef03",
+    "apps/api/device201/effects/cleanup.ts": "43858391ebf7b71160c7ab3ce347e41b93a7441a44e5448ceeed2f02d5e13007",
+    "apps/api/device201/effects/cleanup-transactions.ts": "b658ddbe3023c34b36f47658fc68a22fd9836c3ea4c921c241274c5c2e335dbe",
+    "tests/fixtures/device201_cleanup/tests.ts": "71d5ebe12f1b9b3f5165a3f9b660705d44ea5a70d313dbe268cca33b6e755aa0",
+    "tests/fixtures/device201_cleanup_factory/fixture.ts": "0100f8db94e190d0cc150e30a965a9e4c41e4191df4f0cf3793e20ae981f4e08",
+    "tests/fixtures/device201_cleanup_factory/frontier_tests.ts": "76a309654c7cdb9051ef29b7e0afafb992b1bea03d96c2eba3b1146878a851e3",
+    "tests/fixtures/device201_drain_frontier/members_tests.ts": "11aaa7a19c5c3fdc47e869d549e198aa39956c763f2bd5b0ee8cd82cba6f0559",
+    "tests/fixtures/device201_drain_frontier/sql_probe.ts": "b0f5ed61faa93893364beb2ba657e6075656079c83b692fb887852fb6b6421d6",
+    "tests/device201_cleanup_test.py": "ce95badcd24a46a20d0101324304d0e78dff90001719996e6b1ba39b161740b3",
+    "tests/device201_drain_frontier_test.py": "93bd5cd3d5f10484274443cd952db7a5bddfe70b57be36fd7b675e62d60515e8",
+    "tests/device201_drain_frontier_sql_test.py": "a8ac727483e0d9d439ec4763f66fa608d51972667e36a54f49b2a63a2f43575e"
+  },
+  "specSha256": "021c110e2baf72e3af03fc8e7debaa97642f3d475ee26bdb6e13e6bc4a914cc8",
+  "gitApplyCheck": "Passed without applying;13 canonical-relative targets",
+  "sourceInventory": {
+    "path": "qualified-source-pins.json",
+    "files": 316,
+    "sha256": "f724f8855a515db505af2fc0c3e1e9eae6ec5a1b466eee496c4889892a4010f3"
+  },
+  "checks": {
+    "strictTypeScript": {
+      "passed": true,
+      "log": "typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controlledCleanupPort": {
+      "tests": 39,
+      "pass": 39,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 1394.688208,
+      "log": "cleanup-tests.log",
+      "sha256": "0751971b8779beafc2adabcbff677e4426b61a1378a24c851150b8646340638a"
+    },
+    "controlledActualCleanupFacadeRegression": {
+      "tests": 48,
+      "pass": 48,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 2192.019333,
+      "log": "factory-tests.log",
+      "sha256": "3acf3f92dfc21bff1568031cc59dfc0375355c99d7f8c6f622dc9ef0dbcaf358"
+    },
+    "controlledNewGuardedFrontier": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 1060.85075,
+      "log": "frontier-factory-tests.log",
+      "sha256": "0d20ff6eea45898655daacf3c8b0ef715d75bd335e9641a5774964a16090b91c"
+    },
+    "pureOriginalSyntheticMemberBounds": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 130.07975,
+      "log": "members-tests.log",
+      "sha256": "13ddbb99ec738b27c4596533cb4143c2ec53201b3bc5ad8103b9dd14b65ab7ad"
+    },
+    "actualUnaliasedCatalogDefaultDenial": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 146.499209,
+      "log": "default-tests.log",
+      "sha256": "79e2be803feacbac80bfffe45ca08c4a51d9135c7bbb689afaaa0d664d6e6c33"
+    },
+    "portableControlledRunners": {
+      "methods": 3,
+      "groups": "39 separate from6+5",
+      "logs": {
+        "portable-cleanup.log": "6e3f804fbc97721cac985baed1a3f9039de38d4f97f4e2200705e9f5ce87ee9c",
+        "portable-frontier.log": "5e223207b4c27948820a9c6b3317acd62fa37d61eb52149a814d0c0f5313f006"
+      },
+      "qualificationBoundary": "Test-only bundle/Node, SQL/registry/actor controlled; selected schema engine actual"
+    },
+    "actualPostgreSqlReader": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "unittestElapsedSeconds": 9.359,
+      "fixtureReportedSeconds": 9.311,
+      "postgresql": "18.6",
+      "log": "portable-reader-sql.log",
+      "logSha256": "5d708cff9261596e2984e1c2d3e25e5693eb6634806a965a288932136c7b5e07",
+      "report": "portable-reader-sql-report.json",
+      "reportSha256": "6627768ea3ac1888df17f8d7303995b6ca307bb0c3755a1b24d7814ffa1233b5",
+      "cleanup": "portable-reader-sql-cleanup.json",
+      "cleanupSha256": "8636a6ab6fd2b935392e5d1bf46d2ff35d0ce14710a57ea32a2057fa7867eef5",
+      "scope": "Actual SQL cardinality/tuple/hash/SHARE-lock/original-scope reader on synthetic admitted source/provenance allocations, not actual actor birth/traffic"
+    }
+  },
+  "implementation": [
+    "Explicit version2 compact cap retains fixed global allocation frontier, current epoch count and streaming canonical digest; every preallocation retained",
+    "Same-client exact original source/execution-fence header SHARE proof before full inventory; no current-authority grant",
+    "Prove ALL-run allocation/source-metadata roster sequence/order/count/bijection on every read before selecting original frontier; independent joined private/source cardinality, exact canonical original tuple/hash/length, no max-ID-only or smaller denominator",
+    "Individually bounded tuple hashing with array punctuation, no raised64KiB entry/wire bound or whole-array canonical exception",
+    "Birth/capture/strong final source hooks and guarded append independently reload original commitment; original private/source SHARE locks hold toCOMMIT",
+    "Terminal metadata-only reuse remains possible without fresh capture rights; Complete needs original roster and source; no deadline renewal or new allocation"
+  ],
+  "loadedSchemaPins": {
+    "apps/api/device201/source/schema.proposal.sql": "a4d5dcf0933bc387173f37a08791a8997eba1a9e079c294966e8ecdbe3ec02a6",
+    "apps/api/device201/authority/schema.proposal.sql": "1597d91005a11d0ae38c0b30e9737e9c73856a565b6059be4fa535d305725589",
+    "apps/api/device201/effects/schema.proposal.sql": "ec8254d2074607a350596e842bc66cbc82ba3585ed4f3d4fc142a597aa264038",
+    "apps/api/device201/provenance.schema.proposal.sql": "c4dd2edf2db5d66eb72d097c1e6c51da9a15fe7c3a9f987afef6093667e6389b",
+    "apps/api/device201/connection/schema.proposal.sql": "55fd8c9a1fddffc3eef9fa3f7d78301699da9eef93adadbacd7489fbd3615bc1",
+    "apps/api/device201/steps/schema.proposal.sql": "4199b3c11568ca390814e01605ee3b332e109b052985ca60d1a3e60ca4f8898d"
+  },
+  "volumeSchemaSha256": "e64742a62f303b6e00be922fe88387dc7de4bb4fddaa65316fef0bbccbf97679",
+  "schemaChangeIncluded": false,
+  "normal3Protected7Unchanged": true,
+  "historicalPhases": {
+    "unattributedFirst8": {
+      "path": "checkpoint8-reader",
+      "meaning": "Actual8 behavior retained, exact loaded SQL pins were omitted, no current schema attribution claim"
+    },
+    "pinnedPreHeader8": {
+      "path": "checkpoint8-pinned",
+      "meaning": "Actual8 on ec825 effects with persisted6 schema pins, before independent header defense"
+    },
+    "initialControlled47of48": {
+      "path": "checkpoint47of48",
+      "meaning": "Terminal metadata reuse erroneously requested strong roster; policy regression fixed, current48 passes"
+    },
+    "preOrphan10": {
+      "path": "checkpoint10",
+      "meaning": "Pinned header-bound10 before restoring independent source metadata roster"
+    },
+    "boundedOrphan11": {
+      "path": "checkpoint11",
+      "meaning": "Orphan11 before strengthening ALL-run bijection on fixed rereads"
+    },
+    "orphanExpectedCode": {
+      "path": "checkpoint-orphan-expectation",
+      "meaning": "Existing source metadata loss now rejects earlier as SourceMismatch; expectation updated, no positive fallback"
+    },
+    "probeTypeCorrection": {
+      "path": "checkpoint-probe-type/typecheck.log",
+      "meaning": "Test probe missing nullable validation/reason fields; corrected to null, no fabricated verdict"
+    }
+  },
+  "notRun": [
+    "Actual300 one-second heartbeat workflow through retained runtime/owned socket actors",
+    "Actual combined retained runtime/cleanup/connection factory on this compact graph",
+    "Live real account/original producer current IAM in this new graph",
+    "Native Perry compile/runtime qualification, API/routes/catalog/normal migration or feature activation",
+    "Whole DEV046/product acceptance"
+  ],
+  "cleanup": {
+    "allOwnPgStoppedAndPgdataRemoved": true,
+    "nodeAndPythonTestProcessesExited": true,
+    "apiIdpNativeStarted": false,
+    "canonicalEdits": false
+  },
+  "rootCanonicalPromotion": {
+    "canonical": true,
+    "patchSha256": "1d2f7ece5983c91633ee4b580089929902e053d46445b74cfc41565eac406d0a",
+    "effectsSchemaCurrentSha256": "70f005a5cc72476d5f0e3f9bc144e84c3e300bb7e57ed7cb1c32b72b8ff14014",
+    "controlledCleanupCases": 39,
+    "rootCleanupWrapperSeconds": 1.839,
+    "frontierCases": 11,
+    "rootFrontierWrapperSeconds": 1.889,
+    "cleanupFactoryCases": 49,
+    "rootFactoryWrapperSeconds": 2.602,
+    "terminalBridgeCases": 26,
+    "rootTerminalWrapperSeconds": 1.662,
+    "originalActualPgEvidence": "Historicalec8254graph only; canonical combined runtime retest pending",
+    "normalActivated": false
+  }
+}

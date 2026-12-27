@@ -1,0 +1,451 @@
+{
+  "task": "DEV-012",
+  "qualifiedAt": "2026-12-24T12:22:51.215351+00:00",
+  "sources": {
+    "apps/api/assistant.ts": "06abe5f48e7ed07a744e72742c00bf998e6db10b42f62390e78644775eb410a1",
+    "apps/api/assistant_evidence.ts": "e278ada11fa00b875d404217346a04e2545af032ad6997d701d10fbadf528c5c",
+    "apps/api/auth.ts": "a9055bab9a3b49b91bd21e7b10103b69924554fee2d3d39f2215ac2001d8bb71",
+    "apps/api/capacity.ts": "befdecf3f0fdc05ff16bd4febb11b6fd118f0f0c4ba7bca2041d1b9144d02fa4",
+    "apps/api/catalog_resources.ts": "579b0da5211d94ffebfd88f70bd23b07e45603647a859b5c633fabeb52b56155",
+    "apps/api/compatibility.ts": "6bb6bf1598914b512fff422b7ae022a5e8f4176a03a8a6f5ad92ef391cce946a",
+    "apps/api/control_contracts.ts": "af8b99ea5eefafb2e73a07445c59f821421efd4163235cd3d769aa6306f62278",
+    "apps/api/credentials.ts": "2d77f82abf56fcda82e25d51ebdff28c2ef8455ddfa638239369180373cf26ea",
+    "apps/api/events.ts": "c7c96b5ad807e9012e81e818b314cb70696afa9e1fa86c680a5120b90c5e6029",
+    "apps/api/evidence.ts": "2f5feaf77ebcdf5a457a5c8b8296379643e2f0547a3364d89d8f2a4392339240",
+    "apps/api/evidence_capture.ts": "4f332d54854b2dada61aafd12f602284b596b74ec0fbaf1ca18d6df6bd28bd28",
+    "apps/api/evidence_read.ts": "4ce81c71cd341b0b5334e2f3f3d264091841ea7c3dba3ce2897228022aa7ec7a",
+    "apps/api/insights.ts": "cbc9b81c6f64db75f1294b08ecd564ddddc0842c711955948b047f0523a74501",
+    "apps/api/job-qualification.ts": "18a436136cff936cb6a12a7a3a17fbbfaf6216453b771d837cd11938f9beb5db",
+    "apps/api/main.ts": "32371697747407af15066d4fc995d5cb64bdb131d9170d8e53dfcefd2f6becd4",
+    "apps/api/mcp.ts": "d615da1a009d0e8266169236e84c3755bd9bd6a133bb314c18c2b3326848955d",
+    "apps/api/membership.ts": "2eeb53f2b0f684c8b89fd1b80b49aca45311c9951787d8738a7c202e90b7a188",
+    "apps/api/migrations/001_workspace.sql": "6ceddb05fc70d38ce0fad901a27b53a06fe92646e9177c8826937170cf31e968",
+    "apps/api/migrations/002_local_seed.sql": "4f4e5aae04037023340f80a6aa396c408edefb2d0149065fc6db65405f0951b8",
+    "apps/api/migrations/003_runs.sql": "26d277df229e5d1df2aad1abe25f0c93881ae4926becf3cdd4e05166aa1a2a6a",
+    "apps/api/migrations/004_local_suite.sql": "bd686f2687091085980a83391984a9a0157d0f5fbc2523e2e00a7062923e4972",
+    "apps/api/migrations/005_local_exports.sql": "f6dafd292bfa1f3840d161d0d22c117273e7fda3a8720790aba731f159e441dc",
+    "apps/api/migrations/006_operations.sql": "e515600e0cbe369604eaf7b9e1e7f927e49293bf8953ebf4efedde2b171b5bf1",
+    "apps/api/migrations/007_identity.sql": "6fb830120fe6c3ccf27568ca3ebfa29269ccf633d2e3549dbd099e7bfadb4a83",
+    "apps/api/migrations/008_membership.sql": "7b1c08190ed3af74d47db19b8cbfdcc1e4f9a81a4d0f69c37281f95cf1562545",
+    "apps/api/migrations/009_account_security.sql": "150b18e9a34ff8b7b3b65f7b5d23a8eaf2f8401d4e680be2d0812ed1293963b0",
+    "apps/api/migrations/010_developer_credentials.sql": "71db2ab784650faaad504c7f81b5e933ab53596a5196e168be020ffcd6dd7885",
+    "apps/api/migrations/011_catalog_and_sites.sql": "bf96c0790c19d2affaf4cb8e94dac917734ac0ba43068f1a9d9547aea910bee7",
+    "apps/api/migrations/012_run_events.sql": "08e85f17056ffe23dd84ce8af5fe97775fa9723e8eed9daee85a70528765d5e7",
+    "apps/api/migrations/013_run_schedules.sql": "3eea5b6518136cd7692b4429dd7feef02b024b5d34275add5fdab9a22ec37815",
+    "apps/api/migrations/014_credential_operations.sql": "595b2fa16b3cf7b1b91a3687997c3577bb55d48803d2dc204a99834dea56b2cf",
+    "apps/api/migrations/015_run_integrity.sql": "238b7f86a7427d9bf2de1ed59189983b0cc92c58009683d7e7671b94f5b81e5d",
+    "apps/api/migrations/016_event_replay.sql": "49e5432a318a39dfd22e560cfad8eded1e6f78394215bb414fc6bd279630988e",
+    "apps/api/migrations/017_event_metadata_ownership.sql": "17784efe8ad9a262e2b7bca14a5382d17e267feda126c788546e0c5e0a54d82b",
+    "apps/api/migrations/018_typed_run_events.sql": "74d685fc958b75606a81d99fde8f3274c29d462b1a5ea89c900b4d92dde5f33c",
+    "apps/api/migrations/019_workspace_lifecycle.sql": "476277ac9f77b7eedcf5d301e197b28fba80668c64ca99ad744bde3bbd477feb",
+    "apps/api/migrations/020_assistant_jobs.sql": "45ac06c5fa756c4cbd3455db0269ef20b84f878c964c329ca72ae3821a173a48",
+    "apps/api/migrations/021_schedule_scope.sql": "35a970ce34c003467bba2976b51cf5be3b6641325d9a78ea021cb590fdcbee4c",
+    "apps/api/migrations/022_authority_lifecycle.sql": "65377091bb768149efcc9ba761fc679d0bbf6d97f3bfcf83e99b20577d0aa521",
+    "apps/api/migrations/023_internal_targets.sql": "601e7cfc287b50908cb1fca5dc022945983d6edceb120e26a703b8fbd214ebff",
+    "apps/api/migrations/024_workload_reservations.sql": "acec57cb7210f6838d7ec6863aacfee848ac6a3e7ede20c6235d5c518a348784",
+    "apps/api/migrations/025_fenced_run_mutations.sql": "222e80cb36909d420219947253cd1c6d20e7fc124a9277df279b5028e1e1c400",
+    "apps/api/migrations/026_evidence_redaction.sql": "f0c586b126a8ebc15fd8a9bf2694fcfcdbe2a3498965b5722375da3dad5729d3",
+    "apps/api/ocpp-qualification.ts": "8e17d4481289833e6059383af8879c254e4425d8e9ab8b5a033141ced6d19230",
+    "apps/api/ocpp-server-qualification.ts": "e48d7e1bc71fc9253e02af10d2b74827f55bcb1bdab6df73a458d8df93b0302c",
+    "apps/api/ocpp16.ts": "b79c6e334942525c54ddfe9c9ed25642e0cfb98a348b06446e565fe5f71cb041",
+    "apps/api/operations.ts": "f8a5f4de1c9ee5c7413fd236b2f80eef8b32de3579f3f01658e359f42f956742",
+    "apps/api/owner_status.ts": "8780b03d7245e569402d8f76c41ba0973bc86c8906745ef798f11608ea606c03",
+    "apps/api/pagination.ts": "ab9fca465cdde58e28bb5b405641a534fbb3ba02c55b9c7368c61cfa8d235ff3",
+    "apps/api/persistence-qualification.ts": "cf21bfb68758c295672abd150933bf87d050b5ec7b2a4aec6c207bf7ac1a9280",
+    "apps/api/postgres-compatibility.ts": "bad0dc8215b6c5134e42259ab63cbef27f97f7dc09b3dc2c7c5cf60057627307",
+    "apps/api/redaction-qualification.ts": "a10e5c31dff134a466a0006fd42cd668e2c6b1f4fdf01b2b5232b2d37b2c174b",
+    "apps/api/reference_csms.ts": "6d77f20791bb717a3bb60cb4c3bbf81e65ae7818325953f1fec86e7519d5c821",
+    "apps/api/reports.ts": "18b2e0f3428b475bb1c01cf21a3999e82efc7f557fa03fa5724519ab47837348",
+    "apps/api/run_fence.ts": "ac67d429844153fec1951806d36a69b0af5402ce5fe994d4ca694a37894e425c",
+    "apps/api/run_store.ts": "fd0f836f9bf2aa773394e1f1d44f6922fb45e8615c5e478ba7c5893f2bb8e9bf",
+    "apps/api/runner.ts": "2c275d8db0e98ec8347a91a1ee9eb0b405c36eb0d5c92b039a9ab6314fa18218",
+    "apps/api/schedules.ts": "588919033aa53de384ed6c1049cb565fd834cc1fb9e5cc77744490d562cc42dd",
+    "apps/api/schema-compatibility.ts": "1a365de03510d7d5ebe954c690312224126849e2f4952f66b042a54e75e71390",
+    "apps/api/seed_environment.ts": "592eb7c3c0e8f0d87af04556f4adcfd59eb7d9c8e30441fcf6a0dbb34badeebb",
+    "apps/api/standards-qualification.ts": "9f2627c497f61c0695bce1342cde9143bedc8719a956f9760d53f4946e140139",
+    "apps/api/store.ts": "54e6da80edc58579b5bc02b06489a7ebe3811328e8f087358a842e4b693050ba",
+    "apps/api/targets.ts": "c061f19cc7de46d25a5f9205428f822453c2ac34b9c28b8bd980d52ca590a7fb",
+    "apps/api/traces.ts": "fa676eb7bd03744f7280fc331b70378649220a5ba1a53654f3644c79e4c0557f",
+    "apps/api/websocket-compatibility.ts": "c9dbfb738dc539041bde24f2a9ed0d80995f9a1f397b4c3723db3a429230a4fa",
+    "apps/api/workspaces.ts": "838e98dd7b1d1bc1c2bcad164cfe622cdfff86a7b49b509b5d9fecbcc2b289f0",
+    "apps/console/client.ts": "637515ef1b2ddac6212267e3460a7a8902512a501e3f3ec08f4ec3b3f88c75e3",
+    "package-lock.json": "99ee17eb0c36d1c1a74d8a40832902db4d239fb16e1f3c5492e235ec4b9bc3e5",
+    "package.json": "c51ee59af41922471e9a9cc79d4558170784413029c17be15facc3080b9f9eab",
+    "packages/clients/openapi.json": "6078ea72621e10e58a8f64f442a1961e464610d9470df5beeb33efd7777dc650",
+    "packages/clients/operations.json": "a0800eec254fba9077ce07deb972ad9b89b5b7e6dd0d7ec1bf571a758b5b7f17",
+    "packages/clients/parity.json": "6f2b1aef19cb1a04fbfd42d7ced1c067563f9e0dd11dd8876e26f485c5298272",
+    "packages/clients/python/evcharginglab/__init__.py": "75a04e75d8e180ffad6ea93215fe89397abbc0cfdee269fab9a38077852cbf95",
+    "packages/clients/python/evcharginglab/operations.py": "2efe81b772693205112bc1c5ef89974921a3d2a3451068678d8641de21cc990b",
+    "packages/clients/typescript/dist/index.d.ts": "37b00d8af9a63ff7538643c25a70efd3f30b7fad7e0762c031d228ed43cd0082",
+    "packages/clients/typescript/dist/operations.d.ts": "6f760ff55bc3fb47d41ce717df77cf96545f1e75433c3ba06858d1da902c3f73",
+    "packages/clients/typescript/package.json": "efd56a78de4c4881bb095307fa2552f0bd0cb5327820baf221b304685ebe4f29",
+    "packages/clients/typescript/src/index.ts": "e62f28e22e8bdf72ff3d91c29e0eba50c1d819516021982413a951e6bdc34710",
+    "packages/clients/typescript/src/operations.ts": "e5aeb1c40d91df6aa294f4d7a8b069be7ead74c02ad661935b5a0addcf152738",
+    "packages/clients/typescript/tsconfig.json": "33446e948ddf4b7158fc6a1d9a1a562c50082b5e54ed91e434f9abe0bf2ab700",
+    "packages/contracts/catalog.ts": "4f42994f80549fec55055107abb590773d753118d38bb84cdf38696fe0990c8e",
+    "packages/contracts/local.ts": "f645bdf4740ceb8526af04b6cb15568ec3fcd761d041477a67a27f1fe660a762",
+    "packages/contracts/operation_schemas.ts": "4551113a9b5c1f4d6ef19cdce015baab5c3a3f2a627b66bad4ffffc4b885399e",
+    "packages/contracts/runs.ts": "ce84f115deb1eec7329023d67610393b481fe51412703ca110ae77306b094ed6",
+    "scripts/build_native.py": "412b8ccaabe6e6524c34dbf8ea05e7f2d8d7eefc417a421e219a07bbaac51560",
+    "scripts/generate_clients.py": "4a90ea85726efcf8b6e911983995a0544c7adf32b0cc5c55181e49d24869a152",
+    "scripts/qualify_targets.py": "9298af7238942bf8b2933ecbf3aff85e725a0be4cd57a42ce456eaa4958aadce",
+    "scripts/workspace_lab.py": "203cd0d2fc0a169c8f3af66fca76a4a204740a9cd6f14684b4b32eab7a1e33d7",
+    "tests/assistant_api_test.py": "5b1f2744547bc2b6d0cab57b8dbc75b4b7fab0eb1f433c05288eaa53e0335ffc",
+    "tests/authority_upgrade_test.py": "f5f69ddfe04addb9aaf917c59f118dd9a35bf7d10d5e6c2c219efcf11f2b1401",
+    "tests/control_contracts_test.py": "30a1222b3c92ea706fbc0796dd6f021d148907696f1f5fcbdf5cabd3888ada30",
+    "tests/identity_integration.py": "09ccf3482fdd6d27b77b898372b6789ca4cbc3f6c63d1ef5cfc9abcb6da47e87",
+    "tests/identity_lifecycle_test.py": "8f39bba05b5ddac39c854fa3147c6b24bd03dc97fdb1a58418feb6ff6c664c0a",
+    "tests/native_api_test.py": "fa97b6a33dbd072882eccdf3de4258616c4e199114dc3a3bec3a1d888b5da61f",
+    "tests/targets_policy_test.py": "f12cc1d8e0364deffc37872485e975d23bde4c656d9dd1cf45aab5a060483ec0",
+    "tests/workspace_isolation_test.py": "47ff54d5ddc2553cd1b76c50846d4967e3ffb4a9355f6786daa6be8c33e9b666",
+    "tests/workspace_lifecycle_test.py": "e6043574854f6d7c612bf99541d27fd7485a2e9f476c4bbe9ed708f27bec636a",
+    "scripts/qualify_capacity.py": "a0b90e7bb889e1c6623c20d7f9fa3a1e1d7f1c8f877f076eb1d8b2a2903000a0",
+    "tests/capacity_reservations_test.py": "09e69e73881cb7098c9fba27f133bc94f858bb3b524c6e47573bda33eaddb206",
+    "tests/capacity_identity_test.py": "754e53a3ffa7b39ae62963ee1e7448765a59508b354e56479b0d0c7ef8adf74e",
+    "apps/console/operations.ts": "2fd5d5b5a952430900e5adf7821d751360982a5cb74baa47f614d2c406bedf4d",
+    "scripts/qualify_jobs.py": "f2f6d5c9e704cc14ee48cb4af31d962b9f7e247016e26d3a40d10055f9547fde",
+    "tests/job_recovery_test.py": "d8e6413dffbf6186d519911f9211a7c6bbe767ce446d13eda0348c0e13ed2f00",
+    "scripts/qualify_evidence.py": "2348f23fb576f708f7ab8291c20516818381ccbc2dc32b4e5876b6394c413b99",
+    "scripts/local_db.py": "a57ffa683f991cc5a8cd0b25becc2a2db6634a03eb3da48792e3c56cdd2559a5",
+    "tests/evidence_redaction_test.py": "18590749dede5c2130df20160b3741f8b5757da004fe3f57a91039ccb128e2e6",
+    "tests/evidence_peer.mjs": "24ff82e7532e583deae3fd6ebec93b7cdaefa05a56a0ad882abb55a39dccdb5a",
+    "apps/console/runs.ts": "5159b1dd7448b784ef6660e92f93048827d2e611d0aba87b11153651d093d77b"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "8ea82898dec60acae91f3bbd5fdbaa3ed9478112a623c8a110d128fcb5678cf3"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "df1f56e6f63c060bf3179674380e9365d9262a418d5396b0d8d2c7fc791915a4"
+    },
+    "ocpp-qualification": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/ocpp-qualification.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "784a02c8e53172ff261f4a246ada4d0e6c8b134be3494e7cff90607d71a36392"
+    },
+    "job-qualification": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/job-qualification.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "6faf1e38ebcee63cee726ce518c594cc966fcaeaefa400f1bca0ddc8c95d416e"
+    },
+    "redaction-qualification": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/redaction-qualification.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "fe2df5a6613f64fd2d263c965fc27f97cf468758378194bcd5f3db4f8a9647bb"
+    }
+  },
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-types.log",
+      "logSha256": "7ebd5c38c0c805cb3fbb636946889d3bd15a2ce7f16e0fa0d783c400b2498f53"
+    },
+    {
+      "name": "privacy",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/evidence_redaction_test.py"
+      ],
+      "tests": 9,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-privacy.log",
+      "logSha256": "83be3e332fbdc0656fb8911addedd1a948fdf60b261514063e4dfa0bede98bba"
+    },
+    {
+      "name": "jobs",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/job_recovery_test.py"
+      ],
+      "tests": 11,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-jobs.log",
+      "logSha256": "ca65988d5adf96c799e82a10020fd9a6a246fccc7dab5b379c37c9f202f4d5c9"
+    },
+    {
+      "name": "capacity",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/capacity_reservations_test.py"
+      ],
+      "tests": 7,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-capacity.log",
+      "logSha256": "783715c28db78976f2fd7e3674b750083e812ae220c40ab2e3b66fa1091d730b"
+    },
+    {
+      "name": "mixed-admission",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/capacity_identity_test.py"
+      ],
+      "tests": 1,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-mixed-admission.log",
+      "logSha256": "19885a4ffc866cc428d57630ed0c7f048fda15c9504bde795c422c047d642293"
+    },
+    {
+      "name": "targets",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/targets_policy_test.py"
+      ],
+      "tests": 6,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-targets.log",
+      "logSha256": "def06b140034862d783aa93b0c4ad314efb38b08fb7713db71c94bdd8a0cdd1b"
+    },
+    {
+      "name": "upgrade",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/authority_upgrade_test.py"
+      ],
+      "tests": 2,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-upgrade.log",
+      "logSha256": "e2d8b11cedf9f78a8277e32e65a202fce371e0107a8e2fbed2c7d5cfc511c582"
+    },
+    {
+      "name": "native-api",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "native_api_test.py",
+        "-v"
+      ],
+      "tests": 30,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-native-api.log",
+      "logSha256": "0b28fb14277464d1eb75b1ecd24770753b62d1c79567bf45a837989cbcd6e9df"
+    },
+    {
+      "name": "authority",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/identity_lifecycle_test.py"
+      ],
+      "tests": 13,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-authority.log",
+      "logSha256": "af2f4a76f3e876ee5354bfe30372e22ad1d410d1a1b82dd3afb32f04f529cc48"
+    },
+    {
+      "name": "identity",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/identity_integration.py"
+      ],
+      "tests": 8,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-identity.log",
+      "logSha256": "c3b84be31fc95a59095d284024af8adfff5861de98c7977a61858ca91cbe4883"
+    },
+    {
+      "name": "workspace",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/workspace_isolation_test.py"
+      ],
+      "tests": 7,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-workspace.log",
+      "logSha256": "e198122534d89925f3741d8576bf65d5a843f817e3ee34f4015abee4fe2842eb"
+    },
+    {
+      "name": "replay",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/control_contracts_test.py"
+      ],
+      "tests": 5,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-replay.log",
+      "logSha256": "8f4770da904b1300eea16ae94dc20903b801ffba084ccab4468e714ca9dabb5f"
+    },
+    {
+      "name": "lifecycle",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/workspace_lifecycle_test.py"
+      ],
+      "tests": 4,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-lifecycle.log",
+      "logSha256": "b417e5b6fbcdf04d54aac8f8937ab6300d01a0a36fc9beeb03db2d535ee1de29"
+    },
+    {
+      "name": "assistant",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/assistant_api_test.py"
+      ],
+      "tests": 7,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-assistant.log",
+      "logSha256": "0237c8fee65a8d277fffec860c12eddaa18e341375eb93430b4aa8e3f50a6241"
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-docs.log",
+      "logSha256": "33ee2ec8ee924e71e9e192a9de97c50ae851d54556e3717395179dae5b158d06"
+    },
+    {
+      "name": "unit",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 36,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-unit.log",
+      "logSha256": "9cd0a1125228ede37482fc5c06b36d8a7fa22e36101322adb8d72b7cabb19404"
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "exitCode": 0,
+      "log": ".local/dev012-qualification-viewer.log",
+      "logSha256": "2826a4d201c38334d79a43d7b6cb4cb71022f25e668dbea8034339889035022e"
+    }
+  ],
+  "totalTests": 157,
+  "migration": "026_evidence_redaction.sql",
+  "coverage": [
+    "Original native wire payload and schema verdict remain unchanged while run-scoped aliases are stored before persistence.",
+    "Nested private fields, echoed values, opaque CALLERROR material, invalid payloads, unknown actions and unsafe control-error property paths are scrubbed or omitted.",
+    "Malformed and binary traffic produce metadata-only blocking gaps. Duplicate replies produce informational diagnostics. Missing/failed captures cannot pass the integrity gate.",
+    "Native redaction capacity fails closed, retains the original schema verdict, and reserves bounded cleanup capacity.",
+    "Scoped API/trace/JSON/JUnit/native CLI/database/event/audit/log surfaces contain no fixture sentinels; protected exports retain entitlement checks.",
+    "Legacy evidence upgrade preserves original verdict/time and creates a private 0600 rollback dump verified by actual restoration in an owned database.",
+    "Assistant broker and persisted question data exclude credential, URL-password and email sentinels; all prior job/identity/capacity/storage/client regressions."
+  ],
+  "limitations": [
+    "Qualified on the pinned local macOS ARM64/native Perry/PostgreSQL stack and owned loopback peers only.",
+    "This is a bounded evidence policy, not universal semantic detection of arbitrary unknown private free text. Opaque protocol errors and invalid bodies are omitted.",
+    "Alias dictionaries are volatile and scoped to a run. The system cannot reconstruct values or statuses discarded by older policies; legacy captures identify their scrub revision.",
+    "The protected rollback dump intentionally preserves pre-migration data for local recovery and must be treated as private. Its retention policy is tracked by DEV-013.",
+    "Canonical identity/configuration data is separately protected and is not an operating-evidence export.",
+    "An outbound capture records intent. No absent request, response or successful terminal outcome is reconstructed.",
+    "No full SCN/AC/DX release acceptance or unrelated interactive UI qualification is implied."
+  ]
+}

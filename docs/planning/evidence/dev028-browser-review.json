@@ -1,0 +1,74 @@
+{
+  "task": "DEV-028",
+  "reviewedAt": "2026-12-25T13:13:59.156173+00:00",
+  "method": "Owner-approved CUA review using a fresh guarded PostgreSQL cluster, private Keycloak/Mailpit Compose namespace, unique preview hostname and actual verified-account/OIDC/MFA/browser-session APIs.",
+  "sources": {
+    "apps/console/runs.ts": "cccbe6f0f4be42b96e1efb07289d0fdcda494ec0ad89f6c9d7b0a3503215804b",
+    "apps/console/client.ts": "158d8d6f45c7cc266b9fe0982e8775bcc3f74fade2b3b6194c6ea9b7b87bf091",
+    "apps/console/auth.ts": "269d11252ad5db64f343ad346216a10efadd838759b3d9c45261e215290b43ef",
+    "apps/console/onboarding.ts": "e8be7d436779d2c5fa55083ed55628f514ffff663dca19e363f3bbf879e24956",
+    "packages/contracts/console_workflow.ts": "0309fb374176e884749db3ec250b2ef0ee1353e56a163b761b2a4f2a75b9bcd4",
+    "apps/api/auth.ts": "60d31ceefe16a143151b7bc1bd55f0d8a8ad3c46b72b5fc95f68abc33522e085",
+    "apps/api/main.ts": "5a0c9cf3567db24b01323b70ecbba44d7e9cfcc28953e31fe1ecc8ee0c0a1a51",
+    "scripts/dev.py": "43ebc94f9d587e8638440da749873dd585ad012fcd06b3d2ab01e91a556ea126",
+    "scripts/build.py": "fa73e0429b676a370a8ba28f1311c67d9cd56fa6631a8e8f31b9caa20b301e9b"
+  },
+  "fixtureOutput": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-tp2114tp",
+  "identityNamespace": {
+    "project": "evlab-ui28-8b94db0924",
+    "previewOrigin": "http://evlab-ui28-67e9d317c4.localhost:60301",
+    "issuerHost": "127.0.0.1",
+    "identityPort": 60302,
+    "mailPort": 60303,
+    "normalOwnerCookiesNotUsed": true
+  },
+  "runComparison": {
+    "workspaceId": "c04b671e-a4ad-4c06-b75c-0c67bdb857c7",
+    "reviewOnlyRunCount": 1,
+    "afterExplicitRepeatRunCount": 2,
+    "runs": [
+      {
+        "id": "0c3483dd-3879-4420-8b15-1e7d4d46ba15",
+        "seed": 123,
+        "state": "Passed",
+        "epochs": [
+          "02737c33-02ac-4430-b456-de11efc620dc"
+        ],
+        "frames": 20,
+        "stationId": "871e8fb1-06b8-41ee-8794-00fb998d412d",
+        "suiteRevisionId": "local-charge@1"
+      },
+      {
+        "id": "6d843e27-ed5e-4376-b4e5-2b256f9160ca",
+        "seed": 123,
+        "state": "Passed",
+        "epochs": [
+          "7a5bea87-6b18-47c8-961f-506b04dd868a"
+        ],
+        "frames": 20,
+        "stationId": "871e8fb1-06b8-41ee-8794-00fb998d412d",
+        "suiteRevisionId": "local-charge@1"
+      }
+    ],
+    "sameInputsDistinctRunAndEpoch": true
+  },
+  "observed": [
+    "The private real-account sign-in page keeps Google/GitHub disabled without credentials. The preprovisioned disposable account is initially unverified; actual login requires email verification. Its real local Mailpit verification message is opened and followed through the UI.",
+    "Email verification finishes in a second browser tab. A discovered false failure in the original callback was fixed: reloading it resumes only through a fresh server-validated browser-session read. After actual sign-out, the same state-less callback instead refuses restoration and offers Sign in. No missing OAuth state is treated as authenticated.",
+    "Organization/entity and workspace values survive the actual Keycloak administrator MFA handoff. The existing disposable authenticator is challenged; successful verification returns to the account-scoped draft with its original values and verified administrator session.",
+    "The explicit organization/workspace action creates a new generated tenant. It begins with no stations/runs and shows the actual account as Administrator, without seeded developer identity or demo records.",
+    "The actual station form displays the fetched compatible model and internal target before configuration creation. Its detail Start test run link selects that exact station and shows current revision/target context.",
+    "Explicit browser submission creates an actual Queued/Running internal run, followed by observed Passed/Complete/Passed with six comparisons and twenty retained original frames; a click is not presented as passing execution.",
+    "Selecting a different retained frame updates repeat-review source context. Return to source run opens/focuses exactly frame 6. The review preserves source station, suite, seed 123 and original admitted integer input object and clearly describes a new execution.",
+    "Repeated review/source navigation leaves the private run count at one. The explicit reviewed start creates exactly a second Passed run with the same selected inputs, twenty frames and a distinct connection epoch, confirmed from the guarded database.",
+    "During review, a real expired browser session goes through the sign-in callback and restores the exact rerun/source-frame query. It does not submit work or drop the prepared context.",
+    "1280-pixel desktop and 390/320-pixel neutral light/dark review fit the document width. Repeat form heading was adjusted to eighteen pixels, consistent with the compact hierarchy. Keyboard field, frame, return and explicit start controls exercised.",
+    "Actual sign-out clears the private browser session and issuer SSO through its confirmation. A subsequent callback without credentials/current browser session fails explicitly. Temporary tabs closed and viewport override reset."
+  ],
+  "limitations": [
+    "The test password and authenticator were preprovisioned only in the isolated issuer. Browser registration/password entry, password recovery and authenticator enrollment were not performed and are not claimed.",
+    "Default-input repeat was reviewed end to end in the real-account browser. Named-case, override, no-case, beyond-first-page, archived/changed/legacy/redacted, Viewer and revoked/foreign cases are exercised in the actual native/policy tests, not claimed as separate rendered flows.",
+    "Real-account environment switching, full outage/uncertain-admission rendered matrix, actual 200-percent zoom and complete contrast/reduced-motion/screen-reader/whole-release acceptance remain open.",
+    "No normal application account/configuration/cookie or owner database was used for fault injection. No external SMTP, social provider, model, physical charger or deployment activation occurred."
+  ]
+}

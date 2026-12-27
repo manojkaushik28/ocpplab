@@ -1,0 +1,36 @@
+{
+  "task": "DEV-024",
+  "reviewedAt": "2026-12-25T07:35:27.258000+00:00",
+  "method": "Owner-approved CUA review in a disposable PostgreSQL/native API/loopback preview workspace; only guarded fixture faults.",
+  "sources": {
+    "apps/console/trace_view.ts": "f56bb065e332d83235d5e115766b56b37a48802e5926c18253bef161acb04cd9",
+    "apps/console/operations.ts": "7d18ebe56fb2df920471c63de2094714e35b9508909b1ce45d96e51d60ac6e11",
+    "apps/console/client.ts": "fb9c4ad15057f6f3b167601bffbe89d4182d4ec7616b9b972b4a6126f178c8cc",
+    "apps/console/auth.ts": "16eab3a39605b794a8e7d06e2c7f078414a12c4421b584c4039c2a469d5da1ec",
+    "apps/console/loading_watchdog.ts": "f8ddf857a1263716154e1c1426b64993f5e7261d44a450e2720bef48217b0fa4",
+    "apps/console/runs.ts": "0d070437e3135b3fca2329f506d1063a1eb21edd4f8c8f892ec039c6dd1afedd",
+    "apps/api/traces.ts": "35d250a8f6c7f9a96d1ad49a162cdc1c23501886ffd5c3dbd407398a831613bb",
+    "apps/api/migrations/035_trace_snapshots.sql": "60b8a6eccd112c8f199e0823251bc818a3b8f3fc9630fc00008c7549515a49c8",
+    "apps/website/public/site.css": "08d1fc2af2b7b9b7b1ff10632a1776f9df39fb2f85eefbe30bdec1aae97e7226",
+    "packages/ui/tokens.css": "86518e86b7a142a9cce9c10f67a92e180a175212949b9bfa0369768a119fc515"
+  },
+  "fixtureOutput": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-mi9x9ltm",
+  "observed": [
+    "Paused native evidence search preserves action/page-size filters and opaque first/next/previous page positions. Later-page frame navigation and Return restore the exact continuation.",
+    "An original related request opens its exact disclosure after asynchronous rendering, focuses the summary and scrolls it into the viewport; capture/source time, epoch, provenance and observed latency remain separate.",
+    "Actual eight-second native workflows produce live arrivals. Focused retained frame links and the old table stay intact while a persistent new-evidence notice offers explicit refresh.",
+    "Live/Pause and refresh preserve query scope. Event-history aging of actual run events causes an explicit gap and stops updates; a same-filter fresh snapshot recovers.",
+    "An expired search shows safe same-filter reset without widening. An expired original frame focuses an unavailable-evidence notice, with no inferred replacement; Return reports two missing saved trace entries as a gap.",
+    "Actual scoped membership revocation stops updates and removes protected rows. Restoring the disposable membership and explicit refresh obtains a newly authorized snapshot.",
+    "Actual owned API shutdown yields visible unavailable updates, bounded retries and eventual stopped updates. Restart requires restoring the disposable development browser session; real-account behavior is qualified separately.",
+    "A same-origin module failure produces the independent thirty-second loading/reload screen. A twenty-second owned identity-source delay hits the fifteen-second UI request budget; after correcting the rejected initialization cache, Try again recovers without reload.",
+    "Compact primary filters and keyboard-operable advanced disclosure reviewed at desktop 1280 and mobile 390. Document width remains the viewport width; neutral light/dark surfaces and visible focus reviewed.",
+    "The final explicit Refresh latest action keeps keyboard focus on trace-latest. aria-disabled communicates the in-flight state while the handler prevents overlapping refreshes."
+  ],
+  "limitations": [
+    "Focused browser review only; actual 200-percent browser zoom, complete reduced-motion/contrast/screen-reader and whole SCN/AC/DX release acceptance remain open.",
+    "The original intermittent module-loading stall has no established root cause. Explicit deadlines/watchdog now provide bounded recovery; this does not claim every browser/network root cause is solved.",
+    "No Google/GitHub/SMTP/AI provider activation, external protocol target, physical device or deployment was used.",
+    "The browser fixture ran the implemented trace handler before the subsequent additional readiness migration guard. The final native build and guard are verified separately by backend qualification."
+  ]
+}

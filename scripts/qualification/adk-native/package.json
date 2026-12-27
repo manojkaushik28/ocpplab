@@ -1,0 +1,23 @@
+{
+  "name": "evlab-adk-native-qualification",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Isolated official ADK JavaScript SDK and native Perry compatibility qualification; not a Node product service.",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "devDependencies": {
+    "@google/adk": "2.7.0",
+    "esbuild": "0.28.2"
+  },
+  "perry": {
+    "compilePackages": [
+      "@google/adk"
+    ],
+    "allow": {
+      "compilePackages": [
+        "@google/adk"
+      ]
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "task": "DEV-035",
+  "kind": "native-reference-workload@1",
+  "startedAt": "2026-12-25T14:52:44.192502+00:00",
+  "passed": true,
+  "releaseAccepted": false,
+  "profile": {
+    "durationSeconds": 600,
+    "configuredStations": 10,
+    "concurrentWorkers": 2,
+    "runBudgetSeconds": 300,
+    "pollSeconds": 0.1,
+    "warmupRunsExcluded": 1
+  },
+  "nativeBuild": {
+    "compiler": "perry 0.5.1665",
+    "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+    "entrypoint": "apps/api/main.ts",
+    "flags": [
+      "--no-codegen",
+      "--module-alias",
+      "ws=./.local/runtime-compat/ws/wrapper.mjs"
+    ],
+    "compatibility": [
+      {
+        "revision": "ws-close-null-buffer@1",
+        "package": "ws",
+        "version": "8.23.4",
+        "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+        "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+        "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+      }
+    ],
+    "binary_sha256": "5cfc57b9cb46b56bd32c630c0070b266271b7da33e3d34c5fef2c15a41c6214a"
+  },
+  "driverSha256": "0cf6736f7e3aabbe58d14e123f1e6bcfbe7a2b8c9fd7deb810afbb221f8b2de1",
+  "limitations": [
+    "One native server/runner on the current macOS ARM64 host and owned PostgreSQL; no customer browser or external target.",
+    "Two simultaneously executing stations across ten saved configurations; not ten observed simultaneous charger connections.",
+    "Capture-to-first-API-visibility includes pre-commit and polling/HTTP delay; browser display latency remains unmeasured.",
+    "One-second RSS/CPU observations can miss peaks. PostgreSQL, OS and the Python measurement client are excluded.",
+    "This workload does not close full accessibility, isolation, recovery or release acceptance."
+  ],
+  "fixture": {
+    "output": ".local/qualification/dev007-ih86ddh4",
+    "databasePort": 64309,
+    "apiPort": 64310
+  },
+  "durationSeconds": 600.719,
+  "admissionMs": {
+    "samples": 1229,
+    "p50": 18.64,
+    "p95": 29.459,
+    "p99": 50.506,
+    "max": 111.036
+  },
+  "controlReadMs": {
+    "samples": 8444,
+    "p50": 18.584,
+    "p95": 43.63,
+    "p99": 62.057,
+    "max": 170.324
+  },
+  "captureToApiVisibilityMs": {
+    "samples": 24580,
+    "p50": 97.293,
+    "p95": 169.335,
+    "p99": 199.873,
+    "max": 433.234
+  },
+  "completedRuns": 1229,
+  "errors": [],
+  "resourceSamples": 581,
+  "maxNativeRssKiB": 284000,
+  "maxObservedCpuPercent": 87.1,
+  "maxObservedCapacity": {
+    "running": 2,
+    "queued": 2,
+    "executing": 2,
+    "online": 2
+  },
+  "allCompletedRunsPassed": true,
+  "checks": {
+    "tenMinuteProfile": true,
+    "admissionSamplesAtLeast1000": true,
+    "readSamplesAtLeast1000": true,
+    "captureSamplesAtLeast1000": true,
+    "admissionP95AtMost1000ms": true,
+    "readP95AtMost300ms": true,
+    "captureToApiP95AtMost2000ms": true,
+    "sampledNativeRssBelow2GiB": true,
+    "noObservedQuotaOvershoot": true,
+    "noErrors": true,
+    "everyResultCompleteAndPassing": true
+  },
+  "measurements": {
+    "path": ".local/qualification/dev007-ih86ddh4/workload-measurements.json",
+    "sha256": "1e51763566f9d99ece21e3a3283c1c7e226c4862ea5c65383a6454112393c047"
+  },
+  "ownedServicesStopped": true,
+  "finishedAt": "2026-12-25T15:02:48.577979+00:00"
+}

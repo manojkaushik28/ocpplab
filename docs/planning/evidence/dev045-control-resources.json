@@ -1,0 +1,56 @@
+{
+  "task": "DEV-045",
+  "recordedAt": "2026-12-26T03:17:27.051246+00:00",
+  "status": "Partial: separately qualified native PostgreSQL control components; HTTP/client activation pending",
+  "components": {
+    "modelsAndSuites": {
+      "methodsPassed": 14,
+      "recordedNativeInvocations": 71,
+      "nativeBinarySha256": "69803e4abd639606d4216d8e6f8bec9a64943acd2747b11ab48bf4965ab495f4",
+      "privateResult": ".local/dev045-resources201/native-resource-results.json",
+      "privateResultSha256": "e48dc3ab5f0228bb0530b9e7312e4ea5080874c9c3c1174ecdcf26bf02ce70a7",
+      "privateFixtureReceipt": ".local/dev045-resources201/postgres-fixture-receipt.json",
+      "privateFixtureReceiptSha256": "7737522c2927f3703629b473cbc2f809ba62ecf625c880c1d65a6654e334f64c",
+      "normalPortExcluded": true,
+      "dataRemovedAfterStop": true,
+      "appliedMigrations": "001..046"
+    },
+    "admissionAndDispatchPolicy": {
+      "methodsPassed": 15,
+      "recordedNativeInvocations": 59,
+      "nativeBinarySha256": "68570aac87a3b9adf379b455f81afeccfd90605086d9b14edf5da6caed6d7549",
+      "privateResult": ".local/dev045-admission/native-admission-results.json",
+      "privateResultSha256": "a2f7e65f299bedae6ceccc3fa1a6531897b1058c6184688fd0214b813ecdfab5",
+      "privateFixtureReceipt": ".local/dev045-admission/postgres-fixture-receipt.json",
+      "privateFixtureReceiptSha256": "f60288b4f42b2d79f11490ba32ca83dee776b236768a5d887bad2bc9ec95ce61",
+      "normalPortExcluded": true,
+      "dataRemovedAfterStop": true,
+      "appliedMigrations": "001..047"
+    },
+    "stations": {
+      "methodsPassed": 16,
+      "recordedNativeInvocations": 94,
+      "nativeBinarySha256": "7bb79f7ce476865576a9d1f6d8767a63f7e99411c27ce27e013a8c81abeb644f",
+      "privateResult": ".local/dev045-station-store/native-station-results.json",
+      "privateResultSha256": "11863248dddac2037418be454f80ba6a47eae6a96a89e465f7a4a6492c8b476b",
+      "privateFixtureReceipt": ".local/dev045-station-store/postgres-fixture-receipt.json",
+      "privateFixtureReceiptSha256": "a8e55c5d9c4299431d37b214d6ff29316e12346af3c4016949faf113d6d0ba91",
+      "normalPortExcluded": true,
+      "dataRemovedAfterStop": true,
+      "appliedMigrations": "001..047"
+    }
+  },
+  "mainPlatformEnabled": false,
+  "normalApplication": "DEV-053/local-v1.26/migration044",
+  "notRun": [
+    "Current real-account HTTP/catalog/grant integration",
+    "Generated CLI/SDK/read-only MCP201 parity and console browser acceptance",
+    "Shared worker/current result-gate/frozen product acceptance"
+  ],
+  "scopedSourceHashes": {
+    "apps/api/ocpp201_resources.ts": "7aef154c6835cf3a2e677b8b4382418c57926e0b12d47dad879695d9cbc118e5",
+    "apps/api/ocpp201_stations.ts": "bccc147fe5c14805b53cc88767732e0665de6af48f12a52ad8d0f0fc14be4501",
+    "apps/api/ocpp201_admission.ts": "88ee2949d39bc72490ce6f6740c9313a292398952ba0294673c808be4e3c24e4",
+    "packages/contracts/ocpp201_resources.ts": "7e06a4870ea439709e1f69ce6089a025b01592194915de6eb329809ef29129c0"
+  }
+}

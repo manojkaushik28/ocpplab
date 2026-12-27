@@ -1,0 +1,114 @@
+{
+  "revision": "dev046-profile-transport-preparation@1",
+  "observedAt": "2026-12-26T08:36:56.797768+00:00",
+  "status": "Independent finite prerequisite checkpoints; product profile not activated",
+  "profile": "local-ocpp201-device-controls@1",
+  "baselineId": "ocpp201-ed4-errata-2026-11-app15",
+  "ownerReceiptSha256": "f5741287efb9a833710740b9c6f28fea863b4599c964d97d6137f7605d78a978",
+  "canonicalReceiptRebind": "Separate ControlledNode check passed; native13 consumed byte-identical staged receipt",
+  "directions": {
+    "StationToCSMS": [
+      "BootNotification",
+      "Heartbeat",
+      "Authorize",
+      "StatusNotification",
+      "TransactionEvent"
+    ],
+    "CSMSToStation": [
+      "Reset",
+      "ChangeAvailability",
+      "GetVariables",
+      "SetVariables"
+    ]
+  },
+  "controlledNode": {
+    "passed": 47,
+    "total": 47,
+    "reportSha256": "16ebfe6d1f7416d0d127f9ca364f063c4005c8e4dcfd897047b8124b21480390",
+    "scope": "Actual pinned private schema engine and actual owned-loopback WS; controlled business handlers and VolatileFixture recorder"
+  },
+  "native": {
+    "passed": 13,
+    "total": 13,
+    "reportSha256": "e3953aa519e9a3fe2b018760350bc37629d25700db2fc513cd419d46dc4061f7",
+    "binarySha256": "49e8d6e684f8fd8c09a202f57bd220a4f160102c8bd2f2fa50c297628895f4bf",
+    "metadataSha256": "9a6cda66de66c87da138b26d5d9595c5bb84a7994dae8543eaa3b86b3cac87d7",
+    "compiler": "Perry0.5.1665",
+    "llvm": "23.1.8-rust-1.103.0-nightly",
+    "scope": "Actual own native transport and private-schema execution on loopback, not compile-only",
+    "cases": [
+      "provenance",
+      "roundtrip",
+      "effect",
+      "recordFailure",
+      "duplex",
+      "queued",
+      "late",
+      "role",
+      "fragmented",
+      "expandedMax",
+      "oversize",
+      "invalidUtf8",
+      "schemaReject"
+    ]
+  },
+  "strictTypescript": "Passed",
+  "boundariesObserved": [
+    "old validateApprovedAction refuses all four new actions",
+    "exact receipt/profile/source metadata verified",
+    "nine actual actions direction-correct/correlated",
+    "recorded reply Written precedes afterWritten effect",
+    "recording failure blocks effect",
+    "opposite CALL directions concurrent; each direction serialized",
+    "maximum eight queued/outstanding call requests",
+    "monotonic deadline and late reply classification",
+    "permessage-deflate negotiated and decoded",
+    "fragmented compressed reverse CALL reassembled once",
+    "65536 expanded bytes accepted within parser policy",
+    "modest70KiB expanded text rejected before handler",
+    "invalidUTF8 rejected before decoded request",
+    "schema-invalid reverse CALL returns classified RPC error"
+  ],
+  "unchangedInputPins": {
+    "apps/api/ocpp201_transport.ts": "ebe53c373a4a890152dc2376b9df9ea6044fecb8220aeecb01578aeec3581d39",
+    "apps/api/ocpp201_validation.ts": "06f752f97e5923dfd2bb4162f3718d08f0bd29b0443017f42534f68599ccd7ed",
+    "packages/contracts/ocpp201_runtime.ts": "897c9c09c95161348a3ea0ce0aeb40510cc2b1689f1e9d821b9391b2992b2992",
+    ".local/ocpp201-runtime/runtime/private-validations.js": "63cc59ecea85f4e4ee478a1da4fc3e7b192576e3bd3e5ecb520cef09c85c0138",
+    ".local/ocpp201-runtime/runtime/pinned_build.js": "9ec17b65e60cfe81386b2679d36c202509750298bdcd93812e466dc1395d9071",
+    ".local/dev046-device-implementation/reference.ts": "d5d451fd0de5152acea3accf360bf9c4df17260acbd78c3bdd6f3f80c37da6e1",
+    ".local/dev046-device-implementation/types.ts": "ffcae1779ae6bcd18fbf1b7809ab2abefad2bc4d9dda46639a84e014d4c16aa7"
+  },
+  "inputHashesUnchangedAfterNativeCases": true,
+  "candidateSourcePins": {
+    "tests.ts": "d40444b4c76a6e4d77972a1ddedd2e349fc40412dc516b8ad52f36979117599c",
+    "controlled-report.json": "16ebfe6d1f7416d0d127f9ca364f063c4005c8e4dcfd897047b8124b21480390",
+    "owned-pair.ts": "337fa502d430f215610d814d932367ebaa0c8048183a3ae75e32be9a0599227f",
+    "qualification.ts": "03f9b58990874516d86043bdc31de872a83e99b303109de74a54d693b042d09f",
+    "native.build.json": "9a6cda66de66c87da138b26d5d9595c5bb84a7994dae8543eaa3b86b3cac87d7",
+    "source-before-native.json": "d1ec0d22e12d108ead455dbef23563ac3c05c3f90831aa7382b1424e008c60dc",
+    "transport-types.ts": "585db6341e4179d9eb7b796d620465b3277b7252d2821c0ae6177fc61ca3f9bf",
+    "native-report.json": "e3953aa519e9a3fe2b018760350bc37629d25700db2fc513cd419d46dc4061f7",
+    "profile.ts": "a195d2b4083125687149ff227ed2a3f41bbb03e26eb3eed641681f2d8bf18e3f",
+    "tsconfig.json": "3d91de1f0c64b1692dfa3330357e4a8cdde709cea56431b82c9c29b79dd08a45",
+    "SPEC.md": "616d5d40ef40d0eaec5c1df71c64c63b9f0f803eb1e901e876a4b12ab7c4dc3f",
+    "transport.ts": "02f7294b24c8fa8d36083c2766dbb026c7e1e2426acffdcb0a946fc16ecf5269",
+    "canonical-check.ts": "4096202000985284c550aef3656c109020e2741068a8c527d4726a9c834b2417",
+    "REPRODUCTION.md": "7c300194fb524e5a00f2e3eb648194f52babed60d23d15103939f9699ed2e4e0"
+  },
+  "schemaEngineUnchanged": true,
+  "privateGeneratedArtifactsRebuilt": false,
+  "ordinaryFiveActionPeerExpanded": false,
+  "normalAppSourceOrArtifactsEditedByThisTrack": false,
+  "retention": "Native/source/log readonly checkpoint stays private; no normative content in public metadata",
+  "notRun": [
+    "real device core native integration with durable command bindings",
+    "retained201 device redaction/capture/journal/FKs/source-gated assertions",
+    "reset/reboot and TransactionEvent replay through new wire profile",
+    "current operation grants/authority/fences/retention/restart",
+    "device HTTP/catalog/SDK/CLI/MCP/UI",
+    "physical/external station and full protocol conformance/certification"
+  ],
+  "integrationSeam": "If actual send/capture occurs but ControlWritten append fails, preserve explicit uncertain-written state; never infer NotSent from absent committed journal record. Root owns correction and separate rebind qualification.",
+  "ownedCleanup": "All candidate Node/native loopback processes returned; no PG/IdP/HTTP service was started by this track.",
+  "publication": "Published finite component metadata only; runtime/API activation and retained source are separate"
+}

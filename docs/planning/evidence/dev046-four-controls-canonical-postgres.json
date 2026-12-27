@@ -1,0 +1,111 @@
+{
+  "format": "local-device201-retained-initial-integration@1",
+  "status": "PassedScopedControlledAdmissionRegistry",
+  "seconds": 24.282,
+  "observed": {
+    "format": "local-device201-retained-initial-pg@1",
+    "ok": true,
+    "stage": "ReadyAndOwnedClose",
+    "mode": "IdleControls",
+    "actual": {
+      "PostgreSQL": true,
+      "ownedStationCsmsSockets": true,
+      "selectedValidator": true,
+      "retainedAdapters": true,
+      "commonTerminalBridge": false
+    },
+    "controlled": {
+      "admissionSQL": true,
+      "currentIdentityRegistry": true,
+      "commonCleanupIntentSQL": true
+    },
+    "frames": 8,
+    "wires": 2,
+    "initialInventory": {
+      "DeviceFrame": 8,
+      "PrivateIdentityBinding": 1,
+      "RuntimeTransition": 1,
+      "WireIdentity": 2
+    },
+    "finalInventory": {
+      "AvailabilityCommit": 1,
+      "AvailabilityIntent": 1,
+      "ControlCore": 4,
+      "ControlReceived": 4,
+      "ControlResponse": 4,
+      "ControlWritten": 4,
+      "DeviceFrame": 40,
+      "ModelCommit": 1,
+      "PrivateBinding": 4,
+      "PrivateIdentityBinding": 1,
+      "RebootObserved": 1,
+      "ReplyPlan": 4,
+      "ReplyWritten": 4,
+      "ResetIntent": 1,
+      "ResetStarted": 1,
+      "RuntimeCommit": 1,
+      "RuntimeTransition": 3,
+      "WireIdentity": 10
+    },
+    "controls": [
+      {
+        "kind": "WriteSettings",
+        "disposition": "Applied"
+      },
+      {
+        "kind": "ReadSettings",
+        "disposition": null
+      },
+      {
+        "kind": "Availability",
+        "disposition": "Applied"
+      },
+      {
+        "kind": "Reset",
+        "disposition": "Applied"
+      }
+    ],
+    "stepOutcomes": [],
+    "terminalReceipt": null,
+    "classification": "RetainedPort",
+    "databaseScopes": 1027,
+    "preparedCallCounts": {
+      "evlab_d201_admission_v1": 21176,
+      "evlab_d201_source_presence_v1": 10298
+    },
+    "commonDeadlineFractionMicroseconds": 123,
+    "deadlineDenials": [
+      "23505",
+      "23514",
+      "23514"
+    ],
+    "normalActivated": false,
+    "notRun": [
+      "Real IAM",
+      "Protocol Steps and active transaction controls",
+      "Common run result finalization and device gate",
+      "Native integrated runtime"
+    ]
+  },
+  "schemaPins": {
+    "apps/api/device201/source/schema.proposal.sql": "a4d5dcf0933bc387173f37a08791a8997eba1a9e079c294966e8ecdbe3ec02a6",
+    "apps/api/device201/authority/schema.proposal.sql": "1597d91005a11d0ae38c0b30e9737e9c73856a565b6059be4fa535d305725589",
+    "apps/api/device201/effects/schema.proposal.sql": "70f005a5cc72476d5f0e3f9bc144e84c3e300bb7e57ed7cb1c32b72b8ff14014",
+    "apps/api/device201/provenance.schema.proposal.sql": "c4dd2edf2db5d66eb72d097c1e6c51da9a15fe7c3a9f987afef6093667e6389b",
+    "apps/api/device201/connection/schema.proposal.sql": "55fd8c9a1fddffc3eef9fa3f7d78301699da9eef93adadbacd7489fbd3615bc1",
+    "apps/api/device201/steps/schema.proposal.sql": "4199b3c11568ca390814e01605ee3b332e109b052985ca60d1a3e60ca4f8898d"
+  },
+  "sourceFiles": 132,
+  "sourceInventorySha256": "a3b8604d8409acb2aeb429e0b6baef8a0242d22ae8224ab59335e614e140981a",
+  "normalProtectedUnchanged": true,
+  "protectedFiles": 164,
+  "normalActivated": false,
+  "rootWrapperSeconds": 24.79,
+  "sourceReportSha256": "f58c212ee00735414ed343cb217222f7000344df060d2e5941606a5f02d0c8a9",
+  "cleanup": {
+    "stopped": true,
+    "dataRemoved": true,
+    "port": 65288
+  },
+  "scope": "Actual canonical retained PostgreSQL/owned Station-CSMS sockets and selected validator with prepared SQL and OfflineMeter code present but unused; original admission SQL/catalog and entire current LiveAuthorityPort controlled. Original PgAuthorityTransaction run/member/source SQL actual; no real IAM/native full-controls claim."
+}

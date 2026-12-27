@@ -1,0 +1,86 @@
+{
+  "canonicalSourceSha256": "5b15e1c187749bf21cbdbebf965fd3db0017cae60cb75bd2d1dc4c9c0e9ecd85",
+  "cases": 37,
+  "covered": [
+    "one-use/concurrency/no rebind",
+    "before-first-socket original identity binding",
+    "metadata-only immutable private binding entry",
+    "same execution source/client facade and closed scope",
+    "original seed/aliases/source/payload loss and no reconstruction",
+    "exact original binding/ticket/reference",
+    "original identity/actor/lease/run-clock loss after waits",
+    "retained/actor cursor revision and phase, after entry await and final source wait",
+    "actual post-COMMIT current check and uncertain-COMMIT no returned binding/retry",
+    "Disconnecting Ready and Disconnected Connecting positive mapping",
+    "actual current95 gate denial before database or private allocation"
+  ],
+  "durationMs": 268.444625,
+  "format": "device201-owned-identity-controlled@1",
+  "gitApplyCheck": "Passed",
+  "inputCount": 95,
+  "inputsUnchanged": true,
+  "limitations": [
+    "No true PostgreSQL constraints/SHARE locks or commit durability proved by SQL doubles",
+    "No real original account/credential authority or actual owned actor",
+    "Source schema metadata remains synthetic and never relabelled Qualified",
+    "Identity aid provides no wire allocation or dispatch grant",
+    "Best-effort uncertain commit source latch attempt is not retained proof",
+    "Clock checks are bounded synchronous tails; next lifecycle boundary must reauthorize"
+  ],
+  "patchNewFiles": 4,
+  "paths": {
+    "PLAN.md": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-identity-owned/PLAN.md",
+    "build.mjs": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-identity-owned/build.mjs",
+    "fixture.ts": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-identity-owned/fixture.ts",
+    "frozen-final37.log": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-identity-owned/frozen-final37.log",
+    "input-pins.json": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-identity-owned/input-pins.json",
+    "portable-driver-final.log": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-identity-owned/portable-driver-final.log",
+    "portable-typecheck-final.log": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-identity-owned/portable-typecheck-final.log",
+    "portable.patch": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-identity-owned/portable.patch",
+    "tests.ts": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-identity-owned/tests.ts",
+    "typecheck-final.log": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-identity-owned/typecheck-final.log"
+  },
+  "portablePatchSha256": "4b02c5cce6d89603a29c53497b98182a1052dcd8cbec1cf31b821a98ff8bfebc",
+  "portablePythonMethods": 1,
+  "portableSameCases": 37,
+  "portableSeconds": 0.929,
+  "preservedHistory": {
+    "cursor-review27": "characterization of old cursor mismatch acceptance; not final acceptance",
+    "cursor-tail-review32": "characterization of old late actor cursor acceptance; not final acceptance",
+    "final35": "35/35 before positive Disconnecting/Disconnected additions",
+    "round1": "22/23; sole fixture used controlled default catalog accidentally instead of actual95",
+    "round2": "26/26 before expanded cursor review"
+  },
+  "scope": {
+    "PostgreSQL": "Not run",
+    "activation": false,
+    "canonicalEdits": false,
+    "execution": "Actual PgExecutionTransactions/PgTransaction/retainedSourceScope facade",
+    "identity": "Actual LocalOcpp201Identities, internal digest comparisons only",
+    "loader": "Actual canonical PgOwnedDeviceIdentityLoader",
+    "native": "Not run",
+    "realActorPeerProtocol": "Not run",
+    "realIAM": "Not run",
+    "schemaMetadata": "Synthetic source metadata; no selected validator/schema qualification",
+    "sqlAuthActor": "Explicit ControlledFixture only"
+  },
+  "status": "PassedControlledOnly",
+  "strictTypeScript": "Passed candidate and portable",
+  "testSha256": "09b3f5afce5cc1555ed0ba866d998871b166e5d7160bbacf785a26b3f0b35605",
+  "canonicalPromotion": {
+    "testFilesPromoted": true,
+    "rootSame37WrapperSeconds": 0.357,
+    "newDeviceOperationActive": false
+  },
+  "laterSourceIntegrityDelta": {
+    "controlledCases": 43,
+    "rootWrapperSeconds": 0.43,
+    "strictFixtureTypeScript": "Passed",
+    "integrityHelper": "Original binding/seed/alias/source integrity only; no expected cursor or wire permission",
+    "normalCurrentHelper": "Still independently checks actor and retained cursor; source-only registration cannot replace it",
+    "sourcePins": {
+      "apps/api/device201/identity-owned.ts": "265ed8b3c92943dcc2b98ec3fe31043de1ebf8210800e0ffc92d488dd2be781a",
+      "tests/fixtures/device201_identity_owned/tests.ts": "1fd9144195d0c19beaf0586342d73c8b19b1d720038c6142c5553052d23aecee"
+    }
+  }
+}

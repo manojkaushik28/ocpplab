@@ -1,0 +1,43 @@
+{
+  "format": "local-device201-native-pool-compatibility@1",
+  "scope": "Actual Node/Perry Pool acquire/release/backend/prepared compatibility only; no actor/source/current grant/IAM qualification",
+  "runtimes": [
+    {
+      "runtime": "Node",
+      "checks": 10,
+      "passed": 10,
+      "sequentialBackendCount": 1,
+      "plansAfter12": {
+        "generic": 7,
+        "custom": 5
+      }
+    },
+    {
+      "runtime": "Perry",
+      "checks": 10,
+      "passed": 10,
+      "sequentialBackendCount": 1,
+      "plansAfter12": {
+        "generic": 7,
+        "custom": 5
+      }
+    }
+  ],
+  "hypothesis": "Native Pool cache loss is refuted within this finite fixture; native full-runtime timeout cause still unknown",
+  "sourceSha256": "126b1c337f3503c529a51e9b3843d269f51844b40e86fefd20f783fe33a3fa8e",
+  "binarySha256": "de90369edd033b57d7eea6e66545e0b0d5316d78e788b897bf64dedf9d2a6203",
+  "reportSha256": "8c462b2c24c7b5afdac6a627c7c2c6d9720394e1809100aa2e70edbb131ead6a",
+  "findingsSha256": "68e8d7592afb9112b08072e8800b5581a11823af7a053d8d5af4a43a60551dc6",
+  "protected164Unchanged": true,
+  "sourcePinsUnchanged": true,
+  "ownedCleanupVerified": true,
+  "normalActivated": false,
+  "notRun": [
+    "Full native controls/current account workflow",
+    "Real IAM/OIDC/service credentials",
+    "Production workload/latency",
+    "Physical/external/worker/API acceptance"
+  ],
+  "sourceProposalSha256": "df6e9a9637953b722c048481d20031dd90c36288986d0ec51f7b9ff188db1eed",
+  "interpretation": "Finite Pool reuse/cache-loss hypothesis refuted. This does not explain native control latency; child startup+fixture elapsed is not isolated query timing. No runtime Pool workaround or source/permission cache introduced."
+}

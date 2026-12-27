@@ -1,0 +1,10 @@
+{
+  "enabled": false,
+  "allowRemoteEvidence": false,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "apiKey": "",
+  "apiBase": "https://api.anthropic.com/v1",
+  "timeoutSeconds": 30,
+  "maxOutputTokens": 1024
+}

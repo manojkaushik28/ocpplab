@@ -1,0 +1,106 @@
+{
+  "format": "evlab-public-ui-observation@1",
+  "recordedAt": "2026-12-26T05:26:50.461719+00:00",
+  "task": "DEV045 frozen candidate public browser review",
+  "status": "Partial",
+  "origin": "http://127.0.0.1:64626/",
+  "assetRoot": ".local/dev045-ui/site",
+  "privateApiEnabled": false,
+  "method": {
+    "providerInventory": "No connected browser providers; getBrowser(chrome) unavailable.",
+    "browser": "Native Google Chrome through documented CUA accessibility, keyboard and screenshot APIs.",
+    "window": "Separate task-owned window with one task tab; closed after review.",
+    "codeExecutionInPage": false
+  },
+  "pins": {
+    ".local/dev045-ui/site/site-manifest.json": "79d1efc2260c35ece449f4b5ce57c403f3c68d36db65f91784e794f0b9b30fab",
+    "apps/console/ocpp201_workspace.ts": "bf5ca64a1e62fb6f9b0b6b2a466ae555d882ce98c15b75c59b99d999c21a54d1",
+    "apps/console/ocpp201_models.ts": "0669a5cd7c6307c0fd5985a297186317870b887570a3292938259c198f6d0709",
+    "apps/console/ocpp201_suites.ts": "5609f0e1ba4a5cf7984258ddf1ff0fa078d7b980fbe8c8b895958c3fd0a7acea",
+    "tests/ocpp201_workspace_ui_test.py": "0b6e45b730a256576f1b49e43fde9c043a1a89d9db0d4f8f8790290fe0db4385",
+    "docs/78_ocpp201_console_and_results_contract.md": "bb4f61f1591cf48182f96d02d43ba09e7bbaf1ec5941363aebc458fc78a1f622"
+  },
+  "pinComparison": "Final site/source hashes match parent-provided pre-run frozen pins. No product files or builds changed by this review.",
+  "observations": [
+    {
+      "id": "public-home-keyboard",
+      "result": "Observed",
+      "route": "/",
+      "detail": "Natural Tab reached Skip to content, home, Product, Protocols, Developers and Docs; Return on Docs navigated successfully. Visible dark focus ring on Skip to content."
+    },
+    {
+      "id": "reference-count-search",
+      "result": "Observed",
+      "route": "/docs/api/reference",
+      "detail": "API guide showed local-v1.27 and 94 environment operations; reference showed 94 of 94. Searching stations201.rebind showed 1 of 94."
+    },
+    {
+      "id": "reference-keyboard-header",
+      "result": "Observed",
+      "detail": "Natural Tab from search reached matching operation disclosure; Return expanded it. Next disclosure exposed request header contract. If-Match was required with quoted positive revision pattern. Next Tab reached named JSON scroll region."
+    },
+    {
+      "id": "actual-browser-zoom",
+      "result": "Observed",
+      "detail": "Native Chrome browser page zoom changed from 100% to 200%; Chrome AX explicitly exposed Zoom: 200%. Reference text/path wrapped and header switched to compact navigation. This was browser zoom, not CSS zoom or viewport substitution. Restored actual page zoom100% and verified Reset disabled."
+    },
+    {
+      "id": "genuine-narrow-layout",
+      "result": "Observed",
+      "viewport": {
+        "width": 390,
+        "height": 672,
+        "method": "Chrome DevTools Responsive device toolbar; both numeric controls verified in native AX.",
+        "displayMagnification": "100% (separate from browser page zoom)."
+      },
+      "detail": "Homepage hero, actions and header fit narrow view; title wrapped and focus ring was visible. Reference was reviewed at same viewport with operation filter retained."
+    },
+    {
+      "id": "narrow-menu",
+      "result": "Observed",
+      "detail": "Five natural Tabs from page root reached Open navigation. Return opened; next Tab reached Product. Shift+Tab moved back; Escape from expanded navigation closed it and focus returned to Open navigation."
+    },
+    {
+      "id": "reduced-motion",
+      "result": "Observed",
+      "detail": "DevTools Rendering GUI changed prefers-reduced-motion from No emulation to reduce. Homepage Play workflow became disabled/value0 and explicit Reduced motion: static preview. Use Step or choose a workflow step text appeared. Restored No emulation; Play workflow returned enabled/value0."
+    }
+  ],
+  "screenshots": {
+    "delivery": "Inline CUA screenshots only; bytes retained in CUA runtime during review.",
+    "namedCaptures": [
+      "homepageFocusShot",
+      "docsHeaderShot",
+      "zoomDocsShot",
+      "mobileDocsShot",
+      "narrowHomeShot",
+      "reducedMotionShot"
+    ],
+    "localFiles": [],
+    "limitation": "Native App screenshot API returned bytes but no documented local export mechanism was available. No filesystem screenshot artifacts are claimed."
+  },
+  "cleanup": {
+    "ownedWindowClosed": true,
+    "cuaReleasedToParent": true,
+    "pageZoom": "Restored100%, verified before closing.",
+    "motionPreference": "No emulation restored, verified.",
+    "deviceToolbar": "Off, verified.",
+    "devtoolsDock": "Bottom, verified; DevTools closed.",
+    "devtoolsDrawer": "Closed.",
+    "devicePreviewScale": "Fit to window restored, verified.",
+    "deviceHeight": "Cleared to automatic, verified.",
+    "deviceWidth": "Attempted restore to original400; final numeric value was not separately verified. Device toolbar off.",
+    "theme": "No theme changes.",
+    "ownerWindows": "Not modified or closed.",
+    "systemVolume": "Unchanged.",
+    "sourceWrites": "Only this metadata report. No build, database, account, API mutation, provider or deployment activity."
+  },
+  "limitations": [
+    "Focused public review only; no full accessibility or release qualification.",
+    "No screen-reader application test or rendered numerical contrast measurement.",
+    "No private console/API workflow or role testing in this asset-only preview.",
+    "No exhaustive content/page matrix; reviewed homepage, docs navigation and filtered API reference.",
+    "No screenshot files exported.",
+    "Separate root-known OIDC return-path policy gap for new digit-bearing 201 route is not fixed or qualified by this public review."
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "task": "DEV-046",
+  "recordedAt": "2026-12-26T10:46:31.881696+00:00",
+  "title": "Portable device source store and actual scoped admission",
+  "status": "Partial; no device API/catalog/runtime activation",
+  "description": "Immutable admission and first-execution records, private original seed, guarded source/capture/binding store and separate runtime cursor. Current projection preserves selected authorization context.",
+  "historicalNativeSql64": {
+    "methodsPassed": 10,
+    "failed": 0,
+    "invocations": 69,
+    "copiedMigrations": 49,
+    "proposalSqlOnlyInOwnedFixture": true,
+    "admission": "SyntheticAdmissionMembershipOnly",
+    "observations": "Synthetic frames, actual private AOT validation and SQL source binding",
+    "actionsDispatched": 0
+  },
+  "historicalNativeSourcePins": {
+    "binarySha256": "5639210171f02067eb1af12516cf19b658378e5685759495d2ad3345ec2285c1",
+    "sourcePins": {
+      "types.ts": "2fa2ed6d09bb27709597013bda657939226e524ec94c0f8b06b1d90855826203",
+      "policy.ts": "9fa5717129363ba03bd6dd0d84d14a27faa72eb34fc987473f2a743613b88147",
+      "privacy.ts": "0b18416ee34da695bf5532fdd8d3014b15b1ce8e1320089925e8b324154dff08",
+      "store.ts": "0a356d5ecc471cf99f369903ffcfc7140fd41def3d69f0c3b9659a6b248a6d81",
+      "postgres.ts": "117e0a762daf09eb8614068ae18d8ff843f8e9f7b00caf40f6ef81cce5f2aa4c",
+      "proposal.sql": "a4d5dcf0933bc387173f37a08791a8997eba1a9e079c294966e8ecdbe3ec02a6",
+      "fixture.ts": "250620a91ce40d4d15e5ffbc3067214529f8b90aaf29a046aacb48ba99a8b96e",
+      "tests.ts": "7290598dde3a1e7eb36c08e3e695ebcd2fc4b12c2bd83d2d5ff845e651814a11",
+      "native-qualification.ts": "f1189cc4e5b39980d578f0479dae857f504d65a170da7ace7820c0d8f90e1cab",
+      "pg_fixture_test.py": "1594ae416835d8634bd2b7cb0ea367892c0849c994d08df0e15d31d0d69cae08",
+      "SPEC.md": "44ffeabf38812e0d0b0aa713ad1f99f1d706be07ca0c1568911b24e6427374b8",
+      "INTERFACE.md": "8495f93b65f9709e50f60a2be3053f3aeb4377cfc43c4f64ac3e651fcd56f2dc"
+    },
+    "proposalSha256": "a4d5dcf0933bc387173f37a08791a8997eba1a9e079c294966e8ecdbe3ec02a6"
+  },
+  "currentPortableSource": {
+    "controlledCases": 73,
+    "sourceSha256": {
+      "apps/api/device201/source/types.ts": "9a163679f5b71cddb7d94c2a183ee9cd67c2420ae07f6834c94995ca90b43f07",
+      "apps/api/device201/source/policy.ts": "8cb631fa177dfd01b7910c4403eb1c9579bebe8294ed4daabcdf2ea6b64503c3",
+      "apps/api/device201/source/privacy.ts": "ef97f6a38171e4dfe0dde9a0ac6d3482288c2da8fc7f48abd2700d2ed6900d65",
+      "apps/api/device201/source/store.ts": "f83091047762b29b11edb0a9cec677de1300ab13f6a2a2fc55990f5ac114f0a7",
+      "apps/api/device201/source/postgres.ts": "854aa7d25d09cfb0285d60abdc7fffe0379aabe63f4f845b3b9a00072cc3a290",
+      "apps/api/device201/source/schema.proposal.sql": "a4d5dcf0933bc387173f37a08791a8997eba1a9e079c294966e8ecdbe3ec02a6",
+      "tests/fixtures/device201_source/fixture.ts": "34d4cc903c0d5e27e0e47d17bdaae0723380433a6542a1cb65661ea1ab3d7ae8",
+      "tests/fixtures/device201_source/tests.ts": "585bf6012aec4a02456395efd5657727c3ed83511b866e208a279d56bc2033bd",
+      "tests/ocpp201_device_source_test.py": "acddd1936b2d7365b68d4d57432b5d0c8414e2a4352fb6d5d7b2d86ac53d64cd",
+      "apps/api/device201/admission.ts": "ab1b777816893d187dc469232c31041476896f018d118cd76c648a450b413c45",
+      "apps/api/device201/private_identity.ts": "5126f8edad9d4bc281811aa4369ced028be3b46f745b2636fa5d1224ad354ac6"
+    },
+    "schemaFile": "apps/api/device201/source/schema.proposal.sql",
+    "normalMigrationApplied": false,
+    "updatedProjectionNativePg": "Passed15 finite methods/100 native invocations on canonical graph; see dev046-canonical-source.json"
+  },
+  "separateActualAdmission16": {
+    "resultPath": ".local/dev046-admission/queue-sql-result.json",
+    "resultSha256": "92e1cd4f23e2250fbfc3b8ddf1e63bc4f8bd6fa9e556e781e430c99f9db5aff0",
+    "observedResult": {
+      "ok": true,
+      "format": "device201-actual-admission-sql@1",
+      "checksPassed": 16,
+      "protocolActionsDispatched": 0,
+      "fixture": "ActualScopedSqlAdmissionMembershipOnly",
+      "publicHttpQualified": false,
+      "realCredentialGrantQualified": false
+    },
+    "separateFromComponentTests": true,
+    "realHttpAndCredentialGrantQualified": false
+  },
+  "cleanup": {
+    "receipt": ".local/dev046-durable-source/pg-final-cleanup.json",
+    "sha256": "d27d391c06ea513f2b8eec864ef49c94e18b15d3b2d5e37aa98d27b739b4104b",
+    "pg18DirectoryGuarded": true,
+    "stopped": true,
+    "ownedPgdataRemoved": true,
+    "freshCleanupOnlyProtectedComparison": {
+      "files": 164,
+      "normalArtifacts": 3,
+      "configurations": 7,
+      "privateCacheFiles": 154,
+      "unchanged": true,
+      "notPrestartBaseline": true
+    },
+    "normalPg55439Excluded": true
+  },
+  "failedRoundsPreserved": {
+    "controlled42Preserved": true,
+    "controlled60Preserved": true,
+    "firstNativePg": {
+      "passed": 7,
+      "failed": 3,
+      "cause": "Missing original command epoch in strict initial guard on lookup/bind; corrected without weakening guard"
+    },
+    "rootAdmissionSetupFailuresPreserved": true
+  },
+  "notRun": [
+    "Actual retained nine-action socket/runtime integration",
+    "Current real account/credential permission and operation catalog acceptance",
+    "Durable applied-state/effect reservations and bounded cleanup-drain capabilities",
+    "Shared worker/capacity/recovery/retention/public result inventory",
+    "Device API/SDK/CLI/read-only MCP/console activation and full release acceptance"
+  ],
+  "boundaries": [
+    "Synthetic source observations with real private AOT validation and SQL are not actual wire observations.",
+    "Direct native service admission uses scoped SQL membership; it is not public HTTP or real credential-grant proof.",
+    "Current73 projection differs from historical64/native10 graph; finite counts overlap and are not an aggregate total.",
+    "Fixture repository/guards remain separately named; no VolatileFixture source becomes RetainedPort by relabelling."
+  ],
+  "canonicalNativeEvidence": "docs/planning/evidence/dev046-canonical-source.json"
+}

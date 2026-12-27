@@ -1,0 +1,27 @@
+{
+  "task": "DEV-053",
+  "refreshedAt": "2026-12-26T01:13:31.957588+00:00",
+  "runtime": "ready",
+  "health": {
+    "ready": true,
+    "mode": "local"
+  },
+  "previewOrigin": "http://127.0.0.1:8787",
+  "catalogRevision": "local-v1.26",
+  "operations": 73,
+  "catalogSource": "Qualified generated source artifact; unauthenticated normal catalog correctly returns401",
+  "pageHttpStatuses": {
+    "apiReference": 200,
+    "tariffScreenShell": 200
+  },
+  "nativeApiSha256": "ef3d036fcee15bc5d55880c3aaffa9b5a1818504f972047162ecbe06a82e5a3d",
+  "siteManifestSha256": "fe703f0d6ea319074b28493fa17a89dd2eb2be1ea22d76a7457433a8aa468cd7",
+  "databaseMigration": "044_original_test_tariffs.sql",
+  "protectedConfigurationUnchanged": true,
+  "applicationCountsRetained": true,
+  "originalModelSuiteTargetAndAuthorizationRowsRetained": true,
+  "admittedRunSnapshotsRetained": true,
+  "limitations": [
+    "Normal readiness/current reference/tariff HTML shell and post-start original record preservation verified. Actual mutations, faults, charging and browser review occurred only in owned disposable workspaces. No owner station was operated."
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "format": "controlled-execution-selection@1",
+  "status": "ControlledQualified",
+  "scope": "Actual guard/readers with SQL/registry/epoch doubles; no PostgreSQL/IAM/owned actor/native/performance qualification",
+  "snapshotFiles": 348,
+  "snapshotManifestSha256": "c7ea3a4cb57382f043b3deb4101ff10bb0b3bb9644db7ed987a51ad917d79eee",
+  "sourceDelta": [
+    "apps/api/device201/authority/execution.ts",
+    "tests/device201_execution_selection_test.py",
+    "tests/fixtures/device201_execution_selection/auth_fixture.ts",
+    "tests/fixtures/device201_execution_selection/build.mjs",
+    "tests/fixtures/device201_execution_selection/fixture.ts",
+    "tests/fixtures/device201_execution_selection/tests.ts"
+  ],
+  "patchSha256": "8bad54004e623204782235dfe646e203293336ae51ec83318e1794f7f36b7a19",
+  "newControlledCases": 40,
+  "existingLifecycleCases": 33,
+  "defaultCatalogDenial": 1,
+  "strictTypeScript": "Passed",
+  "portablePythonWrapper": "Passed",
+  "history": [
+    "First run39/40: test mutated backing mock credential lease after genuine read; corrected to cross originally captured expiry with fresh clock. No product change.",
+    "Initial strict test-fixture errors used readonly assignments; corrected fixture map replacement."
+  ],
+  "remaining": [
+    "Actual retained PostgreSQL/owned socket controls under unchanged3s budget",
+    "Actual current IAM/role qualification",
+    "Native/runtime protocol activation",
+    "Performance/whole workflow acceptance"
+  ],
+  "pins": {
+    "apps/api/device201/authority/execution.ts": "56759586ab52e037a9bec49ee84d48a1605fda8deb565360c2bd5c8bc0461673",
+    "tests/device201_execution_selection_test.py": "ed7b54809b16774a26c38a3496f0eca09ac5957674707cfe41848524110c808a",
+    "tests/fixtures/device201_execution_selection/auth_fixture.ts": "832d374e25307453b5f96b8baf14275ae39a06487ddd14ea3e005c9d727c7097",
+    "tests/fixtures/device201_execution_selection/build.mjs": "05711105a75330f3ebfab1100a70d611eb9d11ac4c0f11f2b843be8e1a235651",
+    "tests/fixtures/device201_execution_selection/fixture.ts": "f8d94263ddf76fa7b9cc1a2c26a276095f0db0cd2db7df784001d8dffe326bfa",
+    "tests/fixtures/device201_execution_selection/tests.ts": "470fbe6f8f6dd91395d5f6f3238cabaea39ab09b99cefa9a6e00944783a320d2"
+  },
+  "rootCanonicalPromotion": {
+    "canonical": true,
+    "controlledCases": 40,
+    "wrapperSeconds": 0.52,
+    "executionRegressionCases": 34,
+    "executionWrapperSeconds": 0.406,
+    "stepReaderWriterRecorderRegression": "Passed7.788s",
+    "terminalBridgeCases": 26,
+    "terminalWrapperSeconds": 1.695,
+    "productionTypeScript": "Passed",
+    "guards": "Every distinct origin still independently verifies original Session/creator/current owner and final tails; only matching non-null-wire standalone Session is omitted in the same pass. No authority/source caching."
+  },
+  "actualRetainedControls": {
+    "format": "retained-execution-selection@1",
+    "status": "FailedScoped",
+    "returncode": 2,
+    "seconds": 10.665,
+    "observed": {
+      "ok": false,
+      "stage": "ActualControl:WriteSettings",
+      "code": "RETAINED_CONTROL_DELIVERY_UNCONFIRMED",
+      "uncertain": false,
+      "databaseScopes": 118,
+      "cleanupFailures": [],
+      "lastControl": {
+        "transport": "TimedOut",
+        "response": "Unavailable",
+        "action": "SetVariables",
+        "reason": "TIMEOUT"
+      },
+      "metrics": {
+        "execution.assertCurrent": {
+          "calls": 15,
+          "totalMs": 1165.8018340000008,
+          "maxMs": 203.34812500000044
+        },
+        "identity.assertBound": {
+          "calls": 15,
+          "totalMs": 605.3118329999998,
+          "maxMs": 107.00479199999972
+        },
+        "commands.reserve": {
+          "calls": 1,
+          "totalMs": 43.92308300000013,
+          "maxMs": 43.92308300000013
+        },
+        "commands.assertOriginal": {
+          "calls": 5,
+          "totalMs": 117.97220899999957,
+          "maxMs": 25.340083999999933
+        },
+        "authority.assert": {
+          "calls": 4,
+          "totalMs": 91.1676250000005,
+          "maxMs": 23.090042000000267
+        },
+        "source.append": {
+          "calls": 5,
+          "totalMs": 670.9047499999997,
+          "maxMs": 289.02350000000024
+        },
+        "source.requireEntry": {
+          "calls": 2,
+          "totalMs": 214.79049999999916,
+          "maxMs": 124.74666699999943
+        },
+        "source.registerAllocatedWire": {
+          "calls": 1,
+          "totalMs": 271.89195800000016,
+          "maxMs": 271.89195800000016
+        },
+        "source.bindAllocatedControl": {
+          "calls": 1,
+          "totalMs": 133.15604200000007,
+          "maxMs": 133.15604200000007
+        },
+        "source.observe": {
+          "calls": 2,
+          "totalMs": 569.4158750000006,
+          "maxMs": 378.5599580000003
+        },
+        "source.requireWrittenControl": {
+          "calls": 1,
+          "totalMs": 312.90333399999963,
+          "maxMs": 312.90333399999963
+        },
+        "source.requireReceivedControl": {
+          "calls": 1,
+          "totalMs": 159.99554099999932,
+          "maxMs": 159.99554099999932
+        },
+        "effects.reserve": {
+          "calls": 1,
+          "totalMs": 161.9628330000005,
+          "maxMs": 161.9628330000005
+        },
+        "effects.observeState": {
+          "calls": 1,
+          "totalMs": 162.26487499999985,
+          "maxMs": 162.26487499999985
+        },
+        "source.recordReplyPlan": {
+          "calls": 1,
+          "totalMs": 165.4149580000003,
+          "maxMs": 165.4149580000003
+        }
+      }
+    },
+    "sourceFiles": 130,
+    "sourceInventorySha256": "a166ac8c229e7f94cb3ffc2310c9fadd941e949962fe79128241aa1dbe571c7d",
+    "output": ".local/dev046-session-pass/actual/source/.local/qualification/device201-retained-evidence-7649063d905d",
+    "scope": "Actual PostgreSQL/owned sockets with controlled admissions/current registry; first SetVariables still misses unchanged3s RPC; later three controls Not run",
+    "originalRpcBudgetMs": 3000,
+    "clock": "Actual wall and monotonic time; no limit/timer changes",
+    "protectedUnchanged": true,
+    "sourceReportSha256": "618c486f537cada97c360b37714e1a9d8a286bce5cb2491c639055050ab88d9d"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "device201-new-work-historical-reproduction@1",
+  "classification": "HistoricalControlledActualActorCharacterization;NotCurrentQualification",
+  "baselineGap": "Outer-only stop flag does not stop identity binding after first-execution continuation.",
+  "baselineCases": 1,
+  "initialThreeTargetCases": 12,
+  "finalNewActorCases": 20,
+  "finalNewCoreCases": 6,
+  "noPGNativeIAMOrActualFactoryAdmissionRaceClaim": true,
+  "artifacts": [
+    {
+      "path": ".local/dev046-original-registry-barrier/baseline/reproduce.log",
+      "sha256": "e54a673e88e2ae544907a3e84f44ea04a7591677321b15888a0e7fd279eb718b"
+    },
+    {
+      "path": ".local/dev046-original-registry-barrier/baseline/reproduce.cjs",
+      "sha256": "58af152c9a7a86929525fef5d4c8b8e60d5b8fbe61ee102c9b951be7cd0df5d7"
+    },
+    {
+      "path": ".local/dev046-original-registry-barrier/baseline/reproduce.cjs.meta.json",
+      "sha256": "6d0f463b57a4377deb830ee11fbbc49acea24112fc26e406b9ba274a7d78ed5a"
+    },
+    {
+      "path": ".local/dev046-original-registry-barrier/baseline/pins.json",
+      "sha256": "43b6432759512a0d8ffe818e34cf9ebd341987d6f2ad530076fbbf9b78f8e4d0"
+    },
+    {
+      "path": ".local/dev046-original-registry-barrier/checkpoint-three-targets-12/barrier-round3.log",
+      "sha256": "05f11b7192899f0315a435001245c70a750fefd7fd6286b07fe2c7b7fa856f8b"
+    },
+    {
+      "path": ".local/dev046-original-registry-barrier/final/report.json",
+      "sha256": "2b3f27cc7d39a47977adffbb8ba88a05d8ba90b8033007ecb32cda07e9dc0d8d"
+    },
+    {
+      "path": ".local/dev046-original-registry-barrier/receipt.json",
+      "sha256": "9c0e39373fea3209646dd57db06101c9ebdcc33fa7e9984d0bfdbe897ff75d20"
+    }
+  ],
+  "use": "Documentation only. Current permanent tests do not require historical ignored paths or load their implementation."
+}

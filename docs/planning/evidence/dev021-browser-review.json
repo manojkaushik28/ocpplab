@@ -1,0 +1,25 @@
+{
+  "task": "DEV-021",
+  "reviewedAt": "2026-12-25T06:09:25.947602+00:00",
+  "method": "Approved CUA review of a disposable WorkspaceLab cluster and native production comparison/capture fixture.",
+  "sources": {
+    "apps/console/runs.ts": "1bc7fbd74af82778ec1e644f580f68df569af57f8780c460564693a8158f1bdc",
+    "apps/console/client.ts": "6c6c1fc66933cf99ac5af52aabdcec715de76a29d02751f2ee14ef385622dfcc",
+    "packages/ui/tokens.css": "86518e86b7a142a9cce9c10f67a92e180a175212949b9bfa0369768a119fc515"
+  },
+  "observed": [
+    "Keyboard Space selects no-case mode; case and input controls disable and the action reads Record skipped run.",
+    "Submitting records Skipped/Complete/Blocked with No case selected / No protocol execution. All six planned checks are explicitly Skipped projections; zero recorded comparisons and no captured frames are claimed.",
+    "An actual native optional-empty Stop response displays one Inconclusive recorded comparison and four NotRun planned entries, InfrastructureError/Complete/Blocked. No retained reference observation is invented.",
+    "The comparison evidence link opens and focuses the exact original Stop response with an empty object and original schema-valid provenance.",
+    "390 px mobile and 1280 px desktop document widths match the viewport. Light and dark themes render; the labelled table region has visible keyboard focus and native horizontal keyboard scrolling. Keyboard breadcrumb and history navigation reach the actual run."
+  ],
+  "limitations": [
+    "Focused review only; actual 200-percent browser zoom, rendered reduced-motion behavior, complete contrast and screen-reader/whole-release acceptance remain pending.",
+    "The ordinary click on the mobile breadcrumb did not navigate in this browser session; pressing Enter did. Investigate separately before claiming complete pointer-navigation coverage.",
+    "No external endpoint, provider, credentials or deployment was activated."
+  ],
+  "fixtureOutput": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-og4k1qky",
+  "skippedRunId": "47cea339-dda9-45e2-93f4-ff8a7f08cf73",
+  "inconclusiveRunId": "6f88d202-07fd-4fb1-8121-5764f116bef9"
+}

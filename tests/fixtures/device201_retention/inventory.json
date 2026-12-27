@@ -1,0 +1,332 @@
+{
+  "PG": false,
+  "allTables": {
+    "device201_authority_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/authority/schema.proposal.sql"
+    },
+    "device201_authority_payloads": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/authority/schema.proposal.sql"
+    },
+    "device201_case_bindings": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/results/schema.proposal.sql"
+    },
+    "device201_case_checkpoint_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/results/schema.proposal.sql"
+    },
+    "device201_case_checkpoint_payloads": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/results/schema.proposal.sql"
+    },
+    "device201_case_checkpoint_sources": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/results/schema.proposal.sql"
+    },
+    "device201_command_aliases": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/source/schema.proposal.sql"
+    },
+    "device201_command_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/source/schema.proposal.sql"
+    },
+    "device201_command_payloads": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/source/schema.proposal.sql"
+    },
+    "device201_comparison_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/results/schema.proposal.sql"
+    },
+    "device201_comparison_payloads": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/results/schema.proposal.sql"
+    },
+    "device201_comparison_plan_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": false,
+      "schema": "apps/api/device201/results/schema.proposal.sql"
+    },
+    "device201_comparison_plan_payloads": {
+      "privatePurgeTarget": false,
+      "runScoped": false,
+      "schema": "apps/api/device201/results/schema.proposal.sql"
+    },
+    "device201_comparison_sources": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/results/schema.proposal.sql"
+    },
+    "device201_connection_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/connection/schema.proposal.sql"
+    },
+    "device201_connection_payloads": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/connection/schema.proposal.sql"
+    },
+    "device201_drain_finishes": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/effects/schema.proposal.sql"
+    },
+    "device201_drain_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/effects/schema.proposal.sql"
+    },
+    "device201_drain_payloads": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/effects/schema.proposal.sql"
+    },
+    "device201_effect_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/effects/schema.proposal.sql"
+    },
+    "device201_effect_payloads": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/effects/schema.proposal.sql"
+    },
+    "device201_entry_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/source/schema.proposal.sql"
+    },
+    "device201_entry_payloads": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/source/schema.proposal.sql"
+    },
+    "device201_evidence_volume": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/volume/schema.proposal.sql"
+    },
+    "device201_execution_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/source/schema.proposal.sql"
+    },
+    "device201_extension_payloads": {
+      "privatePurgeTarget": false,
+      "runScoped": false,
+      "schema": "apps/api/device201/source/schema.proposal.sql"
+    },
+    "device201_handshake_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/connection/schema.proposal.sql"
+    },
+    "device201_handshake_payloads": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/connection/schema.proposal.sql"
+    },
+    "device201_producer_bindings": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/provenance.schema.proposal.sql"
+    },
+    "device201_producer_origins": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/provenance.schema.proposal.sql"
+    },
+    "device201_resource_request_payloads": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/authority/schema.proposal.sql"
+    },
+    "device201_result_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/results/schema.proposal.sql"
+    },
+    "device201_result_payloads": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/results/schema.proposal.sql"
+    },
+    "device201_run_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/source/schema.proposal.sql"
+    },
+    "device201_run_payloads": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/source/schema.proposal.sql"
+    },
+    "device201_run_plan_bindings": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/results/schema.proposal.sql"
+    },
+    "device201_run_secrets": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/source/schema.proposal.sql"
+    },
+    "device201_runtime_state": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/source/schema.proposal.sql"
+    },
+    "device201_source_faults": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/source/schema.proposal.sql"
+    },
+    "device201_step_checkpoint_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/steps/schema.proposal.sql"
+    },
+    "device201_step_checkpoint_payloads": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/steps/schema.proposal.sql"
+    },
+    "device201_step_claims": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/authority/schema.proposal.sql"
+    },
+    "device201_step_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/authority/schema.proposal.sql"
+    },
+    "device201_step_outcome_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/steps/schema.proposal.sql"
+    },
+    "device201_step_outcome_payloads": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/steps/schema.proposal.sql"
+    },
+    "device201_step_outcome_sources": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/steps/schema.proposal.sql"
+    },
+    "device201_terminal_inventory_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/results/schema.proposal.sql"
+    },
+    "device201_terminal_inventory_sources": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/results/schema.proposal.sql"
+    },
+    "device201_wire_metadata": {
+      "privatePurgeTarget": false,
+      "runScoped": true,
+      "schema": "apps/api/device201/source/schema.proposal.sql"
+    },
+    "device201_wire_private": {
+      "privatePurgeTarget": true,
+      "runScoped": true,
+      "schema": "apps/api/device201/source/schema.proposal.sql"
+    }
+  },
+  "compiler": false,
+  "excludedRevisionTables": [
+    "device201_comparison_plan_metadata",
+    "device201_comparison_plan_payloads",
+    "device201_extension_payloads"
+  ],
+  "format": "dev046-device-retention-spec-inventory@1",
+  "implementation": "Not written",
+  "normalMigratorInstallsDeviceProposals": false,
+  "privateDeleteOrder": [
+    "device201_comparison_payloads",
+    "device201_result_payloads",
+    "device201_case_checkpoint_payloads",
+    "device201_step_outcome_payloads",
+    "device201_step_checkpoint_payloads",
+    "device201_connection_payloads",
+    "device201_handshake_payloads",
+    "device201_effect_payloads",
+    "device201_drain_payloads",
+    "device201_entry_payloads",
+    "device201_wire_private",
+    "device201_command_payloads",
+    "device201_resource_request_payloads",
+    "device201_authority_payloads",
+    "device201_run_payloads",
+    "device201_run_secrets"
+  ],
+  "privateRunFamilies": 16,
+  "retainedTables": [
+    "device201_authority_metadata",
+    "device201_case_bindings",
+    "device201_case_checkpoint_metadata",
+    "device201_case_checkpoint_sources",
+    "device201_command_aliases",
+    "device201_command_metadata",
+    "device201_comparison_metadata",
+    "device201_comparison_plan_metadata",
+    "device201_comparison_plan_payloads",
+    "device201_comparison_sources",
+    "device201_connection_metadata",
+    "device201_drain_finishes",
+    "device201_drain_metadata",
+    "device201_effect_metadata",
+    "device201_entry_metadata",
+    "device201_evidence_volume",
+    "device201_execution_metadata",
+    "device201_extension_payloads",
+    "device201_handshake_metadata",
+    "device201_producer_bindings",
+    "device201_producer_origins",
+    "device201_result_metadata",
+    "device201_run_metadata",
+    "device201_run_plan_bindings",
+    "device201_runtime_state",
+    "device201_source_faults",
+    "device201_step_checkpoint_metadata",
+    "device201_step_claims",
+    "device201_step_metadata",
+    "device201_step_outcome_metadata",
+    "device201_step_outcome_sources",
+    "device201_terminal_inventory_metadata",
+    "device201_terminal_inventory_sources",
+    "device201_wire_metadata"
+  ],
+  "schemaPins": {
+    "apps/api/device201/authority/schema.proposal.sql": "ea8335c33956b6cc50cc420094f1e8ffa7639fca913b30696d534133ec585f4b",
+    "apps/api/device201/connection/schema.proposal.sql": "55fd8c9a1fddffc3eef9fa3f7d78301699da9eef93adadbacd7489fbd3615bc1",
+    "apps/api/device201/effects/schema.proposal.sql": "70f005a5cc72476d5f0e3f9bc144e84c3e300bb7e57ed7cb1c32b72b8ff14014",
+    "apps/api/device201/provenance.schema.proposal.sql": "c4dd2edf2db5d66eb72d097c1e6c51da9a15fe7c3a9f987afef6093667e6389b",
+    "apps/api/device201/results/namespace.proposal.sql": "2ab68d69091202e2a607823482b134677eb9a2c940e90eabea4e11299cd3993e",
+    "apps/api/device201/results/schema.proposal.sql": "c001da914ac390a087aa6748166d1ef1e1853fa38b469bdbd964f3aa4e66b6b9",
+    "apps/api/device201/source/schema.proposal.sql": "a4d5dcf0933bc387173f37a08791a8997eba1a9e079c294966e8ecdbe3ec02a6",
+    "apps/api/device201/steps/schema.proposal.sql": "4199b3c11568ca390814e01605ee3b332e109b052985ca60d1a3e60ca4f8898d",
+    "apps/api/device201/volume/schema.proposal.sql": "e64742a62f303b6e00be922fe88387dc7de4bb4fddaa65316fef0bbccbf97679"
+  },
+  "stage": "SPEC only",
+  "tests": "Not written/not run"
+}

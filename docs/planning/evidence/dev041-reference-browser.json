@@ -1,0 +1,20 @@
+{
+  "task": "DEV-041",
+  "reviewedAt": "2026-12-25T18:11:20.754880+00:00",
+  "origin": "Owned public-only loopback preview on port 48841; no private API forwarding",
+  "observations": [
+    "37 operations rendered with local-v1.17 revision, authority, method/path and request/response disclosures.",
+    "Search runs.create shows one result; unknown search shows zero. Group navigation clears the filter and restores 37 results.",
+    "Tab/Enter opens operation and request contract; next Tab focuses its named scroll region.",
+    "Direct operation fragment opens/focuses runs.create and clears filtering.",
+    "320px rendered page has document width 320px; neutral dark-theme mobile and desktop layouts inspected."
+  ],
+  "cleanup": [
+    "Created tab 28 closed; temporary viewport reset."
+  ],
+  "limitations": [
+    "Screenshots emitted inline during review; no saved screenshot artifact.",
+    "Full screen-reader, measured contrast, actual browser zoom, browser motion preference and every-role/state acceptance unexecuted.",
+    "No authenticated administrative submission, credential access or external network destination was exercised."
+  ]
+}

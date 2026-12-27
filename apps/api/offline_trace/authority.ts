@@ -1,0 +1,29 @@
+import type {Client} from 'pg';
+import {ControlError,mayWrite} from '../../../packages/contracts/local';
+import type {TraceImportOperation} from '../../../packages/contracts/trace_import_records';
+import {verifyScope,type Scope} from '../store';
+import {assertServiceOwner,checkAuthority,currentHumanAuthorityProof,developmentAuth} from '../auth';
+const capabilities:Record<TraceImportOperation,'read'|'write'|'export'>={
+ 'traceImports.create':'write','traceImports.list':'read','traceImports.get':'read',
+ 'traceImports.review':'write','traceImports.delete':'write','traceImports.export':'export'
+};
+/** Actual current scoped authority. A decoder brand or supplied role is no grant. */
+export async function traceAuthority(client:Client,scope:Scope,operation:TraceImportOperation):Promise<{scope:Scope;checkFresh:()=>void}>{
+ if(!Object.keys(capabilities).includes(operation))throw new ControlError(403,'ACCESS_DENIED','Trace import operation unavailable.');const capability=capabilities[operation];
+ const current=await verifyScope(client,scope.principal,scope.workspaceId,scope.environmentId,scope.acr,scope.authority);
+ if(capability==='write'&&!mayWrite(current.role))throw new ControlError(403,'ACCESS_DENIED','Operator access is required.');
+ let checkFresh=()=>{};
+ try{
+  if(current.authority?.startsWith('credential:')){
+   const p=current.authority.split(':');if(p.length!==3||!p[1]||/^[1-9][0-9]{0,9}$/.exec(p[2])?.[0]!==p[2])throw new ControlError(403,'ACCESS_DENIED','Current operation authority is unavailable.');
+   const grant=async()=>{if(!(await client.query(`SELECT 1 FROM evlab.developer_credentials WHERE id=$1 AND generation=$2 AND owner_id=$3 AND workspace_id=$4 AND environment_id=$5 AND revoked_at IS NULL AND expires_at>clock_timestamp() AND scopes ? $6 AND allowed_operations ? $7 FOR SHARE`,[p[1],Number(p[2]),current.principal,current.workspaceId,current.environmentId,capability,operation])).rows.length)throw new ControlError(403,'ACCESS_DENIED','Current operation authority is unavailable.');};
+   await client.query('SELECT id FROM evlab.users WHERE id=$1 FOR SHARE',[current.principal]);await grant();await assertServiceOwner(current.principal);await grant();
+  }else{
+   if(!developmentAuth)await client.query('SELECT id FROM evlab.users WHERE id=$1 FOR SHARE',[current.principal]);
+   await checkAuthority(current.authority||'',current.principal,current.role==='Administrator',current);
+   if(!developmentAuth){checkFresh=()=>{if(!currentHumanAuthorityProof(current.authority||'',current.principal))throw new ControlError(403,'ACCESS_DENIED','Current account session is unavailable.');};checkFresh();}
+  }
+ }catch(error){if(error instanceof ControlError&&error.code==='DISPATCH_REVOKED')throw new ControlError(403,'ACCESS_DENIED','Current account access is unavailable.');throw error;}
+ if(capability==='export'&&!(await client.query('SELECT 1 FROM evlab.export_grants WHERE workspace_id=$1 AND environment_id=$2 AND identity=$3 AND active=true FOR SHARE',[current.workspaceId,current.environmentId,current.principal])).rows.length)throw new ControlError(403,'ACCESS_DENIED','An explicit evidence export entitlement is required.');
+ checkFresh();return{scope:current,checkFresh};
+}

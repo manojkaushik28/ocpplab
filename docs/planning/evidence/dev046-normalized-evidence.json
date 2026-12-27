@@ -1,0 +1,92 @@
+{
+  "format": "dev046-normalized-evidence@1",
+  "title": "Private source-coupled device evidence and retained-read access errors",
+  "description": "Collect an explicit immutable subset at existing original semantic proof sites; return it privately through the same retained loader while keeping result/report public whitelists unchanged. Preserve actual current access failures through read tails.",
+  "status": "HistoricalRetentionPG13AndCurrentTransactionHistoryPG10Passed",
+  "normalActivated": false,
+  "review": ".local/dev046-normalized-evidence-view-v2/review-v2.json",
+  "reviewSha256": "ca9222f66aa5bd26a14ca58fc2cff8ab4857ac33f4e203a5056809f8e5b4e4f5",
+  "controlledViewCases": 28,
+  "controlledServiceCases": 56,
+  "canonicalPythonMethods": 2,
+  "canonicalPythonSeconds": 1.414,
+  "resultRegressionCases": 281,
+  "resultRegressionPythonMethods": 21,
+  "resultRegressionSeconds": 7.417,
+  "existingResourceBoundaryCases": 45,
+  "existingResourceBoundaryPythonSeconds": 0.298,
+  "productionTypeScript": "Passed",
+  "proofBoundary": "Original inventory/cut/result/comparison/validator/current/source/expiry/final tails remain mandatory. Default assessment byte and query/tail sequences are separately checked. No arbitrary original-row serialization or caller approval flag.",
+  "accessCorrection": "Typed current ControlError401/403/scoped404 propagates through original-load and final-tail catches. Source faults remain503; source expiry remains410/report or metadataExpired/get. Controlled report audit insert is rolled back on denial.",
+  "publicData": "Actual service explicit whitelist excludes normalizedEvidence; no DTO/catalog/route/client widening.",
+  "history": "Original24/source2graph remains immutable. V2declares supported-negative redaction refinement, controlled service56 and portable external-pg resolution correction.",
+  "actualRetainedPG": {
+    "report": ".local/dev046-normalized-retention-pg-v2/round-d57e8c029e98/report.json",
+    "reportSha256": "73cfa1d765c9771940d57ee49a151fae31e42e6ed40e32cfed4cef36dcbfa0fa",
+    "reviewSha256": "b1657f52a719fe8996d577074380c4fb0af757132e61c6d126e3c4431d90bacf",
+    "passed": true,
+    "checkpoints": 13,
+    "admissions": 11,
+    "seconds": 33.164,
+    "reviewedInputs": 819,
+    "inputsUnchanged": true,
+    "protected164Unchanged": true,
+    "ownedResourcesRemoved": true,
+    "processGroupGone": true,
+    "stderrBytes": 0,
+    "classification": "Actual retained Node/PostgreSQL/owned peers/selected validator/private diagnostic writer/member-account SQL/source/ledger/cleanup/cut/derived/current private loader/public service whitelist/parser/lock races and retention. Controlled opaque registry/catalog/plan/owned cleanup adapter/original30s claim/cancel gate and declared source-loss/member/grant/human-expiry/age faults. No actualIAM/native/public frame projection/API/worker controller activation.",
+    "native": false,
+    "realOIDC": false,
+    "publicProjection": false,
+    "workerController": false
+  },
+  "native": "NotRun",
+  "realOIDC": "NotRun",
+  "publicJournal": "NotImplemented",
+  "transactionHistory": "CanonicalInactiveControlled64AndCurrentFourWorkflowPG10Passed",
+  "finalDeviceFreshInstall": "NotRun",
+  "actualPrivateCoverage": "Actual same-client current-gated original loader returned8frames/2wires/one genuinely normalized Plug case, natural0/1/3diagnostics and original complete cleanup. Existing public get/report bodies omit private value. Both private-purge lock orders, historical-creator/current-reader independence and controlled opaque human-proof expiry inside original load passed.",
+  "limitations": [
+    "Exact historical30s claim fixture3 and cleanup/catalog/opaque registry adapters remain declared; not the new7worker supervisor or real current OIDC.",
+    "Full transaction/core/attempt histories and closed public per-action frame projection remain unqualified.",
+    "Native control timing, controller/finalization/recovery/retirement, public routes/clients/UI and integrated final fresh installation remain open."
+  ],
+  "canonicalProductFilesAtHistoricalPG13": {
+    "apps/api/device201/results/normalized-evidence.ts": "f5c8e8b3aae64071827ff28ab1eadf141263f3c6aea30887b0617c8a96d5cd78",
+    "apps/api/device201/results/semantic-result.ts": "b114e536a5bea3387b05716dae3ffab78e75e6c833184870e8493dd8c9f5a28f",
+    "apps/api/device201/results/retained-original.ts": "4a884a80b63f2336e56fdbc6e0ce4c41c34379219c60da89d3a379c0cdfc717b",
+    "apps/api/device201/results/service.ts": "24b9fd6829f76d8bb614f723d642ce716db0d1c1d7c5d599f5aa39a8a3496933"
+  },
+  "currentCanonicalProductFiles": {
+    "apps/api/device201/results/normalized-evidence.ts": "a73530b06da21aa543ebd22ebc25eba4ea0c4f03bc9fc870d56534e14eb45040",
+    "apps/api/device201/results/semantic-result.ts": "84e30983afeac1914394f658839c168c31d47acb7f5ae37e3c61c2874e8d5501",
+    "apps/api/device201/results/retained-original.ts": "4a884a80b63f2336e56fdbc6e0ce4c41c34379219c60da89d3a379c0cdfc717b",
+    "apps/api/device201/results/service.ts": "24b9fd6829f76d8bb614f723d642ce716db0d1c1d7c5d599f5aa39a8a3496933"
+  },
+  "privateCoverageAtHistoricalPG13": {
+    "kind": "VerifiedSubset",
+    "included": [
+      "Verified original captures and selected validation provenance",
+      "Original closed diagnostic tuples without invented timestamps",
+      "Successfully normalized authored command/Step facts",
+      "Original terminal cleanup reevaluation"
+    ],
+    "omitted": [
+      "TransactionCoreHistory",
+      "TransactionAttemptHistory",
+      "ConnectionHistory",
+      "EffectStateHistory",
+      "AuthorityAndIdentityInternals",
+      "GenericEntryBodies"
+    ],
+    "limits": {
+      "bytes": 16777216,
+      "nodes": 300000,
+      "onFailure": "UnavailableNoPrivateFactsNoTruncation"
+    }
+  },
+  "transactionHistoryEvidence": "docs/planning/evidence/dev046-transaction-history.json",
+  "publicPayloadProjectionEvidence": "docs/planning/evidence/dev046-journal-payload.json",
+  "currentHistoryEvidence": "docs/planning/evidence/dev046-transaction-history.json",
+  "laterScopedNativeRetainedHistoryEvidence": "docs/planning/evidence/dev046-native-retained-history.json"
+}

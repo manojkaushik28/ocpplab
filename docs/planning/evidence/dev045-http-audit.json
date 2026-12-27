@@ -1,0 +1,256 @@
+{
+  "task": "DEV-045",
+  "recordedAt": "2026-12-26T06:24:12.824877+00:00",
+  "nativeApiSha256": "e536f3634d46c2f99cbcbcde44bfca8ffb75263701bbf6184aaa4e9db5b0d237",
+  "catalogRevision": "local-v1.27",
+  "catalogOperationCount": 94,
+  "selected201OperationCount": 21,
+  "fullProtocolSupport": false,
+  "activationPerformedByThisEvidenceTask": false,
+  "privacy": "Original metadata and synthetic owned-fixture outcomes only. No credentials, private seeds, configuration values, normative schemas, generated validators or wire payloads.",
+  "revision": "local-ocpp201-http-audit-evidence@1",
+  "title": "Native HTTP report export audit qualification",
+  "description": "Actual selected internal OCPP 2.0.1 HTTP/PostgreSQL/worker regression and report export audit success, denial, serialization retry and end-of-read rollback boundaries.",
+  "status": "Passed finite isolated qualification; full release qualification is separate",
+  "checkpoint": "http26-audit-round1",
+  "scope": "actual native HTTP+PostgreSQL+owned worker using development human fixture authentication",
+  "qualification": {
+    "methodsPassed": 26,
+    "methodsFailed": 0,
+    "durationSeconds": 53.905,
+    "requestsObserved": 684,
+    "requestsWithExplicitCaseAssertions": 652,
+    "httpStatusCounts": {
+      "200": 517,
+      "201": 87,
+      "202": 23,
+      "400": 16,
+      "403": 6,
+      "404": 23,
+      "406": 1,
+      "409": 5,
+      "410": 3,
+      "413": 1,
+      "503": 2
+    }
+  },
+  "auditEvidenceRepresentation": {
+    "actualPostgreSqlAssertionsRun": true,
+    "fullRawAuditRowsSeparatelyRetained": false,
+    "retainedHttpRequestIds": true,
+    "interpretation": "Passing actual PG assertions compare audit rows exactly; full raw audit query rows were not separately retained. Original HTTP response request IDs retained below. Counter and rollback values are the exact assertions exercised by the passing tests."
+  },
+  "boundaries": {
+    "success": {
+      "exports": 2,
+      "committedAudits": 2,
+      "auditRowFieldsExactlyAsserted": [
+        "workspaceId=pilot",
+        "environmentId=local",
+        "principal=engineer",
+        "action=run201.report.exported",
+        "resourceId=actual run ID",
+        "requestId=actual X-Request-Id"
+      ],
+      "requestIdsDistinct": true
+    },
+    "denials": {
+      "Viewer": 403,
+      "revokedExport": 403,
+      "missingOriginalPayload": 503,
+      "expiredSource": 410,
+      "committedAuditsEach": 0
+    },
+    "serializationRollback": {
+      "firstAfterInsertSqlState": "40001",
+      "nontransactionalAttemptCounter": 2,
+      "committedAudits": 1,
+      "firstAndSecondAttemptRequestIdFingerprintMatched": true,
+      "committedFullRequestIdEqualsHttpHeader": true
+    },
+    "endOfReadDenial": {
+      "status": 403,
+      "afterInsertCounter": 1,
+      "sequenceIsCalled": true,
+      "committedAudits": 0,
+      "temporaryGrantUpdateRolledBack": true
+    }
+  },
+  "actualAuditBoundaryHttpResponses": [
+    {
+      "test": "test_23_successful_report_exports_commit_one_audit_per_actual_request_id",
+      "method": "GET",
+      "path": "/v1/workspaces/pilot/environments/local/ocpp201/runs/6787fbd0-1694-4df6-a224-41150ae33230/report",
+      "status": 200,
+      "serverRequestId": "c7aaf437-b06a-457b-9b31-03721dcbba9d"
+    },
+    {
+      "test": "test_23_successful_report_exports_commit_one_audit_per_actual_request_id",
+      "method": "GET",
+      "path": "/v1/workspaces/pilot/environments/local/ocpp201/runs/6787fbd0-1694-4df6-a224-41150ae33230/report",
+      "status": 200,
+      "serverRequestId": "8ae40c66-c45a-4177-abdf-31dc6938676a"
+    },
+    {
+      "test": "test_24_denied_and_unavailable_report_exports_never_commit_audit",
+      "method": "GET",
+      "path": "/v1/workspaces/pilot/environments/local/ocpp201/runs/452c6be3-ae1a-41af-a5ba-dd3f6b65a305/report",
+      "status": 403,
+      "serverRequestId": "309b3ff8-6782-4f04-98d4-6ee0eef5a50d"
+    },
+    {
+      "test": "test_24_denied_and_unavailable_report_exports_never_commit_audit",
+      "method": "GET",
+      "path": "/v1/workspaces/pilot/environments/local/ocpp201/runs/452c6be3-ae1a-41af-a5ba-dd3f6b65a305/report",
+      "status": 403,
+      "serverRequestId": "115336cb-1849-4e55-a5f9-68d605fd10f8"
+    },
+    {
+      "test": "test_24_denied_and_unavailable_report_exports_never_commit_audit",
+      "method": "GET",
+      "path": "/v1/workspaces/pilot/environments/local/ocpp201/runs/452c6be3-ae1a-41af-a5ba-dd3f6b65a305/report",
+      "status": 503,
+      "serverRequestId": "4f29e21a-86bb-4533-8608-e67c7d4794c7"
+    },
+    {
+      "test": "test_24_denied_and_unavailable_report_exports_never_commit_audit",
+      "method": "GET",
+      "path": "/v1/workspaces/pilot/environments/local/ocpp201/runs/aca2209b-e0ba-47c1-86ca-a33b593a9a72/report",
+      "status": 410,
+      "serverRequestId": "c8a14308-6f76-4761-9f58-13d0e61453b5"
+    },
+    {
+      "test": "test_25_audit_serialization_retry_commits_once_with_original_http_request_id",
+      "method": "GET",
+      "path": "/v1/workspaces/pilot/environments/local/ocpp201/runs/c901a32c-814b-475b-b402-5562676b4797/report",
+      "status": 200,
+      "serverRequestId": "4bab813e-2e1b-4bdc-96e9-60f8297ddc28"
+    },
+    {
+      "test": "test_26_post_audit_current_export_denial_rolls_back_audit_and_temporary_revocation",
+      "method": "GET",
+      "path": "/v1/workspaces/pilot/environments/local/ocpp201/runs/c7a929bf-0c90-4371-8731-72adbdf7bddc/report",
+      "status": 403,
+      "serverRequestId": "8211417a-061f-4b5b-975e-2944dd309519"
+    }
+  ],
+  "sourcePins": {
+    "recordedPinCount": 15,
+    "currentPathMatches": 15,
+    "currentPathDifferences": [],
+    "sha256": {
+      "tests/ocpp201_http_test.py": "2df8c0e1cb31d373d87faba164ebb2de3e214bbc88656e78bea2489dd10c664d",
+      "apps/api/main.ts": "a342c0177baf0268db31d59f69cb10d0e93a2fe422e7c552e04d5b3a76faaa16",
+      "apps/api/ocpp201_http.ts": "84bb5598ecf1a617d3751f4fe3e928ce324a741966fc388c4bb3a8a368a794c1",
+      "apps/api/operation_authority201.ts": "ed1c22e8df8333186501f1f0ecc792ef5ea25da183c9a3f1e730c3c3d9a74455",
+      "apps/api/capability201.ts": "d21fc606040255532d017e4ae6624ae3d5a056bee944fdfe30a4c43d1d07c0b6",
+      "packages/contracts/ocpp201_capability.ts": "ef0583d0c624d35441b7b9d700318bf571a1f8418c42fcee56c778f45ef1a15d",
+      "apps/api/ocpp201_runs.ts": "90be8043a5d59058665bfff84ba40829a48e5b3bcee3c5977c50e8dbfe7b3194",
+      "apps/api/worker201.ts": "9c45ea89b19261dfb48403bf6c60577651b25870ab8116d0354521cbb5421483",
+      "apps/api/ocpp201_admission.ts": "ec4325f9c3717d1b14c822d3ad9bceb75172319d67b1a640b73843ba534e83fc",
+      "apps/api/ocpp201_stations.ts": "241f8744c239f3cea6bd96c3529ae654e4e195bec2409ade22a5115f212ced61",
+      "apps/api/ocpp201_resources.ts": "3e843b5bb740ab4156b14f0daafb42b6bca02dcbccff185418c18b19d68f5858",
+      "apps/api/run_dispatch.ts": "aa24b7061722aa435067a525e77e67527ae34a029fbab0aaf1f0dbe61592f3a2",
+      "apps/api/protocol_scope.ts": "1048a1d815d9320da1cad5f2d4aab7989ecfcd94f4c8d0d7f201a8e0b478085b",
+      "packages/contracts/catalog.ts": "bc6c58fc97ecc6cfe963ee9321c71803349f94083bb4901207f7d004cf916003",
+      "packages/contracts/ocpp201_schemas.ts": "44fffc7200a44e73bd5d6b6d9fb38589fee881b45002b2465be5c649c6de2468"
+    }
+  },
+  "changedProductSources": {
+    "apps/api/ocpp201_runs.ts": "90be8043a5d59058665bfff84ba40829a48e5b3bcee3c5977c50e8dbfe7b3194",
+    "apps/api/ocpp201_http.ts": "84bb5598ecf1a617d3751f4fe3e928ce324a741966fc388c4bb3a8a368a794c1"
+  },
+  "privateEvidenceSha256": {
+    ".local/dev045-http/qualified-audit26/audit-boundary-summary.json": "1b37d552d5c01f4add933ec7c4a3781a6c9dc627ec2b9369b97432f5d578701b",
+    ".local/dev045-http/qualified-audit26/http-audit26-round1.log": "9bcf94f8ea8dcf97e17e384c2aabce17d81a10e812d5c1948cba69a4c72c0541",
+    ".local/dev045-http/qualified-audit26/postgres-fixture-receipt.json": "50f0b761acbc7048012d5c5891a424efd0240e99ed45a7e8fccc2c02322ed867",
+    ".local/dev045-http/qualified-audit26/report.json": "3475705f3d5fd06c8b166e4183f6143161768ddb8b9b4d79699969262a8f85c2"
+  },
+  "database": {
+    "migrationCount": 49,
+    "migrationRange": "001..049",
+    "migrationPinsMatched": 49,
+    "sha256": {
+      "apps/api/migrations/001_workspace.sql": "6ceddb05fc70d38ce0fad901a27b53a06fe92646e9177c8826937170cf31e968",
+      "apps/api/migrations/002_local_seed.sql": "4f4e5aae04037023340f80a6aa396c408edefb2d0149065fc6db65405f0951b8",
+      "apps/api/migrations/003_runs.sql": "26d277df229e5d1df2aad1abe25f0c93881ae4926becf3cdd4e05166aa1a2a6a",
+      "apps/api/migrations/004_local_suite.sql": "bd686f2687091085980a83391984a9a0157d0f5fbc2523e2e00a7062923e4972",
+      "apps/api/migrations/005_local_exports.sql": "f6dafd292bfa1f3840d161d0d22c117273e7fda3a8720790aba731f159e441dc",
+      "apps/api/migrations/006_operations.sql": "e515600e0cbe369604eaf7b9e1e7f927e49293bf8953ebf4efedde2b171b5bf1",
+      "apps/api/migrations/007_identity.sql": "6fb830120fe6c3ccf27568ca3ebfa29269ccf633d2e3549dbd099e7bfadb4a83",
+      "apps/api/migrations/008_membership.sql": "7b1c08190ed3af74d47db19b8cbfdcc1e4f9a81a4d0f69c37281f95cf1562545",
+      "apps/api/migrations/009_account_security.sql": "150b18e9a34ff8b7b3b65f7b5d23a8eaf2f8401d4e680be2d0812ed1293963b0",
+      "apps/api/migrations/010_developer_credentials.sql": "71db2ab784650faaad504c7f81b5e933ab53596a5196e168be020ffcd6dd7885",
+      "apps/api/migrations/011_catalog_and_sites.sql": "bf96c0790c19d2affaf4cb8e94dac917734ac0ba43068f1a9d9547aea910bee7",
+      "apps/api/migrations/012_run_events.sql": "08e85f17056ffe23dd84ce8af5fe97775fa9723e8eed9daee85a70528765d5e7",
+      "apps/api/migrations/013_run_schedules.sql": "3eea5b6518136cd7692b4429dd7feef02b024b5d34275add5fdab9a22ec37815",
+      "apps/api/migrations/014_credential_operations.sql": "595b2fa16b3cf7b1b91a3687997c3577bb55d48803d2dc204a99834dea56b2cf",
+      "apps/api/migrations/015_run_integrity.sql": "238b7f86a7427d9bf2de1ed59189983b0cc92c58009683d7e7671b94f5b81e5d",
+      "apps/api/migrations/016_event_replay.sql": "49e5432a318a39dfd22e560cfad8eded1e6f78394215bb414fc6bd279630988e",
+      "apps/api/migrations/017_event_metadata_ownership.sql": "17784efe8ad9a262e2b7bca14a5382d17e267feda126c788546e0c5e0a54d82b",
+      "apps/api/migrations/018_typed_run_events.sql": "74d685fc958b75606a81d99fde8f3274c29d462b1a5ea89c900b4d92dde5f33c",
+      "apps/api/migrations/019_workspace_lifecycle.sql": "476277ac9f77b7eedcf5d301e197b28fba80668c64ca99ad744bde3bbd477feb",
+      "apps/api/migrations/020_assistant_jobs.sql": "45ac06c5fa756c4cbd3455db0269ef20b84f878c964c329ca72ae3821a173a48",
+      "apps/api/migrations/021_schedule_scope.sql": "35a970ce34c003467bba2976b51cf5be3b6641325d9a78ea021cb590fdcbee4c",
+      "apps/api/migrations/022_authority_lifecycle.sql": "65377091bb768149efcc9ba761fc679d0bbf6d97f3bfcf83e99b20577d0aa521",
+      "apps/api/migrations/023_internal_targets.sql": "601e7cfc287b50908cb1fca5dc022945983d6edceb120e26a703b8fbd214ebff",
+      "apps/api/migrations/024_workload_reservations.sql": "acec57cb7210f6838d7ec6863aacfee848ac6a3e7ede20c6235d5c518a348784",
+      "apps/api/migrations/025_fenced_run_mutations.sql": "222e80cb36909d420219947253cd1c6d20e7fc124a9277df279b5028e1e1c400",
+      "apps/api/migrations/026_evidence_redaction.sql": "f0c586b126a8ebc15fd8a9bf2694fcfcdbe2a3498965b5722375da3dad5729d3",
+      "apps/api/migrations/027_retention_artifacts.sql": "d72551668d676f943f119d310d225dbc8ba06f62afe5b5414f30e82b56c55e2a",
+      "apps/api/migrations/028_model_revisions.sql": "7e3d96e6ae45bf02c5838091c5d9ffb1df6d6e32d3d171d2ed1853fffacb2f26",
+      "apps/api/migrations/029_wire_provenance.sql": "71e0af5b23f501562ca2c14be12be1722ad089c03228510a546b3d6a5b70f79f",
+      "apps/api/migrations/030_reference_fixtures.sql": "418c871d38977a3f6d384bb5704770218c27fece0238cef5f3fb65420d28c314",
+      "apps/api/migrations/031_station_connections.sql": "b7d043d85bd3e071b2af2292ed7c5e69024bb7ea886bf2c303b5ae83badec0a3",
+      "apps/api/migrations/032_cancelled_connection_readiness.sql": "f6e7d3905c1f9b271a78ee80574a42b1b046936b68fab9f51cc0fecbac3c4668",
+      "apps/api/migrations/033_assertion_classification.sql": "1d5a32f3e4aca9939960a02eccb9b2d25cdc99420fd5ccd03a9accff8790c335",
+      "apps/api/migrations/034_run_termination.sql": "6230b48a0550cce5d3b0fc20819b80197108ab688ca9dbe2881e58252c617d9c",
+      "apps/api/migrations/035_trace_snapshots.sql": "60b8a6eccd112c8f199e0823251bc818a3b8f3fc9630fc00008c7549515a49c8",
+      "apps/api/migrations/036_public_enquiries.sql": "df2db9114dcf760f68afe4db992309546be5a9bedeeea194dc823c642b37b7bb",
+      "apps/api/migrations/037_developer_authorizations.sql": "6394f910629dde2b0ca1b79a03ddc24e146d85f4d5662f383292c1624c7ffce4",
+      "apps/api/migrations/038_ci_triggers.sql": "6e9338f99d4cea19f9491775308c9fda35ad34104e477b517a31a9c7cdfa734b",
+      "apps/api/migrations/039_result_webhooks.sql": "6a94f013cacdab3c5c58ef6ae7516216f8790afe5338412bba88ea933446ed67",
+      "apps/api/migrations/040_original_case_reviews.sql": "bb9501bf40cc9fae69da5e5b735f4e8e8ad139a420a3e15bf430e8aa46411c8e",
+      "apps/api/migrations/041_site_lifecycle.sql": "4c05c35cd5be0fa8d6807c0f7258cd863ecb95e0b8f6064f6a8121bdbcb7eaa4",
+      "apps/api/migrations/042_original_model_catalog.sql": "6651bc9a82e032416bd3a2094d8e0137451af7d13ac478bc70618c6c23a62300",
+      "apps/api/migrations/043_synthetic_authorization_catalog.sql": "074179215ff061043ab2701811b02e683fc11767fa0524177135cdb0b833dad5",
+      "apps/api/migrations/044_original_test_tariffs.sql": "eaef3f8f0e98301518db00115985aa3ef82f52543f38b4cda3dddb8075bbeb03",
+      "apps/api/migrations/045_ocpp_event_journals.sql": "44f7d8ac9710a49d037a3eed9037a728e0d7c89ff81039895657d87235647071",
+      "apps/api/migrations/046_ocpp_frame_context.sql": "de14e3ce61268348f3845fc0d8c3bb79ff3ca4005bf6cbf13f0351e4d56b421a",
+      "apps/api/migrations/047_ocpp_execution_checkpoints.sql": "b1b9538b2fe28c076b34695ed456b23831161d7be8086e88e1d7cdaacf5f7f7e",
+      "apps/api/migrations/048_ocpp_assertion_sources.sql": "b333fd444b6a0f9383b7f578dce0ce579408213e9af093da87ef78ee2056d3f4",
+      "apps/api/migrations/049_ocpp_terminal_inventory.sql": "52cbb5b0e1d5425bc0c75a61193ea7169ed94ddcd562f3770551118a22d970e5"
+    }
+  },
+  "cleanup": {
+    "fixture": ".local/qualification/dev007-8742ho63",
+    "databasePort": 56383,
+    "apiPort": 56384,
+    "normalDatabaseExcluded": true,
+    "normalApiExcluded": true,
+    "normalPreviewExcluded": true,
+    "apiStopped": true,
+    "postgresStopped": true,
+    "ownedPgdataRemoved": true
+  },
+  "historicalEvidence": {
+    "prior22Snapshot": ".local/dev045-http/qualified22",
+    "prior22BeforeThisBatch": ".local/dev045-http/pre-audit26",
+    "prior18PublicRecord": "docs/planning/evidence/dev045-http-control.json",
+    "prior22PublicRecord": "docs/planning/evidence/dev045-http-capability.json",
+    "interpretation": "The26-method checkpoint qualifies the audit behavior of this API for its tested scope. Prior18/22 records remain historical and are not rewritten or counted as additional current methods."
+  },
+  "reproduce": {
+    "harness": "tests/ocpp201_http_test.py",
+    "command": "python3 -m unittest discover -s tests -p ocpp201_http_test.py -v",
+    "binary": ".local/dev045-http/control-api",
+    "requirements": "Coordinator-frozen exact candidate, exclusive disposable PG slot, copied001..049 migrations, private validator artifacts, no normal-data mutation."
+  },
+  "limitations": [
+    "Development human fixture authentication is used here. Real Keycloak credential/MCP audit is separately qualified in dev045-mcp-audit.json.",
+    "Methods23\u201326 compare exact actual SQL audit row fields, but no raw full-row SQL dump was retained independently. Original HTTP response request IDs and passing outcomes are retained.",
+    "Method25 additionally compares first/retry request-ID hashtext fingerprints held in a nontransactional sequence. The committed full request ID is compared exactly to the HTTP response header.",
+    "Full11 SDK/CLI/MCP parity on this audit API was not rerun; historical full11 retains its original API hash.",
+    "Hosted/external/physical endpoints, optional profiles, provider activation and full release activation are Not run by these finite tests."
+  ]
+}

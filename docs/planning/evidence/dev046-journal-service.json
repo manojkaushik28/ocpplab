@@ -1,0 +1,49 @@
+{
+  "format": "dev046-journal-service@1",
+  "title": "Read a device journal with its exact current operation",
+  "description": "The inactive journal read uses the existing same-client repeatable-read retained loader and its original locks, then the actual closed composer. It checks its own current read operation and all final source/expiry/authority tails before COMMIT, without chaining result-get/report or demanding export entitlement.",
+  "status": "CanonicalInactiveControlled33AndTypeScriptPassed",
+  "normalActivated": false,
+  "operation": {
+    "id": "deviceResults201.journal",
+    "method": "GET",
+    "path": "ocpp201-device/runs/{id}/journal",
+    "capability": "read",
+    "catalogRevisionAssigned": false
+  },
+  "files": {
+    "apps/api/device201/results/service.ts": "e5ee61a17f1b2c80e5afea1f7cd70102ec7e7a7d61d52c1ef21fc1dae3d3cb39",
+    "apps/api/device201/results/resource-access.ts": "c549fae746be445c623790c7910525a27f0aaa8db795a604fcf138672fceb6af",
+    "tests/device201_journal_service_test.py": "22392e376925374d68524fec8c78b02e94e426f99ed1127c1ac52c1742205622",
+    "tests/fixtures/device201_journal_service/build.mjs": "f45bbbc3c9feff5a10959206b8445ea247b7cd226ae60c99ae3ffc67d31cc845",
+    "tests/fixtures/device201_journal_service/tests.ts": "08cc151e8168cccb27195fdea7b60d347d516b6765249e1307401d864013aa22"
+  },
+  "controlledCases": 33,
+  "actualComposerAndParser": true,
+  "retainedLoader": "ControlledFixtureInServiceTests;ProductUsesActualPgRetainedResultOriginals",
+  "currentSQLAndOpaqueRegistry": "ControlledFixture",
+  "positiveGrant": "Exact journal-only read grant, including Viewer; unrelated get/report/five-action journal/export-only ceilings deny",
+  "errorStates": {
+    "noAssessmentOrNonterminal": 409,
+    "expiredEvidence": 410,
+    "incompleteOrUnrecognizedProjection": 503,
+    "scopedMissingMembershipOrRun": 404,
+    "currentAccessLoss": "Typed401/403/404 preserved",
+    "uncertainReadCommit": "503 with no claimed rollback receipt"
+  },
+  "evaluatedAt": "Fresh server time after actual private load, with original expiry and clock checks; final tails remain before COMMIT.",
+  "unchangedRegressions": {
+    "normalizedSemanticCases": 29,
+    "existingResultServiceCases": 56,
+    "globalTypeScript": "Passed"
+  },
+  "normalCatalogOperations": 95,
+  "actualPGPublicJournal": "Current Node reader10 passed over4 unchanged fixedV2 authored workflows; current actor/native/realIAM/HTTP not qualified",
+  "nativePublicJournal": "Ten actual Perry/PostgreSQL reader checks passed; no current actor, real IAM or HTTP activation.",
+  "realIAM": "NotRun",
+  "apiClientUiAndCombinedInstall": "NotMountedOrRun",
+  "preservedRootBuilderFailures": "The initial copied fixture guard expected four auth edges; observed exact three with no forbidden source. Successor explicitly limits to those three. No product semantics weakened.",
+  "preflightCorrection": ".local/dev046-journal-service-root/integration-preflight-correction.json",
+  "actualPGSuccessor": "docs/planning/evidence/dev046-public-journal-postgresql.json",
+  "nativePublicReaderSuccessor": "docs/planning/evidence/dev046-public-journal-native.json"
+}

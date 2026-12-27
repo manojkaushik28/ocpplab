@@ -1,0 +1,29 @@
+{
+  "format": "local-device201-retained-factory@1",
+  "description": "Concrete private actor composition with actual retained adapters; construction and denial/factual-state checks only.",
+  "cases": 7,
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "rootWrapperSeconds": 1.068,
+  "strictFixtureTypeScript": "Passed",
+  "scope": "Default compiled catalog denies start before any database/socket work. One shared original actor/ticket/identity/source graph; actual selected validator. The positive producer-state comparison uses a real Node owned actor with explicitly VolatileFixture persistence and controlled ownership facade.",
+  "connectionGuard": {
+    "controlledCases": 12,
+    "passed": 12,
+    "wrapperSeconds": 0.151
+  },
+  "sourcePins": {
+    "apps/api/device201/retained-runtime.ts": "ac23ef0c2cb37d237317d1dcdbfe8b38eb25745ed385736a34ff7c2628b38565",
+    "apps/api/device201/effects/owned.ts": "558049c61becceb929aa9c374aa3811cf0c5651bfee3dfd4bb6db9ad5a096845",
+    "apps/api/device201/connection/owned.ts": "ac787546fa1c6f0f069d7892b4b7d427ce5e5f3cc11bb8c8716045a356fc009a",
+    "tests/fixtures/device201_retained_factory/tests.ts": "2f85a5d0de740f3c213725c4163ea6282d7973839c99d01acf74150fc6a5ab8c"
+  },
+  "notRun": [
+    "Full retained factory start/Ready on actual PostgreSQL/current IAM",
+    "Retained Step outcomes and common terminal bridge",
+    "Native Perry factory/socket lifecycle",
+    "Normal activation and final source-only fresh install"
+  ],
+  "normalActivated": false
+}

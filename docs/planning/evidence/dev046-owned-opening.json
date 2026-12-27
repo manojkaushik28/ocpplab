@@ -1,0 +1,41 @@
+{
+  "format": "local-device201-owned-opening@1",
+  "description": "Actual private pre-open branch facts for Initial, Reset and Reconnect; no standalone socket grant.",
+  "status": "Canonical private component; inactive normal device capability",
+  "classification": "Genuine owned loopback sockets, selected validator, VolatileFixture persistence/current-authority/effect/cleanup/connection ports",
+  "checks": 8,
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "rootWrapperSeconds": 7.277,
+  "boundaries": [
+    "Exact original ticket/actual branch identity and beforeConnect scope only",
+    "Reset binds original active effect, actual closed/drained predecessor; scheduled Reset origin1 remains separate from previouswire2/nextwire3",
+    "Reconnect names exact original server-claimed Step, preserves old acceptedBoot and emits no new Boot",
+    "Scope invalid after wait drift, socket allocation, denial and branch finally",
+    "Private actual Status response pointer retained and cleared/replaced across disconnect/reconnect, absent from public snapshot"
+  ],
+  "regressions": {
+    "existingRuntime34": "Passed16.397s on initial opening graph",
+    "existingConnection21": "Passed45.528s on initial opening graph",
+    "ownedConnection9": "Passed8.537s after final opening/status-pointer graph",
+    "strictFixtureTypeScript": "Passed"
+  },
+  "historicalDevelopment": {
+    "firstNewSuite": "4/6; two test commands omitted required station target. Fixture corrected; production parser unchanged.",
+    "later6": "Passed5.378s before two extra scope/status-pointer checks"
+  },
+  "sourcePins": {
+    "apps/api/device201/runtime.ts": "2a37624a2f0619830a243a53d51aa52d30ae8abe2c19f9d19fc027a53125966f",
+    "apps/api/device201/runtime-opening-owned.ts": "b9d21dc5c440882c7e250fd7721d105d739672875cd0c79b3f61dfdf065ebf73",
+    "apps/api/device201/runtime-connection-owned.ts": "1329c8e1bd54b63b98a588f272c16a10b1c52f6efae9ae8e29719925291ebfb5",
+    "apps/api/device201/owned-runtime.ts": "c75d513dc3f342339b6332a01d2b57bc2148d799caf0504a1b90434f3b9f5689",
+    "tests/fixtures/device201_opening_owned/tests.ts": "ccff84ba890c657583dc1fd6430e63c998a4523754d3388befef75cbdeeb46f5"
+  },
+  "notRun": [
+    "Retained Opening predecessor/current-authority composition",
+    "Native Perry on new opening graph",
+    "Device worker/API/client/UI activation"
+  ],
+  "normalActivation": false
+}

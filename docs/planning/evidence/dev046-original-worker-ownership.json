@@ -1,0 +1,156 @@
+{
+  "format": "dev046-original-worker-ownership@1",
+  "title": "Original worker ownership without process reconstruction",
+  "description": "Finite actual PostgreSQL qualification of the private atomic queue claim and live renewal candidate. This does not qualify a genuine actor supervisor.",
+  "status": "IgnoredCandidateActualPostgres14Passed",
+  "canonicalPromotion": false,
+  "normalActivated": false,
+  "reportSha256": "889dbb6c3de0b53201a71fec0a3c858cd22c8ef0cc2f2754db8fc42cfdb540f1",
+  "actualPostgres": {
+    "format": "device201-ownership-pg@1",
+    "passed": true,
+    "stage": "Complete",
+    "normalActivated": false,
+    "scope": "Actual ownership claim/renewal/PostgreSQL/source/locks; controlled catalog/opaque registry/planSQL/timing and acknowledgement injections; no actor/factory/native/realOIDC",
+    "migrations": 49,
+    "postgresqlVersion": "18.6 (Homebrew)",
+    "observed": {
+      "format": "device201-ownership-pg@1",
+      "ok": true,
+      "cases": [
+        {
+          "name": "OriginalAtomicClaim",
+          "passed": true
+        },
+        {
+          "name": "NoRunningAdoption",
+          "passed": true
+        },
+        {
+          "name": "LiveRenewalExactStart",
+          "passed": true
+        },
+        {
+          "name": "SharedCapacity",
+          "passed": true
+        },
+        {
+          "name": "StoppedOrExpiredQueue",
+          "passed": true
+        },
+        {
+          "name": "ActualOriginalLeaseExpiry",
+          "passed": true
+        },
+        {
+          "name": "BlockedClaimAcquisition",
+          "passed": true
+        },
+        {
+          "name": "BlockedRenewal",
+          "passed": true
+        },
+        {
+          "name": "SlowConnectionAcquisitionAndStop",
+          "passed": true
+        },
+        {
+          "name": "LateRenewalAfterStop",
+          "passed": true
+        },
+        {
+          "name": "ActualCommitAcknowledgementLoss",
+          "passed": true
+        },
+        {
+          "name": "FirstExecutionBinding",
+          "passed": true
+        },
+        {
+          "name": "MissingOriginals",
+          "passed": true
+        },
+        {
+          "name": "Default95",
+          "passed": true
+        }
+      ],
+      "caseCount": 14,
+      "actual": {
+        "PostgreSQL": true,
+        "atomicClaim": true,
+        "ownershipSql": true,
+        "noActor": true
+      },
+      "controlled": {
+        "catalog": true,
+        "opaqueRegistry": true,
+        "originalPlanSQL": true,
+        "birthAgeSql": true,
+        "shortLeaseAtClaimSql": true,
+        "acquisitionDelay": true,
+        "stopCallbacks": true,
+        "commitAcknowledgementFault": true
+      },
+      "waitWitnesses": [
+        {
+          "kind": "ClaimWorkspace",
+          "observed": true,
+          "milliseconds": 755
+        },
+        {
+          "kind": "RenewalRun",
+          "observed": true,
+          "milliseconds": 755
+        }
+      ],
+      "policyWitnesses": [
+        {
+          "kind": "AcquisitionDelayBeyondSqlBudgetMs",
+          "value": 3114
+        }
+      ],
+      "normalActivated": false,
+      "notRun": [
+        "Genuine actor/factory binding",
+        "Full cleanup ownership handoff",
+        "Real OIDC/current grants",
+        "Native Perry/timers",
+        "Actual 5min run deadline or30s normal lease soak",
+        "Runner/catalog/activation"
+      ]
+    },
+    "stderrBytes": 0,
+    "orderedCheckpointsMatch": true,
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "ownedPort": 64000,
+      "normalPortsExcluded": true,
+      "ownedOutput": ".local/qualification/dev046-volume-b939fd5fa830"
+    },
+    "seconds": 18.865,
+    "sourcePinsUnchanged": true,
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "bundleAndMetadataUnchanged": true,
+    "attestationSha256": "67d3c9bd01b59d1fc1ba3b38f85b7b037dc38ce82d01e3df9008e9add135ed87",
+    "notRun": [
+      "Native Perry",
+      "Real OIDC/production current grants",
+      "Genuine factory/actor/physical or external protocol",
+      "Full cleanup ownership handoff/real closing",
+      "Native timers and real five-minute/30-second lease soak",
+      "Interrupted recovery",
+      "Normal API/catalog/migrator activation"
+    ]
+  },
+  "controlledCases": 34,
+  "notRun": [
+    "Genuine factory binding and independent original socket closure",
+    "Full original thirty-second cleanup ownership handoff",
+    "Creator-loss finalization and interrupted recovery",
+    "Native timer behavior and normal lease/run duration soak",
+    "Real OIDC, API, catalog, migrator and final fresh install"
+  ]
+}

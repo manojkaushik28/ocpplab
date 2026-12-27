@@ -1,0 +1,142 @@
+{
+  "format": "local-device201-cleanup-native-pg@1",
+  "status": "Passed",
+  "scope": "Finite native Perry+actual owned PostgreSQL compatibility for copied canonical extracted lifecycle and cleanup factory/private PgTransaction + actual selected private validator. Registry/prospective catalog/owned snapshot explicitly controlled. No real IAM/genuine actor/socket/whole runtime claim.",
+  "nativeGroups": 6,
+  "passedGroups": 6,
+  "nativeGroupDurationSeconds": 7.263,
+  "nativePGInvocations": 6,
+  "nativeGuardInvocations": 1,
+  "factoryTransactionAttempts": 11,
+  "factoryObservedCommits": 8,
+  "cases": [
+    {
+      "id": "positive",
+      "checks": [
+        "native-actual-cap-same-xid",
+        "native-actual-selected-Heartbeat-capture",
+        "native-actual-source-current-Complete"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.62
+    },
+    {
+      "id": "source-loss",
+      "checks": [
+        "native-actual-source-denial-capture-rollback",
+        "native-actual-source-loss-uncertainty-only"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.455
+    },
+    {
+      "id": "hook-denial",
+      "checks": [
+        "native-actual-final-hook-denial-rollback"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.372
+    },
+    {
+      "id": "hook-revoke",
+      "checks": [
+        "native-actual-final-hook-revoke-rollback"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.389
+    },
+    {
+      "id": "escaped",
+      "checks": [
+        "native-extracted-lifecycle-closed-client-source-recheck"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.41
+    },
+    {
+      "id": "commit-loss",
+      "checks": [
+        "native-actual-commit-controlled-return-loss-no-retry"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.411
+    }
+  ],
+  "artifact": {
+    "binarySha256": "e5cd4647846e501d90462b5ab45cd6c204e065f39c9c6042318ee6b9ee2d1356",
+    "binaryBytes": 41362568,
+    "metadataSha256": "90e9532090dc4eec9192d95585767fbc6289bd15cc7d69c556990fddbb95ac7e",
+    "entrypoint": ".local/dev046-cleanup-native/source/native.ts",
+    "compiler": "perry 0.5.1665",
+    "llvm": "LLVM version 23.1.8-rust-1.103.0-nightly",
+    "buildSeconds": 45.696
+  },
+  "buildInputs": {
+    "originalCanonicalFiles": 71,
+    "copiedFiles": 74,
+    "copyInventorySha256": "4f1f8bcfacc11bb561a3e957a4235eed0b517921fbc45de04f9038f9c8160203",
+    "sourceTransformManifestSha256": "792e958c4bb2199d482c58d9bbcb2628ec410f0cf32a334c10f9646a332ef27b",
+    "strictTypeScript": "Passed",
+    "normalProtected164Unchanged": true,
+    "selectedAOTUnchanged": true,
+    "sourceAndCopiedInputsUnchanged": true,
+    "projectResolution": "Root pinned package and dependencies; no package.json copied beside entry. Actual relative source imports stay on copied graph."
+  },
+  "runtimeInputs": {
+    "pinnedFiles": 143,
+    "beforeSha256": "f42e7abcb64b6f850d169b7bf380923c7aa5c6c218ae9253e1ecc10ca71ed939",
+    "afterSha256": "f42e7abcb64b6f850d169b7bf380923c7aa5c6c218ae9253e1ecc10ca71ed939",
+    "sourcePinsUnchanged": true,
+    "migrations": "001..049 in owned DB only",
+    "schemas": "Current source/authority/effects inactive proposals in owned DB only"
+  },
+  "commitUncertainty": {
+    "fault": "Controlled loss of return AFTER actual PostgreSQL COMMIT, not a real network loss claim",
+    "actualRowIndependentlyObservedCommitted": true,
+    "receipt": "COMMIT_UNCONFIRMED",
+    "uncertain": true,
+    "attempts": 1,
+    "observedCommits": 1,
+    "retry": false,
+    "successfulReceiptInvented": false
+  },
+  "boundaries": {
+    "realSQLResults": true,
+    "syntheticSQLResultMock": false,
+    "sourceSeedAndTypedAuthority": "Original fixture records persisted in real SQL, same source-admission transaction. No authority backfill.",
+    "ownedPort": "Controlled original ticket+snapshot states; no genuine actor/socket proof",
+    "registry": "ControlledFixture wrapper delegates original fixed member/account SQL with controlled session registry only",
+    "validator": "Actual original selected AOT engine/profile, no fake QualifiedPort"
+  },
+  "protection": {
+    "normalDatabaseExcluded": true,
+    "normalAPIStarted": false,
+    "identityStarted": false,
+    "socketActions": 0,
+    "protectedFilesUnchanged": 164,
+    "normalSiteManifest": "6ba86f93f8ce1d51c749f814e55b21dc2fb6aeb339638fc733e891111cd2b3c7",
+    "ownedPort": 52846,
+    "ownedClusterStopped": true,
+    "onlyOwnedPGDataRemoved": true
+  },
+  "historical": {
+    "firstCompile": "checkpoint-build-attempt1/snapshot-manifest.json",
+    "firstCompileOutcome": "Failed before linking due solely to copied package project-root alias resolution; zero native/runtime/PG cases",
+    "nodePG13SafeMetadataSha256Unchanged": "7387158a30eebf83ce30e1179ba0d491e90954f23c40d631fce4d928ba34ccf3",
+    "originalNative9NotRelabeled": true
+  },
+  "notRun": [
+    "Real IAM/OIDC/current provider lifecycle",
+    "Genuine owned actor or wire sockets",
+    "Physical effects",
+    "Whole queue/worker/API profile integration",
+    "Unrelated PG13 branches not repeated natively"
+  ],
+  "pins": {
+    "buildReportSha256": "55d3e9f9e4064e53f7a6057acbaf31ba0368110c26081ebb53a8fb6409ca3f53",
+    "runtimeReportSha256": "0ddf0c1e30f08b894598a5e622838f0fbfa93a38237217115e1a1984c7bf08b5",
+    "factoryOriginalSha256": "62d4c5ebf41f21830781405feb2377f474007c7e6e1c352c6f22644ae07f5492",
+    "lifetimeOriginalSha256": "ee1faa2c65a7d18d7ad5c6ebf3806aa5f25f5f84ce9ea604c5f36d1ba223cce3",
+    "sourceScopeOriginalSha256": "2d56e97409da9753eb6f2345c217ee1fd144a9c6bb87cf3eccdfcf9d1c16b345"
+  }
+}

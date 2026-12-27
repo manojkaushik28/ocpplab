@@ -1,0 +1,9 @@
+# Pure unmounted public device-journal contract
+
+Controlled synthetic fixture only, not retained source or permission proof. Actual OriginalEvidenceCollector/response-normalizer coupling is explicitly controlled class coupling, not actual SemanticDeviceResult retained loader/selected-validator/PostgreSQL/native/actor/IAM qualification. No API operation or UI mount is activated.
+
+The three new public/composer modules are exercised with ONE exact payload alias shared by frame/parser/composer; the original backend leaf body is frozen separately in baseline-payload.ts (only its freeze import path adapted). Original71 and84 canonical test files are unchanged. Build metadata closes every input before Node execution; browser parser has exactly3 pure contract inputs and no Buffer/Node/backend imports. The backend composer remains separate from that browser closure.
+
+Literal vectors exercise source/count/scope/roster/frame-wire coherence, exact four omitted histories, original creation versus delivery epochs, legitimate same-Reset producer/coordinator, queued cores without attempts, prewrite Unconfirmed, TimedOut requiring Written, truthful NotReferenced, diagnostics without clocks, independent case axes and current/recorded/common distinctions. Command responses use the same selected allowlist without generic redaction. Frames remain4096 max even though independent result DTO supports8192; unsupported input fails atomically. Exact16MiB UTF8 accepted and one-byte overflow refused; no pagination/truncation.
+
+The unchanged original corpus runs71 each against frozen original, shared and exact differential adapters. Extra3 original/shared UTF8 boundary cases; frame84; new129 journal/coupling cases. A descriptive ControlledFixture export is for service tests only, never a product approval flag. Later current source/expiry/locks/exact grants/public service/HTTP/native remain separate qualification gates.

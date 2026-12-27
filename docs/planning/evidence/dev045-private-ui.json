@@ -1,0 +1,112 @@
+{
+  "format": "evlab-private-ui-observation@1",
+  "recordedAt": "2026-12-26T05:38:15.187051+00:00",
+  "task": "DEV045 bounded private browser phase before proxy fix",
+  "status": "Partial",
+  "origin": "http://127.0.0.1:50958",
+  "ownedServicePorts": {
+    "postgres": 50956,
+    "api": 50957,
+    "preview": 50958
+  },
+  "method": "Native Chrome CUA accessibility/keyboard/screenshots in separate owned window; real disposable Engineer Operator then Viewer identity chooser. No browser page scripts. No non-UI API/database mutations by this agent. Root controlled owned API stop/start.",
+  "pins": {
+    ".local/dev045-ui/site/site-manifest.json": "f69381b55517fdb250cbfdcaa875c8cf8cb99abf9c514d59ae9c5c01a7b9b9d7",
+    "apps/console/ocpp201_workspace.ts": "bf5ca64a1e62fb6f9b0b6b2a466ae555d882ce98c15b75c59b99d999c21a54d1",
+    "apps/console/ocpp201_models.ts": "0669a5cd7c6307c0fd5985a297186317870b887570a3292938259c198f6d0709",
+    "apps/console/ocpp201_suites.ts": "5609f0e1ba4a5cf7984258ddf1ff0fa078d7b980fbe8c8b895958c3fd0a7acea",
+    "scripts/dev.py": "9436b45d60e05a1714b0b0282ad9a08b2cedc2568b3496a3fc378b8c369e6ed5"
+  },
+  "apiSha256ProvidedByParent": "900ca7be55b76a860c74ac7863db9f22bacef55908f35294598a2137bd394fde",
+  "fixtures": {
+    "modelRevisionId": "58d33c61-4de4-485f-9a1a-f17bbcf183e9@1",
+    "suiteRevisionId": "75df28b5-14c0-42c6-8143-4552db435c98@1",
+    "stationId": "23020c69-f329-4095-9e19-74e0422a918c",
+    "stationIdentity": "UI_NATIVE_201",
+    "runId": "5ca6bacf-f293-40ef-a7ff-0d047ceeb6a0"
+  },
+  "observations": [
+    {
+      "id": "operator-empty-authoring",
+      "result": "Observed",
+      "detail": "Successful empty scoped model/suite/station inventories. Default original model saved immutable revision1; original suite Check draft locally passed with explicit no-server-validation/save/execution copy, then save confirmed immutable revision1."
+    },
+    {
+      "id": "explicit-station-bindings",
+      "result": "Observed",
+      "detail": "Explicit selected exact model and internal target, no automatic default. Created separate station revision1; NeverConnected/Unverified. Exact binding metadata displayed; session/cost unavailable copy present."
+    },
+    {
+      "id": "proxy-rebind-defect",
+      "result": "Failed",
+      "detail": "Save deliberate rebind at current revision1 with same explicit model/target returned Use one quoted positive If-Match revision. If-Match: A single current revision is required. Known rejection left draft editable. Parent read-only diagnosis: preview scripts/dev.py forward_api header allowlist omitted If-Match; API/direct SDK qualified separately. Rebind/archive remain blocked pending proxy fix and focused actual retest."
+    },
+    {
+      "id": "run-admission-result",
+      "result": "Observed",
+      "detail": "Explicit selected station/suite,seed0. Admission showed original receipt Queued/Pending and Unknown counts; refresh original result became current gate Passed, Recorded Passed/Passed, Cleanup Complete; source Available/Verified,capture Complete. Logical event cores5,acknowledged5,queued0,disposed0,unconfirmed0,active0. Required planned5/recorded5, all stable check statuses Passed. No full journal or expected/actual DTO inferred."
+    },
+    {
+      "id": "original-frame-evidence",
+      "result": "Observed",
+      "detail": "Inspect retained original frames loaded named original redacted OCPP2.0.1 frame evidence region and TransactionEvent rows with collapsed provenance inspectors; explicit schema-before-redaction/full-journal-unavailable copy. No numeric1.6/sessioncost fallback."
+    },
+    {
+      "id": "audited-json-export",
+      "result": "Observed",
+      "detail": "Entitled Operator export action showed exact-original audited download confirmation; native Chrome download history visibly showed ocpp201-run-5ca6bacf-f293-40ef-a7ff-0d047ceeb6a0.json,29.9KB,Done. Second activation raised multiple-files permission prompt; Block chosen, no Allow. Download contents not independently parsed by this browser review."
+    },
+    {
+      "id": "source-outage",
+      "result": "Observed",
+      "detail": "After parent stopped owned API, Refresh this current result returned native local API unavailable, No action was confirmed, Prior result remains stale, Select this exact run again to retry. Inventory retained1/1, no false empty. Prior Passed detail stayed beneath explicit stale notice; panel itself still said Current evidence gate: Passed, recorded as presentation limitation."
+    },
+    {
+      "id": "capability-expiry",
+      "result": "Observed",
+      "detail": "Natural30second expiry explicitly disabled write/admission fields and marked prior observations stale; explicit capability refresh restored current fields/choices without silently changing retained exact selections."
+    },
+    {
+      "id": "viewer-role",
+      "result": "Observed",
+      "detail": "After parent APIrestart, reselected Viewer via disposable chooser. Model Review revision only with original saved definition, no authoring/revise controls. Station read-only, no create/rebind form; actual completed station displayed Disconnected/ObservedInternal. Run list original Passed; current result again Passed/cleanupComplete; no export or admission control. Model inspection worked. Session/cost explicitly unavailable."
+    },
+    {
+      "id": "themes-zoom-narrow",
+      "result": "Observed",
+      "detail": "Dark theme actually applied and light restored. Chrome actual page zoom200% verified in nativeAX, compact workspace navigation/reflow readable; restored100%. Genuine DevTools Responsive width390/height672 verified; display magnification100% (distinct from pagezoom), dark header/copy/buttons wrapped and stayed readable. This was not CSSzoom or viewport substitution. Full screen/control matrix at narrow width not completed."
+    }
+  ],
+  "screenshots": {
+    "delivery": "Inline CUA screenshot outputs only",
+    "localArtifacts": [],
+    "limitation": "No documented native App local screenshot export method; no file artifacts claimed. One download-history popup included unrelated existing browser download names, so it is not published as a file."
+  },
+  "notRun": [
+    "Model/suite revised immutable revision workflows",
+    "Actual station rebind/archive success and If-Match reload replay until proxy fix",
+    "Exact uncertain receipt loss/reload/replay browser path",
+    "Run expiry and export revocation browser faults",
+    "Full natural-keyboard named frame-region traversal",
+    "Full narrow authoring/table matrix, numerical rendered contrast, screen-reader application checks",
+    "Full release acceptance"
+  ],
+  "cleanup": {
+    "cuaReleasedToParent": true,
+    "ownedWindowClosed": true,
+    "theme": "Light restored, Use dark theme verified.",
+    "browserPageZoom": "100% restored; actual200% and100% AX verified duringphase.",
+    "deviceToolbar": "Off",
+    "devtools": "Dock bottom restored and closed;drawerclosed.",
+    "responsiveDefaults": "400 width reset attempted;autoheight andFit-to-window restored; priorpublic task later reopening verifiedwidth400.",
+    "ownerWindows": "Unchanged.",
+    "normalServices": "Not operated; root controlled only owned API stop/start.",
+    "sourceChanges": "Only this new evidence file.",
+    "downloadPermission": "Task origin multiple-file request blocked; no permission expansion."
+  },
+  "laterAuditCorrection": {
+    "status": "Missing implementation before separate root fix",
+    "detail": "Earlier UI displayed The service audited this export, and browser proved an actualJSON download. Parent subsequent read-only source review found report201 had no auditinsert. That text is not evidence of an audit row; previous browser report observation must not be read as verified audit persistence. Root will implement/qualify separately.",
+    "earlierReport": "docs/planning/evidence/dev045-private-ui.json"
+  }
+}

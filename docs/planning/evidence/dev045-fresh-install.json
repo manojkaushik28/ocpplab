@@ -1,0 +1,170 @@
+{
+  "format": "evlab-fresh-install-qualification@1",
+  "recordedAt": "2026-12-26T08:22:11.866107+00:00",
+  "status": "PassedScopedFreshLocalInstallation; notFullReleaseAcceptance",
+  "publication": "Published metadata only; original private source, standards and identity material excluded",
+  "scope": "Actual canonical full-source copy including untracked project source, actual npm10.8.2 locked root install, approved private standards fetch/generation, cold nativeMain+CLI/browser builds, real accounts/tenant/protocol/client/audit/restart proofs",
+  "source": {
+    "initialFiles": 888,
+    "finalFiles": 898,
+    "finalInventoryPath": ".local/dev045-fresh-install/source-inventory-post-ui-final.json",
+    "finalInventorySha256": "b9178edd87875a273160d364ef4b3a4f1961a5c2077029f5a1649c7051aca06e",
+    "finalOwnedAndRootHashesMatchAtQualificationEnd": true,
+    "gitHead": "c7f7a992d21c0f9157db260ba7f8de06380c2fa3",
+    "dirtyUntrackedIncluded": true,
+    "rootNodeModulesPrivateRuntimeOrBuildOutputsCopied": false,
+    "installedPackageJsonSha256": "c3b281ed05f70e87fa46ed96eb40cee9ad0c27187a5b4e8901382e9ab98354bb",
+    "installedLockSha256": "be441e96f4fba5363fcdc2a55a585d4e4027341a796abcdc41080eccfd1b0f47"
+  },
+  "hostTools": {
+    "npm": "10.8.2",
+    "node": "v22.23.2",
+    "python": "3.11.6"
+  },
+  "installedVersions": {
+    "@perryts/perry": "0.5.1665",
+    "typescript": "5.9.3",
+    "pg": "8.16.3",
+    "ws": "8.23.4",
+    "jsonschema": "1.5.0",
+    "keycloak-js": "26.2.5",
+    "@google/adk": "2.7.0",
+    "esbuild": "0.28.2"
+  },
+  "dependencyRepair": {
+    "originalFreshAttempt": "npm10.8.2 ci EUSAGE before installation; incompatible locked OpenTelemetry1.10.0 against existing <1.10 peers",
+    "onlyDependencyChanged": "@opentelemetry/api1.10.0\u21921.9.1; version/resolved/integrity3lines only, directpins/otherrows unchanged",
+    "approvedRootLockSha256": "be441e96f4fba5363fcdc2a55a585d4e4027341a796abcdc41080eccfd1b0f47",
+    "actualFreshCiAfterPromotionSeconds": 58.702,
+    "noForceOrLegacyPeerWorkaround": true,
+    "npmAuditSummary": "6moderate findings reported; no audit-fix or unrelated dependency upgrades"
+  },
+  "privateBuild": {
+    "privateBuildId": "77e9d6938fa3f5c49469de4ae7ab6cd70f4452974e1106629e1a2aeee093ada7",
+    "manifestSha256": "82a7aa9b6839a8604c65bc8d7095742c8cbcef566e8bcd76f21966ac7fe48694",
+    "runtimeAotSha256": "63cc59ecea85f4e4ee478a1da4fc3e7b192576e3bd3e5ecb520cef09c85c0138",
+    "pinnedBuildSha256": "a913f0b57f65fd2943ff93e3d34c1430264cd65d8229152e3ba80a422f2b25c4",
+    "schemaCount": 128,
+    "localRefs": 667,
+    "retainedArtifacts": 151
+  },
+  "buildQualification": {
+    "nativeMainSeconds": 91.524,
+    "nativeCliSeconds": 11.186,
+    "nativeMainSha256": "c9bb49eeef2c4eb5f071e51676ce1bc205abe589c838f1d0c40f498ead9f6024",
+    "nativeCliSha256": "936e275306726d2e8c985ebfd8d6aeba50f6fa45246495f089bee82e0b374000",
+    "finalSiteManifestSha256": "8d00648d88efaa948a32d580b3c097c65e7a888de6df92003bbff636dd75f49d",
+    "preUiBuildStepsPassed": 10,
+    "defaultUnitTestsPassed": 96,
+    "controlledFinalWorkspaceTests": 26,
+    "controlledFinalJournalTests": 19,
+    "strictTypescriptClients95DocsLint": "Passed",
+    "noNativeRebuildForFrontendOnlyDeltas": true,
+    "nativeMetadataPrivateInputBinding": "Exact verified manifest/build/runtime/pinSHA before and after actual native compilation"
+  },
+  "backendHistorical": {
+    "stepsPassed": 10,
+    "checkpoint": ".local/dev045-fresh-install/checkpoint-backend-round4",
+    "reportSha256": "5ad992695635ef571a058432d03bd7eff1c5fb155bf3c215a4c01abead1a5f62",
+    "method": "ActualrealKeycloakPKCE/MFA/tenant/role+grant+MCP+legacySDK/CLI workflows; positive1.6 and complete-wire failed1.6; actual201four-action flow; separateactualpublicselfsignup/localmailverification/passwordrecovery; actualread-onlyCLIgrant; exactserverUUIDauditedreport;coordinatorrestart",
+    "publicSelfSignupSeparateFromAdminCreatedOnboardingFixtures": true,
+    "fourActionCaseNotRetroactivelyChanged": true,
+    "legacyFailedSource": {
+      "wire": "Complete",
+      "aggregate": "Incomplete",
+      "required": 5,
+      "recorded": 5,
+      "missing": 0,
+      "nonpassing": 1
+    }
+  },
+  "finalAdditionalFiveAction": {
+    "stepsPassed": 6,
+    "checkpoint": ".local/dev045-fresh-install/checkpoint-final-five-action",
+    "reportSha256": "214cd508c2b2c8c6733f8746e1f993db8482c8346d21bee18a819447455c841a",
+    "snapshotManifestSha256": "7ab9743c1d148fc2a78382fef6f25bc04d06cddb9c7d3c2dcadf7bff7e9a14dd",
+    "method": "Actual finalfrontend --no-build startup, new disposable realPKCE/MFAowner and workspace, due logicalheartbeat, ownnativeCLIreadcredential, independentlyverified originaljournal/report, coordinatorrestart",
+    "actions": [
+      "Authorize",
+      "BootNotification",
+      "Heartbeat",
+      "StatusNotification",
+      "TransactionEvent"
+    ],
+    "frames": 18,
+    "cores": 4,
+    "attempts": 12,
+    "comparisons": 2,
+    "logicalAdvanceMs": 60000,
+    "absoluteRegisterWh": 1250,
+    "deliveredEnergyInference": false,
+    "currentGate": "Passed",
+    "sourceIntegrity": "Verified",
+    "terminalFingerprint": "00141efb9ec25d56fdcb3d24dfaf981943e230d60f6e001b56e88d63f10de799",
+    "inventoryFingerprint": "cee433921fa579c00f6db2abcd47c3a127a443d84edcfdcdb65d5a2edf5c99dd",
+    "reportServerUuid": "497a39c5-0356-4944-919e-c543be1cef24",
+    "actualScopedAudit": {
+      "count": 1,
+      "nonceMatches": true,
+      "actorMatches": true
+    },
+    "nativeCli": {
+      "binarySha256": "936e275306726d2e8c985ebfd8d6aeba50f6fa45246495f089bee82e0b374000",
+      "scopes": [
+        "read"
+      ],
+      "operations": [
+        "models201.list",
+        "runs201.journal"
+      ],
+      "journalMatches": true
+    },
+    "sourceNativePrivateCacheContinuity": true
+  },
+  "separateEarlierAttempts": [
+    {
+      "path": "checkpoint-initial-lock-failure",
+      "result": "Actual reproducibility defect, corrected by reviewed3line rootlock repair; no native/service result"
+    },
+    {
+      "path": "real-stack-round1-fixture-error",
+      "result": "Disposable startup+partialrealworkflow passed before omittedSupport.port fixtureAttributeError; ownedservicescleaned"
+    },
+    {
+      "path": "real-stack-round2-fixture-assertion",
+      "result": "Actualrole/SDK/CLI/MCP helper passed; fixture incorrectly equated legacy aggregateIncomplete with wireloss. Metadata proves wireComplete/FailedBlocked; no productbug established"
+    },
+    {
+      "path": "real-stack-round3-fixture-request-id",
+      "result": "Actualselected201Pass/journal/report passed before fixture expectedcallerUUIDecho. ServercorrectlymintsresponseUUID; no productbug established"
+    }
+  ],
+  "normalProtection": {
+    "at": "2026-12-26T08:22:11.249559+00:00",
+    "configurationCount": 7,
+    "configurationHashesUnchanged": true,
+    "artifactCount": 159,
+    "artifactHashesAndMtimesUnchanged": true,
+    "managedNormalProcessesObservedReady": true
+  },
+  "cleanup": {
+    "allOwnedApiPreviewCoordinatorAndPgStopped": true,
+    "remainingOwnedIdentityContainersVolumesNetworks": [
+      0,
+      0,
+      0
+    ],
+    "sourcePgdataStoppedRetained": true,
+    "normalDbIdentityDataNotSelectedOrMutatedByFixture": true
+  },
+  "limitations": [
+    "Same prerequisite-equipped macOSARM64host, notfreshOS/Windows/Linux qualification; Docker may reuse pinned cachedimage layers.",
+    "Npmcache use integrity-checked isolatedcache; no copied Rootnode_modules/privateRuntime/native outputs.",
+    "Bootstrap17controlled, 8steps per earlierminimalfixture, default96, UIcontrolled26+19, backend10 and final6 are distinct overlapping evidence groups, notone aggregate acceptance count.",
+    "Final finiteprofile is oneownedE1C1virtualstation/internalcounterpart; no externalCSMS/physicalhardware/certification/fullOCPP2.0.1 or newprotocol/device-action activation.",
+    "Publicsignup/recovery covered in separateactualregistrant; onboarding/protocol cases use admin-created disposableverifiedaccounts with actualPKCE/MFA.",
+    "Coordinator restart leaves ownedPG/IdP running per documentedworkflow; no DBcrash recovery/live restore/IdPdisasterrecovery claim.",
+    "Assistant/model worker explicitlydisabled, no paidLLM/externalGoogleGitHub/SMTP/cloud activation or qualification.",
+    "Sourceoriginals/generated normative validators/privateevidence are notpublished; onlymetadata/hashes/results proposed."
+  ]
+}

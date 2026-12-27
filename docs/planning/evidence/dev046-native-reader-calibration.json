@@ -1,0 +1,91 @@
+{
+  "format": "dev046-native-reader-calibration@1",
+  "title": "Native retained-reader mechanics calibration",
+  "description": "Actual native Perry execution of20 closed synthetic mechanics cases on the frozen four-workflow history source, matching the separately executed Node reference exactly. No retained-row or authority proof is supplied by synthetic scaffolding.",
+  "status": "Native20PassedRetainedPostgreSQLNotRun",
+  "normalActivated": false,
+  "productTransforms": 0,
+  "compiler": "perry0.5.1665",
+  "sourceGraph": "Frozen qualified fixed-historyV2 source; zero373-file transforms. New journal payload/frame leaves excluded.",
+  "node": {
+    "cases": 20,
+    "reportSha256": "ba763f3969d7ac518492a33e4c1640c2ec3f18314004f2f46cc3792a8b502b70",
+    "strictTypeScript": "Passed",
+    "closedRuntimeInputs": 18,
+    "external": [
+      "node:crypto"
+    ]
+  },
+  "compile": {
+    "reportSha256": "459a78f8c35b7a80fa606176e096aa702476f8df42d920c94bf0be3f879c0765",
+    "reviewSha256": "bfbe91d9a897e904be4e57f3d2fcdfd28bfefc5982fd93562221268e5465d553",
+    "inputCount": 479,
+    "inputsUnchanged": true,
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "seconds": 7.025,
+    "stderrBytes": 0,
+    "ownedBuildGroupGone": true,
+    "ownedNoargsGroupGone": true,
+    "flags": [
+      "--no-codegen",
+      "--module-alias",
+      "ws=./.local/runtime-compat/ws/wrapper.mjs"
+    ],
+    "exactNoargsZeroBodyDenial": true
+  },
+  "nativeBody": {
+    "reportSha256": "8e8433e44abb803740458748ef4a3e587896f9c3eb8104f840ea3307f8726b62",
+    "reviewSha256": "1624f9a0694ca17c48e2c6cb5110f361483c6fc0b6c9159aa0559d99a27fb0a3",
+    "binarySha256": "0df6f21e2ee4eb63fa417e6a9dd5bf916d62458d337d7095463601846cabff17",
+    "metadataSha256": "16e668341b619ffc5d922843595891e6a5cb15db3b4cfc024069167d22d70589",
+    "inputCount": 489,
+    "inputsUnchanged": true,
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "seconds": 0.685,
+    "bodySeconds": 0.088,
+    "stderrBytes": 0,
+    "ownedProcessGroupGone": true,
+    "cases": [
+      "OriginalSequenceDescriptorAndLexicalAck",
+      "HighestOriginalOrdinal1",
+      "HighestOriginalOrdinal2",
+      "HighestOriginalOrdinal3",
+      "PrewriteTimedOut",
+      "PrewriteUnconfirmed",
+      "SequenceGetterDeniedWithoutInvocation",
+      "InheritedSequenceDenied",
+      "DuplicateSequenceDenied",
+      "OldAckCannotCoverLaterRetry",
+      "OriginalSourceErrorDomain",
+      "PublicParserNullPrototypeOwnFields",
+      "PublicParserAccessorDeniedWithoutInvocation",
+      "PublicParserSymbolDenied",
+      "PublicParserHoleDenied",
+      "NoMetadataReport",
+      "Utf8AndCanonicalNullPrototype",
+      "OpaqueCollectorEmptyMechanicsNotSourceProof",
+      "CollectorAccessorClearsMechanics",
+      "PromiseSettlementAndErrorIdentity"
+    ],
+    "strictOrderedNodeEquality": true,
+    "watchdogSeconds": 30
+  },
+  "scope": "SyntheticMechanicsOnly",
+  "retainedSourceProof": false,
+  "postgres": false,
+  "sockets": false,
+  "productActions": 0,
+  "currentIAM": "NotRun",
+  "nativeRetainedReader": "NotRun",
+  "nativeActorOrFourControlSLO": "NotQualified",
+  "publicJournalIntegration": "NotMounted",
+  "finalCombinedFreshInstall": "NotRun",
+  "preservedPreparationFailures": [
+    "Wrong-review guard test expected a plain SystemExit string rather than exact actual RuntimeError terminal line; fixed only in successor test.",
+    "macOS temporary positive-path fixture used /var rather than canonical /private/var; fixed only in successor test, strict path guard unchanged."
+  ],
+  "retryOrPolyfillOrProductRelaxation": false,
+  "laterScopedNativeRetainedHistoryEvidence": "docs/planning/evidence/dev046-native-retained-history.json"
+}

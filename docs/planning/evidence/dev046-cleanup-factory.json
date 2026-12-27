@@ -1,0 +1,123 @@
+{
+  "format": "local-device201-cleanup-factory-rebased@1",
+  "classification": "ControlledFixture",
+  "status": "Portable candidate ready for central review; not activated",
+  "implementation": "Actual shared TransactionLifetime and retainedSourceScope + actual PgDeviceRepository.cleanupScoped/PgTransaction; no transaction implementation copy or lifecycle injection",
+  "qualification": {
+    "factoryControlled": {
+      "tests": 48,
+      "pass": 48,
+      "fail": 0,
+      "skipped": 0
+    },
+    "unaliasedDefaultCatalog": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    "wrapper": "2/2 PASS2.428s",
+    "controlledDurationMs": 1841.670834,
+    "defaultDurationMs": 94.617375,
+    "strictFixtureTypeScript": "Passed",
+    "sharedExtractionRegression": "34 checks /2 Python groups PASS0.361s",
+    "sharedStrictTypeScript": "Passed"
+  },
+  "authorityScope": "ControlledFixture wrapper delegates actual EstablishedAuthority membership/account SQL; controlled registry functions and SQL-client rows. No real OAuth/OIDC/current-IAM evidence.",
+  "ownedScope": "Explicit controlled owned-binding/snapshot port in factory cases. Separate private disposal-witness checkpoint39 used genuine owned Node sockets with VolatileFixture ports. Retained binding+factory integration not qualified.",
+  "schemaScope": "Actual immutable selected Device201Validation/Ocpp201Validation engine; original safe synthetic protocol inputs only; selected manifests rebound consistently in controlled source fixture.",
+  "importantCoverage": [
+    "Original Session and Disconnect/Reset owner independently current after waits",
+    "Actual pre-close disposal reason/effect/step/epoch/revision bound to exact original ticket object",
+    "Original supported Reset request/reply/core/private binding/plan plus independent command source",
+    "Scheduled Reset origin epoch1 on current wireEpoch2 without replacement owner",
+    "Terminal common30 and original normal-cap reuse after cancellation without extension",
+    "Original preallocated valid/invalid Heartbeat capture, global frame numbering and privacy, unknown traffic refusal",
+    "Private seed loss after actual validation -> rollback; source loss -> reasoned uncertainty only",
+    "Strong-source ledger for newcap/capture/Complete cannot be downgraded by false check",
+    "Final original identity/lease/deadline/owned synchronous tails; immutable hooks",
+    "Closed escaped facade, sticky final-write violation and pending-operation drain before rollback",
+    "One uncertain COMMIT attempt, no successful receipt, no retry",
+    "Actual unaliased compiled catalog default denies unreleased operation before DB"
+  ],
+  "notRun": [
+    "Native Perry build of extracted helper or cleanup factory",
+    "Real PostgreSQL cleanup factory",
+    "Real IAM/OIDC cleanup factory",
+    "Genuine retained owned-runtime/capture/effect/drain composition",
+    "Queue/worker/API/catalog activation",
+    "HTTP/client/browser qualification for device cleanup"
+  ],
+  "historical": {
+    "native9ExecutionBaseSha256": "c7f3cbf1b83e9eac407935cf07629e5e6bcdbbbb9dd2825643b6c8c7d1f8747e",
+    "native9NotRelabeledAsExtracted": true,
+    "controlled47BeforeActualSQLWrapper": "checkpoint-controlled47-before-auth-sql/manifest.json",
+    "round4RepeatedFenceHarness29of30": "checkpoint-round4-repeated-fence-fixture/manifest.json",
+    "initialHarnessFailures": "factory-round1.log;factory-round2.log;factory-round3.log",
+    "laterHarnessSynchronousAssertionFailure": "factory-round7.log",
+    "stricterFalseModeHarnessReadFailure": "factory-real-sql47-round1.log",
+    "originalControlled49": "checkpoint-node49/snapshot-manifest.json",
+    "originalControlled49Report": "report-final49.json"
+  },
+  "patches": {
+    "shared": {
+      "path": ".local/dev046-cleanup-factory/factory-overlay/shared-lifecycle-portable.patch",
+      "sha256": "f25da6fe67f055f919833a3934048f9e7ab4e00d5517f5d9dbf8d16cdfd8b91e"
+    },
+    "factory": {
+      "path": ".local/dev046-cleanup-factory/factory-overlay/cleanup-factory-portable49.patch",
+      "sha256": "9df4ed7fa11ad882773eddd55a42808635181f22419291a32b05a69a34dd829b"
+    }
+  },
+  "sourceInputs": {
+    "count": 100,
+    "inventorySha256": "93a5133248df8a9a07e3167fb09c4a040369f3350b53d66b071d4c9d7b85f4d8",
+    "canonicalComparisonSha256": "03de1093146846d325c7deea9ef9a61309b0af8ef3727c06efa8a56417c265f5",
+    "existingCanonicalDependencyCount": 48,
+    "allExistingCanonicalDependenciesMatch": true
+  },
+  "selectedPrivatePins": {
+    ".local/ocpp201-runtime/runtime/private-validations.js": "63cc59ecea85f4e4ee478a1da4fc3e7b192576e3bd3e5ecb520cef09c85c0138",
+    ".local/ocpp201-runtime/runtime/pinned_build.js": "9ec17b65e60cfe81386b2679d36c202509750298bdcd93812e466dc1395d9071",
+    ".local/ocpp201-runtime/artifacts/build-manifest.json": "89aeba6f63eff0d4935dbad806f912f6a7986b6c167ed1653360557106659571",
+    "docs/standards/ocpp201-device-action-selection.json": "f5741287efb9a833710740b9c6f28fea863b4599c964d97d6137f7605d78a978"
+  },
+  "limits": "Internal private fixed-SQL lifecycle guard, not an arbitrary untrusted SQL sandbox. No new application allocation/effect/replay right during cleanup. Missing/expired private cap never reconstructed. Public SQL parameters are frozen before scheduling. Real EstablishedAuthority fixed membership/account SQL uses a PRIVATE same-underlying-client lifecycle facade; it is not exposed as a caller SQL capability.",
+  "normalProtection": "No normal artifact/config/cache/data mutation, native compiler, database or service started by this candidate task; all writes isolated under .local/dev046-cleanup-factory. Earlier parent native9/normal checkpoints remain separate.",
+  "dependencyRebase": {
+    "exactlyThree": {
+      "apps/api/ocpp201_validation.ts": {
+        "beforeSha256": "06f752f97e5923dfd2bb4162f3718d08f0bd29b0443017f42534f68599ccd7ed",
+        "afterCanonicalSha256": "117804e9be30e471c140a7f98546935906cfe538a14dea46e71af53bf59d08b4"
+      },
+      "apps/api/device201/profile.ts": {
+        "beforeSha256": "53e1fdcdd0125f437ff2268b60899e6e99b119440528d629231e400956c0970b",
+        "afterCanonicalSha256": "843b2bd7d84cb2cc814152119298a5cf2312af2afd808d264aa88483908281c9"
+      },
+      "apps/api/device201/authority/postgres.ts": {
+        "beforeSha256": "1388be0d44059d673cca8cbfe1bfdbe6270b964cbf881d85933dcac95feec076",
+        "afterCanonicalSha256": "31fa210bb4f35b621f4ddae03e9e91a47df6c10596a768cefc8adb64b8b1a571"
+      }
+    },
+    "previousCheckpoint": "checkpoint-node49/snapshot-manifest.json",
+    "previousCheckpointSha256": "20d7f58fe479008c229e7bffa32c638e20ac2618b5c50d143afdaac2787632c6",
+    "factoryPatchBytesUnchanged": true,
+    "sharedExtractionPatchBytesUnchanged": true
+  },
+  "runtimeDependency": "Private disposal witness already promoted and merged centrally with ConnectionOwned facts/getters. NO historical runtime patch should be applied. Canonical binding is a valid interface superset; this factory consumes only original ticket/context/source/disposal/transport fields.",
+  "canonicalRuntimeAtReview": {
+    "path": "apps/api/device201/runtime.ts",
+    "sha256": "9ed552c29e9b693aea3c99a78673da34b8dfeac69a36323c9b94fc16220e8b61",
+    "nativeQualificationClaim": false
+  },
+  "canonicalPromotion": {
+    "sharedAndFactoryPromoted": true,
+    "rootCleanupWrapperSeconds": 2.998,
+    "rootExecutionRegressionWrapperSeconds": 0.677,
+    "controlledFactory48PlusDefault1": "Passed",
+    "sharedControlled33PlusDefault1": "Passed",
+    "fullProjectTypeScript": "Passed",
+    "normalApplicationActivated": false,
+    "actualPostgreSQLFactory": "Not run at this checkpoint"
+  }
+}

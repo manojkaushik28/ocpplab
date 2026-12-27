@@ -1,0 +1,25 @@
+{
+  "task": "DEV-045",
+  "selectedAt": "2026-12-26T00:26:05.299223+00:00",
+  "approver": "Product owner (user in this conversation)",
+  "decision": "A \u2014 Approve these five internal actions (recommended)",
+  "baselineId": "ocpp201-ed4-errata-2026-11-app15",
+  "baselineSelectionSha256": "e43d44cd564500c2725073318a499183ccd3dfea04d9a31358a3fb923b4f4d6d",
+  "actions": [
+    "BootNotification",
+    "Heartbeat",
+    "Authorize",
+    "StatusNotification",
+    "TransactionEvent"
+  ],
+  "scope": "Owned local virtual station and internal counterpart only",
+  "requiredEvidence": [
+    "Positive and rejected outcomes",
+    "Timeout and duplicate/wrong-version/schema faults",
+    "Reconnect and interrupted-transaction sequencing",
+    "Capture/redaction/source/cleanup/restart qualification"
+  ],
+  "runtimeEnabled": false,
+  "optionalProfilesApproved": false,
+  "externalPhysicalHostedAccessApproved": false
+}

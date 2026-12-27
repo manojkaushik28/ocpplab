@@ -1,0 +1,81 @@
+{
+  "format": "evlab-static-contrast-ui@1",
+  "recordedAt": "2026-12-26T12:16:05.340016+00:00",
+  "status": "Finite measurements and controlled presentation observations; whole DEV033/WCAG acceptance Partial",
+  "productionChanged": [
+    "apps/website/public/site.css"
+  ],
+  "newRegression": "tests/ui_contrast_test.py",
+  "sourcePins": {
+    "packages/ui/tokens.css": "0a9c21887926c0aacad4155bec4f966262d8a8ed646433fb0110fdedf09e5b4b",
+    "apps/website/public/site.css": "5f44f5bca72ef9ab2a7a7327b21cb4f16dec255b029adae3610fae1fc97f7ea1",
+    "apps/console/authorization_catalog.ts": "b13c0ebf42681d4ae741f3f599f37c6975109edd1a07b1fd6338aa76d027dc56",
+    "apps/console/station_investigation.ts": "de8cba8acb04c172b15c3faf3b72e28a8a78e56400a21c82025b58c07acabebf",
+    "tests/ui_contrast_test.py": "e10ca013211ec29ec012c2f65a4be890d1befe5f9050652ca3c155ea1b5e7d04"
+  },
+  "normalArtifactsUnchanged": true,
+  "protectedSevenConfigHashesUnchanged": true,
+  "normalSiteActivation": "Not performed by this agent; Root-owned candidate review/activation",
+  "measurement": {
+    "report": ".local/dev033-contrast/final-report.json",
+    "sha256": "6eb07114b80432ca5371eaf98a671ac89e4e73ba5442bbecd155aa4e9fd691f4",
+    "opaquePairRows": 98,
+    "alphaRows": 16,
+    "enabledOpaqueBelowThreshold": 0,
+    "staleSelectorsMeasured": 6,
+    "themes": 2,
+    "lightMutedOnSurface": {
+      "beforeGroupOpacity": 0.65,
+      "beforeRatio": 2.7606608566195345,
+      "afterRatio": 5.74183648145415
+    },
+    "darkMutedOnSurface": {
+      "beforeGroupOpacity": 0.65,
+      "beforeRatio": 3.857720974333473,
+      "afterRatio": 7.175214387091357
+    },
+    "limitations": "Exact source token/solid-surface calculations only, alpha assumptions explicit; no pixel sampling/full cascade/computed style conformance"
+  },
+  "regression": {
+    "methods": 4,
+    "before": "12 stale selector-theme subcases failed",
+    "after": "4 methods passed0.016s after final scoped action rule; prior0.014s after stale-opacity fix",
+    "method": "Portable source-derived calculation/finite CSS extraction; not browser layout engine"
+  },
+  "phases": [
+    {
+      "name": "Stale opacity correction",
+      "sourceCssSha256": "7af9a6cb7dc03cf1ded109edc49953c9d59516e780eef8051af40286385a316e",
+      "fixtureManifestSha256": "03c14b9584621ea9f4a30e907fb640f1d86d05c30bef682e77cf9dfaa6f8e766",
+      "observations": "Six finite groups in separately pinned final-report; actual production auth/investigation components, explicit controlled read-failure/recovery callbacks. Light/dark/390, natural status/table/Review navigation. Found near-character action wrapping; preserved historical observation."
+    },
+    {
+      "name": "Authorization action word-boundary correction",
+      "sourceCssSha256": "5f44f5bca72ef9ab2a7a7327b21cb4f16dec255b029adae3610fae1fc97f7ea1",
+      "fixtureManifestSha256": "c383e4c5be29bf35abb507efc43d4c9f375b7ebc130b676d1238bdfdaca87097",
+      "observations": [
+        {
+          "id": "ACTION-UI-01",
+          "status": "Observed",
+          "description": "Native Chrome Responsive390x672,100% preview scale: light/dark Review renders whole words Review / revision /1, row metadata retained and bounded, explicit stale status unchanged."
+        },
+        {
+          "id": "ACTION-UI-02",
+          "status": "Observed",
+          "description": "Natural Tab from actual query failure status reaches named scrollable table then Review; table outline visible. ArrowRight accepted on focused region. This shortsample fits so horizontal overflow-distance behavior not established."
+        }
+      ]
+    }
+  ],
+  "fixtureBoundary": "Loopback61532 only dedicated copied CSS/tokens + production authorization/investigation modules bundled into own staticfixture. All data/503/recovery are controlled in-memory callbacks, CSP connect-src none/form-action none. No API-backed or protocol proof.",
+  "remaining": [
+    "Full rendered contrast/cascade/transparent and nested surfaces/gradient/UA/forced-colour/focus-geometry/state-cue alternatives",
+    "Full assistive technology and whole WCAG/release acceptance",
+    "Browser all six stale wrappers; only authorization/investigation rendered here, all six measured by source regression",
+    "Actual horizontal overflow-distance branch on larger/longer table fixtures",
+    "No actual200%/reduced-motion matrix in this phase; do not recount prior unrelated evidence"
+  ],
+  "screenshots": "Native tool images observed, no filesystem screenshot export",
+  "cleanupReceiptSha256": "ba693b366de8f2cfc93841dae6528982cdf4308b153449d77b9db8b11e613b40",
+  "cleanup": "Own staticserver stopped, ownedIncognito closed, prefs restored; normal3/config7/sourcepins unchanged"
+}

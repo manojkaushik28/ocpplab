@@ -1,0 +1,312 @@
+{
+  "format": "dev046-queued-result-reader@1",
+  "title": "Independently prove a queued assessment never executed",
+  "description": "All four original terminal causes require retained admission/header/plan/ledger and absence of all 41 execution families. The read is serialized by original row, private payload and accounting ledger locks plus the mandatory legacy-assertion namespace guard.",
+  "status": "CanonicalInactiveControlled140AndPostgres39Passed",
+  "canonicalPromotion": true,
+  "normalActivated": false,
+  "patchSha256": "36dbee33d3fb723592ed1e0e8523357b974cad1acc239f924126aa16a867e245",
+  "canonicalTargets": {
+    "apps/api/device201/results/service.ts": "24b17c35dec228de2224208b95f7196f997c7f0242382431167d5bbad74dab9d",
+    "apps/api/device201/results/queued-original.ts": "b5cb7061b4ea4fa8e380d68781e35a5644a4d855c4c87209b3f2d4296b604eda",
+    "apps/api/device201/results/queued-namespace.ts": "522ff4e3938d27896a8a7f8b8baccef16b5629abc0068711532942cb815f199e",
+    "apps/api/device201/results/namespace.proposal.sql": "2ab68d69091202e2a607823482b134677eb9a2c940e90eabea4e11299cd3993e"
+  },
+  "requiredPrivateSchema": "local-device201-result-namespace@1; outside normal migrator",
+  "controlledCases": 140,
+  "productionStrictTypeScript": "Passed on reviewed isolated candidate",
+  "actualPostgresReportSha256": "f8a740a408c4beeff804029295a79bc20e9336d35d291c3f95272e69575c5564",
+  "actualPostgres": {
+    "format": "queued-result-pg-round@1",
+    "passed": true,
+    "stage": "Complete",
+    "normalActivated": false,
+    "scope": "Actual PostgreSQL/admission/maintenance/reader/parser/member-account-export SQL and lock waits; controlled catalog/opaque registry/cancel gate/plan creation/birth age/held reads/faults; no actor/current OIDC/native/API",
+    "migrations": 49,
+    "postgresqlVersion": "18.6 (Homebrew)",
+    "fsync": "on",
+    "synchronousCommit": "on",
+    "processGroup": {
+      "started": true,
+      "mainExited": true,
+      "gone": true,
+      "termSent": false,
+      "killSent": false
+    },
+    "observed": {
+      "format": "queued-result-pg@1",
+      "ok": true,
+      "cases": [
+        {
+          "name": "Default95ZeroDatabase",
+          "passed": true
+        },
+        {
+          "name": "GenuineMaintenanceCancelled",
+          "passed": true
+        },
+        {
+          "name": "GenuineMaintenanceTimedOut",
+          "passed": true
+        },
+        {
+          "name": "GenuineMaintenanceFailed",
+          "passed": true
+        },
+        {
+          "name": "GenuineMaintenanceInfrastructureError",
+          "passed": true
+        },
+        {
+          "name": "CreatorHistoricalDispatcherCurrent",
+          "passed": true
+        },
+        {
+          "name": "CurrentMembershipDenial",
+          "passed": true
+        },
+        {
+          "name": "CurrentAccountDenial",
+          "passed": true
+        },
+        {
+          "name": "CurrentExportDenial",
+          "passed": true
+        },
+        {
+          "name": "MissingSessionBody",
+          "passed": true
+        },
+        {
+          "name": "MissingSessionRequest",
+          "passed": true
+        },
+        {
+          "name": "MissingPlanBody",
+          "passed": true
+        },
+        {
+          "name": "MissingIdentitySeed",
+          "passed": true
+        },
+        {
+          "name": "ExistingExecutionFamily",
+          "passed": true
+        },
+        {
+          "name": "ForeignExistingAuthorizedEnvironment",
+          "passed": true
+        },
+        {
+          "name": "MalformedNeverStartedHeader",
+          "passed": true
+        },
+        {
+          "name": "ClaimedBeforeFirstExecutionIsNotQueuedAbsence",
+          "passed": true
+        },
+        {
+          "name": "ActualReleaseTriggerTimestampOrdering",
+          "passed": true
+        },
+        {
+          "name": "RunShareBlocksActualClaim",
+          "passed": true
+        },
+        {
+          "name": "RunShareBlocksActualMaintenance",
+          "passed": true
+        },
+        {
+          "name": "PurgeAfterProofBlocked_device201_authority_payloads",
+          "passed": true
+        },
+        {
+          "name": "PurgeAfterProofBlocked_device201_resource_request_payloads",
+          "passed": true
+        },
+        {
+          "name": "PurgeAfterProofBlocked_device201_comparison_plan_payloads",
+          "passed": true
+        },
+        {
+          "name": "CommittedPurgeBeforePrivateLock_device201_authority_payloads",
+          "passed": true
+        },
+        {
+          "name": "CommittedPurgeBeforePrivateLock_device201_resource_request_payloads",
+          "passed": true
+        },
+        {
+          "name": "CommittedPurgeBeforePrivateLock_device201_comparison_plan_payloads",
+          "passed": true
+        },
+        {
+          "name": "DisabledNamespaceGuardFailsClosed",
+          "passed": true
+        },
+        {
+          "name": "MissingNamespaceGuardFailsClosed",
+          "passed": true
+        },
+        {
+          "name": "LegacyAndBase201NamespacePositiveControls",
+          "passed": true
+        },
+        {
+          "name": "DeviceLegacyAllNullAndTypedChecksDenied",
+          "passed": true
+        },
+        {
+          "name": "LegacyCheckRelocationUpdateDenied",
+          "passed": true
+        },
+        {
+          "name": "MissingNewParentCheckDenied",
+          "passed": true
+        },
+        {
+          "name": "DamagedSnapshotStillAnchoredByDeviceMetadata",
+          "passed": true
+        },
+        {
+          "name": "ExistingFrameGuardCoversProperDeviceProfile",
+          "passed": true
+        },
+        {
+          "name": "LedgerImmutabilityPreservedWithoutDisabledOriginalGuards",
+          "passed": true
+        },
+        {
+          "name": "CommittedGenericInsertBeforeLedgerLockDenies",
+          "passed": true
+        },
+        {
+          "name": "ActualRuntimeUpdateWaitsForLedgerShare",
+          "passed": true
+        },
+        {
+          "name": "CommittedRuntimeUpdateBeforeLedgerLockSerializes",
+          "passed": true
+        },
+        {
+          "name": "PrivilegedConcurrentOrphanFailsClosed",
+          "passed": true
+        }
+      ],
+      "caseCount": 39,
+      "births": 21,
+      "locks": [
+        {
+          "kind": "Claim",
+          "observed": true
+        },
+        {
+          "kind": "Maintenance",
+          "observed": true
+        },
+        {
+          "kind": "PurgeAfter_device201_authority_payloads",
+          "observed": true
+        },
+        {
+          "kind": "PurgeAfter_device201_resource_request_payloads",
+          "observed": true
+        },
+        {
+          "kind": "PurgeAfter_device201_comparison_plan_payloads",
+          "observed": true
+        },
+        {
+          "kind": "PurgeBefore_device201_authority_payloads",
+          "observed": true
+        },
+        {
+          "kind": "PurgeBefore_device201_resource_request_payloads",
+          "observed": true
+        },
+        {
+          "kind": "PurgeBefore_device201_comparison_plan_payloads",
+          "observed": true
+        },
+        {
+          "kind": "GenericInsertBeforeLedger",
+          "observed": true
+        },
+        {
+          "kind": "RuntimeUpdateAfterLedger",
+          "observed": true
+        },
+        {
+          "kind": "ConcurrentOrphan",
+          "observed": true
+        }
+      ],
+      "timestamps": [
+        {
+          "finishBeforeRelease": true,
+          "releaseBeforeRead": true,
+          "millisecondProjectionMatched": true
+        }
+      ],
+      "actual": {
+        "originalAdmission": true,
+        "maintenance": true,
+        "resultReader": true,
+        "publicParser": true,
+        "memberAccountExportSQL": true,
+        "PostgreSQL": true
+      },
+      "controlled": {
+        "catalog": true,
+        "opaqueRegistry": true,
+        "currentCancelGate": true,
+        "planCreationSQL": true,
+        "originalBirthAgeSQL": true,
+        "heldReadAwait": true,
+        "malformedCommonEnvelope": true,
+        "privilegedGenericSourceFault": true
+      },
+      "normalActivated": false
+    },
+    "stderrBytes": 0,
+    "orderedCheckpointsMatch": true,
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "ownedPort": 64000,
+      "normalPortsExcluded": true,
+      "ownedOutput": ".local/qualification/dev046-volume-10e2ef54fcaf"
+    },
+    "seconds": 7.444,
+    "sourcePinsUnchanged": true,
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "bundleAndMetadataUnchanged": true,
+    "attestationSha256": "520001e80e0bb8c74507a05f8569aa5292907537913fe1844c76c0bd1dfded01",
+    "driverExtensionUnchanged": true,
+    "driverExtensionReviewSha256": "bee8af6c547b7f525affd18cf82ccfaf9751537813f762e626aa2b61c5043dff",
+    "notRun": [
+      "Real OIDC/current human registry",
+      "Actor/factory/socket/protocol",
+      "Native Perry/API/catalog activation",
+      "Claimed-before-first-execution result projection (intentionally unsupported)"
+    ]
+  },
+  "guarantee": "Serialized read cut through COMMIT, not a continuously current observation.",
+  "preservedEarlierCandidates": "Original99 and the unexecuted27-checkpoint graph lacked sufficient concurrency proof and remain historical; ledger/legacy-check gap corrected in a separate v2.",
+  "notRun": [
+    "Native Perry, real OIDC, mounted HTTP/client/UI",
+    "Claimed-before-first-execution recovery/result projection",
+    "Final source-only integrated fresh install"
+  ],
+  "canonicalVerification": {
+    "controlled140Seconds": 0.629,
+    "adapted45ServiceParserSeconds": 0.287,
+    "affectedPlan19Seconds": 0.267,
+    "globalTypeScript": "Passed",
+    "protected164Unchanged": true,
+    "testPatchSha256": "17f1980d20a30f1257c22e1a8aadeca5ad264b22f5c42dc718e4ecd808433bef",
+    "guardedImports": "Auth/actor/draft and required canonical reader/namespace body identity gates run before bundle execution."
+  }
+}

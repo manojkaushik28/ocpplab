@@ -1,0 +1,176 @@
+{
+  "format": "local-device201-cleanup-factory-postgres@1",
+  "status": "Passed",
+  "scope": "Actual PostgreSQL / canonical Node cleanup factory and shared lifecycle extraction / private PgTransaction / selected private validator; CONTROLLED registry, prospective operation catalog and owned-runtime snapshots. No genuine actor or wire transport.",
+  "aggregateGroups": 13,
+  "passedGroups": 13,
+  "durationSeconds": 12.562,
+  "nodeInvocations": 13,
+  "factoryTransactionAttempts": 22,
+  "factoryObservedCommits": 16,
+  "cases": [
+    {
+      "id": "positive",
+      "checks": [
+        "actual-cap-body-same-xid-and-fingerprint",
+        "actual-selected-frame-capture-privacy-and-same-xid",
+        "actual-source-current-complete"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.593
+    },
+    {
+      "id": "source-loss",
+      "checks": [
+        "actual-seed-purge-uncertainty-only"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.421
+    },
+    {
+      "id": "source-payload-loss",
+      "checks": [
+        "actual-admission-payload-purge-uncertainty-only"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.417
+    },
+    {
+      "id": "hook-denial",
+      "checks": [
+        "actual-transaction-final-hook-denial-rolls-back-both-cap-rows"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.359
+    },
+    {
+      "id": "hook-revoke",
+      "checks": [
+        "actual-transaction-final-hook-revoke-rolls-back-both-cap-rows"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.395
+    },
+    {
+      "id": "hook-lease",
+      "checks": [
+        "actual-transaction-final-hook-lease-rolls-back-both-cap-rows"
+      ],
+      "status": "Passed",
+      "durationSeconds": 2.019
+    },
+    {
+      "id": "unknown-traffic",
+      "checks": [
+        "actual-no-frame-for-unallocated-traffic"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.441
+    },
+    {
+      "id": "terminal",
+      "checks": [
+        "actual-cap-body-same-xid-and-fingerprint",
+        "actual-Terminal-common30-after-cancel-without-new-permission"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.261
+    },
+    {
+      "id": "reuse",
+      "checks": [
+        "actual-cap-body-same-xid-and-fingerprint",
+        "actual-cap-body-same-xid-and-fingerprint",
+        "actual-immutable-original-cap-reuse-after-cancel"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.439
+    },
+    {
+      "id": "missing-cap",
+      "checks": [
+        "actual-cap-body-same-xid-and-fingerprint",
+        "actual-private-cap-no-backfill-after-birth-transaction"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.413
+    },
+    {
+      "id": "commit-loss",
+      "checks": [
+        "actual-COMMIT-with-controlled-response-loss-remains-uncertain-no-retry"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.415
+    },
+    {
+      "id": "capture-lock",
+      "checks": [
+        "actual-SHARE-source-lock-blocks-concurrent-seed-purge-through-capture"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.674
+    },
+    {
+      "id": "viewer",
+      "checks": [
+        "actual-current-member-revision-role-denies-new-cap"
+      ],
+      "status": "Passed",
+      "durationSeconds": 0.126
+    }
+  ],
+  "commitUncertainty": {
+    "actualCommitObservedIndependently": true,
+    "receipt": "COMMIT_UNCONFIRMED",
+    "uncertain": true,
+    "attempts": 1,
+    "commits": 1,
+    "automaticRetry": false,
+    "successfulReceiptInvented": false,
+    "fault": "Explicit controlled loss of return after actual PostgreSQL COMMIT; not a network-drop claim"
+  },
+  "boundaries": {
+    "schemaMigrations": "001..049 in owned disposable DB only",
+    "proposalSchemas": [
+      "apps/api/device201/source/schema.proposal.sql",
+      "apps/api/device201/authority/schema.proposal.sql",
+      "apps/api/device201/effects/schema.proposal.sql"
+    ],
+    "originalSessionAuthority": "Inserted in SAME source-admission transaction; no backfill. Synthetic original principals/authority snapshots, actual PostgreSQL records.",
+    "sharedXid": "Actual cap metadata/body and captured frame metadata/body xmin equality verified",
+    "sourceLock": "Actual concurrent DELETE original seed denied55P03 by SHARE lock until capture ends",
+    "native": "Not run",
+    "realIAM": "Not run",
+    "genuineOwnedActorSocket": "Not run",
+    "workerAPIIntegration": "Not run"
+  },
+  "protection": {
+    "normalDatabaseExcluded": true,
+    "normalAPIStarted": false,
+    "identityStarted": false,
+    "nativeCompilerStarted": false,
+    "protectedFilesUnchanged": 164,
+    "sourcePinsUnchanged": 151,
+    "normalSiteManifest": "6ba86f93f8ce1d51c749f814e55b21dc2fb6aeb339638fc733e891111cd2b3c7",
+    "ownedPort": 62403,
+    "ownedClusterStopped": true,
+    "onlyOwnedPgdataRemoved": true
+  },
+  "pins": {
+    "reportSha256": "6d48629be9d4a8848c38302039211814861658d0ab8623bb894e8400f7d3b6e4",
+    "sourceInventorySha256": "382f7c9b37e4061e6a529b22876113a434b6c8aecef622b64ad27d785995ab60",
+    "sourceInventoryAfterSha256": "382f7c9b37e4061e6a529b22876113a434b6c8aecef622b64ad27d785995ab60",
+    "driverSha256": "df8f5cb5bfd7b2b4c1a007165f3e0b17a2644c105f6fee3e84cd2f3e5f9056bf",
+    "factorySha256": "62d4c5ebf41f21830781405feb2377f474007c7e6e1c352c6f22644ae07f5492",
+    "lifetimeSha256": "ee1faa2c65a7d18d7ad5c6ebf3806aa5f25f5f84ce9ea604c5f36d1ba223cce3",
+    "sourceScopeSha256": "2d56e97409da9753eb6f2345c217ee1fd144a9c6bb87cf3eccdfcf9d1c16b345"
+  },
+  "notRun": [
+    "Native Perry cleanup factory",
+    "Real IAM/OIDC",
+    "Genuine owned actor or sockets",
+    "Physical effects",
+    "Queue/worker/API integration"
+  ]
+}

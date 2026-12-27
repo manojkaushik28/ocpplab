@@ -1,0 +1,2 @@
+import {createRequire} from 'node:module';import path from 'node:path';import {writeFileSync} from 'node:fs';
+const [root,out]=process.argv.slice(2),require=createRequire(path.join(root,'package.json')),esbuild=require('esbuild');const r=await esbuild.build({entryPoints:[path.join(root,'tests/fixtures/device201_source_batch/pg_probe.ts')],bundle:true,platform:'node',format:'cjs',outfile:out,external:['pg'],metafile:true});writeFileSync(out+'.meta.json',JSON.stringify(r.metafile,null,2)+'\n');

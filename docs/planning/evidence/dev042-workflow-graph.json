@@ -1,0 +1,276 @@
+{
+  "task": "DEV-042",
+  "qualifiedAt": "2026-12-25T18:30:03.561083+00:00",
+  "host": {
+    "os": "Darwin",
+    "architecture": "arm64"
+  },
+  "sources": {
+    "scripts/qualify_workflow_graph.py": "2d60ebfe2b3f82acac3401b4cf5616a8e096fe8e2a988392948d2fa06f5a6779",
+    "packages/contracts/workflow.ts": "99a29e00d83b04c81c74421b88efe941039feca0c0d026ec1c4c1ad0ce4bd7a2",
+    "packages/contracts/suite_authoring.ts": "2377932563d3db9ad4fbf07941280a4397a5e6095c7f338178db2338c9c59514",
+    "packages/contracts/runs.ts": "054e01871aff31b6c2e77c04bbf2c863ab9eebf6308b754aa75bc1058c2302d8",
+    "packages/contracts/operation_schemas.ts": "b571174e456f322f67ddbd0293a9402820b7789e5c0789d664c7def1a132b80f",
+    "packages/contracts/catalog.ts": "8ec302a86bdcb502ed9f2ba502bbcf1ed24ac5639ea902d49dfa6c1c85fe4856",
+    "apps/api/run_store.ts": "043934e75ed416c55f32121d79a90a61da4f168ce09d4abbc33ad2479a36937e",
+    "apps/api/main.ts": "eae68f5ee5254a868dc8e2bbe67a787f184085a8d4b2578bfd85bdfe6b1c4522",
+    "apps/api/suite_policy.ts": "ae12dbea3785c4eb61665ac8cb9c3b363f0c61b14a94587b04f5eb59eef1b099",
+    "apps/console/suite_builder.ts": "7cdb759daf090bd755abe861a84f02c07b454a87a2c769498b46de938482f9d5",
+    "apps/console/workflow_draft.ts": "36bbf633048c8b22bb1edf429ac6bcd0cb3bc61672b4e953ee451cf92237db12",
+    "apps/console/runs.ts": "c16b5f0e5fd01db865e509b9c1bc65144288f01f941a93c1a1ce69cdb2e19cbd",
+    "apps/console/client.ts": "3727cbc53e59ca317a400371ace78933fb6407dac12a46acae1f3897cb14832a",
+    "scripts/build.py": "627518b2032c574880f224a36e6e77e88e4926abd2f331d48d0dd79bdfc2a3c7",
+    "scripts/developer_reference.py": "91f95fdffa6d5ad245152a2a81de283a3598625c5607bd8b85601cf2c805141c",
+    "scripts/generate_clients.py": "90b472b82d387c9d3a1a17c9c882e243d7f5665091effe2323f9f34f9b9efa26",
+    "scripts/website_content.py": "5041347134e45cbe14304e04ebf34055f5ff4b6604d0ad5a29555eaf6426e893",
+    "apps/website/public/site.css": "ff3d37260b013b682bc892a0875bdc19123e31caefc28f13e6b5bfe74866ab2b",
+    "tests/workflow_authoring_test.py": "9734fe8745e3916ea87021b9f11ec6c88b0bc198bcbdcd98221d2718c5c7818c",
+    "tests/test_workflow_contract.py": "d44be0be2d4abc1c23716c71cfc2b8dca4a9b88f395290d5bac6413034e76017",
+    "tests/website_examples_test.py": "e9a3b5eee100050d097c13057d9664770b1dc085e6760c37914c9278078a1dfc",
+    "tests/control_contracts_test.py": "be3dce043b3dc5672e24d696f020f568617e9b230d248e401462e34bf9747eee"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "e1763a1225ddf21bc33e9204bdaa10583f0c67b69a852bbaeaeb163f85696f77"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "7ecf120f95fa01d4e43d971337ed7cebad36fe2534d448b59be462bcfa0853b4"
+    }
+  },
+  "siteManifestSha256": "c180255b0b3aa8a508450915e682e73b52e292042310da5da05110d5ccca35c8",
+  "catalogRevision": "local-v1.18",
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "node_modules/.bin/tsc",
+        "--noEmit"
+      ],
+      "tests": null,
+      "log": ".local/dev042/qualification-types.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "unit",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 79,
+      "log": ".local/dev042/qualification-unit.log",
+      "logSha256": "e4f96f5c4b599ccff7a8f6eb103a73f8a9338399d9bebf68d8fbc64173371f89",
+      "exitCode": 0
+    },
+    {
+      "name": "graph",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/workflow_authoring_test.py"
+      ],
+      "tests": 10,
+      "log": ".local/dev042/qualification-graph.log",
+      "logSha256": "9bdf95363b52deb180bb5080bed32d8e014dcf2eb18619e128e6607619282bd3",
+      "exitCode": 0
+    },
+    {
+      "name": "typed-authoring",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/suite_authoring_test.py"
+      ],
+      "tests": 21,
+      "log": ".local/dev042/qualification-typed-authoring.log",
+      "logSha256": "665687e2629ae2235370951f1483dd05551e42cb4067c3fd88f29f91dcb4cf63",
+      "exitCode": 0
+    },
+    {
+      "name": "reference",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/reference_fixtures_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev042/qualification-reference.log",
+      "logSha256": "865d0654e77bf9472fe4c062a3d7b1ea159ad9c540b509671b90c4f7795e76a8",
+      "exitCode": 0
+    },
+    {
+      "name": "native-api",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "native_api_test.py"
+      ],
+      "tests": 30,
+      "log": ".local/dev042/qualification-native-api.log",
+      "logSha256": "e59afd6c985189027155e6acb107136f7e5ad50f467763ea190d23cdcc26b09a",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/catalog_discovery_test.py"
+      ],
+      "tests": 3,
+      "log": ".local/dev042/qualification-catalog.log",
+      "logSha256": "b8153cba2ae65ae82b34a4fbce08d244a89135db7baeca5118da86187ea7971a",
+      "exitCode": 0
+    },
+    {
+      "name": "control",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/control_contracts_test.py"
+      ],
+      "tests": 5,
+      "log": ".local/dev042/qualification-control.log",
+      "logSha256": "988cb36cd8d6f9d72d1df868347e7a0d9fc2adf1f98728f53145f4b0ee516dfa",
+      "exitCode": 0
+    },
+    {
+      "name": "cli",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/cli_contract_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev042/qualification-cli.log",
+      "logSha256": "d5db6e85eff2e7d16310c4f9363343921536df206c4aabaf19fe6ca27b9a2523",
+      "exitCode": 0
+    },
+    {
+      "name": "published-examples",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/website_examples_test.py"
+      ],
+      "tests": 1,
+      "log": ".local/dev042/qualification-published-examples.log",
+      "logSha256": "f701fc971f1fc71fdaffcd83f495873e4485021169c033333b94282ce455d8f3",
+      "exitCode": 0
+    },
+    {
+      "name": "client-generation",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/generate_clients.py",
+        "--check"
+      ],
+      "tests": null,
+      "log": ".local/dev042/qualification-client-generation.log",
+      "logSha256": "602420c7c041f8819c648fbcd5c7b0161fc652031864fed0a620ed0014963141",
+      "exitCode": 0
+    },
+    {
+      "name": "publication",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/check.py",
+        "--http"
+      ],
+      "tests": null,
+      "log": ".local/dev042/qualification-publication.log",
+      "logSha256": "a1225ed8a80e8ccaa0912beebaa733d6a209c28e8906199714cf2d71995ce15f",
+      "exitCode": 0
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "exec",
+        "--ignore-scripts",
+        "--yes",
+        "--package=npm@10.8.2",
+        "--",
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "log": ".local/dev042/qualification-docs.log",
+      "logSha256": "d4b11529aedab0e3a5fbaae0370216af43e73d28940ba7a52f078a7a61ecd40c",
+      "exitCode": 0
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev042/qualification-viewer.log",
+      "logSha256": "2fbcabac52aa30c70f0f7faaa41e242fe6b9a83a196841b151e6b42c7824fa8e",
+      "exitCode": 0
+    }
+  ],
+  "totalTests": 184,
+  "coverage": [
+    "Native finite graph normalization rejects malformed, disconnected, branching, cyclic, duplicate, mismatched type/order and unknown graphs before side effects. Reordered node/edge/tag inputs preserve exact idempotent identity.",
+    "Graph and plain typed files execute equal sealed definitions/check semantics; graph provenance survives immutable snapshots and authorized JSON reports.",
+    "Two actual simultaneous editor writes produce exactly one revision and one stale-parent conflict. Replaying the original key after later saves resolves its saved revision without a new audit.",
+    "Shared edit logic preserves stable node IDs and original assertion-action references, blocks source removal/future references, retains custom endpoints and roundtrips three original templates. JSON diagnostics locate syntax on engines without reported offsets.",
+    "Existing legacy typed inputs/cases, current native CLI validation, advertised revisions, scope/role and evidence/reference behavior retain their tested contracts."
+  ],
+  "limitations": [
+    "Focused rendered tab-autosave/invalid/recovery/template/keyboard/mobile/theme observations are recorded separately. Full AT/contrast/actual zoom/motion/every-role/state/release acceptance remains open.",
+    "Autosave is bounded account/environment-scoped session storage; cross-device/server synchronized collaborative drafts are not offered.",
+    "Graph execution is one bounded sequential path, with no branching, joins, loops or additional protocol actions.",
+    "Clean package install, every-operation/client, additional OS/installers, original catalog/reviewer acceptance and full SCN-36/AC-36 remain unqualified.",
+    "No external provider/model/destination activation, hosted deployment, registry publication or owner credential access occurred."
+  ]
+}

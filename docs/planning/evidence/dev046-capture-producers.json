@@ -1,0 +1,122 @@
+{
+  "format": "evlab-device201-capture-producer-tests@1",
+  "recordedAt": "2026-12-26T14:23:56.367542+00:00",
+  "status": "Ignored test-only update qualified against exact frozen Root source patch; no canonical edits or actual retained factory qualification",
+  "patch": "capture-tests-portable.patch",
+  "patchSha256": "5760094b06991326eb4d4fd0c0477a8cd8551dd191308a03fb88d13392e96edd",
+  "testPins": {
+    "tests/fixtures/device201_source_birth/fixture.ts": "3661d0f13ac835f6293129a0e57ca2137e3638eedd51f4fad2a9d6df2ecd0497",
+    "tests/fixtures/device201_source_birth/tests.ts": "76ebc7df0b0e94be47b92ef43f48029ef3932af9ced53ce253d5e87668af36a2",
+    "tests/fixtures/device201_producer_sql/tests.ts": "572e1f94dfc373a42b71b493ebb1a297bcc6ed59cff1b39d5811ba31d798ab6c",
+    "tests/fixtures/device201_runtime_birth/tests.ts": "765bb93a383ac693394ffd304aa5b1b02b1dfad4d6486c7184099568989300c3",
+    "tests/device201_source_birth_test.py": "097f8e675982a71bcfc6f337d5f781d358fa4131de82a7e12991e17ab679527f",
+    "tests/device201_producer_sql_test.py": "633f60b3dce80f2947a42c0668c86a2b32585238893d3a49619328c3337691e1"
+  },
+  "qualifiedRootSourcePins": {
+    "apps/api/device201/source/birth.ts": "241664d29599b0f7304f0131b447d7ea83652724affba7cae2edad2ca90df162",
+    "apps/api/device201/source/store.ts": "0a87fdbf28deea9dc21b5211a77bfcf9e0a13d9b9606961e76b4f8eacbbbbe68",
+    "apps/api/device201/source/producer.ts": "38b805238152bc321a3338f914e05f9f714602da7f90b8c6e46da519aebd63c9"
+  },
+  "checks": {
+    "strictTypeScript": {
+      "passed": true,
+      "log": "typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "SourceBirthActualStoreSelectedValidator": {
+      "tests": 47,
+      "pass": 47,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 1303.944,
+      "log": "source-tests.log",
+      "sha256": "876a234aed277fe9a77cc7e9cbd47b7776cde304bf42ba4c89c7fde088c0b186",
+      "preservedPriorGroups": 33,
+      "additionalCaptureGroups": 14,
+      "originalTestPrefixByteUnchanged": true,
+      "classification": "Actual SourceStore/identity projection/selected schema verdict; controlled repository/client/producer/current-owner sets, not PG/IAM"
+    },
+    "ProducerSqlControlled": {
+      "tests": 70,
+      "pass": 70,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 220.640542,
+      "log": "producer-tests.log",
+      "sha256": "59da76f086c2ede668197e83824eb45e0e5adced845b13b07c5cb24315464645",
+      "preservedPriorGroups": 52,
+      "additionalFrameGroups": 18,
+      "originalTestPrefixByteUnchanged": true,
+      "classification": "Controlled SQL/authority/runtime-birth and stored-frame metadata doubles; no schema verdict fabricated; validation exercised separately by SourceBirth"
+    },
+    "RuntimeBirthOwnedLoopback": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 11812.463792,
+      "log": "runtime-tests.log",
+      "sha256": "4ce90f66176f44231717912658f1dac02c3e00d4e4f55d659ee23dab387bb2e0",
+      "groups": 8,
+      "classification": "Actual Node owned WebSockets and selected validation, volatile source/authority/effect ports; controlled requireFrame now checks actual original frame/source and known original wire fingerprint/action/epoch",
+      "changedGroupAssertions": "Original eight labels retained; ImmediateReset group also asserts real frame checker was exercised"
+    },
+    "portablePythonRunners": {
+      "sourceBirth": {
+        "methods": 1,
+        "groups": 47,
+        "passed": true,
+        "elapsedSeconds": 1.851,
+        "logSha256": "4ff077be6354bf8a101f77033d0b0b2f9c66a7c7ebb425e12fb16a0b53284304"
+      },
+      "producerSql": {
+        "methods": 1,
+        "groups": 70,
+        "passed": true,
+        "elapsedSeconds": 0.303,
+        "logSha256": "feb4ec876ee21f503c01e36e8dad311f7645d1dbc1ac9f205583f71b8e595711"
+      }
+    }
+  },
+  "coverage": [
+    "Constructor denies missing mandatory requireFrame",
+    "Actual selected Authorize and replayed Meter request captures remain Supported for current original owners",
+    "Authorize/Meter producer and Reconnect coordinator each revoked during awaited capture/read checks prevent positive append/read; Session-only checks do not substitute",
+    "Purged original wire producer denies capture/frame; no backfill or new allocation",
+    "TransactionAttempt planning requires original Core producer, including owner recheck across wait",
+    "Actual original frame/source row, safe rpcAlias/action/epoch/context/profile/baseline/receipt/private mapping/binding source required",
+    "Read-only frame checks append all current owner tails, including original producer after final wait",
+    "Runtime controlled requireFrame validates tx.get original DeviceFrame, original WireIdentity payload/fingerprint/action/epoch/rpcAlias, and exercised by actual Reset flow"
+  ],
+  "notRun": [
+    "Actual PostgreSQL/established IAM/retained owned actor factory capture transaction integration",
+    "Native Perry compiler or socket validation of retained adapter",
+    "Device API/catalog/client activation, actor restart or whole release acceptance"
+  ],
+  "protection": {
+    "normal": {
+      "dist/site-manifest.json": "6ba86f93f8ce1d51c749f814e55b21dc2fb6aeb339638fc733e891111cd2b3c7",
+      ".local/native/control-api": "8b6c4d96c7b123956f21c45a04232a587c6787a25a44454bc3d2213fcffedbc0",
+      ".local/native/lab": "251bad15440d54bd73c50e157f45ccbbe277da8b2d696f1f12a0a1b047824f15"
+    },
+    "protected": {
+      ".local/identity/app.json": "36a607eee81c819cddf1fa189f23e60576b14a65a16714729bdcb824505c313e",
+      ".local/identity/providers.json": "550f0a9990f3a3fb7e43e9680e9ef30fa4a7a31763c720fc58ebaaae64277c40",
+      ".local/identity/secrets.json": "4a57b9344c95f42a5eea798df4e1ac521061f3aeed4ed7618ef8e83e501d6e91",
+      ".local/identity/smtp.json": "922427346123764b13fa5f9b983c0c85a5787355a710a30db877ca6659c977be",
+      ".local/assistant/config.json": "346aeadf5effd2ef6c6e5de6265b56c0916c3c7e8df0271f3a9feb9edd5c1661",
+      ".local/assistant/native-qualification.json": "bfc61e1bc136ce764609cdcb0aeb03bc1b2ab3b3d7fc06ed49705a0c42effdb3",
+      ".local/identity/compose.env": "2495a73dcebba9f9b05584a7604fdb06d41663966bcca75af3a6cb0a18768ee2"
+    }
+  },
+  "normalThreeAndProtectedSevenUnchanged": true,
+  "inactiveSqlProposalUnchangedSha256": "c4dd2edf2db5d66eb72d097c1e6c51da9a15fe7c3a9f987afef6093667e6389b",
+  "cleanup": {
+    "servicesCreated": false,
+    "nativeCompile": false,
+    "sqlDdl": false,
+    "canonicalEdits": false,
+    "temporaryRunnerBundles": "Removed automatically",
+    "processes": "All Node/Python test processes exited; owned runtime WebSockets closed in fixture finally"
+  }
+}

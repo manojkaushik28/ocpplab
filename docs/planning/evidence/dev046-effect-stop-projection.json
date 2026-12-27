@@ -1,0 +1,39 @@
+{
+  "format": "device201-effect-stop-projection-evidence@1",
+  "title": "Effect-stop observation projection qualification",
+  "description": "Closed observation shape and actual variable-model behavior are qualified separately from the pending six actual actor effect-stop purposes.",
+  "status": "PureProjection32Passed;ActualEffectStopNotRun",
+  "normalActivated": false,
+  "sourceReviewSha256": "69b7c4992e3ee98669db1e94baa07760dc814f6a5a9747f4c89d3571074953e0",
+  "report": ".local/dev046-original-action-effect-stop-pure-v3/pure-38f8a493335e/report.json",
+  "reportSha256": "4afc64695320682cb4de3fc8c43fd9d846b3f464a58c3cae9a7e696626f767f4",
+  "controlledCases": 32,
+  "classification": "ProjectionMechanics;ActualVariableModelWithVolatileFixtureJournal;ForeignCapUsesActualOwnershipWeakMap;NoFactoryActorSQLSocketProof",
+  "strictBuildNoargsControls": "Passed",
+  "tripwireChannels": 7,
+  "allAttempts": 0,
+  "inputPinsUnchanged": 7360,
+  "protectedUnchanged": 164,
+  "ownedGroupsGone": 4,
+  "priorFailures": [
+    {
+      "report": ".local/dev046-original-action-effect-stop-pure-v2/pure-882cb273d5da/report.json",
+      "code": "EXACT_ACTUAL_SOURCE_CLASS_IMPORT_REQUIRED",
+      "stage": "ClosedProjectionBuild",
+      "controls": "NotRun"
+    },
+    {
+      "receipt": ".local/dev046-original-action-effect-stop-v3-floor-failure/receipt.json",
+      "code": "ONE_GIB_DISK_FLOOR_REQUIRED",
+      "childrenStarted": 0
+    }
+  ],
+  "successorDelta": "Two direct actual class value imports and fixed own prototype checks within existing shape purpose; no constructors, purpose expansion or product changes.",
+  "notRun": [
+    "Six original-actor effect-stop purposes",
+    "Actual SQL/socket effect-stop observations",
+    "Native/current-IAM combined controls",
+    "Canonical action-candidate promotion",
+    "Normal activation"
+  ]
+}

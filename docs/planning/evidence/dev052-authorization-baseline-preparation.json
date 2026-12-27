@@ -1,0 +1,174 @@
+{
+  "task": "DEV-052",
+  "preparedAt": "2026-12-25T21:55:01.409578+00:00",
+  "kind": "Approved baseline review for a bounded local synthetic authorization implementation; not full normative qualification",
+  "baselineId": "ocpp16-ed2-errata-2025-04",
+  "sources": [
+    {
+      "artifact": "ocpp-1.6 edition 2.pdf",
+      "sha256": "2dff43381502ca107b788d6aaeacc8ba329ff97a0e6dbc85401cec7d8ad7bd45",
+      "baselineInventoryMatch": true
+    },
+    {
+      "artifact": "schemas/json/AuthorizeResponse.json",
+      "sha256": "62776ce32379a5915e81e13dafbd604600b19c08cbb4858db777c5c9c7439315",
+      "baselineInventoryMatch": true
+    },
+    {
+      "artifact": "schemas/json/StartTransactionResponse.json",
+      "sha256": "5ed5c91a7fe1a5687ec7c5352b15a73a503a35a73c591964f69a061ae7b28fe0",
+      "baselineInventoryMatch": true
+    },
+    {
+      "artifact": "schemas/json/StopTransactionResponse.json",
+      "sha256": "574cfd9b5cca07f7c19c80fc553eca291a2c39bf3ad8cdddbd11f50b366d3896",
+      "baselineInventoryMatch": true
+    },
+    {
+      "artifact": "ocpp-1.6-errata-sheet.pdf",
+      "sha256": "8fec6da49e35866eb3914c582507e9b6a0e3fdd86e52895353dbbb8bc1b45012",
+      "baselineInventoryMatch": true
+    },
+    {
+      "artifact": "ocpp-j-1.6-errata-sheet.pdf",
+      "sha256": "da082ddab84718af03bad4c44366b894d9d47e2d232086692b1d925ad1bae69b",
+      "baselineInventoryMatch": true
+    }
+  ],
+  "schemaObservations": [
+    {
+      "action": "AuthorizeResponse",
+      "statuses": [
+        "Accepted",
+        "Blocked",
+        "Expired",
+        "Invalid",
+        "ConcurrentTx"
+      ],
+      "responseRequired": [
+        "idTagInfo"
+      ],
+      "idTagInfoRequired": [
+        "status"
+      ],
+      "expiryOptional": true,
+      "expiryFormat": "date-time",
+      "parentOptional": true
+    },
+    {
+      "action": "StartTransactionResponse",
+      "statuses": [
+        "Accepted",
+        "Blocked",
+        "Expired",
+        "Invalid",
+        "ConcurrentTx"
+      ],
+      "responseRequired": [
+        "idTagInfo",
+        "transactionId"
+      ],
+      "idTagInfoRequired": [
+        "status"
+      ],
+      "expiryOptional": true,
+      "expiryFormat": "date-time",
+      "parentOptional": true
+    },
+    {
+      "action": "StopTransactionResponse",
+      "statuses": [
+        "Accepted",
+        "Blocked",
+        "Expired",
+        "Invalid",
+        "ConcurrentTx"
+      ],
+      "responseRequired": [],
+      "idTagInfoRequired": [
+        "status"
+      ],
+      "expiryOptional": true,
+      "expiryFormat": "date-time",
+      "parentOptional": true
+    }
+  ],
+  "visuallyReadCorePages": [
+    {
+      "pdfPage": 18,
+      "printedPage": 13,
+      "clauses": [
+        "3.5.1",
+        "3.5.2"
+      ]
+    },
+    {
+      "pdfPage": 37,
+      "printedPage": 32,
+      "clauses": [
+        "4.1"
+      ]
+    },
+    {
+      "pdfPage": 80,
+      "printedPage": 75,
+      "clauses": [
+        "7.2"
+      ]
+    },
+    {
+      "pdfPage": 90,
+      "printedPage": 85,
+      "clauses": [
+        "7.27",
+        "7.28"
+      ]
+    }
+  ],
+  "engineeringFindings": [
+    "A schema enum admitting ConcurrentTx does not establish its use in every action: core 7.2 relates it to StartTransaction. A future adapter needs action-specific semantic tests.",
+    "Authorization cache and local authorization list are distinct mechanisms. A project catalog revision cannot be described as installed physical local-list/cache state.",
+    "Optional expiry metadata and genuinely expired authorization are distinct conditions. Core Start/Stop behavior and applicable approved errata were reconciled for derived synthetic expiry, actual concurrent-start rejection and isolated observed test-cache resets; no offline charging/cache-hit claim.",
+    "IdTagInfo occurrence differs by response: it is required for Authorize/StartTransaction but optional for StopTransaction. Do not demand it from every successful stop.",
+    "Original token type semantics include case-insensitive bounded identity handling; safe project aliases and collision rules need an explicit product contract before persistence."
+  ],
+  "remaining": [
+    "Full normative conformance, every cache/local-list policy, unsupported actions/profiles and physical-device behavior are outside this bounded local checkpoint.",
+    "ProxyTest/RoamingTest catalog adapters, additional approved protocol baselines and complete task/release acceptance remain pending. No raw standards redistribution is approved by this review."
+  ],
+  "additionalReviewedCoreClauses": [
+    "4.8",
+    "4.10",
+    "5.4"
+  ],
+  "additionalReviewedCorePdfPages": [
+    42,
+    48,
+    51
+  ],
+  "reviewedCoreErrataPdfPages": [
+    4,
+    10,
+    11,
+    13,
+    28,
+    29,
+    30,
+    43
+  ],
+  "reviewedJsonErrataPdfPages": [
+    4,
+    5
+  ],
+  "visuallyReadCoreErrataPdfPages": [
+    11,
+    13,
+    29
+  ],
+  "errataFindings": [
+    "Authorization cache and local list remain distinct; reset-cache fixture does not claim physical ClearCache or persistent installed local list.",
+    "StartTransaction revalidates selected identity; rejection does not invent delivered energy and ConcurrentTx preserves the original active owned transaction.",
+    "Identifiers are bounded and case insensitive; alias uniqueness is normalized, opaque generated wire identifiers remain private.",
+    "Optional StopTransaction idTagInfo does not become a mandatory field for legacy stop responses."
+  ]
+}

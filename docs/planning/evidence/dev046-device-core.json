@@ -1,0 +1,89 @@
+{
+  "task": "DEV-046",
+  "title": "Approved local device-action actor and model core",
+  "description": "Original independent station/model/reference implementation for Reset, ChangeAvailability, GetVariables and SetVariables; controlled concurrency, source and deadline checks.",
+  "recordedAt": "2026-12-26T09:52:21.866467+00:00",
+  "status": "Partial component only; no released device-command API or runtime activation",
+  "profile": "local-ocpp201-device-controls@1",
+  "approvedActions": [
+    "Reset",
+    "ChangeAvailability",
+    "GetVariables",
+    "SetVariables"
+  ],
+  "ownerReceipt": "docs/standards/ocpp201-device-action-selection.json",
+  "ownerReceiptSha256": "f5741287efb9a833710740b9c6f28fea863b4599c964d97d6137f7605d78a978",
+  "controlledNodeCases": 67,
+  "failed": 0,
+  "trackedPythonDriverMethods": 1,
+  "trackedDriverDurationSeconds": 10.278,
+  "initialReview": {
+    "cases": 48,
+    "passed": 45,
+    "failed": 3,
+    "subsequentCorrectedCasesPassed": 48,
+    "privateReportSha256": "fb10fe1767c0b2f71ee185a5d9ca3a2ea73a47f36b29ff3b8792ff849b9677e3"
+  },
+  "sourceSha256": {
+    "apps/api/device201/reference.ts": "8fc2661cfdcb915a0001d7ad1bebc898c37880c77a726db57de76e854be5502f",
+    "apps/api/device201/station.ts": "6b5c0443f376e3fc69c16523e31fbf4e76f46b42ecc7c797ca21074b0edca0c0",
+    "apps/api/device201/model.ts": "d800a7144bd32ae8b6d2b6caae6ad3eb7286f8200fc8e038eff7c21eb47993d5",
+    "apps/api/device201/types.ts": "95514eb591be5fbd6add552aa9845c87943477d854829653f5f7ef59393833ca",
+    "apps/api/device201/transactions.ts": "f131aa24d83e30d881169d91382a4142226806dc62e4a43cef22a94a3c0371f9",
+    "tests/fixtures/device201/tests.ts": "b3afe36f49330e55c6f02c2a1e20712006174c307e29902e30f799f1a8cd1927",
+    "tests/fixtures/device201/fixture.ts": "f9977561f58fb6e89e32f7a90c5c090ccdeb4dde170bbc506037d10a2d51ca34",
+    "tests/ocpp201_device_core_test.py": "0ae239dc6b1995af5fc10feae923d8e5961b9eda6d4bba3f5db4112a008b13fd"
+  },
+  "limitations": [
+    "Controlled Node ports only: no official schema boundary, native socket, durable PostgreSQL, API, SDK/CLI/MCP or browser device-command acceptance follows.",
+    "No existing profile, old operation grant, active private validator or normal runtime capability was expanded.",
+    "Historical44/48/50/66 controlled checkpoints overlap the current67 cases; they are not cumulative totals.",
+    "Transaction start/meter readiness and reboot/status ports are explicit controlled preconditions, not independent proof of full five-action semantics.",
+    "Physical/external targets, other device actions and public normative redistribution remain separate."
+  ],
+  "writtenUncertaintyReview": {
+    "recordedAt": "2026-12-26T08:37:18.972530+00:00",
+    "beforeCases": 50,
+    "beforeFailed": 3,
+    "correctedPassed": 50,
+    "durationMs": 98.313709,
+    "changes": [
+      "Distinguish trusted transport uncertain-send report from independently verified/captured write",
+      "Mark verified physical write before awaiting ControlWritten persistence",
+      "Invalid write receipt or post-write recording failure is Unconfirmed, never NotSent"
+    ],
+    "privateBeforeLogSha256": "57ebdbc4c722a71f14562848f21680cc64afbed901d42dafc270f5808715a186",
+    "privateAfterLogSha256": "687bbd171e114da255a834f8693d136748c3698d86385b5092422b9208344673"
+  },
+  "historicalWrittenUncertaintyCases": 50,
+  "authorityBindingReview": {
+    "report": ".local/dev046-core-authority/report.json",
+    "scope": "Required immutable original core/epoch at every authority stage; metadata copied/frozen before awaits; first journal failure blocks later commands without alias reuse.",
+    "controlledPassed": 66,
+    "realWireCheckpoint": "docs/planning/evidence/dev046-wire-core.json",
+    "realGrantsRetainedSourceApi": "NotRun"
+  },
+  "lateWriteReview": {
+    "status": "Controlled late callback regression corrected; native transport qualification separate",
+    "before": {
+      "cases": 67,
+      "passed": 66,
+      "failed": 1
+    },
+    "after": {
+      "cases": 67,
+      "passed": 67,
+      "durationMs": 82.554791
+    },
+    "change": "Removed intermediate private outcome mutation after awaited ControlWritten; immutable returned timeout result remains unchanged when an already-started callback later records genuine source.",
+    "sourceSha256": {
+      "apps/api/device201/reference.ts": "8fc2661cfdcb915a0001d7ad1bebc898c37880c77a726db57de76e854be5502f",
+      "tests/fixtures/device201/tests.ts": "b3afe36f49330e55c6f02c2a1e20712006174c307e29902e30f799f1a8cd1927",
+      "tests/ocpp201_device_core_test.py": "0ae239dc6b1995af5fc10feae923d8e5961b9eda6d4bba3f5db4112a008b13fd"
+    },
+    "evidenceSha256": {
+      ".local/dev046-late-write-review/before.log": "9d8a50b4e02372d727aae02cb6a7539507d9566db2ae09cdd74d929848463066",
+      ".local/dev046-late-write-review/after.log": "7fc2be69d14121d58fbb23767343f4ae23b4c83f0ee67ffc40f5f51685edf5c0"
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "task": "DEV-004",
+  "startedAt": "2026-12-24T05:24:18.901038+00:00",
+  "passed": true,
+  "completeQualification": true,
+  "scope": "Approved local R0 artifact/provenance/publication boundary; no redistribution or behavioral acceptance.",
+  "sourceSha256": {
+    "scripts/qualify_standards.py": "9f6a566bf01842377a757243f10470177144e78f50ce7ec73d2e1022566018a3",
+    "scripts/standards_guard.py": "06cfefa7faab55b4d442cca630e5f6afc60a1098f5d69c8a564adb1261ca13b8",
+    "scripts/fetch_standards.py": "38981a227955629defea91e3b4ceb54a24fa74c3a775af24d0c391500ee6dcc7",
+    "scripts/build.py": "6e6b71fc8584558f0cd6d47fa1f1661bdeaf5f6acc5eacd0465afa31a4a9e7b2",
+    "scripts/build_native.py": "0af72336fcd44955a4b24a1a036bfac4937f1c5844ce205d7249efcc6c83013d",
+    "scripts/runtime_compat.py": "1b5035b0218d8dc3637429e5672699a6fea2a819ebff0c1000d4c31cbf7a0eda",
+    "scripts/check.py": "d654aadf3f834d29d8dc6d7b49d191e34172ad65ac6edd7cf6170da43bab4bd8",
+    "apps/api/ocpp16.ts": "e12c0aba1db9c1754b1f279fea7b488ed9394484aa45ff0a8669cb753fbb15a2",
+    "apps/api/reference_csms.ts": "be992305f4b2d4b6c7d17e3ade973f81ebe08cbd5e88b362b5d13829ef3e8d8a",
+    "apps/api/standards-qualification.ts": "9f2627c497f61c0695bce1342cde9143bedc8719a956f9760d53f4946e140139",
+    "tests/test_standards.py": "9adb1416f2b29bf1743ad3bbc6cf351d51d4d28d7bcc4aa9e4cc7db0f338f95e",
+    "tests/test_http.py": "539c16f127792d2fcb2aa6afa0659709425caa1e47bb747e046fe9d845a0f854",
+    "docs/standards/ocpp16-baseline-candidate.json": "819127cccb37d8b2fe0daaa61d562fdfca1e0669ab3e7eab73160d435c15523e",
+    "docs/standards/ocpp16-local-review.json": "82f97ce9b1c5ea87739f3bef7eb8dc2f97b47901f0933f0959e78cafc3b8b76c",
+    "docs/25_ocpp16_baseline_review.md": "fbf22cfe846ea088973335b53f6fe41af5709038ffc13c7d4da85c6f6abfa9e9",
+    "package.json": "1c52be7e0f10c9b86c9053a19d2cfcaf78e1a7b575a758ec509ebc48b6955e95",
+    "package-lock.json": "7a6289347e953aad308e2586f43f764c2b05203fa52f77a8d10907c05b37af46"
+  },
+  "checks": [
+    {
+      "name": "complete-approved-archive-cache-and-provenance",
+      "passed": true
+    },
+    {
+      "name": "cached-official-fetch",
+      "passed": true,
+      "log": ".local/qualification/dev004-0pm_jt6y/cached-official-fetch.log"
+    },
+    {
+      "name": "tamper-and-publication-fault-tests",
+      "passed": true,
+      "log": ".local/qualification/dev004-0pm_jt6y/tamper-and-publication-fault-tests.log"
+    },
+    {
+      "name": "native-build",
+      "passed": true,
+      "log": ".local/qualification/dev004-0pm_jt6y/native-build.log"
+    },
+    {
+      "name": "native-schema-errata-regressions",
+      "passed": true,
+      "log": ".local/qualification/dev004-0pm_jt6y/native-schema-errata-regressions.log"
+    },
+    {
+      "name": "website-build-with-publication-guard",
+      "passed": true,
+      "log": ".local/qualification/dev004-0pm_jt6y/website-build-with-publication-guard.log"
+    },
+    {
+      "name": "repository-and-public-assets-exclude-normative-originals",
+      "passed": true
+    },
+    {
+      "name": "public-http-boundary",
+      "passed": true,
+      "log": ".local/qualification/dev004-0pm_jt6y/public-http-boundary.log"
+    },
+    {
+      "name": "public-route-asset-check",
+      "passed": true,
+      "log": ".local/qualification/dev004-0pm_jt6y/public-route-asset-check.log"
+    }
+  ],
+  "artifacts": {
+    "archiveFiles": 64,
+    "approvedExtractedArtifacts": 62,
+    "jsonSchemas": 56,
+    "actionPairs": 28,
+    "internalLifecycleActions": 7,
+    "baselineSha256": "2a1d80284ca60449e85951fc55bc0538b5d45bd6f97c6d9228745acacb52c11b"
+  },
+  "validator": {
+    "package": "jsonschema",
+    "version": "1.5.0",
+    "dialect": "draft-04",
+    "runtime": "Native Perry 0.5.1665",
+    "remoteSchemaRetrieval": false,
+    "generatedNormativeCode": false,
+    "qualificationFixture": "apps/api/standards-qualification.ts"
+  },
+  "native": {
+    "task": "DEV-004",
+    "runtime": "native Perry",
+    "passed": true,
+    "baseline": "ocpp16-ed2-errata-2025-04",
+    "archiveSha256": "2a1d80284ca60449e85951fc55bc0538b5d45bd6f97c6d9228745acacb52c11b",
+    "schemaCount": 56,
+    "cases": [
+      {
+        "name": "approved-baseline-id-and-archive",
+        "passed": true
+      },
+      {
+        "name": "complete-schema-name-inventory",
+        "passed": true
+      },
+      {
+        "name": "implemented-action-provenance",
+        "passed": true
+      },
+      {
+        "name": "meter-accepts-Celsius",
+        "passed": true
+      },
+      {
+        "name": "stop-accepts-Celsius",
+        "passed": true
+      },
+      {
+        "name": "meter-accepts-Celcius",
+        "passed": true
+      },
+      {
+        "name": "stop-accepts-Celcius",
+        "passed": true
+      },
+      {
+        "name": "meter-rejects-invented-unit",
+        "passed": true
+      },
+      {
+        "name": "stop-reason-optional",
+        "passed": true
+      },
+      {
+        "name": "stop-reason-unknown-rejected",
+        "passed": true
+      },
+      {
+        "name": "boot-response-integer-interval",
+        "passed": true
+      },
+      {
+        "name": "boot-response-fractional-interval-rejected",
+        "passed": true
+      },
+      {
+        "name": "boot-response-invalid-time-rejected",
+        "passed": true
+      },
+      {
+        "name": "authorization-nested-extra-rejected",
+        "passed": true
+      },
+      {
+        "name": "meter-nested-extra-rejected",
+        "passed": true
+      },
+      {
+        "name": "local-list-correct-nesting",
+        "passed": true
+      },
+      {
+        "name": "local-list-wrong-nesting-rejected",
+        "passed": true
+      },
+      {
+        "name": "firmware-integer-retries",
+        "passed": true
+      },
+      {
+        "name": "firmware-fractional-retries-rejected",
+        "passed": true
+      },
+      {
+        "name": "firmware-fractional-retry-interval-rejected",
+        "passed": true
+      },
+      {
+        "name": "preserved-16-error-spellings",
+        "passed": true
+      },
+      {
+        "name": "no-unapproved-breaking-error-rename",
+        "passed": true
+      }
+    ],
+    "behavioralQualification": false
+  },
+  "nativeBuild": {
+    "compiler": "perry 0.5.1665",
+    "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+    "entrypoint": "apps/api/standards-qualification.ts",
+    "flags": [
+      "--no-codegen",
+      "--module-alias",
+      "ws=./.local/runtime-compat/ws/wrapper.mjs"
+    ],
+    "compatibility": [
+      {
+        "revision": "ws-close-null-buffer@1",
+        "package": "ws",
+        "version": "8.23.4",
+        "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+        "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+        "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+      }
+    ],
+    "binary_sha256": "571e96371452480a52276258cc9bb9d8e6460624e1d4ac682c9c135ef71e098e"
+  },
+  "publicAssetFiles": 81,
+  "repositoryFilesChecked": 190,
+  "finishedAt": "2026-12-24T05:24:26.723667+00:00",
+  "closedTasks": [
+    "DEV-004"
+  ],
+  "closureDisposition": "Local R0 engineering artifact/provenance/usage review complete; public redistribution and external rights sign-off excluded. No AC/SCN/profile certification acceptance promoted.",
+  "nextTask": "DEV-005",
+  "postClosureValidation": {
+    "documentation": {
+      "documents": 52,
+      "requirements": 75,
+      "uniqueIds": 272,
+      "structuralChecksPassed": 4,
+      "planCheckPassed": true
+    },
+    "documentViewerTestsPassed": 11,
+    "actualPerryWasmWorkflowTestsPassed": 1,
+    "localReadinessHttpStatus": 200,
+    "localLoginPageHttpStatus": 200
+  }
+}

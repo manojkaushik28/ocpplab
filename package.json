@@ -1,0 +1,109 @@
+{
+  "name": "ev-charging-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser-first EV charging validation platform, built with Perry.",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "packageManager": "npm@10.8.2",
+  "scripts": {
+    "dev": "python3 scripts/dev_local.py",
+    "build": "python3 scripts/build.py",
+    "lint": "python3 scripts/check.py",
+    "typecheck": "tsc --noEmit",
+    "test": "python3 -m unittest discover -s tests -p 'test_*.py'",
+    "test:e2e": "python3 scripts/check.py --http",
+    "docs:check": "python3 scripts/specs.py --check && python3 scripts/plan.py --check && python3 scripts/release_matrix.py --check && python3 docs/_viewer/build.py --check",
+    "docs:build": "python3 scripts/specs.py && python3 scripts/plan.py && python3 scripts/release_matrix.py && python3 docs/_viewer/build.py",
+    "specs:check": "python3 scripts/specs.py --check",
+    "api:build": "python3 scripts/prepare_selected_standards.py && python3 scripts/build_native.py",
+    "cli:build": "python3 scripts/build_native.py --source apps/cli/main.ts --output .local/native/lab",
+    "api:dev": "python3 scripts/run_api.py",
+    "db:start": "python3 scripts/local_db.py start",
+    "db:migrate": "python3 scripts/local_db.py migrate",
+    "db:stop": "python3 scripts/local_db.py stop",
+    "test:api": "python3 -m unittest discover -s tests -p 'native_api_test.py' -v",
+    "dev:local": "python3 scripts/dev_local.py",
+    "local:status": "python3 scripts/local_runtime.py status",
+    "local:stop": "python3 scripts/local_runtime.py stop",
+    "test:ws": "node tests/websocket_native.mjs",
+    "test:ocpp": "node tests/ocpp_native.mjs",
+    "standards:fetch": "python3 scripts/fetch_standards.py",
+    "standards:prepare-selected": "python3 scripts/prepare_selected_standards.py",
+    "standards:verify-selected": "python3 scripts/prepare_selected_standards.py --verify-only",
+    "identity:start": "python3 scripts/identity.py start",
+    "identity:configure": "python3 scripts/identity.py configure",
+    "identity:stop": "python3 scripts/identity.py stop",
+    "dev:fixtures": "python3 scripts/dev_local.py --development-identities",
+    "test:identity": "python3 tests/identity_integration.py",
+    "dev:preview": "python3 scripts/dev.py",
+    "clients:generate": "python3 scripts/generate_clients.py",
+    "clients:check": "python3 scripts/generate_clients.py --check",
+    "clients:build": "tsc -p packages/clients/typescript/tsconfig.json",
+    "skills:check": "python3 -m unittest discover -s tests -p test_skill_generation.py",
+    "test:transport": "python3 scripts/qualify_transport.py",
+    "assistant:build": "python3 scripts/build_assistant.py",
+    "test:assistant": "python3 tests/assistant_js_native_test.py",
+    "test:adk-compatibility": "python3 scripts/qualify_adk_js.py",
+    "test:control": "python3 scripts/qualify_control.py"
+  },
+  "dependencies": {
+    "jsonschema": "1.5.0",
+    "keycloak-js": "26.2.5",
+    "pg": "8.16.3",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "@google/adk": "2.7.0",
+    "@perryts/perry": "0.5.1665",
+    "@types/node": "22.19.3",
+    "@types/pg": "8.15.6",
+    "@types/ws": "8.18.2",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  },
+  "perry": {
+    "compilePackages": [
+      "pg",
+      "pg-cloudflare",
+      "pg-connection-string",
+      "pg-pool",
+      "pg-protocol",
+      "pg-types",
+      "pgpass",
+      "postgres-array",
+      "postgres-bytea",
+      "postgres-date",
+      "postgres-interval",
+      "split2",
+      "xtend",
+      "pg-int8",
+      "ws",
+      "jsonschema"
+    ],
+    "allow": {
+      "compilePackages": [
+        "pg",
+        "pg-cloudflare",
+        "pg-connection-string",
+        "pg-pool",
+        "pg-protocol",
+        "pg-types",
+        "pgpass",
+        "postgres-array",
+        "postgres-bytea",
+        "postgres-date",
+        "postgres-interval",
+        "split2",
+        "xtend",
+        "pg-int8",
+        "ws",
+        "jsonschema"
+      ]
+    }
+  },
+  "optionalDependencies": {
+    "@perryts/perry-ext-aarch64-apple-darwin": "0.5.1665"
+  }
+}

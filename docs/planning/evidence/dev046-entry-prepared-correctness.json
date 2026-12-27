@@ -1,0 +1,70 @@
+{
+  "format": "device201-entry-prepared-correctness@1",
+  "title": "Fresh original-entry prepared reads: correctness qualification",
+  "description": "Two exact named SELECTs preserve fresh original metadata/payload and authority SHARE-lock behavior. This separate three-target candidate is not promoted and has no native performance result.",
+  "status": "Controlled148AndActualNodePG20Passed;NativeAndPerformanceNotRun",
+  "canonicalChanged": false,
+  "candidateTargets": [
+    "apps/api/device201/prepared_select.ts",
+    "apps/api/device201/source/postgres.ts",
+    "apps/api/device201/authority/source_scope.ts"
+  ],
+  "sqlBehavior": "Existing plain LEFT entry read and original-scope FOR SHARE read, same five scoped parameters; fresh results, no source/permission/hash cache.",
+  "controlledCases": 148,
+  "inputStubProofs": "Separate exact TypeScript checker and emitted value-absence proofs for lifetime and both profile annotations; every other runtime external remains closed.",
+  "pureDriverMechanics": {
+    "originalAllocatorCases": 14,
+    "scopedCases": 15,
+    "privatePathPositive": 1,
+    "privatePathNegative": 9,
+    "sourceInverseAndSyntax": "Passed"
+  },
+  "actual": {
+    "report": ".local/dev046-entry-prepared-pg/round-62533a281f47/outer-report.json",
+    "reportSha256": "c10aa92774ec2f6c69392f1a476117552e8a54a994a02514f93113eef64473c2",
+    "workerReportSha256": "9ec0e8efacca0e4cce1de032898b3e38abcfebe724445e03cd9fa230575e1283",
+    "cases": 20,
+    "workerSeconds": 7.078,
+    "outerChildSeconds": 7.53,
+    "recoverySeconds": 0.731,
+    "remainingNotRun": [],
+    "firstFailure": null,
+    "inputsUnchanged": 941,
+    "protectedUnchanged": 164,
+    "retried": false,
+    "scope": "Actual PostgreSQL results, prepared-plan names/parameter types, committed purge freshness, between-read loss, actual SHARE/delete and metadata-lock blocking, rollback/ledger restore, malformed entry rejection, final source loss, closed scope/descriptor and existing cancellation/lease fences. Structural admission/birth fixture; not real IAM or actor."
+  },
+  "cleanup": {
+    "report": ".local/dev046-entry-prepared-pg/round-62533a281f47/independent-cleanup.json",
+    "sha256": "d05a041d53bbee4facb20dc0a83cea7f7e233ee5e4c5cce200988911baaa4be3",
+    "statusBeforeDelete": 3,
+    "ownedDataSocketInputAbsent": true,
+    "portRefused": true,
+    "workerNodeAdminStartRecoveryGroupsGone": true
+  },
+  "preservedFailures": [
+    {
+      "report": ".local/dev046-entry-prepared-controlled-v2",
+      "stage": "Controlled audit selection; before product body"
+    },
+    {
+      "report": ".local/dev046-entry-prepared-audit-v3/round1/report.json",
+      "stage": "Closed input-only lifetime import gate"
+    },
+    {
+      "report": ".local/dev046-entry-prepared-pg",
+      "stage": "First pure build alias path; no PostgreSQL"
+    },
+    {
+      "report": ".local/dev046-entry-prepared-pg-alias-v2",
+      "stage": "Second pure closed profile import gate; no PostgreSQL"
+    }
+  ],
+  "notRun": [
+    "Native compatibility against same correctness conditions",
+    "Native full four-control 3-second RPC qualification and measured cohorts",
+    "Current IAM/actor/full factory integration",
+    "Commit-response loss",
+    "Canonical promotion and normal activation"
+  ]
+}

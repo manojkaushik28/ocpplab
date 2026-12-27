@@ -1,0 +1,28 @@
+{
+  "format": "local-device201-source-validator-adapter@1",
+  "description": "Actual reusable receipt-bound source validator using pinned private selected artifacts, original synthetic payloads and the existing envelope parser.",
+  "classification": "Actual selected validator; no repository, actor or current-authority proof",
+  "tests": 6,
+  "positiveSchemaPairs": 18,
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "rootWrapperSeconds": 1.047,
+  "strictFixtureTypeScript": "Passed",
+  "sourcePins": {
+    "apps/api/device201/source/validator.ts": "41f8ebf0839563b5fac9651588bc221f9405654122f18202d6507eeb7ef529a2",
+    "tests/fixtures/device201_selected_source_validator/tests.ts": "f36fb4d3e69d78fb489cccaa43e604c708cf29eb7eba1ed263fe804fee459c5c"
+  },
+  "boundaries": [
+    "Actual Device201Validation instance required; classifier-only substitute denied",
+    "Receipt, baseline, profile, build, manifest and all18 schema metadata identities rechecked",
+    "CALL action/envelope/size/known RPC error vocabulary checked by canonical parser",
+    "Only verdict and identity metadata returned; no official schema body exported"
+  ],
+  "notRun": [
+    "Native Perry adapter compatibility",
+    "Actual retained capture factory integration",
+    "Whole-profile conformance"
+  ],
+  "normalActivated": false
+}

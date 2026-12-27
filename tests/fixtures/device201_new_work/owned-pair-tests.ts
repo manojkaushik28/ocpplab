@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';import {test} from 'node:test';
+import {openDevicePair} from '../../../apps/api/device201/owned-pair';
+import {RuntimeNewWorkSeal} from '../../../apps/api/device201/runtime-new-work';import {Device201Validation,DEVICE_PROFILE,DEVICE_PROTOCOL,DEVICE_BASELINE} from '../../../apps/api/device201/profile';
+import {ControlledRuntimeFixture} from '../../../tests/fixtures/device201_runtime/fixture';import {CONTEXT} from '../../../tests/fixtures/device201_source/fixture';import {state,reset} from './async-ws';
+const hooks={beforeDispatch:async()=>{},observe:async()=>{throw Error('NO_FRAME_EXPECTED');},onReceive:async()=>{},onCall:async()=>{throw Error('NO_CALL_EXPECTED');},onReplyWritten:async()=>{}};
+test('actual owned pair preserves rejection and closes synthetic listener/client without unhandled connected rejection',async()=>{
+ reset();const fixture=new ControlledRuntimeFixture(),seal=new RuntimeNewWorkSeal(),unhandled:unknown[]=[];const observer=(e:unknown)=>unhandled.push(e);process.on('unhandledRejection',observer);state.beforeConnection=()=>seal.seal();
+ try{await assert.rejects(()=>openDevicePair({protocol:DEVICE_PROTOCOL,baselineId:DEVICE_BASELINE,profile:DEVICE_PROFILE,stationIdentity:'controlled-async-pair',context:CONTEXT,epoch:1,newWorkSeal:seal,validation:fixture.validation,clock:fixture.clock,identities:fixture.identities as any,stationHooks:hooks,csmsHooks:hooks}),{code:'RUNTIME_NEW_WORK_SEALED'});await new Promise(yes=>setImmediate(yes));assert.equal(state.connections,1);assert.equal(state.terminations,2);assert.equal(state.serverCloses,1);assert.equal(state.listeners,0);assert.equal(state.servers,0);assert.equal(state.clients,0);assert.deepEqual(unhandled,[]);}finally{process.off('unhandledRejection',observer);state.beforeConnection=null;}
+});
+
+test('early observer leaves the original connected rejection awaited and propagated unchanged',async()=>{
+ reset();const fixture=new ControlledRuntimeFixture(),seal=new RuntimeNewWorkSeal(),unhandled:unknown[]=[];const observer=(e:unknown)=>unhandled.push(e);process.on('unhandledRejection',observer);state.closeIncomingBeforeConnection=true;
+ try{await assert.rejects(()=>openDevicePair({protocol:DEVICE_PROTOCOL,baselineId:DEVICE_BASELINE,profile:DEVICE_PROFILE,stationIdentity:'controlled-async-pair',context:CONTEXT,epoch:1,newWorkSeal:seal,validation:fixture.validation,clock:fixture.clock,identities:fixture.identities as any,stationHooks:hooks,csmsHooks:hooks}),{code:'EXPLICIT_OWNED_CONTEXT_REQUIRED'});await new Promise(yes=>setImmediate(yes));assert.equal(state.connections,1);assert.equal(state.terminations,2);assert.equal(state.serverCloses,1);assert.equal(state.listeners,0);assert.equal(state.servers,0);assert.equal(state.clients,0);assert.deepEqual(unhandled,[]);assert.doesNotThrow(()=>seal.assertOpen());}finally{process.off('unhandledRejection',observer);state.closeIncomingBeforeConnection=false;}
+});

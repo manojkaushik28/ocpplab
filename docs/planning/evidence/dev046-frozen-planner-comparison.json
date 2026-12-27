@@ -1,0 +1,813 @@
+{
+  "format": "retained-planner-comparison@1",
+  "recordedAt": "2026-12-26T17:35:56.507689+00:00",
+  "outcome": "Baseline and transaction-local join1 both time out on the first SetVariables; no feature-completion claim",
+  "snapshotPinsSha256": "80b922b091466bba8d5424125eb414062dfa95fa3a45d3bbde55455df84a83a6",
+  "productFiles": 389,
+  "cases": {
+    "baseline": {
+      "outcome": {
+        "transport": "Unconfirmed",
+        "response": "Unavailable",
+        "action": "SetVariables",
+        "reason": "TIMEOUT"
+      },
+      "code": "RETAINED_CONTROL_DELIVERY_UNCONFIRMED",
+      "initialReadyMs": 7655.611709,
+      "allQueryCount": 9528,
+      "controlPhaseQueryCount": 4284,
+      "queryTimings": {
+        "originalSourceShare": {
+          "calls": 680,
+          "sumClientAwaitMs": 2879.991011999982,
+          "meanClientAwaitMs": 4.235280899999974
+        },
+        "fullAdmission": {
+          "calls": 1318,
+          "sumClientAwaitMs": 2060.4968080000035,
+          "meanClientAwaitMs": 1.5633511441578176
+        }
+      },
+      "negativeInventory": null,
+      "allLocalDefaultsReset": true,
+      "plannerLocalTransactions": 0,
+      "payloads": [
+        {
+          "role": "CSMS",
+          "direction": "Outbound",
+          "fingerprint": "fb36ec501241222481f2b96cb185f2b45ae9d0460fb1800590094dd299d6c3a6",
+          "payload": {
+            "setVariableData": [
+              {
+                "component": {
+                  "name": "EvLabCtrlr"
+                },
+                "variable": {
+                  "name": "IndicatorEnabled"
+                },
+                "attributeValue": "true"
+              }
+            ]
+          }
+        },
+        {
+          "role": "Station",
+          "direction": "Inbound",
+          "fingerprint": "fb36ec501241222481f2b96cb185f2b45ae9d0460fb1800590094dd299d6c3a6",
+          "payload": {
+            "setVariableData": [
+              {
+                "component": {
+                  "name": "EvLabCtrlr"
+                },
+                "variable": {
+                  "name": "IndicatorEnabled"
+                },
+                "attributeValue": "true"
+              }
+            ]
+          }
+        }
+      ],
+      "responsePayloadsObserved": 0,
+      "stateSnapshots": [
+        {
+          "name": "InitialReady",
+          "atMs": 7655.611709,
+          "phase": "VerifyReady",
+          "status": {
+            "state": "Ready",
+            "wireEpoch": 1,
+            "registration": "Accepted",
+            "sourceClass": "RetainedPort"
+          },
+          "model": {
+            "revision": 1,
+            "values": [
+              {
+                "alias": "IndicatorEnabled",
+                "configuredActual": "false",
+                "effectiveRuntime": "false",
+                "rebootPending": false
+              },
+              {
+                "alias": "OutputLimit",
+                "configuredActual": "25",
+                "effectiveRuntime": "25",
+                "rebootPending": false
+              },
+              {
+                "alias": "StartupMode",
+                "configuredActual": "Eco",
+                "effectiveRuntime": "Eco",
+                "rebootPending": false
+              },
+              {
+                "alias": "ImmutableLabel",
+                "configuredActual": "EV Charging Lab virtual station",
+                "effectiveRuntime": "EV Charging Lab virtual station",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              }
+            ]
+          },
+          "availability": {
+            "Station": "Operative",
+            "Evse": "Operative",
+            "Connector": "Operative"
+          }
+        },
+        {
+          "name": "Outcome",
+          "atMs": 13630.435459,
+          "phase": "ActualControl:WriteSettings",
+          "status": {
+            "state": "Ready",
+            "wireEpoch": 1,
+            "registration": "Accepted",
+            "sourceClass": "RetainedPort"
+          },
+          "model": {
+            "revision": 1,
+            "values": [
+              {
+                "alias": "IndicatorEnabled",
+                "configuredActual": "false",
+                "effectiveRuntime": "false",
+                "rebootPending": false
+              },
+              {
+                "alias": "OutputLimit",
+                "configuredActual": "25",
+                "effectiveRuntime": "25",
+                "rebootPending": false
+              },
+              {
+                "alias": "StartupMode",
+                "configuredActual": "Eco",
+                "effectiveRuntime": "Eco",
+                "rebootPending": false
+              },
+              {
+                "alias": "ImmutableLabel",
+                "configuredActual": "EV Charging Lab virtual station",
+                "effectiveRuntime": "EV Charging Lab virtual station",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              }
+            ]
+          },
+          "availability": {
+            "Station": "Operative",
+            "Evse": "Operative",
+            "Connector": "Operative"
+          }
+        }
+      ],
+      "scope": "Actual frozen Node retained/PG/owned peer workflow; controlled admission/catalog/registry; instrumented timing notperformanceacceptance",
+      "receiptSha256": "97419bdfcedd427f4867436ef8455d4f22a021d1f5bc423c9b92cb59abd194bd",
+      "traceSha256": "aefc121ae039238870f8b6ab263d4187c0fbfd233729eaac3b13171db83e0ab4",
+      "cleanup": {
+        "port": 56030,
+        "stopped": true,
+        "dataRemoved": true,
+        "apiIdpNativeStarted": false,
+        "output": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-retained-profile/source/.local/qualification/dev046-volume-6698940313ef"
+      }
+    },
+    "join1": {
+      "outcome": {
+        "transport": "TimedOut",
+        "response": "Unavailable",
+        "action": "SetVariables",
+        "reason": "TIMEOUT"
+      },
+      "code": "RETAINED_CONTROL_DELIVERY_UNCONFIRMED",
+      "initialReadyMs": 2901.838291,
+      "allQueryCount": 13256,
+      "controlPhaseQueryCount": 7898,
+      "queryTimings": {
+        "originalSourceShare": {
+          "calls": 1206,
+          "sumClientAwaitMs": 408.613497000003,
+          "meanClientAwaitMs": 0.3388171616915448
+        },
+        "fullAdmission": {
+          "calls": 2296,
+          "sumClientAwaitMs": 1680.8927849999855,
+          "meanClientAwaitMs": 0.7320961607142794
+        }
+      },
+      "negativeInventory": null,
+      "allLocalDefaultsReset": true,
+      "plannerLocalTransactions": 108,
+      "payloads": [
+        {
+          "role": "CSMS",
+          "direction": "Outbound",
+          "fingerprint": "fb36ec501241222481f2b96cb185f2b45ae9d0460fb1800590094dd299d6c3a6",
+          "payload": {
+            "setVariableData": [
+              {
+                "component": {
+                  "name": "EvLabCtrlr"
+                },
+                "variable": {
+                  "name": "IndicatorEnabled"
+                },
+                "attributeValue": "true"
+              }
+            ]
+          }
+        },
+        {
+          "role": "Station",
+          "direction": "Inbound",
+          "fingerprint": "fb36ec501241222481f2b96cb185f2b45ae9d0460fb1800590094dd299d6c3a6",
+          "payload": {
+            "setVariableData": [
+              {
+                "component": {
+                  "name": "EvLabCtrlr"
+                },
+                "variable": {
+                  "name": "IndicatorEnabled"
+                },
+                "attributeValue": "true"
+              }
+            ]
+          }
+        }
+      ],
+      "responsePayloadsObserved": 0,
+      "stateSnapshots": [
+        {
+          "name": "InitialReady",
+          "atMs": 2901.838291,
+          "phase": "VerifyReady",
+          "status": {
+            "state": "Ready",
+            "wireEpoch": 1,
+            "registration": "Accepted",
+            "sourceClass": "RetainedPort"
+          },
+          "model": {
+            "revision": 1,
+            "values": [
+              {
+                "alias": "IndicatorEnabled",
+                "configuredActual": "false",
+                "effectiveRuntime": "false",
+                "rebootPending": false
+              },
+              {
+                "alias": "OutputLimit",
+                "configuredActual": "25",
+                "effectiveRuntime": "25",
+                "rebootPending": false
+              },
+              {
+                "alias": "StartupMode",
+                "configuredActual": "Eco",
+                "effectiveRuntime": "Eco",
+                "rebootPending": false
+              },
+              {
+                "alias": "ImmutableLabel",
+                "configuredActual": "EV Charging Lab virtual station",
+                "effectiveRuntime": "EV Charging Lab virtual station",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              }
+            ]
+          },
+          "availability": {
+            "Station": "Operative",
+            "Evse": "Operative",
+            "Connector": "Operative"
+          }
+        },
+        {
+          "name": "Outcome",
+          "atMs": 6495.1765829999995,
+          "phase": "ActualControl:WriteSettings",
+          "status": {
+            "state": "Ready",
+            "wireEpoch": 1,
+            "registration": "Accepted",
+            "sourceClass": "RetainedPort"
+          },
+          "model": {
+            "revision": 1,
+            "values": [
+              {
+                "alias": "IndicatorEnabled",
+                "configuredActual": "false",
+                "effectiveRuntime": "false",
+                "rebootPending": false
+              },
+              {
+                "alias": "OutputLimit",
+                "configuredActual": "25",
+                "effectiveRuntime": "25",
+                "rebootPending": false
+              },
+              {
+                "alias": "StartupMode",
+                "configuredActual": "Eco",
+                "effectiveRuntime": "Eco",
+                "rebootPending": false
+              },
+              {
+                "alias": "ImmutableLabel",
+                "configuredActual": "EV Charging Lab virtual station",
+                "effectiveRuntime": "EV Charging Lab virtual station",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              }
+            ]
+          },
+          "availability": {
+            "Station": "Operative",
+            "Evse": "Operative",
+            "Connector": "Operative"
+          }
+        }
+      ],
+      "scope": "Actual frozen Node retained/PG/owned peer workflow; controlled admission/catalog/registry; instrumented timing notperformanceacceptance",
+      "receiptSha256": "ec619e128ba2a16b262d570f9647ace74a4d7f9c7dff5475e6ab20cbe47d3420",
+      "traceSha256": "d7cd8fdeae9a6dfa6cbc6e0477d22eeae3c0b519e9b13e7e2a2b3d446ea2b6cb",
+      "cleanup": {
+        "port": 56317,
+        "stopped": true,
+        "dataRemoved": true,
+        "apiIdpNativeStarted": false,
+        "output": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-retained-profile/source/.local/qualification/dev046-volume-e0e254ac80b6"
+      }
+    },
+    "join1-role": {
+      "outcome": null,
+      "code": "CURRENT_RUN_SOURCE_UNAVAILABLE",
+      "initialReadyMs": 3083.2081249999997,
+      "allQueryCount": 5369,
+      "controlPhaseQueryCount": 23,
+      "queryTimings": {
+        "originalSourceShare": {
+          "calls": 1,
+          "sumClientAwaitMs": 0.35312500000009095,
+          "meanClientAwaitMs": 0.35312500000009095
+        },
+        "fullAdmission": {
+          "calls": 2,
+          "sumClientAwaitMs": 1.5822920000000522,
+          "meanClientAwaitMs": 0.7911460000000261
+        }
+      },
+      "negativeInventory": {
+        "wires": 2,
+        "frames": 8,
+        "effects": 0
+      },
+      "allLocalDefaultsReset": true,
+      "plannerLocalTransactions": 57,
+      "payloads": [],
+      "responsePayloadsObserved": 0,
+      "stateSnapshots": [
+        {
+          "name": "InitialReady",
+          "atMs": 3083.2081249999997,
+          "phase": "VerifyReady",
+          "status": {
+            "state": "Ready",
+            "wireEpoch": 1,
+            "registration": "Accepted",
+            "sourceClass": "RetainedPort"
+          },
+          "model": {
+            "revision": 1,
+            "values": [
+              {
+                "alias": "IndicatorEnabled",
+                "configuredActual": "false",
+                "effectiveRuntime": "false",
+                "rebootPending": false
+              },
+              {
+                "alias": "OutputLimit",
+                "configuredActual": "25",
+                "effectiveRuntime": "25",
+                "rebootPending": false
+              },
+              {
+                "alias": "StartupMode",
+                "configuredActual": "Eco",
+                "effectiveRuntime": "Eco",
+                "rebootPending": false
+              },
+              {
+                "alias": "ImmutableLabel",
+                "configuredActual": "EV Charging Lab virtual station",
+                "effectiveRuntime": "EV Charging Lab virtual station",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              }
+            ]
+          },
+          "availability": {
+            "Station": "Operative",
+            "Evse": "Operative",
+            "Connector": "Operative"
+          }
+        },
+        {
+          "name": "Outcome",
+          "atMs": 3096.6512089999997,
+          "phase": "ActualControl:WriteSettings",
+          "status": {
+            "state": "Blocked",
+            "wireEpoch": 1,
+            "registration": "Accepted",
+            "sourceClass": "RetainedPort"
+          },
+          "model": {
+            "revision": 1,
+            "values": [
+              {
+                "alias": "IndicatorEnabled",
+                "configuredActual": "false",
+                "effectiveRuntime": "false",
+                "rebootPending": false
+              },
+              {
+                "alias": "OutputLimit",
+                "configuredActual": "25",
+                "effectiveRuntime": "25",
+                "rebootPending": false
+              },
+              {
+                "alias": "StartupMode",
+                "configuredActual": "Eco",
+                "effectiveRuntime": "Eco",
+                "rebootPending": false
+              },
+              {
+                "alias": "ImmutableLabel",
+                "configuredActual": "EV Charging Lab virtual station",
+                "effectiveRuntime": "EV Charging Lab virtual station",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              }
+            ]
+          },
+          "availability": {
+            "Station": "Operative",
+            "Evse": "Operative",
+            "Connector": "Operative"
+          }
+        }
+      ],
+      "scope": "Actual frozen Node retained/PG/owned peer workflow; controlled admission/catalog/registry; instrumented timing notperformanceacceptance",
+      "receiptSha256": "54f27cac9eb151922c6408a76d10227d17c481cc9fc0fd4c780408fc21c513e1",
+      "traceSha256": "9b83eeb22868e48164a575bd3cfae7cae793d41b2123074e946ad0cd03b1a224",
+      "cleanup": {
+        "port": 56527,
+        "stopped": true,
+        "dataRemoved": true,
+        "apiIdpNativeStarted": false,
+        "output": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-retained-profile/source/.local/qualification/dev046-volume-e22019247cb7"
+      }
+    },
+    "join1-source": {
+      "outcome": null,
+      "code": "SOURCE_FIELDS_INVALID",
+      "initialReadyMs": 2918.8214169999997,
+      "allQueryCount": 5366,
+      "controlPhaseQueryCount": 20,
+      "queryTimings": {
+        "originalSourceShare": {
+          "calls": 0,
+          "sumClientAwaitMs": 0,
+          "meanClientAwaitMs": null
+        },
+        "fullAdmission": {
+          "calls": 1,
+          "sumClientAwaitMs": 0.8070409999995718,
+          "meanClientAwaitMs": 0.8070409999995718
+        }
+      },
+      "negativeInventory": {
+        "wires": 2,
+        "frames": 8,
+        "effects": 0
+      },
+      "allLocalDefaultsReset": true,
+      "plannerLocalTransactions": 57,
+      "payloads": [],
+      "responsePayloadsObserved": 0,
+      "stateSnapshots": [
+        {
+          "name": "InitialReady",
+          "atMs": 2918.8214169999997,
+          "phase": "VerifyReady",
+          "status": {
+            "state": "Ready",
+            "wireEpoch": 1,
+            "registration": "Accepted",
+            "sourceClass": "RetainedPort"
+          },
+          "model": {
+            "revision": 1,
+            "values": [
+              {
+                "alias": "IndicatorEnabled",
+                "configuredActual": "false",
+                "effectiveRuntime": "false",
+                "rebootPending": false
+              },
+              {
+                "alias": "OutputLimit",
+                "configuredActual": "25",
+                "effectiveRuntime": "25",
+                "rebootPending": false
+              },
+              {
+                "alias": "StartupMode",
+                "configuredActual": "Eco",
+                "effectiveRuntime": "Eco",
+                "rebootPending": false
+              },
+              {
+                "alias": "ImmutableLabel",
+                "configuredActual": "EV Charging Lab virtual station",
+                "effectiveRuntime": "EV Charging Lab virtual station",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              }
+            ]
+          },
+          "availability": {
+            "Station": "Operative",
+            "Evse": "Operative",
+            "Connector": "Operative"
+          }
+        },
+        {
+          "name": "Outcome",
+          "atMs": 2929.290834,
+          "phase": "ActualControl:WriteSettings",
+          "status": {
+            "state": "Blocked",
+            "wireEpoch": 1,
+            "registration": "Accepted",
+            "sourceClass": "RetainedPort"
+          },
+          "model": {
+            "revision": 1,
+            "values": [
+              {
+                "alias": "IndicatorEnabled",
+                "configuredActual": "false",
+                "effectiveRuntime": "false",
+                "rebootPending": false
+              },
+              {
+                "alias": "OutputLimit",
+                "configuredActual": "25",
+                "effectiveRuntime": "25",
+                "rebootPending": false
+              },
+              {
+                "alias": "StartupMode",
+                "configuredActual": "Eco",
+                "effectiveRuntime": "Eco",
+                "rebootPending": false
+              },
+              {
+                "alias": "ImmutableLabel",
+                "configuredActual": "EV Charging Lab virtual station",
+                "effectiveRuntime": "EV Charging Lab virtual station",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetItemLimit",
+                "configuredActual": "16",
+                "effectiveRuntime": "16",
+                "rebootPending": false
+              },
+              {
+                "alias": "GetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              },
+              {
+                "alias": "SetByteLimit",
+                "configuredActual": "16384",
+                "effectiveRuntime": "16384",
+                "rebootPending": false
+              }
+            ]
+          },
+          "availability": {
+            "Station": "Operative",
+            "Evse": "Operative",
+            "Connector": "Operative"
+          }
+        }
+      ],
+      "scope": "Actual frozen Node retained/PG/owned peer workflow; controlled admission/catalog/registry; instrumented timing notperformanceacceptance",
+      "receiptSha256": "96dcef953109f1797e904187d0e954f14f33657328e9dfce0c3ea76b12c62de6",
+      "traceSha256": "79f9542191edb8a4e8d9245f1800a584255a73ccc06553fd7375149c824a7e73",
+      "cleanup": {
+        "port": 56729,
+        "stopped": true,
+        "dataRemoved": true,
+        "apiIdpNativeStarted": false,
+        "output": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-retained-profile/source/.local/qualification/dev046-volume-6cbc9f567638"
+      }
+    }
+  },
+  "sharedRequestPayloadIdentical": true,
+  "fsyncClockThreeSecondLimitsAndOriginalGuardsUnchanged": true,
+  "noFromLimitRun": true,
+  "canonicalProductEdits": false,
+  "diagnosticIOSettingsOnly": true,
+  "allOwnedPgStoppedAndRemoved": true,
+  "normalAndSelectedPrivateArtifactsUnchanged": true,
+  "boundaries": [
+    "One finite ownedrun percase, no throughput benchmark",
+    "Different completedwork means overallquerycounts are notdirectsame-workcomparison",
+    "Fresh source/member results read everyoriginalguard; LOCAL plannercontrol is notdata/authoritycache",
+    "AllactualPostgresclient-await spans overlap; CPU excludesserver; monitoradds overhead",
+    "Schema/model admission/currentregistry remaincontrolled; no realIAM/native/normalAPIactivation"
+  ],
+  "sourceComparisonSha256": "3e244799a4bd34f9e0d016d8cc43c1f68a7f1f3d1f8d123e5d98d6d502db98b9",
+  "scope": "Frozen389-file canonical graph with drain@1/effects ec8254; instrumentation-only planner setting, controlled admission/current identity registry; actual PostgreSQL/owned sockets. Distinct from newer combined canonical graph."
+}

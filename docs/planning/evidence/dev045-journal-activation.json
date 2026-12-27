@@ -1,0 +1,64 @@
+{
+  "task": "DEV-045",
+  "recordedAt": "2026-12-26T08:29:59.888814+00:00",
+  "status": "Qualified journal pair active in normal local real-account app",
+  "catalogRevision": "local-v1.28",
+  "operations": 95,
+  "selected201Operations": 22,
+  "schemaMigrationPerformed": false,
+  "normalRecordsHashIdentical": true,
+  "normalCounts": {
+    "models": 4,
+    "stations": 2,
+    "suites": 3,
+    "runs": 3,
+    "frames": 58,
+    "run_checks": 17,
+    "targets": 6,
+    "environments": 3
+  },
+  "protectedConfigurationHashesUnchanged": true,
+  "protectedConfigurationCount": 7,
+  "managedState": "ready",
+  "nativeCliDiscovery": "Passed",
+  "journalExactReadOperation": true,
+  "checks": [
+    {
+      "route": "/health/ready",
+      "status": 200,
+      "apiRevision": "local-v1.28"
+    },
+    {
+      "route": "/login",
+      "status": 200,
+      "apiRevision": null
+    },
+    {
+      "route": "/protocols",
+      "status": 200,
+      "apiRevision": null
+    },
+    {
+      "route": "/api/auth/config",
+      "status": 200,
+      "apiRevision": "local-v1.28"
+    }
+  ],
+  "temporaryOwnedDatabaseRollbackCopyRemovedAfterVerification": true,
+  "previousApiCliSiteRetained": true,
+  "artifacts": {
+    ".local/native/control-api": "7274f6c9244021b1334b8efbcdfd7c3597329498f56c872de6fc9cc74c2ee697",
+    ".local/native/control-api.build.json": "9c8b02c0323433f584ef4b77c980b5c4e6822bf1ce202f0a11a8b8710c2a1f20",
+    ".local/native/lab": "8df7632b5ac85021a3db6edae1d9278b34700dba17b1edefb919691945eda650",
+    ".local/native/lab.build.json": "9be3c22945fb46dd234c9b28cee8215346bd64b45d7e2838dcbbc496ec947c68",
+    "dist/site-manifest.json": "8d00648d88efaa948a32d580b3c097c65e7a888de6df92003bbff636dd75f49d"
+  },
+  "qualificationCorrection": "Two preliminary smoke attempts selected nonexistent /coverage and /protocols/ocpp/2.0.1. Published /protocols was selected from actual routes.json and passed. No product change.",
+  "limitations": [
+    "Normal-account browser login was not repeated; real-account journal and browser tests use separately owned qualified fixtures.",
+    "No new protocol run or credential was created in the normal database.",
+    "Full task/release and external/provider/hosted activation remain separate."
+  ],
+  "title": "Qualified retained journal activated in the normal local application",
+  "description": "Paired native API/CLI/browser activation with unchanged original records, protected owner configuration and schema049."
+}

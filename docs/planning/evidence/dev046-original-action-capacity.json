@@ -1,0 +1,252 @@
+{
+  "scope": "DEV046 original-cap C capacity qualification, first actual round",
+  "classification": "FailedFiniteActualNodePostgreSQLSocketFixture;ControlledCatalogOpaqueRegistryAndPlanBirth;NotCapacityQualified",
+  "passed": false,
+  "reportSha256": "839298679700edefdcb662a53be4f63d9102625dfe12c6b9ba2d2f63a73f50f1",
+  "runtimeReviewSha256": "1bfe0b66fd2997140f106ce8e748246edd0939104c50650f5e13ecef6a34f2a2",
+  "driverReviewSha256": "7bcecc5ea630d45e476f9ab7001f0eac4a9793ddea053d0323238d38876a99d1",
+  "bundleSha256": "b2986df9165bda472e62cd38bcbdd9158ff96eea37f958907546cfca8738ee54",
+  "metadataSha256": "15b049833e1c86fcabf5fc1c11de034e5e85042bd1a10cb801efd6560db3a88b",
+  "actual": {
+    "stage": "C01 SixtyFourOriginals",
+    "code": "SOURCE_JSON_INVALID",
+    "returnedOriginalDispatches": 64,
+    "acceptedCheckpoints": 0,
+    "replays": 0,
+    "actors": 1,
+    "persistedPrivateCuts": 0,
+    "seconds": 145.801,
+    "stderrBytes": 0,
+    "childOrOuterTimeout": false
+  },
+  "database": {
+    "major": 18,
+    "migrations": 49,
+    "inactiveSchemaSnapshots": 8,
+    "fsync": "on",
+    "synchronousCommit": "on"
+  },
+  "cleanup": {
+    "driverAndObservedNodeGroupsGone": true,
+    "driverVerifiedPgStatus3BeforeDataDeletion": true,
+    "independentPostDeletionPgCtlStatus": 4,
+    "ownedDataAbsent": true,
+    "ownedPortRefused": true,
+    "matchingOwnedProcesses": 0,
+    "socketDirectoriesRemaining": 0,
+    "privateInputMode": "0600",
+    "privateInputRemovedAfterIndependentChecks": true,
+    "cleanupReceiptSha256": "586abd590ee7fc61693d4554a2a55722f825ebf55673bfa1338f7316c1415392"
+  },
+  "preservation": {
+    "runtimeInputs": 4498,
+    "runtimeInputsUnchanged": true,
+    "protectedFiles": 164,
+    "protectedFilesUnchanged": true,
+    "retry": false,
+    "sourceChanges": false,
+    "normalActivation": false
+  },
+  "sourceReview": {
+    "staticAuthorityAnchorDefect": "FixtureReadsNonexistentAuthorityMetadataStationId",
+    "liveFaultSiteUnrecorded": true,
+    "publicRowBodiesIncluded": false
+  },
+  "notRunOrNotQualified": [
+    "C01Complete64SourceInventory",
+    "All64ReplayMatrix",
+    "Early65thAndOldReplay",
+    "CompleteAutomaticHeartbeatInventoryAndLedger",
+    "ActualCPostCloseProof",
+    "DObserver",
+    "Native",
+    "CurrentRealIAM",
+    "AutonomousHeartbeatRenewalOverlap",
+    "ResultSealing",
+    "ControllerRetirementRecoveryOrActivation"
+  ],
+  "format": "dev046-original-action-capacity-evidence@1",
+  "title": "Original action capacity: first failed actual qualification",
+  "reportPath": ".local/dev046-original-action-capacity-pg-v2/round-a4feb9f7f51c/report.json",
+  "attribution": ".local/dev046-original-action-capacity-attribution/REPORT.md",
+  "description": "64 dispatch calls returned; no complete-source capacity checkpoint accepted. A source-proven fixture anchor defect is under correction in a separate candidate. The exact live fault site was not recorded.",
+  "currentStatus": "IsolatedActualNodeFullRows61ThreeCheckpointsAndOriginalClosePassed;NativeIAMDEffectsNotRun",
+  "successor": {
+    "report": ".local/dev046-original-action-capacity-pg-v3/round-293c7c895a18/report.json",
+    "sha256": "26189d573a58bf82da1e3404cac9db333eaee4ac812e0ea6506b96a71491f900",
+    "seconds": 149.062,
+    "passed": false,
+    "acceptedOrderedCheckpoints": 3,
+    "originalDispatches": 64,
+    "originalReplays": 65,
+    "failure": "CAPACITY_UNCLASSIFIED_CLOSED_GROWTH",
+    "stage": "OriginalClose",
+    "priorAuthorityAnchorFix": "16ActualReaderRegressionsAndExactSourceInversePassed",
+    "closedOriginalReturn": {
+      "physicalClosedPeers": 2,
+      "cleanupRows": 1,
+      "onlineReleased": true,
+      "originalCloseCode": null,
+      "resultRows": 0
+    },
+    "closedGrowthQualified": false,
+    "fourPrivateCutsRetained": true,
+    "cutProtocol": "60Recipes;EventHeadNotObservedInHistoricalCuts",
+    "inputs": 5258,
+    "sourceAndProtected164Unchanged": true,
+    "groupsGone": true,
+    "ownedDatabaseDataPortClean": true,
+    "privateInputRemovedAfterChecks": true,
+    "next": "Source-derived terminal-event/head61strecipe and paid-family classifier; no retrospective pass",
+    "attribution": ".local/dev046-original-action-capacity-closed-attribution/PLAN.md",
+    "exactCleaningUpdateBytes": "NotObserved"
+  },
+  "qualifiedC61": {
+    "source": ".local/dev046-original-action-capacity-61-release/actual-c61-evidence.json",
+    "sha256": "b30bc4f1f51ed6447b4b32a384746d99c9176f2e8f8ca14f54b85d3c87d51504",
+    "evidence": {
+      "format": "dev046-original-action-capacity61-safe-evidence@1",
+      "status": "PassedScopedActualNodePostgreSQLAndOwnedSockets",
+      "report": ".local/dev046-original-action-capacity-pg-v4/round-c9895851cf6d/report.json",
+      "reportSha256": "06a74fb830434d9602280bc43c963ab6d10a9b2a5bc5e4d1455fb4a994b0a587",
+      "cleanupReceipt": ".local/dev046-original-action-capacity-61-release/invocation-3083a43b976b/post-cleanup.json",
+      "cleanupReceiptSha256": "26fef3cd7e1ef5e9cd7c58f2ac528311130a99bee418e808cebfdd53025628e2",
+      "runtimeReviewSha256": "f3b12f030bc57a30cc059dc1b971c054b640240813610848ce860a025518eece",
+      "driverReviewSha256": "dff027c47fff0b5f011abca7149c65d244d4319d5f276a263eb991cf8e87affc",
+      "measurementProtocol": "FullRows61@2",
+      "rowRecipes": 61,
+      "deviceTableCensus": 50,
+      "original60Preserved": true,
+      "classification": "ActualNodeFactorySQLSocket;ControlledOpaqueHumanRegistryCatalogAndPlanBirth;NoIAMNativeResultProof",
+      "seconds": 148.919,
+      "checkpointCount": 3,
+      "checkpoints": [
+        {
+          "name": "C01 SixtyFourOriginals",
+          "passed": true,
+          "witnesses": {
+            "steps": 32,
+            "commands": 32,
+            "originals": 64,
+            "caseCompletions": 64,
+            "distinctGetRPCs": 32,
+            "authorDispatcherDistinct": true,
+            "allOriginalSourcesVerified": true
+          }
+        },
+        {
+          "name": "C02 AllOriginalReplays",
+          "passed": true,
+          "witnesses": {
+            "exactOriginalReplays": 64,
+            "freshSelections": 64,
+            "originalCompletionReads": 64,
+            "allGrowthClassified": true,
+            "noActionSourceGrowth": true
+          }
+        },
+        {
+          "name": "C03 SixtyFifthAttempt",
+          "passed": true,
+          "witnesses": {
+            "exactAttemptLimit": true,
+            "newAttemptDatabaseAcquisitions": 0,
+            "oldOriginalReplaySucceeded": true,
+            "noNewResourceOrHandle": true,
+            "factoryHandleLimitBranch": "NotReached;EarlierCapBound"
+          }
+        }
+      ],
+      "negativeChecks": [
+        {
+          "checkpoint": "C03 SixtyFifthAttempt",
+          "settled": "Rejected",
+          "code": "ORIGINAL_ACTION_ATTEMPT_LIMIT"
+        }
+      ],
+      "actors": 1,
+      "originalDispatches": 64,
+      "originalReplays": 65,
+      "cutCount": 4,
+      "familiesPerCut": [
+        61,
+        61,
+        61,
+        61
+      ],
+      "closedInventory": {
+        "newRows": 6,
+        "terminalEvents": 1,
+        "eventHeadUpdates": 1,
+        "paidBirthRows": 5,
+        "chargedCursorUpdates": 2,
+        "genericEventHeadCharges": 0,
+        "terminalCursorExactDebit": "NotObserved",
+        "terminalBytePredicate": "PaidBirthLowerBoundWithinBudget",
+        "allGrowthClassified": true,
+        "physicalProofRequiredSeparately": true,
+        "cleanup": "Complete",
+        "heartbeatInFlight": false,
+        "pendingRemaining": 0,
+        "workRemaining": 0,
+        "capturesDrained": true,
+        "originalFrontierVerified": true,
+        "onlineReleased": true,
+        "resultSealed": false,
+        "terminalLedgerIntermediateTimestampReconstruction": false,
+        "heartbeats": []
+      },
+      "closure": {
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      "lastProgress": {
+        "finalVerify": "Completed",
+        "cut": "Closed",
+        "section": "Completed",
+        "recipe": "event_heads",
+        "recipeOrdinal": 61,
+        "recipeRows": 1,
+        "pairSection": "Completed"
+      },
+      "stderrBytes": 0,
+      "cleanup": {
+        "driverGroupGone": true,
+        "nodeGroupsGone": true,
+        "pgStatus3BeforeDeletion": true,
+        "pgDataAbsent": true,
+        "pgPortClosed": true,
+        "matchingOwnedProcesses": 0,
+        "requestMode": "0o600",
+        "requestSha256": "f49b93f497d25424b6e50dce83478526a8e23c90f6d938f472a0556f5eea4dfb",
+        "requestRemoved": true,
+        "retainedPrivateCuts": 4,
+        "allRetainedPrivateCutsMode0600": true,
+        "newSocketDirectories": 0
+      },
+      "inputs": {
+        "count": 6133,
+        "unchanged": true,
+        "protectedCount": 164,
+        "protectedUnchanged": true
+      },
+      "normalActivated": false,
+      "canonicalEdited": false,
+      "noRetry": true,
+      "priorFailures": "Preserved;NotReclassified",
+      "notRun": [
+        "Native",
+        "Real OIDC/exact developer grants",
+        "Autonomous heartbeat/renewal overlap",
+        "D effects and unreachable internal65th handle branch",
+        "Result sealing",
+        "Blocked finalization",
+        "Public idle Finish",
+        "Retirement/recovery/controller/routes/catalog/normal activation"
+      ]
+    }
+  }
+}

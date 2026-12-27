@@ -1,0 +1,34 @@
+import {RUN_GUARD_SQL} from '../../../apps/api/device201/prepared_select';
+/** CONTROLLED SQL/auth/owned facts only. Actual Execution, identity and resource readers; no PG/native/socket/IAM claim. */
+import assert from 'node:assert/strict';
+import {IdentityFixture} from '../device201_identity_owned/fixture';import {BridgeFixture} from '../device201_runtime_authority/fixture';import {clone} from '../device201_source/fixture';
+import {authFixture} from '../device201_session_source/auth_fixture';
+import {PgExecutionTransactions} from '../../../apps/api/device201/authority/execution';import {RetainedStepAuthority} from '../../../apps/api/device201/runtime-authority';
+import {hash} from '../../../apps/api/device201/source/policy';
+export const catalog:any={classification:'ControlledFixture',find:(id:string)=>({id,method:'POST',path:'ocpp201-device/controlled-current/'+id,capability:'write'})};
+export class GroupFixture extends IdentityFixture{
+ originals=new Map<string,any>();steps=new Map<string,any>();version=0;pairOpen=true;closed=false;scopeCalls=0;scopedClients:any[]=[];escaped:any=null;depth=0;nested=0;mode='Normal';lastClient:any=null;onOwnerRead:((owner:string)=>void)|null=null;
+ requiredStages:{id:string;stage:string}[]=[];binding:any;identity:any;port:any;current:any;resources:any[]=[];
+ constructor(){super();const owner:any=this.owned;owner.connection=(t:any)=>{assert.equal(t,this.runtimeTicket);const v=this.version,wire=this.wire,rev=this.actorRevision;return {classification:'OwnedConnectionObservation',context:t.context,executionFence:t.executionFence,sourceFingerprint:t.sourceFingerprint,runtimeRevision:rev,status:{state:this.actorState,wireEpoch:wire},pair:this.pairOpen?{wireEpoch:wire,pairIdentity:this,station:{context:t.context,role:'Station',epoch:wire,protocol:'ocpp2.0.1',isOpen:true},csms:{context:t.context,role:'CSMS',epoch:wire,protocol:'ocpp2.0.1',isOpen:true}}:null,assertLive:()=>{assert(!this.closed&&this.version===v&&this.wire===wire&&this.actorRevision===rev,'controlled original actor changed');}};};
+  const query=this.client.query.bind(this.client);this.client.query=async(sql:string,args:any[]=[])=>{
+   if(sql==='BEGIN'){if(this.depth){this.nested++;throw Error('CONTROLLED_NESTED_TX');}this.depth++;}
+   if(sql==='COMMIT'||sql==='ROLLBACK')this.depth--;
+   const kind=args[3],id=args[4],row=this.originals.get(kind+':'+id);
+   if(sql.startsWith('SELECT execution_fence,phase,revision FROM evlab.device201_runtime_state')){this.queries.push(sql);const r=this.repository.rows.runtime;return {rows:r?[{execution_fence:r.executionFence,phase:r.phase,revision:r.revision}]:[]};}
+   if((sql.startsWith('SELECT m.*,p.payload,')&&sql.includes(' AS original_request,'))&&kind==='ManualStep'){this.queries.push(sql);if(row)this.onOwnerRead?.(row.snapshot.principal);return {rows:row?[{...row.authorityRow,original_request:row.request?clone(row.request):null}]:[]};}
+   if(sql.startsWith('SELECT payload FROM evlab.device201_resource_request_payloads')&&kind==='ManualStep'){this.queries.push(sql);return {rows:row?.request?[{payload:clone(row.request)}]:[]};}
+   if(sql.startsWith('SELECT admission_ordinal,resource_fingerprint')){this.queries.push(sql);const r=this.originals.get('ManualStep:'+args[3]);return {rows:r?[{admission_ordinal:r.ordinal,resource_fingerprint:r.reference.fingerprint,request_fingerprint:r.snapshot.requestFingerprint,source_fingerprint:this.ticket.sourceFingerprint,authority_fingerprint:r.authorityRow.authority_fingerprint}]:[]};}
+   if(sql.startsWith('SELECT step_kind,request_fingerprint')){this.queries.push(sql);const r=this.originals.get('ManualStep:'+args[3]);return {rows:r?[{step_kind:r.request.step.kind,request_fingerprint:r.snapshot.requestFingerprint,authority_fingerprint:r.authorityRow.authority_fingerprint,resource_fingerprint:r.reference.fingerprint}]:[]};}
+   if(sql.includes('SELECT c.step_id::text')){this.queries.push(sql);const r=this.originals.get('ManualStep:'+args[3]),claim=this.steps.get(args[3]);return {rows:r&&claim?[{id:args[3],execution_fence:this.ticket.executionFence,origin_epoch:claim.epoch,resource_fingerprint:r.reference.fingerprint,authority_fingerprint:r.authorityRow.authority_fingerprint,admission_ordinal:r.ordinal,recorded:this.repository.rows.now}]:[]};}
+   const result=await query(sql,args);if(sql.startsWith('SELECT r.created_by'))for(const r of result.rows)r.online_reserved_at=this.repository.rows.startedAt;if(sql===RUN_GUARD_SQL)for(const r of result.rows)r.guard_online_reserved_at=this.repository.rows.startedAt;return result;
+  };
+ }
+ async setup(){this.identity=this.loader(catalog);this.binding=await this.identity.bind(this.runtimeTicket);this.actorState='Ready';this.actorRevision=2;this.wire=2;this.transport={controlled:true};this.repository.rows.runtime={...this.repository.rows.runtime!,phase:'Ready',revision:2};
+  for(const [kind,owner,n]of [['Meter','original-owner',1],['Reconnect','reconnect-owner',2]] as const){const r=BridgeFixture.prototype.add.call(this,'ManualStep',kind==='Meter'?{kind,energyWh:900}:{kind},owner,n);this.steps.set(r.id,{epoch:1});const row=this.originals.get('ManualStep:'+r.id);this.resources.push(Object.freeze({original:r,step:clone(row.request.step),source:{kind:'ManualStepResource',id:r.id,fingerprint:r.fingerprint,classification:'RetainedPort'}}));}
+  const execution=new PgExecutionTransactions(this.database,catalog),epochs:any={classification:'OwnedRuntime',assertCurrent:async(_client:any,t:any,wire:any)=>{assert.equal(wire,2);this.owned.assertOriginal(this.runtimeTicket);assert.equal(t.sourceFingerprint,this.ticket.sourceFingerprint);},checkFresh:()=>{assert(!this.closed);}};
+  this.current={execution:{withCurrentScope:async(t:any,subject:any,body:any)=>{this.scopeCalls++;if(this.mode==='SkipBody')return;assert.equal(subject.stage,'AfterAwait');assert.equal(subject.wireEpoch,2);assert.equal(subject.origin,null);return execution.active(t,epochs,{kind:'Session',wireEpoch:2},async scope=>{this.escaped=scope;this.scopedClients.push(scope.client);const originalResource=scope.authority.assertResource.bind(scope.authority);scope.authority.assertResource=async(...args)=>{this.requiredStages.push({id:args[1].reference.id,stage:args[3]});return originalResource(...args);};const v=this.mode==='ForeignClient'?{...scope,client:{}}:this.mode==='SkipHooks'?{...scope,beforeCommit:()=>{}}:scope;const value=await body(v);if(this.mode==='Twice')await body(v);return value;});}},identity:this.identity};
+  this.port=new RetainedStepAuthority(this.database,this.owned,catalog,this.current);this.resetObservation();this.scopeCalls=0;return this;
+ }
+ async run(stage:'BeforeCall'|'BeforeAllocation'|'AfterAwait'='AfterAwait',values=this.resources){return this.port.assertRequests(this.runtimeTicket,this.binding,values,stage,2,null);}
+}
+export {authFixture};

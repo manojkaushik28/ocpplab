@@ -1,0 +1,353 @@
+{
+  "format": "evlab-selected-bootstrap-observation@1",
+  "recordedAt": "2026-12-26T06:31:24.230339+00:00",
+  "task": "DEV045 local selected-standard bootstrap repair",
+  "status": "ScopedPreparationPassed; full fresh application qualification NotRun",
+  "description": "Actual absent-cache approved-artifact download, separate locked private generation, stable reuse, corruption refusal and restored-cache verification in two independent minimal source fixtures. Existing normal private validator retained.",
+  "controlledTests": {
+    "run": 17,
+    "passed": 17,
+    "method": "Controlled command/compiler/metadata ports and read-only existing-owner cache integrity; no real compiler/schema/protocol execution",
+    "testSource": "tests/test_selected_standards_bootstrap.py",
+    "testSourceSha256": "6070c2470c15c8164e7e6ad139e8951ae7bed85085013fc7abffbfcfe8683720",
+    "ownedLog": ".local/dev045-bootstrap-draft/focused-tests.log",
+    "ownedLogSha256": "ee6e1457c5862811a8f3b5132fc240ae0d09aac51bafe71652cb5f6dabfcf3fb",
+    "rootPromotedRerun": "Parent separately reported17pass; not added to case count"
+  },
+  "actualFixtures": [
+    {
+      "fixture": ".local/dev045-bootstrap-qualification/source",
+      "checkpoint": ".local/dev045-bootstrap-qualification/checkpoint-npm1098",
+      "report": {
+        "path": ".local/dev045-bootstrap-qualification/checkpoint-npm1098/report.json",
+        "sha256": "64e37fa77742181c792e3fd488e9f06766529126e9fb0206b95e22d924260476"
+      },
+      "snapshotManifestSha256": "9bb2b08f2401eabda523142fb5eb4709e1122c11006e8553100200498465da8f",
+      "status": "Passed",
+      "steps": 8,
+      "toolScope": "Observed shell npm; declared-tool limitation",
+      "hostTools": {
+        "node": "v22.23.2",
+        "npm": "10.9.8",
+        "python": "Python 3.11.6",
+        "declaredProjectNpm": "10.8.2",
+        "declaredNpmQualification": "NotRunInThisFirstFixture"
+      },
+      "installedPrivateVersions": {
+        "ajv": "8.20.0",
+        "ajv-formats": "3.0.1",
+        "esbuild": "0.28.2"
+      },
+      "initialCache": "Absent; no root cache/standards or node_modules copied",
+      "sourceFiles": 22,
+      "sourceHashesPreserved": true,
+      "observations": [
+        {
+          "name": "missing-verify-only",
+          "seconds": 0.144,
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "logSha256": "e06c964d712001540c92782c59b4b4107647f0a15fed0c763e790905e5eb108a"
+        },
+        {
+          "name": "fresh-missing-prepare",
+          "seconds": 27.539,
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "logSha256": "5c872b379cfeb6fc9940da4e8d9b338c8a1d5d0012ca2413a7780c6aa1bfc8d2"
+        },
+        {
+          "name": "selected-source-guard",
+          "seconds": 0.204,
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "logSha256": "aaec4a03e4d89f921b8748e3b03d5801ef0235dcbba590e097e9555ea34fa787"
+        },
+        {
+          "name": "intact-default-reuse",
+          "seconds": 0.26,
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "logSha256": "1dde33b38ba8e4b1ffc981c89bb0b921d01be150e2ef78fe87064ddd1537fb1b"
+        },
+        {
+          "name": "intact-verify-only",
+          "seconds": 0.262,
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "logSha256": "7b16f6788e804dfd140d68e68267d86eb9a654149cb8215a00c1af38a030b0e0"
+        },
+        {
+          "name": "corrupt-default-refusal",
+          "seconds": 0.258,
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "logSha256": "a2e6ba28b0277ed3dae404f7edc19c1da1b3a8a97f7f925fb3a4f281214a58c7"
+        },
+        {
+          "name": "restored-verify-only",
+          "seconds": 0.24,
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "logSha256": "7b16f6788e804dfd140d68e68267d86eb9a654149cb8215a00c1af38a030b0e0"
+        },
+        {
+          "name": "current-source-version-reuse",
+          "seconds": 0.252,
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "logSha256": "1dde33b38ba8e4b1ffc981c89bb0b921d01be150e2ef78fe87064ddd1537fb1b"
+        }
+      ],
+      "generation": {
+        "buildId": "94edc77b1706df1d5ee266f70bd7e4bc3d010507ac33b2f6690d85794e0a033f",
+        "dependencyInstallInvoked": true,
+        "files": 151,
+        "generationInvoked": true,
+        "manifestSha256": "64fb286fe390f1f85282d203726c8de7454f091bbdd306039c262e2e2a96ce2f",
+        "protocolSelectionChanged": false,
+        "state": "Verified"
+      },
+      "originalArchives": [
+        {
+          "archive": "appendices-v1.5.zip",
+          "bytes": 884989,
+          "sha256": "2a2f49b6138bc09d7467580639656bd738be0693e572d4c6a96313053df90780"
+        },
+        {
+          "archive": "edition4.zip",
+          "bytes": 10381513,
+          "sha256": "b9d4f2aa7a8064662b5bf68108b73dd91dc6279bcdb6033fed1bd31563c98109"
+        },
+        {
+          "archive": "errata-2026-11.zip",
+          "bytes": 748717,
+          "sha256": "f48904cecffde9cf30cecebcd0cc2fba072d16a194053f92bf5df1c7c840ede7"
+        }
+      ],
+      "guard": {
+        "ok": true,
+        "baseline": "ocpp201-ed4-errata-2026-11-app15",
+        "schemas": 128,
+        "localRefs": 667,
+        "generationInvoked": false
+      },
+      "cacheFilesCheckedForReuse": 162,
+      "privateDependencyFilesCheckedForReuse": 569,
+      "cacheAndDependencyHashesAndMtimesUnchangedOnReuse": true,
+      "corruptAotRefusedWithoutRegeneration": true,
+      "originalAotRestored": true,
+      "temporaryFixturePackageVersionChangeReusedOriginalAuthority": true,
+      "normalProtectionUnchangedAtFixtureCompletion": true,
+      "nativeOutputsPresent": false,
+      "artifactPins": {
+        ".local/ocpp201-runtime/artifacts/build-manifest.json": "64fb286fe390f1f85282d203726c8de7454f091bbdd306039c262e2e2a96ce2f",
+        ".local/ocpp201-runtime/runtime/pinned_build.js": "70164857e4f8c29ea6d167950a1386ec9cfe57a823f43502d851cb0ff2c6e384",
+        ".local/ocpp201-runtime/runtime/private-validations.js": "63cc59ecea85f4e4ee478a1da4fc3e7b192576e3bd3e5ecb520cef09c85c0138",
+        "tools/ocpp201-validator/package-lock.json": "ba94d343b501d9d6613d443b91db8b4a6cee3bfcdc915e8e6d6cfc475b1b07ea"
+      }
+    },
+    {
+      "fixture": ".local/dev045-bootstrap-qualification/npm1082/source",
+      "checkpoint": ".local/dev045-bootstrap-qualification/npm1082/checkpoint-npm1082",
+      "report": {
+        "path": ".local/dev045-bootstrap-qualification/npm1082/checkpoint-npm1082/report.json",
+        "sha256": "0d14833a019347174bb7ba4256346432826bf6a83d2dad393003e90ed095e800"
+      },
+      "snapshotManifestSha256": "464a6af2b0d58cdc1b7bef6be0e42d94637697c3b3034e9ca994d7a12d9bc8e3",
+      "status": "Passed",
+      "steps": 8,
+      "toolScope": "Declared npm through documented scoped selection",
+      "hostTools": {
+        "node": "v22.23.2",
+        "npm": "10.8.2",
+        "python": "3.11.6"
+      },
+      "installedPrivateVersions": {
+        "ajv": "8.20.0",
+        "ajv-formats": "3.0.1",
+        "esbuild": "0.28.2"
+      },
+      "initialCache": "Absent; no root cache/standards or node_modules copied",
+      "sourceFiles": 22,
+      "sourceHashesPreserved": true,
+      "observations": [
+        {
+          "name": "missing-verify-only",
+          "seconds": 0.142,
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "logSha256": "e06c964d712001540c92782c59b4b4107647f0a15fed0c763e790905e5eb108a"
+        },
+        {
+          "name": "fresh-missing-prepare",
+          "seconds": 44.178,
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "logSha256": "5c872b379cfeb6fc9940da4e8d9b338c8a1d5d0012ca2413a7780c6aa1bfc8d2"
+        },
+        {
+          "name": "selected-source-guard",
+          "seconds": 0.252,
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "logSha256": "aaec4a03e4d89f921b8748e3b03d5801ef0235dcbba590e097e9555ea34fa787"
+        },
+        {
+          "name": "intact-default-reuse",
+          "seconds": 0.266,
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "logSha256": "1dde33b38ba8e4b1ffc981c89bb0b921d01be150e2ef78fe87064ddd1537fb1b"
+        },
+        {
+          "name": "intact-verify-only",
+          "seconds": 0.256,
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "logSha256": "7b16f6788e804dfd140d68e68267d86eb9a654149cb8215a00c1af38a030b0e0"
+        },
+        {
+          "name": "corrupt-default-refusal",
+          "seconds": 0.253,
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "logSha256": "a2e6ba28b0277ed3dae404f7edc19c1da1b3a8a97f7f925fb3a4f281214a58c7"
+        },
+        {
+          "name": "restored-verify-only",
+          "seconds": 0.212,
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "logSha256": "7b16f6788e804dfd140d68e68267d86eb9a654149cb8215a00c1af38a030b0e0"
+        },
+        {
+          "name": "current-source-version-reuse",
+          "seconds": 0.247,
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "logSha256": "1dde33b38ba8e4b1ffc981c89bb0b921d01be150e2ef78fe87064ddd1537fb1b"
+        }
+      ],
+      "generation": {
+        "buildId": "94edc77b1706df1d5ee266f70bd7e4bc3d010507ac33b2f6690d85794e0a033f",
+        "dependencyInstallInvoked": true,
+        "files": 151,
+        "generationInvoked": true,
+        "manifestSha256": "64fb286fe390f1f85282d203726c8de7454f091bbdd306039c262e2e2a96ce2f",
+        "protocolSelectionChanged": false,
+        "state": "Verified"
+      },
+      "originalArchives": [
+        {
+          "archive": "appendices-v1.5.zip",
+          "bytes": 884989,
+          "sha256": "2a2f49b6138bc09d7467580639656bd738be0693e572d4c6a96313053df90780"
+        },
+        {
+          "archive": "edition4.zip",
+          "bytes": 10381513,
+          "sha256": "b9d4f2aa7a8064662b5bf68108b73dd91dc6279bcdb6033fed1bd31563c98109"
+        },
+        {
+          "archive": "errata-2026-11.zip",
+          "bytes": 748717,
+          "sha256": "f48904cecffde9cf30cecebcd0cc2fba072d16a194053f92bf5df1c7c840ede7"
+        }
+      ],
+      "guard": {
+        "ok": true,
+        "baseline": "ocpp201-ed4-errata-2026-11-app15",
+        "schemas": 128,
+        "localRefs": 667,
+        "generationInvoked": false
+      },
+      "cacheFilesCheckedForReuse": 162,
+      "privateDependencyFilesCheckedForReuse": 569,
+      "cacheAndDependencyHashesAndMtimesUnchangedOnReuse": true,
+      "corruptAotRefusedWithoutRegeneration": true,
+      "originalAotRestored": true,
+      "temporaryFixturePackageVersionChangeReusedOriginalAuthority": true,
+      "normalProtectionUnchangedAtFixtureCompletion": true,
+      "nativeOutputsPresent": false,
+      "artifactPins": {
+        ".local/ocpp201-runtime/artifacts/build-manifest.json": "64fb286fe390f1f85282d203726c8de7454f091bbdd306039c262e2e2a96ce2f",
+        ".local/ocpp201-runtime/runtime/pinned_build.js": "70164857e4f8c29ea6d167950a1386ec9cfe57a823f43502d851cb0ff2c6e384",
+        ".local/ocpp201-runtime/runtime/private-validations.js": "63cc59ecea85f4e4ee478a1da4fc3e7b192576e3bd3e5ecb520cef09c85c0138",
+        "tools/ocpp201-validator/package-lock.json": "ba94d343b501d9d6613d443b91db8b4a6cee3bfcdc915e8e6d6cfc475b1b07ea"
+      }
+    }
+  ],
+  "sourcePins": {
+    "apps/api/ocpp201-private.d.ts": "c915a1eb02689e70f98f87738e5e0486654c9c8c782c56a50ac3092d9c085906",
+    "apps/api/ocpp201-validator-qualification.ts": "004692dab5966e396fcbe543c12d7ae6b808999517b254b4a53fdcb31e2a4ee4",
+    "apps/api/ocpp201_validation.ts": "06f752f97e5923dfd2bb4162f3718d08f0bd29b0443017f42534f68599ccd7ed",
+    "docs/standards/ocpp201-baseline-candidate.json": "d990a144dfc340b3cea0426b9a71d416afd2aa39d0e1abe585286fbf0afd9c94",
+    "docs/standards/ocpp201-internal-action-selection.json": "53bcf00416dddc47675c1351929503cec36731645471c66a3bd975eee0d85311",
+    "docs/standards/ocpp201-local-selection.json": "e43d44cd564500c2725073318a499183ccd3dfea04d9a31358a3fb923b4f4d6d",
+    "package-lock.json": "99ee17eb0c36d1c1a74d8a40832902db4d239fb16e1f3c5492e235ec4b9bc3e5",
+    "package.json": "c3b281ed05f70e87fa46ed96eb40cee9ad0c27187a5b4e8901382e9ab98354bb",
+    "scripts/build_artifacts.py": "0879c7d1ae69c039a8150289998b27364fb6e4b186ec5afa04dd104bc2b26571",
+    "scripts/build_native.py": "432b16528db0b92167036a4421b1205c6b70e4657300823d3511f54a96acdbc5",
+    "scripts/build_ocpp201_validator.py": "4c94d30f72295a58a4cfab20ef4027daeb370c304f5656c0b6158542363348b7",
+    "scripts/ocpp201_candidate.py": "85d38308b901109da66f99a4fa1554de4a761a8dc3c38c54c50a793045c7f024",
+    "scripts/ocpp201_schema_guard.py": "d97b9108920781d2a906e5800562917cf688d0ea7d367651cb624b5f3065eb45",
+    "scripts/prepare_selected_standards.py": "530903f76b93fc1e77189f448721f730c1aafcc83c41a856088292550d53600b",
+    "scripts/runtime_compat.py": "1b5035b0218d8dc3637429e5672699a6fea2a819ebff0c1000d4c31cbf7a0eda",
+    "scripts/standards_guard.py": "959eb0f3501aa6a1740b94b1333979fd95730521c8ddaf4611c02ddf8b3deac2",
+    "tools/ocpp201-validator/README.md": "9ece4f29e21c7d3596ea4577c227e7de643c9ce30db077ff83b72898f723947b",
+    "tools/ocpp201-validator/generate.mjs": "eb14ddbc131e626bca4bd87e14657c76bf64eb8893ffe3515587397b11ffb795",
+    "tools/ocpp201-validator/package-lock.json": "ba94d343b501d9d6613d443b91db8b4a6cee3bfcdc915e8e6d6cfc475b1b07ea",
+    "tools/ocpp201-validator/package.json": "b46c5ca711f5af7dbecf80baaa59420fa4232c8f4d0450feb257a6302b0c23db",
+    "tools/ocpp201-validator/requirements.txt": "db80609342172182c1fb5a9f2fea1890ec04f7ed08fc528b1f8e408ea05e4500",
+    "tsconfig.json": "1418cc150232707a49ecef899918ad0659340bd2f648584aa72c9b6aea8d3655"
+  },
+  "baselinePolicy": {
+    "baselineId": "ocpp201-ed4-errata-2026-11-app15",
+    "candidateManifest": "docs/standards/ocpp201-baseline-candidate.json",
+    "selectionReceipt": "docs/standards/ocpp201-local-selection.json",
+    "actionReceipt": "docs/standards/ocpp201-internal-action-selection.json",
+    "newSelection": false,
+    "newActionsOrProfilesActivated": false,
+    "officialArchivesDownloadedOnlyIntoOwnedPrivateFixtures": true,
+    "normativeBodiesOrGeneratedCodePublished": false
+  },
+  "normalProtection": {
+    "atEachFixtureCompletion": {
+      "protectedConfigurationHashes": 7,
+      "artifactHashesAndMtimes": 159,
+      "unchanged": true
+    },
+    "postQualificationRecheck": {
+      "protectedConfigurationsUnchanged": 7,
+      "artifactHashesAndMtimesUnchanged": 158,
+      "changedOutsideFixture": {
+        "path": "dist/site-manifest.json",
+        "sha256": "d0d819e540a66b85f02db57cc4769e17fb83f28fdf935159eead70f26367d55c",
+        "cause": "Parent confirmed separate authorized console stale-label/copy site promotion after both fixtures completed",
+        "evidence": "docs/planning/evidence/dev045-console-followup.json"
+      }
+    },
+    "rootCacheCopiedOrRegenerated": false,
+    "rootDependencyInstallation": false,
+    "rootServicesOrDatabaseChangedByFixture": false
+  },
+  "scopeLimits": [
+    "Eight steps per fixture and17controlled cases are separate evidence groups, not an aggregate product acceptance count.",
+    "Only22necessary source/tool inputs copied per fixture; complete fresh source clone and root npm ci Not run.",
+    "First fixture used npm10.9.8; second asserted npm10.8.2 in the scoped child environment before any helper step. Outer tool selector remained shell npm10.9.8 with its own private npm cache.",
+    "Schema/AOT generation and integrity checks do not establish actual native validator execution, Main compilation/embedded pin binding, protocol behavior, OAuth/API/UI or full release acceptance.",
+    "No native compiler, product service, PostgreSQL or identity instance started in these fixtures.",
+    "Filesystem integrity checks retain trusted-owned-storage assumptions; hostile replacement/independent attestation not qualified.",
+    "Fresh fixture build authority differs from the preserved normal cache authority because recorded build-source snapshots changed; it was not installed into normal runtime."
+  ],
+  "remainingNotRun": [
+    "Full fresh clone/root dependency install",
+    "Actual native Main/private-input build and changed-input compile race",
+    "New native binding metadata against actual compiled binary",
+    "Fresh local application startup/real identity/database migrations",
+    "Both protocol paths plus run/evidence/audit HTTP acceptance from a fresh installation"
+  ],
+  "contract": "docs/local_selected_standards_bootstrap.md",
+  "contractSha256": "dcf7948f266e1225f377ce4804c6357734aacb4ad8d1db0ae66ab2c09a4d2b59"
+}

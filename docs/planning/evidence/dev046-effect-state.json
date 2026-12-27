@@ -1,0 +1,33 @@
+{
+  "format": "dev046-effect-state@1",
+  "status": "Controlled validation only; retained adapter pending",
+  "checks": {
+    "controlledCases": 18,
+    "failed": 0,
+    "skipped": 0,
+    "pythonDriverMethods": 1,
+    "pythonDriverSeconds": 0.278,
+    "strictTypeScript": "Passed"
+  },
+  "scope": "Validates supplied typed local state and original intent; synthetic source references do not prove actual retention, delivery or authority.",
+  "sourceSha256": {
+    "apps/api/device201/effects/state.ts": "79037954bfa7a87b007d9c7c2e32551d37c3b7ed88847f92f2163cdbf1f41621",
+    "tests/fixtures/device201_effect_state/tests.ts": "bb70bbc9a41ed88ef75283f23ee8356918f1ad513aa37229ed03993311c10895",
+    "tests/device201_effect_state_test.py": "9ce4d8040dadbd9a89ac2851bb441f430837a489bb560e566e36cbc72c900d8e"
+  },
+  "observed": [
+    "Exact eight model aliases and canonical values; StartupMode pending/runtime separation",
+    "Exact availability hierarchy and accepted reboot successor",
+    "Actual state fingerprint recomputed; source shape/classification and duplicate identity checks",
+    "Original before/actual after bound to exact ModelCommit/RuntimeCommit/AvailabilityCommit/ResetStarted",
+    "Unchanged compares complete state/revision",
+    "Append-only disposition rejects terminal late upgrades"
+  ],
+  "normalApplicationChanged": false,
+  "notRun": [
+    "Actual SQL effect/drain persistence",
+    "Retained original before/after source loading",
+    "Owned transport/current IAM integration",
+    "Whole device feature activation"
+  ]
+}

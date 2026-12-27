@@ -1,0 +1,93 @@
+{
+  "format": "device201-assessed-admission-candidate@1",
+  "status": "CanonicalSeamFiniteQualified_ActivationAndWholeResultPending",
+  "scope": "Original assessed parser/queued admission/full request/current operation/capture/retained plan source and immutable birth/volume guards; no actor/result/native/realOIDC/API claim",
+  "patchSha256": "f32b0a0ceb236719dd3181a04c554e441e778c4937279ded25aec4f90a4aab14",
+  "targets": 17,
+  "targetPins": {
+    "packages/contracts/ocpp201_device.ts": "e6390ccc42783297d37e409841431c0bafa5b66bd4a556ade94c075d77fd6f6b",
+    "apps/api/device201/admission.ts": "12cfa27daacf99af2b8782d98f1e445dea4f1d31ba7a15ec7ecbcd6b5b99f85e",
+    "apps/api/device201/authority/ports.ts": "cad77b4cb1bdcc236d39169f4cce56afb76692c8a65cfaee50149597d7d59b21",
+    "apps/api/device201/authority/authority.ts": "a0c94fdcd2d86a4954443c6c423a58886042d56a6b85d6c0700a61a70892883b",
+    "apps/api/device201/authority/session_source.ts": "1b7575b9f8cdb84b3be605d3a581ec0daaf6f9317fa250c9b7f1df265a648af5",
+    "apps/api/device201/authority/capture.ts": "b9e0d5dffb957215636f0e2bdd0b1f522187207718f65b390e2d14bbaf7eda42",
+    "apps/api/device201/authority/postgres.ts": "ffc97d90ba98795c6cc8e0983c00e31bdbd78d34ca67aab44e7e7419e655caac",
+    "apps/api/device201/authority/bootstrap.ts": "de2921405c7dd6cb5618b758cbe64dbfb343ff01bd8392c63d6614c97d9424ff",
+    "apps/api/device201/authority/schema.proposal.sql": "ea8335c33956b6cc50cc420094f1e8ffa7639fca913b30696d534133ec585f4b",
+    "apps/api/device201/authority/assessment_source.ts": "7977089b0558192a377a8819dbad313cd286272e0d71572960e538b2188fdaa8",
+    "apps/api/device201/results/plan.ts": "aa901be48b8ec5f4b52061e3872b31ed84fa42377543ff9b5cf93b5240e483ad",
+    "apps/api/device201/results/types.ts": "e2fd32ecb56144a800e544f101c0b3955e98a72c61c0180d8e9ad8e0e221f8d2",
+    "apps/api/device201/results/schema.proposal.sql": "6985d6fdde09fc15d3c8b35fd6d6fce89a963d728a7b64844b20ac281f9b00d2",
+    "tests/fixtures/device201_session_source/fixture.ts": "278c65a98f91ffecc29e5debc8af3a1d0d722fd2d16b2ba1fa5319d264f378e2",
+    "tests/fixtures/device201_session_source/assessed_tests.ts": "9b1ad356436ace3ef52379263faa9c48a90d0fadff0720b31ff246d04f13d8d2",
+    "tests/fixtures/device201_authority/assessed_capture_tests.ts": "ec85844eb31f693b9493143aada96251ee92e5d6b0b9e8fd6d23383b49b00e7c",
+    "tests/device201_assessed_session_test.py": "f627a448d70b0c05f5b8ebe2df78d8a360af3df5cf4f4d1bcd45142f4980ee62"
+  },
+  "controlled": {
+    "assessedSourceAndCurrentOperation": 22,
+    "captureAndDefaultDeny": 8,
+    "captureCountIncludesExisting": 4,
+    "sourceRegression": 14,
+    "activeSourceRegression": 10,
+    "authorityRegression": 38,
+    "strictTypeScript": "Passed",
+    "portableWrapper": {
+      "groups": 2,
+      "cases": 30,
+      "seconds": 0.558,
+      "passed": true,
+      "includesExistingCaptureCases": 4
+    }
+  },
+  "actualPG": {
+    "fullDDL": "PassedAllProposedGuards",
+    "queueCases": 9,
+    "queueSeconds": 5.1,
+    "sevenOriginalChargedRows": true,
+    "protocolDispatch": 0,
+    "actualMembershipAccountPolicySQL": true,
+    "opaqueRegistry": "ControlledFixture",
+    "catalog": "ControlledFixture",
+    "realOIDC": false,
+    "sourcePinsUnchanged": true,
+    "protected164Unchanged": true,
+    "ownedCleanupVerified": true,
+    "reportSha256": "39d2486814de9f39046ac02f55ec9f08fec9f8ab9a007b1483f09a7cec4fd62b",
+    "ddlReportSha256": "7107f47a0dfd3aeb2a56196863b8c5c4a73e69a17c78fd6f55ed07cc0771122d",
+    "overlap": "Perry compiler-only ran separately; no concurrent timed native control qualification; no queue performance acceptance claimed"
+  },
+  "checkpoint": {
+    "path": ".local/dev046-assessed-admission/checkpoint-queue9",
+    "manifestSha256": "c924ce8912c0b3df218d58c833e77a27be3f19c9964af26efc10b020576922a7",
+    "privateInputExcluded": true
+  },
+  "normalActivated": false,
+  "notRun": [
+    "Assessed first execution/actor/case/results",
+    "Native Perry assessed admission",
+    "Real current-account/OIDC",
+    "All post-await/current permission source-loss cases",
+    "Public routes/catalog/CLI/SDK/MCP/console",
+    "Final fresh integrated Main install"
+  ],
+  "history": [
+    "Initial build used top-level-await with CJS and failed before PG; fixed harness wraps main; no product failure or omitted guard.",
+    "Broader authority regression first failed because historical source_baseline excludes the already-promoted local planner setting. Test now independently asserts exactly one planner setting immediately after BEGIN and retains every original fence/commit event; all14atomic cases pass. No production guard or SQL was weakened."
+  ],
+  "candidateReportSha256": "8f496f6ba334aa10dd9fcf1b23f31a8e66c39b8b7c8813feaf76d520e961d145",
+  "rootPromotion": {
+    "canonical": true,
+    "patchSha256": "f32b0a0ceb236719dd3181a04c554e441e778c4937279ded25aec4f90a4aab14",
+    "controlledWrapperGroups": 2,
+    "controlledCases": 30,
+    "controlledWrapperSeconds": 0.603,
+    "sourceRegressionCases": 24,
+    "sourceWrapperSeconds": 0.388,
+    "authorityRegressionCases": 56,
+    "authorityWrapperSeconds": 0.434,
+    "executionRegressionCases": 41,
+    "executionWrapperSeconds": 2.97,
+    "productionTypeScript": "Passed",
+    "normalActivated": false
+  }
+}

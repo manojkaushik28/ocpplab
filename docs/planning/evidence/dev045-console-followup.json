@@ -1,0 +1,71 @@
+{
+  "task": "DEV-045",
+  "recordedAt": "2026-12-26T06:30:13.957276+00:00",
+  "status": "Passed scoped source/build/static HTTP follow-up; browser interaction NotRun for changed labels",
+  "changes": [
+    "Explicit previously-observed stale gate/check/evaluation labels, restored only after accepted fresh result.",
+    "Twenty implemented console operation dispositions; independent protocol201.validate remains tool-only.",
+    "Public exact five-action internal coverage, API next step, changelog and selected-bootstrap setup guidance."
+  ],
+  "controlledUi": {
+    "groupsPassed": 19,
+    "originalScenarios": 41,
+    "newTransitionScenario": 1,
+    "newTransitionCovers": [
+      "refresh wait",
+      "503 outage",
+      "capability-only refresh remains stale",
+      "successful result refresh",
+      "capability expiry",
+      "403 protected removal",
+      "recovery",
+      "410 payload clearing"
+    ]
+  },
+  "previewProxyHttpMethodsPassed": 4,
+  "clientDiscoveryMethodsPassed": 4,
+  "developerReferenceMethodsPassed": 4,
+  "actualOwnedAssetHttpMethodsPassed": 17,
+  "build": {
+    "typecheck": "Passed strict TypeScript through build",
+    "publicRoutes": 62,
+    "publicationAssetsChecked": 145,
+    "manifestBefore": "a864fd32746d31ee4ee561167999f228c1f003f1e7b9eaa396abc9eb5c13be29",
+    "manifestAfter": "d0d819e540a66b85f02db57cc4769e17fb83f28fdf935159eead70f26367d55c",
+    "apiUnchanged": "e536f3634d46c2f99cbcbcde44bfca8ffb75263701bbf6184aaa4e9db5b0d237",
+    "cliUnchanged": "83416e5a3f78c360ddad61a16bcf7906b044eaad634de9d879002cc5c60294e4"
+  },
+  "normalActivation": {
+    "atomicSitePromotion": true,
+    "priorSiteRetained": true,
+    "noDatabaseChanges": true,
+    "sevenProtectedConfigurationsUnchanged": true,
+    "apiReadiness200": true,
+    "liveCoveragePage200": true
+  },
+  "sourcePins": {
+    "apps/console/ocpp201_workspace.ts": "393cf35201c6fd58a5a2acb9f20a55dcfa61b17677647f2ee6fe82dcc96a6f96",
+    "tests/ocpp201_workspace_ui_test.py": "d4bc4ba411b7be9016540b17f986d730e538469858fe6e1b443325e5962bc073",
+    "packages/contracts/client_dispositions.json": "85acfced21628828e9bb1473b6cfd925a57c1009c5ffb07c3bd60d347aea54e5",
+    "scripts/pages.py": "29ba6ddef71df245277906ca1ed4193050004ab897bc5a9298f6b82b7662daa9",
+    "scripts/website_content.py": "4d1a23b57df5796c0e76a4a0e90f9530c7da408f7c60f27c568eac9f6fa3825f",
+    "scripts/build.py": "9b80e4a0bddfce67778783d10e5fd1ad9b7d53dcd39a1223cbea684abb753b1f",
+    "scripts/generate_clients.py": "0b3646ad243bc4cae35f9326e63e32d32312ea90f1c77b3759d59c66deeddc48",
+    "tests/test_public_website.py": "4f3736556cd2fb197979c2bfe419ba8dff6c9a046c44cdbbbb349a5e0b395247"
+  },
+  "privateEvidence": {
+    ".local/dev045-followup-ui/build.log": "620cfd0828ab0b10e9cca0ef47318ad80dab8f26fff7e7b69c5f13ac901ad3a1",
+    ".local/dev045-followup-ui/controlled-ui.log": "6e2d9b03da5c310afd68aad65b6c003b33d4da37623faf78531580d2bfe71ef7",
+    ".local/dev045-followup-ui/proxy.log": "256a7e3392392d334c60fb7be95382f51dd43682c9e90f15354a179e9c43c94f",
+    ".local/dev045-followup-ui/site-test.log": "232bfad13470beb4152171331bcff96c6cd09fd8b533aaa1c4fd1aaea7e90205",
+    ".local/dev045-followup-ui/site-test-result.json": "41cd4fc7496e28846338e5feecbc80b8c96a8fa132a24a1be48d5f974ea52b2e",
+    ".local/dev045-normal-refresh/client-discovery-current.log": "a34fbbb0df3c3c9c1e50318524bf6a7cb732d8cad251a7926a3f2b3d0d5b511a",
+    ".local/dev045-normal-refresh/developer-reference-current.log": "6c70beb7da530c4e03d2e8f76d524eb6c1834444e197f048d5e50d5d1bdcd040"
+  },
+  "limitations": [
+    "Controlled UI tests are not a rendered browser or accessibility acceptance.",
+    "Latest stale and export wording has not been observed in a browser.",
+    "API remains separately qualified e536; full eleven-method historical client parity not repeated.",
+    "Full source/native/install/services qualification and richer journal projection remain separate."
+  ]
+}

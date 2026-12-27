@@ -1,0 +1,80 @@
+{
+  "format": "dev046-public-journal-native@1",
+  "title": "Verify the current device journal reader under Perry",
+  "description": "A directly executed pinned Perry binary reads and parses complete public journals from four genuine fixedV2 Node-authored terminal workflows using actual PostgreSQL retained originals, current member/account checks and original source locks. This qualifies the current reader only.",
+  "status": "NativePublicJournalTenPassed;Inactive",
+  "normalActivated": false,
+  "report": {
+    "path": ".local/dev046-public-journal-native-pg/round-e73d1e53a079/report.json",
+    "sha256": "aead47d5c7e1967a7b80e28840e24e6b32d3e425987acb230b9e103ccb966010"
+  },
+  "finiteReceipt": {
+    "path": ".local/dev046-public-journal-native-pg/round-e73d1e53a079/finite-receipt.json",
+    "sha256": "4eb8259e733931ab93559682dff31c6bcb937cfdd77e6f8b755159827383db6b"
+  },
+  "compileReport": {
+    "path": ".local/dev046-public-journal-native-compile/compile-round1/report.json",
+    "sha256": "b90c3bccd35e5d069bdf726bd276ace8c8030034e72004d50da7dde5d047c6d9"
+  },
+  "nativeArtifacts": {
+    "binary": {
+      "path": ".local/dev046-public-journal-native-compile/public-journal-reader",
+      "sha256": "8b699ea303eba13220a3aa656375e649d0e15b1e14669e204210c67c59f5ee6b"
+    },
+    "compileReport": {
+      "path": ".local/dev046-public-journal-native-compile/compile-round1/report.json",
+      "sha256": "b90c3bccd35e5d069bdf726bd276ace8c8030034e72004d50da7dde5d047c6d9"
+    },
+    "compileReview": {
+      "path": ".local/dev046-public-journal-native-compile/review.json",
+      "sha256": "1c283f38a5151fe915012f5a0ad6e4e1f6e61c0d55996bc9e6f8211a2817801d"
+    },
+    "metadata": {
+      "path": ".local/dev046-public-journal-native-compile/public-journal-reader.build.json",
+      "sha256": "04ad582382015bec525ef50adfe56666f8cbd15f9fdeaef6a37282842f9a47a1"
+    }
+  },
+  "runtimeEvidence": {
+    "binarySha256": "8b699ea303eba13220a3aa656375e649d0e15b1e14669e204210c67c59f5ee6b",
+    "compileReportSha256": "b90c3bccd35e5d069bdf726bd276ace8c8030034e72004d50da7dde5d047c6d9",
+    "executionEngine": "PinnedPerryBinary",
+    "metadataSha256": "04ad582382015bec525ef50adfe56666f8cbd15f9fdeaef6a37282842f9a47a1",
+    "nativeBinaryInvoked": true,
+    "nodeReaderOnlySourceAnnotation": true,
+    "sourceAnnotationIsRuntimeAttestation": false
+  },
+  "nodeAuthorCases": 5,
+  "genuineNodeActors": 4,
+  "nativeReaderCases": 10,
+  "nodeAuthorSeconds": 77.538,
+  "nativeReaderSeconds": 21.068,
+  "seconds": 107.924,
+  "threeHistoriesPassedUnendedBlocked": true,
+  "sourceCount": 1798,
+  "sourceUnchanged": true,
+  "protectedCount": 164,
+  "protectedUnchanged": true,
+  "stderrBytes": 0,
+  "ownedGroupsGone": true,
+  "cleanup": {
+    "dataRemoved": true,
+    "independentOwnedPGDataAbsent": true,
+    "independentPortECONNREFUSED": true,
+    "independentSourceRoundAbsent": true,
+    "listenerAbsent": true,
+    "nodeAndNativeGroupsGone": true,
+    "normalPortsExcluded": true,
+    "ownedPGData": ".local/qualification/dev046-volume-a7dba498ee9f/workspace/.local/postgres",
+    "ownedPort": 64000,
+    "pgStatus3BeforeDataRemovalRequiredByExecutedDriver": true,
+    "privateInputsRemoved": true,
+    "stopped": true
+  },
+  "oneAttemptMarkerRetained": true,
+  "authorityScope": "Actual same-client current membership/user-policy/source SQL; controlled opaque human registry, operation catalog and historical plan/birth/cleanup fixtures. Real IAM is not inferred.",
+  "actorScope": "Unchanged previously sealed fixedV2 Node test author. No native actor/current-combined-control claim.",
+  "timingComparisonClaim": false,
+  "observerPacketExecuted": false,
+  "routeCatalogClientsConsoleActivation": "NotMounted",
+  "finalCombinedFreshInstall": "NotRun"
+}

@@ -1,0 +1,1620 @@
+{
+  "task": "DEV-033",
+  "reviewedAt": "2026-12-25T14:43:13.794314+00:00",
+  "siteManifestSha256": "89b1e22d6cf5e6c9df63f6ac5a7bbb55830e2a3cfe41e1d93420df6416a1fb2c",
+  "observations": {
+    "dev033-empty-screen-observations.json": {
+      "origin": "http://evlab-states-033.localhost:57542",
+      "rows": [
+        {
+          "screen": "overview",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "stations",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "suites",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "runs",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "health",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "sessions",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "traces",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "playground",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "models",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "sites",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "analytics",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "schedules",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "assistant",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "settings",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "team",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "developer-access",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "overview",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "stations",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "suites",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "runs",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "health",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "sessions",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "traces",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "playground",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "models",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "sites",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "analytics",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "schedules",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "assistant",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "settings",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "team",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        },
+        {
+          "screen": "developer-access",
+          "phase": "empty",
+          "role": "Operator",
+          "source": "Explicit disposable fixture authentication; actual native records",
+          "theme": "dark",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "ariaBusy": false,
+          "unlabelledFormControls": 0,
+          "alerts": 0,
+          "status": "Observed"
+        }
+      ],
+      "keyboardRegions": {
+        "suites": {
+          "caption": "Saved suite revisions",
+          "mobileClient": 286,
+          "mobileContent": 398,
+          "codeRegions": 2
+        },
+        "models": {
+          "caption": "Immutable station models and simulator compatibility",
+          "mobileClient": 244,
+          "mobileContent": 427
+        },
+        "analytics": {
+          "caption": "Daily run submissions and assertion failures",
+          "mobileClient": 244,
+          "mobileContent": 244
+        },
+        "settings": {
+          "captions": [
+            "Workspace projects",
+            "Workspace environments"
+          ],
+          "mobileClient": 244,
+          "mobileContent": [
+            318,
+            379
+          ]
+        },
+        "developer-access": {
+          "mobileClient": 244,
+          "mobileContent": 460,
+          "codeRegions": 2
+        }
+      },
+      "limitations": [
+        "Observed geometry/labels and ready states are not full screen-reader/contrast/zoom or all authority/fault states. Real-account enrollment is separate from this explicit fixture access."
+      ]
+    },
+    "dev033-rendered-style-observations.json": {
+      "rows": [
+        {
+          "screen": "overview",
+          "theme": "dark",
+          "measuredHtmlTextElements": 23,
+          "minimumRatio": 6.31,
+          "observedFailures": []
+        },
+        {
+          "screen": "stations",
+          "theme": "dark",
+          "measuredHtmlTextElements": 15,
+          "minimumRatio": 6.31,
+          "observedFailures": []
+        },
+        {
+          "screen": "suites",
+          "theme": "dark",
+          "measuredHtmlTextElements": 56,
+          "minimumRatio": 7.18,
+          "observedFailures": []
+        },
+        {
+          "screen": "runs",
+          "theme": "dark",
+          "measuredHtmlTextElements": 17,
+          "minimumRatio": 7.18,
+          "observedFailures": []
+        },
+        {
+          "screen": "health",
+          "theme": "dark",
+          "measuredHtmlTextElements": 48,
+          "minimumRatio": 6.31,
+          "observedFailures": []
+        },
+        {
+          "screen": "sessions",
+          "theme": "dark",
+          "measuredHtmlTextElements": 5,
+          "minimumRatio": 7.18,
+          "observedFailures": []
+        },
+        {
+          "screen": "traces",
+          "theme": "dark",
+          "measuredHtmlTextElements": 23,
+          "minimumRatio": 7.18,
+          "observedFailures": []
+        },
+        {
+          "screen": "playground",
+          "theme": "dark",
+          "measuredHtmlTextElements": 18,
+          "minimumRatio": 7.18,
+          "observedFailures": []
+        },
+        {
+          "screen": "models",
+          "theme": "dark",
+          "measuredHtmlTextElements": 42,
+          "minimumRatio": 7.18,
+          "observedFailures": []
+        },
+        {
+          "screen": "sites",
+          "theme": "dark",
+          "measuredHtmlTextElements": 11,
+          "minimumRatio": 7.18,
+          "observedFailures": []
+        },
+        {
+          "screen": "analytics",
+          "theme": "dark",
+          "measuredHtmlTextElements": 58,
+          "minimumRatio": 7.18,
+          "observedFailures": []
+        },
+        {
+          "screen": "schedules",
+          "theme": "dark",
+          "measuredHtmlTextElements": 18,
+          "minimumRatio": 7.18,
+          "observedFailures": []
+        },
+        {
+          "screen": "assistant",
+          "theme": "dark",
+          "measuredHtmlTextElements": 6,
+          "minimumRatio": 7.18,
+          "observedFailures": []
+        },
+        {
+          "screen": "settings",
+          "theme": "dark",
+          "measuredHtmlTextElements": 62,
+          "minimumRatio": 7.18,
+          "observedFailures": []
+        },
+        {
+          "screen": "team",
+          "theme": "dark",
+          "measuredHtmlTextElements": 2,
+          "minimumRatio": 7.18,
+          "observedFailures": []
+        },
+        {
+          "screen": "developer-access",
+          "theme": "dark",
+          "measuredHtmlTextElements": 137,
+          "minimumRatio": 7.18,
+          "observedFailures": []
+        },
+        {
+          "screen": "overview",
+          "theme": "light",
+          "measuredHtmlTextElements": 23,
+          "minimumRatio": 5.04,
+          "observedFailures": []
+        },
+        {
+          "screen": "stations",
+          "theme": "light",
+          "measuredHtmlTextElements": 15,
+          "minimumRatio": 5.04,
+          "observedFailures": []
+        },
+        {
+          "screen": "suites",
+          "theme": "light",
+          "measuredHtmlTextElements": 56,
+          "minimumRatio": 5.45,
+          "observedFailures": []
+        },
+        {
+          "screen": "runs",
+          "theme": "light",
+          "measuredHtmlTextElements": 17,
+          "minimumRatio": 5.74,
+          "observedFailures": []
+        },
+        {
+          "screen": "health",
+          "theme": "light",
+          "measuredHtmlTextElements": 48,
+          "minimumRatio": 5.04,
+          "observedFailures": []
+        },
+        {
+          "screen": "sessions",
+          "theme": "light",
+          "measuredHtmlTextElements": 5,
+          "minimumRatio": 5.74,
+          "observedFailures": []
+        },
+        {
+          "screen": "traces",
+          "theme": "light",
+          "measuredHtmlTextElements": 23,
+          "minimumRatio": 5.74,
+          "observedFailures": []
+        },
+        {
+          "screen": "playground",
+          "theme": "light",
+          "measuredHtmlTextElements": 18,
+          "minimumRatio": 5.74,
+          "observedFailures": []
+        },
+        {
+          "screen": "models",
+          "theme": "light",
+          "measuredHtmlTextElements": 42,
+          "minimumRatio": 5.45,
+          "observedFailures": []
+        },
+        {
+          "screen": "sites",
+          "theme": "light",
+          "measuredHtmlTextElements": 11,
+          "minimumRatio": 5.74,
+          "observedFailures": []
+        },
+        {
+          "screen": "analytics",
+          "theme": "light",
+          "measuredHtmlTextElements": 58,
+          "minimumRatio": 5.45,
+          "observedFailures": []
+        },
+        {
+          "screen": "schedules",
+          "theme": "light",
+          "measuredHtmlTextElements": 18,
+          "minimumRatio": 5.74,
+          "observedFailures": []
+        },
+        {
+          "screen": "assistant",
+          "theme": "light",
+          "measuredHtmlTextElements": 6,
+          "minimumRatio": 5.74,
+          "observedFailures": []
+        },
+        {
+          "screen": "settings",
+          "theme": "light",
+          "measuredHtmlTextElements": 62,
+          "minimumRatio": 5.45,
+          "observedFailures": []
+        },
+        {
+          "screen": "team",
+          "theme": "light",
+          "measuredHtmlTextElements": 2,
+          "minimumRatio": 5.74,
+          "observedFailures": []
+        },
+        {
+          "screen": "developer-access",
+          "theme": "light",
+          "measuredHtmlTextElements": 137,
+          "minimumRatio": 5.45,
+          "observedFailures": []
+        }
+      ],
+      "scope": "Rendered HTML foreground and nearest opaque background style sampling on explicit disposable Operator screens.",
+      "limitations": [
+        "Not a pixel/composited-opacity, SVG, disabled-control, screen-reader, actual zoom or whole WCAG conformance audit."
+      ]
+    },
+    "dev033-role-observations.json": {
+      "rows": [
+        {
+          "screen": "overview",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "stations",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "suites",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "runs",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "health",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "sessions",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "traces",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "playground",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "models",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "sites",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "analytics",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "schedules",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "assistant",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "settings",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "team",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "developer-access",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "overview",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "stations",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "suites",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "runs",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "health",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "sessions",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "traces",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "playground",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "models",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "sites",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "analytics",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "schedules",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "assistant",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "settings",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "team",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "developer-access",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 1280,
+          "documentWidth": 1280,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "overview",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "stations",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "suites",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "runs",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "health",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "sessions",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "traces",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "playground",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "models",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "sites",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "analytics",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "schedules",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "assistant",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "settings",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 343,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Before hidden-table-label containment fix"
+        },
+        {
+          "screen": "team",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "developer-access",
+          "role": "Administrator",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "overview",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "stations",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "suites",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "runs",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "health",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "sessions",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "traces",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "playground",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "models",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "sites",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "analytics",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "schedules",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "assistant",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "settings",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "team",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        },
+        {
+          "screen": "developer-access",
+          "role": "Viewer",
+          "theme": "light",
+          "viewport": 320,
+          "documentWidth": 320,
+          "loadState": "ready",
+          "unlabelledControls": 0,
+          "alerts": 0,
+          "observed": "Ready"
+        }
+      ],
+      "specificFindings": [
+        "Viewer station-create shortcut remained visible and direct route failed on a missing form; guard/hiding fix then verified ready read-only explanation, zero forms and hidden shortcut.",
+        "Administrator mobile settings root width 343 vs viewport 320 traced to the absolute label for rename-environments-local escaping an unpositioned table scroll region."
+      ],
+      "limitations": [
+        "Fixture authentication with real scoped native records; real-account enrollment is separately qualified. No credential/membership mutations or complete screen-reader/zoom claim."
+      ],
+      "corrections": {
+        "administratorSettings": {
+          "viewport": 320,
+          "beforeWidth": 343,
+          "afterWidth": 320,
+          "tableRegionsRetainHorizontalScrollAndKeyboardFocus": true
+        },
+        "viewerStationCreate": {
+          "loadState": "ready",
+          "creationForms": 0,
+          "shortcutHidden": true,
+          "message": "Viewer access is read-only."
+        }
+      }
+    },
+    "dev033-station-ack-proof.json": {
+      "hideNextStationAck": false,
+      "attempts": [
+        {
+          "keySha256": "1b0dc4f09fe6b7c859cf2df18093e683912b992d19f429ba203f65ddb247b2c0",
+          "bodySha256": "b73c27ddc3d119788ee850cddbc7eb4b6fd2d29d4abb2be5222e45bf64797ad3",
+          "nativeStatus": 201
+        },
+        {
+          "keySha256": "1b0dc4f09fe6b7c859cf2df18093e683912b992d19f429ba203f65ddb247b2c0",
+          "bodySha256": "b73c27ddc3d119788ee850cddbc7eb4b6fd2d29d4abb2be5222e45bf64797ad3",
+          "nativeStatus": 201
+        }
+      ],
+      "created": [
+        "dc69b528-45b4-420e-ac88-4147e7b59e07",
+        "dc69b528-45b4-420e-ac88-4147e7b59e07"
+      ],
+      "command": "7c891f6b-827d-470d-b0d4-68b536bcc1c7",
+      "stationCount": 1
+    },
+    "dev033-populated-observations.json": {
+      "task": "DEV-033",
+      "origin": "http://evlab-states-033.localhost:57542",
+      "role": "Operator",
+      "theme": "light",
+      "screens": [
+        "overview",
+        "stations",
+        "suites",
+        "runs",
+        "health",
+        "sessions",
+        "traces",
+        "playground",
+        "models",
+        "sites",
+        "analytics",
+        "schedules",
+        "assistant",
+        "settings",
+        "team",
+        "developer-access"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "listRows": 32,
+      "detailScreens": [
+        "station with retained connection observations",
+        "native Passed run",
+        "native Failed run"
+      ],
+      "detailRows": 6,
+      "observed": {
+        "allReady": true,
+        "allBusyFalse": true,
+        "documentWidthEqualsViewport": true,
+        "unlabelledControls": 0,
+        "alertErrors": 0,
+        "tableRegionsNamedKeyboardFocusable": true,
+        "codeRegionsNamedKeyboardFocusable": true
+      },
+      "sourceNavigation": {
+        "failedComparison": {
+          "expected": 150,
+          "observed": 123,
+          "sourceFrame": 33,
+          "action": "MeterValues",
+          "wireValue": "123"
+        },
+        "keyboard320": {
+          "opensFrame": true,
+          "focus": "SUMMARY"
+        },
+        "pointer1280": {
+          "closedToOpen": true,
+          "focus": "SUMMARY"
+        },
+        "pointer320": "Locator pointer attempt did not open the clipped table link; keyboard activation passed. Retain narrow pointer interaction for follow-up; do not claim it passed."
+      },
+      "readRecovery": {
+        "ownedApiPaused": true,
+        "unavailableScreenObserved": true,
+        "explicitTryAgainRecoveredOriginalStation": true,
+        "recoveredHeadingFocused": true
+      },
+      "limitations": [
+        "Explicit development identities, not customer-account authentication.",
+        "Not full assistive-technology, actual zoom or full motion-preference acceptance."
+      ]
+    },
+    "dev033-enquiry-proof.json": {
+      "command": "df77fb2f-1bb3-4a94-b1c0-9dc413a78b4a",
+      "calls": 2,
+      "keyHashes": [
+        "520afbfa8a8594a2af30a0842f0e581b3ff003b8ce9e447a9b72e7701d568dd9",
+        "520afbfa8a8594a2af30a0842f0e581b3ff003b8ce9e447a9b72e7701d568dd9"
+      ],
+      "uniqueDeliveries": 1,
+      "receipts": [
+        "334525c5-317d-4792-af9f-15d0b4f31581"
+      ],
+      "metadata": [
+        {
+          "state": "Accepted",
+          "attempts": 2,
+          "receiptId": "334525c5-317d-4792-af9f-15d0b4f31581"
+        }
+      ]
+    }
+  },
+  "enquiryForm": [
+    "Submission disables every editable field and marks aria-busy while waiting.",
+    "Unconfirmed delivery preserves the original body/key and locks edits; retry becomes enabled and focused.",
+    "Explicit same-key retry recovered the original accepted receipt, removed submitted fields and focused the success notice.",
+    "After owned API outage, explicit Check availability again recovered the real form and focused Name."
+  ],
+  "publicNavigation": {
+    "before": {
+      "viewport": 645,
+      "documentWidth": 695
+    },
+    "after": [
+      {
+        "viewport": 621,
+        "documentWidth": 621
+      },
+      {
+        "viewport": 645,
+        "documentWidth": 645
+      },
+      {
+        "viewport": 700,
+        "documentWidth": 700
+      },
+      {
+        "viewport": 768,
+        "documentWidth": 768
+      },
+      {
+        "viewport": 800,
+        "documentWidth": 800
+      },
+      {
+        "viewport": 801,
+        "documentWidth": 801
+      }
+    ],
+    "menu645": "Open navigation shows links; Escape collapses and returns focus to menu-toggle."
+  },
+  "cleanup": {
+    "viewportReset": true,
+    "temporaryTabsClosed": true,
+    "ownedServicePortsReleased": true
+  },
+  "limitations": [
+    "Development identities supply the role/state inspection; these are not real-account login or enrollment tests.",
+    "Read-only HTML color samples exclude opacity compositing, SVG and disabled controls; token arithmetic and rendered sampling are not complete contrast conformance.",
+    "Narrow-screen pointer activation of a clipped table source link did not open it in this browser; keyboard 320px and pointer 1280px navigation did. Follow-up remains open.",
+    "Actual 200-percent browser zoom, screen reader, actual browser reduced-motion preference, complete account/invitation forms and whole release acceptance remain Not run."
+  ]
+}

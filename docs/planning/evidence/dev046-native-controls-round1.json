@@ -1,0 +1,105 @@
+{
+  "format": "local-device201-native-retained-controls@1",
+  "status": "Failed",
+  "phase": "OwnerRegistryDenied",
+  "cases": [
+    {
+      "case": "Controls",
+      "seconds": 6.757,
+      "exit": 2,
+      "observed": {
+        "ok": false,
+        "mode": "Controls",
+        "native": true,
+        "stage": "ActualNativeControl:WriteSettings",
+        "code": "NATIVE_CONTROL_REPLY_NOT_ACCEPTED",
+        "uncertain": false,
+        "controls": [],
+        "lastControl": {
+          "kind": "WriteSettings",
+          "transport": "TimedOut",
+          "response": "Unavailable"
+        },
+        "actorStatus": {
+          "state": "Ready",
+          "wireEpoch": 1,
+          "sourceClass": "RetainedPort",
+          "blockedReason": null,
+          "registration": "Accepted",
+          "heartbeatInFlight": false
+        },
+        "stationLastEffectFault": null,
+        "databaseScopes": 115
+      }
+    },
+    {
+      "case": "OwnerViewerDenied",
+      "seconds": 3.29,
+      "exit": 2,
+      "observed": {
+        "ok": false,
+        "mode": "OwnerViewerDenied",
+        "native": true,
+        "stage": "ActualCommonTerminal",
+        "code": "ORIGINAL_CLOSED_LIFECYCLE_REQUIRED",
+        "uncertain": false,
+        "controls": [],
+        "lastControl": null,
+        "actorStatus": {
+          "state": "Blocked",
+          "wireEpoch": 1,
+          "sourceClass": "RetainedPort",
+          "blockedReason": "ORIGINAL_MEMBERSHIP_REVOKED",
+          "registration": "Accepted",
+          "heartbeatInFlight": false
+        },
+        "stationLastEffectFault": null,
+        "databaseScopes": 71
+      }
+    },
+    {
+      "case": "OwnerRegistryDenied",
+      "seconds": 3.119,
+      "exit": 2,
+      "observed": {
+        "ok": false,
+        "mode": "OwnerRegistryDenied",
+        "native": true,
+        "stage": "ActualCommonTerminal",
+        "code": "NATIVE_ACTOR_NOT_CLOSED",
+        "uncertain": false,
+        "controls": [],
+        "lastControl": null,
+        "actorStatus": {
+          "state": "Blocked",
+          "wireEpoch": 1,
+          "sourceClass": "RetainedPort",
+          "blockedReason": "ORIGINAL_HUMAN_AUTHORITY_REVOKED",
+          "registration": "Accepted",
+          "heartbeatInFlight": false
+        },
+        "stationLastEffectFault": null,
+        "databaseScopes": 71
+      }
+    }
+  ],
+  "caseCount": 3,
+  "passed": 0,
+  "seconds": 17.362,
+  "rpcBudgetMs": 3000,
+  "actualClock": true,
+  "sourcePinsUnchanged": true,
+  "protectedUnchanged": true,
+  "protectedFiles": 164,
+  "normalActivated": false,
+  "scope": "Actual native Perry/PostgreSQL/selected validator/owned Station-CSMS peers/retained adapters/common terminal; synthetic original SQL admission and opaque registry ONLY controlled. Original Established membership/account/policy SQL actual. Not real IAM/OIDC.",
+  "notRun": [
+    "Real IAM/OIDC/service credentials",
+    "Physical effects",
+    "Active transaction/reconnect traffic",
+    "Common final result/gate",
+    "Worker/HTTP/normal activation"
+  ],
+  "sourceReportSha256": "e38485b30e47ddffc6e577892b937283cd20772782778c133309a0a0a93bcf89",
+  "qualificationBoundary": "Round1 pinned native graph before transport reply-close fix. First SetVariables timed out3s with actual Established membership/account/policy SQL and controlled opaque registry. Both distinct-owner before-wire assertions were reached. Full cases were0/3 because cleanup/strict status checks did not finish. Registry-denial strict Closed expectation is a harness error: Blocked history may coexist with actual Complete closure/release. Viewer closed-lifecycle witness condition remains under investigation. No native control success or real OIDC claim."
+}

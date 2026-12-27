@@ -1,0 +1,153 @@
+{
+  "scope": "Actual PG static SELECTs/current metadata guard/locks with controlled original admission/current registry; no actor/IAM/native fullfactory",
+  "observed": {
+    "ok": true,
+    "mode": "auto",
+    "cases": [
+      {
+        "name": "ExactSqlTextAndSameParameters",
+        "passed": true,
+        "queries": 2
+      },
+      {
+        "name": "FreshAlternateAndForeignScopes",
+        "passed": true,
+        "scopes": 3
+      },
+      {
+        "name": "FreshVolatileClock",
+        "passed": true,
+        "fresh": true
+      },
+      {
+        "name": "AutomaticPlanningBenchmark",
+        "passed": true,
+        "queryCalls": 480,
+        "transactionLocalJoin1": true,
+        "planCacheMode": "auto"
+      },
+      {
+        "name": "ConnectionLocalNamedInventory",
+        "passed": true,
+        "freshPlans": 0,
+        "independentPlans": 1
+      },
+      {
+        "name": "ShareLocksRetainedAcrossPreparedReuse",
+        "passed": true,
+        "blockedState": "55P03",
+        "releasedAfterCommit": true
+      },
+      {
+        "name": "SettingsResetAfterRollback",
+        "passed": true
+      },
+      {
+        "name": "SameNameChangedSqlHasNoSilentFallback",
+        "passed": true
+      },
+      {
+        "name": "ActualOriginalReaderMetadataPositive",
+        "passed": true,
+        "wireGrant": false,
+        "identityRegistry": "ControlledFixture"
+      },
+      {
+        "name": "CurrentViewerDenial",
+        "passed": true,
+        "denied": true,
+        "code": "CURRENT_RUN_SOURCE_UNAVAILABLE"
+      },
+      {
+        "name": "CurrentCancelDenial",
+        "passed": true,
+        "denied": true,
+        "code": "STORAGE_UNAVAILABLE"
+      },
+      {
+        "name": "CurrentLeaseExpiryDenial",
+        "passed": true,
+        "denied": true,
+        "code": "STORAGE_UNAVAILABLE"
+      },
+      {
+        "name": "EvidenceExpiryDenial",
+        "passed": true,
+        "denied": true,
+        "code": "CURRENT_ADMISSION_SOURCE_UNAVAILABLE"
+      },
+      {
+        "name": "SourcePurgeDenial",
+        "passed": true,
+        "denied": true,
+        "code": "SOURCE_FIELDS_INVALID"
+      }
+    ],
+    "timings": {
+      "admission": {
+        "default": {
+          "calls": 120,
+          "totalMs": 93.0294259999998,
+          "medianMs": 0.7657090000000011,
+          "p95Ms": 0.8900000000000148
+        },
+        "prepared": {
+          "calls": 120,
+          "totalMs": 24.414830999999936,
+          "medianMs": 0.19454100000001517,
+          "p95Ms": 0.241375000000005
+        }
+      },
+      "presence": {
+        "default": {
+          "calls": 120,
+          "totalMs": 40.12875599999998,
+          "medianMs": 0.3293329999999912,
+          "p95Ms": 0.3887499999999875
+        },
+        "prepared": {
+          "calls": 120,
+          "totalMs": 13.216914000000145,
+          "medianMs": 0.10616599999997334,
+          "p95Ms": 0.13066700000001674
+        }
+      }
+    },
+    "inventory": [
+      {
+        "name": "evlab_d201_admission_v1",
+        "sqlSha256": "4326b336f3d0ac325c92c1c518459173cf940662e3a39f9ed9fc2b1483d46eea",
+        "genericPlans": 121,
+        "customPlans": 5,
+        "fromSql": false
+      },
+      {
+        "name": "evlab_d201_source_presence_v1",
+        "sqlSha256": "59eefc206d238db7f5b154bf64aff6ee6a33993052be3ebe84ef3c75012da715",
+        "genericPlans": 117,
+        "customPlans": 5,
+        "fromSql": false
+      }
+    ],
+    "sqlIdentical": true,
+    "noDataCache": true,
+    "notRun": [
+      "Real IAM",
+      "Actual actor/wire grant",
+      "Native two-query integrated facade",
+      "Whole factory controls"
+    ]
+  },
+  "seconds": 4.464,
+  "sourceFiles": 31,
+  "sourceInventorySha256": "9b3d79314ce6c75e5507cabe9ae1b6b03399d35014486cf55791ec4204278ae3",
+  "protectedFiles": 164,
+  "normalActivated": false,
+  "rootWrapperSeconds": 4.863,
+  "sourceReportSha256": "c2b3a2328b1a3d5f782a75d7380b28e20236d36b73656cf05128aa50b00716d2",
+  "cleanup": {
+    "stopped": true,
+    "dataRemoved": true,
+    "port": 49223
+  }
+}

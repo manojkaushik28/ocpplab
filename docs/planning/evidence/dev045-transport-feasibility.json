@@ -1,0 +1,797 @@
+{
+  "task": "DEV-045",
+  "kind": "Generic WebSocket compatibility preparation; not OCPP qualification",
+  "status": "10 bounded native transport cases passed; product integration Not run",
+  "qualifiedAt": "2026-12-26T01:07:15.878107+00:00",
+  "environment": {
+    "perry": "perry 0.5.1665",
+    "llvm": "LLVM version 23.1.8-rust-1.103.0-nightly",
+    "ws": "8.23.4",
+    "host": "Darwin arm64",
+    "nodeTestPeer": "v22.23.2"
+  },
+  "testsRun": 10,
+  "passed": 10,
+  "failed": 0,
+  "ocppActionsExecuted": 0,
+  "runtimeEnabled": false,
+  "productApiIntegration": "Not run",
+  "L20108Acceptance": "Not run; this finite generic probe does not close the full matrix row",
+  "broaderCsmsRoleSupport": "Not run / not established",
+  "normalApplicationRuntimeAccessed": false,
+  "externalTargetsOrProvidersAccessed": false,
+  "sourceAndBuild": {
+    "nativeSource": {
+      "path": ".local/dev045-transport/workspace/probe.ts",
+      "bytes": 3188,
+      "sha256": "4b70bbc6e36795ee6cf80d234d3e1839775e18ff0ab8f2ef2d8e67a5426930af"
+    },
+    "testPeerSource": {
+      "path": ".local/dev045-transport/peer.mjs",
+      "bytes": 11139,
+      "sha256": "d28a4dff51ec8f2191ffc2efbc56388d2b29714562b525871add933808483a44"
+    },
+    "binary": {
+      "path": ".local/dev045-transport/bin/ws-probe",
+      "bytes": 25684408,
+      "sha256": "c348d654457d7eca95b31800edb452643a990596083d76477ca8135692ecd0dc"
+    },
+    "buildManifest": {
+      "path": ".local/dev045-transport/build.json",
+      "bytes": 2192,
+      "sha256": "2e9bcc390f2a8d5f72a0ed628e1703781fb0ffd25d748612516a5d342b0d2706"
+    },
+    "buildLog": {
+      "path": ".local/dev045-transport/build.log",
+      "bytes": 3185,
+      "sha256": "0902824ef19fb898774653da9ca56481619292b79d08c91db0a4cccd4f26c567"
+    },
+    "rawPrivateResult": {
+      "path": ".local/dev045-transport/results.json",
+      "bytes": 17120,
+      "sha256": "ee2c66258047baa0e1102c853b5b0519b8ae98b095cdda2ea35f676a9da207ff"
+    },
+    "rootPackageLock": {
+      "path": "package-lock.json",
+      "bytes": 128855,
+      "sha256": "99ee17eb0c36d1c1a74d8a40832902db4d239fb16e1f3c5492e235ec4b9bc3e5"
+    },
+    "toolBinaries": [
+      {
+        "path": "node_modules/@perryts/perry-darwin-arm64/bin/perry",
+        "bytes": 86625136,
+        "sha256": "5e6383d7ff5239bee3e1cf8fdf281e2cd8ff77814e8f3feaabbf92582d96d74d"
+      },
+      {
+        "path": "/Users/manojkaushik/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/llvm-objcopy",
+        "bytes": 244992,
+        "sha256": "5c8adda1a53d088a96229a2a36e34360c664fca56105d0d9755e723ccfe0d829"
+      },
+      {
+        "path": "/Users/manojkaushik/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/llvm-nm",
+        "bytes": 166072,
+        "sha256": "3ba35a33a64e1a6299d90dd2bacb960c69f0e14aa3241b56d2d32b551ea996d0"
+      },
+      {
+        "path": "/Users/manojkaushik/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/llvm-ar",
+        "bytes": 125032,
+        "sha256": "5a24cd226f5a5b169ae54e08a0ab6cefcf38f935dc4d839443e162c62f5a82d9"
+      }
+    ],
+    "guard": {
+      "flags": [
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "guard": {
+        "revision": "ws-close-null-buffer@1",
+        "package": "ws",
+        "version": "8.23.4",
+        "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+        "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+        "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+      }
+    },
+    "inputPins": {
+      ".local/dev045-transport/workspace/probe.ts": "4b70bbc6e36795ee6cf80d234d3e1839775e18ff0ab8f2ef2d8e67a5426930af",
+      "package-lock.json": "99ee17eb0c36d1c1a74d8a40832902db4d239fb16e1f3c5492e235ec4b9bc3e5",
+      "scripts/runtime_compat.py": "1b5035b0218d8dc3637429e5672699a6fea2a819ebff0c1000d4c31cbf7a0eda",
+      "scripts/build_native.py": "412b8ccaabe6e6524c34dbf8ea05e7f2d8d7eefc417a421e219a07bbaac51560",
+      "node_modules/ws/package.json": "70fb17fd7402375eae4abad2807c0fde68f00f63b94b73597d5cb41b23cca9cf",
+      "node_modules/ws/lib/permessage-deflate.js": "d7b2abde7973be67ca057681ddb8d38031478814906241583b8cc6ec1cc16ec0",
+      "node_modules/ws/lib/websocket.js": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+      "node_modules/.bin/perry": "717e41c482dcaa4c01ab569c273de0e1ae32418fef6cd4aeb3008225f3ef1e58"
+    },
+    "knownIncompleteBuildWarnings": false
+  },
+  "observations": {
+    "nativeServerAndClientBothNegotiated": "permessage-deflate; server_no_context_takeover; client_no_context_takeover",
+    "actualCompressionProof": "RSV1 observed on actual text frames in both directions; decoded UTF-8 equality checked, not only extension headers",
+    "smallNodeUtf8DecodedBytes": 39,
+    "boundary": {
+      "decodedBytes": 65536,
+      "utf8Characters": 32768,
+      "encodedDeflatePayloadBytes": 82,
+      "bothRoles": "Decoded/verified; normal close1000"
+    },
+    "boundedOversize": {
+      "decodedBytes": 71680,
+      "utf8Characters": 35840,
+      "encodedDeflatePayloadBytes": 89,
+      "bothRoles": "Close1009; WS_ERR_UNSUPPORTED_MESSAGE_LENGTH; no application decode callback or echo"
+    },
+    "malformedDeflate": {
+      "encodedPayloadBytes": 4,
+      "bothRoles": "Close1007; Z_DATA_ERROR invalid block type; no decode or echo"
+    },
+    "extensionDecline": "Server accepts client without offer; client accepts server declining offer; both complete UTF-8 exchange/close1000"
+  },
+  "cases": [
+    {
+      "name": "server-no-extension-utf8",
+      "role": "NativeServer",
+      "status": "Passed",
+      "compressionRequested": false,
+      "offeredExtension": null,
+      "responseExtension": null,
+      "negotiatedExtension": "",
+      "closeCode": 1000,
+      "nativeEvents": [
+        {
+          "kind": "ready",
+          "role": "server",
+          "maxPayload": 65536
+        },
+        {
+          "kind": "connection",
+          "extensions": ""
+        },
+        {
+          "kind": "decoded",
+          "bytes": 39
+        },
+        {
+          "kind": "close",
+          "code": 1000
+        }
+      ],
+      "nativeExit": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "nodeToNativeFrames": [
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 1,
+          "masked": true,
+          "encodedPayloadBytes": 39
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": true,
+          "encodedPayloadBytes": 2
+        }
+      ],
+      "nativeToNodeFrames": [
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 1,
+          "masked": false,
+          "encodedPayloadBytes": 39
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": false,
+          "encodedPayloadBytes": 2
+        }
+      ]
+    },
+    {
+      "name": "server-negotiated-utf8",
+      "role": "NativeServer",
+      "status": "Passed",
+      "compressionRequested": true,
+      "offeredExtension": "permessage-deflate; server_no_context_takeover; client_no_context_takeover; client_max_window_bits",
+      "responseExtension": "permessage-deflate; server_no_context_takeover; client_no_context_takeover",
+      "negotiatedExtension": "permessage-deflate",
+      "closeCode": 1000,
+      "nativeEvents": [
+        {
+          "kind": "ready",
+          "role": "server",
+          "maxPayload": 65536
+        },
+        {
+          "kind": "connection",
+          "extensions": "permessage-deflate"
+        },
+        {
+          "kind": "decoded",
+          "bytes": 39
+        },
+        {
+          "kind": "close",
+          "code": 1000
+        }
+      ],
+      "nativeExit": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "nodeToNativeFrames": [
+        {
+          "fin": true,
+          "rsv1": true,
+          "opcode": 1,
+          "masked": true,
+          "encodedPayloadBytes": 45
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": true,
+          "encodedPayloadBytes": 2
+        }
+      ],
+      "nativeToNodeFrames": [
+        {
+          "fin": true,
+          "rsv1": true,
+          "opcode": 1,
+          "masked": false,
+          "encodedPayloadBytes": 45
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": false,
+          "encodedPayloadBytes": 2
+        }
+      ]
+    },
+    {
+      "name": "server-65536-decoded-utf8",
+      "role": "NativeServer",
+      "status": "Passed",
+      "compressionRequested": true,
+      "offeredExtension": "permessage-deflate; server_no_context_takeover; client_no_context_takeover; client_max_window_bits",
+      "responseExtension": "permessage-deflate; server_no_context_takeover; client_no_context_takeover",
+      "negotiatedExtension": "permessage-deflate",
+      "closeCode": 1000,
+      "nativeEvents": [
+        {
+          "kind": "ready",
+          "role": "server",
+          "maxPayload": 65536
+        },
+        {
+          "kind": "connection",
+          "extensions": "permessage-deflate"
+        },
+        {
+          "kind": "decoded",
+          "bytes": 65536
+        }
+      ],
+      "nativeExit": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "nodeToNativeFrames": [
+        {
+          "fin": true,
+          "rsv1": true,
+          "opcode": 1,
+          "masked": true,
+          "encodedPayloadBytes": 82
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": true,
+          "encodedPayloadBytes": 2
+        }
+      ],
+      "nativeToNodeFrames": [
+        {
+          "fin": true,
+          "rsv1": true,
+          "opcode": 1,
+          "masked": false,
+          "encodedPayloadBytes": 82
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": false,
+          "encodedPayloadBytes": 2
+        }
+      ]
+    },
+    {
+      "name": "server-70k-decoded-refused",
+      "role": "NativeServer",
+      "status": "Passed",
+      "compressionRequested": true,
+      "offeredExtension": "permessage-deflate; server_no_context_takeover; client_no_context_takeover; client_max_window_bits",
+      "responseExtension": "permessage-deflate; server_no_context_takeover; client_no_context_takeover",
+      "negotiatedExtension": "permessage-deflate",
+      "closeCode": 1009,
+      "nativeEvents": [
+        {
+          "kind": "ready",
+          "role": "server",
+          "maxPayload": 65536
+        },
+        {
+          "kind": "connection",
+          "extensions": "permessage-deflate"
+        },
+        {
+          "kind": "error",
+          "code": "WS_ERR_UNSUPPORTED_MESSAGE_LENGTH",
+          "message": "Max payload size exceeded"
+        },
+        {
+          "kind": "close",
+          "code": 1006
+        }
+      ],
+      "nativeExit": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "nodeToNativeFrames": [
+        {
+          "fin": true,
+          "rsv1": true,
+          "opcode": 1,
+          "masked": true,
+          "encodedPayloadBytes": 89
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": true,
+          "encodedPayloadBytes": 2
+        }
+      ],
+      "nativeToNodeFrames": [
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": false,
+          "encodedPayloadBytes": 2
+        }
+      ]
+    },
+    {
+      "name": "server-invalid-compressed-refused",
+      "role": "NativeServer",
+      "status": "Passed",
+      "compressionRequested": true,
+      "offeredExtension": "permessage-deflate; server_no_context_takeover; client_no_context_takeover; client_max_window_bits",
+      "responseExtension": "permessage-deflate; server_no_context_takeover; client_no_context_takeover",
+      "negotiatedExtension": "permessage-deflate",
+      "closeCode": 1007,
+      "nativeEvents": [
+        {
+          "kind": "ready",
+          "role": "server",
+          "maxPayload": 65536
+        },
+        {
+          "kind": "connection",
+          "extensions": "permessage-deflate"
+        },
+        {
+          "kind": "error",
+          "code": "Z_DATA_ERROR",
+          "message": "invalid block type"
+        }
+      ],
+      "nativeExit": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "nodeToNativeFrames": [
+        {
+          "fin": true,
+          "rsv1": true,
+          "opcode": 1,
+          "masked": true,
+          "encodedPayloadBytes": 4
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": true,
+          "encodedPayloadBytes": 2
+        }
+      ],
+      "nativeToNodeFrames": [
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": false,
+          "encodedPayloadBytes": 2
+        }
+      ]
+    },
+    {
+      "name": "client-no-extension-utf8",
+      "role": "NativeClient",
+      "status": "Passed",
+      "compressionRequested": false,
+      "offeredExtension": "permessage-deflate; server_no_context_takeover; client_no_context_takeover; client_max_window_bits",
+      "responseExtension": null,
+      "negotiatedExtension": "",
+      "closeCode": 1000,
+      "nativeEvents": [
+        {
+          "kind": "open",
+          "extensions": ""
+        },
+        {
+          "kind": "decoded",
+          "bytes": 39,
+          "binary": false
+        },
+        {
+          "kind": "verified",
+          "scenario": "roundtrip"
+        },
+        {
+          "kind": "close",
+          "code": 1000
+        }
+      ],
+      "nativeExit": {
+        "code": 0,
+        "signal": null
+      },
+      "nodeToNativeFrames": [
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 1,
+          "masked": false,
+          "encodedPayloadBytes": 39
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": false,
+          "encodedPayloadBytes": 2
+        }
+      ],
+      "nativeToNodeFrames": [
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 1,
+          "masked": true,
+          "encodedPayloadBytes": 41
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 1,
+          "masked": true,
+          "encodedPayloadBytes": 10
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": true,
+          "encodedPayloadBytes": 2
+        }
+      ]
+    },
+    {
+      "name": "client-negotiated-utf8",
+      "role": "NativeClient",
+      "status": "Passed",
+      "compressionRequested": true,
+      "offeredExtension": "permessage-deflate; server_no_context_takeover; client_no_context_takeover; client_max_window_bits",
+      "responseExtension": "Sec-WebSocket-Extensions: permessage-deflate; server_no_context_takeover; client_no_context_takeover",
+      "negotiatedExtension": "permessage-deflate",
+      "closeCode": 1000,
+      "nativeEvents": [
+        {
+          "kind": "open",
+          "extensions": "permessage-deflate"
+        },
+        {
+          "kind": "decoded",
+          "bytes": 39,
+          "binary": false
+        },
+        {
+          "kind": "verified",
+          "scenario": "roundtrip"
+        },
+        {
+          "kind": "close",
+          "code": 1000
+        }
+      ],
+      "nativeExit": {
+        "code": 0,
+        "signal": null
+      },
+      "nodeToNativeFrames": [
+        {
+          "fin": true,
+          "rsv1": true,
+          "opcode": 1,
+          "masked": false,
+          "encodedPayloadBytes": 45
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": false,
+          "encodedPayloadBytes": 2
+        }
+      ],
+      "nativeToNodeFrames": [
+        {
+          "fin": true,
+          "rsv1": true,
+          "opcode": 1,
+          "masked": true,
+          "encodedPayloadBytes": 47
+        },
+        {
+          "fin": true,
+          "rsv1": true,
+          "opcode": 1,
+          "masked": true,
+          "encodedPayloadBytes": 12
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": true,
+          "encodedPayloadBytes": 2
+        }
+      ]
+    },
+    {
+      "name": "client-65536-decoded-utf8",
+      "role": "NativeClient",
+      "status": "Passed",
+      "compressionRequested": true,
+      "offeredExtension": "permessage-deflate; server_no_context_takeover; client_no_context_takeover; client_max_window_bits",
+      "responseExtension": "Sec-WebSocket-Extensions: permessage-deflate; server_no_context_takeover; client_no_context_takeover",
+      "negotiatedExtension": "permessage-deflate",
+      "closeCode": 1000,
+      "nativeEvents": [
+        {
+          "kind": "open",
+          "extensions": "permessage-deflate"
+        },
+        {
+          "kind": "decoded",
+          "bytes": 65536,
+          "binary": false
+        },
+        {
+          "kind": "verified",
+          "scenario": "boundary"
+        },
+        {
+          "kind": "close",
+          "code": 1000
+        }
+      ],
+      "nativeExit": {
+        "code": 0,
+        "signal": null
+      },
+      "nodeToNativeFrames": [
+        {
+          "fin": true,
+          "rsv1": true,
+          "opcode": 1,
+          "masked": false,
+          "encodedPayloadBytes": 82
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": false,
+          "encodedPayloadBytes": 2
+        }
+      ],
+      "nativeToNodeFrames": [
+        {
+          "fin": true,
+          "rsv1": true,
+          "opcode": 1,
+          "masked": true,
+          "encodedPayloadBytes": 14
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": true,
+          "encodedPayloadBytes": 2
+        }
+      ]
+    },
+    {
+      "name": "client-70k-decoded-refused",
+      "role": "NativeClient",
+      "status": "Passed",
+      "compressionRequested": true,
+      "offeredExtension": "permessage-deflate; server_no_context_takeover; client_no_context_takeover; client_max_window_bits",
+      "responseExtension": "Sec-WebSocket-Extensions: permessage-deflate; server_no_context_takeover; client_no_context_takeover",
+      "negotiatedExtension": "permessage-deflate",
+      "closeCode": 1009,
+      "nativeEvents": [
+        {
+          "kind": "open",
+          "extensions": "permessage-deflate"
+        },
+        {
+          "kind": "error",
+          "code": "WS_ERR_UNSUPPORTED_MESSAGE_LENGTH",
+          "message": "Max payload size exceeded"
+        },
+        {
+          "kind": "close",
+          "code": 1006
+        }
+      ],
+      "nativeExit": {
+        "code": 0,
+        "signal": null
+      },
+      "nodeToNativeFrames": [
+        {
+          "fin": true,
+          "rsv1": true,
+          "opcode": 1,
+          "masked": false,
+          "encodedPayloadBytes": 89
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": false,
+          "encodedPayloadBytes": 2
+        }
+      ],
+      "nativeToNodeFrames": [
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": true,
+          "encodedPayloadBytes": 2
+        }
+      ]
+    },
+    {
+      "name": "client-invalid-compressed-refused",
+      "role": "NativeClient",
+      "status": "Passed",
+      "compressionRequested": true,
+      "offeredExtension": "permessage-deflate; server_no_context_takeover; client_no_context_takeover; client_max_window_bits",
+      "responseExtension": "Sec-WebSocket-Extensions: permessage-deflate; server_no_context_takeover; client_no_context_takeover",
+      "negotiatedExtension": "permessage-deflate",
+      "closeCode": 1007,
+      "nativeEvents": [
+        {
+          "kind": "open",
+          "extensions": "permessage-deflate"
+        },
+        {
+          "kind": "error",
+          "code": "Z_DATA_ERROR",
+          "message": "invalid block type"
+        },
+        {
+          "kind": "close",
+          "code": 1006
+        }
+      ],
+      "nativeExit": {
+        "code": 0,
+        "signal": null
+      },
+      "nodeToNativeFrames": [
+        {
+          "fin": true,
+          "rsv1": true,
+          "opcode": 1,
+          "masked": false,
+          "encodedPayloadBytes": 4
+        },
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": false,
+          "encodedPayloadBytes": 2
+        }
+      ],
+      "nativeToNodeFrames": [
+        {
+          "fin": true,
+          "rsv1": false,
+          "opcode": 8,
+          "masked": true,
+          "encodedPayloadBytes": 2
+        }
+      ]
+    }
+  ],
+  "cleanup": {
+    "nativeProcessesSpawned": 10,
+    "nativeExitsAwaited": 10,
+    "serverProcessesTerminatedAfterOwnedCase": 5,
+    "clientProcessesExitedZero": 5,
+    "ownedNodeServersClosed": 5,
+    "testHarnessExitedZero": true,
+    "basis": "Each spawned native exit and each owned Node server close callback awaited before harness exit"
+  },
+  "footprint": {
+    "privateDirectory": ".local/dev045-transport/",
+    "reportedDu": "25MiB",
+    "copies": "One24.5MB dual-role binary;200KB guarded ws copy; package symlinks"
+  },
+  "cacheObservation": {
+    "sharedCachePath": "node_modules/.cache/perry/assets.json",
+    "contentSha256": "afbd934b1908a2cf98a51d8960c7f7c9a577dcf8c47b01168343fbdb89e85dac",
+    "content": "{\n  \"version\": 1,\n  \"generated_modules\": [],\n  \"assets\": []\n}\n",
+    "resolutionFixed": "Private node_modules directory; per-package symlinks, private .cache",
+    "sharedSourcesAndMainBinariesModified": false
+  },
+  "preservedMainBinaries": {
+    "api": {
+      "path": ".local/native/control-api",
+      "bytes": 37566160,
+      "sha256": "ef3d036fcee15bc5d55880c3aaffa9b5a1818504f972047162ecbe06a82e5a3d"
+    },
+    "cli": {
+      "path": ".local/native/lab",
+      "bytes": 22689464,
+      "sha256": "b90f1b28e7c1d9188f75c49f98654d4308f147f92eab12aa633e8874ab3b72b7"
+    },
+    "matchesCoordinatingFreeze": true
+  },
+  "limitations": [
+    "Only generic owned loopback text/handshake/echo/error tests; no OCPP actions or adapter",
+    "Fragmentation, queue/backpressure/concurrency/context-takeover/window-size matrices and sustained pressure Not run",
+    "Malformed compressed data tested; invalid UTF-8 text frames were not tested",
+    "High-level transport lifetime, repeated resource pressure and recovery/leak bounds beyond these short connections Not run",
+    "Decoded limit proved only for these selected bounded cases; no unbounded decompression stress/bomb test",
+    "No dependency/source upgrade, Node product service, validator integration, capability advertisement or protocol support",
+    "Initial compiler asset-manifest cache write occurred through a node_modules symlink; empty manifest recorded, resolution corrected to private cache and original cache not restored or changed afterward",
+    "Private ignored preparation sources must be promoted into reviewed reproducible tests before product integration"
+  ]
+}

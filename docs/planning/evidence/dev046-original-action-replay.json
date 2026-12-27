@@ -1,0 +1,983 @@
+{
+  "format": "dev046-original-action-replay@1",
+  "title": "Replay original local device actions without redispatch or stale success",
+  "description": "A separately reviewed candidate passes all20 actual PostgreSQL/owned-socket replay, current ownership, pending-bound and private-body-loss checkpoints with28 exact denial observations. Two preceding stopped rounds remain preserved as separate historical evidence.",
+  "status": "IsolatedV3NodeActualSQLSocketTwentyPassed;CanonicalPromotionPending",
+  "normalActivated": false,
+  "canonicalPromoted": false,
+  "firstRound": {
+    "report": {
+      "path": ".local/dev046-original-action-replay-pg/round-45116103306c/report.json",
+      "sha256": "7560a93aa2f18413d0d2b464037e1940b908dcab3f5f2aa527d7349443a8573c"
+    },
+    "runtimeReview": {
+      "path": ".local/dev046-original-action-replay-pg/runtime-review.json",
+      "sha256": "6d4589590d25efb880c735fd12f536936785e61ab603aeb7a23d9bfb9b324d64"
+    },
+    "passedCheckpoints": [
+      {
+        "name": "A01 StepReplay",
+        "passed": true,
+        "witnesses": {
+          "originalCompleted": true,
+          "freshReplay": true,
+          "oneStep": true,
+          "noSourceGrowth": true
+        }
+      },
+      {
+        "name": "A02 CommandReplay",
+        "passed": true,
+        "witnesses": {
+          "genuineGetCompleted": true,
+          "currentOriginalAlias": true,
+          "noRedispatch": true,
+          "noSourceGrowth": true
+        }
+      },
+      {
+        "name": "A03 JoinBeforeResolution",
+        "passed": true,
+        "witnesses": {
+          "originalSelectionAckHeld": true,
+          "joinedBeforeResolutionReturn": true,
+          "oneResource": true,
+          "bothFulfilled": true
+        }
+      },
+      {
+        "name": "A04 SelectorSubstitution",
+        "passed": true,
+        "witnesses": {
+          "freshDifferentSelection": true,
+          "exactMismatch": true,
+          "noSubstitution": true,
+          "unusedCaseStillUsable": true
+        }
+      },
+      {
+        "name": "A05 OpaqueOwnerSubstitution",
+        "passed": true,
+        "witnesses": {
+          "samePrincipalDifferentCurrentRef": true,
+          "exactOwnerMismatch": true,
+          "originalContextNotRevoked": true,
+          "noSourceGrowth": true
+        }
+      },
+      {
+        "name": "A06 DifferentPrincipal",
+        "passed": true,
+        "witnesses": {
+          "independentCurrentPrincipal": true,
+          "exactAlreadyAttempted": true,
+          "noOwnerRewrite": true
+        }
+      },
+      {
+        "name": "A07 RemoveReadd",
+        "passed": true,
+        "witnesses": {
+          "membershipRemoveReaddObserved": true,
+          "newCurrentRevision": true,
+          "originalRevisionDenied": true,
+          "noResurrection": true
+        }
+      },
+      {
+        "name": "A08 MutationBusy",
+        "passed": true,
+        "witnesses": {
+          "originalHeld": true,
+          "exactBusy": true,
+          "secondDatabaseCalls": 0,
+          "originalActedOnce": true
+        }
+      },
+      {
+        "name": "A09 PendingEightSuccess",
+        "passed": true,
+        "witnesses": {
+          "pendingRequests": 8,
+          "ninthExactLimit": true,
+          "ninthDatabaseCalls": 0,
+          "allEightFulfilled": true,
+          "oneOriginalActuation": true,
+          "laneRecovered": true
+        }
+      },
+      {
+        "name": "A10 PendingEightFailure",
+        "passed": true,
+        "witnesses": {
+          "pendingRequests": 8,
+          "ninthExactLimit": true,
+          "allEightExactUncertainty": true,
+          "noOriginalAdmission": true,
+          "freshNewKeySameOrdinal": true,
+          "failedKeySticky": true,
+          "laneRecovered": true
+        }
+      },
+      {
+        "name": "A11 StickySelectionUnknown",
+        "passed": true,
+        "witnesses": {
+          "actualOriginalCommitAckLost": true,
+          "freshCurrentRetryRead": true,
+          "exactOriginalUncertainty": true,
+          "noAdmissionOrAdoption": true
+        }
+      },
+      {
+        "name": "A12 FinalCurrentTail",
+        "passed": true,
+        "witnesses": {
+          "firstCurrentProofReached": true,
+          "finalOriginalHeaderHeld": true,
+          "exactHumanRevoked": true,
+          "rollback": true,
+          "noCommitOrAdmission": true
+        }
+      },
+      {
+        "name": "B01 PlanBody",
+        "passed": true,
+        "witnesses": {
+          "originalPlanBodyPurged": true,
+          "exactMissingPayload": true,
+          "noBackfill": true,
+          "noSourceGrowth": true
+        }
+      },
+      {
+        "name": "B02 StepRequest",
+        "passed": true,
+        "witnesses": {
+          "originalStepRequestPurged": true,
+          "exactMissingRequest": true,
+          "noBackfill": true,
+          "noRedispatch": true
+        }
+      }
+    ],
+    "stoppedAt": "B03 StepAuthority",
+    "observedFailureCode": "REPLAY_EXACT_DENIAL_REQUIRED",
+    "actualB03ReplayCode": "NotRetained; generic fixture assertion masked actual settlement/code",
+    "sourceAttribution": "The frozen authority query INNER JOIN excludes a deleted private authority body. The reader therefore returns no authority row, predicting ORIGINAL_AUTHORITY_MISSING. The fixture expected ORIGINAL_AUTHORITY_PAYLOAD_MISSING. This is source attribution, not an observed actual error code.",
+    "firstFailurePreserved": true,
+    "automaticRetry": false,
+    "acceptanceWidened": false,
+    "sourceEdits": false,
+    "b03Cleanup": {
+      "name": "B03 StepAuthority",
+      "physicalClosedPeers": 2,
+      "cleanupRows": 1,
+      "onlineReleased": true,
+      "originalCloseCode": null,
+      "resultRows": 0
+    },
+    "seconds": 50.173,
+    "postgresqlVersion": "18.6 (Homebrew)",
+    "migrations": 49,
+    "fsync": "on",
+    "synchronousCommit": "on",
+    "processGroup": {
+      "started": true,
+      "mainExited": true,
+      "gone": true,
+      "termSent": false,
+      "killSent": false
+    },
+    "stderrBytes": 0,
+    "inputs": 1534,
+    "inputsUnchanged": true,
+    "protectedFiles": 164,
+    "protectedUnchanged": true,
+    "cleanup": {
+      "stopped": true,
+      "portClosed": true,
+      "dataRemoved": true,
+      "ownedPort": 51810,
+      "ownedOutput": ".local/qualification/dev046-volume-4f7e66b1a2b6"
+    },
+    "independentCleanupReceipt": {
+      "path": ".local/dev046-original-action-replay-pg/round-45116103306c/post-cleanup-receipt.json",
+      "sha256": "95b09ed64958d9ee74ab5f7a22215aba4e0ea0f35ef046029662d9a7eed76162"
+    },
+    "notRun": [
+      "Native",
+      "Real OIDC/exact developer grants",
+      "Autonomous heartbeat/renewal overlap",
+      "C capacity64 and D effects",
+      "Result sealing",
+      "Blocked finalization",
+      "Public idle Finish",
+      "Retirement/recovery/controller/routes/catalog/normal activation",
+      "B03 exact replay denial unresolved; B04-B08 not reached in first round"
+    ],
+    "status": "FirstActualRoundStoppedAfter14Of20AtB03;FixtureSuccessorUnderReview"
+  },
+  "successor": {
+    "report": {
+      "path": ".local/dev046-original-action-replay-v2/round-4393bf4d4549/report.json",
+      "sha256": "5bf22a7e5b7f6fbb6d5725ebc7d0be3313ae0f90b93e69972580dbef1898d009"
+    },
+    "runtimeReview": {
+      "path": ".local/dev046-original-action-replay-v2/runtime-review.json",
+      "sha256": "b796b76835b635e4950ab5f891aad61cc34d67f1ccbc3754b1423b00ae722509"
+    },
+    "productEdits": 0,
+    "fixtureCorrection": "Only exact B03 expectation plus safe closed settled/code diagnostics; declared namespace relocation",
+    "passedCheckpoints": 15,
+    "totalCheckpoints": 20,
+    "stoppedAt": "B04 CaseCompletion",
+    "failureCode": "REPLAY_EXACT_DENIAL_REQUIRED",
+    "negativeDiagnostics": [
+      {
+        "checkpoint": "A04 SelectorSubstitution",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_IDEMPOTENCY_MISMATCH"
+      },
+      {
+        "checkpoint": "A05 OpaqueOwnerSubstitution",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_IDEMPOTENCY_MISMATCH"
+      },
+      {
+        "checkpoint": "A06 DifferentPrincipal",
+        "settled": "Rejected",
+        "code": "ORIGINAL_CASE_ALREADY_ATTEMPTED"
+      },
+      {
+        "checkpoint": "A07 RemoveReadd",
+        "settled": "Rejected",
+        "code": "ORIGINAL_MEMBERSHIP_REVOKED"
+      },
+      {
+        "checkpoint": "A08 MutationBusy",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_MUTATION_BUSY"
+      },
+      {
+        "checkpoint": "A09 PendingEightSuccess",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_PENDING_LIMIT"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_PENDING_LIMIT"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A11 StickySelectionUnknown",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A11 StickySelectionUnknown",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A12 FinalCurrentTail",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_HUMAN_REVOKED"
+      },
+      {
+        "checkpoint": "B01 PlanBody",
+        "settled": "Rejected",
+        "code": "PLAN_ORIGINAL_PAYLOAD_MISSING"
+      },
+      {
+        "checkpoint": "B02 StepRequest",
+        "settled": "Rejected",
+        "code": "ORIGINAL_REQUEST_PAYLOAD_MISSING"
+      },
+      {
+        "checkpoint": "B03 StepAuthority",
+        "settled": "Rejected",
+        "code": "ORIGINAL_AUTHORITY_MISSING"
+      },
+      {
+        "checkpoint": "B04 CaseCompletion",
+        "settled": "Rejected",
+        "code": "STORAGE_UNAVAILABLE"
+      }
+    ],
+    "b03Observed": {
+      "settled": "Rejected",
+      "code": "ORIGINAL_AUTHORITY_MISSING",
+      "cleanupRows": 1,
+      "onlineReleased": true,
+      "physicalClosedPeers": 2
+    },
+    "b04Observed": {
+      "settled": "Rejected",
+      "code": "STORAGE_UNAVAILABLE",
+      "expected": "ORIGINAL_CASE_COMPLETION_MISSING"
+    },
+    "sourceAttribution": "The new replay callback throws ResultFault for a missing completion; PgDeviceRepository.owned only preserves SourceFault, while the authority adapter separately transports AuthorityFault/ControlError. The deterministic ResultFault is converted to STORAGE_UNAVAILABLE. This source trace is under review; no SQL error cause is inferred.",
+    "seconds": 55.245,
+    "sourceInputs": 2257,
+    "inputsUnchanged": true,
+    "protectedFiles": 164,
+    "protectedUnchanged": true,
+    "stderrBytes": 0,
+    "processGroup": {
+      "started": true,
+      "mainExited": true,
+      "gone": true,
+      "termSent": false,
+      "killSent": false
+    },
+    "cleanup": {
+      "stopped": true,
+      "portClosed": true,
+      "dataRemoved": true,
+      "ownedPort": 64000,
+      "ownedOutput": ".local/qualification/dev046-volume-68f47b86446d"
+    },
+    "independentCleanup": {
+      "path": ".local/dev046-original-action-replay-v2/round-4393bf4d4549/post-cleanup-receipt.json",
+      "sha256": "d56bf751132b93b45ef9c39ec18e8434536aef53c0aa383e22a65df038a843c8"
+    },
+    "prelaunchFailure": {
+      "path": ".local/dev046-original-action-replay-v2/prelaunch-env-failure/receipt.json",
+      "actualDriverStarted": false,
+      "extraKeyNames": [
+        "__CF_USER_TEXT_ENCODING"
+      ],
+      "correction": "Launcher only clears and repopulates identical six-key allowlist; no expansion/product/body change"
+    },
+    "notRun": [
+      "B04 exact deterministic missing-completion denial unresolved",
+      "B05-B08 not reached",
+      "C/D",
+      "Native",
+      "Real IAM",
+      "Normal activation"
+    ],
+    "actualAttemptsOnSuccessor": 1,
+    "automaticRetry": false
+  },
+  "qualifiedV3": {
+    "report": {
+      "path": ".local/dev046-original-action-replay-v3/round-037bda72e827/report.json",
+      "sha256": "e1f0f83a36b3b30a8f7992295528ca6f6f9ceebe1e1c31570d9d8fb3a97eb6ba"
+    },
+    "runtimeReview": {
+      "path": ".local/dev046-original-action-replay-v3/runtime-review.json",
+      "sha256": "dcbec6e1dd36b0e8e382f6836e22327148deb14c6faad3e7088d2b746b95480a"
+    },
+    "narrowReplayFaultPatch": {
+      "path": ".local/dev046-original-action-replay-v3/replay-transport.patch",
+      "sha256": "aa39fe058f44c00a3fea9126930b0bd3539f91f7e738e560fc541bf21e622330"
+    },
+    "combinedFiveTargetPatch": {
+      "path": ".local/dev046-original-action-replay-v3/combined-action-ack-replay.patch",
+      "sha256": "636b2f6e25fa5fc5c74071aa877cfc8a3f917d913620832fd91d1f987ddbcaa9"
+    },
+    "productCorrection": "Only candidate replay callback transports deterministic ResultFault as SourceFault before actual source transaction masks unknown errors. Global source/authority repositories, unknown SQL/TypeError masking and COMMIT uncertainty unchanged.",
+    "controlledRegressionCases": 23,
+    "passedCheckpoints": [
+      {
+        "name": "A01 StepReplay",
+        "passed": true,
+        "witnesses": {
+          "originalCompleted": true,
+          "freshReplay": true,
+          "oneStep": true,
+          "noSourceGrowth": true
+        }
+      },
+      {
+        "name": "A02 CommandReplay",
+        "passed": true,
+        "witnesses": {
+          "genuineGetCompleted": true,
+          "currentOriginalAlias": true,
+          "noRedispatch": true,
+          "noSourceGrowth": true
+        }
+      },
+      {
+        "name": "A03 JoinBeforeResolution",
+        "passed": true,
+        "witnesses": {
+          "originalSelectionAckHeld": true,
+          "joinedBeforeResolutionReturn": true,
+          "oneResource": true,
+          "bothFulfilled": true
+        }
+      },
+      {
+        "name": "A04 SelectorSubstitution",
+        "passed": true,
+        "witnesses": {
+          "freshDifferentSelection": true,
+          "exactMismatch": true,
+          "noSubstitution": true,
+          "unusedCaseStillUsable": true
+        }
+      },
+      {
+        "name": "A05 OpaqueOwnerSubstitution",
+        "passed": true,
+        "witnesses": {
+          "samePrincipalDifferentCurrentRef": true,
+          "exactOwnerMismatch": true,
+          "originalContextNotRevoked": true,
+          "noSourceGrowth": true
+        }
+      },
+      {
+        "name": "A06 DifferentPrincipal",
+        "passed": true,
+        "witnesses": {
+          "independentCurrentPrincipal": true,
+          "exactAlreadyAttempted": true,
+          "noOwnerRewrite": true
+        }
+      },
+      {
+        "name": "A07 RemoveReadd",
+        "passed": true,
+        "witnesses": {
+          "membershipRemoveReaddObserved": true,
+          "newCurrentRevision": true,
+          "originalRevisionDenied": true,
+          "noResurrection": true
+        }
+      },
+      {
+        "name": "A08 MutationBusy",
+        "passed": true,
+        "witnesses": {
+          "originalHeld": true,
+          "exactBusy": true,
+          "secondDatabaseCalls": 0,
+          "originalActedOnce": true
+        }
+      },
+      {
+        "name": "A09 PendingEightSuccess",
+        "passed": true,
+        "witnesses": {
+          "pendingRequests": 8,
+          "ninthExactLimit": true,
+          "ninthDatabaseCalls": 0,
+          "allEightFulfilled": true,
+          "oneOriginalActuation": true,
+          "laneRecovered": true
+        }
+      },
+      {
+        "name": "A10 PendingEightFailure",
+        "passed": true,
+        "witnesses": {
+          "pendingRequests": 8,
+          "ninthExactLimit": true,
+          "allEightExactUncertainty": true,
+          "noOriginalAdmission": true,
+          "freshNewKeySameOrdinal": true,
+          "failedKeySticky": true,
+          "laneRecovered": true
+        }
+      },
+      {
+        "name": "A11 StickySelectionUnknown",
+        "passed": true,
+        "witnesses": {
+          "actualOriginalCommitAckLost": true,
+          "freshCurrentRetryRead": true,
+          "exactOriginalUncertainty": true,
+          "noAdmissionOrAdoption": true
+        }
+      },
+      {
+        "name": "A12 FinalCurrentTail",
+        "passed": true,
+        "witnesses": {
+          "firstCurrentProofReached": true,
+          "finalOriginalHeaderHeld": true,
+          "exactHumanRevoked": true,
+          "rollback": true,
+          "noCommitOrAdmission": true
+        }
+      },
+      {
+        "name": "B01 PlanBody",
+        "passed": true,
+        "witnesses": {
+          "originalPlanBodyPurged": true,
+          "exactMissingPayload": true,
+          "noBackfill": true,
+          "noSourceGrowth": true
+        }
+      },
+      {
+        "name": "B02 StepRequest",
+        "passed": true,
+        "witnesses": {
+          "originalStepRequestPurged": true,
+          "exactMissingRequest": true,
+          "noBackfill": true,
+          "noRedispatch": true
+        }
+      },
+      {
+        "name": "B03 StepAuthority",
+        "passed": true,
+        "witnesses": {
+          "originalStepAuthorityPurged": true,
+          "exactMissingAuthority": true,
+          "noBackfill": true,
+          "noRedispatch": true
+        }
+      },
+      {
+        "name": "B04 CaseCompletion",
+        "passed": true,
+        "witnesses": {
+          "originalCompletionPurged": true,
+          "exactMissingCompletion": true,
+          "noBackfill": true,
+          "noRedispatch": true
+        }
+      },
+      {
+        "name": "B05 CommandRequest",
+        "passed": true,
+        "witnesses": {
+          "originalCommandRequestPurged": true,
+          "originalAliasRetained": true,
+          "exactMissingRequest": true,
+          "noBackfillOrRedispatch": true
+        }
+      },
+      {
+        "name": "B06 SessionRequest",
+        "passed": true,
+        "witnesses": {
+          "originalSessionRequestPurged": true,
+          "exactMissingSessionRequest": true,
+          "noReplacementSession": true,
+          "noRedispatch": true
+        }
+      },
+      {
+        "name": "B07 PayloadShareLock",
+        "passed": true,
+        "witnesses": {
+          "originalPrivateShareReadHeld": true,
+          "actualDeleteLockWait": true,
+          "readSucceededWhileRetained": true,
+          "deleteCommittedAfterRead": true,
+          "nextReplayExactMissingCompletion": true
+        }
+      },
+      {
+        "name": "B08 NoBackfill",
+        "passed": true,
+        "witnesses": {
+          "originalBodyKnownBeforePurge": true,
+          "actualLateInsert23514": true,
+          "bodyRemainsAbsent": true,
+          "noReconstruction": true
+        }
+      }
+    ],
+    "negativeDiagnostics": [
+      {
+        "checkpoint": "A04 SelectorSubstitution",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_IDEMPOTENCY_MISMATCH"
+      },
+      {
+        "checkpoint": "A05 OpaqueOwnerSubstitution",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_IDEMPOTENCY_MISMATCH"
+      },
+      {
+        "checkpoint": "A06 DifferentPrincipal",
+        "settled": "Rejected",
+        "code": "ORIGINAL_CASE_ALREADY_ATTEMPTED"
+      },
+      {
+        "checkpoint": "A07 RemoveReadd",
+        "settled": "Rejected",
+        "code": "ORIGINAL_MEMBERSHIP_REVOKED"
+      },
+      {
+        "checkpoint": "A08 MutationBusy",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_MUTATION_BUSY"
+      },
+      {
+        "checkpoint": "A09 PendingEightSuccess",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_PENDING_LIMIT"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_PENDING_LIMIT"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A10 PendingEightFailure",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A11 StickySelectionUnknown",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A11 StickySelectionUnknown",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_SELECTION_COMMIT_UNCONFIRMED"
+      },
+      {
+        "checkpoint": "A12 FinalCurrentTail",
+        "settled": "Rejected",
+        "code": "ORIGINAL_ACTION_HUMAN_REVOKED"
+      },
+      {
+        "checkpoint": "B01 PlanBody",
+        "settled": "Rejected",
+        "code": "PLAN_ORIGINAL_PAYLOAD_MISSING"
+      },
+      {
+        "checkpoint": "B02 StepRequest",
+        "settled": "Rejected",
+        "code": "ORIGINAL_REQUEST_PAYLOAD_MISSING"
+      },
+      {
+        "checkpoint": "B03 StepAuthority",
+        "settled": "Rejected",
+        "code": "ORIGINAL_AUTHORITY_MISSING"
+      },
+      {
+        "checkpoint": "B04 CaseCompletion",
+        "settled": "Rejected",
+        "code": "ORIGINAL_CASE_COMPLETION_MISSING"
+      },
+      {
+        "checkpoint": "B05 CommandRequest",
+        "settled": "Rejected",
+        "code": "ORIGINAL_REQUEST_PAYLOAD_MISSING"
+      },
+      {
+        "checkpoint": "B06 SessionRequest",
+        "settled": "Rejected",
+        "code": "ORIGINAL_SESSION_REQUEST_MISSING"
+      },
+      {
+        "checkpoint": "B07 PayloadShareLock",
+        "settled": "Rejected",
+        "code": "ORIGINAL_CASE_COMPLETION_MISSING"
+      },
+      {
+        "checkpoint": "B08 NoBackfill",
+        "settled": "Rejected",
+        "code": "23514"
+      },
+      {
+        "checkpoint": "B08 NoBackfill",
+        "settled": "Rejected",
+        "code": "ORIGINAL_CASE_COMPLETION_MISSING"
+      }
+    ],
+    "originalClosures": [
+      {
+        "name": "A01 StepReplay",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "A02 CommandReplay",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "A03 JoinBeforeResolution",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "A04 SelectorSubstitution",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "A05 OpaqueOwnerSubstitution",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "A06 DifferentPrincipal",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "A07 RemoveReadd",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "A08 MutationBusy",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "A09 PendingEightSuccess",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "A10 PendingEightFailure",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "A11 StickySelectionUnknown",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "A12 FinalCurrentTail",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "B01 PlanBody",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 0,
+        "onlineReleased": false,
+        "originalCloseCode": "CLEANUP_UNCERTAIN",
+        "resultRows": 0
+      },
+      {
+        "name": "B02 StepRequest",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "B03 StepAuthority",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "B04 CaseCompletion",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "B05 CommandRequest",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "B06 SessionRequest",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 0,
+        "onlineReleased": false,
+        "originalCloseCode": "CLEANUP_UNCERTAIN",
+        "resultRows": 0
+      },
+      {
+        "name": "B07 PayloadShareLock",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      },
+      {
+        "name": "B08 NoBackfill",
+        "physicalClosedPeers": 2,
+        "cleanupRows": 1,
+        "onlineReleased": true,
+        "originalCloseCode": null,
+        "resultRows": 0
+      }
+    ],
+    "physicalClosedPeers": 40,
+    "completeCleanupOnlineReleased": 18,
+    "deliberateSourceMissingUncertainHeld": 2,
+    "resultSeals": 0,
+    "seconds": 76.146,
+    "sourceInputs": 2994,
+    "inputsUnchanged": true,
+    "protectedFiles": 164,
+    "protectedUnchanged": true,
+    "stderrBytes": 0,
+    "processGroup": {
+      "started": true,
+      "mainExited": true,
+      "gone": true,
+      "termSent": false,
+      "killSent": false
+    },
+    "cleanup": {
+      "stopped": true,
+      "portClosed": true,
+      "dataRemoved": true,
+      "ownedPort": 55921,
+      "ownedOutput": ".local/qualification/dev046-volume-48564c00b16f"
+    },
+    "independentCleanup": {
+      "path": ".local/dev046-original-action-replay-v3/round-037bda72e827/post-cleanup-receipt.json",
+      "sha256": "89d892f4da42521319c95323bedecfc5c4350ddca40af978a168a9c372755aa1"
+    },
+    "actualAttemptsOnThisGraph": 1,
+    "automaticRetry": false,
+    "canonicalEdits": false,
+    "notRun": [
+      "Native",
+      "Real OIDC/exact developer grants",
+      "Autonomous heartbeat/renewal overlap",
+      "C capacity64 and D effects",
+      "Result sealing",
+      "Blocked finalization",
+      "Public idle Finish",
+      "Retirement/recovery/controller/routes/catalog/normal activation"
+    ]
+  },
+  "next": "Qualify capacity and effect-stop matrices, current native controls and real IAM before promotion, public controller/API/client mounting and final combined fresh install."
+}

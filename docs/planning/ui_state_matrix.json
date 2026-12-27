@@ -1,0 +1,359 @@
+{
+  "task": "DEV-033",
+  "description": "Observed rows are bounded browser reviews, not whole-screen accessibility acceptance. Not run rows remain release work.",
+  "evidence": "docs/planning/evidence/dev033-browser-review.json",
+  "observed": [
+    {
+      "screen": "Overview",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Virtual stations",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Test suites",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Test runs",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Health",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Sessions",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Protocol traces",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Playground",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Station models",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Sites",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Analytics",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Scheduled runs",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Fleet insight",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Settings",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Team",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    },
+    {
+      "screen": "Developer access",
+      "roles": [
+        "Operator",
+        "Viewer",
+        "Administrator"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "observations": [
+        "ready render",
+        "page width fits",
+        "form labels checked"
+      ],
+      "stateCoverage": "Initial role views; Operator populated station/run evidence where applicable. Not every state or mutation is exercised per role."
+    }
+  ],
+  "focused": [
+    {
+      "screen": "New station",
+      "state": "Lost response after real native commit",
+      "result": "Same-body/same-key retry resolves one station; fields locked and retry focused."
+    },
+    {
+      "screen": "New station",
+      "role": "Viewer",
+      "state": "Read-only direct route",
+      "result": "No create form or shortcut; clear message; null form crash fixed."
+    },
+    {
+      "screen": "Station detail",
+      "state": "Source unavailable / explicit recovery",
+      "result": "Honest error, original station recovered and heading focused."
+    },
+    {
+      "screen": "Passed/Failed run details",
+      "viewports": [
+        1280,
+        320
+      ],
+      "result": "Native outcomes and comparison/source values rendered; no surrounding overflow."
+    },
+    {
+      "screen": "Public enquiry",
+      "state": "Pending / uncertain / retry / accepted / availability outage recovery",
+      "result": "Bounded shared form behavior and original receipt confirmed."
+    },
+    {
+      "screen": "Public header",
+      "viewports": [
+        621,
+        645,
+        700,
+        768,
+        800,
+        801
+      ],
+      "result": "Intermediate overflow fixed; menu Escape/focus verified."
+    }
+  ],
+  "notRun": [
+    "Actual browser text resize/zoom at 200 percent",
+    "Screen-reader navigation and announcement review",
+    "Actual browser reduced-motion preference",
+    "Every applicable loading/empty/error/expired/revoked/success transition on every role/screen",
+    "Interactive account signup/password recovery/authenticator enrollment/invitation review",
+    "Narrow pointer source-link follow-up",
+    "Whole SCN-01/SCN-25 and AC-01/AC-25 release qualification"
+  ],
+  "notApplicable": [
+    {
+      "screen": "Fleet insight",
+      "state": "Configured model answer",
+      "reason": "No owner model/provider configured; actual unconfigured state only."
+    },
+    {
+      "screen": "External enquiry delivery",
+      "state": "External email/booked meeting",
+      "reason": "Local receipt adapter only; no external destination configured."
+    }
+  ]
+}

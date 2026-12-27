@@ -1,0 +1,26 @@
+{
+  "task": "DEV-047",
+  "status": "Focused rendered observations completed; full task/release acceptance remains open",
+  "observations": [
+    "Actual native first page showed 25 of 32 configurations; keyboard Next showed seven on page 2 and focused the status.",
+    "Editing an unapplied identity filter disabled both paging actions and identified the displayed rows as belonging to the prior query.",
+    "Applying FLEET-01 returned exactly one row; station-detail navigation and Return to inventory query restored that filter.",
+    "All sources retained the real simulated row, marked Physical and Proxy NotImplemented with unknown counts and showed Partial completeness.",
+    "Fresh fixture controller used an ephemeral synchronizer token after native browser form Origin was absent; this changed only the ignored test harness, not product authentication.",
+    "Actual owned station-table outage returned native 503. Applying FLEET-0 retained the one prior FLEET-01 row, marked rows/source summaries stale, kept the prior URL and focused the error status.",
+    "Restoring the actual source and keyboard Retry completed the exact failed query: ten rows, FLEET-0 URL, cleared stale markers and focused success.",
+    "An old query response was held at the owned proxy. Back restored FLEET-01 and one row with controls unlocked. After release/completion of the older native response, the query, row and unlocked controls stayed unchanged.",
+    "Desktop light/dark and actual 320px dark layout inspected. At 320px document width remained 320; the named table region held horizontal overflow and showed visible keyboard focus."
+  ],
+  "limitations": [
+    "Physical/proxy adapters are not implemented; review covers actual virtual rows and truthful omitted-source states.",
+    "Full assistive-technology, complete contrast, actual browser zoom, reduced-motion/every-role/state and SCN-26/AC-26/release acceptance remain open.",
+    "Screenshots emitted inline; no saved screenshot file artifact.",
+    "The first fault controller failed before changing the data source; the later nonce-protected controller and actual outage/recovery drill completed."
+  ],
+  "reviewedAt": "2026-12-25T19:46:52.589777+00:00",
+  "cleanup": [
+    "Tabs 34,36,37,38 closed; temporary viewport reset. Error tab 35 left unmarked after URL-policy denial; no bypass attempted.",
+    "Verified owned fixture coordinator signalled for teardown, restoring any source rename and releasing delayed requests before class cleanup."
+  ]
+}

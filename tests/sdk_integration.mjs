@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {Client,LabError,requireCompletePass} from '../packages/clients/typescript/dist/index.js';
+const client=new Client({baseUrl:process.env.EVLAB_BASE_URL,workspaceId:process.env.EVLAB_WORKSPACE_ID,environmentId:'local',token:()=>process.env.EVLAB_TOKEN});
+assert.ok((await client.stations.list()).items.length>0);
+let count=0;for await(const page of client.pages('stations.list',{limit:1})){count+=page.items.length;}assert.ok(count>0);
+const run=await client.runs.get(process.env.EVLAB_RUN_ID);requireCompletePass(run);
+assert.equal((await client.runs.report(run.id)).gate,'Passed');
+assert.ok((await client.runs.report(run.id,'junit')).includes('<testsuites>'));
+await assert.rejects(()=>client.call('stations.create',{body:{}}),error=>error instanceof LabError && error.code==='VALIDATION_FAILED');
+await assert.rejects(()=>client.call('stations.get',{id:'../../foreign'}),error=>error.code==='VALIDATION_FAILED');
+console.log('TypeScript SDK: authorized paging, complete run gate, JSON/JUnit export and input guards passed.');

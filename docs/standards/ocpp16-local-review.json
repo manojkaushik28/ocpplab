@@ -1,0 +1,2357 @@
+{
+  "schemaVersion": 1,
+  "title": "OCPP 1.6J approved local baseline engineering review",
+  "reviewedOn": "2026-12-24 UTC",
+  "reviewer": "Codex engineering artifact/provenance review; no external legal or certification sign-off asserted",
+  "approvedManifestSha256": "819127cccb37d8b2fe0daaa61d562fdfca1e0669ab3e7eab73160d435c15523e",
+  "bundleSha256": "2a1d80284ca60449e85951fc55bc0538b5d45bd6f97c6d9228745acacb52c11b",
+  "baselineId": "ocpp16-ed2-errata-2025-04",
+  "publisher": "Open Charge Alliance",
+  "source": "https://openchargealliance.org/my-oca/ocpp/",
+  "usage": {
+    "scope": "approved-local-r0-only",
+    "basis": "User explicitly approved this official local baseline; preserve original downloaded artifacts in ignored local storage.",
+    "publicRedistribution": "excluded-pending-separate-review",
+    "documents": "Six PDFs and two excluded SOAP WSDLs contain CC BY-ND 4.0 notices. No official PDF/WSDL is published by this product.",
+    "schemas": "56 originals have no per-file license grant. No blanket redistribution grant is inferred; runtime uses local verified originals without returning schema bodies.",
+    "sourceFixtures": "Original synthetic project fixtures; no OCA certification cases or proprietary test packs used.",
+    "notApproved": [
+      "Public schema/document downloads or mirrors",
+      "Bundling originals or derived validators in SDKs/browser assets/distributable images",
+      "Changes to normative artifact bytes",
+      "OCA trademarks, affiliation, accreditation or certification claims"
+    ],
+    "futureReleaseGate": "D02 must be reviewed before distributing normative artifacts or derivatives, or selecting another protocol baseline."
+  },
+  "references": [
+    {
+      "url": "https://openchargealliance.org/my-oca/ocpp/",
+      "finding": "Current official 1.6 download link matches approved immutable download URL."
+    },
+    {
+      "url": "https://openchargealliance.org/wp-content/uploads/2026/04/Introduction-to-OCPP.pdf",
+      "pdfPage": 4,
+      "finding": "Publisher distinguishes open protocol implementation from specification copyright; supporting context, not replacement normative artifact or schema redistribution permission."
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by-nd/4.0/legalcode.en",
+      "finding": "Sections 2 and 3 govern licensed material, adaptations, attribution and endorsement; no inference that this license attaches to each schema."
+    },
+    {
+      "url": "https://openchargealliance.org/terms-of-service/",
+      "finding": "Not retrievable through research tool; no assent or additional permission inferred."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "ocpp-1.6 edition 2.pdf",
+      "sha256": "2dff43381502ca107b788d6aaeacc8ba329ff97a0e6dbc85401cec7d8ad7bd45",
+      "bytes": 2478486,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "document",
+      "notice": "CC BY-ND 4.0 observed in this document."
+    },
+    {
+      "path": "ocpp-1.6-errata-sheet.pdf",
+      "sha256": "8fec6da49e35866eb3914c582507e9b6a0e3fdd86e52895353dbbb8bc1b45012",
+      "bytes": 884372,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "document",
+      "notice": "CC BY-ND 4.0 observed in this document."
+    },
+    {
+      "path": "ocpp-j-1.6-errata-sheet.pdf",
+      "sha256": "da082ddab84718af03bad4c44366b894d9d47e2d232086692b1d925ad1bae69b",
+      "bytes": 235994,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "document",
+      "notice": "CC BY-ND 4.0 observed in this document."
+    },
+    {
+      "path": "ocpp-j-1.6-specification.pdf",
+      "sha256": "3e4a481d74f9d290cb27acae1f4461ba7ba4feaa8a4266ef6ac8fe55a6b3db1d",
+      "bytes": 369149,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "document",
+      "notice": "CC BY-ND 4.0 observed in this document."
+    },
+    {
+      "path": "ocpp-s-1.6-errata-sheet.pdf",
+      "sha256": "db7ccf6c63803da8e1515cc81f0c905225ba158215251df7181713b45e738708",
+      "bytes": 103976,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "document",
+      "notice": "CC BY-ND 4.0 observed in this document."
+    },
+    {
+      "path": "ocpp-s-1.6-specification.pdf",
+      "sha256": "cd74df31b28ba1bcacb7c3e2833a8ca042b861890835ca53f70a5e014c58c022",
+      "bytes": 195946,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "document",
+      "notice": "CC BY-ND 4.0 observed in this document."
+    },
+    {
+      "path": "schemas/json/Authorize.json",
+      "sha256": "3e99b39091f7328f0e233e136123e77a33524bf8f37619445d6a685e04ba253f",
+      "bytes": 373,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:AuthorizeRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/AuthorizeResponse.json",
+      "sha256": "62776ce32379a5915e81e13dafbd604600b19c08cbb4858db777c5c9c7439315",
+      "bytes": 1154,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:AuthorizeResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/BootNotification.json",
+      "sha256": "e8c5719888c26d87ef0803bce8f459f46e5f1e7749589d132fa6f3d541172ead",
+      "bytes": 1246,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:BootNotificationRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/BootNotificationResponse.json",
+      "sha256": "8b3e57245ce87d173c3eb007e8dc0edde17efa1a20ab47e46e566cf1bb1fcd15",
+      "bytes": 744,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:BootNotificationResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/CancelReservation.json",
+      "sha256": "8a0271fa1018a49b149d68175ff6b2be4bed1f26c70d29381ab5b6ae2b087228",
+      "bytes": 376,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:CancelReservationRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/CancelReservationResponse.json",
+      "sha256": "490b43f08fec4b5a84a858dd1d0b08409773531f4d88b6d319cd4d18657e1700",
+      "bytes": 503,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:CancelReservationResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/ChangeAvailability.json",
+      "sha256": "18dbf3620b5e9325410d7c7be7b706e43e91de44d6ec4e863bca828c26d6b0f7",
+      "bytes": 596,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:ChangeAvailabilityRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/ChangeAvailabilityResponse.json",
+      "sha256": "3607fc9396d53039d4a2169df21d41716207670e2b4f215b63c3f233bac17cf3",
+      "bytes": 535,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:ChangeAvailabilityResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/ChangeConfiguration.json",
+      "sha256": "59509bc4e1dbde648d91d1e90dd0a02269cd1e72ae7039869de2323f7d1da417",
+      "bytes": 500,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:ChangeConfigurationRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/ChangeConfigurationResponse.json",
+      "sha256": "cf3f3770eae607cf5c22473c3de41aed9d83ebf5eeaa8d61b84b290234ebea62",
+      "bytes": 575,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:ChangeConfigurationResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/ClearCache.json",
+      "sha256": "0ff38ac915aa8875cc5fdcf172264f78cdd17ba918d9da31058fb35d87fa875d",
+      "bytes": 234,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:ClearCacheRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/ClearCacheResponse.json",
+      "sha256": "d062864211581c89f707434bc4574a1cc3a922f7a2a47dcfd522a91f23a637a5",
+      "bytes": 489,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:ClearCacheResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/ClearChargingProfile.json",
+      "sha256": "22a84d99ab47e242c817a1cc3f34c07396a91d63b0987455a2202cd446b9485d",
+      "bytes": 726,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:ClearChargingProfileRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/ClearChargingProfileResponse.json",
+      "sha256": "4a576de2a37614998624984a86dcd9a42a6e6ecc51849b017e3a203dc1cce945",
+      "bytes": 508,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:ClearChargingProfileResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/DataTransfer.json",
+      "sha256": "b6c4155c59cac83e03c2dbd2fbd46d64ee8ee61cd586d4f3d4821b976cd2b0c4",
+      "bytes": 543,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:DataTransferRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/DataTransferResponse.json",
+      "sha256": "0767e3577cee5005aba57eb73e1a79241c12c97c252f078745105ffcd494ee52",
+      "bytes": 627,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:DataTransferResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/DiagnosticsStatusNotification.json",
+      "sha256": "090454914eb82ae715b6db266d4e84026facca8cf5e76a5659ae93dedb77776b",
+      "bytes": 584,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:DiagnosticsStatusNotificationRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/DiagnosticsStatusNotificationResponse.json",
+      "sha256": "a980307d6d63be283cba2a50c0224f2ba8d4fec1388f1c30bc7633ab98f7eff8",
+      "bytes": 274,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:DiagnosticsStatusNotificationResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/FirmwareStatusNotification.json",
+      "sha256": "38f2dd638037d992d3177fccff834054d42d7f3b8ef8cd683e3ff27f9e2ef5fd",
+      "bytes": 684,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:FirmwareStatusNotificationRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/FirmwareStatusNotificationResponse.json",
+      "sha256": "9fa52fc47344c5f7582c030e58d33696c9dfc883c6580f381d23e6b6b1e33ce6",
+      "bytes": 268,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:FirmwareStatusNotificationResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/GetCompositeSchedule.json",
+      "sha256": "e48c40527d9222d2c76ef83d6c6b9d2c1dcf34a98d722f2392353950d84e296a",
+      "bytes": 628,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:GetCompositeScheduleRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/GetCompositeScheduleResponse.json",
+      "sha256": "19e44ab05ce67421fa4f0017f97f7e5bc926f530c7af169131531a78fd1d12c3",
+      "bytes": 2281,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:GetCompositeScheduleResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/GetConfiguration.json",
+      "sha256": "f76e0d73cd156328c2e97e34eba2ebb3fcd1afda2976f476c9841bfa0449839f",
+      "bytes": 418,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:GetConfigurationRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/GetConfigurationResponse.json",
+      "sha256": "a2f2afa8672ea7c4c79ba4f4e011c6a2057472e8ad9c30e0451bcbf056119bc8",
+      "bytes": 1165,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:GetConfigurationResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/GetDiagnostics.json",
+      "sha256": "9f1bb93b859a1c28d3115a6d8ea18bfde08c6ab69204a0902f0ec18131237692",
+      "bytes": 728,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:GetDiagnosticsRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/GetDiagnosticsResponse.json",
+      "sha256": "aeecf591fb90d7d7d6bdc0a9defb08d1ccd0db7146f7308572a6ee9d9c63c21f",
+      "bytes": 345,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:GetDiagnosticsResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/GetLocalListVersion.json",
+      "sha256": "965b209848f6ef5655dd45d954b96e540dfe9ebd7a3a0815b89bc717fb6453cc",
+      "bytes": 252,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:GetLocalListVersionRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/GetLocalListVersionResponse.json",
+      "sha256": "ccdb9b915f909c56245eb7f5e3e0b3010b064003710db8a49ade3b3ff00f3014",
+      "bytes": 378,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:GetLocalListVersionResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/Heartbeat.json",
+      "sha256": "4b1caeadfbedccc3a993fba53249a0b45e500b3cd333b6bdb43366106dbf52d4",
+      "bytes": 232,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:HeartbeatRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/HeartbeatResponse.json",
+      "sha256": "e1dabaca3319feb082f0f75314b33c6c5da5250a0b9c3eb569a1c8a7ded868e9",
+      "bytes": 393,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:HeartbeatResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/MeterValues.json",
+      "sha256": "e46b84fc31e52f6963777f30651f71bf62ec46d5ace191e3e33044f96a092d14",
+      "bytes": 6847,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:MeterValuesRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/MeterValuesResponse.json",
+      "sha256": "24c7bdb0efc0dd8990455529a38954df64c9c9bdc596487df309ecc15225246f",
+      "bytes": 238,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:MeterValuesResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/RemoteStartTransaction.json",
+      "sha256": "d4a609f698ca2ce9e2eeccc67f50a2e793083fa93a5eeedf6dd8288a600158ba",
+      "bytes": 4574,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:RemoteStartTransactionRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/RemoteStartTransactionResponse.json",
+      "sha256": "51dbdd14279cd0874b9b4d4c5d9bc2ec65cbed853a230ea72934c1ec26c8d691",
+      "bytes": 513,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:RemoteStartTransactionResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/RemoteStopTransaction.json",
+      "sha256": "38dbf60d56dcc71a1b250b5bb6c9c5367412a864865b5471843abd17754ea7e3",
+      "bytes": 384,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:RemoteStopTransactionRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/RemoteStopTransactionResponse.json",
+      "sha256": "af2a4ea273b0ced2f1ac8d2fedbbe5f0e49192fe60ba017eaffe0faf87effa74",
+      "bytes": 511,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:RemoteStopTransactionResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/ReserveNow.json",
+      "sha256": "1e18f6ab1233858d90b33715b10778e32b70c15b295b2b2d6e4f9744e8bbf173",
+      "bytes": 789,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:ReserveNowRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/ReserveNowResponse.json",
+      "sha256": "268259b9162138a975f78a746952b8aa0f57eedfe98294111ce0b2941ac6bb58",
+      "bytes": 578,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:ReserveNowResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/Reset.json",
+      "sha256": "1e3cb9c696e31b91d2ba0918c0beb4096323f8022566acf05b0353eef33532b1",
+      "bytes": 465,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:ResetRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/ResetResponse.json",
+      "sha256": "42144331fe8e8e330087c7752f26569f0649d8ade6f544cb57bdbfb9d06c2b37",
+      "bytes": 479,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:ResetResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/SendLocalList.json",
+      "sha256": "9a1dd6b04dba643cc38b394706d76398a72f86573cc03946cd7a290302906327",
+      "bytes": 2269,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:SendLocalListRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/SendLocalListResponse.json",
+      "sha256": "bba9f3b688d0374bac1c0df9e2325c46ce7bf14f167ef59ffbb7f1fb70157318",
+      "bytes": 562,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:SendLocalListResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/SetChargingProfile.json",
+      "sha256": "fdd29c5d36a8118e462e7cf984c83ac7da8fb2b10ff285d923c016c47845df16",
+      "bytes": 4494,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:SetChargingProfileRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/SetChargingProfileResponse.json",
+      "sha256": "92c93950e87fa3a97684989656f9523c42805d3929c37dd033233dc0c0ba18c5",
+      "bytes": 538,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:SetChargingProfileResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/StartTransaction.json",
+      "sha256": "1cf77410bbaca77e3dbd7a5301b4a7406e9b34c6ced05dc4350cd8552c12ade0",
+      "bytes": 766,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:StartTransactionRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/StartTransactionResponse.json",
+      "sha256": "5ed5c91a7fe1a5687ec7c5352b15a73a503a35a73c591964f69a061ae7b28fe0",
+      "bytes": 1265,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:StartTransactionResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/StatusNotification.json",
+      "sha256": "dde56c170757a9efbadbf8c54c9ab2fd896acffad9ed908cfa84aa9ad466adc9",
+      "bytes": 1935,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:StatusNotificationRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/StatusNotificationResponse.json",
+      "sha256": "8710aa699c5cc566c02d0e434aa7e238ce2c752c7c871ceaa1686d4965b5a46e",
+      "bytes": 252,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:StatusNotificationResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/StopTransaction.json",
+      "sha256": "438aa43249c83ac761ad563bc20e84726f057bc43dd9a454859abaffe923c09c",
+      "bytes": 7370,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2025:04:StopTransactionRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/StopTransactionResponse.json",
+      "sha256": "574cfd9b5cca07f7c19c80fc553eca291a2c39bf3ad8cdddbd11f50b366d3896",
+      "bytes": 1118,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:StopTransactionResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/TriggerMessage.json",
+      "sha256": "35ede975c80a16c81843ba3579250116af703dfa0492bbd09cff4f66808538cf",
+      "bytes": 761,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:TriggerMessageRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/TriggerMessageResponse.json",
+      "sha256": "2bd99a632539e7699f1c9fe4eab6d2e7d2bc5f5c7ce99a5924908b29b8ac3622",
+      "bytes": 532,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:TriggerMessageResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/UnlockConnector.json",
+      "sha256": "8f432dc4fb0d879858aa1ca7afc9348179497855e54b5cc39303541228ca735f",
+      "bytes": 368,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:UnlockConnectorRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/UnlockConnectorResponse.json",
+      "sha256": "193f962511bd4c2f763168e8d4ad09ffe6f45fea96f130dcc7c54651d84d2359",
+      "bytes": 536,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:UnlockConnectorResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/UpdateFirmware.json",
+      "sha256": "8803a23504a06d6523448563c0aebb56be42d467311ef81560f3dafcde43ae78",
+      "bytes": 655,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:UpdateFirmwareRequest",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/json/UpdateFirmwareResponse.json",
+      "sha256": "44dadf0fabf8286525b0f8cc0d2486dea513093baec10d3c68222844c7861954",
+      "bytes": 244,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "json-schema",
+      "schemaId": "urn:OCPP:1.6:2019:12:UpdateFirmwareResponse",
+      "schemaDraft": "http://json-schema.org/draft-04/schema#",
+      "notice": "No explicit per-file license statement; do not infer PDF notice applies to schemas."
+    },
+    {
+      "path": "schemas/soap/OCPP_CentralSystemService_1.6.wsdl",
+      "sha256": "7362c69bb8dcb62e9e6fd5d8fca6fd77bcdadbcc9d487df5032b7986e28e9a69",
+      "bytes": 32918,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "soap-wsdl-excluded",
+      "notice": "CC BY-ND 4.0 observed in XML comment; SOAP is outside local 1.6J runtime scope."
+    },
+    {
+      "path": "schemas/soap/OCPP_ChargePointService_1.6.wsdl",
+      "sha256": "f01cbe77d6f49e4db36956e9d201c4e8634de3f8c96434fc6a159841dd658331",
+      "bytes": 51688,
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "kind": "soap-wsdl-excluded",
+      "notice": "CC BY-ND 4.0 observed in XML comment; SOAP is outside local 1.6J runtime scope."
+    }
+  ],
+  "documents": [
+    {
+      "path": "ocpp-1.6 edition 2.pdf",
+      "sha256": "2dff43381502ca107b788d6aaeacc8ba329ff97a0e6dbc85401cec7d8ad7bd45",
+      "pdfPages": 116,
+      "licenseNoticePdfPages": [
+        7
+      ],
+      "reviewScope": "Selected JSON behavior and payload clauses"
+    },
+    {
+      "path": "ocpp-1.6-errata-sheet.pdf",
+      "sha256": "8fec6da49e35866eb3914c582507e9b6a0e3fdd86e52895353dbbb8bc1b45012",
+      "pdfPages": 48,
+      "licenseNoticePdfPages": [
+        2
+      ],
+      "reviewScope": "Complete package inventory; excluded SOAP transport"
+    },
+    {
+      "path": "ocpp-j-1.6-specification.pdf",
+      "sha256": "3e4a481d74f9d290cb27acae1f4461ba7ba4feaa8a4266ef6ac8fe55a6b3db1d",
+      "pdfPages": 22,
+      "licenseNoticePdfPages": [
+        4
+      ],
+      "reviewScope": "JSON errata/transport"
+    },
+    {
+      "path": "ocpp-j-1.6-errata-sheet.pdf",
+      "sha256": "da082ddab84718af03bad4c44366b894d9d47e2d232086692b1d925ad1bae69b",
+      "pdfPages": 13,
+      "licenseNoticePdfPages": [
+        2
+      ],
+      "reviewScope": "JSON errata/transport"
+    },
+    {
+      "path": "ocpp-s-1.6-specification.pdf",
+      "sha256": "cd74df31b28ba1bcacb7c3e2833a8ca042b861890835ca53f70a5e014c58c022",
+      "pdfPages": 14,
+      "licenseNoticePdfPages": [
+        4
+      ],
+      "reviewScope": "Complete package inventory; excluded SOAP transport"
+    },
+    {
+      "path": "ocpp-s-1.6-errata-sheet.pdf",
+      "sha256": "db7ccf6c63803da8e1515cc81f0c905225ba158215251df7181713b45e738708",
+      "pdfPages": 4,
+      "licenseNoticePdfPages": [
+        2
+      ],
+      "reviewScope": "Complete package inventory; excluded SOAP transport"
+    }
+  ],
+  "transportProvenance": {
+    "document": "ocpp-j-1.6-specification.pdf",
+    "sha256": "3e4a481d74f9d290cb27acae1f4461ba7ba4feaa8a4266ef6ac8fe55a6b3db1d",
+    "sections": [
+      "3.1",
+      "3.2",
+      "4.1",
+      "4.1.1",
+      "4.1.3",
+      "4.1.4",
+      "4.2.1",
+      "4.2.2",
+      "4.2.3",
+      "5.3",
+      "5.4"
+    ],
+    "errataDocument": "ocpp-j-1.6-errata-sheet.pdf",
+    "errataSha256": "da082ddab84718af03bad4c44366b894d9d47e2d232086692b1d925ad1bae69b",
+    "implementation": [
+      "apps/api/ocpp16.ts",
+      "apps/api/reference_csms.ts"
+    ],
+    "evidence": [
+      "docs/23_native_transport_qualification.md",
+      "docs/planning/evidence/dev002-transport.json"
+    ],
+    "boundary": "Local bounded transport evidence, not complete normative behavior acceptance."
+  },
+  "actions": [
+    {
+      "action": "Authorize",
+      "runtime": "internal-lifecycle",
+      "direction": "charge-point-to-central-system",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "4.1",
+          "pdfPage": 37
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/Authorize.json",
+        "sha256": "3e99b39091f7328f0e233e136123e77a33524bf8f37619445d6a685e04ba253f",
+        "payloadClause": "6.1",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 65
+      },
+      "response": {
+        "path": "schemas/json/AuthorizeResponse.json",
+        "sha256": "62776ce32379a5915e81e13dafbd604600b19c08cbb4858db777c5c9c7439315",
+        "payloadClause": "6.2",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 65
+      }
+    },
+    {
+      "action": "BootNotification",
+      "runtime": "internal-lifecycle",
+      "direction": "charge-point-to-central-system",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "4.2",
+          "pdfPage": 37
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/BootNotification.json",
+        "sha256": "e8c5719888c26d87ef0803bce8f459f46e5f1e7749589d132fa6f3d541172ead",
+        "payloadClause": "6.3",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 65
+      },
+      "response": {
+        "path": "schemas/json/BootNotificationResponse.json",
+        "sha256": "8b3e57245ce87d173c3eb007e8dc0edde17efa1a20ab47e46e566cf1bb1fcd15",
+        "payloadClause": "6.4",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 66
+      }
+    },
+    {
+      "action": "CancelReservation",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.1",
+          "pdfPage": 50
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/CancelReservation.json",
+        "sha256": "8a0271fa1018a49b149d68175ff6b2be4bed1f26c70d29381ab5b6ae2b087228",
+        "payloadClause": "6.5",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 66
+      },
+      "response": {
+        "path": "schemas/json/CancelReservationResponse.json",
+        "sha256": "490b43f08fec4b5a84a858dd1d0b08409773531f4d88b6d319cd4d18657e1700",
+        "payloadClause": "6.6",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 66
+      }
+    },
+    {
+      "action": "ChangeAvailability",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.2",
+          "pdfPage": 50
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/ChangeAvailability.json",
+        "sha256": "18dbf3620b5e9325410d7c7be7b706e43e91de44d6ec4e863bca828c26d6b0f7",
+        "payloadClause": "6.7",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 66
+      },
+      "response": {
+        "path": "schemas/json/ChangeAvailabilityResponse.json",
+        "sha256": "3607fc9396d53039d4a2169df21d41716207670e2b4f215b63c3f233bac17cf3",
+        "payloadClause": "6.8",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 67
+      }
+    },
+    {
+      "action": "ChangeConfiguration",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.3",
+          "pdfPage": 50
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/ChangeConfiguration.json",
+        "sha256": "59509bc4e1dbde648d91d1e90dd0a02269cd1e72ae7039869de2323f7d1da417",
+        "payloadClause": "6.9",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 67
+      },
+      "response": {
+        "path": "schemas/json/ChangeConfigurationResponse.json",
+        "sha256": "cf3f3770eae607cf5c22473c3de41aed9d83ebf5eeaa8d61b84b290234ebea62",
+        "payloadClause": "6.10",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 67
+      }
+    },
+    {
+      "action": "ClearCache",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.4",
+          "pdfPage": 51
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/ClearCache.json",
+        "sha256": "0ff38ac915aa8875cc5fdcf172264f78cdd17ba918d9da31058fb35d87fa875d",
+        "payloadClause": "6.11",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 67
+      },
+      "response": {
+        "path": "schemas/json/ClearCacheResponse.json",
+        "sha256": "d062864211581c89f707434bc4574a1cc3a922f7a2a47dcfd522a91f23a637a5",
+        "payloadClause": "6.12",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 68
+      }
+    },
+    {
+      "action": "ClearChargingProfile",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.5",
+          "pdfPage": 52
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/ClearChargingProfile.json",
+        "sha256": "22a84d99ab47e242c817a1cc3f34c07396a91d63b0987455a2202cd446b9485d",
+        "payloadClause": "6.13",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 68
+      },
+      "response": {
+        "path": "schemas/json/ClearChargingProfileResponse.json",
+        "sha256": "4a576de2a37614998624984a86dcd9a42a6e6ecc51849b017e3a203dc1cce945",
+        "payloadClause": "6.14",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 68
+      }
+    },
+    {
+      "action": "DataTransfer",
+      "runtime": "offline-schema-only",
+      "direction": "both",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "4.3",
+          "pdfPage": 39
+        },
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.6",
+          "pdfPage": 52
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/DataTransfer.json",
+        "sha256": "b6c4155c59cac83e03c2dbd2fbd46d64ee8ee61cd586d4f3d4821b976cd2b0c4",
+        "payloadClause": "6.15",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 68
+      },
+      "response": {
+        "path": "schemas/json/DataTransferResponse.json",
+        "sha256": "0767e3577cee5005aba57eb73e1a79241c12c97c252f078745105ffcd494ee52",
+        "payloadClause": "6.16",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 69
+      }
+    },
+    {
+      "action": "DiagnosticsStatusNotification",
+      "runtime": "offline-schema-only",
+      "direction": "charge-point-to-central-system",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "4.4",
+          "pdfPage": 39
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/DiagnosticsStatusNotification.json",
+        "sha256": "090454914eb82ae715b6db266d4e84026facca8cf5e76a5659ae93dedb77776b",
+        "payloadClause": "6.17",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 69
+      },
+      "response": {
+        "path": "schemas/json/DiagnosticsStatusNotificationResponse.json",
+        "sha256": "a980307d6d63be283cba2a50c0224f2ba8d4fec1388f1c30bc7633ab98f7eff8",
+        "payloadClause": "6.18",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 69
+      }
+    },
+    {
+      "action": "FirmwareStatusNotification",
+      "runtime": "offline-schema-only",
+      "direction": "charge-point-to-central-system",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "4.5",
+          "pdfPage": 39
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/FirmwareStatusNotification.json",
+        "sha256": "38f2dd638037d992d3177fccff834054d42d7f3b8ef8cd683e3ff27f9e2ef5fd",
+        "payloadClause": "6.19",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 69
+      },
+      "response": {
+        "path": "schemas/json/FirmwareStatusNotificationResponse.json",
+        "sha256": "9fa52fc47344c5f7582c030e58d33696c9dfc883c6580f381d23e6b6b1e33ce6",
+        "payloadClause": "6.20",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 70
+      }
+    },
+    {
+      "action": "GetCompositeSchedule",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.7",
+          "pdfPage": 52
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/GetCompositeSchedule.json",
+        "sha256": "e48c40527d9222d2c76ef83d6c6b9d2c1dcf34a98d722f2392353950d84e296a",
+        "payloadClause": "6.21",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 70
+      },
+      "response": {
+        "path": "schemas/json/GetCompositeScheduleResponse.json",
+        "sha256": "19e44ab05ce67421fa4f0017f97f7e5bc926f530c7af169131531a78fd1d12c3",
+        "payloadClause": "6.22",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 70
+      }
+    },
+    {
+      "action": "GetConfiguration",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.8",
+          "pdfPage": 53
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/GetConfiguration.json",
+        "sha256": "f76e0d73cd156328c2e97e34eba2ebb3fcd1afda2976f476c9841bfa0449839f",
+        "payloadClause": "6.23",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 70
+      },
+      "response": {
+        "path": "schemas/json/GetConfigurationResponse.json",
+        "sha256": "a2f2afa8672ea7c4c79ba4f4e011c6a2057472e8ad9c30e0451bcbf056119bc8",
+        "payloadClause": "6.24",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 71
+      }
+    },
+    {
+      "action": "GetDiagnostics",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.9",
+          "pdfPage": 53
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/GetDiagnostics.json",
+        "sha256": "9f1bb93b859a1c28d3115a6d8ea18bfde08c6ab69204a0902f0ec18131237692",
+        "payloadClause": "6.25",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 71
+      },
+      "response": {
+        "path": "schemas/json/GetDiagnosticsResponse.json",
+        "sha256": "aeecf591fb90d7d7d6bdc0a9defb08d1ccd0db7146f7308572a6ee9d9c63c21f",
+        "payloadClause": "6.26",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 71
+      }
+    },
+    {
+      "action": "GetLocalListVersion",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.10",
+          "pdfPage": 54
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/GetLocalListVersion.json",
+        "sha256": "965b209848f6ef5655dd45d954b96e540dfe9ebd7a3a0815b89bc717fb6453cc",
+        "payloadClause": "6.27",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 71
+      },
+      "response": {
+        "path": "schemas/json/GetLocalListVersionResponse.json",
+        "sha256": "ccdb9b915f909c56245eb7f5e3e0b3010b064003710db8a49ade3b3ff00f3014",
+        "payloadClause": "6.28",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 72
+      }
+    },
+    {
+      "action": "Heartbeat",
+      "runtime": "internal-lifecycle",
+      "direction": "charge-point-to-central-system",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "4.6",
+          "pdfPage": 40
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/Heartbeat.json",
+        "sha256": "4b1caeadfbedccc3a993fba53249a0b45e500b3cd333b6bdb43366106dbf52d4",
+        "payloadClause": "6.29",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 72
+      },
+      "response": {
+        "path": "schemas/json/HeartbeatResponse.json",
+        "sha256": "e1dabaca3319feb082f0f75314b33c6c5da5250a0b9c3eb569a1c8a7ded868e9",
+        "payloadClause": "6.30",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 72
+      }
+    },
+    {
+      "action": "MeterValues",
+      "runtime": "internal-lifecycle",
+      "direction": "charge-point-to-central-system",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "4.7",
+          "pdfPage": 40
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/MeterValues.json",
+        "sha256": "e46b84fc31e52f6963777f30651f71bf62ec46d5ace191e3e33044f96a092d14",
+        "payloadClause": "6.31",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 72
+      },
+      "response": {
+        "path": "schemas/json/MeterValuesResponse.json",
+        "sha256": "24c7bdb0efc0dd8990455529a38954df64c9c9bdc596487df309ecc15225246f",
+        "payloadClause": "6.32",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 72
+      }
+    },
+    {
+      "action": "RemoteStartTransaction",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.11",
+          "pdfPage": 54
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/RemoteStartTransaction.json",
+        "sha256": "d4a609f698ca2ce9e2eeccc67f50a2e793083fa93a5eeedf6dd8288a600158ba",
+        "payloadClause": "6.33",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 73
+      },
+      "response": {
+        "path": "schemas/json/RemoteStartTransactionResponse.json",
+        "sha256": "51dbdd14279cd0874b9b4d4c5d9bc2ec65cbed853a230ea72934c1ec26c8d691",
+        "payloadClause": "6.34",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 73
+      }
+    },
+    {
+      "action": "RemoteStopTransaction",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.12",
+          "pdfPage": 55
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/RemoteStopTransaction.json",
+        "sha256": "38dbf60d56dcc71a1b250b5bb6c9c5367412a864865b5471843abd17754ea7e3",
+        "payloadClause": "6.35",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 73
+      },
+      "response": {
+        "path": "schemas/json/RemoteStopTransactionResponse.json",
+        "sha256": "af2a4ea273b0ced2f1ac8d2fedbbe5f0e49192fe60ba017eaffe0faf87effa74",
+        "payloadClause": "6.36",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 73
+      }
+    },
+    {
+      "action": "ReserveNow",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.13",
+          "pdfPage": 56
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/ReserveNow.json",
+        "sha256": "1e18f6ab1233858d90b33715b10778e32b70c15b295b2b2d6e4f9744e8bbf173",
+        "payloadClause": "6.37",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 73
+      },
+      "response": {
+        "path": "schemas/json/ReserveNowResponse.json",
+        "sha256": "268259b9162138a975f78a746952b8aa0f57eedfe98294111ce0b2941ac6bb58",
+        "payloadClause": "6.38",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 74
+      }
+    },
+    {
+      "action": "Reset",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.14",
+          "pdfPage": 57
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/Reset.json",
+        "sha256": "1e3cb9c696e31b91d2ba0918c0beb4096323f8022566acf05b0353eef33532b1",
+        "payloadClause": "6.39",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 74
+      },
+      "response": {
+        "path": "schemas/json/ResetResponse.json",
+        "sha256": "42144331fe8e8e330087c7752f26569f0649d8ade6f544cb57bdbfb9d06c2b37",
+        "payloadClause": "6.40",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 74
+      }
+    },
+    {
+      "action": "SendLocalList",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.15",
+          "pdfPage": 57
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/SendLocalList.json",
+        "sha256": "9a1dd6b04dba643cc38b394706d76398a72f86573cc03946cd7a290302906327",
+        "payloadClause": "6.41",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 74
+      },
+      "response": {
+        "path": "schemas/json/SendLocalListResponse.json",
+        "sha256": "bba9f3b688d0374bac1c0df9e2325c46ce7bf14f167ef59ffbb7f1fb70157318",
+        "payloadClause": "6.42",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 75
+      }
+    },
+    {
+      "action": "SetChargingProfile",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.16",
+          "pdfPage": 58
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/SetChargingProfile.json",
+        "sha256": "fdd29c5d36a8118e462e7cf984c83ac7da8fb2b10ff285d923c016c47845df16",
+        "payloadClause": "6.43",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 75
+      },
+      "response": {
+        "path": "schemas/json/SetChargingProfileResponse.json",
+        "sha256": "92c93950e87fa3a97684989656f9523c42805d3929c37dd033233dc0c0ba18c5",
+        "payloadClause": "6.44",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 75
+      }
+    },
+    {
+      "action": "StartTransaction",
+      "runtime": "internal-lifecycle",
+      "direction": "charge-point-to-central-system",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "4.8",
+          "pdfPage": 42
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/StartTransaction.json",
+        "sha256": "1cf77410bbaca77e3dbd7a5301b4a7406e9b34c6ced05dc4350cd8552c12ade0",
+        "payloadClause": "6.45",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 76
+      },
+      "response": {
+        "path": "schemas/json/StartTransactionResponse.json",
+        "sha256": "5ed5c91a7fe1a5687ec7c5352b15a73a503a35a73c591964f69a061ae7b28fe0",
+        "payloadClause": "6.46",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 76
+      }
+    },
+    {
+      "action": "StatusNotification",
+      "runtime": "internal-lifecycle",
+      "direction": "charge-point-to-central-system",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "4.9",
+          "pdfPage": 43
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/StatusNotification.json",
+        "sha256": "dde56c170757a9efbadbf8c54c9ab2fd896acffad9ed908cfa84aa9ad466adc9",
+        "payloadClause": "6.47",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 76
+      },
+      "response": {
+        "path": "schemas/json/StatusNotificationResponse.json",
+        "sha256": "8710aa699c5cc566c02d0e434aa7e238ce2c752c7c871ceaa1686d4965b5a46e",
+        "payloadClause": "6.48",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 77
+      }
+    },
+    {
+      "action": "StopTransaction",
+      "runtime": "internal-lifecycle",
+      "direction": "charge-point-to-central-system",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "4.10",
+          "pdfPage": 48
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/StopTransaction.json",
+        "sha256": "438aa43249c83ac761ad563bc20e84726f057bc43dd9a454859abaffe923c09c",
+        "payloadClause": "6.49",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 77
+      },
+      "response": {
+        "path": "schemas/json/StopTransactionResponse.json",
+        "sha256": "574cfd9b5cca07f7c19c80fc553eca291a2c39bf3ad8cdddbd11f50b366d3896",
+        "payloadClause": "6.50",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 77
+      }
+    },
+    {
+      "action": "TriggerMessage",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.17",
+          "pdfPage": 60
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/TriggerMessage.json",
+        "sha256": "35ede975c80a16c81843ba3579250116af703dfa0492bbd09cff4f66808538cf",
+        "payloadClause": "6.51",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 78
+      },
+      "response": {
+        "path": "schemas/json/TriggerMessageResponse.json",
+        "sha256": "2bd99a632539e7699f1c9fe4eab6d2e7d2bc5f5c7ce99a5924908b29b8ac3622",
+        "payloadClause": "6.52",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 78
+      }
+    },
+    {
+      "action": "UnlockConnector",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.18",
+          "pdfPage": 61
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/UnlockConnector.json",
+        "sha256": "8f432dc4fb0d879858aa1ca7afc9348179497855e54b5cc39303541228ca735f",
+        "payloadClause": "6.53",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 78
+      },
+      "response": {
+        "path": "schemas/json/UnlockConnectorResponse.json",
+        "sha256": "193f962511bd4c2f763168e8d4ad09ffe6f45fea96f130dcc7c54651d84d2359",
+        "payloadClause": "6.54",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 78
+      }
+    },
+    {
+      "action": "UpdateFirmware",
+      "runtime": "offline-schema-only",
+      "direction": "central-system-to-charge-point",
+      "behaviorClauses": [
+        {
+          "document": "ocpp-1.6 edition 2.pdf",
+          "section": "5.19",
+          "pdfPage": 62
+        }
+      ],
+      "usageDisposition": "local-original-only; no-public-redistribution",
+      "request": {
+        "path": "schemas/json/UpdateFirmware.json",
+        "sha256": "8803a23504a06d6523448563c0aebb56be42d467311ef81560f3dafcde43ae78",
+        "payloadClause": "6.55",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 78
+      },
+      "response": {
+        "path": "schemas/json/UpdateFirmwareResponse.json",
+        "sha256": "44dadf0fabf8286525b0f8cc0d2486dea513093baec10d3c68222844c7861954",
+        "payloadClause": "6.56",
+        "payloadDocument": "ocpp-1.6 edition 2.pdf",
+        "pdfPage": 79
+      }
+    }
+  ],
+  "errataInventory": [
+    {
+      "document": "ocpp-1.6-errata-sheet.pdf",
+      "sha256": "8fec6da49e35866eb3914c582507e9b6a0e3fdd86e52895353dbbb8bc1b45012",
+      "sections": [
+        {
+          "section": "1.1",
+          "pdfPage": 3
+        },
+        {
+          "section": "3.1",
+          "pdfPage": 3
+        },
+        {
+          "section": "3.2",
+          "pdfPage": 3
+        },
+        {
+          "section": "3.3",
+          "pdfPage": 4
+        },
+        {
+          "section": "3.4",
+          "pdfPage": 4
+        },
+        {
+          "section": "3.5",
+          "pdfPage": 4
+        },
+        {
+          "section": "3.6",
+          "pdfPage": 4
+        },
+        {
+          "section": "3.7",
+          "pdfPage": 5
+        },
+        {
+          "section": "3.8",
+          "pdfPage": 5
+        },
+        {
+          "section": "3.9",
+          "pdfPage": 5
+        },
+        {
+          "section": "3.10",
+          "pdfPage": 6
+        },
+        {
+          "section": "3.11",
+          "pdfPage": 6
+        },
+        {
+          "section": "3.12",
+          "pdfPage": 6
+        },
+        {
+          "section": "3.13",
+          "pdfPage": 6
+        },
+        {
+          "section": "3.14",
+          "pdfPage": 9
+        },
+        {
+          "section": "3.15",
+          "pdfPage": 10
+        },
+        {
+          "section": "3.16",
+          "pdfPage": 10
+        },
+        {
+          "section": "3.17",
+          "pdfPage": 10
+        },
+        {
+          "section": "3.18",
+          "pdfPage": 11
+        },
+        {
+          "section": "3.19",
+          "pdfPage": 11
+        },
+        {
+          "section": "3.20",
+          "pdfPage": 12
+        },
+        {
+          "section": "3.21",
+          "pdfPage": 12
+        },
+        {
+          "section": "3.22",
+          "pdfPage": 12
+        },
+        {
+          "section": "3.23",
+          "pdfPage": 13
+        },
+        {
+          "section": "3.24",
+          "pdfPage": 13
+        },
+        {
+          "section": "3.25",
+          "pdfPage": 13
+        },
+        {
+          "section": "3.26",
+          "pdfPage": 13
+        },
+        {
+          "section": "3.27",
+          "pdfPage": 14
+        },
+        {
+          "section": "3.28",
+          "pdfPage": 14
+        },
+        {
+          "section": "3.29",
+          "pdfPage": 14
+        },
+        {
+          "section": "3.30",
+          "pdfPage": 14
+        },
+        {
+          "section": "3.31",
+          "pdfPage": 15
+        },
+        {
+          "section": "3.32",
+          "pdfPage": 15
+        },
+        {
+          "section": "3.33",
+          "pdfPage": 15
+        },
+        {
+          "section": "3.34",
+          "pdfPage": 16
+        },
+        {
+          "section": "3.35",
+          "pdfPage": 16
+        },
+        {
+          "section": "3.36",
+          "pdfPage": 16
+        },
+        {
+          "section": "3.37",
+          "pdfPage": 17
+        },
+        {
+          "section": "3.38",
+          "pdfPage": 17
+        },
+        {
+          "section": "3.39",
+          "pdfPage": 17
+        },
+        {
+          "section": "3.40",
+          "pdfPage": 18
+        },
+        {
+          "section": "3.41",
+          "pdfPage": 18
+        },
+        {
+          "section": "3.42",
+          "pdfPage": 18
+        },
+        {
+          "section": "3.43",
+          "pdfPage": 18
+        },
+        {
+          "section": "3.44",
+          "pdfPage": 19
+        },
+        {
+          "section": "3.45",
+          "pdfPage": 19
+        },
+        {
+          "section": "3.46",
+          "pdfPage": 19
+        },
+        {
+          "section": "3.47",
+          "pdfPage": 19
+        },
+        {
+          "section": "3.48",
+          "pdfPage": 20
+        },
+        {
+          "section": "3.49",
+          "pdfPage": 21
+        },
+        {
+          "section": "3.50",
+          "pdfPage": 21
+        },
+        {
+          "section": "3.51",
+          "pdfPage": 21
+        },
+        {
+          "section": "3.52",
+          "pdfPage": 21
+        },
+        {
+          "section": "3.53",
+          "pdfPage": 22
+        },
+        {
+          "section": "3.54",
+          "pdfPage": 22
+        },
+        {
+          "section": "3.55",
+          "pdfPage": 22
+        },
+        {
+          "section": "3.56",
+          "pdfPage": 23
+        },
+        {
+          "section": "3.57",
+          "pdfPage": 23
+        },
+        {
+          "section": "3.58",
+          "pdfPage": 23
+        },
+        {
+          "section": "3.59",
+          "pdfPage": 23
+        },
+        {
+          "section": "3.60",
+          "pdfPage": 24
+        },
+        {
+          "section": "3.61",
+          "pdfPage": 24
+        },
+        {
+          "section": "3.62",
+          "pdfPage": 24
+        },
+        {
+          "section": "3.63",
+          "pdfPage": 25
+        },
+        {
+          "section": "3.64",
+          "pdfPage": 25
+        },
+        {
+          "section": "3.65",
+          "pdfPage": 25
+        },
+        {
+          "section": "3.66",
+          "pdfPage": 25
+        },
+        {
+          "section": "3.67",
+          "pdfPage": 26
+        },
+        {
+          "section": "3.68",
+          "pdfPage": 26
+        },
+        {
+          "section": "3.69",
+          "pdfPage": 26
+        },
+        {
+          "section": "3.70",
+          "pdfPage": 27
+        },
+        {
+          "section": "3.71",
+          "pdfPage": 27
+        },
+        {
+          "section": "3.72",
+          "pdfPage": 27
+        },
+        {
+          "section": "3.73",
+          "pdfPage": 28
+        },
+        {
+          "section": "3.74",
+          "pdfPage": 29
+        },
+        {
+          "section": "3.75",
+          "pdfPage": 29
+        },
+        {
+          "section": "3.76",
+          "pdfPage": 30
+        },
+        {
+          "section": "3.77",
+          "pdfPage": 30
+        },
+        {
+          "section": "3.78",
+          "pdfPage": 30
+        },
+        {
+          "section": "3.79",
+          "pdfPage": 32
+        },
+        {
+          "section": "3.80",
+          "pdfPage": 32
+        },
+        {
+          "section": "3.81",
+          "pdfPage": 33
+        },
+        {
+          "section": "3.82",
+          "pdfPage": 33
+        },
+        {
+          "section": "3.83",
+          "pdfPage": 33
+        },
+        {
+          "section": "3.84",
+          "pdfPage": 34
+        },
+        {
+          "section": "3.85",
+          "pdfPage": 34
+        },
+        {
+          "section": "3.86",
+          "pdfPage": 35
+        },
+        {
+          "section": "3.87",
+          "pdfPage": 35
+        },
+        {
+          "section": "3.88",
+          "pdfPage": 35
+        },
+        {
+          "section": "3.89",
+          "pdfPage": 36
+        },
+        {
+          "section": "3.90",
+          "pdfPage": 36
+        },
+        {
+          "section": "3.91",
+          "pdfPage": 36
+        },
+        {
+          "section": "4.1",
+          "pdfPage": 37
+        },
+        {
+          "section": "4.2",
+          "pdfPage": 38
+        },
+        {
+          "section": "4.3",
+          "pdfPage": 38
+        },
+        {
+          "section": "4.4",
+          "pdfPage": 39
+        },
+        {
+          "section": "4.5",
+          "pdfPage": 39
+        },
+        {
+          "section": "4.6",
+          "pdfPage": 42
+        },
+        {
+          "section": "4.7",
+          "pdfPage": 42
+        },
+        {
+          "section": "4.8",
+          "pdfPage": 43
+        },
+        {
+          "section": "4.9",
+          "pdfPage": 43
+        },
+        {
+          "section": "4.10",
+          "pdfPage": 43
+        },
+        {
+          "section": "4.11",
+          "pdfPage": 43
+        },
+        {
+          "section": "4.12",
+          "pdfPage": 44
+        },
+        {
+          "section": "4.13",
+          "pdfPage": 44
+        },
+        {
+          "section": "4.14",
+          "pdfPage": 44
+        },
+        {
+          "section": "4.15",
+          "pdfPage": 44
+        },
+        {
+          "section": "4.16",
+          "pdfPage": 45
+        },
+        {
+          "section": "4.17",
+          "pdfPage": 45
+        },
+        {
+          "section": "4.18",
+          "pdfPage": 45
+        },
+        {
+          "section": "4.19",
+          "pdfPage": 45
+        },
+        {
+          "section": "4.20",
+          "pdfPage": 45
+        },
+        {
+          "section": "4.21",
+          "pdfPage": 46
+        },
+        {
+          "section": "4.22",
+          "pdfPage": 46
+        },
+        {
+          "section": "4.23",
+          "pdfPage": 46
+        },
+        {
+          "section": "4.24",
+          "pdfPage": 46
+        },
+        {
+          "section": "4.25",
+          "pdfPage": 46
+        },
+        {
+          "section": "4.26",
+          "pdfPage": 47
+        },
+        {
+          "section": "4.27",
+          "pdfPage": 47
+        },
+        {
+          "section": "4.28",
+          "pdfPage": 47
+        },
+        {
+          "section": "4.29",
+          "pdfPage": 48
+        }
+      ],
+      "disposition": "Selected JSON effects reviewed in errataGroups; all other entries remain input to affected future feature qualification."
+    },
+    {
+      "document": "ocpp-j-1.6-errata-sheet.pdf",
+      "sha256": "da082ddab84718af03bad4c44366b894d9d47e2d232086692b1d925ad1bae69b",
+      "sections": [
+        {
+          "section": "1.1",
+          "pdfPage": 3
+        },
+        {
+          "section": "1.2",
+          "pdfPage": 3
+        },
+        {
+          "section": "2.1",
+          "pdfPage": 3
+        },
+        {
+          "section": "2.2",
+          "pdfPage": 4
+        },
+        {
+          "section": "2.3",
+          "pdfPage": 4
+        },
+        {
+          "section": "2.4",
+          "pdfPage": 5
+        },
+        {
+          "section": "2.5",
+          "pdfPage": 7
+        },
+        {
+          "section": "2.6",
+          "pdfPage": 8
+        },
+        {
+          "section": "3.1",
+          "pdfPage": 8
+        },
+        {
+          "section": "3.2",
+          "pdfPage": 9
+        },
+        {
+          "section": "3.3",
+          "pdfPage": 9
+        },
+        {
+          "section": "3.4",
+          "pdfPage": 9
+        },
+        {
+          "section": "3.5",
+          "pdfPage": 9
+        },
+        {
+          "section": "3.6",
+          "pdfPage": 10
+        },
+        {
+          "section": "3.7",
+          "pdfPage": 10
+        },
+        {
+          "section": "3.8",
+          "pdfPage": 11
+        },
+        {
+          "section": "3.9",
+          "pdfPage": 11
+        },
+        {
+          "section": "3.10",
+          "pdfPage": 11
+        },
+        {
+          "section": "3.11",
+          "pdfPage": 11
+        },
+        {
+          "section": "3.12",
+          "pdfPage": 12
+        },
+        {
+          "section": "5.1",
+          "pdfPage": 12
+        },
+        {
+          "section": "5.2",
+          "pdfPage": 12
+        }
+      ],
+      "disposition": "Selected JSON effects reviewed in errataGroups; all other entries remain input to affected future feature qualification."
+    },
+    {
+      "document": "ocpp-s-1.6-errata-sheet.pdf",
+      "sha256": "db7ccf6c63803da8e1515cc81f0c905225ba158215251df7181713b45e738708",
+      "sections": [
+        {
+          "section": "1.1",
+          "pdfPage": 3
+        },
+        {
+          "section": "3.1",
+          "pdfPage": 3
+        },
+        {
+          "section": "3.2",
+          "pdfPage": 3
+        },
+        {
+          "section": "3.3",
+          "pdfPage": 4
+        }
+      ],
+      "disposition": "Inventoried and excluded: SOAP is not the selected transport."
+    }
+  ],
+  "errataGroups": [
+    {
+      "document": "ocpp-j-1.6-errata-sheet.pdf",
+      "sections": [
+        "1.1",
+        "2.1",
+        "2.2"
+      ],
+      "actions": [
+        "MeterValues",
+        "StopTransaction"
+      ],
+      "summary": "April 2025 supersedes the older Celsius advice. Retain both Celsius and legacy Celcius acceptance in original supplied schemas; only StopTransaction carries a 2025:04 schema ID.",
+      "disposition": "Verified original schema values in native qualification; do not patch published files."
+    },
+    {
+      "document": "ocpp-j-1.6-errata-sheet.pdf",
+      "sections": [
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6",
+        "3.2",
+        "3.8"
+      ],
+      "actions": [
+        "SendLocalList",
+        "BootNotification",
+        "UpdateFirmware",
+        "StopTransaction"
+      ],
+      "summary": "Use current draft-04 payloads: integer interval/retry counts, corrected authorization-list nesting, optional stop reason and nested-property limits.",
+      "disposition": "Native positive/negative regression cases; schema availability does not implement SendLocalList or UpdateFirmware behavior."
+    },
+    {
+      "document": "ocpp-j-1.6-errata-sheet.pdf",
+      "sections": [
+        "3.1",
+        "3.5",
+        "3.6",
+        "3.7",
+        "3.9",
+        "5.1",
+        "5.2"
+      ],
+      "actions": [
+        "Authorize",
+        "BootNotification",
+        "Heartbeat",
+        "MeterValues",
+        "StartTransaction",
+        "StatusNotification",
+        "StopTransaction"
+      ],
+      "summary": "Current message-ID guidance replaces draft wording; directions describe RPC roles. Preserve the existing 1.6 error code spellings rather than silently applying breaking editorial fixes.",
+      "disposition": "Map to DEV-002 transport evidence and DEV-015; approved local request/history limits are product policies, not normative OCPP defaults."
+    },
+    {
+      "document": "ocpp-j-1.6-errata-sheet.pdf",
+      "sections": [
+        "3.3",
+        "3.4",
+        "3.10",
+        "3.11",
+        "3.12"
+      ],
+      "actions": [
+        "Authorize",
+        "BootNotification",
+        "Heartbeat",
+        "MeterValues",
+        "StartTransaction",
+        "StatusNotification",
+        "StopTransaction"
+      ],
+      "summary": "Error handling, reconnect/backoff, pre-registration error responses, half-open detection and authorization configuration need behavioral qualification.",
+      "disposition": "Open behavior checks belong to DEV-015/016/017, not baseline completion."
+    },
+    {
+      "document": "ocpp-1.6-errata-sheet.pdf",
+      "sections": [
+        "3.2",
+        "3.3"
+      ],
+      "actions": [
+        "Authorize",
+        "BootNotification",
+        "Heartbeat",
+        "MeterValues",
+        "StartTransaction",
+        "StatusNotification",
+        "StopTransaction"
+      ],
+      "summary": "Feature-profile tables are normative. Seven lifecycle actions do not cover the complete Core profile.",
+      "disposition": "Keep selected-subset claims; do not claim Core conformance or certification."
+    },
+    {
+      "document": "ocpp-1.6-errata-sheet.pdf",
+      "sections": [
+        "3.5",
+        "3.10",
+        "3.11",
+        "3.17",
+        "3.18",
+        "3.54",
+        "3.68",
+        "3.73",
+        "3.74",
+        "3.75",
+        "4.6",
+        "4.7",
+        "4.10"
+      ],
+      "actions": [
+        "BootNotification",
+        "Authorize",
+        "StartTransaction",
+        "StopTransaction"
+      ],
+      "summary": "Review registration outcomes, date/time forms, transaction and identifier semantics, authorization cardinality and rejection recovery against selected profiles.",
+      "disposition": "Provenance established. Complete profile/negative behavior acceptance remains DEV-016/017/018/021."
+    },
+    {
+      "document": "ocpp-1.6-errata-sheet.pdf",
+      "sections": [
+        "3.6",
+        "3.9",
+        "3.13",
+        "3.14",
+        "3.15",
+        "3.16",
+        "3.76",
+        "3.78",
+        "3.80",
+        "3.84",
+        "3.85",
+        "3.86",
+        "4.24",
+        "4.25",
+        "4.26",
+        "4.29"
+      ],
+      "actions": [
+        "MeterValues",
+        "StopTransaction"
+      ],
+      "summary": "Meter configuration, register/interval meaning, transaction boundaries, stop data, minimum samples and units need separate semantic evidence.",
+      "disposition": "Explicit local Wh cumulative-register fixture remains narrower; broader behavior requires DEV-018 and later profile work."
+    },
+    {
+      "document": "ocpp-1.6-errata-sheet.pdf",
+      "sections": [
+        "3.19",
+        "3.20",
+        "3.21",
+        "3.22",
+        "3.55",
+        "3.64",
+        "4.9"
+      ],
+      "actions": [
+        "StatusNotification",
+        "BootNotification"
+      ],
+      "summary": "Status transitions and initial post-boot status reporting need station-state qualification.",
+      "disposition": "Deferred acceptance to DEV-017/018; do not infer complete status-state coverage from schema validation."
+    },
+    {
+      "document": "ocpp-1.6-errata-sheet.pdf",
+      "sections": [
+        "3.58",
+        "3.59",
+        "3.60",
+        "3.61",
+        "3.62",
+        "3.72",
+        "3.83"
+      ],
+      "actions": [
+        "Authorize",
+        "BootNotification",
+        "Heartbeat",
+        "MeterValues",
+        "StartTransaction",
+        "StatusNotification",
+        "StopTransaction"
+      ],
+      "summary": "String definitions and message timeout descriptions affect validation and case-insensitive/timeout policy review.",
+      "disposition": "Map to DEV-015/017/027. Current local 30-second step timeout is an approved product limit, not a standard-wide default."
+    }
+  ],
+  "behaviorReviewFindings": [
+    {
+      "finding": "OCPP-J erratum 3.10 recommends RPC SecurityError for non-Boot calls before acceptance. ReferenceState uses SecurityError, consistent with this recommendation.",
+      "ownerTasks": [
+        "DEV-016",
+        "DEV-017"
+      ],
+      "status": "Recommendation mapped to current source; full state-machine/profile acceptance still pending."
+    },
+    {
+      "finding": "JSON-schema availability covers 28 action pairs but internal lifecycle implements only seven; remaining actions are offline validation only.",
+      "ownerTasks": [
+        "DEV-015",
+        "DEV-027"
+      ],
+      "status": "Maintain truthful subset boundary."
+    },
+    {
+      "finding": "Broader timing, UTC offset/precision, meter sampling configuration, status transitions and transaction rejection/retry paths still need selected-profile acceptance.",
+      "ownerTasks": [
+        "DEV-015",
+        "DEV-017",
+        "DEV-018",
+        "DEV-027"
+      ],
+      "status": "Open; do not promote AC/SCN from baseline pinning."
+    }
+  ],
+  "validator": {
+    "package": "jsonschema",
+    "version": "1.5.0",
+    "dialect": "draft-04",
+    "runtime": "Native Perry 0.5.1665",
+    "remoteSchemaRetrieval": false,
+    "generatedNormativeCode": false,
+    "qualificationFixture": "apps/api/standards-qualification.ts"
+  }
+}

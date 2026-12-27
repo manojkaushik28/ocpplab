@@ -1,0 +1,294 @@
+{
+  "task": "DEV-039",
+  "qualifiedAt": "2026-12-25T17:31:09.730630+00:00",
+  "sources": {
+    "apps/api/main.ts": "dc7cbb60c8e3cc0a695f4db1fe1b2593e4baa5c76ddd4ae821c792f905bd59b7",
+    "apps/api/run_store.ts": "ae34c4b8d84f13f76510e123490a51540ec180159865646cb97d3caf06a6ecee",
+    "apps/api/schedules.ts": "036bd487182abba00dbc7e94e0ccef450dbf0d76cd80ada305ce4c822ca6ffb8",
+    "apps/api/migrations/038_ci_triggers.sql": "6e9338f99d4cea19f9491775308c9fda35ad34104e477b517a31a9c7cdfa734b",
+    "packages/contracts/runs.ts": "1783152abc2078af948a4a5ece3fb1fdd2710c0023c2fae83ebebd4100e1566b",
+    "packages/contracts/triggers.ts": "6b242a77da26c65491b8582b8c68f04ff077f5ba14fff83a0fd2afdd68895c07",
+    "packages/contracts/catalog.ts": "9c713f688d4e1ee649c9c04880d17c9942003f6ce0eba951e5705178ac68bbec",
+    "packages/contracts/operation_schemas.ts": "162a7842a127ab8806ee35885924b8164ead6078d5217cae046389ff0812d755",
+    "apps/console/runs.ts": "37f3e515b7292850a798e923cb27ed517c74a8dcbe4dd19560e2e007e5ba6af1",
+    "packages/clients/typescript/src/index.ts": "7dd6bcf4fac2ed49c508ffa4b93a73d9ca8c1029c5b85b0d688f3ca51f9ae0e0",
+    "packages/clients/typescript/src/operations.ts": "b6590911d29d5ae9c8db8eeee50f9bf638364c4f5978a6f5223cc2013d44f6d3",
+    "packages/clients/python/evcharginglab/__init__.py": "75a04e75d8e180ffad6ea93215fe89397abbc0cfdee269fab9a38077852cbf95",
+    "packages/clients/python/evcharginglab/operations.py": "371d4d277356c8bfd4de94c9774f916f7dd0d5780dc3846a4d12cd6d65a4ab0a",
+    "packages/clients/operations.json": "ee44c7eed89c628afa29159d20d2da9bc4dd648d00364ccc82744650efc01e1f",
+    "packages/clients/openapi.json": "3e0b2aec016ffd628087a8ddc68fc9d11caffaf7d1a74a049b72378ddfb605df",
+    "scripts/ci_run.py": "cc973899edd557dcf3337558a0721d98431fa8314fbbbe168793d33bc96ad03e",
+    "scripts/generate_clients.py": "f5af9c905e0e21eb741040d84d7a23417a8c3307f4f3c0041834f5b7f16098e5",
+    "scripts/website_content.py": "e66fab429770e956c27bd4ef1507e760515aec7cd84a89e4364d4744658516b1",
+    "scripts/qualify_ci_schedule.py": "eba34a0825e4a59ee1cf2cae38fbfb54aa7c0ca61bc055042499a0b9c68ebac2",
+    "tests/ci_schedule_test.py": "2197618bed36cc87f8077f81353240687f282a46b59476ac3c2693da86ecc634",
+    "tests/schedule_tick_native.ts": "7c6dae9a840cc5748246aff01e94c22ea2d791a4faac9fe238d875bbe9048467",
+    "tests/control_contracts_test.py": "2fb959660b119870e80a1dcd8b41df313fa43414d4c63cc95c08e5657408939c"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "1aea4d7dbc42bbd8d3ed7d211b3ff24778bfd83d657c102ff77dd924bf25716c"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "f0c20348e0d7b0c08c4676d6be668a24c864d214bbb2f56b5caf44687541459e"
+    }
+  },
+  "scheduleProbe": {
+    "compiler": "perry 0.5.1665",
+    "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+    "entrypoint": "tests/schedule_tick_native.ts",
+    "flags": [
+      "--no-codegen",
+      "--module-alias",
+      "ws=./.local/runtime-compat/ws/wrapper.mjs"
+    ],
+    "compatibility": [
+      {
+        "revision": "ws-close-null-buffer@1",
+        "package": "ws",
+        "version": "8.23.4",
+        "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+        "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+        "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+      }
+    ],
+    "binary_sha256": "78edd92cdbfea9d2c4131ec3bf2d98346b578c9a30aaf2f76be3b35b50105ecf"
+  },
+  "siteManifestSha256": "3997ab6bbc365af669d8d0c2a4a79f8faaec14c66942dc5c322e8b470f959b02",
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "node_modules/.bin/tsc",
+        "--noEmit"
+      ],
+      "tests": null,
+      "log": ".local/dev039/qualification-types.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "unit",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 70,
+      "log": ".local/dev039/qualification-unit.log",
+      "logSha256": "a0f5c55779b60a2afda3c074f83951361eefd9bb59bd250073ea45262f597398",
+      "exitCode": 0
+    },
+    {
+      "name": "ci-schedule",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/ci_schedule_test.py"
+      ],
+      "tests": 16,
+      "log": ".local/dev039/qualification-ci-schedule.log",
+      "logSha256": "a460af0c691d7601f86582c3e489a03f6114b53e84cc61b25445038b15168411",
+      "exitCode": 0
+    },
+    {
+      "name": "native-cli",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/cli_contract_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev039/qualification-native-cli.log",
+      "logSha256": "80c2c6a7249f5316d7e3af60b750f82403d462292f7f3e9b4986f3451caf8f5e",
+      "exitCode": 0
+    },
+    {
+      "name": "developer-login",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/developer_authorization_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev039/qualification-developer-login.log",
+      "logSha256": "0747a50d66f102b48622d6cc44ea0bedc1dc52d46c3f0f0746529891e837507d",
+      "exitCode": 0
+    },
+    {
+      "name": "native-api",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "native_api_test.py"
+      ],
+      "tests": 30,
+      "log": ".local/dev039/qualification-native-api.log",
+      "logSha256": "63fee98ecb758fa8805d725522cd2517384933cbe88a382caf6e03bb7469db06",
+      "exitCode": 0
+    },
+    {
+      "name": "authority",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/identity_lifecycle_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev039/qualification-authority.log",
+      "logSha256": "885ee65b12e8d22cf376f69aa38d2344771d78b8caae2a08492f1b41d86aab57",
+      "exitCode": 0
+    },
+    {
+      "name": "identity-clients",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/identity_integration.py"
+      ],
+      "tests": 8,
+      "log": ".local/dev039/qualification-identity-clients.log",
+      "logSha256": "33d403179b85dbbf7553c171eed759a40b5e371af4d716a89b32ac4d90c1f60a",
+      "exitCode": 0
+    },
+    {
+      "name": "control",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/control_contracts_test.py"
+      ],
+      "tests": 5,
+      "log": ".local/dev039/qualification-control.log",
+      "logSha256": "232d427d5c3cbaf30ad96cdf185aa7fca4a9fab3c6769033407b53319d40c1bf",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/catalog_discovery_test.py"
+      ],
+      "tests": 3,
+      "log": ".local/dev039/qualification-catalog.log",
+      "logSha256": "e5d509b0e7f8301d8d96a189bb76e009bc00928afe402ffecf58800236b3c642",
+      "exitCode": 0
+    },
+    {
+      "name": "workflow",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/console_workflow_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev039/qualification-workflow.log",
+      "logSha256": "8610588cce79bb06449849b48f1b00f54a3c99ce510fc259d615fb57d4f753f3",
+      "exitCode": 0
+    },
+    {
+      "name": "client-generation",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/generate_clients.py",
+        "--check"
+      ],
+      "tests": null,
+      "log": ".local/dev039/qualification-client-generation.log",
+      "logSha256": "c96e2db8abda66bc92966e8e27fc2036e9e5344728588a9306c340f6c6c069cc",
+      "exitCode": 0
+    },
+    {
+      "name": "publication",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/check.py"
+      ],
+      "tests": null,
+      "log": ".local/dev039/qualification-publication.log",
+      "logSha256": "3d1b936848f8adcc327fd919e8a6d99019bdce335666a4cb2f59f91714010aee",
+      "exitCode": 0
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "log": ".local/dev039/qualification-docs.log",
+      "logSha256": "aa896c08ede4e6642bd4c83c390146e525d24b8d93a0bb437776ed8fd8ce5af5",
+      "exitCode": 0
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev039/qualification-viewer.log",
+      "logSha256": "89a8dd26482fccb5d16806f8cd10f69eafb47a51d9d06c669db1a41ca1f4600f",
+      "exitCode": 0
+    }
+  ],
+  "totalTests": 193,
+  "coverage": [
+    "Owned PostgreSQL cluster and real temporary verified/MFA Keycloak accounts with scoped service credentials; no application database used for faults.",
+    "Concurrent six-way CI identities/keys admit one run/audit/reservation; changed commit/input conflicts, lost-response/restart and expired request keys preserve the original execution. Context/current-operation/revocation checks remain enforced.",
+    "Native CLI, actual Python/TypeScript SDKs and provider-neutral CI helper share current local-v1.16 typed trigger input. Commit/provider provenance is explicitly caller supplied.",
+    "Actual native competing claims/dispatches, stale fences, killed claimant, interrupted finalization after atomic tick linkage, grant revocation, database link-write failure and observed workspace lock wait preserve admission identity and current lease checks.",
+    "Missed intervals admit one retained tick and advance beyond now; prior queued work/disabled/invalid-grant schedules prevent new admission. CI identity limit uses owned primed metadata to prove explicit refusal/no eviction; it does not claim 10,000 executed runs."
+  ],
+  "limitations": [
+    "Full rendered CI provenance/schedule recovery accessibility and complete every-client/SCN/AC/release acceptance remain open.",
+    "Local-only CI; no hosted runner/tunnel, code-host commit verification, external webhook delivery, package publication or deployment activated.",
+    "Owner keychain and protected Google/GitHub/SMTP/model/identity configuration unchanged."
+  ]
+}

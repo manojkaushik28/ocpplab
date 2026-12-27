@@ -1,0 +1,17 @@
+{
+  "task": "DEV-032",
+  "reviewedAt": "2026-12-25T14:10:01.371471+00:00",
+  "origin": "http://evlab-setup-032.localhost:55478",
+  "apiForwarding": false,
+  "siteManifestSha256": "4790cffb96f6c0d3a79b30b97a35d9138f52b14e44b8b899a1800cd7b8463b57",
+  "observed": [
+    "Actual setup guide headings, prerequisites, scoped npm recovery and retained-data stop/restart commands are readable in the isolated public host.",
+    "320px document width remains 320 while the long command is contained in a keyboard-focusable horizontal region (286px client / 748px content).",
+    "Copy scoped package-manager preflight resolves with Example copied feedback.",
+    "Keyboard navigation between setup and first-run guides works; light/dark controls remain usable.",
+    "Viewport reset and created tab closed."
+  ],
+  "limitations": [
+    "No actual browser signup/password/authenticator enrollment, complete assistive-technology/contrast or 200-percent zoom coverage is claimed."
+  ]
+}

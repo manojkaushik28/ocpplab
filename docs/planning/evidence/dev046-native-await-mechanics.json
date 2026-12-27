@@ -1,0 +1,33 @@
+{
+  "format": "dev046-native-await-mechanics@1",
+  "title": "Qualify passive await-observer mechanics on Perry",
+  "description": "Actor-independent native24 original cases preserve original calls/results/errors and nested successful/unwind frontiers, temporal SQL intersections and unavailable clock domains. It qualifies the observer mechanics only.",
+  "status": "NativeControlled24Passed",
+  "normalActivated": false,
+  "review": {
+    "path": ".local/dev046-application-plan-native-mechanics/review.json",
+    "sha256": "262defc6864378dc6f25063acacea2032f0a97d5f99ff4f81940513ddbed1118"
+  },
+  "compile": {
+    "path": ".local/dev046-application-plan-native-mechanics/compile-round1/report.json",
+    "sha256": "f4e03d3621fbb23453abb2d1c859dd9816360dd84969b073111bca8d9addbee0"
+  },
+  "body": {
+    "path": ".local/dev046-application-plan-native-mechanics/body-round1/report.json",
+    "sha256": "3a0e724fa1881d74705a03c57725147708e812c5a27ae3577bca5b82739c01d6"
+  },
+  "cases": 24,
+  "testBodiesAndNamesUnchanged": true,
+  "assertionAdapter": false,
+  "bodySeconds": 0.012,
+  "capturedInputs": 291,
+  "protectedCount": 164,
+  "inputsAndProtectedUnchanged": true,
+  "stderrBytes": 0,
+  "ownedProcessGroupGone": true,
+  "unicodeRecovery": "Separate Node5 proof; not claimed natively",
+  "productInstrumentation": "PreparationOnlyNotExecuted",
+  "postgres": "NotRun",
+  "performanceClaim": false,
+  "nativeFourControlTimeout": "StillUnresolvedOriginal3Seconds"
+}

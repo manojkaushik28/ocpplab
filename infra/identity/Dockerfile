@@ -1,0 +1,2 @@
+FROM quay.io/keycloak/keycloak@sha256:2fb894a2f22d48cecaf538fa7c552e6cbd8958dbd4f39f5c2718fbdf37778b17
+COPY --chown=1000:0 themes /opt/keycloak/themes

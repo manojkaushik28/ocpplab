@@ -1,0 +1,125 @@
+{
+  "format": "evlab-docs-viewer-copy-fix-structural@1",
+  "recordedAt": "2026-12-26T11:41:48.419848+00:00",
+  "status": "Structural checks passed; new generated snapshot browser Not run",
+  "finding": "VIEWER-COPY-001",
+  "change": "Only renderStart overview notice changed: selected internal subsets have recorded qualification, full release acceptance remains pending, with current implementation and remaining gate links. No canonical protocol/release statuses changed.",
+  "viewerSourceSha256": "951aefc080c8fcc6ec1f04cf033902808be2ac674d37972864e588912a2dce05",
+  "newGeneratedViewerSha256": "2b595785469c0f2e3662bfea40aed9da64aafb18432d1acd9ce213cc4703c76b",
+  "originalBrowserEvidence": {
+    "path": "docs/planning/evidence/dev033-docs-viewer.json",
+    "sha256": "96a5e4b235e82f19bd0c0be18c8ab16542121975f4765727a4e3f43f9ef19f0c",
+    "snapshotSha256": "574ec79f053e1c8d1c8677e69040659b3577eea2c19456b05e4d3d7c45856522",
+    "unchanged": true,
+    "doesNotQualifyNewSnapshot": true
+  },
+  "teamBrowserEvidence": {
+    "path": "docs/planning/evidence/dev033-team-accessibility.json",
+    "sha256": "f364a4df0786440c56334d44fa37045231b81c492e8b3f672531a635d153e3dd",
+    "unchanged": true
+  },
+  "structuralLinks": [
+    {
+      "label": "Read current implementation",
+      "fragment": "#doc=94_implementation_status.md",
+      "embeddedDocumentExists": true,
+      "hasTitleAndDescription": true
+    },
+    {
+      "label": "Review remaining gates",
+      "fragment": "#doc=90_decision_log.md",
+      "embeddedDocumentExists": true,
+      "hasTitleAndDescription": true
+    }
+  ],
+  "checks": {
+    "documentedViewerBuild": "Passed226documents/75requirements/275IDs/4structuralchecks",
+    "generatedFreshness": "Passed --check",
+    "existingViewerTests": {
+      "passed": 11,
+      "elapsedSeconds": 0.488
+    },
+    "javascriptSyntax": "Passed node --check",
+    "taskRegisterValidation": "Passed scripts.plan.validate read-only",
+    "overviewBlanketUnverifiedClaimRemoved": true,
+    "newSnapshotBrowser": "Not run; copy-only source delta"
+  },
+  "taskCarryForward": {
+    "changedTasks": [
+      {
+        "id": "DEV-007",
+        "fields": [
+          "evidence",
+          "implemented",
+          "remaining",
+          "acceptanceStatus"
+        ]
+      },
+      {
+        "id": "DEV-008",
+        "fields": [
+          "evidence",
+          "implemented",
+          "remaining",
+          "acceptanceStatus"
+        ]
+      },
+      {
+        "id": "DEV-009",
+        "fields": [
+          "evidence",
+          "implemented",
+          "remaining",
+          "acceptanceStatus"
+        ]
+      },
+      {
+        "id": "DEV-010",
+        "fields": [
+          "evidence",
+          "implemented",
+          "remaining",
+          "acceptanceStatus"
+        ]
+      },
+      {
+        "id": "DEV-033",
+        "fields": [
+          "evidence",
+          "implemented",
+          "remaining",
+          "acceptanceStatus"
+        ]
+      }
+    ],
+    "onlyFields": [
+      "evidence",
+      "implemented",
+      "remaining",
+      "acceptanceStatus"
+    ],
+    "statusCountsBeforeAfter": {
+      "Done": 10,
+      "Partial": 54,
+      "Not started": 40,
+      "Deferred": 2
+    },
+    "statusesReleasesRequirementsDependenciesAndOtherTasksUnchanged": true,
+    "wholeAcceptancePromoted": false,
+    "canonicalTaskBriefsAndReadablePlansRegenerated": false,
+    "rootFollowup": "Root owns canonical generated task briefs/plans/status. Regenerate those centrally; this build intentionally embeds existing Markdown task briefs rather than claiming fresh carry-forward text already rendered."
+  },
+  "normalProtected": {
+    "normalThreeArtifactsUnchanged": true,
+    "protectedSevenConfigurationsUnchanged": true,
+    "normalRuntimeRestarted": false
+  },
+  "filePins": {
+    "docs/_viewer/app.js": "951aefc080c8fcc6ec1f04cf033902808be2ac674d37972864e588912a2dce05",
+    "docs/_viewer/index.html": "2b595785469c0f2e3662bfea40aed9da64aafb18432d1acd9ce213cc4703c76b",
+    "docs/planning/tasks.json": "4ed091774f8e38c2e4364ed25077d9c8c1be0076523cb8fd6380fae102958899",
+    "docs/planning/evidence/dev033-docs-viewer.json": "96a5e4b235e82f19bd0c0be18c8ab16542121975f4765727a4e3f43f9ef19f0c",
+    "docs/planning/evidence/dev033-team-accessibility.json": "f364a4df0786440c56334d44fa37045231b81c492e8b3f672531a635d153e3dd"
+  },
+  "noCuaOrServicesUsedForCopyFix": true
+}

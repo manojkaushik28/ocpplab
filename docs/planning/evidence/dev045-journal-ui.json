@@ -1,0 +1,249 @@
+{
+  "format": "evlab-ocpp201-journal-ui-evidence@1",
+  "recordedAt": "2026-12-26T08:29:45.189512+00:00",
+  "status": "Partial",
+  "scope": "Finite actual native Chrome browser qualification of the retained-journal UI and repaired observation policy on the exact frozen local candidate. This is not whole-product, accessibility, protocol or release acceptance.",
+  "method": "Documented native Chrome CUA in one owned Incognito window, using original worker runs seeded through the actual API in disposable PostgreSQL/API/preview services. Setup is separate from browser authoring. No owner data, physical or external target, real identity, provider credential or normal configuration was used.",
+  "origin": "http://127.0.0.1:61012",
+  "ownedServicePorts": {
+    "database": 61010,
+    "api": 61011,
+    "preview": 61012
+  },
+  "pins": {
+    "siteManifestSha256": "8d00648d88efaa948a32d580b3c097c65e7a888de6df92003bbff636dd75f49d",
+    "apiSha256": "7274f6c9244021b1334b8efbcdfd7c3597329498f56c872de6fc9cc74c2ee697",
+    "proxySha256": "7d44dfdc94a552223b6493e31deae5e2c7eb3ddd0a38ba512e143af155755908",
+    "apps/console/ocpp201_workspace.ts": "eeabdce4f3998ad60952a757b8453403415a2a719d03c9d92f62c2f94f1c9e7a",
+    "apps/console/ocpp201_journal.ts": "6a23c82c662c7ac5b287afec764ddc8b89a22de357b5cfcdb1b0fee9d2164ec8",
+    "tests/ocpp201_workspace_ui_test.py": "35079358bf4ad056b60ea1a750f13686a2af3014651e40f55eb1172b56ea7dd5",
+    "tests/ocpp201_journal_ui_test.py": "4e457b30173df4dcd7e6b171e5aa89fd66480144057337f2c7486a403a158541"
+  },
+  "independentPrerequisite": {
+    "httpQualificationMethods": 34,
+    "httpReportSha256": "11dd2c732524444083d1ba77f56996e2a0a53143e41a3bb31e25c96a7fc553d8",
+    "note": "Prerequisite nativeHTTP34 evidence is separate from this browser track; not counted as browser tests."
+  },
+  "fixtures": [
+    {
+      "kind": "normal",
+      "runId": "e6c7b5f8-9ecb-4dc9-90e4-6ddb0485ee14",
+      "stationId": "15a4aa70-6ec5-42c9-8894-515bc704b023",
+      "modelRevisionId": "9903a755-df2b-40d6-ac8d-bbafe5ba59d8@1",
+      "suiteRevisionId": "8ce0a1d1-aa5d-491e-bc4e-f21f223e068c@1",
+      "recordedState": "Passed",
+      "createdBy": "Actual API setup, not browser action"
+    },
+    {
+      "kind": "negative",
+      "runId": "fb5d0ce7-b70d-4c2f-a4e1-a4be17f7c332",
+      "stationId": "896d937d-1fac-4eaa-975c-4e18dfcf97ea",
+      "modelRevisionId": "a4bd37d7-b0ee-42e7-879e-f53327cd8069@1",
+      "suiteRevisionId": "98dc9c4d-60bb-45dc-a07e-4f9e0d15ddc5@1",
+      "recordedState": "Passed",
+      "createdBy": "Actual API setup, not browser action"
+    },
+    {
+      "kind": "failed",
+      "runId": "7b86f7ba-0977-4b5b-8a0a-7e46f23ca741",
+      "stationId": "79a99e3f-a838-4ba5-9aff-96c860fcacc4",
+      "modelRevisionId": "b7e98986-9008-45c3-a889-b20d946ba8bb@1",
+      "suiteRevisionId": "4e57dc9f-747f-45e6-a6be-e8f6a1b0f282@1",
+      "recordedState": "Failed",
+      "createdBy": "Actual API setup, not browser action"
+    },
+    {
+      "kind": "reconnect",
+      "runId": "1a3d39ec-a9c3-449a-bbf2-ffbb41f68e0b",
+      "stationId": "9fd525f6-5fdd-4280-a887-bd9e1dcc8131",
+      "modelRevisionId": "4b6b3fb0-3428-4cce-ba02-e48a2257e167@1",
+      "suiteRevisionId": "8b2a1084-6c58-4dc7-ad97-d54480f437dc@1",
+      "recordedState": "Passed",
+      "createdBy": "Actual API setup, not browser action"
+    },
+    {
+      "kind": "unended",
+      "runId": "785e0cbe-9a13-4010-98e0-95c61fae9b1a",
+      "stationId": "817aa47f-0344-4c99-8e78-dad231534036",
+      "modelRevisionId": "e4d9efcb-4e65-4c45-a69a-7c15e054bce8@1",
+      "suiteRevisionId": "5351b9a0-e616-4a8d-9678-1b950d60429f@1",
+      "recordedState": "InfrastructureError",
+      "createdBy": "Actual API setup, not browser action"
+    }
+  ],
+  "observations": [
+    {
+      "id": "normal-complete-journal",
+      "result": "Observed",
+      "detail": "Engineer selected API-seeded normal run e6c7b5f8-9ecb-4dc9-90e4-6ddb0485ee14. Explicit result, 16 original frames and journal reads showed current Passed, recorded Passed/Passed, cleanup Complete, source Available/Verified, capture Complete, four event cores, 12 attempt records and two Passed authored comparisons. Logical and wall capture clocks and 34 original source references were separately labelled."
+    },
+    {
+      "id": "background-expiry-preserves-focus",
+      "result": "Observed",
+      "detail": "Opened Original scope and proof anchors by keyboard, then Tab reached the named Original journal proof and scope region. After actual 30-second capability expiry, the proof stayed open and keyboard focus stayed in that same named JSON region. Parent gate/source/capture, loaded frame availability, journal gate/source/capture/evaluation and comparison headers changed to previous/stale observations with current availability unverified. No background heading focus steal recurred. Natural Tab then reached the named core table region."
+    },
+    {
+      "id": "actual-browser200",
+      "result": "Observed",
+      "detail": "Native Chrome controls reported Zoom: 200%. A screenshot showed large journal table content and a visible focus ring; responsive workspace navigation stayed available. Browser default zoom was restored with Cmd+0. This used actual browser zoom, not CSS zoom or a replacement viewport."
+    },
+    {
+      "id": "original-source503",
+      "result": "Observed",
+      "detail": "The owned helper hid one original core payload while retaining metadata. Explicit child Load produced the source-unavailable branch: journal arrays cleared, parent Recorded Passed remained under previous/stale labels, parent source availability became unverified, and the already-loaded 16-frame pane was explicitly stale. No arrays were regenerated and no verified-empty claim appeared. The helper restored the exact original payload; explicit reload recovered four cores and 12 records."
+    },
+    {
+      "id": "membership404-clears-parent-and-child",
+      "result": "Observed",
+      "detail": "The helper denied only the disposable Engineer membership. Refresh journal access returned the scope-hiding 404 branch. Protected parent inventories, details, frames, report confirmation and child journal cleared. Focus moved to the visible parent access status. No frame/journal table, current gate or Source Available claim remained."
+    },
+    {
+      "id": "explicit-membership-source-recovery",
+      "result": "Observed",
+      "detail": "After restoring the same owned membership, explicit capability/inventory refresh and separate exact run, frame and journal reads recovered five run records, normal Passed result, 16 frames and four cores/12 records. No automatic mutation replay or legacy fallback occurred."
+    },
+    {
+      "id": "same-run410-clears-private-parent",
+      "result": "Observed",
+      "detail": "Expired only the normal run evidence while parent frames and child journal were loaded. Explicit child Load removed journal arrays, the parent frame table, report action and Source Available text. Four visible AX absence checks confirmed these removals. Parent focus moved to run status. Original run identity and inventory stayed available, with an explicit Reload safe metadata for this exact run action."
+    },
+    {
+      "id": "explicit-expired-safe-metadata",
+      "result": "Observed",
+      "detail": "The explicit same-run metadata reload returned Source Expired/Unproven, Capture Incomplete, current Blocked, recorded Passed/Passed and cleanup Complete. All six delivery counts were Unknown. Comparison coverage displayed Unknown / 2 / Unknown / Unknown / Unknown / Unknown / Unknown, preserving the recorded count separately from unverified current coverage. Only Refresh this current result remained; no frame, report, journal action or cached arrays appeared. Expiry was not represented as verified zero."
+    },
+    {
+      "id": "reconnect-journal",
+      "result": "Observed",
+      "detail": "Actual reconnect run 1a3d39ec-a9c3-449a-bbf2-ffbb41f68e0b showed Passed, five cores with seqNo 0 through 4 including one Ended, and 15 attempt records across epochs 1 and 2. Original logical and capture clocks remained separate. Displayed offline flags were false; this browser observation does not claim an offline-replay test."
+    },
+    {
+      "id": "unended-journal",
+      "result": "Observed",
+      "detail": "Actual unended run 785e0cbe-9a13-4010-98e0-95c61fae9b1a showed recorded InfrastructureError, current Blocked, cleanup Complete and TRANSACTION_NOT_ENDED. The complete journal contained three cores with seqNo 0 through 2 and nine attempt records, without an invented Ended event. Passed comparisons did not override the blocked run. Queued 0 and Disposed 0 remained separate."
+    },
+    {
+      "id": "negative-zero-journal",
+      "result": "Observed",
+      "detail": "Actual rejected-Boot run fb5d0ce7-b70d-4c2f-a4e1-a4be17f7c332 showed Passed and a complete verified journal with zero cores and zero attempt records. Expected Rejected and recorded/current Rejected with Passed comparison remained visible. The UI distinguished verified zero from unavailable source."
+    },
+    {
+      "id": "failed-comparison",
+      "result": "Observed",
+      "detail": "Actual failed run 7b86f7ba-0977-4b5b-8a0a-7e46f23ca741 showed recorded Failed/current Blocked and expected Rejected versus recorded/current Accepted with Failed and ASSERTION_MISMATCH. Source validity did not become a successful execution claim."
+    },
+    {
+      "id": "report-request-copy-and-real-file",
+      "result": "Observed",
+      "detail": "Requested the entitled reconnect report. The UI said Report download requested. The service recorded this export, and asked to check browser completion. The native Incognito Save dialog targeted the owned folder; Chrome displayed 29.5 KB Done. The saved 30,161-byte JSON matched both run IDs and frames Available. This browser track did not inspect persistent audit rows; backend audit qualification is separate."
+    },
+    {
+      "id": "genuine390x672-light",
+      "result": "Observed",
+      "detail": "Chrome DevTools showed a real responsive viewport at width 390 and height 672, preview magnification 100%, with browser default zoom. A light-theme screenshot showed wrapping source/stale explanations, controls and proof disclosure. JSON retained its own horizontal region. Natural Tab reached the named core table; held Right visibly scrolled that table horizontally inside the narrow panel. Wide tables require local scrolling; this does not claim every column fits 390 pixels."
+    },
+    {
+      "id": "genuine390x672-dark",
+      "result": "Observed",
+      "detail": "The shared theme control changed the owned origin to dark mode. The narrow journal screenshot showed readable proof/core headings, status text and bordered scrollable table. Light mode was restored. This was a visual check, not a complete contrast measurement or WCAG qualification."
+    },
+    {
+      "id": "reduced-motion",
+      "result": "Observed",
+      "detail": "Native DevTools Rendering selected prefers-reduced-motion: reduce. The static reconnect journal with five cores, 15 records and proof controls stayed available without automatic playback. This finite observation does not audit every animation or assistive technology. No emulation was restored and the Rendering drawer was closed."
+    },
+    {
+      "id": "viewer-journal-no-write-export",
+      "result": "Observed",
+      "detail": "Selected disposable Viewer Read only through the development fixture chooser. Viewer opened the current reconnect Passed result and explicitly loaded five cores and 15 attempt records. The complete AX state had no create, admit, cancellation, archive or entitled JSON export button. No Viewer write or export was attempted."
+    },
+    {
+      "id": "cleanup-and-restoration",
+      "result": "Observed",
+      "detail": "Closed only the owned Incognito window. Restored light theme, browser default zoom, device emulation off, width 400, automatic height, Fit to window preview, reduced-motion No emulation, closed drawer, original bottom dock and closed DevTools. Owned API/PostgreSQL/preview stopped and PGDATA was removed. The final helper guard verified frozen inputs, normal artifacts and seven protected configurations unchanged. CUA was released to the parent."
+    }
+  ],
+  "controlledChecks": {
+    "workspaceGroupsPassed": 26,
+    "journalGroupsPassed": 19,
+    "strictTypescriptExitCode": 0,
+    "scope": "Controlled test-only esbuild/Node mount harness, separate from actual browser and native API qualification. Obsolete-child 410/503/404 guards and an in-flight frame response after expiry were covered here; these races were not injected in the browser."
+  },
+  "download": {
+    "path": ".local/dev045-journal-browser/ocpp201-run-1a3d39ec-a9c3-449a-bbf2-ffbb41f68e0b.json",
+    "bytes": 30161,
+    "sha256": "29b2ba392fafd5f4593340e9deb474540f77429b65b4aea5e5e7309a2702b0f4",
+    "format": "local-ocpp201-report@1",
+    "runId": "1a3d39ec-a9c3-449a-bbf2-ffbb41f68e0b",
+    "framesRunId": "1a3d39ec-a9c3-449a-bbf2-ffbb41f68e0b",
+    "framesAvailability": "Available",
+    "observedBrowser": "Native Incognito Save to owned folder; Chrome 29.5 KB Done. Report-requested/service-recorded/check-browser copy observed.",
+    "auditPersistence": "Not inspected in this browser track; qualified backend audit tests are independent."
+  },
+  "historicalPhases": [
+    {
+      "site": "9fba91851f7391b0d7c69df920a432b45ae12528dac6fe7f150a2d11089c0856",
+      "evidence": ".local/dev045-journal-browser/pre-404-branch-observation.json",
+      "state": "Historical interrupted: parent membership404 clear gap discovered; finite live409/keyboard/download observations remain historical."
+    },
+    {
+      "site": "c0212c1cc76a23d25d8ebab0bc22ff6ff1419465ec23cf867d5091f20a81ddc2",
+      "evidence": ".local/dev045-journal-browser/c021-retention-interrupted/observation.json",
+      "state": "Historical interrupted: membership404 fix observed, parent410 and backgroundfocus gaps discovered. Not acceptance of final8d006 asset."
+    }
+  ],
+  "remaining": [
+    {
+      "status": "Not run",
+      "item": "Actual browser race injection for obsolete child responses or an in-flight frame response after expiry. Controlled tests cover these cases."
+    },
+    {
+      "status": "Not run on final site",
+      "item": "Live 409, payload limit and gateway/network failure permutations. Actual live 409 was observed only on the preserved historical 9fba phase. Maximum-document display is covered only by controlled tests."
+    },
+    {
+      "status": "Not applicable to available browser login",
+      "item": "Exact journal-only machine credential mode. Development human roles grant broad reads; machine grant HTTP/SDK/CLI/MCP qualification is independent."
+    },
+    {
+      "status": "Not run",
+      "item": "Full WCAG, screen reader/assistive technology, all contrast measurements, all routes/forms/mobile devices/browsers or a full motion audit."
+    },
+    {
+      "status": "Not run",
+      "item": "Public homepage/API reference regression on this final site. Previous public evidence remains separate."
+    },
+    {
+      "status": "Unsupported by documented screenshot API",
+      "item": "Screenshots were observed inline through native CUA. The documented API exposed no local screenshot-file export. No alternate screenshot automation was used."
+    },
+    {
+      "status": "Not run",
+      "item": "Hosted Keycloak/OAuth, SMTP/model credentials, cloud deployment, physical charging or full OCPP certification."
+    }
+  ],
+  "cleanup": {
+    "fixture": ".local/dev045-journal-browser/fixtures/browser-ay7c_18r",
+    "ports": {
+      "database": 61010,
+      "api": 61011,
+      "preview": 61012
+    },
+    "apiStopped": true,
+    "postgresStopped": true,
+    "ownedPgdataRemoved": true,
+    "normalArtifactsUnchanged": true,
+    "protectedConfigurationsUnchanged": true,
+    "frozenInputsStable": true
+  },
+  "artifacts": {
+    "runtimeReceipt": ".local/dev045-journal-browser/final-8d006/runtime.json",
+    "seedReceipt": ".local/dev045-journal-browser/final-8d006/seed-metadata.json",
+    "cleanupReceipt": ".local/dev045-journal-browser/final-8d006/cleanup.json",
+    "downloadReceipt": ".local/dev045-journal-browser/final-8d006/download-receipt.json",
+    "controlledPatchReceipt": ".local/dev045-journal-browser/pre-observation-policy-fix/result.json"
+  },
+  "productionSourceEditsDuringBrowserQualification": false,
+  "browserActivityClosed": true,
+  "cuaReleasedToParent": true
+}

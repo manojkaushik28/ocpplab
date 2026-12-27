@@ -1,0 +1,71 @@
+{
+  "revision": "dev046-original-command-authority-native@1",
+  "observedAt": "2026-12-26T09:09:42.584765+00:00",
+  "profile": "local-ocpp201-device-controls@1",
+  "baselineId": "ocpp201-ed4-errata-2026-11-app15",
+  "coreBeforeRegression": {
+    "tests": 51,
+    "passed": 50,
+    "failed": 1,
+    "source": "before-regression.log",
+    "logSha256": "95d934155aac26214cd7e1120cf9c38bae395dc59e611a7748a09abc5f822297"
+  },
+  "coreAfter": {
+    "tests": 66,
+    "passed": 66,
+    "failed": 0,
+    "logSha256": "03cb80fb5f9881e256fc4432379ef1e3dee4d0eb88f0fdefebfd7311c5ec9065",
+    "pythonWrapper": "1/1 Passed",
+    "fixtureStrictTypescript": "Passed",
+    "rootStrictTypescript": "Passed"
+  },
+  "nodeWire": {
+    "tests": 30,
+    "passed": 30,
+    "seconds": 7.358748954255134,
+    "reportSha256": "49cf6c564290d81d18fc38aadfa76397ce10c1bd62bf66d045ae1d456b5377a3"
+  },
+  "nativeWire": {
+    "tests": 30,
+    "passed": 30,
+    "seconds": 6.899814998963848,
+    "reportSha256": "e7533222bd872c632f0c1319fa4a3fcc999e7b934a29fbaeb1a5437edf40a5b8",
+    "binarySha256": "18f727747415c26e82c1d3232a637421817fb8b9e05d95ddecc3905670813e7c",
+    "buildMetadataSha256": "e9ad6c8ef5844a5bfdec5f7393a7e9859420c34753d1ff56f317653af8d8a948",
+    "compiler": "Perry0.5.1665",
+    "llvm": "23.1.8-rust-1.103.0-nightly"
+  },
+  "binding": "Immutable original coreId and epoch required for every authority callback; no raw RPC or caller authority assertion",
+  "sourceUncertainty": "First Reference journal failure latched; subsequent commands/core/traffic blocked for session; durable session/cursor persistence remains future service work",
+  "canonicalFilesChanged": [
+    "apps/api/device201/types.ts",
+    "apps/api/device201/reference.ts",
+    "apps/api/device201/station.ts"
+  ],
+  "testFilesChanged": [
+    "tests/fixtures/device201/fixture.ts",
+    "tests/fixtures/device201/tests.ts",
+    "tests/ocpp201_device_core_test.py"
+  ],
+  "sourceInventorySha256": "ba3e21101d8c59e606f9c3e2a9a56ddc7a2337632ef02908624b91b405453543",
+  "sourcePinsUnchangedAfterExecution": true,
+  "canonicalReceiptSha256": "f5741287efb9a833710740b9c6f28fea863b4599c964d97d6137f7605d78a978",
+  "historicalNative27Checkpoint": "checkpoint-native27/snapshot-manifest.json",
+  "historicalNative27ManifestSha256": "7f87d162f697acffa9a6005ef95f7774ffebb2346f0d349212551dcf5c3ecaf5",
+  "historicalCore50SourceReceipt": ".local/dev046-core-authority/core50-exact-original-bytes/receipt.json",
+  "sourceClass": "VolatileFixture",
+  "authorityClassification": "Controlled current-principal fixture, not actual OAuth/grants",
+  "productionActivation": false,
+  "oldFiveActionProfileExpanded": false,
+  "privateValidatorRegenerated": false,
+  "ownedProcessesRemaining": 0,
+  "pgIdentityApiStarted": false,
+  "notRun": [
+    "durable source/identity/redaction/capture/binding/FK/result qualification",
+    "real grant/lease/current membership policy",
+    "device APIs/catalog/client/UI",
+    "full interruption/retry/due-heartbeat scheduler matrix",
+    "physical/external targets or certification"
+  ],
+  "publication": "Published finite component metadata only; runtime/API activation and retained source are separate"
+}

@@ -1,0 +1,78 @@
+{
+  "task": "DEV-034",
+  "qualifiedAt": "2026-12-25T14:54:18.252333+00:00",
+  "sources": {
+    "scripts/dev_local.py": "56d487bcacb216f9dc9d96a2744ae57a9b056485e6e2df5710743eef4fb466da",
+    "scripts/local_runtime.py": "2af67e0aba19651641a0d1ffb0ffc89a079c9fc8b857e9e3a8561ed2d0a2013d",
+    "scripts/qualify_local_runtime.py": "e0cb2c5dadab99e9e1edaa24df840ef28a6b7b74531e5e4cea535305bcd78ac9"
+  },
+  "ownedSourceSnapshot": ".local/qualification/dev034-_ifdtzb4/source",
+  "result": {
+    "path": ".local/qualification/dev034-_ifdtzb4/result.json",
+    "sha256": "f58f849f7588945b7909478754672a785f629eadb376db55e807e7e01976a9f0"
+  },
+  "nativeBuild": {
+    "compiler": "perry 0.5.1665",
+    "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+    "entrypoint": "apps/api/main.ts",
+    "flags": [
+      "--no-codegen",
+      "--module-alias",
+      "ws=./.local/runtime-compat/ws/wrapper.mjs"
+    ],
+    "compatibility": [
+      {
+        "revision": "ws-close-null-buffer@1",
+        "package": "ws",
+        "version": "8.23.4",
+        "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+        "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+        "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+      }
+    ],
+    "binary_sha256": "5cfc57b9cb46b56bd32c630c0070b266271b7da33e3d34c5fef2c15a41c6214a"
+  },
+  "runtimeDrills": 9,
+  "drills": [
+    "actual-native-and-preview-ready-journal",
+    "second-coordinator-refusal-preserves-first-owner",
+    "sigint-restart-retains-committed-data-and-releases-listeners",
+    "explicit-cli-stop-confirms-owned-application-shutdown",
+    "interrupt-during-real-migration-lock-wait-stops-cleanly",
+    "failed-api-or-preview-stops-only-owned-sibling",
+    "foreign-command-and-changed-start-refuse-before-signals",
+    "hard-killed-coordinator-owned-orphans-recovered-canary-untouched",
+    "actual-owned-dump-restore-preserves-canary-and-migration-ledger"
+  ],
+  "testExecutions": 77,
+  "checks": [
+    {
+      "name": "unit",
+      "tests": 66,
+      "log": ".local/dev034-unit.log",
+      "logSha256": "680753521b1a2893ff40e8fe16f6d60a06046a7814c458bfa6c2559cf51c6631"
+    },
+    {
+      "name": "viewer",
+      "tests": 11,
+      "log": ".local/dev034-viewer.log",
+      "logSha256": "7bcca78daa9dc096459e46ff325b138afd35e0dd706d71b46c55778e79f8f796"
+    }
+  ],
+  "restoredDumpSha256": "9da0d56e3084722d9155d34f65a54765c67ee97c7ac15c279491685dbc37fbad",
+  "cleanup": {
+    "ownedDatabaseStopped": true,
+    "ownedChildrenStopped": true,
+    "dumpRemovedAfterRestore": true
+  },
+  "limitations": [
+    "Clean source/dependency/runtime state on the current prerequisite-equipped macOS ARM64 host, not a fresh operating system.",
+    "npm may use integrity-checked registry cache; Docker may reuse pinned image layers.",
+    "No external OAuth/SMTP, model, cloud, physical device or full release/NFR acceptance.",
+    "Reuses exact verified native API and browser artifacts; clean dependency installation and customer account onboarding remain the separate DEV-032 checkpoint.",
+    "Fixture authentication only; no owner identity/configuration/data copied. General destructive reset, live restore and identity backup are not implemented by this checkpoint.",
+    "Nine runtime drills are separate from the 77 unit/viewer test executions; the five file/process boundary tests are already included in the 66 unit tests.",
+    "Destructive reset, live in-place restore, identity backup and whole release acceptance remain open.",
+    "The pre-existing owner coordinator was left running and has no new runtime journal until its next normal restart."
+  ]
+}

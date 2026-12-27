@@ -1,0 +1,27 @@
+{
+  "format": "local-device201-runtime-claim@1",
+  "description": "Retained one-use ticket claim against actual selected validator with controlled PostgreSQL/auth rows. No actor or traffic created.",
+  "classification": "ControlledFixture",
+  "tests": 27,
+  "passed": 27,
+  "failed": 0,
+  "skipped": 0,
+  "rootWrapperSeconds": 1.326,
+  "sourcePins": {
+    "apps/api/device201/runtime-claim.ts": "e94dab22be64a1e30a830b955534894cfb3565226d36b9e9e23933bfb865f921",
+    "apps/api/device201/profile.ts": "843b2bd7d84cb2cc814152119298a5cf2312af2afd808d264aa88483908281c9",
+    "apps/api/ocpp201_validation.ts": "117804e9be30e471c140a7f98546935906cfe538a14dea46e71af53bf59d08b4",
+    "tests/fixtures/device201_runtime_claim/tests.ts": "3bc93fe71faffddb7b5467036328241d7a6ef6830cbef8533873138378229cf0"
+  },
+  "repairs": [
+    "All eighteen actual schema metadata identities compared against original selected inventory",
+    "Original absolute lifetime uses current wall time and cannot be extended by a lagging clock adapter",
+    "Final validator recheck is followed by budget, monotonic and logical-epoch rechecks"
+  ],
+  "limits": [
+    "Controlled SQL and auth ports; no PostgreSQL, IAM, actor or native execution here",
+    "Earlier native bootstrap/current-authority graphs are separate evidence",
+    "One-use failed/uncertain claims are never retried; a best-effort source fault latch is not a retained receipt guarantee"
+  ],
+  "activation": false
+}

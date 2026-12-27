@@ -1,0 +1,31 @@
+{
+  "task": "DEV-031",
+  "reviewedAt": "2026-12-25T13:54:33.700005+00:00",
+  "origin": "http://evlab-enquiry-031.localhost:59392",
+  "siteManifestSha256": "4ccd4d364acf065bdf2b5e3fa700356ff7df117d394c8a657a26c6a7babf50e7",
+  "nativeApiSha256": "5cfc57b9cb46b56bd32c630c0070b266271b7da33e3d34c5fef2c15a41c6214a",
+  "isolation": "Owned separate PostgreSQL/API/callback services and unique browser hostname; no external credentials, recipient, SMTP or owner cookies.",
+  "observed": [
+    "Default unavailable contact/plan pages offer existing next actions without a submission form. A protected enabled local receiver progressively adds a clearly labeled local-only form.",
+    "Server validation retains values, reports email/message/consent errors and focuses the first invalid field.",
+    "A dropped receiver acknowledgement displays Unconfirmed and preserves/fixes the original body/key for explicit retry; it never shows acceptance or silently creates another submission.",
+    "Retry recovers the original persisted receipt. A separate explicitly started enquiry tests the corrected keyboard retry focus and retained disabled fields.",
+    "Disabling delivery preserves the original unknown outcome. API outage leaves availability unavailable with explicit recovery; restart/re-enable recovers the same original receipt and shows the form again.",
+    "320px dark and 1280px light layouts fit their document widths. Receipt success focuses its announcement and clears the contact form.",
+    "Final browser demo enquiry runs against the final API binary and produces an actual persisted receiver receipt; no meeting or email delivery is claimed.",
+    "All created browser tabs closed and viewport override reset."
+  ],
+  "receiverEvidence": {
+    "path": ".local/dev031-browser-final-inventory.json",
+    "sha256": "3c8b0f33dd8bf82e400ef8e391ab98809d8f0bd25a5ecfe399a6113722eaf96d",
+    "receiverCalls": 5,
+    "logicalEnquiries": 3,
+    "twoRetriesReusedOriginalKeys": true,
+    "allMetadataAccepted": true
+  },
+  "limitations": [
+    "Earlier uncertainty/restart browser checks preceded the final receipt-rotation edge change; that change has native coverage and a final-binary browser acceptance check.",
+    "Full rendered pending-edit timing, availability-refresh focus, screen-reader/contrast/actual zoom and whole release/publication acceptance remain open.",
+    "External D11 destinations/routing/credentials and an actual SMTP/booking provider remain deferred; only the local callback adapter is implemented."
+  ]
+}

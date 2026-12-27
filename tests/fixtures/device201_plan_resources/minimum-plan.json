@@ -1,0 +1,28 @@
+{
+  "format": "local-device201-comparison-plan@1",
+  "profile": "local-ocpp201-device-controls@1",
+  "title": "Cable preparation",
+  "description": "Original literal cable expectation authored before assessed admission.",
+  "cases": [
+    {
+      "key": "plug",
+      "action": {
+        "kind": "ManualStep",
+        "request": {
+          "title": "Connect the cable",
+          "description": "Apply the local cable control in the separately owned virtual station.",
+          "step": {"kind": "Plug"}
+        }
+      },
+      "comparisons": [
+        {
+          "key": "cable",
+          "title": "Cable is connected",
+          "description": "Expect the original local action to be applied.",
+          "at": {"kind": "AfterCase", "caseKey": "plug"},
+          "predicate": {"kind": "StepLocal", "expected": "Applied"}
+        }
+      ]
+    }
+  ]
+}

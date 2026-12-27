@@ -1,0 +1,38 @@
+{
+  "revision": "dev046-canonical-source-publication-proposal@1",
+  "sourceReport": ".local/dev046-canonical-source/report.json",
+  "sourceReportSha256": "4173a57eb54222ade26b8154b5fef033395a6c646773132bf7ef511fc77290cc",
+  "qualification": {
+    "methodsPassed": 15,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "durationSeconds": 20.714,
+    "nativeInvocations": 100,
+    "actualAdmissionInternalChecks": 16,
+    "copiedMigrationsApplied": 49,
+    "protocolActionsDispatched": 0
+  },
+  "privateIdentityCases": "actual canonical internal admission and original separate seed adapter with actual native AOT schemas; synthetic observations and queue claim",
+  "authority": "membership-only fixture; no real released-operation/OIDC qualification",
+  "cleanup": {
+    "port": 60804,
+    "stopped": true,
+    "ownedPgdataRemoved": true,
+    "protectedFilesUnchanged": 164
+  },
+  "fullProtocolSupport": false,
+  "schemaMigrationActivated": false,
+  "apiOrCatalogActivated": false,
+  "normativeBodiesOrRawPrivateIdentityIncluded": false,
+  "notRun": [
+    "Real HTTP/current exact released-operation grant/OIDC machine credential authority",
+    "Actual shared queue producer/executor claim or global capacity end-to-end; current claim is synthetic",
+    "Real socket/owned-pair runtime composition in this PG batch",
+    "Durable cleanup-drain capabilities and immutable effect reservation/applied state integration",
+    "Full retained session inventory/terminal source gate/public journal/report projection",
+    "Actual retention worker/purge workflow; direct scoped source deletion only",
+    "Normal migration application, profile/catalog/routes/SDK/CLI/MCP/UI activation",
+    "Physical charging station or external CSMS/device control"
+  ]
+}

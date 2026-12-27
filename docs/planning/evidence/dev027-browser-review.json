@@ -1,0 +1,40 @@
+{
+  "task": "DEV-027",
+  "reviewedAt": "2026-12-25T12:41:52.726214+00:00",
+  "method": "Owner-approved CUA review of actual private native schema metadata/validation in a guarded disposable PostgreSQL/API/preview workspace.",
+  "sources": {
+    "apps/console/playground.ts": "3401732838d975097a5298fc9fc42b3d26a615a2c50c89e7692aa3d1d04b4873",
+    "apps/console/client.ts": "893bdcfcfbdef0627834d5888a64b3f7569d0b421177f84b255b93b6d93558ca",
+    "apps/api/offline_forms.ts": "8a5bdb5fb04d2f4cbf83b203a0ec1a15c54d33c63b43b63610741ad049db02a3",
+    "apps/api/ocpp16.ts": "b418a172bc7fd16ccd46a86c39e9e435544db3c2535ab0d563795ecb0b6aafce",
+    "apps/api/main.ts": "f834ecb8b8d45b831429d387e4e0ac9d366d0061513f9dece267870e53043405",
+    "packages/contracts/catalog.ts": "f4d7e1fc5e19bca1f80b4fdba9aa674d1100f6b999c509ef993d4696ee7a80fe",
+    "packages/contracts/operation_schemas.ts": "df801bfee12717462df69c1ab39f8ce458a21043c0d72a9a6b3c5d1a23206498",
+    "scripts/build.py": "3bcd2cf048cde98b2f28fded033ab89a11f1a9abc11f2f71c6a3463b19d0a652"
+  },
+  "fixtureOutput": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-mqb1u7kq",
+  "savedExample": {
+    "path": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-mqb1u7kq/saved-synthetic-Heartbeat.json",
+    "sha256": "2e7c9694b8fe9db82813ea9c483b0d3b00f093dfa30c64a02b12ed8903e9f35c",
+    "action": "Heartbeat",
+    "messageId": "ui-roundtrip",
+    "roundTrip": true
+  },
+  "observed": [
+    "Private catalog shows 28 request schemas with a separate seven-action runtime label and no target/Send action. Generated required fields and keyboard-expandable optional fields are compact; nested structures use labelled JSON editors.",
+    "Empty required field refuses field-to-JSON synchronization locally, retains the prior JSON and focuses a linked field-error summary. Following the error focuses the exact invalid field.",
+    "Edited boot vendor/model fields explicitly synchronize into JSON and validate through the actual pinned native validator without execution. Editing clears a previous success.",
+    "An invalid Reset enum returns a safe exact field diagnostic; the summary focuses, and its link focuses the JSON editor being validated. Corrected JSON explicitly loads Soft into its generated select without losing the JSON.",
+    "Heartbeat shows a clear empty-field state. A registered browser download saved a versioned user-authored synthetic example with an edited message ID. Reloading it through the actual file chooser restores Heartbeat and the exact edited ID without automatic validation or execution. The actual file was parsed and hashed.",
+    "An incompatible-baseline example is refused with focused feedback and the prior draft retained.",
+    "Pausing only the owned native API produces a bounded unavailable error, retains the edited input and focuses feedback. Resuming the same process and explicit retry obtains a fresh schema verdict without replacing the draft.",
+    "Current membership revocation refuses a previously rendered validation action; restoring the disposable membership and explicit retry obtains a permitted verdict. Local user-authored input remains in the editor; no source evidence is substituted.",
+    "Nested MeterValues missing-value diagnostics identify meterValue[0].sampledValue[0].value. A discovered seven-pixel page overflow at 320 pixels was fixed with wrapping of diagnostic paths; rerendered 320-pixel document width is 320. Mobile 390 nested editors also fit the viewport. Neutral light/dark and keyboard focus reviewed."
+  ],
+  "limitations": [
+    "Focused rendered review; actual 200-percent browser zoom and complete contrast/reduced-motion/screen-reader/whole SCN-23/AC-23 acceptance remain open.",
+    "The outage is a bounded process pause in the owned disposable fixture; the normal application/API/database and protected provider configuration were not faulted.",
+    "Only the saved compatible example was round-tripped. Other malformed/unsupported/deep/oversize/schema cases are covered through the native API and are not claimed as separate browser imports.",
+    "The developer test identity UI is explicit fixture mode. Real local Keycloak service-operation authority is exercised separately in native qualification; no Google/GitHub/SMTP/model activation is claimed."
+  ]
+}

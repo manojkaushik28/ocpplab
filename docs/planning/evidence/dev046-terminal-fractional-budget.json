@@ -1,0 +1,44 @@
+{
+  "format": "local-device201-terminal-fractional-budget@1",
+  "status": "PassedControlledPipeline",
+  "scope": "Actual common cleanup/repository/terminal code with explicit SQL and owned-witness doubles; no new native/PG/runtime grant claim",
+  "before": {
+    "integerStart": 0,
+    "integerCleanup": "Complete",
+    "decimalStarts": [
+      3000.1234,
+      8191.0001
+    ],
+    "observedWidths": [
+      2500.0000000000005,
+      2500.000000000001
+    ],
+    "error": "ORIGINAL_CLOSED_LIFECYCLE_REQUIRED",
+    "log": ".local/dev046-root-integration/terminal-float-before.jsonl",
+    "logSha256": "7a5d2c2951f17288a728e01b3c385d74284f5a3b72b757762631c80ca843c5f9"
+  },
+  "change": "Compare the same original recorded deadline to start+2500, with finite/nonnegative/strict-order checks. No tolerance, replacement anchor or budget extension.",
+  "qualification": {
+    "originalControlledCases": 26,
+    "newCases": 6,
+    "total": 32,
+    "pass": 32,
+    "wrapperSeconds": 2.137,
+    "newCaseScopes": [
+      "Two fractional positive original deadlines",
+      "NaN/Infinity/negative starts denied",
+      "Changed original deadline denied before receipt/release"
+    ],
+    "productionTypeScript": "Passed",
+    "strictFixtureTypeScript": "Passed"
+  },
+  "runtimeTerminalSha256": "85a816875fefcf88e0aa9336c843ee3c65e2c21302cd257f3c768ece6fe81957",
+  "budgetMs": 2500,
+  "nativeViewerRelationship": "A prior native witness failure was not reproduced by the later profile; this deterministic guard bug is independently proved and is not asserted as that native failure cause.",
+  "normalActivated": false,
+  "after": {
+    "log": ".local/dev046-root-integration/terminal-float-after.jsonl",
+    "logSha256": "f599cd9978cc4e207ba5bb1345a012ab05f793e8f52f75bdfd109fc07e8cb897",
+    "scope": "Same controlled probe: original integer and two fractional starts complete; not native/current IAM qualification"
+  }
+}

@@ -1,0 +1,979 @@
+{
+  "task": "DEV-053",
+  "qualifiedAt": "2026-12-26T01:12:14.468145+00:00",
+  "host": {
+    "os": "Darwin",
+    "architecture": "arm64"
+  },
+  "sources": {
+    "apps/api/artifact_manifest.ts": "31d2ca365072f857592a9ab538d39ba3c8ddbcc0c2b97346bd09ee0091e1f393",
+    "apps/api/assertion_results.ts": "fd43104f21cc033aee461d7c854dcbbf39da587e421ff2d416db327d2abc9a97",
+    "apps/api/assistant.ts": "49795e2d2e1befe96caac3d1d526555cd331572876eaf2deaf4020c0dae2ff3b",
+    "apps/api/assistant_evidence.ts": "c075b63caceecbe77aedcfea7c0077e7d573a48d3b028fdbf46240e7dfbd8c5e",
+    "apps/api/auth.ts": "60d31ceefe16a143151b7bc1bd55f0d8a8ad3c46b72b5fc95f68abc33522e085",
+    "apps/api/authoring-qualification.ts": "f54ce923920541c7e0035606c74c07a14d0500292e4c3b5d4b6b29a1b78f83a8",
+    "apps/api/authorization_catalog.ts": "a5815a93e5a7d80bbec2514c109121ead29ae0249298fe53058aabf91e50ac7f",
+    "apps/api/authorization_policy.ts": "ec2c2cb13290dfc71beccf7bbffc2d576b7c8b7f65215bd7dcc731d56e4770cf",
+    "apps/api/authorization_runtime.ts": "e6f4142bf4fb35589f494bcf9793f44760ea276926e8f80d41031e691b506d55",
+    "apps/api/capacity.ts": "befdecf3f0fdc05ff16bd4febb11b6fd118f0f0c4ba7bca2041d1b9144d02fa4",
+    "apps/api/case_policy.ts": "dd61c4f697b49a9de79b268564d4fccb30feebfef6dc7ffc40e7379055845f0d",
+    "apps/api/case_review_projection.ts": "c00ac1e7709bde4ae449de9279d6bb10ec30b081710ba42d0ef21a748f62c885",
+    "apps/api/case_reviews.ts": "5551f9a893f950bb9a8f9106759f4452626d58d4d477b9d23f975957e018bdb7",
+    "apps/api/catalog_resources.ts": "b7d9dccea7b83fc7daa6209f9d6473b69e5b3c9a29d2028b095963f330042285",
+    "apps/api/classification-qualification.ts": "0d4c0d728a7c0f3fca5cccd343a29f7970f681f01e76cc9b5b5e0c3231b36d8d",
+    "apps/api/cleanup-qualification.ts": "3f1d0da1ddac700ff3998343d5765925e8389299fc719683ec10cffbead42084",
+    "apps/api/comparison_store.ts": "8839a3b671b27a115be0db783800862af02cdbf8f5ccd5fe9ef8422349d2aadc",
+    "apps/api/compatibility.ts": "6bb6bf1598914b512fff422b7ae022a5e8f4176a03a8a6f5ad92ef391cce946a",
+    "apps/api/control_contracts.ts": "8521d9a056643814108bc4c18aeba34e422054e3e76e73b1da483b3f0b70450a",
+    "apps/api/credentials.ts": "83cf3e44a0ce366e095d0f970c1f3cca9b15aeee15849af789f6b4e77f6745b1",
+    "apps/api/developer_authorization.ts": "23914a41b81a2d29e9f388a61a7bcea2c296c7eae92b24c5a915c242f2a7a77c",
+    "apps/api/enquiries.ts": "61d59952acda1ca399c341afeb6ccfaf30a929ba332f248e3d06f6d72da82f67",
+    "apps/api/events.ts": "c7c96b5ad807e9012e81e818b314cb70696afa9e1fa86c680a5120b90c5e6029",
+    "apps/api/evidence.ts": "2f5feaf77ebcdf5a457a5c8b8296379643e2f0547a3364d89d8f2a4392339240",
+    "apps/api/evidence_capture.ts": "85620de1d302b73824c4de317dfc137fd2964920d6570a480f05ebb8462adf09",
+    "apps/api/evidence_read.ts": "3b104f49b81440d88161d85f80eb0f51d34cdfcf53143df32026e1e1cef4d648",
+    "apps/api/fleet_inventory.ts": "18e9f0d439c51473b7e9c6b88439e6810ac34d68447e8414b5043181e6974ad2",
+    "apps/api/health_observations.ts": "f3a698451d92275b388b26e577b163365d9b1009242630b3fa4406a91f4af63e",
+    "apps/api/insights.ts": "acad68a07b5added5ad2e9f02b19b4810c9c3838b19e3df8873c0955e9c22e0c",
+    "apps/api/job-qualification.ts": "d4e353d078776a1bd11e96ad6ad2823f295410f34a6b1eb73a2013377eddfa09",
+    "apps/api/lifecycle-qualification.ts": "22ef9accc14e8f2bbde4f875a61092fdee6cc0238a485c25438f333c092abc16",
+    "apps/api/lifecycle-storage-qualification.ts": "2a174df9f1471979ad543a5a7a7c6a5a4c942f991967816d0c0fd2dc269df684",
+    "apps/api/main.ts": "7c20a3dd5afd6932a1d04dfa7aa05bad879da2fd47a26ff36f181925a46c29d7",
+    "apps/api/mcp.ts": "d615da1a009d0e8266169236e84c3755bd9bd6a133bb314c18c2b3326848955d",
+    "apps/api/membership.ts": "2eeb53f2b0f684c8b89fd1b80b49aca45311c9951787d8738a7c202e90b7a188",
+    "apps/api/migrations/001_workspace.sql": "6ceddb05fc70d38ce0fad901a27b53a06fe92646e9177c8826937170cf31e968",
+    "apps/api/migrations/002_local_seed.sql": "4f4e5aae04037023340f80a6aa396c408edefb2d0149065fc6db65405f0951b8",
+    "apps/api/migrations/003_runs.sql": "26d277df229e5d1df2aad1abe25f0c93881ae4926becf3cdd4e05166aa1a2a6a",
+    "apps/api/migrations/004_local_suite.sql": "bd686f2687091085980a83391984a9a0157d0f5fbc2523e2e00a7062923e4972",
+    "apps/api/migrations/005_local_exports.sql": "f6dafd292bfa1f3840d161d0d22c117273e7fda3a8720790aba731f159e441dc",
+    "apps/api/migrations/006_operations.sql": "e515600e0cbe369604eaf7b9e1e7f927e49293bf8953ebf4efedde2b171b5bf1",
+    "apps/api/migrations/007_identity.sql": "6fb830120fe6c3ccf27568ca3ebfa29269ccf633d2e3549dbd099e7bfadb4a83",
+    "apps/api/migrations/008_membership.sql": "7b1c08190ed3af74d47db19b8cbfdcc1e4f9a81a4d0f69c37281f95cf1562545",
+    "apps/api/migrations/009_account_security.sql": "150b18e9a34ff8b7b3b65f7b5d23a8eaf2f8401d4e680be2d0812ed1293963b0",
+    "apps/api/migrations/010_developer_credentials.sql": "71db2ab784650faaad504c7f81b5e933ab53596a5196e168be020ffcd6dd7885",
+    "apps/api/migrations/011_catalog_and_sites.sql": "bf96c0790c19d2affaf4cb8e94dac917734ac0ba43068f1a9d9547aea910bee7",
+    "apps/api/migrations/012_run_events.sql": "08e85f17056ffe23dd84ce8af5fe97775fa9723e8eed9daee85a70528765d5e7",
+    "apps/api/migrations/013_run_schedules.sql": "3eea5b6518136cd7692b4429dd7feef02b024b5d34275add5fdab9a22ec37815",
+    "apps/api/migrations/014_credential_operations.sql": "595b2fa16b3cf7b1b91a3687997c3577bb55d48803d2dc204a99834dea56b2cf",
+    "apps/api/migrations/015_run_integrity.sql": "238b7f86a7427d9bf2de1ed59189983b0cc92c58009683d7e7671b94f5b81e5d",
+    "apps/api/migrations/016_event_replay.sql": "49e5432a318a39dfd22e560cfad8eded1e6f78394215bb414fc6bd279630988e",
+    "apps/api/migrations/017_event_metadata_ownership.sql": "17784efe8ad9a262e2b7bca14a5382d17e267feda126c788546e0c5e0a54d82b",
+    "apps/api/migrations/018_typed_run_events.sql": "74d685fc958b75606a81d99fde8f3274c29d462b1a5ea89c900b4d92dde5f33c",
+    "apps/api/migrations/019_workspace_lifecycle.sql": "476277ac9f77b7eedcf5d301e197b28fba80668c64ca99ad744bde3bbd477feb",
+    "apps/api/migrations/020_assistant_jobs.sql": "45ac06c5fa756c4cbd3455db0269ef20b84f878c964c329ca72ae3821a173a48",
+    "apps/api/migrations/021_schedule_scope.sql": "35a970ce34c003467bba2976b51cf5be3b6641325d9a78ea021cb590fdcbee4c",
+    "apps/api/migrations/022_authority_lifecycle.sql": "65377091bb768149efcc9ba761fc679d0bbf6d97f3bfcf83e99b20577d0aa521",
+    "apps/api/migrations/023_internal_targets.sql": "601e7cfc287b50908cb1fca5dc022945983d6edceb120e26a703b8fbd214ebff",
+    "apps/api/migrations/024_workload_reservations.sql": "acec57cb7210f6838d7ec6863aacfee848ac6a3e7ede20c6235d5c518a348784",
+    "apps/api/migrations/025_fenced_run_mutations.sql": "222e80cb36909d420219947253cd1c6d20e7fc124a9277df279b5028e1e1c400",
+    "apps/api/migrations/026_evidence_redaction.sql": "f0c586b126a8ebc15fd8a9bf2694fcfcdbe2a3498965b5722375da3dad5729d3",
+    "apps/api/migrations/027_retention_artifacts.sql": "d72551668d676f943f119d310d225dbc8ba06f62afe5b5414f30e82b56c55e2a",
+    "apps/api/migrations/028_model_revisions.sql": "7e3d96e6ae45bf02c5838091c5d9ffb1df6d6e32d3d171d2ed1853fffacb2f26",
+    "apps/api/migrations/029_wire_provenance.sql": "71e0af5b23f501562ca2c14be12be1722ad089c03228510a546b3d6a5b70f79f",
+    "apps/api/migrations/030_reference_fixtures.sql": "418c871d38977a3f6d384bb5704770218c27fece0238cef5f3fb65420d28c314",
+    "apps/api/migrations/031_station_connections.sql": "b7d043d85bd3e071b2af2292ed7c5e69024bb7ea886bf2c303b5ae83badec0a3",
+    "apps/api/migrations/032_cancelled_connection_readiness.sql": "f6e7d3905c1f9b271a78ee80574a42b1b046936b68fab9f51cc0fecbac3c4668",
+    "apps/api/migrations/033_assertion_classification.sql": "1d5a32f3e4aca9939960a02eccb9b2d25cdc99420fd5ccd03a9accff8790c335",
+    "apps/api/migrations/034_run_termination.sql": "6230b48a0550cce5d3b0fc20819b80197108ab688ca9dbe2881e58252c617d9c",
+    "apps/api/migrations/035_trace_snapshots.sql": "60b8a6eccd112c8f199e0823251bc818a3b8f3fc9630fc00008c7549515a49c8",
+    "apps/api/migrations/036_public_enquiries.sql": "df2db9114dcf760f68afe4db992309546be5a9bedeeea194dc823c642b37b7bb",
+    "apps/api/migrations/037_developer_authorizations.sql": "6394f910629dde2b0ca1b79a03ddc24e146d85f4d5662f383292c1624c7ffce4",
+    "apps/api/migrations/038_ci_triggers.sql": "6e9338f99d4cea19f9491775308c9fda35ad34104e477b517a31a9c7cdfa734b",
+    "apps/api/migrations/039_result_webhooks.sql": "6a94f013cacdab3c5c58ef6ae7516216f8790afe5338412bba88ea933446ed67",
+    "apps/api/migrations/040_original_case_reviews.sql": "bb9501bf40cc9fae69da5e5b735f4e8e8ad139a420a3e15bf430e8aa46411c8e",
+    "apps/api/migrations/041_site_lifecycle.sql": "4c05c35cd5be0fa8d6807c0f7258cd863ecb95e0b8f6064f6a8121bdbcb7eaa4",
+    "apps/api/migrations/042_original_model_catalog.sql": "6651bc9a82e032416bd3a2094d8e0137451af7d13ac478bc70618c6c23a62300",
+    "apps/api/migrations/043_synthetic_authorization_catalog.sql": "074179215ff061043ab2701811b02e683fc11767fa0524177135cdb0b833dad5",
+    "apps/api/migrations/044_original_test_tariffs.sql": "eaef3f8f0e98301518db00115985aa3ef82f52543f38b4cda3dddb8075bbeb03",
+    "apps/api/model_catalog.ts": "676a6581af30bdbb0ae30223cbac02d730bcbe0a9d52a54e1072c1d482c8f091",
+    "apps/api/model_catalog_policy.ts": "5e3709d3a9e919f81703f90dc7f522e55d944d9c77f9628e97761857a0c51c26",
+    "apps/api/model_policy.ts": "2d5e4931f0f2fcdad51344426239259983a40037df18610d49ad94a8ad03a93a",
+    "apps/api/ocpp-action-qualification.ts": "47ce9fbd7fb21356f4aed5ac611793e76c783ec6ec81b1e2452410b14f80d4c0",
+    "apps/api/ocpp-qualification.ts": "8e17d4481289833e6059383af8879c254e4425d8e9ab8b5a033141ced6d19230",
+    "apps/api/ocpp-server-qualification.ts": "e48d7e1bc71fc9253e02af10d2b74827f55bcb1bdab6df73a458d8df93b0302c",
+    "apps/api/ocpp16.ts": "b418a172bc7fd16ccd46a86c39e9e435544db3c2535ab0d563795ecb0b6aafce",
+    "apps/api/offline_forms.ts": "8a5bdb5fb04d2f4cbf83b203a0ec1a15c54d33c63b43b63610741ad049db02a3",
+    "apps/api/operation_authority.ts": "90d5422d455e5041a2cbff5baca9ebfe2214f24fa961acca7bb4eac9cbace550",
+    "apps/api/operations.ts": "c8d12fd1a7f4df4c0ed88f2d731843451b5595da004aa18153f303c5d43dafc7",
+    "apps/api/owner_status.ts": "8780b03d7245e569402d8f76c41ba0973bc86c8906745ef798f11608ea606c03",
+    "apps/api/pagination.ts": "ab9fca465cdde58e28bb5b405641a534fbb3ba02c55b9c7368c61cfa8d235ff3",
+    "apps/api/persistence-qualification.ts": "cf21bfb68758c295672abd150933bf87d050b5ec7b2a4aec6c207bf7ac1a9280",
+    "apps/api/postgres-compatibility.ts": "bad0dc8215b6c5134e42259ab63cbef27f97f7dc09b3dc2c7c5cf60057627307",
+    "apps/api/redaction-qualification.ts": "a10e5c31dff134a466a0006fd42cd668e2c6b1f4fdf01b2b5232b2d37b2c174b",
+    "apps/api/reference-qualification.ts": "c345a20a8bc0eee0d4043873958197476314c5197e4d45c769f9faac395dce87",
+    "apps/api/reference_csms.ts": "540d60c4046f4a761cc2477a36765e7f5eb0a85bbacd1db29ac1b91c68f97e2e",
+    "apps/api/reference_policy.ts": "16c1baf961ea2b9d606f6360e20d0e1393736156622af0654527c8ad9d5f537d",
+    "apps/api/reports.ts": "317de988b9cbcb891b95847b4a5678f05e2ea8bb16a8fce7da4b5c84ecc16e9b",
+    "apps/api/run_fence.ts": "f2585e57c5521de2e4e24d9414966e0151ccbcdecbb9b08eb93bbf4b35e6ae8b",
+    "apps/api/run_inspection.ts": "d232c72d0773e6ce02726c82fc8967e808ed17a41aecfea40a4bb594cdad3a8b",
+    "apps/api/run_store.ts": "49dd67235f12cf1cdce4a1a0529d8b3fdf71ebb78cbab992b04e09839e07e6b7",
+    "apps/api/run_termination.ts": "71e05a815e1e3200f3ae3f1b19b232f4794b03b52606af279a63555dae238f06",
+    "apps/api/runner.ts": "6a845d0b67f7941402e0c319b1c3501ed963c15f2935320a6a67a039ffef5479",
+    "apps/api/schedules.ts": "036bd487182abba00dbc7e94e0ccef450dbf0d76cd80ada305ce4c822ca6ffb8",
+    "apps/api/schema-compatibility.ts": "1a365de03510d7d5ebe954c690312224126849e2f4952f66b042a54e75e71390",
+    "apps/api/seed_environment.ts": "592eb7c3c0e8f0d87af04556f4adcfd59eb7d9c8e30441fcf6a0dbb34badeebb",
+    "apps/api/session-history-qualification.ts": "77c91cfa270d8035146cf2fb7318ca00cac0208be09a80e8c803da1655f11842",
+    "apps/api/session_evidence.ts": "62ce38bf01d4eb1c0b6c848d7d431bf614cfca42539b2b3652de9a5c7367946c",
+    "apps/api/session_history.ts": "5635db612820448e756706252f69823d52d60f2eff5aebab840a0d9446d3da42",
+    "apps/api/session_measurements.ts": "8f52b592733989582aaa4273ee20a1b11161c6439dea1bc35d5b13c9728bd73c",
+    "apps/api/site_lifecycle.ts": "926fd0eacb406b8cb39295d5d2ed8fc611beeceab32c933502a78c53d8ca6ccc",
+    "apps/api/site_query.ts": "8e2492e7ee83e063313c49ef8725060b1315f6c03dd9843c51e0ded00d66750e",
+    "apps/api/standards-qualification.ts": "9f2627c497f61c0695bce1342cde9143bedc8719a956f9760d53f4946e140139",
+    "apps/api/station-qualification.ts": "1e5f9ec171143e6e0658e0f073a78439032ffebfcd0cd33ce0a7c9c25f664dfa",
+    "apps/api/station_connection.ts": "63228f5551c8da488a09d5b718a53c234ab44f4e22984087f27dd9657d01687e",
+    "apps/api/station_investigation.ts": "d7f0474e5033989a228723f46f80295184c8fb5b9348fd8917346604c0ffa763",
+    "apps/api/store.ts": "4add5e46551c722a8fe183b5645104024f3e6df5db0cbca6a53c9ead44073809",
+    "apps/api/suite_assertions.ts": "9ed9291993f3230db71f6dfbe4b9392fc593064a3fd229df278596989e5513d3",
+    "apps/api/suite_policy.ts": "3666ee2b788663976c5d22fe0d6505c98635d99eba9f396cb1896d5ba5a58cc6",
+    "apps/api/targets.ts": "c061f19cc7de46d25a5f9205428f822453c2ac34b9c28b8bd980d52ca590a7fb",
+    "apps/api/test-tariff-math-qualification.ts": "00e095020a2296644d847e225357b0db2417764a48c67b5262b1045d088240a8",
+    "apps/api/test_cost_basis.ts": "8b271e98cfd88c25797e62bd4cc0e8a3c84a44e42f37eeb23c5989c88de1d4ac",
+    "apps/api/test_session_cost.ts": "f9f3e586d8e0a5db4c795061d2befc1ae0b5f4ce0fa74407e3bbaff4fb3d9906",
+    "apps/api/test_tariff_policy.ts": "554d7d170b1b102b4c1e9636fa33480d28de4313739825335bdb2cc75361e839",
+    "apps/api/test_tariffs.ts": "278b5cc8e34aa1097035ce4f5011e2050e8f42acdeaa0359a4510e4ab33848a2",
+    "apps/api/traces.ts": "35d250a8f6c7f9a96d1ad49a162cdc1c23501886ffd5c3dbd407398a831613bb",
+    "apps/api/webhook_admin.ts": "3b9d096468a4c30e90bd3943523148c5f777c638e36bb7cd39383dc3fca06710",
+    "apps/api/webhook_config.ts": "fca28ae64a01c512e53b460c0bcf339db597c13ad2f1dbd3d812a6cf31ddac20",
+    "apps/api/webhook_worker.ts": "0400c9ab948118415b30b66e76e3892bda4858988e80c9a8d46730c6ece96d84",
+    "apps/api/websocket-compatibility.ts": "c9dbfb738dc539041bde24f2a9ed0d80995f9a1f397b4c3723db3a429230a4fa",
+    "apps/api/workspaces.ts": "838e98dd7b1d1bc1c2bcad164cfe622cdfff86a7b49b509b5d9fecbcc2b289f0",
+    "apps/assistant-js/agent.mjs": "805c594b7813088a7a98b74e77e45959dfd17b71e37d1c30de3ba8cd1a6d8663",
+    "apps/assistant-js/config.example.json": "b82bf507d6da19041b7c5eda538d7064b527a4e74903368ebf3ac93eaec4991f",
+    "apps/assistant-js/config.ts": "59ae05329648e10fc3fe6a8e52c64753bbafcacb7ed1ef04f90dc55df6ab1ef4",
+    "apps/assistant-js/contracts.ts": "de53faf9bd68ba6e657b60fc0d444743ab6be6d01f79db336969cd2a56a573d2",
+    "apps/assistant-js/presets/anthropic-low-cost.example.json": "db219a13a64786d267b134df155a0b5edfcac1b0bb297fe126823ddd3450fc98",
+    "apps/assistant-js/worker.ts": "e3a793eee9a5a14a5ff332093684337cc7a499702f6d358cf3c762e0a93ad6fe",
+    "apps/assistant/worker.py": "3b71b901c39cc48a7612e24a39cab4f47db8826295da1816074fd16361157b3a",
+    "apps/cli/call.ts": "1152ae74b2fddbf10283fc18628f17aec2f3f06031adeb8acf2024004dedd0c9",
+    "apps/cli/developer_login.ts": "702671ba9ce641be01b3302c12bcc027fda78c5f7247099e80d19aecdedd66c6",
+    "apps/cli/input.ts": "464e1bf184d1eb0b8b3527d7c35144c23fde826a6e4aef32d956ed08377c7692",
+    "apps/cli/keyring.ts": "c69a130893e2c8c139d139b24c502137ec5982ba73dfa4156761b35d42a30f3d",
+    "apps/cli/main.ts": "f0a0dea7a986fee56c8e2fd9747316afb81c459cf64216b8ef00d58ab9763f11",
+    "apps/cli/output.ts": "94f1f31306cef58121f0edba1bcc8958a773ea66b6661d648fdb34913cd0a388",
+    "apps/cli/private_process.ts": "e898f3f57765d8377f8287aa439f25e2f7a91b8be06ba6ebb9020424473c9fa9",
+    "apps/cli/skills.ts": "2b2607979f77abda6f1faba5b4ccc7f33735598351356e7fe3830e8e458e59e2",
+    "apps/console/assistant.ts": "26c39ed135030d4ae63b9e6b541df157f989779087afecc263558a8d69b4bebd",
+    "apps/console/auth.ts": "269d11252ad5db64f343ad346216a10efadd838759b3d9c45261e215290b43ef",
+    "apps/console/authorization_catalog.ts": "b13c0ebf42681d4ae741f3f599f37c6975109edd1a07b1fd6338aa76d027dc56",
+    "apps/console/case_catalog.ts": "650edaecc6b42cf61bcac6c10a6c385ee6cacd07c5322d83f0914d124a4e9272",
+    "apps/console/catalog.ts": "a119b3333d205698b98001e55b595635d01dfef876bb3338a9a13f985d312ef7",
+    "apps/console/client.ts": "5c94d2d1407ffc14e5653d53ba81e627e354569665b20e50df38083b51815b88",
+    "apps/console/context.ts": "7974154792e4fa9e893e638fa7d506d4e5822741449964fd887015a07a762d50",
+    "apps/console/developer_consent.ts": "e12d548f6d1a0a91812cb67534d10f0af0807fd25ad2558a169d4adde010d10a",
+    "apps/console/developers.ts": "c6c8a84e8ecaae06a579e834828763021c1da39b612f225d1254cf0108a10d9f",
+    "apps/console/development_login.ts": "e8943d538c765e5c28d18e8e17fb7e45bafccf277245e8fd4d6ef2d84ca4341a",
+    "apps/console/evidence_view.ts": "78fbd3c8ff262e70d40742b1d3b814e37050c6d5897ef1e84164bfd5819ad6e9",
+    "apps/console/fleet_inventory.ts": "96c754cf572bae6d5c7d42a1b9dab42658906b7b6c96c59f4c17f5f47e867121",
+    "apps/console/health_view.ts": "2c1e52a9cf5b9466bb3e732278b4532b0c7037187c347f758272382d3c81dbbd",
+    "apps/console/insights.ts": "121ffc59af667d2f0cf08474212d9f13f6ce74f8271ab6e7ded61d043a8ac126",
+    "apps/console/loading_watchdog.ts": "7097dda00eb877e7d917f78594054a6685267b422a6f593ced4bd5f6d253861b",
+    "apps/console/login.ts": "5119ce51f68796ea2044722807c24f9b6febd6be9a01b3bad42545d080ed49d6",
+    "apps/console/model_catalog.ts": "5a949c861caca128c16a1f826e70d57a6cf48c3240f931f53f58776983e29dc0",
+    "apps/console/onboarding.ts": "e8be7d436779d2c5fa55083ed55628f514ffff663dca19e363f3bbf879e24956",
+    "apps/console/operations.ts": "92b49c28ef9708ee0e5ddd5a8961a2ec1194f7d7aad4570565eb83f9a717b8fe",
+    "apps/console/playground.ts": "3401732838d975097a5298fc9fc42b3d26a615a2c50c89e7692aa3d1d04b4873",
+    "apps/console/report_view.ts": "7003538b19c75b02de8da1411dd42cbcf05102fde75421c03b0fb061fda795be",
+    "apps/console/runs.ts": "03a7193f263be3511d37665f0eea8fc47d5fcb40305743897402b43438936a72",
+    "apps/console/schedules.ts": "22427495cea8f592ab8023366f13bab41c829931c5dd46ea6a6b9510d2a964a7",
+    "apps/console/session_history.ts": "130e0f2a8b3ece8016e072f183f26f945fa7723af2e80d0c5d693b99e901238c",
+    "apps/console/site_management.ts": "ca6ff0870adf991be028be618f0f2de666774a820d665ea9abcb0d362e220871",
+    "apps/console/station_investigation.ts": "de8cba8acb04c172b15c3faf3b72e28a8a78e56400a21c82025b58c07acabebf",
+    "apps/console/suite_builder.ts": "d457c5c5394126abf3fca1054a9475b49edc71fe981b62d3d9205ec4995150c1",
+    "apps/console/team.ts": "cf59574125686a33a7fbeb4b60b830a62a735135cad7af5f4d7f5287a208ec57",
+    "apps/console/test_tariffs.ts": "502258758b6d76f38fb2dc8355b2b4bd76659fd874afb29a27e18a455f7454dd",
+    "apps/console/trace_view.ts": "e7bf6f74355ce5098c7c3f160654d4207950c5391f1994572f950fb31fffeef1",
+    "apps/console/webhooks.ts": "674559786352584446c390701f4d0d027557b4d67894bd1910a5e3e0d28f1919",
+    "apps/console/workflow_draft.ts": "36bbf633048c8b22bb1edf429ac6bcd0cb3bc61672b4e953ee451cf92237db12",
+    "apps/console/workspaces.ts": "21cfce81c344fd53d973f761c2e9606e87caccdd52b5f5ab81d6dbc4e1a898b6",
+    "apps/website/public/site.css": "c69bb500f94d778890d7fdda79fccf74dec5fe38289b7c183cb4d07a46c2fa34",
+    "apps/website/src/bridge.ts": "e54dc7df8c54492c2cfe74b4749a02c5ec3c6b4569e577a3b081b3116345984c",
+    "apps/website/src/demo.ts": "c00fc0606248adcf74b5856555a122edd7dcec06c3d6e7fa6bb5e63303cdb9a2",
+    "apps/website/src/enquiries.ts": "d4dd5571cd296c98054f23c98e93765c8c70db8115d867e60e2e299a8b3aabb9",
+    "package-lock.json": "99ee17eb0c36d1c1a74d8a40832902db4d239fb16e1f3c5492e235ec4b9bc3e5",
+    "package.json": "89e722e03d3f3b9dfcbd5929c9aeec1226957f01b6b26c47edbce9a2b4154f77",
+    "packages/clients/catalog-provenance.json": "09ca908957eddaed614e3c4fa5278f6b4d772e184611df6a03a8028df24f15ea",
+    "packages/clients/examples/authorization-quickstart.ts": "455b031b727ddee291dd1853eef563e114282802580b050d3a13f1541af390bd",
+    "packages/clients/openapi.json": "fe8c5a30767cb329040269455fd0306f657af57510d007d826bd3fe0850fb8c9",
+    "packages/clients/operations.json": "3bdd9b2734c13e4d90a812808c04733e7fe5536f833b51fc645156009c99b016",
+    "packages/clients/parity.json": "fdbdf567ec0bf7daa19c560722d3fe1f0efd395c6305758bea80488d851dfbbc",
+    "packages/clients/python/evcharginglab/__init__.py": "75a04e75d8e180ffad6ea93215fe89397abbc0cfdee269fab9a38077852cbf95",
+    "packages/clients/python/evcharginglab/operations.py": "ece267c521e88e84aa88e8af33e72bad2fd78c1b20bbc36f9d58a491b2b55241",
+    "packages/clients/typescript/dist/index.d.ts": "6e40e173a68a43c0fbca8d789d87d46d844f1fa7d921e1c3ff35177eefd292f6",
+    "packages/clients/typescript/dist/index.js": "773dbc936981e4b048db44fcaa916b6cb76e10d25ebe1cda7835a8a56e3f2cb0",
+    "packages/clients/typescript/dist/operations.d.ts": "5161615837bda9564d7c3af94244d5aa87062234bfddbbd9537b1a9aabfa15c3",
+    "packages/clients/typescript/dist/operations.js": "0a9afca92aaf31225cdb6d179518ac646f9441492ade3d92e7a223c54ff68d69",
+    "packages/clients/typescript/package.json": "efd56a78de4c4881bb095307fa2552f0bd0cb5327820baf221b304685ebe4f29",
+    "packages/clients/typescript/src/index.ts": "a66566416a1e3583ad409145db7c5af95861aaee6cb413620bbdb16f5b8b8159",
+    "packages/clients/typescript/src/operations.ts": "75d4a35842b1abf924b926056992e880ea9f34db38929c1833cde4e24252a362",
+    "packages/clients/typescript/tsconfig.json": "33446e948ddf4b7158fc6a1d9a1a562c50082b5e54ed91e434f9abe0bf2ab700",
+    "packages/contracts/artifacts.ts": "632e4fb22bd625db2ba97ce2e29bc31ce42f1d948302dfd198c935f314dd92c0",
+    "packages/contracts/assertions.ts": "558dee79409fd59f7f5be6988282bb5d94952dfa28d84a5ee91748854e0c41b3",
+    "packages/contracts/authorization_catalog.ts": "da7f9c2b9f2fc1376513de5ffa946f50a45cce50dea24b6f800216b319b739c6",
+    "packages/contracts/case_catalog.ts": "b7e1610fafcb46d3c52cb432c6cc528b4cfecf34308e7932a05953c8ff7c180b",
+    "packages/contracts/catalog.ts": "07af2d982689e4e8216459529715303088c7f9b5024c531b432559c786d0df3e",
+    "packages/contracts/client_dispositions.json": "1d7a0da029731db1fe122a2c7fb31cf988b198669b7355b02f3980faaae7563f",
+    "packages/contracts/console_workflow.ts": "5fdc93267034fb6f842a71559c38f3e8c00d1f661ff6998a190f68471a28330d",
+    "packages/contracts/energy.ts": "db16961aeb2ba81600d915a2afb1e44436a860d512b430c09c1ca05eff17141a",
+    "packages/contracts/fleet_inventory.ts": "3b023260eb926851ed75e1bb3b7721fd7daf4ac6c7b654b2736ee0ce435a8bda",
+    "packages/contracts/local.ts": "f645bdf4740ceb8526af04b6cb15568ec3fcd761d041477a67a27f1fe660a762",
+    "packages/contracts/model_catalog.ts": "c1d60503e2aca2b9b3789eed68007b2ec8947df7af682dce9fa035a1277abe44",
+    "packages/contracts/operation_schemas.ts": "acc923af09ac061a1eda031e59edba5900cc788ec16ca1b6f58b79bb87160252",
+    "packages/contracts/reference.ts": "8640772d172bc6166c4f3c82782f24baabffb8a7e486b036a105f69d40698148",
+    "packages/contracts/results.ts": "62a8a983fb105ff99cf309f08f2f777c96cf42a93d0473760cea0eb34dfdbdef",
+    "packages/contracts/runs.ts": "72dacf7f69bbf2fc2e48efc5281ac7f0cad020aec24532b8be8a426e8177de7d",
+    "packages/contracts/sites.ts": "3b2e3abe3be818361d1e7fbe7a582d8373389cf2cccd3dd71777ed3ea8aea753",
+    "packages/contracts/suite_authoring.ts": "00d1207e22bb474462b78947b29c5a148410a8b10cfb7f702dd762083ca07d54",
+    "packages/contracts/test_price_schemas.ts": "892a9b13c64a2d51aea6a6b3d19fe646c10a08154af2862c8ba016ab2bf4811c",
+    "packages/contracts/test_tariff_math.ts": "59aab61e4d2178add550b2ea4a96ec2cb15e06546d68a09e14b72797744d197d",
+    "packages/contracts/test_tariffs.ts": "0fac25f6bd101c4d154d53aa7c759fbe581c77fae93d540449a78207463f7003",
+    "packages/contracts/triggers.ts": "6b242a77da26c65491b8582b8c68f04ff077f5ba14fff83a0fd2afdd68895c07",
+    "packages/contracts/webhook_signature.ts": "83b85673cc404e83a195f64df2b833c21a3569ef32eea3fb32a35201b2c4ea74",
+    "packages/contracts/workflow.ts": "14dae536fff1e97c11f0ea58766845691aff1265440ee945aaf59492f7d1f1d0",
+    "packages/test-fixtures/charging.ts": "6241ca5c2af9f7edad188eebc52980148ee7ef44b37b341a07ab82728456eb5e",
+    "packages/ui/form_submission.ts": "43c2a97161abf599bf7acece5962344940f4e24eaf3d4567a16ee2846976e7c8",
+    "packages/ui/session_chart.ts": "022b88fe3b532d6138a3c4afc834f73f0ec3d110bc6a9106d8eb04516267156b",
+    "packages/ui/site_map.ts": "2958cb08a99b9a5d4054fd584376934292a7109ed919baf5b3ace5dac1b543d7",
+    "packages/ui/tokens.css": "0a9c21887926c0aacad4155bec4f966262d8a8ed646433fb0110fdedf09e5b4b",
+    "scripts/artifact_retention.py": "429bbd7cc1d24f2ac5523cc0c7515585086ee2c51b6ef19536d2353a38861430",
+    "scripts/build.py": "3bdb2ec9b0c75b935ef8eb8a7b5156fd679173271bc50231d8dc313d1db08be4",
+    "scripts/build_artifacts.py": "0879c7d1ae69c039a8150289998b27364fb6e4b186ec5afa04dd104bc2b26571",
+    "scripts/build_assistant.py": "26690ac51b64cef31d6d90b01436e8b7df7fef5a88ea50c64e7a540ce80f09c7",
+    "scripts/build_native.py": "412b8ccaabe6e6524c34dbf8ea05e7f2d8d7eefc417a421e219a07bbaac51560",
+    "scripts/check.py": "d654aadf3f834d29d8dc6d7b49d191e34172ad65ac6edd7cf6170da43bab4bd8",
+    "scripts/ci_run.py": "cc973899edd557dcf3337558a0721d98431fa8314fbbbe168793d33bc96ad03e",
+    "scripts/configure_assistant.py": "2bffa09d1a2fac42bf164855eb619bf7d90c7682793067e77f369217dc9fea28",
+    "scripts/configure_enquiries.py": "18c562aa0e30b7ba0ddff1c03f030ea7d56cc8c0244c3438e86c035f2df43c66",
+    "scripts/configure_webhooks.py": "066d6699a8b30c0594654512f00af3c47e84fcffcc51882fcd63fafe31f346b4",
+    "scripts/dev.py": "006c9f1c341fa2cf2e90c23c93ed8dc86d539d11e5c6aefc40bbcffe1c9e44ae",
+    "scripts/dev_local.py": "56d487bcacb216f9dc9d96a2744ae57a9b056485e6e2df5710743eef4fb466da",
+    "scripts/developer_reference.py": "98fecc3ec9d2c7244037d177294eeb7bee80feefced77a37c0ca8376a4875c71",
+    "scripts/doctor.py": "129f30e269ad49ad6a06b6835b79656cdfca0e3a9a1b1023cd9a10cfd1002fc5",
+    "scripts/fetch_standards.py": "38981a227955629defea91e3b4ceb54a24fa74c3a775af24d0c391500ee6dcc7",
+    "scripts/generate_clients.py": "8ad137c88b6600285dde8e1f58a55312e46ec63cc57745ad0bb67ddf0e304143",
+    "scripts/identity.py": "6322c35c718c8f0c5819ba8945903ca4c46a6bf92fe7b565ac1440d622bd52f5",
+    "scripts/local_config.py": "585e2d6d75bc4b1c07e4a542366324b9711cb1e15b02c42bc8a059a8a72583ad",
+    "scripts/local_db.py": "dcbb41099f744c121b88b39449118bdd0ac29db5f1bdd2b286cc6f01a261f70d",
+    "scripts/local_runtime.py": "2af67e0aba19651641a0d1ffb0ffc89a079c9fc8b857e9e3a8561ed2d0a2013d",
+    "scripts/ocpp201_candidate.py": "85d38308b901109da66f99a4fa1554de4a761a8dc3c38c54c50a793045c7f024",
+    "scripts/owned_keychain.py": "e75c006a26b1abaa7fd0574b3efdec14c987940af7f33b059fd0345c2fd0d62c",
+    "scripts/pages.py": "bc0c838389bd6e82b2790f2dad782c144fecfbb5f88a177407ec99f15f445a25",
+    "scripts/plan.py": "d737523dbf8d1b84d5ef68fccde1f18babf4673066475622b4233873bee25a80",
+    "scripts/qualification/adk-native/.local/bridge-bundle.mjs": "9efe556d6ae7ba7c07345b896751df6e83cf1d27731d388204fe22702740d190",
+    "scripts/qualification/adk-native/bridge-entry.ts": "e210a496b4262024ef326db9335f6682960746bde157bd2d4ce32acf5e48e3dd",
+    "scripts/qualification/adk-native/bridge.mjs": "fe4648c6019b6fe385e9fa6fa5bc9ed467b123f3dd6dd5896cc5e809f121fca2",
+    "scripts/qualification/adk-native/bundle-entry.ts": "99ea41afa16aec98b27a830956d4c1a1113fdd9bc86d1537031e46f49598e140",
+    "scripts/qualification/adk-native/main.ts": "799a42b3c33694ba808de0d593c21851bbd9c4fb3e89da97ebbe5e621bbcf424",
+    "scripts/qualification/adk-native/package-lock.json": "3dcad57c1f8725afafe2e803f4abee64c0e5be231306301142038f5f4de90aae",
+    "scripts/qualification/adk-native/package.json": "0554b52b2acc34775a3207db0e445fe80a678f4083a5de71b1ec4d27ecd562fe",
+    "scripts/qualification_results.py": "b2a851f01b1093dbe9380cabb5784495b70caa5e64d0291037b44b6cd462e69c",
+    "scripts/qualify_adapter.py": "1066557c57d0f3ac0bbec9bb3e48733b8c6ca1b6568e21a14d8359c67c668985",
+    "scripts/qualify_adk_js.py": "b8dba3d8895491d4efaa2ff20b61d8ca46cb560b681947993461640d1a0a78cb",
+    "scripts/qualify_artifacts.py": "49e584db4e899a04a766e5096e11c13276f84f6f46c44be2168e138b18258f5a",
+    "scripts/qualify_assistant.py": "86d5d9bbc2b2115669a109a08a195ffb09a75974c314c1edee63a27670faa2d3",
+    "scripts/qualify_authoring.py": "0f1e562a35895b94bff9ddac9193b33631ada5274603b7a691b517b9eaaae8ba",
+    "scripts/qualify_authority.py": "8b757957d2043814ddd077000e466b3d828b51ae49b7305c01c0eabe33ecda6e",
+    "scripts/qualify_authorization_catalog.py": "114ecac70494e822dc3836f3ef1bff8f78be54a3c8ca531eb319253fa70c0b4f",
+    "scripts/qualify_capacity.py": "859e1a8d4db2e46fe34af943a6f3efc3da3aa61cb1b17d4d1681000696109a09",
+    "scripts/qualify_case_catalog.py": "01e0259c906a8d54e1d6f298d69c6046158657a5d0eaa845dc009ef128009837",
+    "scripts/qualify_ci_schedule.py": "eba34a0825e4a59ee1cf2cae38fbfb54aa7c0ca61bc055042499a0b9c68ebac2",
+    "scripts/qualify_classification.py": "9961d2c01c0f09f81da8b61adc2d7638bfcac0d21c0b04fcaf726ec06f4360d9",
+    "scripts/qualify_clean_build.py": "7aebcedba1bb9b8260c8291e13bcd67e6e614948e8b1d852c66908cefdff6386",
+    "scripts/qualify_cli_pipes.py": "d923ee9300df87ef32fa78dd26ce31a454162d7824abfb170e73f03c9ea995a1",
+    "scripts/qualify_client_discovery.py": "1ec37d663a4bbab07fa8cc4a9f0aee2a8b4b3bb6fffca9a7dd2784d812a0dc40",
+    "scripts/qualify_connections.py": "8503615590599665834558bbd871844521e526e87945688b00dbc356ef917017",
+    "scripts/qualify_console_workflow.py": "86437117217b35a2143b316e0a15ca9157b01e7e5ffc464a86d3d3c5e00ecd84",
+    "scripts/qualify_control.py": "8e79478793d1e5d3449ccd25bd269cf6d6d7b4e8d2c767a63f2e5ce8a6028a99",
+    "scripts/qualify_customer_onboarding.py": "9263c623879fec2984ff3829677c673aebd4b008e2c4a20c4dfb17407958556c",
+    "scripts/qualify_developer_login.py": "4fc61f02478d13abc2dee33012536ada73b99c7fd5374922b0e5272118ff866b",
+    "scripts/qualify_developer_reference.py": "5cefb8ee419dd21fc236bb340add9f8f3f5fb0cb51770d8898acbf6eb157bb70",
+    "scripts/qualify_discoverable_cli.py": "51cd0824377da8efe039485f609306f3e9265e5154d8fc901dcfc1968605c1a7",
+    "scripts/qualify_enquiries.py": "8cd59dce9e654f2bdb0c1fef16417911f21361393bc8f99ddf4efaf11815432f",
+    "scripts/qualify_evidence.py": "6f2b3850a51d6b5093d2f10ffae2d49d56b03a7af3b5323b8eca791fc02bf186",
+    "scripts/qualify_fleet_inventory.py": "647ce4d54d7cb29f61f93f8818cda8ca8f4d4f52db4bb0fad337008d1a061f35",
+    "scripts/qualify_health.py": "ddb64906eef10b0dc6da3b59c9bdbed2c88b73f9fea917709c137760e3d1c576",
+    "scripts/qualify_jobs.py": "a7ad47b8d50d023077a1bb7cd141aed09ddb211e638c73042953e7c991d703ea",
+    "scripts/qualify_lifecycle.py": "e8b3eb8e2c67b09a0aff1793e3ee121fdc42c8a4a4a6c19dff26a6d3651c26bd",
+    "scripts/qualify_local_runtime.py": "e0cb2c5dadab99e9e1edaa24df840ef28a6b7b74531e5e4cea535305bcd78ac9",
+    "scripts/qualify_local_tooling.py": "3068298c4cabadf970ec72556ecd5d3bbd979660d51dd9c937d6d09a2957264b",
+    "scripts/qualify_local_workload.py": "0cf6736f7e3aabbe58d14e123f1e6bcfbe7a2b8c9fd7deb810afbb221f8b2de1",
+    "scripts/qualify_model_catalog.py": "b5eba84b809f77afcae8bd9afb8d827a59a1726d4ef576c8f699960cfb1bc7bc",
+    "scripts/qualify_models.py": "52c6b1b42e605f51d9655ce921380f91a3278da73aaaf6b63c2bf58b7d709c46",
+    "scripts/qualify_native_keyring.py": "b2d12ae73486e0f3da42b03bcc3b896fe8444c706cfc4104cd1618b24b358403",
+    "scripts/qualify_ocpp201_candidate.py": "1cfb000afd23ec6887c23b2461bece55c51d965759b5bea2509f48441194fe52",
+    "scripts/qualify_persistence.py": "aa0bf5f9aed2e36046a91c5e439ee56c308fe5be7e6b6f18f988fcd43e95f793",
+    "scripts/qualify_playground.py": "205945f226e79ff4f589b58b133f19eb5a15c761b5c056dbe6dc921255b21f97",
+    "scripts/qualify_public_preview.py": "aeda094922ca8ad8ebb30e3ab324fe4c35348e6a10f14288d5b217ce5ea86620",
+    "scripts/qualify_public_website.py": "99f280287d512e4ebf59771eb2a71e7d8abf8a5396e32fdf0d6c056c7094e410",
+    "scripts/qualify_reference.py": "d87da701d5df1b26a608ab35f67c1887cd24cccbd6379beebec71f69f68a527d",
+    "scripts/qualify_result_webhooks.py": "23c7794d1447656a52bc115bb2e54d2b1cae9d8b16a922b32f018deea544fb9b",
+    "scripts/qualify_results.py": "35f38aee3890c1f6895fe22b51f974f1cd5430be84fca3cdc09925bdf64063a9",
+    "scripts/qualify_retention.py": "cd35b08cf6f7784c4561421197e8f7a4a9df23039470afeaa2f5a9383caf9a49",
+    "scripts/qualify_session_history.py": "0d5ec82ab220ca85e1b6339638e3a200e1343abe2eecf6ce240aa55245583d86",
+    "scripts/qualify_site_lifecycle.py": "93f6b3f1186248c6c8a6961481e5aab34c6e3d173bd3109ea334854ee488b514",
+    "scripts/qualify_standards.py": "9f6a566bf01842377a757243f10470177144e78f50ce7ec73d2e1022566018a3",
+    "scripts/qualify_station_investigation.py": "a7765bb5ce719ecac49b82be98d0a902a01fd8e914aaf9f928bf8d24dd4a9edf",
+    "scripts/qualify_targets.py": "e067b80953d8251109bc2b0663168f8a254d1b695321e43d94cd779fe47ff4f5",
+    "scripts/qualify_termination.py": "b21341d1cae851234da0a1e6239e26069e490c4b25c8a266fcd24a8f21e1efe5",
+    "scripts/qualify_test_tariff_math.py": "6122a6a8b5c2775680b4062164db1e5a7d01857326fbb88c72ff244dbe524d8a",
+    "scripts/qualify_test_tariffs.py": "b094f1808b8af44a438b560c7864aed8e2b05fbf776b7eb8c96bb3141527ef2d",
+    "scripts/qualify_traces.py": "e221c627e81fafc1ec13b76274f70883772e9e4af368a9a458838be7adfb8178",
+    "scripts/qualify_transport.py": "5e96fe0fa718a8c0510aa6589b9b51a1a2190df943a2e88aab66f5b3f1e4b562",
+    "scripts/qualify_ui_states.py": "5f33762bc017a10738ab4aa67a51a74a69294df92182bc473962cb25d298aa22",
+    "scripts/qualify_workflow_graph.py": "2d60ebfe2b3f82acac3401b4cf5616a8e096fe8e2a988392948d2fa06f5a6779",
+    "scripts/qualify_workspaces.py": "616dfaca32df9530a8b8679dc5a276711a73638292511a739bc07c3b4d60d86d",
+    "scripts/release_matrix.py": "67e34a6c275948bcc09f63f122c3859fb8246317ea1609ee8c32c69d1e47c1fa",
+    "scripts/run_api.py": "bfa9aa807e6dedfb6fcfc654ad0ec467a02e53d0605eab449c43d7d14b0d3325",
+    "scripts/runtime_compat.py": "1b5035b0218d8dc3637429e5672699a6fea2a819ebff0c1000d4c31cbf7a0eda",
+    "scripts/specs.py": "0ae2ee39c963f2c0f7426e0e76d8c61ab4392f0c17e646cecb789583064c2620",
+    "scripts/standards_guard.py": "4acc751cc367e6a17920a1c964e6310b1b4a44f7412a35ae6038a19431243913",
+    "scripts/website_content.py": "b398dd331890d4eefb084f9174efd99c95f05f4c88753bdbfdc66f4eae8fd7a7",
+    "scripts/workspace_lab.py": "83feb2763f9c2ffe267edfc7e25a6221a5043b1d08471191dbc80f8b0d09638e",
+    "tests/assertion_classification_test.py": "8ca9c651ffbd0c14555733f43954c2e49ebb84618b490a951dd85fe973903824",
+    "tests/assistant/test_adk_runner.py": "c70cb355d6eaeaa053ec4f358ff5bdd44a3d377773c3a2ccef4bff1a1011c257",
+    "tests/assistant_api_test.py": "32d2a75dd98ae0ebc985a4743cfb492adce897273e9617ba2710eddb50995183",
+    "tests/assistant_js_native_test.py": "4d816a167fb394742ba19fdd0f1b9ce2d3a5c2a273a11a2e40388dac14348ac2",
+    "tests/authority_upgrade_test.py": "f5f69ddfe04addb9aaf917c59f118dd9a35bf7d10d5e6c2c219efcf11f2b1401",
+    "tests/authorization_authority_test.py": "a3773c1eacedf51cbce947f2dd906f40a3eb45cb013bc8b165aadedbf5001d4b",
+    "tests/authorization_catalog_test.py": "1cbd4a40536e0e6a750e541449497dffc16c69a3d19ef029f805b42b77bafaee",
+    "tests/authorization_developer_parity_test.py": "258147e083310c49fb8ebd50c574792ac4d2258ca16bd720a8c7fef819d15573",
+    "tests/capacity_identity_test.py": "754e53a3ffa7b39ae62963ee1e7448765a59508b354e56479b0d0c7ef8adf74e",
+    "tests/capacity_reservations_test.py": "09e69e73881cb7098c9fba27f133bc94f858bb3b524c6e47573bda33eaddb206",
+    "tests/case_catalog_test.py": "ca8d09d7e1a7ed3d6f5e93bff5e58491465604000c795bf05ac81d3fb6b64559",
+    "tests/case_review_test.py": "1d225b68d962eea0b05cc3347d65df0734eae3f558200a2d697f7889ad72ce19",
+    "tests/catalog_discovery_test.py": "5a69915e342c7d07211aa77a424f4a248b5da5e6825ee7f52b4b69fe802c4ee3",
+    "tests/charging_lifecycle_test.py": "1b480112bd306d82323e8208c5ab849abf2b840d48d59c2c83a8b3740f289046",
+    "tests/ci_schedule_test.py": "2197618bed36cc87f8077f81353240687f282a46b59476ac3c2693da86ecc634",
+    "tests/cli_contract_test.py": "e5dd5b8dfe1b6bf314917177ed183a82c044e21abe26b815161a0aa76f7dfe0a",
+    "tests/cli_keyring_native.ts": "963e8c36f7b74fda6df3866878eeb8975b00c264e1bbb024854806c960bc96e2",
+    "tests/cli_private_process_native.ts": "1104f78c57116a1de765fb897660c5b702d3b6d8b7b0fd730b0b1ce70d828562",
+    "tests/console_workflow_test.py": "10a74c8d72073fb2416665884bb9b723c37d156e146035a47eaadfe8968c378f",
+    "tests/control_contracts_test.py": "f884b5693c3dfe0657dea7673a596940eee056a3939e455deb1dd9d9f3737267",
+    "tests/customer_onboarding_test.py": "3bb48e2ca2c7d4f095b6824028c499078d9ecfc5f59a58a680282970c999b822",
+    "tests/developer_authorization_test.py": "68917fd2416fde0088fc2d5c00a333e485e05dafb7c095aece7b5a2c0dc00f55",
+    "tests/enquiry_delivery_test.py": "f4bb019e3ac196b0438808f37699f52f1875cdf9eed0e5da8e8deedc9c62bb06",
+    "tests/evidence_peer.mjs": "24ff82e7532e583deae3fd6ebec93b7cdaefa05a56a0ad882abb55a39dccdb5a",
+    "tests/evidence_redaction_test.py": "5f58f755d74fb33de47844977607c4b60cee1e0df0efdcad5e86b0908c43c2b4",
+    "tests/fleet_authority_test.py": "ceee766e98a0f4f156f470d289333ee6d8a598c75503b2843cd7c813b202c7d9",
+    "tests/fleet_inventory_test.py": "8674c81ae8db9c250b9fd6ce4f9d1a939eb59fc551bc5551acfeba692be05ad0",
+    "tests/health_observations_test.py": "e6075dc8ca661f8694c5764297eb28e91938cb1ec4da225306b17cfdf9045f05",
+    "tests/identity_integration.py": "09ccf3482fdd6d27b77b898372b6789ca4cbc3f6c63d1ef5cfc9abcb6da47e87",
+    "tests/identity_lifecycle_test.py": "8f39bba05b5ddac39c854fa3147c6b24bd03dc97fdb1a58418feb6ff6c664c0a",
+    "tests/job_recovery_test.py": "e7fc9f6473cf3dc1bdda3d42094bf1247f9a0435141689bd777f1e02de646447",
+    "tests/lifecycle_native.py": "7951b285de29d16b66f5bd5949b36152f915690e482efb141c095a5a63a56255",
+    "tests/local_identity_origin_test.py": "b62fe3af3a1491eb8c80e9f45c9b8a9f34beb30ea56c016d147619646a08fe52",
+    "tests/model_catalog_authority_test.py": "c0f3115bb0d48254a8857d6336a628e65b1027375949079e5f6d958dca8bc8df",
+    "tests/model_catalog_test.py": "65f5c7a3c5f1f74a064b840eda788bc081a93f4e540ec3acefbdeec7cbf77959",
+    "tests/model_revisions_test.py": "f2f98b80bcfe1d8e098150f9c45688131ed3d064178c1ec36db1c51ec2fce77e",
+    "tests/native_api_test.py": "b263ebcc05d17c9e23a7e9cbf217456b712ee893edfdb10e04143fddd7b9cb55",
+    "tests/ocpp201_candidate_test.py": "5646c49f45caf2ae2f58ea5560fc36d43169dcefea343096968fe4cfd9979f6a",
+    "tests/ocpp_actions_native.mjs": "6ea584235848fe9b12052cd0cc05afb7c5309a93ce96000bd6676881a7ea3354",
+    "tests/ocpp_native.mjs": "9825d32cbe1d7fc29877aa8c9158c832560755b4adcb0d9aef735c8e92c9495f",
+    "tests/ocpp_server_native.mjs": "6bf2ea5c2ee6b8ad5a1ad51bba9d38fbb5e23fdd0073a1d025bfaf1c955e4f3d",
+    "tests/offline_playground_test.py": "577f4326f283af9be92306a8daba328e7b9d5d4133a2be98e3810a93b8ffd0a3",
+    "tests/preview_bridge.mjs": "5d1dbd6139b232895c3fc188c3be9f439e745840ce6780e837b1c85a035c62f2",
+    "tests/reference_fixtures_test.py": "dfae6719f2cee9090cd412ab633e38e405a1504c37640f493376bdf462672c8c",
+    "tests/reference_native.py": "37b10e90416909e8c3d6ae2a31959f8162ba58d017cb1b3e5a58e013c7bfdc9c",
+    "tests/report_manifest_test.py": "8e0a28f7879b434bcf5390bb5b71af84ac7324b222251696a041182566eabf66",
+    "tests/result_consistency_test.py": "2a9f404c5e7f538a89268bfc5d03173efb50653f904fb2e2cd96acba9ea572e4",
+    "tests/retention_recovery_test.py": "118ec0bba90cea7dbdbf2ab240f6859d28d24b3c11bdc4767caf06a8f70f07e5",
+    "tests/run_termination_test.py": "ef617c0bacd6753872217028e34c0bbb1f0eb05282e7dc5951090324a8c1ce52",
+    "tests/schedule_tick_native.ts": "7c6dae9a840cc5748246aff01e94c22ea2d791a4faac9fe238d875bbe9048467",
+    "tests/sdk_integration.mjs": "e691544c543f81b8003db87b2f26ef0bc36552fe3f3f8a2c3d9f996ff777fbf6",
+    "tests/session_chart_test.py": "264f5965294e8a2ec4344323b64bf6d71d81046e1deb0c5cb6350f0d7a61f133",
+    "tests/session_history_authority_test.py": "76e3026ef9b6bbed3f33777b66f6ec839a6391c1297115757e948c974600a8ab",
+    "tests/session_history_test.py": "ec3b810261e0b75ce42908364214a9b36e4bfcc4823d2b7716b835498f55f308",
+    "tests/session_measurements_test.py": "e770345593527b7d53a1429673af15caef777766b03bff8a5690d98e7678c7a8",
+    "tests/site_authority_test.py": "5c49988cce81f49e1d97554c7b4d825287ac8fc9589e3ed357b90cb9b4bc82e6",
+    "tests/site_lifecycle_test.py": "1d8d8b4593531795389927f9055a4ad0b3814b526410608c6329b01219c941de",
+    "tests/site_projection_test.py": "8b1534ef46e50c6af32ceb9f952e2648203f9032ffee58f783a9682f5f99e6df",
+    "tests/station_connections_test.py": "5479fb8e09f4ff3031055e11369892a908a33432d2b90dee2b1823566d6a6828",
+    "tests/station_investigation_authority_test.py": "e299674ae1c431ff16febf8e9fc9d153efe80bae102499bde91e3113a959e685",
+    "tests/station_investigation_test.py": "6953de446db5dc4e8b3f3ef846e669094d8af584d98ab6defdcefda6374d7107",
+    "tests/station_native.py": "cb9965ff1da9815bdb3f266ff66b6b76383fbe75da48939bd43a5d27a2df21ac",
+    "tests/suite_authoring_test.py": "1f1d4a4f780d826539f564307c9ec2fbd99f2e767e6e9a35fcb65b24b62c3531",
+    "tests/targets_policy_test.py": "f12cc1d8e0364deffc37872485e975d23bde4c656d9dd1cf45aab5a060483ec0",
+    "tests/tariff_cost_test.py": "44a4c2292b4a7004ed03c16efad33333f64a634690b7c859aa14a6f252483079",
+    "tests/tariff_developer_parity_test.py": "27654a5e2e8fc2b094bd8b1c82f87818125c08b4653462d00512b9b5252bc9e3",
+    "tests/test_artifact_retention.py": "991e6ed10a71b8a8323fa665ded8086649b80dc6de91adde239847057b58da83",
+    "tests/test_assistant_contract.py": "e2a4adde72b05fedc9157b4ddc39dca0a54a10483ce0e31b8efd46f5cd001fc1",
+    "tests/test_client_discovery.py": "95a08802a5262d6619c9445aaeac9fc9d168f4d008495d194ebc2771f0a99fe2",
+    "tests/test_developer_reference.py": "75cd4228aba98afc8fa2b70dab9266cb2bc43c1fc012aa780e8612da55a457d6",
+    "tests/test_http.py": "0438343b68972e41b89759e23c3da44f69cfcd2475d174cbb97d67e19856c09f",
+    "tests/test_local_runtime.py": "326779e0a0cb580729e82dde1a8f946f672688f2fa0bf68caf7c2f5034a99aed",
+    "tests/test_local_tooling.py": "ab18593c66b7fcfa76afa278df5709bf98678862cb1302e59fc583e319989e98",
+    "tests/test_preview_bridge.py": "18c2bf56ac46257fa86326c52cbc5d7c236d1760bbc2f548403d2632db4d0767",
+    "tests/test_public_website.py": "2e901c90bbeeb7c5bc71ef55efed1a1bd242f306fd81f099b4457b7faab92350",
+    "tests/test_skill_generation.py": "c134a91ea147c9091d42935396d2b15bfecdb1c9ddaeaae7e4b198e4580373e8",
+    "tests/test_standards.py": "9adb1416f2b29bf1743ad3bbc6cf351d51d4d28d7bcc4aa9e4cc7db0f338f95e",
+    "tests/test_task_specs.py": "36b0acdbc9c8eeafeadf21ec7be4d1477b669118bf27e8056c3b49b6fdb7bf94",
+    "tests/test_ui_contrast.py": "3e299acb165419d9a3e090983c794569d317d94fbbe27d96610751474da3eeed",
+    "tests/test_workflow.py": "cff0cdfc1a6f9f7e07ebf1f3e5be0e8fc5e3e981562750d7402700d7233716f1",
+    "tests/test_workflow_contract.py": "d44be0be2d4abc1c23716c71cfc2b8dca4a9b88f395290d5bac6413034e76017",
+    "tests/trace_investigation_test.py": "b6265cd57d8ffe554c39c87aa9ff9533a4d4ae63204d3bf166c4164b484dc2c4",
+    "tests/webhook_delivery_test.py": "09c50ee7914f994a340f9f6f16e678dfd4aa4202c5580149592a1c75f8e3588b",
+    "tests/webhook_native.ts": "e831b7d8a1c7585fd6357668f31249248cbb19b4292d13df93c3f15428e4e09c",
+    "tests/webhook_signature_native.ts": "ae99d9bf0538adc42508f7f3a7854e52b1081c367408dfa05c3800275aed173a",
+    "tests/website_examples_test.py": "2c38968b578b68ec61190409fc1e0859f12e8e456d31c054ccf027d1ef2241e9",
+    "tests/websocket_native.mjs": "c8cc6adcf816b187a02c42c7efd99eb24368787272cc6c9053e8837aedd178e6",
+    "tests/wire_provenance_test.py": "5282612c0bde3f37797d3a052dd7c439d551553a6d7aa3e12d5b8c6ffabdc673",
+    "tests/workflow.mjs": "3ff105db00c7a3095e969c86f683012091bf3e9cd306cfae9b227679e5c0873b",
+    "tests/workflow_authoring_test.py": "9734fe8745e3916ea87021b9f11ec6c88b0bc198bcbdcd98221d2718c5c7818c",
+    "tests/workspace_isolation_test.py": "47ff54d5ddc2553cd1b76c50846d4967e3ffb4a9355f6786daa6be8c33e9b666",
+    "tests/workspace_lifecycle_test.py": "e6043574854f6d7c612bf99541d27fd7485a2e9f476c4bbe9ed708f27bec636a",
+    "tsconfig.json": "1418cc150232707a49ecef899918ad0659340bd2f648584aa72c9b6aea8d3655"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "ef3d036fcee15bc5d55880c3aaffa9b5a1818504f972047162ecbe06a82e5a3d"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "b90f1b28e7c1d9188f75c49f98654d4308f147f92eab12aa633e8874ab3b72b7"
+    },
+    "reference-qualification": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/reference-qualification.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "ed642eb53a9f4c01fe850fad6cc43acfdfd3675d1c969f94f4a56dda0f0d114f"
+    },
+    "test-cost-math": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/test-tariff-math-qualification.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "a2a549661295947f862dc57739e60d184247f7c5803a6c81421498dc7f03a2dd"
+    }
+  },
+  "siteManifestSha256": "fe703f0d6ea319074b28493fa17a89dd2eb2be1ea22d76a7457433a8aa468cd7",
+  "catalogRevision": "local-v1.26",
+  "databaseMigration": "044_original_test_tariffs.sql",
+  "tariffRevision": "local-test-tariff@1",
+  "associationRevision": "local-test-tariff-association@1",
+  "calculationRevision": "local-test-cost@1",
+  "basisRevision": "local-retained-cost-basis@1",
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "node_modules/.bin/tsc",
+        "--noEmit"
+      ],
+      "tests": null,
+      "log": ".local/dev053/qualification-types.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "unit",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 79,
+      "log": ".local/dev053/qualification-unit.log",
+      "logSha256": "fa9666f1c952123c4ba55b7d94c1abf22c8d936f432fda21e0dc82620445181c",
+      "exitCode": 0
+    },
+    {
+      "name": "tariff-cost",
+      "command": [
+        "python3",
+        "tests/tariff_cost_test.py"
+      ],
+      "tests": 23,
+      "log": ".local/dev053/qualification-tariff-cost.log",
+      "logSha256": "7c3b57cd59dcb4ba3116bda112b861219b30e996c271466d6c3208171fd1857a",
+      "exitCode": 0
+    },
+    {
+      "name": "tariff-developer",
+      "command": [
+        "python3",
+        "tests/tariff_developer_parity_test.py"
+      ],
+      "tests": 8,
+      "log": ".local/dev053/qualification-tariff-developer.log",
+      "logSha256": "95da14699b873b0b914c43ecdfcac2334bcb7a6cdc82d1e3b2eac0716d272065",
+      "exitCode": 0
+    },
+    {
+      "name": "exact-arithmetic",
+      "command": [
+        "python3",
+        "scripts/qualify_test_tariff_math.py"
+      ],
+      "tests": null,
+      "log": ".local/dev053/qualification-exact-arithmetic.log",
+      "logSha256": "4f09e215222fbbacb1ed353dedb27588455e623dbc1ae459d15eebfb7492786b",
+      "exitCode": 0
+    },
+    {
+      "name": "authorization-catalog",
+      "command": [
+        "python3",
+        "tests/authorization_catalog_test.py"
+      ],
+      "tests": 17,
+      "log": ".local/dev053/qualification-authorization-catalog.log",
+      "logSha256": "b439bf805219905bce2a799819e4018dedc70ca6f9ddb67f375dc0367fb265a2",
+      "exitCode": 0
+    },
+    {
+      "name": "authorization-authority",
+      "command": [
+        "python3",
+        "tests/authorization_authority_test.py"
+      ],
+      "tests": 5,
+      "log": ".local/dev053/qualification-authorization-authority.log",
+      "logSha256": "a301406bdc4de00ca482b72376e275426290aa616d2ed61e5ed76c6179c811e2",
+      "exitCode": 0
+    },
+    {
+      "name": "authorization-developer",
+      "command": [
+        "python3",
+        "tests/authorization_developer_parity_test.py"
+      ],
+      "tests": 8,
+      "log": ".local/dev053/qualification-authorization-developer.log",
+      "logSha256": "77d0c8223e53db9466db63effe4c64cbf8a38e84ec24e0eac04f0d85bdb243ce",
+      "exitCode": 0
+    },
+    {
+      "name": "suite-authoring",
+      "command": [
+        "python3",
+        "tests/suite_authoring_test.py"
+      ],
+      "tests": 21,
+      "log": ".local/dev053/qualification-suite-authoring.log",
+      "logSha256": "3931de786ed43ca6041919b4756a1ca8148b3621f4e1f91035e6116261809049",
+      "exitCode": 0
+    },
+    {
+      "name": "workflow-authoring",
+      "command": [
+        "python3",
+        "tests/workflow_authoring_test.py"
+      ],
+      "tests": 10,
+      "log": ".local/dev053/qualification-workflow-authoring.log",
+      "logSha256": "936c23572f605f072014dd483bfc5b2163389cacc099846d5ca4e868dbaa1662",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-fixtures",
+      "command": [
+        "python3",
+        "tests/reference_fixtures_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev053/qualification-reference-fixtures.log",
+      "logSha256": "3db73b8a03beb9b72d95ee1f0ad6a0d2c62912e118e621f7f0b10c5d0a6e4566",
+      "exitCode": 0
+    },
+    {
+      "name": "assertion-classification",
+      "command": [
+        "python3",
+        "tests/assertion_classification_test.py"
+      ],
+      "tests": 16,
+      "log": ".local/dev053/qualification-assertion-classification.log",
+      "logSha256": "28314f071f1c02bcced89814dad8e806f821c8d182082f7ae2fc65a618475cd0",
+      "exitCode": 0
+    },
+    {
+      "name": "console-repeat",
+      "command": [
+        "python3",
+        "tests/console_workflow_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev053/qualification-console-repeat.log",
+      "logSha256": "3b24338fdc303014bfac93c3d7765c354ef7fe038428108a77a66f6d3a079c1e",
+      "exitCode": 0
+    },
+    {
+      "name": "evidence-privacy",
+      "command": [
+        "python3",
+        "tests/evidence_redaction_test.py"
+      ],
+      "tests": 9,
+      "log": ".local/dev053/qualification-evidence-privacy.log",
+      "logSha256": "8c1a242b32b4f7cd2d67075342c2beb831a46438250bdc530d31efcb81515b9e",
+      "exitCode": 0
+    },
+    {
+      "name": "retention-recovery",
+      "command": [
+        "python3",
+        "tests/retention_recovery_test.py"
+      ],
+      "tests": 5,
+      "log": ".local/dev053/qualification-retention-recovery.log",
+      "logSha256": "c15b35297d8704c44db179fa0b348a340b7c633097edc5ac6def3b8b302ea8fe",
+      "exitCode": 0
+    },
+    {
+      "name": "run-termination",
+      "command": [
+        "python3",
+        "tests/run_termination_test.py"
+      ],
+      "tests": 16,
+      "log": ".local/dev053/qualification-run-termination.log",
+      "logSha256": "db722db328b53eea5886efe67b7c836ef4611a1d5d33bf7f602313c288901e7e",
+      "exitCode": 0
+    },
+    {
+      "name": "native-reference",
+      "command": [
+        "python3",
+        "tests/reference_native.py"
+      ],
+      "tests": null,
+      "log": ".local/dev053/qualification-native-reference.log",
+      "logSha256": "dac6dca1a3bb1b1b63325d533cc3a35bdd7aa227a740db442d8eecdfb1f895c5",
+      "exitCode": 0
+    },
+    {
+      "name": "station-investigation",
+      "command": [
+        "python3",
+        "tests/station_investigation_test.py"
+      ],
+      "tests": 8,
+      "log": ".local/dev053/qualification-station-investigation.log",
+      "logSha256": "d76969ab57c5191af1295c053fb52d67d16474ca54a88f015f12aa709bc883db",
+      "exitCode": 0
+    },
+    {
+      "name": "investigation-authority",
+      "command": [
+        "python3",
+        "tests/station_investigation_authority_test.py"
+      ],
+      "tests": 4,
+      "log": ".local/dev053/qualification-investigation-authority.log",
+      "logSha256": "abb9f6a3bf8d05f7edc24e379f949587aac32abbc1ca04ee03e83d340d8566be",
+      "exitCode": 0
+    },
+    {
+      "name": "station-connections",
+      "command": [
+        "python3",
+        "tests/station_connections_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev053/qualification-station-connections.log",
+      "logSha256": "fd2657f90f9dbab3b620d84edaf83dd5cab8c8dd50e522d155f82e645dbf7635",
+      "exitCode": 0
+    },
+    {
+      "name": "session-history",
+      "command": [
+        "python3",
+        "tests/session_history_test.py"
+      ],
+      "tests": 9,
+      "log": ".local/dev053/qualification-session-history.log",
+      "logSha256": "b5afd94aae5ea9fe5afb73406651249d616a173d8d2509be5d69560a7a04eb04",
+      "exitCode": 0
+    },
+    {
+      "name": "original-models",
+      "command": [
+        "python3",
+        "tests/model_catalog_test.py"
+      ],
+      "tests": 8,
+      "log": ".local/dev053/qualification-original-models.log",
+      "logSha256": "abacac1ff4f4f6c9d95317024fb3db5e729ebb4ee9377b0a973214d3fd60bd42",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog-authority",
+      "command": [
+        "python3",
+        "tests/model_catalog_authority_test.py"
+      ],
+      "tests": 4,
+      "log": ".local/dev053/qualification-catalog-authority.log",
+      "logSha256": "b03e37c48470928f9b5207b88ed34590ab5e4df91abd4de592f64cb9215db2a6",
+      "exitCode": 0
+    },
+    {
+      "name": "model-revisions",
+      "command": [
+        "python3",
+        "tests/model_revisions_test.py"
+      ],
+      "tests": 10,
+      "log": ".local/dev053/qualification-model-revisions.log",
+      "logSha256": "7f1575f16a63b201439d3157c5a8ca6b95fd9b0ee41824a6a82dd787990f972c",
+      "exitCode": 0
+    },
+    {
+      "name": "native-api",
+      "command": [
+        "python3",
+        "tests/native_api_test.py"
+      ],
+      "tests": 30,
+      "log": ".local/dev053/qualification-native-api.log",
+      "logSha256": "1277d45d37d4b675f8d4022f23e288db70cd574586d26ccc8f8bdf49bbe190d6",
+      "exitCode": 0
+    },
+    {
+      "name": "results",
+      "command": [
+        "python3",
+        "tests/result_consistency_test.py"
+      ],
+      "tests": 20,
+      "log": ".local/dev053/qualification-results.log",
+      "logSha256": "e41dd66c184c187c733b28e29227ba1f8dce356a9480e7097302023839ade9bb",
+      "exitCode": 0
+    },
+    {
+      "name": "charging",
+      "command": [
+        "python3",
+        "tests/charging_lifecycle_test.py"
+      ],
+      "tests": 16,
+      "log": ".local/dev053/qualification-charging.log",
+      "logSha256": "91817ed2cc4eb47a5ed6d97780bae011afa334aa82368b786444f7426d8c9b20",
+      "exitCode": 0
+    },
+    {
+      "name": "inventory",
+      "command": [
+        "python3",
+        "tests/fleet_inventory_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev053/qualification-inventory.log",
+      "logSha256": "5494b9c3dab838d4a17d61781d37dfa946c7b25ab5ed5297022cd18ff2fae714",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog",
+      "command": [
+        "python3",
+        "tests/catalog_discovery_test.py"
+      ],
+      "tests": 3,
+      "log": ".local/dev053/qualification-catalog.log",
+      "logSha256": "ea1d36b16dc6ba119efab0b0b67c0c7ff4535cad090822067670efa73f851db7",
+      "exitCode": 0
+    },
+    {
+      "name": "control",
+      "command": [
+        "python3",
+        "tests/control_contracts_test.py"
+      ],
+      "tests": 5,
+      "log": ".local/dev053/qualification-control.log",
+      "logSha256": "8166dde78921c9ed3a0a55248459efc0c427b4a0ba5d6bee5cbba4cf0933be39",
+      "exitCode": 0
+    },
+    {
+      "name": "cli",
+      "command": [
+        "python3",
+        "tests/cli_contract_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev053/qualification-cli.log",
+      "logSha256": "0c24c5faedc0c50b77da3fd1d0a6eab205444cf8eca68c868815ebd925f629a3",
+      "exitCode": 0
+    },
+    {
+      "name": "identity",
+      "command": [
+        "python3",
+        "tests/identity_lifecycle_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev053/qualification-identity.log",
+      "logSha256": "5149c193f6987e5b7fc7e97ab58c942b134792a0ba072164193386f3b6bffa45",
+      "exitCode": 0
+    },
+    {
+      "name": "published-examples",
+      "command": [
+        "python3",
+        "tests/website_examples_test.py"
+      ],
+      "tests": 1,
+      "log": ".local/dev053/qualification-published-examples.log",
+      "logSha256": "a3db11fedfe938cebc1b2729653c124468feb6b7b4b1252531a9c1b4578c22ef",
+      "exitCode": 0
+    },
+    {
+      "name": "publication-artifacts",
+      "command": [
+        "python3",
+        "tests/ocpp201_candidate_test.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev053/qualification-publication-artifacts.log",
+      "logSha256": "727f664248fd2028fdd3936993fb0fb1e4bac3bbb9dcc016761805d490dbe349",
+      "exitCode": 0
+    },
+    {
+      "name": "client-generation",
+      "command": [
+        "python3",
+        "scripts/generate_clients.py",
+        "--check"
+      ],
+      "tests": null,
+      "log": ".local/dev053/qualification-client-generation.log",
+      "logSha256": "0c6f2ff9bae630cbb98a9cbdc4a3950cd0ec0052e7986df9ea973774709ef875",
+      "exitCode": 0
+    },
+    {
+      "name": "publication",
+      "command": [
+        "python3",
+        "scripts/check.py",
+        "--http"
+      ],
+      "tests": null,
+      "log": ".local/dev053/qualification-publication.log",
+      "logSha256": "aaf2fedc11d84c64d55f00d8fa6c60de87609a4ba94a24e0eaef518ffad59b5b",
+      "exitCode": 0
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "exec",
+        "--ignore-scripts",
+        "--yes",
+        "--package=npm@10.8.2",
+        "--",
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "log": ".local/dev053/qualification-docs.log",
+      "logSha256": "f5ddbe42e1099515218a540c54a09f9d42b06775c7b713175f8f3325061d5ecf",
+      "exitCode": 0
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev053/qualification-viewer.log",
+      "logSha256": "09115bcc8f9f2cac0490ec9a104db1f8ecf74c746b74fb99bc167d28159131ee",
+      "exitCode": 0
+    }
+  ],
+  "totalTests": 432,
+  "nativeReferenceChecks": 89,
+  "nativeArithmeticChecks": 1745,
+  "nativeReferenceEvidenceSha256": "1be9b4c299d773170c6742da8c7f9390e32476252881a8c0877c946e46e0f14e",
+  "arithmeticEvidenceSha256": "cb52a8d57153443548ea82a7a2d658e44660529fe9c157047455989b22558afe",
+  "coverage": [
+    "Original immutable StationTest tariff/association revisions and append-only retirement; exact scoped current bindings, source prerequisites, stale-parent/idempotent replay, atomic overlap and adjacent intervals.",
+    "Exact digit-string energy/time/flat line rounding, subtotal and explicit synthetic exclusive tax; independent native rational oracle, closed malformed/precision/type/currency rejection and distinct authored previews.",
+    "Actual retained accepted start/uniquely normal stop evidence, original schema/correlation/clock inventory, explicit topology and immutable admitted model/target proofs. Unknown/partial quantities never become definitive zero; unrelated failed assertions preserve qualified quantities without promoting the run gate.",
+    "Retrospective explicit association preview and immutable estimate sealing compare stable retained-record fingerprints. Changed evidence/current station/retirement blocks new estimates; prior sealed totals remain unchanged.",
+    "Seven-day expiry denies preview/list/detail/export/replay before sweep; actual retention worker purges private derived payloads while retaining permitted metadata. Replay receipts store metadata pointers rather than duplicate private cost payloads.",
+    "Real-account Python/TypeScript/native CLI and actual read-only MCP parity for all17 new operations, current/frozen grants, Viewer/foreign/export boundaries and source/workspace-wait revocation/logout. Existing authorization/charging/model/session/evidence/client/runtime boundaries remain covered."
+  ],
+  "limitations": [
+    "Local original StationTest approved OCPP1.6J virtual workflow only; no live OCPI party/imported tariff, proxy/physical adapter, additional protocol or billing/payment behavior. Owner selected the2.0.1 baseline and first five actions separately; this cost checkpoint does not implement or qualify them.",
+    "INR/USD/EUR precision2 synthetic prices with Energy/ElapsedCaptureTime/Flat and one explicit exclusive fixture tax only. No tiers, parking/demand, validity proration, additional currency precision or jurisdictional tax claim.",
+    "Known retained costs require explicit admitted topology/model proof. Legacy missing provenance stays Unknown; whole-register Start/Stop endpoints do not establish fractional captured final energy. Authored fractional examples remain separate.",
+    "Focused browser evidence is separate. Complete FR-FLT-008/SCN-27/AC-27, every role/state/client, assistive technology, contrast/mobile/zoom/motion/performance and full release acceptance remain open.",
+    "No owner credentials, external target/provider/model activation, hosted deployment, Git push or package publication occurred."
+  ]
+}

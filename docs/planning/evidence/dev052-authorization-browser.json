@@ -1,0 +1,76 @@
+{
+  "task": "DEV-052",
+  "checkedAt": "2026-12-25T23:58:10.786057+00:00",
+  "mode": "Actual real-account native API and owned temporary workspace; controlled receipt and source faults confined to fixture",
+  "sourcePins": {
+    ".local/native/control-api": "1a3a21cfbd08a4b3e5dd62759d65da33ff1af93ad7ed056d6955df6414226208",
+    ".local/native/lab": "c9b434be4404fca79b1a82fb6aac235b2ac07f54747077557c7666e7e21bb14b",
+    "dist/site-manifest.json": "7ae4f8888c7ca22b728ddddc003216647406e4fd799f839501315a1b5f7ef7f8",
+    "apps/console/authorization_catalog.ts": "b13c0ebf42681d4ae741f3f599f37c6975109edd1a07b1fd6338aa76d027dc56",
+    "apps/api/migrations/043_synthetic_authorization_catalog.sql": "074179215ff061043ab2701811b02e683fc11767fa0524177135cdb0b833dad5",
+    "apps/website/src/bridge.ts": "e54dc7df8c54492c2cfe74b4749a02c5ec3c6b4569e577a3b081b3116345984c",
+    ".local/dev052/authorization_ui.py": "05e98fba7d851199cb9529a7c96236aaff830532cf47e13c65f463bfe6e3ee47"
+  },
+  "checks": [
+    {
+      "name": "Real account catalog authoring and validation",
+      "result": "Passed",
+      "observed": "Case-insensitive duplicate rejected with focused status; removing duplicate validates without saving/dispatching."
+    },
+    {
+      "name": "Lost committed save receipt, reload and exact resolution",
+      "result": "Passed",
+      "observed": "Native commit deliberately followed by fixture503. Form locked; reload restored exact unresolved request. Resolve returned revision1. Owned count changed1\u21922 at commit and remained2 after resolution; zero runs."
+    },
+    {
+      "name": "Immutable revision and store prerequisites",
+      "result": "Passed",
+      "observed": "Editing saved revision created revision2 while revision1 remained visible. ProxyTest returned NotImplemented and Unknown count."
+    },
+    {
+      "name": "Owned source outage and retry",
+      "result": "Passed",
+      "observed": "Source rename caused unavailable status with previous results stale; restoring source and Retry loaded actual revisions."
+    },
+    {
+      "name": "Actual selected v4 cache workflow",
+      "result": "Passed",
+      "observed": "Browser selected exact suite/catalog/alias then admitted run. Native execution Passed/Complete/Passed,18frames,5comparisons, one journal reset1\u21920; subsequent Stop observation repopulated one entry. No ClearCache frame or physical effect claimed."
+    },
+    {
+      "name": "Repeat preparation",
+      "result": "Passed",
+      "observed": "Review repeat run retained exact suite revision, catalog revision2, LAB_MEMBER and seed0; preparing inputs created no second run."
+    },
+    {
+      "name": "Themes and keyboard forms",
+      "result": "Passed (focused)",
+      "observed": "1280px light/dark rendered without page overflow. Natural Tab title\u2192description and ShiftTab reverse; validation/save/review feedback focused status/heading. Theme restored light."
+    },
+    {
+      "name": "Viewer review",
+      "result": "Passed",
+      "observed": "Actual Viewer could review revision2, author form absent. No credential or write grant created through browser."
+    },
+    {
+      "name": "390px private viewport",
+      "result": "Not run",
+      "observed": "Documented viewport override requested but DOM and screenshot stayed1280px, including new tab. No mobile-width pass claimed; override reset."
+    }
+  ],
+  "consoleErrorsObserved": 0,
+  "ownerDataUsed": false,
+  "protectedConfigurationTouched": false,
+  "cleanup": {
+    "tabsClosed": true,
+    "viewportReset": true,
+    "themeRestored": true,
+    "fixtureStop": "Verified fixture process stopped; owned users/API/PostgreSQL cleanup completed",
+    "fixtureExitCode": 0
+  },
+  "limitations": [
+    "Focused desktop actual browser check; not full accessibility/client/state/release acceptance.",
+    "Private mobile-width and actual200% review are not established here; separate public UI evidence records native Chrome200% and reduced-motion checks."
+  ],
+  "sourcePinsUnchangedAtCleanup": true
+}

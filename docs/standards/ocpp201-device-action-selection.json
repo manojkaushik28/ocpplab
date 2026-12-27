@@ -1,0 +1,28 @@
+{
+  "revision": "local-ocpp201-device-action-selection@1",
+  "task": "DEV-046",
+  "gate": "D03",
+  "selectedAt": "2026-12-26T07:51:43.255050+00:00",
+  "approver": "Product owner (user in this conversation)",
+  "decision": "A \u2014 Implement those four local actions (recommended).",
+  "actions": [
+    "Reset",
+    "ChangeAvailability",
+    "GetVariables",
+    "SetVariables"
+  ],
+  "baselineId": "ocpp201-ed4-errata-2026-11-app15",
+  "sourceSelectionHashes": {
+    "docs/standards/ocpp201-local-selection.json": "e43d44cd564500c2725073318a499183ccd3dfea04d9a31358a3fb923b4f4d6d",
+    "docs/standards/ocpp201-internal-action-selection.json": "53bcf00416dddc47675c1351929503cec36731645471c66a3bd975eee0d85311",
+    "docs/standards/ocpp201-baseline-candidate.json": "d990a144dfc340b3cea0426b9a71d416afd2aa39d0e1abe585286fbf0afd9c94"
+  },
+  "scope": "Owned local virtual station and internal counterpart only",
+  "physicalExternalEnrollmentApproved": false,
+  "publicNormativeRedistributionApproved": false,
+  "runtimeEnabledByThisReceipt": false,
+  "existingFiveActionProfileExpanded": false,
+  "existingCredentialsExpanded": false,
+  "status": "Implementation authorized; implementation and separate qualification still required",
+  "receiptPromotion": "Held under owned staging while the journal fresh-source qualification is frozen; canonical promotion follows that checkpoint."
+}

@@ -1,0 +1,76 @@
+{
+  "ok": false,
+  "stage": "ActualControl:WriteSettings",
+  "code": "RETAINED_CONTROL_DELIVERY_UNCONFIRMED",
+  "uncertain": false,
+  "databaseScopes": 89,
+  "cleanupFailures": [],
+  "lastControl": {
+    "transport": "Unconfirmed",
+    "response": "Unavailable",
+    "action": "SetVariables",
+    "reason": "TIMEOUT"
+  },
+  "metrics": {
+    "execution.assertCurrent": {
+      "calls": 9,
+      "totalMs": 2626.668749999998,
+      "maxMs": 782.0905839999996
+    },
+    "identity.assertBound": {
+      "calls": 8,
+      "totalMs": 856.9987050000009,
+      "maxMs": 298.31895799999984
+    },
+    "commands.reserve": {
+      "calls": 1,
+      "totalMs": 121.58058299999993,
+      "maxMs": 121.58058299999993
+    },
+    "commands.assertOriginal": {
+      "calls": 3,
+      "totalMs": 190.4389170000004,
+      "maxMs": 64.7383749999999
+    },
+    "authority.assert": {
+      "calls": 2,
+      "totalMs": 125.83012400000007,
+      "maxMs": 63.275415999999495
+    },
+    "source.append": {
+      "calls": 2,
+      "totalMs": 652.2149579999996,
+      "maxMs": 351.3065829999996
+    },
+    "source.requireEntry": {
+      "calls": 1,
+      "totalMs": 289.5423750000009,
+      "maxMs": 289.5423750000009
+    },
+    "source.registerAllocatedWire": {
+      "calls": 1,
+      "totalMs": 698.2770830000009,
+      "maxMs": 698.2770830000009
+    },
+    "source.bindAllocatedControl": {
+      "calls": 1,
+      "totalMs": 398.20550000000003,
+      "maxMs": 398.20550000000003
+    },
+    "source.observe": {
+      "calls": 2,
+      "totalMs": 1518.418251000001,
+      "maxMs": 1013.6410840000008
+    },
+    "source.requireReceivedControl": {
+      "calls": 1,
+      "totalMs": 685.0587500000001,
+      "maxMs": 685.0587500000001
+    }
+  },
+  "format": "local-device201-retained-control-performance@1",
+  "status": "FailedPositiveIdleSetVariablesQualification",
+  "scope": "Controlled admission/current registry with actual retained factories/PostgreSQL/owned sockets and unchanged3second RPC limit; no real IAM/native claim.",
+  "observedLogSha256": "d6d1cfda5bd0df6564ebac2e1e1339b9ae9fe3ac026444229ce9a50b10a257e1",
+  "next": "Profile actual SQL/transaction/CPU costs; qualify reductions preserving all original authority, source, cancellation, deadline and synchronous final tails. Do not raise limits or weaken guards."
+}
