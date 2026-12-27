@@ -19,7 +19,7 @@ def base():
     data={'format':'local-ocpp201-assertion-input@1','scope':dict(SCOPE),'protocol':PROTOCOL,'baselineId':BASELINE,'profile':PROFILE,'suite':suite,'suiteFingerprint':'d'*64,'validator':{'buildId':'a'*64,'manifestSha256':'b'*64,'schemas':schemas},'source':{'state':'Available','complete':True},'frames':[],'cores':[],'attempts':[]}
     snapshot={'profile':PROFILE,'registration':'Accepted','connected':True,'plugged':True,'authorizedAlias':None,'transaction':None,'energyWh':1000,'eventCount':0,'queued':0,'acknowledged':0,'disposed':0,'interrupted':False,'blocked':None,'complete':False,'epoch':1}
     data['checkpoint']={'scope':dict(SCOPE),'id':'step-3','fingerprint':'','receipt':{'format':'local-ocpp201-step-receipt@1','stepIndex':3,'stepId':'authorize','snapshot':snapshot,'frameSequences':[],'coreIds':[],'attemptRecordIds':[]}}
-    add_frame(data,'BootNotification',[2,'rpc-1','BootNotification',{'reason':'PowerUp','chargingStation':{'model':'Owned','vendorName':'EV Charging Lab'}}])
+    add_frame(data,'BootNotification',[2,'rpc-1','BootNotification',{'reason':'PowerUp','chargingStation':{'model':'Owned','vendorName':'EV Lab'}}])
     add_frame(data,'BootNotification',[3,'rpc-1',{'status':'Accepted','interval':60,'currentTime':TIME}])
     add_frame(data,'Authorize',[2,'rpc-2','Authorize',{'idToken':{'idToken':'identity-1','type':'Local'}}])
     add_frame(data,'Authorize',[3,'rpc-2',{'idTokenInfo':{'status':'Blocked'}}])

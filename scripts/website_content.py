@@ -66,7 +66,7 @@ def content_pages():
 
     add('/developers','Build on the same operation contract.','Use scoped local credentials, repository SDKs and native tools without a second execution model.', '<p class="availability">'+badge('Local tools implemented')+' Package distribution and hosted developer OAuth remain unfinished.</p>'+cards(DEVELOPERS)+section('access','Start with explicit access','<ol class="guide-steps"><li><a href="/docs/quickstart">Create a verified account and private workspace</a>.</li><li>In <strong>Developer access</strong>, use your human account with MFA to issue a dedicated credential.</li><li>Select the environment, expiry and explicit read/write/export operations. Save the token securely when it is shown once.</li><li>Supply the API origin, workspace ID and environment ID explicitly to your tool.</li></ol><p>Credentials do not administer accounts, memberships or other credentials. Rotation, expiry, revocation and current membership changes are enforced. Export requires its own entitlement. Adding an API operation never widens an existing credential.</p>')+section('contract','Discover before automating','<p><a href="/docs/api#catalog">Read the implemented operation catalog</a>, preserve idempotency keys for retries and distinguish admission from a complete passing gate. Planned protocols are not available merely because a client exists.</p>')+next_steps('Read the API guide','/docs/api','Open Platform','/platform'),'Developers')
 
-    ts='''import { Client } from '@ev-charging-lab/client';
+    ts='''import { Client } from '@ev-lab/client';
 
 const lab = new Client({
   baseUrl: 'http://127.0.0.1:8787',

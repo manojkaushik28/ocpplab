@@ -13,7 +13,7 @@
     "rootDir": ".",
     "outDir": ".local/browser",
     "paths": {
-      "@ev-charging-lab/client": [
+      "@ev-lab/client": [
         "./packages/clients/typescript/src/index.ts"
       ]
     }

@@ -1,8 +1,8 @@
-# EV Charging Lab documentation guide
+# EV Lab documentation guide
 
 **Description:** This guide explains how the requirements, design and delivery documents fit together and where each audience should begin. Use it to find the business needs, detailed behavior, open decisions and acceptance evidence for the proposed testing platform.
 
-Status: **R0 implementation authorized; release acceptance pending**. Prepared 2026-12-22. R0 scope was approved by the user on 2026-12-22 (DEC-01); Perry is selected for the application toolchain; remaining stack details and release/support claims remain pending. Role owners below are proposed responsibilities; named approvers remain to be assigned. “EV Charging Lab” is the final product name approved by the user on 2026-12-22.
+Status: **R0 implementation authorized; release acceptance pending**. Prepared 2026-12-22. R0 scope was approved by the user on 2026-12-22 (DEC-01); Perry is selected for the application toolchain; remaining stack details and release/support claims remain pending. Role owners below are proposed responsibilities; named approvers remain to be assigned. “EV Lab” is the final product name approved by the user on 2026-12-22.
 
 This repository defines a self-service engineering test workspace. The user approved the UI/UX plan and authorized implementation on 2026-12-22. An initial website, Perry-powered synthetic demo and console UI preview are implemented; the current private local platform executes a selected OCPP 1.6J subset, and the approved separate internal OCPP 2.0.1 five-action subset, while complete release/protocol acceptance remains pending. The offline documentation viewer is available as authoring tooling. Markdown is canonical. Internal documents must not be published wholesale as customer documentation.
 

@@ -50,7 +50,7 @@ try{
  await new Promise((resolve,reject)=>{client.once('open',resolve);client.once('error',reject);});
  assert.equal(client.protocol,'ocpp1.6');report.cases.push('Valid offered OCPP subprotocol selected after rejected attempts');
  assert.equal(await denied(url,['ocpp1.6']),404);report.cases.push('Second station refused');
- const boot=JSON.stringify([2,'boot','BootNotification',{chargePointVendor:'EV Charging Lab',chargePointModel:'Native fixture'}]);
+ const boot=JSON.stringify([2,'boot','BootNotification',{chargePointVendor:'EV Lab',chargePointModel:'Native fixture'}]);
  let pending=nextMessage(client);client.send(boot.slice(0,24),{fin:false});client.send(boot.slice(24),{fin:true});
  const response=await pending;assert.equal(response[0],3);assert.equal(response[1],'boot');assert.equal(response[2].status,'Accepted');report.cases.push('Fragmented valid CALL assembled and correlated');
  let replies=0;client.on('message',()=>replies++);

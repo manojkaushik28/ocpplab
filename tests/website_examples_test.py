@@ -19,7 +19,7 @@ class WebsiteExamples(IdentityTests):
   result=subprocess.run([sys.executable,'-c',python],cwd=ROOT,env=dict(env,PYTHONPATH=str(ROOT/'packages/clients/python')),text=True,capture_output=True,timeout=15)
   self.assertEqual(result.returncode,0,result.stderr);self.assertIn(station['id'],result.stdout)
   with tempfile.TemporaryDirectory(prefix='website-example-',dir=ROOT/'.local') as temp:
-   path=Path(temp);source=path/'example.mts';source.write_text(sdk.codes['sdk-ts'].replace("'@ev-charging-lab/client'",repr(str(ROOT/'packages/clients/typescript/dist/index.js'))).replace('http://127.0.0.1:8787',self.origin))
+   path=Path(temp);source=path/'example.mts';source.write_text(sdk.codes['sdk-ts'].replace("'@ev-lab/client'",repr(str(ROOT/'packages/clients/typescript/dist/index.js'))).replace('http://127.0.0.1:8787',self.origin))
    compiled=subprocess.run([str(ROOT/'node_modules/.bin/tsc'),str(source),'--target','ES2022','--module','NodeNext','--moduleResolution','NodeNext','--skipLibCheck','--outDir',str(path/'out')],cwd=ROOT,text=True,capture_output=True,timeout=20)
    self.assertEqual(compiled.returncode,0,compiled.stdout+compiled.stderr)
    result=subprocess.run(['node',str(path/'out/example.mjs')],cwd=ROOT,env=env,text=True,capture_output=True,timeout=15);self.assertEqual(result.returncode,0,result.stderr);self.assertIn(station['id'],result.stdout)

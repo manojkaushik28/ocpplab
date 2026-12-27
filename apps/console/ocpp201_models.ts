@@ -212,7 +212,7 @@ export function bindOriginalResource201<D extends Definition>(root:HTMLElement,c
 function modelDraft(value:unknown):string{
  const definition=model201Input(value);return JSON.stringify({...definition,maxPowerKw:String(definition.maxPowerKw),firmwareVersion:definition.firmwareVersion??''});
 }
-const initialModel:Model201Input={format:MODEL201_FORMAT,protocol,baselineId,profile,name:'Original 2.0.1 lab model',description:'Project-authored single EVSE / connector simulator definition.',kind:'AC',maxPowerKw:7.4,connectorType:'Type2',vendorName:'EV Charging Lab',wireModel:'Original AC 7.4',firmwareVersion:null};
+const initialModel:Model201Input={format:MODEL201_FORMAT,protocol,baselineId,profile,name:'Original 2.0.1 lab model',description:'Project-authored single EVSE / connector simulator definition.',kind:'AC',maxPowerKw:7.4,connectorType:'Type2',vendorName:'EV Lab',wireModel:'Original AC 7.4',firmwareVersion:null};
 const modelFields=['name','description','kind','maxPowerKw','connectorType','vendorName','wireModel','firmwareVersion'] as const;
 const modelEditor:OriginalResourceEditor201<Model201Input>={
  kind:'models',title:'OCPP 2.0.1 station models',description:'Author and inspect separate immutable simulator definitions for the selected local profile.',resourceFormat:'local-ocpp201-model-resource@1',listFormat:'local-ocpp201-model-list@1',validate:false,

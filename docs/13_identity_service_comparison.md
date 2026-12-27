@@ -1,4 +1,4 @@
-# Self-hosted identity services for EV Charging Lab
+# Self-hosted identity services for EV Lab
 
 **Description:** This review compares Ory, Kanidm, Keycloak, authentik and ZITADEL for the first hosted release. It explains their signup experience, integration boundaries, operational work and suitability for our approved public self-signup model.
 
@@ -44,7 +44,7 @@ A custom signup bridge would introduce account provisioning, verification, dupli
 
 ## Other candidates
 
-**Keycloak:** The administration guide covers self-registration, email-related flows, recovery and themes; the official site describes account management, MFA and sessions. The source repository reports Apache-2.0. We still need to operate and qualify its database, service configuration, updates and restore path. A realm is not automatically one EV Charging Lab workspace; tenancy mapping requires application design. [Administration guide](https://www.keycloak.org/docs/latest/server_admin/index.html), [Capabilities](https://www.keycloak.org/), [License](https://github.com/keycloak/keycloak/blob/main/LICENSE.txt), [Operations guides](https://www.keycloak.org/guides).
+**Keycloak:** The administration guide covers self-registration, email-related flows, recovery and themes; the official site describes account management, MFA and sessions. The source repository reports Apache-2.0. We still need to operate and qualify its database, service configuration, updates and restore path. A realm is not automatically one EV Lab workspace; tenancy mapping requires application design. [Administration guide](https://www.keycloak.org/docs/latest/server_admin/index.html), [Capabilities](https://www.keycloak.org/), [License](https://github.com/keycloak/keycloak/blob/main/LICENSE.txt), [Operations guides](https://www.keycloak.org/guides).
 
 **authentik:** Its flow model covers enrollment, authentication and recovery, with configurable branding. The documented Compose setup includes database configuration and server/worker operation; its default Docker-socket mount relates to outpost management and should not be inherited without a need. The repository uses MIT for the general code with explicit enterprise and other exceptions. Confirm needed functionality in the selected community build. [Flow concepts](https://docs.goauthentik.io/core/concepts/), [Branding](https://docs.goauthentik.io/customize/branding/), [Installation](https://docs.goauthentik.io/install-config/install/docker-compose/), [License boundaries](https://github.com/goauthentik/authentik/blob/main/LICENSE).
 

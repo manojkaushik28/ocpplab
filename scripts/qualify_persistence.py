@@ -350,7 +350,7 @@ class Qualification:
 
     def validation(self):
         t='2026-12-24T00:00:00Z';valid={
-          'BootNotification':({'chargePointVendor':'EV Charging Lab','chargePointModel':'Fixture'},{'status':'Accepted','currentTime':t,'interval':60}),
+          'BootNotification':({'chargePointVendor':'EV Lab','chargePointModel':'Fixture'},{'status':'Accepted','currentTime':t,'interval':60}),
           'Heartbeat':({}, {'currentTime':t}),
           'StatusNotification':({'connectorId':1,'errorCode':'NoError','status':'Available'},{}),
           'Authorize':({'idTag':'fixture'},{'idTagInfo':{'status':'Accepted'}}),

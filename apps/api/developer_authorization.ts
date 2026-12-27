@@ -60,7 +60,7 @@ export async function inspectAuthorization(account:Account,id:string):Promise<un
   const row=await requestRow(client,id);await verifyScope(client,account.principal,row.workspace_id,row.environment_id,account.acr,account.authority);
   if(row.principal&&row.principal!==account.principal)throw unavailable();
   const names=(await client.query('SELECT w.name AS workspace,e.name AS environment FROM evlab.workspaces w JOIN evlab.environments e ON e.workspace_id=w.id WHERE w.id=$1 AND e.id=$2',[row.workspace_id,row.environment_id])).rows[0];
-  return {authorizationId:row.id,clientId:NATIVE_CLIENT,clientName:'EV Charging Lab native CLI',name:row.name,workspaceId:row.workspace_id,environmentId:row.environment_id,workspaceName:names.workspace,environmentName:names.environment,scopes:row.scopes,operations:row.operations,credentialExpiresAt:row.credential_expires_at,expiresAt:row.expires_at,status:row.status,requiresMfa:account.acr!=='2',redirectUri:row.redirect_uri};
+  return {authorizationId:row.id,clientId:NATIVE_CLIENT,clientName:'EV Lab native CLI',name:row.name,workspaceId:row.workspace_id,environmentId:row.environment_id,workspaceName:names.workspace,environmentName:names.environment,scopes:row.scopes,operations:row.operations,credentialExpiresAt:row.credential_expires_at,expiresAt:row.expires_at,status:row.status,requiresMfa:account.acr!=='2',redirectUri:row.redirect_uri};
  });
 }
 export async function decideAuthorization(account:Account,id:string,raw:unknown,requestId:string):Promise<unknown>{

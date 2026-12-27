@@ -1,4 +1,4 @@
-# Development task backlog for EV Charging Lab
+# Development task backlog for EV Lab
 
 **Description:** This backlog divides the complete requirements baseline into concrete development tasks. Each task states its deliverable, prerequisites, owner role, size and traceable verification path. It separates local R0 work from later R1/R2 increments of the same requirement.
 

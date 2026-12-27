@@ -44,7 +44,7 @@ export async function developerLogin(context:CredentialContext,options:{scopes:s
   let url:URL;try{url=new URL(request.url||'/',context.apiOrigin);}catch{reject();return;}
   const names=Array.from(url.searchParams.keys());
   if(url.pathname!=='/evlab/oauth/callback' || names.length!==2 || names.some(k=>!['code','error','state'].includes(k)) || url.searchParams.getAll('state').length!==1 || url.searchParams.get('state')!==state || (url.searchParams.has('code')===url.searchParams.has('error')) || url.searchParams.has('code')&&!/^[a-f0-9]{64}$/.test(url.searchParams.get('code')||'') || url.searchParams.has('error')&&url.searchParams.get('error')!=='access_denied'){reject();return;}
-  accepted=true;response.statusCode=200;response.end('Authorization received. Return to the EV Charging Lab CLI.');accept(url.searchParams.has('code')?{code:url.searchParams.get('code')!}:{denied:true});
+  accepted=true;response.statusCode=200;response.end('Authorization received. Return to the EV Lab CLI.');accept(url.searchParams.has('code')?{code:url.searchParams.get('code')!}:{denied:true});
  });
  let timer:ReturnType<typeof setTimeout>|undefined;
  try{

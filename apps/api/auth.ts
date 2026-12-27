@@ -79,7 +79,7 @@ export async function authenticate(request: IncomingMessage): Promise<Account> {
   const sessionId=cookie?cookie.slice('evlab_session='.length):'';
   const session=browserSessions.get(sessionId);
   if(session && session.expiresAt<=Date.now())browserSessions.delete(sessionId);
-  if ((!header.startsWith('Bearer ') && (!session || session.expiresAt<=Date.now())) || header.length > 16384) throw new ControlError(401, 'UNAUTHENTICATED', 'Sign in to EV Charging Lab.');
+  if ((!header.startsWith('Bearer ') && (!session || session.expiresAt<=Date.now())) || header.length > 16384) throw new ControlError(401, 'UNAUTHENTICATED', 'Sign in to EV Lab.');
   const token = header.startsWith('Bearer ')?header.slice(7):session!.token;
   const value = await claims(token);
   const user = await withDatabase(async client => (await client.query(`INSERT INTO evlab.users(id,issuer,subject,email,display_name)

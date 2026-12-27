@@ -1,4 +1,4 @@
-# Complete task plan and closure checklist for EV Charging Lab
+# Complete task plan and closure checklist for EV Lab
 
 **Description:** This register gives every existing development task a clear title, original deliverable, current implemented subset, remaining work, prerequisites, responsible discipline and evidence required to finish. It includes all 106 tasks; no unfinished feature is removed because it is later, optional, credential-dependent or deferred.
 

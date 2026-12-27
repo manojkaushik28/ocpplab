@@ -1,4 +1,4 @@
-"""EV Charging Lab local SDK: explicit scoped credentials; no automatic mutation retries."""
+"""EV Lab local SDK: explicit scoped credentials; no automatic mutation retries."""
 import json
 import time
 from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler

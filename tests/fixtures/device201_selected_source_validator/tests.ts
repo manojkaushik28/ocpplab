@@ -10,7 +10,7 @@ const root=process.cwd(),selected=new Device201Validation(new Ocpp201Validation(
 function seal(){const value=JSON.parse(JSON.stringify(new ControlledRepository().rows.payload)) as SourceSeal;value.validator={buildId:selected.provenance.original.buildId,manifestSha256:selected.provenance.original.manifestSha256,schemas:JSON.parse(JSON.stringify(selected.schemaSources))};return value;}
 const time='2026-12-26T00:00:00.000Z',selector={component:{name:'LabSettings'},variable:{name:'OutputLimit'}};
 const cases:[string,unknown,unknown][]=[
- ['BootNotification',{reason:'PowerUp',chargingStation:{model:'EVLabLocal201',vendorName:'EV Charging Lab'}},{status:'Accepted',currentTime:time,interval:30}],
+ ['BootNotification',{reason:'PowerUp',chargingStation:{model:'EVLabLocal201',vendorName:'EV Lab'}},{status:'Accepted',currentTime:time,interval:30}],
  ['Heartbeat',{}, {currentTime:time}],
  ['Authorize',{idToken:{idToken:'lab-synthetic-token',type:'Local'}},{idTokenInfo:{status:'Accepted'}}],
  ['StatusNotification',{timestamp:time,connectorStatus:'Available',evseId:1,connectorId:1},{}],

@@ -1,5 +1,5 @@
 {
-  "name": "ev-charging-lab",
+  "name": "ev-lab",
   "version": "0.1.0",
   "private": true,
   "description": "Browser-first EV charging validation platform, built with Perry.",

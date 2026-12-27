@@ -1,4 +1,4 @@
-# EV Charging Lab
+# EV Lab
 
 A browser-first EV validation platform under development, using Perry, PostgreSQL and Keycloak. The **native Perry API** now provides real verified accounts, organization/workspace onboarding, Administrator MFA, scoped team invitations, persistent stations/suite revisions and durable internal charging runs with captured OCPP evidence. Full R0 acceptance and later platform/developer features remain unfinished.
 

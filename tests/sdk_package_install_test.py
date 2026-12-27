@@ -71,7 +71,7 @@ class InstalledSdkArtifacts(unittest.TestCase):
         cls.source_consumer = cls.output / 'source-consumer'; cls.source_consumer.mkdir()
         (cls.source_consumer / 'package.json').write_text('{"name":"owned-source-sdk","private":true,"type":"module"}\n')
         cls.command([cls.node,cls.npm,'install','--offline','--ignore-scripts','--no-audit','--no-fund',cls.sources/'typescript'],cls.source_consumer,'source-a-install')
-        probe = "import {Client} from '@ev-charging-lab/client'; console.log(typeof Client)"
+        probe = "import {Client} from '@ev-lab/client'; console.log(typeof Client)"
         before = subprocess.run([str(cls.node),'--input-type=module','-e',probe],cwd=cls.source_consumer,env=cls.env,capture_output=True,text=True)
         (cls.output / 'source-a-import.log').write_text(before.stdout + before.stderr)
         cls.source_a = {'exit':before.returncode,'missingEntryPoint':'ERR_MODULE_NOT_FOUND' in before.stderr}
@@ -134,24 +134,24 @@ class InstalledSdkArtifacts(unittest.TestCase):
         py="""import importlib.metadata,json,pathlib,sys,evcharginglab
 from evcharginglab.operations import OPERATIONS
 p=pathlib.Path(evcharginglab.__file__).resolve();assert p.is_relative_to(pathlib.Path(sys.prefix));assert 'site-packages' in p.parts
-assert importlib.metadata.version('ev-charging-lab-client')=='0.1.0'
+assert importlib.metadata.version('ev-lab-client')=='0.1.0'
 assert OPERATIONS==json.loads(pathlib.Path('../expected-catalog.json').read_text())['operations']
 print(json.dumps({'origin':str(p),'operations':len(OPERATIONS)}))
 """
         value=json.loads(self.command([self.python,'-I','-c',py],self.output/'python-consumer','python-origin'))
         self.assertEqual(value['operations'],len(catalog['operations']))
         js="""import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {fileURLToPath} from 'node:url';
-import {Client} from '@ev-charging-lab/client';import {OPERATIONS} from '@ev-charging-lab/client/dist/operations.js';
+import {Client} from '@ev-lab/client';import {OPERATIONS} from '@ev-lab/client/dist/operations.js';
 assert.equal(typeof Client,'function');assert.deepEqual(OPERATIONS,JSON.parse(readFileSync('../expected-catalog.json')).operations);
-console.log(JSON.stringify({origin:fileURLToPath(import.meta.resolve('@ev-charging-lab/client')),operations:OPERATIONS.length}));"""
+console.log(JSON.stringify({origin:fileURLToPath(import.meta.resolve('@ev-lab/client')),operations:OPERATIONS.length}));"""
         value=json.loads(self.command([self.node,'--input-type=module','-e',js],self.consumer,'typescript-origin'))
-        self.assertIn('/typescript-consumer/node_modules/@ev-charging-lab/client/dist/index.js',value['origin'])
-        self.assertFalse((self.consumer/'node_modules/@ev-charging-lab/client').is_symlink())
+        self.assertIn('/typescript-consumer/node_modules/@ev-lab/client/dist/index.js',value['origin'])
+        self.assertFalse((self.consumer/'node_modules/@ev-lab/client').is_symlink())
         self.observations.append('Installed wheel and non-symlink npm artifact origins verified; complete operation/schema metadata matches current discovery. This is not runtime response-schema validation.')
 
     def test_04_installed_types_and_original_authorization_example(self):
         shutil.copy2(ROOT/'packages/clients/examples/authorization-quickstart.ts',self.consumer/'authorization-quickstart.ts')
-        (self.consumer/'typed-literals.ts').write_text("import {Client} from '@ev-charging-lab/client';declare const c:Client;c.call('runs201.journal',{id:'original'});\n// @ts-expect-error Unknown operation IDs must not widen to string.\nc.call('not.released');\n")
+        (self.consumer/'typed-literals.ts').write_text("import {Client} from '@ev-lab/client';declare const c:Client;c.call('runs201.journal',{id:'original'});\n// @ts-expect-error Unknown operation IDs must not widen to string.\nc.call('not.released');\n")
         self.command([self.node,ROOT/'node_modules/typescript/bin/tsc','--noEmit','--target','ES2022','--module','NodeNext','--moduleResolution','NodeNext','--strict','--skipLibCheck','authorization-quickstart.ts','typed-literals.ts'],self.consumer,'installed-types')
         self.observations.append('Unchanged original authorization example and known/unknown operation literals compile against installed artifact declarations, with no root tsconfig paths alias.')
 
@@ -173,7 +173,7 @@ console.log(JSON.stringify({origin:fileURLToPath(import.meta.resolve('@ev-chargi
             for n in ast.walk(ast.parse((ROOT/'scripts/website_content.py').read_text())):
                 if isinstance(n,ast.Assign) and isinstance(n.value,ast.Constant) and isinstance(n.value.value,str):
                     text=n.value.value
-                    if text.startswith("import { Client } from '@ev-charging-lab/client';"):examples['ts']=text
+                    if text.startswith("import { Client } from '@ev-lab/client';"):examples['ts']=text
                     if text.startswith('import os\nfrom evcharginglab import Client'):examples['py']=text
             self.assertEqual(set(examples),{'py','ts'})
             (self.consumer/'public.ts').write_text(examples['ts'].replace('http://127.0.0.1:8787',origin))
@@ -189,7 +189,7 @@ except LabError as e:assert(e.code,e.status,e.request_id,e.field_errors,e.retrya
 else:raise AssertionError('Missing structured error')
 """
             self.command([self.python,'-I','-c',py],self.output/'python-consumer','python-error',env)
-            js="import assert from 'node:assert/strict';import {Client,LabError} from '@ev-charging-lab/client';const c=new Client({baseUrl:process.env.EVLAB_BASE_URL,token:'owned-controlled-fixture',workspaceId:'owned',environmentId:'local'});await assert.rejects(()=>c.stations.get('missing'),e=>e instanceof LabError&&e.code==='NOT_FOUND'&&e.status===404&&e.requestId==='owned404'&&e.fieldErrors.id==='missing'&&!e.retryable);"
+            js="import assert from 'node:assert/strict';import {Client,LabError} from '@ev-lab/client';const c=new Client({baseUrl:process.env.EVLAB_BASE_URL,token:'owned-controlled-fixture',workspaceId:'owned',environmentId:'local'});await assert.rejects(()=>c.stations.get('missing'),e=>e instanceof LabError&&e.code==='NOT_FOUND'&&e.status===404&&e.requestId==='owned404'&&e.fieldErrors.id==='missing'&&!e.retryable);"
             self.command([self.node,'--input-type=module','-e',js],self.consumer,'typescript-error',env)
             self.assertEqual(len(requests),4)
             self.observations.append('Public TS example compiled and both public examples executed against a controlled loopback fixture, changing only API origin. Both installed clients retained actual controlled404 code/status/field/request ID. Native product API remains separate.')

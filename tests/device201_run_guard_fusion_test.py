@@ -41,7 +41,7 @@ class DeviceRunGuardFusionTests(unittest.TestCase):
         targets+=['tests/fixtures/'+p for p in ['device201_session_source/fusion-tests.ts','device201_session_source/source-binding-tests.ts','device201_cleanup_factory/run-guard-tests.ts']]
         targets+=['apps/api/ocpp201-private.d.ts']
         with tempfile.TemporaryDirectory(prefix='device201-run-guard-types-') as directory:
-            config=Path(directory)/'tsconfig.json';config.write_text(json.dumps({'compilerOptions':{'target':'ES2022','module':'ES2022','moduleResolution':'Bundler','strict':True,'skipLibCheck':True,'lib':['ES2022','DOM','DOM.Iterable'],'paths':{'@ev-charging-lab/client':[str(ROOT/'packages/clients/typescript/src/index.ts')]}},'files':[str(ROOT/p) for p in targets]}))
+            config=Path(directory)/'tsconfig.json';config.write_text(json.dumps({'compilerOptions':{'target':'ES2022','module':'ES2022','moduleResolution':'Bundler','strict':True,'skipLibCheck':True,'lib':['ES2022','DOM','DOM.Iterable'],'paths':{'@ev-lab/client':[str(ROOT/'packages/clients/typescript/src/index.ts')]}},'files':[str(ROOT/p) for p in targets]}))
             result=subprocess.run(['node',str(ROOT/'node_modules/typescript/bin/tsc'),'-p',str(config),'--noEmit'],cwd=ROOT,capture_output=True,text=True,timeout=30)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
 if __name__=='__main__':unittest.main(verbosity=2)

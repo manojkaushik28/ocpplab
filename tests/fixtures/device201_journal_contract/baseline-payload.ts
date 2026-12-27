@@ -97,7 +97,7 @@ function variableItems(value:any,write:boolean,response:boolean){
   if(Object.hasOwn(item,'attributeValue')){
    const v=item.attributeValue;requireValue(typeof v==='string');
    requireValue(n==='IndicatorEnabled'?['true','false'].includes(v):n==='OutputLimit'?/^(0|[1-9][0-9]{0,2})$/.exec(v)?.[0]===v&&Number(v)<=100:
-    n==='StartupMode'?['Eco','Normal'].includes(v):n==='ImmutableLabel'?v==='EV Charging Lab virtual station':n==='ItemsPerMessage'?v==='16':v==='16384');
+    n==='StartupMode'?['Eco','Normal'].includes(v):n==='ImmutableLabel'?v==='EV Lab virtual station':n==='ItemsPerMessage'?v==='16':v==='16384');
    requireValue(!response||out.attributeStatus==='Accepted');out.attributeValue=v;
   }
   if(response&&!write&&out.attributeStatus==='Accepted')requireValue(Object.hasOwn(out,'attributeValue'));

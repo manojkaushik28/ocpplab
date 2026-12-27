@@ -5,7 +5,7 @@ import {BASELINE,PROFILE,RECEIPT} from '../../../apps/api/device201/source/types
 const time='2026-12-27T12:00:00.000Z',wall='2026-12-27T12:00:01.000Z',fingerprint='b'.repeat(64);
 const item={component:{name:'EvLabCtrlr'},variable:{name:'IndicatorEnabled'}};
 const examples:[string,2|3|4,any][]=[
- ['BootNotification',2,{reason:'PowerUp',chargingStation:{model:'EVLab',vendorName:'EV Charging Lab'}}],
+ ['BootNotification',2,{reason:'PowerUp',chargingStation:{model:'EVLab',vendorName:'EV Lab'}}],
  ['BootNotification',3,{status:'Accepted',currentTime:time,interval:30}],['Heartbeat',2,{}],['Heartbeat',3,{currentTime:time}],
  ['Authorize',2,{idToken:{idToken:'identity-1',type:'Local'}}],['Authorize',3,{idTokenInfo:{status:'Accepted'}}],
  ['StatusNotification',2,{timestamp:time,connectorStatus:'Occupied',evseId:1,connectorId:1}],['StatusNotification',3,{}],

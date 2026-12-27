@@ -1,6 +1,6 @@
-# Complete development execution plan for EV Charging Lab
+# Complete development execution plan for EV Lab
 
-**Description:** This is the master plan for completing every task in the EV Charging Lab backlog. It reconciles existing implementation, sequences the remaining work, defines concrete milestone demonstrations and completion evidence, and separates development from owner-controlled credentials, external execution and deferred hosting.
+**Description:** This is the master plan for completing every task in the EV Lab backlog. It reconciles existing implementation, sequences the remaining work, defines concrete milestone demonstrations and completion evidence, and separates development from owner-controlled credentials, external execution and deferred hosting.
 
 Status: Execution resumed 2026-12-23 after the user instructed development of all tasks under this plan. The first W1 increment delivers run-integrity/recovery fixes, native fault qualification and fresh-source build tooling; DEV-020 and DEV-002 have bounded engineering closure. See [current W1 delivery](22_local_foundation_integrity.md). This does not approve the pending ADK runtime exception, activate deferred providers, provision infrastructure or accept the full release.
 
@@ -12,7 +12,7 @@ Use the [complete task-by-task closure checklist](21_complete_task_plan.md) to e
 
 | Area | Direction to preserve |
 | --- | --- |
-| Product and UX | EV Charging Lab; owner-selected Codex-inspired neutral palette; original product-led website; shared compact operational components; accessible typography, focus, status and responsive behavior |
+| Product and UX | EV Lab; owner-selected Codex-inspired neutral palette; original product-led website; shared compact operational components; accessible typography, focus, status and responsive behavior |
 | Application runtime | TypeScript/Perry native API and charging engine; semantic browser host and Perry/WASM public preview. A Node product backend was declined |
 | AI | Google ADK selected with configurable model/provider credentials. Official ADK JavaScript SDK selected. Bundled SDK passes native Perry offline orchestration; model/evidence/UI integration and live provider qualification remain open |
 | Data | PostgreSQL owns application state, jobs, evidence references, grants and audit; existing migrations are immutable once applied |

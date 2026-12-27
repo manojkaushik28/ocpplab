@@ -27,7 +27,7 @@ class Ocpp201Execution(unittest.TestCase):
         w='exec-'+uuid.uuid4().hex[:12]
         fixture={'format':'local-ocpp201-reference@1','profile':PROFILE,'bootResponses':[{'status':boot,'intervalSeconds':60}],'identities':[{'alias':'LocalDriver','decision':decision,'validUntil':None,'cacheExpiry':None,'evseIds':[1]}],'logicalEpoch':TIME,'meterUnit':'Wh','initialEnergyWh':initial}
         common={'protocol':'OCPP 2.0.1','baselineId':BASELINE,'profile':PROFILE}
-        model={'format':'local-ocpp201-model@1',**common,'name':'Owned integration model','description':'Original native integration definition.','kind':'AC','maxPowerKw':22,'connectorType':'Type2','vendorName':'EV Charging Lab','wireModel':'Owned201','firmwareVersion':'fixture-1'}
+        model={'format':'local-ocpp201-model@1',**common,'name':'Owned integration model','description':'Original native integration definition.','kind':'AC','maxPowerKw':22,'connectorType':'Type2','vendorName':'EV Lab','wireModel':'Owned201','firmwareVersion':'fixture-1'}
         suite={'format':'local-ocpp201-suite@1',**common,'name':'Owned integration suite','description':'Original actual-wire qualification.','fixture':fixture,'steps':steps,'assertions':assertions or [{'id':'ObservedRegistration','title':'Observe actual registration','description':'Required original assertion, evaluated separately.','afterStep':len(steps)-1,'subject':'registration','expected':boot,'required':True}]}
         snapshot={'executionFixture':'native-owned-execution@1','membershipRevision':1,'protocol':'OCPP 2.0.1','baseline':BASELINE,'profile':PROFILE,'model':{'revisionId':'execution-model@1'},'target':{'revisionId':'ocpp201-internal@1'},'suite':{'revisionId':'execution-suite@1'}}
         self.lab.sql(f"""BEGIN;

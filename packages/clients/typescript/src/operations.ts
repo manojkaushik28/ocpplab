@@ -16540,7 +16540,7 @@ export const OPERATIONS = [
               "const": "project-original"
             },
             "publisher": {
-              "const": "EV Charging Lab"
+              "const": "EV Lab"
             },
             "attribution": {
               "type": "string"
@@ -16754,7 +16754,7 @@ export const OPERATIONS = [
                     "const": "project-original"
                   },
                   "publisher": {
-                    "const": "EV Charging Lab"
+                    "const": "EV Lab"
                   },
                   "attribution": {
                     "type": "string"
@@ -17070,7 +17070,7 @@ export const OPERATIONS = [
               "const": "project-original"
             },
             "publisher": {
-              "const": "EV Charging Lab"
+              "const": "EV Lab"
             },
             "attribution": {
               "type": "string"
@@ -17241,7 +17241,7 @@ export const OPERATIONS = [
               "const": "project-original"
             },
             "publisher": {
-              "const": "EV Charging Lab"
+              "const": "EV Lab"
             }
           },
           "required": [
@@ -17419,7 +17419,7 @@ export const OPERATIONS = [
                     "const": "project-original"
                   },
                   "publisher": {
-                    "const": "EV Charging Lab"
+                    "const": "EV Lab"
                   }
                 },
                 "required": [
@@ -17606,7 +17606,7 @@ export const OPERATIONS = [
               "const": "project-original"
             },
             "publisher": {
-              "const": "EV Charging Lab"
+              "const": "EV Lab"
             }
           },
           "required": [
@@ -17901,7 +17901,7 @@ export const OPERATIONS = [
               "const": "project-original"
             },
             "publisher": {
-              "const": "EV Charging Lab"
+              "const": "EV Lab"
             }
           },
           "required": [
@@ -18196,7 +18196,7 @@ export const OPERATIONS = [
               "const": "project-original"
             },
             "publisher": {
-              "const": "EV Charging Lab"
+              "const": "EV Lab"
             }
           },
           "required": [
@@ -28071,7 +28071,7 @@ export const OPERATIONS = [
                       "const": "project-original"
                     },
                     "publisher": {
-                      "const": "EV Charging Lab"
+                      "const": "EV Lab"
                     }
                   },
                   "required": [
@@ -30187,7 +30187,7 @@ export const OPERATIONS = [
                       "const": "project-original"
                     },
                     "publisher": {
-                      "const": "EV Charging Lab"
+                      "const": "EV Lab"
                     }
                   },
                   "required": [
@@ -32498,7 +32498,7 @@ export const OPERATIONS = [
                           "const": "project-original"
                         },
                         "publisher": {
-                          "const": "EV Charging Lab"
+                          "const": "EV Lab"
                         }
                       },
                       "required": [

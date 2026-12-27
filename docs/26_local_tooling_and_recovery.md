@@ -1,6 +1,6 @@
 # Local developer setup, isolated services and build recovery
 
-**Description:** This guide explains the supported tools, clean installation, real-account startup, optional local modes, service ownership, stop/restart behavior and recovery commands for EV Charging Lab. It implements the [DEV-005 brief](tasks/DEV-005_local_tooling.md); executed qualification evidence is recorded in the completed task result.
+**Description:** This guide explains the supported tools, clean installation, real-account startup, optional local modes, service ownership, stop/restart behavior and recovery commands for EV Lab. It implements the [DEV-005 brief](tasks/DEV-005_local_tooling.md); executed qualification evidence is recorded in the completed task result.
 
 Scope: local macOS ARM64 development. Perry remains the native product API/runner and WASM compiler. Python and Node provide the existing build/development tooling. AWS and other native platforms remain separate qualification/deployment work.
 

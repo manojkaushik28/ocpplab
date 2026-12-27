@@ -16543,7 +16543,7 @@
                 "const": "project-original"
               },
               "publisher": {
-                "const": "EV Charging Lab"
+                "const": "EV Lab"
               },
               "attribution": {
                 "type": "string"
@@ -16757,7 +16757,7 @@
                       "const": "project-original"
                     },
                     "publisher": {
-                      "const": "EV Charging Lab"
+                      "const": "EV Lab"
                     },
                     "attribution": {
                       "type": "string"
@@ -17073,7 +17073,7 @@
                 "const": "project-original"
               },
               "publisher": {
-                "const": "EV Charging Lab"
+                "const": "EV Lab"
               },
               "attribution": {
                 "type": "string"
@@ -17244,7 +17244,7 @@
                 "const": "project-original"
               },
               "publisher": {
-                "const": "EV Charging Lab"
+                "const": "EV Lab"
               }
             },
             "required": [
@@ -17422,7 +17422,7 @@
                       "const": "project-original"
                     },
                     "publisher": {
-                      "const": "EV Charging Lab"
+                      "const": "EV Lab"
                     }
                   },
                   "required": [
@@ -17609,7 +17609,7 @@
                 "const": "project-original"
               },
               "publisher": {
-                "const": "EV Charging Lab"
+                "const": "EV Lab"
               }
             },
             "required": [
@@ -17904,7 +17904,7 @@
                 "const": "project-original"
               },
               "publisher": {
-                "const": "EV Charging Lab"
+                "const": "EV Lab"
               }
             },
             "required": [
@@ -18199,7 +18199,7 @@
                 "const": "project-original"
               },
               "publisher": {
-                "const": "EV Charging Lab"
+                "const": "EV Lab"
               }
             },
             "required": [
@@ -28074,7 +28074,7 @@
                         "const": "project-original"
                       },
                       "publisher": {
-                        "const": "EV Charging Lab"
+                        "const": "EV Lab"
                       }
                     },
                     "required": [
@@ -30190,7 +30190,7 @@
                         "const": "project-original"
                       },
                       "publisher": {
-                        "const": "EV Charging Lab"
+                        "const": "EV Lab"
                       }
                     },
                     "required": [
@@ -32501,7 +32501,7 @@
                             "const": "project-original"
                           },
                           "publisher": {
-                            "const": "EV Charging Lab"
+                            "const": "EV Lab"
                           }
                         },
                         "required": [

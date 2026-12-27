@@ -63,7 +63,7 @@
   "92_standards_and_glossary.md#standards-baseline-and-glossary": "protocol-standards-baseline-and-glossary",
   "98_documentation_review.md#documentation-review-and-handover": "documentation-readiness-and-handover",
   "99_change_history.md#change-history": "documentation-change-history",
-  "README.md#ev-charging-test-platform-documentation": "ev-charging-lab-documentation-guide",
+  "README.md#ev-charging-test-platform-documentation": "ev-lab-documentation-guide",
   "examples/sample_report.md#sample-validation-report--synthetic-design-example": "sample-charging-validation-report",
   "specs/automation.md#control-api-playground-and-runners": "control-api-developer-tools-and-private-runners",
   "specs/automation.md#fr-api-001--expose-one-permissioned-versioned-api": "fr-api-001--versioned-control-api-and-consistent-permissions",
@@ -112,5 +112,6 @@
   "specs/workspace.md#fr-ws-003--enroll-approved-targets": "fr-ws-003--test-target-registration-and-approval",
   "specs/workspace.md#fr-ws-004--enforce-quotas-retention-and-exports": "fr-ws-004--usage-limits-retention-and-export-controls",
   "specs/workspace.md#fr-ws-005--evaluate-enterprise-deployment-entitlements": "fr-ws-005--enterprise-deployment-and-access-policies",
-  "specs/workspace.md#workspace-and-environments": "workspace-and-environment-management"
+  "specs/workspace.md#workspace-and-environments": "workspace-and-environment-management",
+  "README.md#ev-charging-lab-documentation-guide": "ev-lab-documentation-guide"
 }

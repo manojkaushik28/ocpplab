@@ -39,7 +39,7 @@ Both built-in Keycloak providers are implemented in the realm setup. They remain
 
 ### Google setup
 
-1. Open [Google Auth Platform clients](https://console.cloud.google.com/auth/clients), select a development project and configure the app branding/consent information when prompted. Use **EV Charging Lab Local** as the display name.
+1. Open [Google Auth Platform clients](https://console.cloud.google.com/auth/clients), select a development project and configure the app branding/consent information when prompted. Use **EV Lab Local** as the display name.
 2. For external testing, keep the app in testing mode and add the Google accounts that will test it. Request only identity scopes `openid`, `email` and `profile`.
 3. Create an OAuth client of type **Web application**. Add the Google callback from the table below as an authorized redirect URI, exactly including the port and path.
 4. Save the resulting client ID and client secret in the `google` entry of `.local/identity/providers.json`. The browser application itself does not receive this secret; Keycloak exchanges the provider's code server-side.
@@ -49,7 +49,7 @@ Follow [Google's official credential instructions](https://developers.google.com
 ### GitHub setup
 
 1. Open [GitHub OAuth application registration](https://github.com/settings/applications/new), or Settings → Developer settings → OAuth apps → New OAuth App.
-2. Name it **EV Charging Lab Local**, set Homepage URL to `http://127.0.0.1:8787`, and enter the GitHub callback from the table below. Device Flow is not needed for this browser login.
+2. Name it **EV Lab Local**, set Homepage URL to `http://127.0.0.1:8787`, and enter the GitHub callback from the table below. Device Flow is not needed for this browser login.
 3. Register the application, generate its client secret, and save the client ID and secret in the `github` entry of `.local/identity/providers.json`. Keep provider token-expiration protections enabled where offered.
 4. Only `user:email` is requested. Repository permissions are not needed.
 

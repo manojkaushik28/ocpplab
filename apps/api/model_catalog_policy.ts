@@ -5,7 +5,7 @@ export function originalModel(id:string):any|null{
  const item=ORIGINAL_MODEL_TEMPLATES.find(row=>row.id===id);if(!item)return null;
  return {...item,catalogRevision:MODEL_CATALOG_REVISION,protocol:'OCPP 1.6J',source:MODEL_CATALOG_SOURCE,definitionSha256:createHash('sha256').update(canonical(item.definition)).digest('hex'),claims:{topology:'Declared single virtual EVSE/connector',runtime:'Selected local OCPP 1.6J station/internal-reference subset',physicalCapability:'Unverified',vendorEndorsement:'Not claimed'}};
 }
-export function modelCatalogProvenance(item:any):any{return {catalogRevision:item.catalogRevision,itemId:item.id,itemRevision:item.revision,definitionSha256:item.definitionSha256,sourceKind:'project-original',publisher:'EV Charging Lab'};}
+export function modelCatalogProvenance(item:any):any{return {catalogRevision:item.catalogRevision,itemId:item.id,itemRevision:item.revision,definitionSha256:item.definitionSha256,sourceKind:'project-original',publisher:'EV Lab'};}
 export function validModelCatalogBinding(row:any,provenance:any):boolean{
  if(!provenance || typeof provenance!=='object' || Array.isArray(provenance))return false;
  const keys=['catalogRevision','itemId','itemRevision','definitionSha256','sourceKind','publisher'];if(Object.keys(provenance).length!==keys.length || Object.keys(provenance).some(key=>!keys.includes(key)) || keys.some(key=>key==='itemRevision'?provenance[key]!==1:typeof provenance[key]!=='string' || provenance[key].length>128))return false;

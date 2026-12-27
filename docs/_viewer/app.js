@@ -124,7 +124,7 @@ function route(){
  $('#navigation-current').textContent=TABS.find(([key])=>key===tab)?.[1]||'Choose a section';
  setNavigationExpanded(false);
  const label=TABS.find(([key])=>key===tab);$('#page-title').textContent=label?label[1]:'Page not found';$('#section-number').textContent=label?`DOCUMENTATION / 0${TABS.indexOf(label)}`:'DOCUMENTATION';
- document.title=`${label?label[1]:'Page not found'} · EV Charging Lab docs`;
+ document.title=`${label?label[1]:'Page not found'} · EV Lab docs`;
  const views={start:renderStart,business:renderBusiness,requirements:renderRequirements,capabilities:renderCapabilities,journeys:renderJourneys,protocols:renderProtocols,delivery:renderDelivery,decisions:renderDecisions,docs:renderDocs};
  if(views[tab])views[tab]();else $('#main').innerHTML=`<div class="empty">This view does not exist. <a href="#start">Return to Start here</a>.</div>`;
  if(!state.anchor)window.scrollTo(0,0);

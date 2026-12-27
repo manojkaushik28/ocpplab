@@ -84,7 +84,7 @@ def main():
         if op.get('body'):entry['requestBody']={'required':True,'content':{'application/json':{'schema':op['body']}}}
         paths.setdefault(route,{})[op['method'].lower()]=entry
         parity.append({'operation':op['id'],'api':route,'ui':dispositions[op['id']],'typescript':'client.call("'+op['id']+'", ...)', 'python':'client.call("'+op['id']+'", ...)', 'cli':'lab call --operation '+op['id'], 'mcp':op['id'].replace('.','_') if op['capability']!='write' else 'excluded: read-only MCP', 'docs':'/docs/api/reference#operation-'+op['id'].replace('.','-')})
-    outputs[target/'openapi.json']=json.dumps({'openapi':'3.1.0','info':{'title':'EV Charging Lab local developer API','version':catalog['revision']},'paths':paths,'components':{'securitySchemes':{'bearer':{'type':'http','scheme':'bearer'}}}},indent=2)+'\n'
+    outputs[target/'openapi.json']=json.dumps({'openapi':'3.1.0','info':{'title':'EV Lab local developer API','version':catalog['revision']},'paths':paths,'components':{'securitySchemes':{'bearer':{'type':'http','scheme':'bearer'}}}},indent=2)+'\n'
     outputs[target/'parity.json']=json.dumps(parity,indent=2)+'\n'
     provenance_names=[*('packages/contracts/'+name+'.ts' for name in sorted(allowed)),'scripts/generate_clients.py','packages/contracts/client_dispositions.json']
     outputs[target/'catalog-provenance.json']=json.dumps({'version':1,'catalogSha256':hashlib.sha256(outputs[target/'operations.json'].encode()).hexdigest(),'sources':{name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in provenance_names}},indent=2)+'\n'

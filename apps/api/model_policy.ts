@@ -22,7 +22,7 @@ export function modelInput(input:unknown):any{
  if(!kinds.includes(String(v.kind)))fail('kind');
  if(typeof v.maxPowerKw!=='number' || !Number.isFinite(v.maxPowerKw) || v.maxPowerKw<=0 || v.maxPowerKw>1000)fail('maxPowerKw');
  if(!connectors.includes(String(v.connectorType)) || v.kind==='AC' && !['Type2','Custom'].includes(String(v.connectorType)) || v.kind==='DC' && !['CCS2','CHAdeMO','Custom'].includes(String(v.connectorType)))fail('connectorType');
- const vendor=v.vendor===undefined?'EV Charging Lab':v.vendor;
+ const vendor=v.vendor===undefined?'EV Lab':v.vendor;
  const wireModel=v.wireModel===undefined?(wireText(v.name.trim().slice(0,20),20)?v.name.trim().slice(0,20):'Virtual '+v.kind):v.wireModel;
  if(!wireText(vendor,20))fail('vendor');if(!wireText(wireModel,20))fail('wireModel');
  if(v.firmwareVersion!==undefined && !wireText(v.firmwareVersion,50))fail('firmwareVersion');

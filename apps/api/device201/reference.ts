@@ -26,7 +26,7 @@ function safeResponse(action:Action,payload:any,request:JsonObject):JsonObject{
    if(typeof item.attributeValue!=='string'||Array.from(item.attributeValue).length>2500)throw new DeviceFault('VARIABLE_VALUE_UNSUPPORTED');
    // Only admitted nonsecret model domains can enter a public logical result.
    const n=matched.variable.name,v=item.attributeValue;
-   if(n==='IndicatorEnabled'&&!['true','false'].includes(v)||n==='OutputLimit'&&(!/^(0|[1-9][0-9]{0,2})$/.test(v)||Number(v)>100)||n==='StartupMode'&&!['Eco','Normal'].includes(v)||n==='ImmutableLabel'&&v!=='EV Charging Lab virtual station'||['ItemsPerMessage','BytesPerMessage'].includes(n)&&!['16','16384'].includes(v))throw new DeviceFault('VARIABLE_VALUE_UNSUPPORTED');value.attributeValue=v;
+   if(n==='IndicatorEnabled'&&!['true','false'].includes(v)||n==='OutputLimit'&&(!/^(0|[1-9][0-9]{0,2})$/.test(v)||Number(v)>100)||n==='StartupMode'&&!['Eco','Normal'].includes(v)||n==='ImmutableLabel'&&v!=='EV Lab virtual station'||['ItemsPerMessage','BytesPerMessage'].includes(n)&&!['16','16384'].includes(v))throw new DeviceFault('VARIABLE_VALUE_UNSUPPORTED');value.attributeValue=v;
   }return value;
  });return {[name]:values};
 }

@@ -1,6 +1,6 @@
-# EV Charging Lab Python client
+# EV Lab Python client
 
-`ev-charging-lab-client` version `0.1.0` provides the `evcharginglab` import. It is a repository-local package and is not published to PyPI. Python 3.11 or later is required. Local artifact checks exercised Python 3.11.6 on macOS ARM64; additional platforms remain separate work.
+`ev-lab-client` version `0.1.0` provides the `evcharginglab` import. It is a repository-local package and is not published to PyPI. Python 3.11 or later is required. Local artifact checks exercised Python 3.11.6 on macOS ARM64; additional platforms remain separate work.
 
 ## Install in your application environment
 

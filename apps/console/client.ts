@@ -321,7 +321,7 @@ async function boot(focusResult=false): Promise<void> {
     });
     main.querySelectorAll<HTMLElement>('pre').forEach((region,index)=>{region.tabIndex=0;region.classList.add('code-region');if(!region.hasAttribute('role'))region.setAttribute('role','region');if(!region.hasAttribute('aria-label'))region.setAttribute('aria-label',(main.querySelector('h1')?.textContent || 'Workspace')+' · Code '+(index+1));});
     if (!preview && path === 'playground' && !state.supportsOfflineForms) document.querySelector('#json-hint')!.textContent = 'Validates the CALL envelope and pinned official OCPP 1.6 action schema on the local API. No protocol message is sent.';
-    document.title = `${main.querySelector('h1')?.textContent || 'Workspace'} · EV Charging Lab`;
+    document.title = `${main.querySelector('h1')?.textContent || 'Workspace'} · EV Lab`;
     if(is201)return;
     if (!preview && path === 'stations/new' && document.querySelector('#station-form')) {
       document.querySelector('label[for="station-name"]')!.textContent = 'Station identity';

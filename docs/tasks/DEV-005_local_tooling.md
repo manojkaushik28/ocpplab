@@ -34,7 +34,7 @@ No new customer-facing screen is required. Existing login, account setup and wor
 | `--no-build` | Verify native binary digest/manifest and complete browser asset inventory before starting services. Reject missing, altered or incomplete output with a rebuild instruction. |
 | `LAB_DB_PORT` | Numeric unprivileged loopback port; default 55439; helper and native API use the same value. Database names and directory guards remain unchanged. |
 | `LAB_IDENTITY_PORT`, `LAB_MAILPIT_PORT` | Numeric distinct unprivileged loopback ports; defaults 18881/8025. Native issuer validation remains tied to the explicitly selected localhost port and fixed realm/audience/client. |
-| `LAB_IDENTITY_PROJECT` | Validated EV Charging Lab Compose namespace; default existing project name. Refuse an existing project whose Compose source path belongs to another checkout. |
+| `LAB_IDENTITY_PROJECT` | Validated EV Lab Compose namespace; default existing project name. Refuse an existing project whose Compose source path belongs to another checkout. |
 | Secrets | Generate fresh protected local identity files in a clean checkout. Never copy the source checkout's `.local` directory into qualification. External providers remain unconfigured. |
 
 No product API/data-schema migration is planned. Existing control, account, workspace, station and run contracts are used to verify startup. A local issuer-port setting does not permit an arbitrary remote identity endpoint or disable issuer/audience checks. Read-only artifact checking does not change the separate redistribution gate.

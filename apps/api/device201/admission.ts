@@ -17,7 +17,7 @@ import {hash,canonical,admissionSealRows} from './source/policy';
 import type {SourceSeal,ValidatorSeal,AdmissionRows} from './source/types';
 export const ENGINE='local-native-device201@1';
 export const EXTENSION_REVISION='local-device201-extension@1';
-export const EXTENSION={format:'local-device201-extension@1',profile:DEVICE201_PROFILE,baselineId:DEVICE_BASELINE,receiptSha256:DEVICE_RECEIPT_SHA,actions:['Reset','ChangeAvailability','GetVariables','SetVariables'],initialSettings:{IndicatorEnabled:'false',OutputLimit:'25',StartupMode:'Eco',ImmutableLabel:'EV Charging Lab virtual station',GetItemLimit:'16',SetItemLimit:'16',GetByteLimit:'16384',SetByteLimit:'16384'}} as const;
+export const EXTENSION={format:'local-device201-extension@1',profile:DEVICE201_PROFILE,baselineId:DEVICE_BASELINE,receiptSha256:DEVICE_RECEIPT_SHA,actions:['Reset','ChangeAvailability','GetVariables','SetVariables'],initialSettings:{IndicatorEnabled:'false',OutputLimit:'25',StartupMode:'Eco',ImmutableLabel:'EV Lab virtual station',GetItemLimit:'16',SetItemLimit:'16',GetByteLimit:'16384',SetByteLimit:'16384'}} as const;
 function fail(code:string,status=403):never{throw new ControlError(status,code,'The separately selected local device-session source is unavailable.');}
 function schemaSeal(validation:Device201Validation):ValidatorSeal{
  if(!(validation instanceof Device201Validation))fail('DEVICE_VALIDATOR_REQUIRED');validation.recheck();const p=validation.provenance;

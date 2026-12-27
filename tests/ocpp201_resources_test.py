@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 BASELINE='ocpp201-ed4-errata-2026-11-app15'
 CONTEXT={'protocol':'OCPP 2.0.1','baselineId':BASELINE,'profile':'local-ocpp201-internal@1'}
 
-def model():return {'format':'local-ocpp201-model@1',**CONTEXT,'name':' AC model ','description':'Original virtual model.','kind':'AC','maxPowerKw':22,'connectorType':'Type2','vendorName':'EV Charging Lab','wireModel':'Virtual201','firmwareVersion':None}
+def model():return {'format':'local-ocpp201-model@1',**CONTEXT,'name':' AC model ','description':'Original virtual model.','kind':'AC','maxPowerKw':22,'connectorType':'Type2','vendorName':'EV Lab','wireModel':'Virtual201','firmwareVersion':None}
 def fixture():return {'format':'local-ocpp201-reference@1','profile':CONTEXT['profile'],'bootResponses':[{'status':'Accepted','intervalSeconds':60}],'identities':[{'alias':'LAB_A','decision':'Accepted','validUntil':None,'cacheExpiry':None,'evseIds':None}],'logicalEpoch':'2026-12-26T00:00:00Z','meterUnit':'Wh','initialEnergyWh':1000}
 def suite():return {'format':'local-ocpp201-suite@1',**CONTEXT,'name':'Registration','description':'Observe the actual boot response.','fixture':fixture(),'steps':[{'id':'connect','title':'Connect and boot','description':'Use the owned internal endpoint.','kind':'connect'}],'assertions':[{'id':'registered','title':'Registration accepted','description':'Check the observed response.','afterStep':0,'subject':'registration','expected':'Accepted','required':True}]}
 

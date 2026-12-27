@@ -1,6 +1,6 @@
-# EV Charging Lab TypeScript client
+# EV Lab TypeScript client
 
-`@ev-charging-lab/client` version `0.1.0` is a local, private package. It is not published to a registry. It uses an explicitly scoped environment credential and the released operation catalog. A client package does not enable protocols or operations on the server.
+`@ev-lab/client` version `0.1.0` is a local, private package. It is not published to a registry. It uses an explicitly scoped environment credential and the released operation catalog. A client package does not enable protocols or operations on the server.
 
 ## Build before installing
 
@@ -29,7 +29,7 @@ npm pack ./packages/clients/typescript --ignore-scripts --pack-destination /abso
 Install that `.tgz` in your application directory:
 
 ```sh
-npm install /absolute/path/to/artifacts/ev-charging-lab-client-0.1.0.tgz
+npm install /absolute/path/to/artifacts/ev-lab-client-0.1.0.tgz
 ```
 
 The tarball contains the compiled JavaScript, declarations and package documentation. It does not need a source-checkout alias, `NODE_PATH` or a post-install compiler.
@@ -39,7 +39,7 @@ The tarball contains the compiled JavaScript, declarations and package documenta
 Run this in a Node application configured for ES modules, with TypeScript and Node types if compiling the example:
 
 ```ts
-import { Client } from '@ev-charging-lab/client';
+import { Client } from '@ev-lab/client';
 
 const lab = new Client({
   baseUrl: 'http://127.0.0.1:8787',

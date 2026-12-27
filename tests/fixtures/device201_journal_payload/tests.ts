@@ -8,7 +8,7 @@ const requestTransaction={eventType:'Started',timestamp:time,triggerReason:'Auth
  idToken:{idToken:'identity-1',type:'Local'},meterValue:[{timestamp:time,sampledValue:[{value:0,
  context:'Transaction.Begin',measurand:'Energy.Active.Import.Register',unitOfMeasure:{unit:'Wh'}}]}]};
 const positives:[string,2|3|4,any][]=[
- ['BootNotification',2,{reason:'PowerUp',chargingStation:{model:'EVLab',vendorName:'EV Charging Lab',firmwareVersion:'1'}}],
+ ['BootNotification',2,{reason:'PowerUp',chargingStation:{model:'EVLab',vendorName:'EV Lab',firmwareVersion:'1'}}],
  ['BootNotification',3,{status:'Accepted',currentTime:time,interval:30}],
  ['Heartbeat',2,{}],['Heartbeat',3,{currentTime:time}],
  ['Authorize',2,{idToken:{idToken:'identity-1',type:'Local'}}],
@@ -66,7 +66,7 @@ test('arbitrary variable selectors and values refused',()=>{
  unavailable('GetVariables',2,{getVariableData:[{...item,variable:{...item.variable,instance:null}}]});
 });
 test('all admitted nonsecret variable domains preserved',()=>{
- for(const [name,value]of [['IndicatorEnabled','false'],['OutputLimit','100'],['StartupMode','Eco'],['ImmutableLabel','EV Charging Lab virtual station']])
+ for(const [name,value]of [['IndicatorEnabled','false'],['OutputLimit','100'],['StartupMode','Eco'],['ImmutableLabel','EV Lab virtual station']])
   accepted('GetVariables',3,{getVariableResult:[{component:{name:'EvLabCtrlr'},variable:{name},attributeType:'Actual',attributeStatus:'Accepted',attributeValue:value}]});
  for(const name of ['ItemsPerMessage','BytesPerMessage'])for(const instance of ['GetVariables','SetVariables'])
   accepted('GetVariables',3,{getVariableResult:[{component:{name:'DeviceDataCtrlr'},variable:{name,instance},attributeType:'Actual',attributeStatus:'Accepted',attributeValue:name==='ItemsPerMessage'?'16':'16384'}]});

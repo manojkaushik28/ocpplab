@@ -2,11 +2,11 @@
 
 **Description:** This document records the user-approved visual direction, public page hierarchy, operational screen layouts, reusable components and interaction acceptance criteria for the first release. It connects the public explanation to the station-to-evidence workflow without implying that a prototype is a released platform.
 
-Status: Approved for implementation by the user in this conversation on 2026-12-22. Applies to R0 website, synthetic demo and browser console. Domain behavior remains canonical in the existing specifications. The final product name is EV Charging Lab, approved by the user on 2026-12-22. Public domain, enquiry integration, legal text, hosted authentication and released protocol claims remain separate decisions.
+Status: Approved for implementation by the user in this conversation on 2026-12-22. Applies to R0 website, synthetic demo and browser console. Domain behavior remains canonical in the existing specifications. The final product name is EV Lab, approved by the user on 2026-12-22. Public domain, enquiry integration, legal text, hosted authentication and released protocol claims remain separate decisions.
 
 ## Visual system
 
-The user's Codex screenshot direction on 2026-12-24 supersedes the earlier green primary palette. Apply **codex-neutral@1** across the public website, signed-in platform and offline documentation viewer. This is an original EV Charging Lab interface using the supplied screenshot as a visual reference; keep our product name, routes, capabilities and terminology.
+The user's Codex screenshot direction on 2026-12-24 supersedes the earlier green primary palette. Apply **codex-neutral@1** across the public website, signed-in platform and offline documentation viewer. This is an original EV Lab interface using the supplied screenshot as a visual reference; keep our product name, routes, capabilities and terminology.
 
 | Token | Light | Dark | Purpose |
 | --- | --- | --- | --- |

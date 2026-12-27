@@ -23,7 +23,7 @@ const observations:Ocpp201WireObservation[]=[];
 const hooks:Ocpp201PeerHooks={observe:async value=>{observations.push(value);}};
 const counterpartHooks:Ocpp201PeerHooks={observe:async value=>{observations.push(value);}};
 const validator=new Ocpp201Validation(root);
-const boot={reason:'PowerUp',chargingStation:{model:'Owned201',vendorName:'EV Charging Lab'}};
+const boot={reason:'PowerUp',chargingStation:{model:'Owned201',vendorName:'EV Lab'}};
 const token=ids.wireToken('driver');
 let connection:Awaited<ReturnType<typeof openReference201>>|null=null;
 let closes=0;

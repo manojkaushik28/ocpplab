@@ -52,7 +52,7 @@ export class LocalOcpp201Lifecycle {
   if(options.fixture.profile!==OCPP201_INTERNAL_PROFILE||options.fixture.format!=='local-ocpp201-reference@1'||!['Wh','kWh'].includes(options.fixture.meterUnit)||options.fixture.identities.length>64)fault('LIFECYCLE_FIXTURE_UNSUPPORTED');
   if(!options.fixture.bootResponses.length||options.fixture.bootResponses.length>64)fault('BOOT_SCHEDULE_UNSUPPORTED');
   this.meterUnit=options.fixture.meterUnit;this.identityAliases=options.fixture.identities.map(item=>item.alias);this.bootPlanLength=options.fixture.bootResponses.length;
-  const station=options.chargingStation??{model:'EVLabVirtual201',vendorName:'EV Charging Lab'};
+  const station=options.chargingStation??{model:'EVLabVirtual201',vendorName:'EV Lab'};
   if(!object(station)||Object.keys(station).some(key=>!['model','vendorName','firmwareVersion'].includes(key))||typeof station.model!=='string'||station.model.length<1||station.model.length>20||typeof station.vendorName!=='string'||station.vendorName.length<1||station.vendorName.length>50||station.firmwareVersion!==undefined&&(typeof station.firmwareVersion!=='string'||station.firmwareVersion.length<1||station.firmwareVersion.length>50))fault('CHARGING_STATION_METADATA_INVALID');
   const metadata:Ocpp201Object={model:station.model,vendorName:station.vendorName};if(station.firmwareVersion!==undefined)metadata.firmwareVersion=station.firmwareVersion;this.chargingStation=Object.freeze(metadata);
   this.energyWh=wholeRegisterWh(options.fixture.initialEnergyWh);

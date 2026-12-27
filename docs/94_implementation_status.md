@@ -1,6 +1,6 @@
 # Implementation status and verification evidence
 
-**Description:** This document records what EV Charging Lab actually delivers, the checks performed and the remaining release gates. It distinguishes the public synthetic preview, the working local native platform and the broader planned product.
+**Description:** This document records what EV Lab actually delivers, the checks performed and the remaining release gates. It distinguishes the public synthetic preview, the working local native platform and the broader planned product.
 
 Status: Local charging execution slice implemented 2026-12-23 UTC. Full R0 acceptance remains pending. No cloud deployment, external charger connection, package publication or new Git push is included.
 

@@ -2,7 +2,7 @@
 import type {Device201CommandInput,Device201StepInput,Device201SessionInput,Device201Setting,Device201Target,Device201Attribute} from '../../../../packages/contracts/ocpp201_device';
 import type {Context,SourceRef} from '../types';
 export type Ref=Readonly<SourceRef>;
-export type Value=boolean|number|'Eco'|'Normal'|'EV Charging Lab virtual station';
+export type Value=boolean|number|'Eco'|'Normal'|'EV Lab virtual station';
 export type Predicate=
  | Readonly<{kind:'ControlResponse';expected:'Accepted'|'Rejected'|'Scheduled'|'PerItem'}>
  | Readonly<{kind:'SettingResult';ordinal:number;expectedStatus:'Accepted'|'Rejected'|'UnknownComponent'|'UnknownVariable'|'NotSupportedAttributeType'|'RebootRequired';expectedValue?:string}>

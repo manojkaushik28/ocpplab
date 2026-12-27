@@ -1,4 +1,4 @@
-import {Client,requireCompletePass,type RunAdmission} from '@ev-charging-lab/client';
+import {Client,requireCompletePass,type RunAdmission} from '@ev-lab/client';
 
 type Configuration=ConstructorParameters<typeof Client>[0];
 type AuthorizationQuickstartInput={

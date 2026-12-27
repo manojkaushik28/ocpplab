@@ -5,7 +5,7 @@ const DEFINITIONS:readonly Definition[]=freeze([
  {alias:'IndicatorEnabled',component:'EvLabCtrlr',variable:'IndicatorEnabled',readonly:false,initial:'false',kind:'boolean',reboot:false},
  {alias:'OutputLimit',component:'EvLabCtrlr',variable:'OutputLimit',readonly:false,initial:'25',kind:'integer',reboot:false},
  {alias:'StartupMode',component:'EvLabCtrlr',variable:'StartupMode',readonly:false,initial:'Eco',kind:'mode',reboot:true},
- {alias:'ImmutableLabel',component:'EvLabCtrlr',variable:'ImmutableLabel',readonly:true,initial:'EV Charging Lab virtual station',kind:'label',reboot:false},
+ {alias:'ImmutableLabel',component:'EvLabCtrlr',variable:'ImmutableLabel',readonly:true,initial:'EV Lab virtual station',kind:'label',reboot:false},
  {alias:'GetItemLimit',component:'DeviceDataCtrlr',variable:'ItemsPerMessage',instance:'GetVariables',readonly:true,initial:'16',kind:'integer',reboot:false},
  {alias:'SetItemLimit',component:'DeviceDataCtrlr',variable:'ItemsPerMessage',instance:'SetVariables',readonly:true,initial:'16',kind:'integer',reboot:false},
  {alias:'GetByteLimit',component:'DeviceDataCtrlr',variable:'BytesPerMessage',instance:'GetVariables',readonly:true,initial:'16384',kind:'integer',reboot:false},

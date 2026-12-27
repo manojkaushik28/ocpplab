@@ -17,7 +17,7 @@ if(process.env.LAB_MODE!=='local' || !root)throw new Error('Owned evidence fixtu
 const validator=new Ocpp201Validation(root),manifestBytes=readFileSync(root+'/build-manifest.json'),manifest=JSON.parse(manifestBytes.toString());
 const fixture:Ocpp201Fixture={format:'local-ocpp201-reference@1',profile:OCPP201_INTERNAL_PROFILE,bootResponses:[{status:'Accepted',intervalSeconds:60}],
  identities:[{alias:'Primary',decision:'Accepted',validUntil:null,cacheExpiry:null,evseIds:[1]},{alias:'Second',decision:'Blocked',validUntil:null,cacheExpiry:null,evseIds:null}],logicalEpoch:'2026-12-26T00:00:00.000Z',meterUnit:'Wh',initialEnergyWh:1001};
-const metadata={model:'Owned201',vendorName:'EV Charging Lab',firmwareVersion:'fixture-1'};
+const metadata={model:'Owned201',vendorName:'EV Lab',firmwareVersion:'fixture-1'};
 const identities=new LocalOcpp201Identities('a'.repeat(64),fixture.identities.map(row=>row.alias));
 const redactor=()=>new Evidence201Redactor({fixture,identities,chargingStation:metadata});
 const schemas:any={};for(const action of OCPP201_INTERNAL_ACTIONS)for(const direction of ['Request','Response']){

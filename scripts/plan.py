@@ -93,7 +93,7 @@ def validate(data):
 def render(data):
     counts = Counter(t['status'] for t in data['tasks'])
     lines = [
-        '# Complete task plan and closure checklist for EV Charging Lab', '',
+        '# Complete task plan and closure checklist for EV Lab', '',
         '**Description:** This register gives every existing development task a clear title, original deliverable, current implemented subset, remaining work, prerequisites, responsible discipline and evidence required to finish. It includes all 106 tasks; no unfinished feature is removed because it is later, optional, credential-dependent or deferred.', '',
         'Status: Updated ' + data['reviewedOn'] + ' from repository source and recorded engineering tests. '
         + ('This is a planning/source-inspection update, not a new runtime test run. ' if data['planningOnly'] else

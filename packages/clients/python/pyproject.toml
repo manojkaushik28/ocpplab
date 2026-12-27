@@ -2,7 +2,7 @@
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
-name = "ev-charging-lab-client"
+name = "ev-lab-client"
 version = "0.1.0"
-description = "Workspace-scoped clients for the EV Charging Lab local API"
+description = "Workspace-scoped clients for the EV Lab local API"
 requires-python = ">=3.11"

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "title": "EV Charging Lab complete development task register",
+  "title": "EV Lab complete development task register",
   "description": "All 106 existing tasks reconciled with inspected code and known test evidence; every unfinished task retains a remaining deliverable and explicit closure test.",
   "reviewedOn": "2026-12-26",
   "reviewBasis": [

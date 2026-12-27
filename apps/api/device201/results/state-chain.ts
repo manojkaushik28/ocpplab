@@ -4,7 +4,7 @@ import {canonical,hash} from '../source/policy';import {freeze,type Command} fro
 export type LoadedStateEffect=Readonly<{kind:'Settings'|'Availability'|'Reset';command:Command;rows:readonly Readonly<{id:string;ordinal:number;record_kind:string;fingerprint:string;payload:any;state_fingerprint:string|null;disposition:string|null;loadedIntent?:unknown}>[];reply:unknown;references:readonly Ref[];activeRows:readonly Ref[]}>;
 export type StateCase=Readonly<{key:string;observed:CaseLocalState;effects:readonly LoadedStateEffect[]}>;
 const same=(a:unknown,b:unknown)=>canonical(a)===canonical(b);function fail(c:string):never{throw new ResultFault(c);}
-const defaults={IndicatorEnabled:'false',OutputLimit:'25',StartupMode:'Eco',ImmutableLabel:'EV Charging Lab virtual station',GetItemLimit:'16',SetItemLimit:'16',GetByteLimit:'16384',SetByteLimit:'16384'} as const;
+const defaults={IndicatorEnabled:'false',OutputLimit:'25',StartupMode:'Eco',ImmutableLabel:'EV Lab virtual station',GetItemLimit:'16',SetItemLimit:'16',GetByteLimit:'16384',SetByteLimit:'16384'} as const;
 export function initialLocalState(extension:any):CaseLocalState{if(!extension||extension.format!=='local-device201-extension@1'||extension.profile!=='local-ocpp201-device-controls@1'||!same(extension.initialSettings,defaults))fail('RESULT_ORIGINAL_INITIAL_MODEL_UNAVAILABLE');return caseLocalState({model:{revision:1,values:Object.entries(defaults).map(([alias,value])=>({alias,configuredActual:value,effectiveRuntime:value,rebootPending:false}))},availability:{Station:'Operative',Evse:'Operative',Connector:'Operative'}});}
 /** Inputs must be loaded and structurally proven in the same result transaction.
  * This additional policy never promotes a row fingerprint into semantic proof. */

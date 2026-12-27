@@ -124,13 +124,13 @@ def configure(origin='http://127.0.0.1:8787'):
             raise
         http('/admin/realms', 'POST', {'realm': REALM, 'enabled': True}, token)
     smtp_config=json.loads((STATE / 'smtp.json').read_text())
-    smtp={'host':'mail','port':'1025','from':'accounts@evcharginglab.local','fromDisplayName':'EV Charging Lab','ssl':'false','starttls':'false','auth':'false'}
+    smtp={'host':'mail','port':'1025','from':'accounts@evcharginglab.local','fromDisplayName':'EV Lab','ssl':'false','starttls':'false','auth':'false'}
     if smtp_config.get('host'):
         if smtp_config.get('security') not in ('starttls','tls') or not smtp_config.get('from') or not smtp_config.get('username') or not smtp_config.get('password'):
             raise RuntimeError('External SMTP requires sender, credentials and TLS/starttls. No values were logged.')
-        smtp={'host':smtp_config['host'],'port':str(int(smtp_config['port'])),'from':smtp_config['from'],'fromDisplayName':'EV Charging Lab','user':smtp_config['username'],'password':smtp_config['password'],'auth':'true','ssl':str(smtp_config['security']=='tls').lower(),'starttls':str(smtp_config['security']=='starttls').lower()}
+        smtp={'host':smtp_config['host'],'port':str(int(smtp_config['port'])),'from':smtp_config['from'],'fromDisplayName':'EV Lab','user':smtp_config['username'],'password':smtp_config['password'],'auth':'true','ssl':str(smtp_config['security']=='tls').lower(),'starttls':str(smtp_config['security']=='starttls').lower()}
     # Realm identity policies apply to local accounts and brokered sign-ins alike.
-    api('', 'PUT', {'displayName': 'EV Charging Lab', 'loginTheme': 'evlab', 'registrationAllowed': True, 'registrationEmailAsUsername': True,
+    api('', 'PUT', {'displayName': 'EV Lab', 'loginTheme': 'evlab', 'registrationAllowed': True, 'registrationEmailAsUsername': True,
         'loginWithEmailAllowed': True, 'duplicateEmailsAllowed': False, 'verifyEmail': True,
         'resetPasswordAllowed': True, 'rememberMe': False, 'bruteForceProtected': True,
         'accessTokenLifespan': 300, 'ssoSessionIdleTimeout': 1800, 'ssoSessionMaxLifespan': 28800,
@@ -139,14 +139,14 @@ def configure(origin='http://127.0.0.1:8787'):
     config = settings()
     clients = api('/clients')
     definitions = [
-        {'clientId':'evlab-identity-status','name':'EV Charging Lab account status (read only)',
+        {'clientId':'evlab-identity-status','name':'EV Lab account status (read only)',
          'enabled':True,'publicClient':False,'secret':config['status'],
          'standardFlowEnabled':False,'directAccessGrantsEnabled':False,'serviceAccountsEnabled':True,
          'fullScopeAllowed':False,'protocol':'openid-connect'},
-        {'clientId': 'evlab-api', 'name': 'EV Charging Lab API', 'enabled': True, 'publicClient': False,
+        {'clientId': 'evlab-api', 'name': 'EV Lab API', 'enabled': True, 'publicClient': False,
          'secret': config['api'], 'standardFlowEnabled': False, 'directAccessGrantsEnabled': False,
          'serviceAccountsEnabled': False, 'fullScopeAllowed': False, 'protocol': 'openid-connect'},
-        {'clientId': 'evlab-browser', 'name': 'EV Charging Lab', 'enabled': True, 'publicClient': True,
+        {'clientId': 'evlab-browser', 'name': 'EV Lab', 'enabled': True, 'publicClient': True,
          'standardFlowEnabled': True, 'fullScopeAllowed': False, 'directAccessGrantsEnabled': False, 'implicitFlowEnabled': False,
          'redirectUris': [base + path for base in dict.fromkeys([origin, origin.replace('127.0.0.1','localhost')]) for path in ('/auth/callback','/platform')], 'webOrigins': list(dict.fromkeys([origin,origin.replace('127.0.0.1','localhost')])),
          'attributes': {'pkce.code.challenge.method': 'S256',

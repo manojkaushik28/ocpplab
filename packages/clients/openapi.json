@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "EV Charging Lab local developer API",
+    "title": "EV Lab local developer API",
     "version": "local-v1.28"
   },
   "paths": {
@@ -38005,7 +38005,7 @@
                           "const": "project-original"
                         },
                         "publisher": {
-                          "const": "EV Charging Lab"
+                          "const": "EV Lab"
                         },
                         "attribution": {
                           "type": "string"
@@ -38219,7 +38219,7 @@
                                 "const": "project-original"
                               },
                               "publisher": {
-                                "const": "EV Charging Lab"
+                                "const": "EV Lab"
                               },
                               "attribution": {
                                 "type": "string"
@@ -39206,7 +39206,7 @@
                           "const": "project-original"
                         },
                         "publisher": {
-                          "const": "EV Charging Lab"
+                          "const": "EV Lab"
                         },
                         "attribution": {
                           "type": "string"
@@ -40063,7 +40063,7 @@
                           "const": "project-original"
                         },
                         "publisher": {
-                          "const": "EV Charging Lab"
+                          "const": "EV Lab"
                         }
                       },
                       "required": [
@@ -41008,7 +41008,7 @@
                                 "const": "project-original"
                               },
                               "publisher": {
-                                "const": "EV Charging Lab"
+                                "const": "EV Lab"
                               }
                             },
                             "required": [
@@ -41887,7 +41887,7 @@
                           "const": "project-original"
                         },
                         "publisher": {
-                          "const": "EV Charging Lab"
+                          "const": "EV Lab"
                         }
                       },
                       "required": [
@@ -42941,7 +42941,7 @@
                           "const": "project-original"
                         },
                         "publisher": {
-                          "const": "EV Charging Lab"
+                          "const": "EV Lab"
                         }
                       },
                       "required": [
@@ -43817,7 +43817,7 @@
                           "const": "project-original"
                         },
                         "publisher": {
-                          "const": "EV Charging Lab"
+                          "const": "EV Lab"
                         }
                       },
                       "required": [
@@ -65735,7 +65735,7 @@
                                   "const": "project-original"
                                 },
                                 "publisher": {
-                                  "const": "EV Charging Lab"
+                                  "const": "EV Lab"
                                 }
                               },
                               "required": [
@@ -69215,7 +69215,7 @@
                                   "const": "project-original"
                                 },
                                 "publisher": {
-                                  "const": "EV Charging Lab"
+                                  "const": "EV Lab"
                                 }
                               },
                               "required": [
@@ -72230,7 +72230,7 @@
                                       "const": "project-original"
                                     },
                                     "publisher": {
-                                      "const": "EV Charging Lab"
+                                      "const": "EV Lab"
                                     }
                                   },
                                   "required": [

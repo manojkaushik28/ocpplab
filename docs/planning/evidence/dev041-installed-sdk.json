@@ -22,7 +22,7 @@
     "publicationGuardArchiveCount": 3,
     "artifacts": [
       {
-        "name": "ev-charging-lab-client-0.1.0.tgz",
+        "name": "ev-lab-client-0.1.0.tgz",
         "bytes": 196758,
         "sha256": "dd5e0e6369e025a757514d0b77d8ece07bf01b0772daa4e8c876b6ffe9e3a5ea",
         "members": [
