@@ -153,3 +153,7 @@
 #session-test-cost p,#session-test-cost h4{overflow-wrap:anywhere}
 #session-test-cost .kv dd>small,#session-test-cost li>small{display:block;margin-top:4px}
 @media(max-width:800px){#tariff-panel,#association-panel,#session-test-cost{padding:16px}}
+
+/* Approved standalone EV Lab icon; alpha mask preserves the exact artwork. */
+.brand-mark.ev-lab-icon{width:34px;height:34px;border:0;border-radius:0;background:currentColor;color:var(--ink);mask:url('/assets/brand/ev-lab-icon.png') center/contain no-repeat;-webkit-mask:url('/assets/brand/ev-lab-icon.png') center/contain no-repeat}
+.console-nav-group{min-width:0}.nav-group-label{line-height:1.5}.console-nav a svg,.sidebar-actions svg{width:20px;height:20px;stroke-width:1.7}

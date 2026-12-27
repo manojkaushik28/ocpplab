@@ -142,3 +142,17 @@ At the collapsed public header, disclosure links follow their trigger in natural
 Tariff authoring, exact connector binding, authored arithmetic examples and retained-session calculations are explicit separate flows. Preserve original request identity across uncertain commits and reload; lock editing until the original receipt is resolved. Unknown sources retain null totals and plain reasons; a known rounded zero includes its quantity and rounding explanation.
 
 Show the Known total and component breakdown before quantity/capture summaries. Collapse source-basis, component-state and exact-JSON inspectors by default. Keep long original fingerprints inside the 390px card, visually separate secondary summary text and keep wide arithmetic tables in named keyboard-scrollable regions. Use compact 20px panel headings, 24px desktop and 16px mobile padding and the existing neutral tokens. Focused actual 390px and 200% browser checks are recorded in DEV-053 evidence; complete AT/contrast/motion/roles/states acceptance remains open.
+
+## Shared component baseline: codex-neutral@2
+
+The owner-approved standalone icon `apps/website/public/brand/ev-lab-icon-v2.png` is the product mark and favicon. It contains no lettering. The adjacent EV Lab name is a separate accessible brand label. Render the original alpha silhouette through a current-color mask for light/dark themes; do not recreate or substitute another mark.
+
+The Codex screenshot supplies visual direction, not an exact proprietary component/font specification. Use the native system sans-serif stack for interface text, fields, menus and buttons; reserve monospace for code and explicitly marked JSON editors. Retain the restrained serif brand label visible in the reference. Do not claim an exact Codex font match or bundle an unlicensed font.
+
+Shared fields have 42px minimum height, 10px corners, visible neutral boundaries and labels; checkbox/radio controls remain compact rather than inheriting full-width text-input styling. Invalid fields pair semantic borders with text errors; disabled controls retain legible labels. Use native input/select/textarea/button elements, fieldset/legend for related choices, and associated labels/error descriptions. Placeholder text never replaces a label.
+
+Dialogs use native modal dialog/showModal, an accessible heading, explicit close control, contained scrolling, 18px corners (16px on narrow screens), quiet backdrop and compact spacing. Preserve Escape, focus containment and return to the opener. Forms keep primary/secondary actions grouped and avoid closing on failed submission. Narrow dialogs remain inset and readable; larger inspection workflows may use an explicitly labelled full-screen variant. Never replace semantic controls with clickable generic divs.
+
+Workspace navigation groups actual destinations into Workspace, Explore and Manage with consistent 20px decorative line icons, regular-weight labels, rounded selected rows and a bottom account control. Every available destination, including Offline trace replay, must appear in desktop and mobile navigation. Keep mobile/desktop labels and selected states aligned. No Codex-specific Plugins/Library destinations are invented.
+
+Acceptance: inspect branded header/sidebar/favicon, representative text/JSON/checkbox fields, a modal open/close cycle, keyboard focus, light/dark themes and narrow layouts. Source/token checks are not a claim that every existing screen or assistive-technology combination is qualified.

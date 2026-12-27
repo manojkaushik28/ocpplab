@@ -6,7 +6,7 @@
   "description": "Candidate engineering evidence and unexecuted release assertions remain distinct. This generated index cannot promote canonical AC records.",
   "sources": {
     "docs/10_delivery_and_acceptance.md": "d6c57eed7f3c105f411af0b7fa2b1c4cb399ff8f872f360a995d6b38e96206e2",
-    "docs/05_non_functional_requirements.md": "02c6fb81771f19f099021b7f4a0a210240716f7564581cc1b7ef5cce415e7b3f",
+    "docs/05_non_functional_requirements.md": "87a46f21d5aa00b47e64cc2e694a772fb2a07a39d5c66f5ac79403dec3f882cd",
     "docs/planning/tasks.json": "97e777d8b4f78d0252ba1703bc39e8d8d071783c71df003f868954aee027baeb"
   },
   "scenarioBranches": [

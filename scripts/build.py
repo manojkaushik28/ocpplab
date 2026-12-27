@@ -59,6 +59,8 @@ def build_site():
     shutil.copy(ROOT/'node_modules/keycloak-js/lib/keycloak.js',assets/'vendor/keycloak.js')
     shutil.copy(ROOT/'node_modules/keycloak-js/lib/deprecations.js',assets/'vendor/deprecations.js')
     shutil.copy(ROOT/'node_modules/keycloak-js/LICENSE.txt',assets/'vendor/KEYCLOAK_LICENSE.txt')
+    (assets/'brand').mkdir(exist_ok=True)
+    shutil.copy(ROOT/'apps/website/public/brand/ev-lab-icon-v2.png',assets/'brand/ev-lab-icon.png')
     shutil.copy(ROOT/'packages/ui/tokens.css',assets/'tokens.css')
     (assets/'site.css').write_text((ROOT/'apps/website/public/site.css').read_text()+'\n'+(ROOT/'apps/console/offline_trace.css').read_text())
     (assets/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#202020"/><path d="m18 5-11 13h8l-1 9L25 13h-8z" fill="white"/></svg>')

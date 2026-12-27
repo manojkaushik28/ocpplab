@@ -15,3 +15,18 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 pre[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 /* Contain absolutely positioned screen-reader labels inside wide data regions. */
 .table-scroll{position:relative}
+
+/* codex-neutral@2 — consistent product controls, without proprietary fonts. */
+:root{--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--dialog-radius:18px;--dialog-shadow:0 16px 64px #0002}
+body{font-family:var(--font)}
+input,select,textarea,button{font-family:var(--font);font-size:14px;line-height:1.5}
+input:not([type=checkbox]):not([type=radio]),select{min-height:42px}
+textarea{font-family:var(--font);line-height:1.6}
+textarea[spellcheck="false"],textarea.mono,code,pre{font-family:var(--mono)}
+input[type=checkbox],input[type=radio]{width:16px;height:16px;min-height:0;padding:0;flex-shrink:0;vertical-align:middle}
+input[aria-invalid=true],textarea[aria-invalid=true],select[aria-invalid=true]{border-color:var(--danger)}
+input:disabled,select:disabled,textarea:disabled{cursor:not-allowed;background:var(--bg);color:var(--muted)}
+dialog{width:min(640px,calc(100% - 40px));max-height:calc(100dvh - 48px);border-radius:var(--dialog-radius);box-shadow:var(--dialog-shadow)}
+dialog::backdrop{background:#0005;backdrop-filter:none}
+.dialog-head{padding:20px 24px;gap:16px}.dialog-head h2{font-size:18px;font-weight:600;letter-spacing:-.02em}.dialog-body{padding:24px}
+@media(max-width:620px){dialog{width:calc(100% - 24px);max-width:calc(100% - 24px);height:auto;max-height:calc(100dvh - 32px);margin:auto;border:1px solid var(--border);border-radius:16px}.dialog-head,.dialog-body{padding:18px}}

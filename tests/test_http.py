@@ -23,7 +23,7 @@ class PreviewBoundaries(unittest.TestCase):
     def fetch(self,path,method='GET',headers=None):
         conn=HTTPConnection('127.0.0.1',self.server.server_port,timeout=5)
         conn.request(method,path,headers=headers or {})
-        response=conn.getresponse();body=response.read().decode();status=response.status;head=dict(response.getheaders());conn.close()
+        response=conn.getresponse();raw=response.read();status=response.status;head=dict(response.getheaders());body=raw if response.getheader('Content-Type','').startswith('image/') else raw.decode();conn.close()
         return status,body,head
     def test_clean_routes_and_refresh(self):
         for path in ['/','/demo','/demo/workspace/overview','/demo/workspace/stations/unknown','/demo/workspace/runs/sample-41']:
