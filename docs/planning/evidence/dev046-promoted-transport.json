@@ -1,0 +1,148 @@
+{
+  "revision": "dev046-promoted-transport-component@1",
+  "observedAt": "2026-12-26T09:33:20.298185+00:00",
+  "status": "Promoted separate component, finite qualification passed, runtime not activated",
+  "profile": "local-ocpp201-device-controls@1",
+  "baselineId": "ocpp201-ed4-errata-2026-11-app15",
+  "canonicalDeviceReceiptSha256": "f5741287efb9a833710740b9c6f28fea863b4599c964d97d6137f7605d78a978",
+  "promotion": [
+    {
+      "candidate": ".local/dev046-native-profile/profile.ts",
+      "candidateSha256": "a195d2b4083125687149ff227ed2a3f41bbb03e26eb3eed641681f2d8bf18e3f",
+      "promoted": "apps/api/device201/profile.ts",
+      "promotedBeforeCorrectionSha256": "53e1fdcdd0125f437ff2268b60899e6e99b119440528d629231e400956c0970b",
+      "promotedFinalSha256": "53e1fdcdd0125f437ff2268b60899e6e99b119440528d629231e400956c0970b"
+    },
+    {
+      "candidate": ".local/dev046-native-profile/transport-types.ts",
+      "candidateSha256": "585db6341e4179d9eb7b796d620465b3277b7252d2821c0ae6177fc61ca3f9bf",
+      "promoted": "apps/api/device201/transport-types.ts",
+      "promotedBeforeCorrectionSha256": "393a7308d2487f0ef4a09e5ee2f41ff09d981bbfca8300c78ab69dc1a086863c",
+      "promotedFinalSha256": "393a7308d2487f0ef4a09e5ee2f41ff09d981bbfca8300c78ab69dc1a086863c"
+    },
+    {
+      "candidate": ".local/dev046-native-profile/transport.ts",
+      "candidateSha256": "02f7294b24c8fa8d36083c2766dbb026c7e1e2426acffdcb0a946fc16ecf5269",
+      "promoted": "apps/api/device201/transport.ts",
+      "promotedBeforeCorrectionSha256": "62086364a1a8adbda6d4e58e3144e582f0887f7d5ffe54f25fb63940cc05e2d0",
+      "promotedFinalSha256": "08280112da2103e265858925da6c10aabb6493fe901da943e9f6c21d08bfe070"
+    },
+    {
+      "candidate": ".local/dev046-native-profile/owned-pair.ts",
+      "candidateSha256": "337fa502d430f215610d814d932367ebaa0c8048183a3ae75e32be9a0599227f",
+      "promoted": "apps/api/device201/owned-pair.ts",
+      "promotedBeforeCorrectionSha256": "4fd723e4d116a9d599703f958ca0ce655a1a7583d2b608b669af1f99ec2eeb0f",
+      "promotedFinalSha256": "793021ec344a80d484849093cd9533a08bbe8bb19a8897008aaa8c4d6953e3d1"
+    }
+  ],
+  "beforeControlled": {
+    "cases": 16,
+    "passed": 8,
+    "failed": 8,
+    "logSha256": "134fca7ffa46bb8086a91de96c19d26fc86eb5a6c164b58ad318639f9ef64dcb"
+  },
+  "nodeControlled": {
+    "wsCases": 18,
+    "passed": 18,
+    "pythonMethods": 3,
+    "pythonMethodsPassed": 3,
+    "logSha256": "9b0efc5a868c5ce766e796eb185a1c0037628fd7b93bb0944f5c2cd910cc83eb",
+    "guards": [
+      "active API and browser source import closure excludes four new components",
+      "existing public assets exclude API and normative code"
+    ],
+    "rootStrictTypescript": "Passed",
+    "fixtureStrictTypescript": "Passed"
+  },
+  "native": {
+    "cases": 18,
+    "passed": 18,
+    "seconds": 6.54,
+    "reportSha256": "345a41d47e1c93f3f54923ffd073923d1482fbbd1223917f3a44bf25727474a6",
+    "binarySha256": "16ab0f6f578e0170fa60fe79da46f5201380e29e47d4c2651d29dafa6119faf2",
+    "buildMetadataSha256": "adaa1efb50baa9f14adb9e2dab119e73beca4827b84ba2694ad01c7686bd95da",
+    "compiler": "Perry0.5.1665",
+    "llvm": "23.1.8-rust-1.103.0-nightly",
+    "casesExecuted": [
+      "positive",
+      "callback-error",
+      "late-callback",
+      "close-before-callback",
+      "send-throw",
+      "prewrite-denied",
+      "preexpired",
+      "queued-expiry",
+      "allocated-expiry",
+      "late-capture",
+      "capture-failure",
+      "unresolved-budget",
+      "close-drains-late",
+      "close-reports-pending",
+      "response-callback-error",
+      "response-callback-delay",
+      "application-callback-pending",
+      "invalid-source-port"
+    ],
+    "callbackFaultsActuallyExecuted": true,
+    "physicalReceiptClaim": false
+  },
+  "canonicalCoreReferenceSha256": "8fc2661cfdcb915a0001d7ad1bebc898c37880c77a726db57de76e854be5502f",
+  "canonicalCoreControlledCheckpoint": "Root core67; separate late journal callback fix",
+  "sourcePins": {
+    "apps/api/device201/reference.ts": "8fc2661cfdcb915a0001d7ad1bebc898c37880c77a726db57de76e854be5502f",
+    "apps/api/device201/owned-pair.ts": "793021ec344a80d484849093cd9533a08bbe8bb19a8897008aaa8c4d6953e3d1",
+    "apps/api/device201/station.ts": "6b5c0443f376e3fc69c16523e31fbf4e76f46b42ecc7c797ca21074b0edca0c0",
+    "apps/api/device201/model.ts": "d800a7144bd32ae8b6d2b6caae6ad3eb7286f8200fc8e038eff7c21eb47993d5",
+    "apps/api/device201/transport-types.ts": "393a7308d2487f0ef4a09e5ee2f41ff09d981bbfca8300c78ab69dc1a086863c",
+    "apps/api/device201/types.ts": "95514eb591be5fbd6add552aa9845c87943477d854829653f5f7ef59393833ca",
+    "apps/api/device201/profile.ts": "53e1fdcdd0125f437ff2268b60899e6e99b119440528d629231e400956c0970b",
+    "apps/api/device201/transactions.ts": "f131aa24d83e30d881169d91382a4142226806dc62e4a43cef22a94a3c0371f9",
+    "apps/api/device201/transport.ts": "08280112da2103e265858925da6c10aabb6493fe901da943e9f6c21d08bfe070",
+    "tests/fixtures/device201_transport/tests.ts": "7ef062c884fc41c6a51cbef5e022631b579a0964b707cd206905923fd746e478",
+    "tests/fixtures/device201_transport/cases.ts": "e08d4be18e6a800d40cf4140d616ae17fc0d42af1a86eeb177768d37452bab1b",
+    "tests/fixtures/device201_transport/native.ts": "839de9efc30b2d56098ef70b2267517c1df0fd2bf598a9fd0b31e6d3bdf83930",
+    "tests/fixtures/device201_transport/fixture.ts": "49ea494f44176de0959f986bc5dbd55c959d845058b0f658cc1ef4da30d8572f",
+    "tests/device201_transport_test.py": "b4a8b7c0b44ab1bfd0c4e5236397201eca86b63c8ec21c28679c63fb6beb6cf4",
+    "tests/device201_transport_native_test.py": "d4352acc951c3b42792f85aab6a2e9a18f33f1cbb2d4336869cb85aea2bcb5cd",
+    "apps/api/ocpp201_transport.ts": "ebe53c373a4a890152dc2376b9df9ea6044fecb8220aeecb01578aeec3581d39",
+    "apps/api/ocpp201_validation.ts": "06f752f97e5923dfd2bb4162f3718d08f0bd29b0443017f42534f68599ccd7ed",
+    ".local/ocpp201-runtime/runtime/private-validations.js": "63cc59ecea85f4e4ee478a1da4fc3e7b192576e3bd3e5ecb520cef09c85c0138",
+    ".local/ocpp201-runtime/runtime/pinned_build.js": "9ec17b65e60cfe81386b2679d36c202509750298bdcd93812e466dc1395d9071",
+    ".local/ocpp201-runtime/artifacts/build-manifest.json": "89aeba6f63eff0d4935dbad806f912f6a7986b6c167ed1653360557106659571"
+  },
+  "sourcePinsUnchangedAfterNative": true,
+  "semantics": [
+    "send invocation makes delivery uncertain even if callback fails or arrives late",
+    "successful callback and captured Written are independently required for application onWritten",
+    "no application onWritten invocation after job settlement; no outcome upgrade from late capture",
+    "unresolved callbacks remain inside eight-outstanding ceiling",
+    "factory close drains actual pending write/capture or reports uncertainty",
+    "receiver response acceptance alone never fabricates reply-written actuation source"
+  ],
+  "retainedSourceQualified": false,
+  "sourceClass": "VolatileFixture",
+  "receiver": "Actual owned loopback WS and controlled independent endpoint handler; no physical receiver or full DeviceStation workflow claim",
+  "productionActivation": false,
+  "apiRoutesAdded": false,
+  "catalogAdded": false,
+  "runtimeFlagAdded": false,
+  "volatileBridgeOrStorePromoted": false,
+  "oldFiveActionPeerOrArrayModified": false,
+  "privateValidatorRegenerated": false,
+  "normativeBodyPublished": false,
+  "pgIdentityProviderStarted": false,
+  "normalConfigOrArtifactModifiedByThisTrack": false,
+  "historicalCountsNotMerged": {
+    "prototypeNode": 47,
+    "prototypeNative": 13,
+    "oldCanonicalCoreNative": 30
+  },
+  "notRun": [
+    "durable capture/redaction/binding/FK/result gating",
+    "real current operation grants/leases/membership",
+    "complete canonical station workflow through promoted peer",
+    "device API/catalog/client/UI activation",
+    "full retry/interruption/due heartbeat scheduler matrix",
+    "physical/external targets or certification"
+  ]
+}

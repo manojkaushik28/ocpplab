@@ -1,0 +1,170 @@
+{
+  "task": "DEV052",
+  "track": "Focused developer-client authorization parity",
+  "recordedAt": "2026-12-25T23:44:55.323662+00:00",
+  "status": "Passed",
+  "scope": "Eight isolated real-account tests for six new synthetic authorization operations; this is not full release or every-operation client qualification.",
+  "baseline": {
+    "catalogRevision": "local-v1.25",
+    "operationCount": 56,
+    "migration": "043_synthetic_authorization_catalog.sql"
+  },
+  "execution": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 tests/authorization_developer_parity_test.py > .local/dev052-parallel/developer/parity.log 2>&1",
+    "exitCode": 0,
+    "testsExecuted": 8,
+    "testsPassed": 8,
+    "testsFailed": 0,
+    "unittestDurationSeconds": 11.517,
+    "nativePlatform": "Darwin arm64",
+    "python": "3.11.6",
+    "node": "22.23.2",
+    "typescriptCompiler": "5.9.3",
+    "log": ".local/dev052-parallel/developer/parity.log",
+    "logSha256": "2190372f9b5f482e74bbdb1943aaa958a44feffc36c260029e1fbf4bab7a49da",
+    "artifactPinsUnchangedAtClassCleanup": true
+  },
+  "typedQuickstart": {
+    "source": ".local/dev052-parallel/developer/authorization-quickstart.ts",
+    "sourceSha256": "61f18ac95380c94b861f9480a417d7b8798584aa62137614a6668b795d0b537c",
+    "compileStatus": "Passed",
+    "runtimeStatus": "Passed",
+    "compilerArguments": [
+      "--target",
+      "ES2022",
+      "--module",
+      "ES2022",
+      "--moduleResolution",
+      "Bundler",
+      "--strict",
+      "--skipLibCheck"
+    ],
+    "outputDirectory": ".local/dev052-parallel/developer/compiled",
+    "compileLog": ".local/dev052-parallel/developer/quickstart-compile.log",
+    "runGate": "Passed",
+    "runState": "Passed",
+    "cleanup": "Complete",
+    "workflow": [
+      "connect",
+      "authorize",
+      "test-cache-reset",
+      "authorize",
+      "local-start",
+      "local-stop"
+    ],
+    "meaning": "Original run-owned synthetic OCPP1.6J workflow and local test-cache reset; no physical charger, official conformance or OCPP ClearCache claim."
+  },
+  "coverage": [
+    {
+      "test": 1,
+      "result": "Passed",
+      "checks": [
+        "API catalog and account-free native CLI schema exactly equal at 56 operations",
+        "All six operation IDs discoverable",
+        "All four new MCP read tools listed and catalog write tools excluded",
+        "Validation results equal through Python, TypeScript, native CLI and actual MCP tools/call without persistence or dispatch"
+      ]
+    },
+    {
+      "test": 2,
+      "result": "Passed",
+      "checks": [
+        "Python catalog creation replays its original receipt through TypeScript and native CLI",
+        "TypeScript revision creation replays its original receipt through Python and native CLI",
+        "Original immutable detail equal through Python, TypeScript, native CLI and actual MCP tools/call",
+        "Stale revision parent409",
+        "Scoped list has exactly two saved revisions"
+      ]
+    },
+    {
+      "test": 3,
+      "result": "Passed",
+      "checks": [
+        "Original strictly typed TypeScript SDK quickstart compiles with RunAdmission.authorizationSelection and actually executes",
+        "Complete passing run has admitted testIdentityFixture",
+        "Actual reset journal records beforeCount1 and afterCount0",
+        "State equal through Python, TypeScript, native CLI and actual MCP tools/call",
+        "Run fixtureOperations equals dedicated state journal",
+        "Generated synthetic wire identifier absent from returned run and MCP evidence"
+      ]
+    },
+    {
+      "test": 4,
+      "result": "Passed",
+      "checks": [
+        "Developer grant retaining runs.create but losing exact authorizationcatalog.get cannot admit selected run",
+        "Denied403 leaves no run or run.created audit"
+      ]
+    },
+    {
+      "test": 5,
+      "result": "Passed",
+      "checks": [
+        "Read-only Python, TypeScript and native CLI creation attempts denied",
+        "Actual MCP catalog mutation rejected for read-only and read/write/export grants",
+        "No saved catalog side effect"
+      ]
+    },
+    {
+      "test": 6,
+      "result": "Passed",
+      "checks": [
+        "Real temporary MFA Viewer can read and validate",
+        "Viewer cannot create, revise or admit a selected run",
+        "Foreign account receives404 for catalog detail"
+      ]
+    },
+    {
+      "test": 7,
+      "result": "Passed",
+      "checks": [
+        "ProxyTest NotImplemented and unknown matchedCount agree through Python, TypeScript, native CLI and actual MCP list",
+        "Invalid project alias returns matching sanitized API/MCP validation error",
+        "No persistence side effect"
+      ]
+    },
+    {
+      "test": 8,
+      "result": "Passed",
+      "checks": [
+        "Expired run authorization observations denied410/EVIDENCE_EXPIRED through Python and TypeScript",
+        "Native CLI exits2 for expired observations",
+        "Actual read-only MCP refuses expired observations without observed state"
+      ]
+    }
+  ],
+  "artifactSha256": {
+    ".local/native/control-api": "bb5bcb251a189454d311b14e1934b3c85162733c9f840b1cddb78eff3100eb14",
+    ".local/native/lab": "c9b434be4404fca79b1a82fb6aac235b2ac07f54747077557c7666e7e21bb14b",
+    "apps/api/migrations/043_synthetic_authorization_catalog.sql": "c3f608cf771756dee21d9ccb22ba7db82d85359a8a196576223173cb43ad6b6e",
+    "packages/clients/operations.json": "3b5eb434d12147b25af65d268e27ce3e117b5c5739c136ef4a71594eb9096c6c",
+    "packages/clients/catalog-provenance.json": "f956370a5b314fa4ab969b279815ac9cd6b3e576a0e2dd6b285fd44eeed6c329",
+    "packages/clients/python/evcharginglab/__init__.py": "75a04e75d8e180ffad6ea93215fe89397abbc0cfdee269fab9a38077852cbf95",
+    "packages/clients/python/evcharginglab/operations.py": "0d636f9a0b7d8f2acb54a61b4cfa916d62135d9aa2aeaac4bf679062e7ba334d",
+    "packages/clients/typescript/src/index.ts": "a66566416a1e3583ad409145db7c5af95861aaee6cb413620bbdb16f5b8b8159",
+    "packages/clients/typescript/src/operations.ts": "135fc4041780e015cc53519bf3ab00aaf192ff61179d1d7fd80b1541296d8352",
+    "packages/clients/typescript/dist/index.js": "773dbc936981e4b048db44fcaa916b6cb76e10d25ebe1cda7835a8a56e3f2cb0",
+    "packages/clients/typescript/dist/operations.js": "ac1393d4778d5a298f6a95d49a55682d46941b9704ac1dd274780cdec6dceb22",
+    "tests/ci_schedule_test.py": "2197618bed36cc87f8077f81353240687f282a46b59476ac3c2693da86ecc634",
+    "tests/authorization_catalog_test.py": "9df6059461056acf13e95014918dd275c8ca922034087efc4307cba2d4c474fa",
+    "tests/identity_integration.py": "09ccf3482fdd6d27b77b898372b6789ca4cbc3f6c63d1ef5cfc9abcb6da47e87",
+    "scripts/workspace_lab.py": "83feb2763f9c2ffe267edfc7e25a6221a5043b1d08471191dbc80f8b0d09638e",
+    "tests/authorization_developer_parity_test.py": "39b66c74eed5e69ec751719c6b69f80fc8069b6be93124f2e7d84f40f54af00a",
+    ".local/dev052-parallel/developer/authorization-quickstart.ts": "61f18ac95380c94b861f9480a417d7b8798584aa62137614a6668b795d0b537c"
+  },
+  "fixtureIsolation": {
+    "authentication": "Real local Keycloak MFA, disposable accounts created by existing CiSchedule helper",
+    "database": "WorkspaceLab-owned temporary cluster, copied migrations001 through043, separate disposable workspaces; normal application database unused",
+    "databaseCleanup": "Existing WorkspaceLab.close and CiSchedule.cleanup completed with no unittest cleanup error; API and PostgreSQL stopped and created Keycloak accounts removed. Owned diagnostic/database files retained by the helper.",
+    "credentials": "Temporary test credentials held in memory or child-process environment; not passed as command arguments or written to this evidence. Client output checks reject their disclosure.",
+    "providers": "No owner provider key/keychain inspection, LLM call, email delivery, physical charger, remote target activation or deployment"
+  },
+  "limitations": [
+    "Does not establish runtime parity for all56 operations, exhaustive client failure modes, every public example, all OS architectures, package registry publication or production release.",
+    "Read-only MCP remains intentional; no write tools were added or activated.",
+    "Typed quickstart exercises the TypeScript SDK under Node; the native API/runner and CLI use the frozen Perry build. This is not a Perry-native SDK-runtime claim.",
+    "ProxyTest/RoamingTest authorization stores and later protocol baselines remain outside this implementation; no unavailable source was interpreted as an empty implemented catalog.",
+    "Existing public future-interface examples were reviewed as proposed documentation, not executed or relabelled as available.",
+    "OAuth, SMTP, external model-provider configuration, physical-target activation and deployment gates are unchanged."
+  ]
+}

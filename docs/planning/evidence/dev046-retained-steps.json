@@ -1,0 +1,95 @@
+{
+  "format": "original-device-step-retained-controlled@1",
+  "status": "Canonical private implementation integrated; public activation and actual retained Step execution not yet qualified",
+  "productionPatch": ".local/dev046-step-retained/portable.patch",
+  "patchSha256": "aba9073c49c2a711ad9a4e9e2c89a74e6921b7db16ad7174e5de9fa7dc5e75e3",
+  "files": 17,
+  "sourceInputs": 132,
+  "unchangedBeforeAfter": true,
+  "groups": [
+    {
+      "entry": "tests/fixtures/device201_step_outcome/tests.ts",
+      "classification": "Controlled policy and private-registry doubles",
+      "tests": 73,
+      "passed": 73,
+      "expected": 73,
+      "exitCode": 0,
+      "elapsedSeconds": 0.116,
+      "log": ".local/dev046-step-retained/final-policy.log"
+    },
+    {
+      "entry": "tests/fixtures/device201_step_retained/store-tests.ts",
+      "classification": "Controlled SQL/authority/actor and transaction adapter; actual original readers",
+      "tests": 21,
+      "passed": 21,
+      "expected": 21,
+      "exitCode": 0,
+      "elapsedSeconds": 0.64,
+      "log": ".local/dev046-step-retained/final-writer.log"
+    },
+    {
+      "entry": "tests/fixtures/device201_step_retained/reader-tests.ts",
+      "classification": "Controlled source/SQL/authority/actor; actual selected payload validation",
+      "tests": 12,
+      "passed": 12,
+      "expected": 12,
+      "exitCode": 0,
+      "elapsedSeconds": 0.234,
+      "log": ".local/dev046-step-retained/final-reader.log"
+    },
+    {
+      "entry": "tests/fixtures/device201_step_retained/attempt-runtime-tests.ts",
+      "classification": "Actual selected-schema owned Node sockets; persistence/authority/effects/checkpoint/outcome volatile",
+      "tests": 6,
+      "passed": 6,
+      "expected": 6,
+      "exitCode": 0,
+      "elapsedSeconds": 6.452,
+      "log": ".local/dev046-step-retained/final-recorder.log"
+    },
+    {
+      "entry": "tests/fixtures/device201_step_outcome/runtime_tests.ts",
+      "classification": "Actual owned Node socket regression; persistence/authority/effects/checkpoint/outcome volatile",
+      "tests": 11,
+      "passed": 11,
+      "expected": 11,
+      "exitCode": 0,
+      "elapsedSeconds": 10.237,
+      "log": ".local/dev046-step-retained/final-runtime-regression.log"
+    }
+  ],
+  "uniqueCases": 123,
+  "controlledCases": 106,
+  "actualOwnedNodeSocketVolatileCases": 17,
+  "actualNative": "Not run",
+  "actualPostgreSQL": "Not run",
+  "realCurrentIam": "Not run",
+  "factoryActivation": "Not run",
+  "normalStateMutations": false,
+  "noNewMigrations": true,
+  "sqlProposalSha256": "4199b3c11568ca390814e01605ee3b332e109b052985ca60d1a3e60ca4f8898d",
+  "sharedVolumeIntegration": "Requires canonical inactive ledger proposal; ledger is queried and insert triggers are authoritative. Actual integrated native/PG test Not run.",
+  "effectHelperQualification": "Structural source implemented; actual deferred effect native/PG/current-owner cases remain in planned batch",
+  "plan": ".local/dev046-step-retained/PG_NATIVE_PLAN.md",
+  "limits": [
+    "No retained execution claim from controlled SQL/actor/auth ports.",
+    "Actual sockets use volatile source/effect/authority/checkpoint/outcome fixture ports.",
+    "Default compiled95 catalog still denies device writes before DB.",
+    "No terminal-inventory/retention/restart or API/client/catalog activation is qualified."
+  ],
+  "rootCanonical": {
+    "policyCases": 73,
+    "controlledWriterCases": 21,
+    "controlledReaderCases": 12,
+    "actualOwnedNodeVolatileCases": 17,
+    "retainedWrapperSeconds": 7.886,
+    "policyRuntimeWrapperSeconds": 10.566,
+    "factoryConstructionAndDenialCases": 9,
+    "factoryWrapperSeconds": 0.954,
+    "productionTypeScript": "Passed",
+    "factoryComposition": "Actual original admissions plus PgStepOutcomes sharing the same owned actor/identity/database graph",
+    "actualPostgreSQL": "Not run",
+    "nativeIntegrated": "Not run"
+  },
+  "reviewReportSha256": "9736717b16c8fb729f9d3fa99f49014bad253d0c8375846675e0642e29d7ae99"
+}

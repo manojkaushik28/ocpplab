@@ -1,0 +1,1168 @@
+{
+  "task": "DEV-044",
+  "parallelContext": "Independent read-only preparation while DEV-052 develops existing 1.6 authorization",
+  "status": "Partial behavior preparation; no runtime qualification",
+  "reviewedAt": "2026-12-25T23:43:44.441034+00:00",
+  "scope": [
+    "BootNotification",
+    "Heartbeat",
+    "Authorize",
+    "StatusNotification",
+    "TransactionEvent"
+  ],
+  "gates": {
+    "baselineSelected": false,
+    "runtimeEnabled": false,
+    "ownerDecisionD02": "Pending",
+    "optionalSelectionsD03": "Unchanged; applicable selections still pending",
+    "externalTargetEnabled": false,
+    "publicationApproved": false,
+    "activationChanged": false
+  },
+  "verification": {
+    "manifest": {
+      "path": "docs/standards/ocpp201-baseline-candidate.json",
+      "bytes": 109317,
+      "sha256": "d990a144dfc340b3cea0426b9a71d416afd2aa39d0e1abe585286fbf0afd9c94"
+    },
+    "offlineVerifierResult": {
+      "candidateSha256": "d990a144dfc340b3cea0426b9a71d416afd2aa39d0e1abe585286fbf0afd9c94",
+      "archives": 3,
+      "topLevelArtifacts": 16,
+      "nestedArtifacts": 142,
+      "schemas": 128,
+      "actionPairs": 64,
+      "runtimeEnabled": false,
+      "baselineSelected": false
+    },
+    "selectedArchivesAndSchemas": [
+      {
+        "path": ".local/standards/ocpp201-candidate/appendices-v1.5.zip",
+        "sha256": "2a2f49b6138bc09d7467580639656bd738be0693e572d4c6a96313053df90780",
+        "bytes": 884989
+      },
+      {
+        "path": ".local/standards/ocpp201-candidate/edition4.zip",
+        "sha256": "b9d4f2aa7a8064662b5bf68108b73dd91dc6279bcdb6033fed1bd31563c98109",
+        "bytes": 10381513
+      },
+      {
+        "path": ".local/standards/ocpp201-candidate/errata-2026-11.zip",
+        "sha256": "f48904cecffde9cf30cecebcd0cc2fba072d16a194053f92bf5df1c7c840ede7",
+        "bytes": 748717
+      },
+      {
+        "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/BootNotificationRequest.json",
+        "sha256": "ebdfc73f9621ebe96380ce370d523e9ef7100072f017ef6a40f73bf034556b89",
+        "bytes": 3686
+      },
+      {
+        "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/BootNotificationResponse.json",
+        "sha256": "b7e29ca71b3afcc1b88e9b928eb40b3faa7d40399e05df6128faa83e42f39aad",
+        "bytes": 2604
+      },
+      {
+        "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/HeartbeatRequest.json",
+        "sha256": "c36a20fb3e26e6eea624838336fc6325ceff1ab83d1ea17d69d32724bea48ea6",
+        "bytes": 750
+      },
+      {
+        "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/HeartbeatResponse.json",
+        "sha256": "77957bfad5a7adec2bbc8071b9813cb918888c3ad12b7d1e9741ba9bf49d764d",
+        "bytes": 937
+      },
+      {
+        "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/AuthorizeRequest.json",
+        "sha256": "efb21c974640b3dd4f2ffcf2db64c49eba5312d25dd1e44c921f766d63f5fb89",
+        "bytes": 4982
+      },
+      {
+        "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/AuthorizeResponse.json",
+        "sha256": "71d49a93d797502c5a6d8c65b9fccd4a64722be8b575159fb38a2886ee4dc104",
+        "bytes": 8312
+      },
+      {
+        "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/StatusNotificationRequest.json",
+        "sha256": "a68770c6ed899ec589ed0ca2fa349ea9ffd95fd4f67dccbb666095ecea277033",
+        "bytes": 1809
+      },
+      {
+        "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/StatusNotificationResponse.json",
+        "sha256": "0ab85d9ab9ea4665fb6ce38b23cd4b52aba78f011bf341075476a793b66f0d75",
+        "bytes": 760
+      },
+      {
+        "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/TransactionEventRequest.json",
+        "sha256": "a427597761d49f5b43520abd6140e158edd8caee72e174d68214ce745b63c415",
+        "bytes": 17137
+      },
+      {
+        "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/TransactionEventResponse.json",
+        "sha256": "94f71c40e4959dc8b3f78f1544deff149c405749ebc83572c5ac2722230014b8",
+        "bytes": 8672
+      }
+    ],
+    "selectedPdfs": [
+      {
+        "sourceId": "part2",
+        "path": ".local/standards/ocpp201-candidate/extracted/edition4/OCPP-2.0.1_edition4_part2_specification.pdf",
+        "bytes": 14588209,
+        "sha256": "2bd854c01abdf20290d016e05779f952655177f09fedff2149126921dd5557e2",
+        "physicalPdfPages": 501,
+        "integrity": "Matched existing candidate inventory"
+      },
+      {
+        "sourceId": "part4",
+        "path": ".local/standards/ocpp201-candidate/extracted/edition4/OCPP-2.0.1_edition4_part4_ocpp-j-specification.pdf",
+        "bytes": 1131010,
+        "sha256": "63eff96483d453b79b299e0a40b054d106f28dfc9a6c175f1d97d82fbeba47b3",
+        "physicalPdfPages": 28,
+        "integrity": "Matched existing candidate inventory"
+      },
+      {
+        "sourceId": "errata",
+        "path": ".local/standards/ocpp201-candidate/extracted/edition4/OCPP-2.0.1_edition4_errata_2026-11.pdf",
+        "bytes": 1776518,
+        "sha256": "670c1ce9615f478c300169fae0576424b807c5feaa11307c33809ec7cec8d45a",
+        "physicalPdfPages": 48,
+        "integrity": "Matched existing candidate inventory"
+      },
+      {
+        "sourceId": "appendices",
+        "path": ".local/standards/ocpp201-candidate/extracted/edition4/OCPP-2.0.1_edition4_part2_appendices_v15.pdf",
+        "bytes": 2381445,
+        "sha256": "3a8a97133ed904047b128a9bbb906e110f899d42b9f99423c2df27e0327338b3",
+        "physicalPdfPages": 48,
+        "integrity": "Matched existing candidate inventory"
+      }
+    ],
+    "schemaMetadata": [
+      {
+        "path": "OCPP-2.0.1_part3_JSON_schemas/AuthorizeRequest.json",
+        "bytes": 4982,
+        "sha256": "efb21c974640b3dd4f2ffcf2db64c49eba5312d25dd1e44c921f766d63f5fb89",
+        "schema": "http://json-schema.org/draft-06/schema#",
+        "id": "urn:OCPP:Cp:2:2020:3:AuthorizeRequest"
+      },
+      {
+        "path": "OCPP-2.0.1_part3_JSON_schemas/AuthorizeResponse.json",
+        "bytes": 8312,
+        "sha256": "71d49a93d797502c5a6d8c65b9fccd4a64722be8b575159fb38a2886ee4dc104",
+        "schema": "http://json-schema.org/draft-06/schema#",
+        "id": "urn:OCPP:Cp:2:2020:3:AuthorizeResponse"
+      },
+      {
+        "path": "OCPP-2.0.1_part3_JSON_schemas/BootNotificationRequest.json",
+        "bytes": 3686,
+        "sha256": "ebdfc73f9621ebe96380ce370d523e9ef7100072f017ef6a40f73bf034556b89",
+        "schema": "http://json-schema.org/draft-06/schema#",
+        "id": "urn:OCPP:Cp:2:2020:3:BootNotificationRequest"
+      },
+      {
+        "path": "OCPP-2.0.1_part3_JSON_schemas/BootNotificationResponse.json",
+        "bytes": 2604,
+        "sha256": "b7e29ca71b3afcc1b88e9b928eb40b3faa7d40399e05df6128faa83e42f39aad",
+        "schema": "http://json-schema.org/draft-06/schema#",
+        "id": "urn:OCPP:Cp:2:2020:3:BootNotificationResponse"
+      },
+      {
+        "path": "OCPP-2.0.1_part3_JSON_schemas/HeartbeatRequest.json",
+        "bytes": 750,
+        "sha256": "c36a20fb3e26e6eea624838336fc6325ceff1ab83d1ea17d69d32724bea48ea6",
+        "schema": "http://json-schema.org/draft-06/schema#",
+        "id": "urn:OCPP:Cp:2:2020:3:HeartbeatRequest"
+      },
+      {
+        "path": "OCPP-2.0.1_part3_JSON_schemas/HeartbeatResponse.json",
+        "bytes": 937,
+        "sha256": "77957bfad5a7adec2bbc8071b9813cb918888c3ad12b7d1e9741ba9bf49d764d",
+        "schema": "http://json-schema.org/draft-06/schema#",
+        "id": "urn:OCPP:Cp:2:2020:3:HeartbeatResponse"
+      },
+      {
+        "path": "OCPP-2.0.1_part3_JSON_schemas/StatusNotificationRequest.json",
+        "bytes": 1809,
+        "sha256": "a68770c6ed899ec589ed0ca2fa349ea9ffd95fd4f67dccbb666095ecea277033",
+        "schema": "http://json-schema.org/draft-06/schema#",
+        "id": "urn:OCPP:Cp:2:2020:3:StatusNotificationRequest"
+      },
+      {
+        "path": "OCPP-2.0.1_part3_JSON_schemas/StatusNotificationResponse.json",
+        "bytes": 760,
+        "sha256": "0ab85d9ab9ea4665fb6ce38b23cd4b52aba78f011bf341075476a793b66f0d75",
+        "schema": "http://json-schema.org/draft-06/schema#",
+        "id": "urn:OCPP:Cp:2:2020:3:StatusNotificationResponse"
+      },
+      {
+        "path": "OCPP-2.0.1_part3_JSON_schemas/TransactionEventRequest.json",
+        "bytes": 17137,
+        "sha256": "a427597761d49f5b43520abd6140e158edd8caee72e174d68214ce745b63c415",
+        "schema": "http://json-schema.org/draft-06/schema#",
+        "id": "urn:OCPP:Cp:2:2020:3:TransactionEventRequest"
+      },
+      {
+        "path": "OCPP-2.0.1_part3_JSON_schemas/TransactionEventResponse.json",
+        "bytes": 8672,
+        "sha256": "94f71c40e4959dc8b3f78f1544deff149c405749ebc83572c5ac2722230014b8",
+        "schema": "http://json-schema.org/draft-06/schema#",
+        "id": "urn:OCPP:Cp:2:2020:3:TransactionEventResponse"
+      }
+    ],
+    "networkFetch": false,
+    "officialArtifactsModified": false
+  },
+  "pageConvention": {
+    "physicalPdfPage": "1-based",
+    "part2PrintedOffset": 10,
+    "part4PrintedOffset": 2,
+    "errataPrintedOffset": 3
+  },
+  "reviewMethod": {
+    "textReviewedPhysicalPdfPages": {
+      "part2": [
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        89,
+        90,
+        91,
+        130,
+        131,
+        132,
+        133,
+        139,
+        140,
+        141,
+        143,
+        144,
+        145,
+        147,
+        148,
+        159,
+        160,
+        175,
+        178,
+        179,
+        205,
+        206,
+        207,
+        371,
+        372,
+        384,
+        399,
+        400,
+        401
+      ],
+      "part4": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        25,
+        26
+      ],
+      "errata": [
+        18,
+        20,
+        21,
+        22,
+        27,
+        38,
+        39,
+        40,
+        41,
+        44
+      ]
+    },
+    "visuallyReviewedPhysicalPdfPages": {
+      "part2": [
+        59,
+        90,
+        132,
+        206,
+        207
+      ],
+      "part4": [
+        11
+      ],
+      "errata": [
+        27
+      ]
+    },
+    "privateReviewRoot": ".local/dev052-parallel/standards/",
+    "fullDocumentsReviewed": false
+  },
+  "actionMappings": [
+    {
+      "action": "BootNotification",
+      "references": [
+        {
+          "sourceId": "part2",
+          "clause": "B01.FR.01-.10",
+          "printedPages": [
+            45,
+            46,
+            47
+          ],
+          "physicalPdfPages": [
+            55,
+            56,
+            57
+          ]
+        },
+        {
+          "sourceId": "part2",
+          "clause": "B02.FR.01-.09",
+          "printedPages": [
+            48,
+            49
+          ],
+          "physicalPdfPages": [
+            58,
+            59
+          ]
+        },
+        {
+          "sourceId": "part2",
+          "clause": "B03 scenario/first requirement only",
+          "printedPages": [
+            50
+          ],
+          "physicalPdfPages": [
+            60
+          ]
+        },
+        {
+          "sourceId": "part2",
+          "clause": "Messages 1.2",
+          "printedPages": [
+            361,
+            362
+          ],
+          "physicalPdfPages": [
+            371,
+            372
+          ]
+        },
+        {
+          "sourceId": "part4",
+          "clause": "5.4",
+          "printedPages": [
+            17
+          ],
+          "physicalPdfPages": [
+            19
+          ]
+        }
+      ],
+      "semanticGaps": [
+        "Nested station identity and boot reason differ from 1.6",
+        "Distinct Accepted/Pending/Rejected eligibility and retry intervals",
+        "Pending exceptions are conditional, not a global registered boolean",
+        "Reconnect does not automatically mean reboot",
+        "Pre-acceptance transaction and triggered device-model branches remain unselected"
+      ],
+      "fixtureIds": [
+        "PREP201-B01",
+        "PREP201-B02",
+        "PREP201-B03",
+        "PREP201-B04"
+      ]
+    },
+    {
+      "action": "Heartbeat",
+      "references": [
+        {
+          "sourceId": "part2",
+          "clause": "G02.FR.01-.06",
+          "printedPages": [
+            197
+          ],
+          "physicalPdfPages": [
+            207
+          ]
+        },
+        {
+          "sourceId": "part2",
+          "clause": "Messages 1.29",
+          "printedPages": [
+            374
+          ],
+          "physicalPdfPages": [
+            384
+          ]
+        },
+        {
+          "sourceId": "part4",
+          "clause": "5.3",
+          "printedPages": [
+            15,
+            16
+          ],
+          "physicalPdfPages": [
+            17,
+            18
+          ]
+        }
+      ],
+      "semanticGaps": [
+        "Accepted boot interval and timing observations",
+        "Application response is distinct from transport ping/pong",
+        "Current time, logical simulation clock and deadlines remain separate",
+        "Any station traffic informs connectivity, not connector availability"
+      ],
+      "fixtureIds": [
+        "PREP201-H01",
+        "PREP201-H02"
+      ]
+    },
+    {
+      "action": "Authorize",
+      "references": [
+        {
+          "sourceId": "part2",
+          "clause": "C01.FR.01-.07 and .18-.25",
+          "printedPages": [
+            79,
+            80,
+            81
+          ],
+          "physicalPdfPages": [
+            89,
+            90,
+            91
+          ]
+        },
+        {
+          "sourceId": "part2",
+          "clause": "Messages 1.1",
+          "printedPages": [
+            361
+          ],
+          "physicalPdfPages": [
+            371
+          ]
+        },
+        {
+          "sourceId": "errata",
+          "clause": "2.21 optional-policy boundary only",
+          "printedPages": [
+            18,
+            19
+          ],
+          "physicalPdfPages": [
+            21,
+            22
+          ]
+        }
+      ],
+      "semanticGaps": [
+        "Token identity includes value and type",
+        "EVSE-restricted Accepted results need context",
+        "Group identity and expanded rejection statuses differ from idTagInfo",
+        "Same original token ending authorization is distinct from authorizing another token",
+        "Cache, local-list, language-display and certificate behavior not selected"
+      ],
+      "fixtureIds": [
+        "PREP201-A01",
+        "PREP201-A02",
+        "PREP201-A03"
+      ]
+    },
+    {
+      "action": "StatusNotification",
+      "references": [
+        {
+          "sourceId": "part2",
+          "clause": "G01.FR.01-.09",
+          "printedPages": [
+            195,
+            196
+          ],
+          "physicalPdfPages": [
+            205,
+            206
+          ]
+        },
+        {
+          "sourceId": "part2",
+          "clause": "Messages 1.59",
+          "printedPages": [
+            389
+          ],
+          "physicalPdfPages": [
+            399
+          ]
+        },
+        {
+          "sourceId": "errata",
+          "clause": "6.2.14-.16 boundary review",
+          "printedPages": [
+            36,
+            37,
+            38
+          ],
+          "physicalPdfPages": [
+            39,
+            40,
+            41
+          ]
+        },
+        {
+          "sourceId": "errata",
+          "clause": "6.2.22 heading only",
+          "printedPages": [
+            41
+          ],
+          "physicalPdfPages": [
+            44
+          ]
+        }
+      ],
+      "semanticGaps": [
+        "Explicit EVSE and connector address and timestamp",
+        "Occupied connector status is distinct from transaction charging state",
+        "Sibling connectors require independent observations",
+        "NotifyEvent alternative and ChangeAvailability behavior are not implemented by reference"
+      ],
+      "fixtureIds": [
+        "PREP201-S01",
+        "PREP201-S02"
+      ]
+    },
+    {
+      "action": "TransactionEvent",
+      "references": [
+        {
+          "sourceId": "part2",
+          "clause": "E introduction 1.1-1.5",
+          "printedPages": [
+            120,
+            121,
+            122,
+            123
+          ],
+          "physicalPdfPages": [
+            130,
+            131,
+            132,
+            133
+          ]
+        },
+        {
+          "sourceId": "part2",
+          "clause": "E01.FR.01-.20",
+          "printedPages": [
+            129,
+            130,
+            131
+          ],
+          "physicalPdfPages": [
+            139,
+            140,
+            141
+          ]
+        },
+        {
+          "sourceId": "part2",
+          "clause": "E02.FR.01-.21",
+          "printedPages": [
+            133,
+            134,
+            135
+          ],
+          "physicalPdfPages": [
+            143,
+            144,
+            145
+          ]
+        },
+        {
+          "sourceId": "part2",
+          "clause": "E03 requirements",
+          "printedPages": [
+            137,
+            138
+          ],
+          "physicalPdfPages": [
+            147,
+            148
+          ]
+        },
+        {
+          "sourceId": "part2",
+          "clause": "E06.FR.01-.16",
+          "printedPages": [
+            149,
+            150
+          ],
+          "physicalPdfPages": [
+            159,
+            160
+          ]
+        },
+        {
+          "sourceId": "part2",
+          "clause": "E11.FR.02-.08",
+          "printedPages": [
+            165
+          ],
+          "physicalPdfPages": [
+            175
+          ]
+        },
+        {
+          "sourceId": "part2",
+          "clause": "E13.FR.01-.04",
+          "printedPages": [
+            168,
+            169
+          ],
+          "physicalPdfPages": [
+            178,
+            179
+          ]
+        },
+        {
+          "sourceId": "part2",
+          "clause": "Messages 1.60",
+          "printedPages": [
+            390,
+            391
+          ],
+          "physicalPdfPages": [
+            400,
+            401
+          ]
+        },
+        {
+          "sourceId": "errata",
+          "clause": "2.14",
+          "printedPages": [
+            15
+          ],
+          "physicalPdfPages": [
+            18
+          ]
+        },
+        {
+          "sourceId": "errata",
+          "clause": "6.2.13",
+          "printedPages": [
+            35,
+            36
+          ],
+          "physicalPdfPages": [
+            38,
+            39
+          ]
+        }
+      ],
+      "semanticGaps": [
+        "Station-generated string transaction IDs survive restart",
+        "Per-EVSE transaction occupancy and explicit start/stop policy",
+        "Started/Updated/Ended events with event time, trigger reason and completeness",
+        "Delivery reordering and retries cannot create new physical events",
+        "Optional schema fields can become behaviorally required",
+        "Numeric meter values and unit/multiplier require separate review"
+      ],
+      "fixtureIds": [
+        "PREP201-T01",
+        "PREP201-T02",
+        "PREP201-T03",
+        "PREP201-T04",
+        "PREP201-T05"
+      ]
+    }
+  ],
+  "crossCuttingFindings": [
+    {
+      "id": "CALL_SERIALIZATION",
+      "reference": {
+        "sourceId": "part4",
+        "clause": "4.1.1",
+        "printedPages": [
+          9
+        ],
+        "physicalPdfPages": [
+          11
+        ]
+      },
+      "finding": "One outstanding same-direction CALL until response/timeout; opposite-direction calls may cross. Approved eight-outstanding safety ceiling unchanged; not a 2.0.1 scheduling policy."
+    },
+    {
+      "id": "CSMS_COMPRESSION",
+      "reference": {
+        "sourceId": "part4",
+        "clause": "3.3",
+        "printedPages": [
+          8
+        ],
+        "physicalPdfPages": [
+          10
+        ]
+      },
+      "finding": "CSMS compression support required by guide; uncompressed loopback alone does not establish complete CSMS implementation. No compression activation or limit change performed."
+    },
+    {
+      "id": "RPC_AND_NEGOTIATION",
+      "references": [
+        {
+          "sourceId": "part4",
+          "clause": "3.1-3.2",
+          "printedPages": [
+            6,
+            7
+          ],
+          "physicalPdfPages": [
+            8,
+            9
+          ]
+        },
+        {
+          "sourceId": "part4",
+          "clause": "4.1.2-4.3",
+          "printedPages": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "physicalPdfPages": [
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      ],
+      "finding": "Independent subprotocol, message identity, payload, response and error policy needed; do not rename 1.6 fields and claim support."
+    },
+    {
+      "id": "CLOCK_AND_RECONNECT",
+      "references": [
+        {
+          "sourceId": "part4",
+          "clause": "5.3-5.4",
+          "printedPages": [
+            15,
+            16,
+            17
+          ],
+          "physicalPdfPages": [
+            17,
+            18,
+            19
+          ]
+        }
+      ],
+      "finding": "Application heartbeat, ping/pong, event time, step deadline, message timeout and randomized reconnect delay are distinct observations."
+    }
+  ],
+  "errataDispositions": [
+    {
+      "section": "2.14",
+      "printedPages": [
+        15
+      ],
+      "physicalPdfPages": [
+        18
+      ],
+      "disposition": "Remove 2.1-only stopped-reason cross-reference; no new 2.1 use cases selected"
+    },
+    {
+      "section": "2.20",
+      "printedPages": [
+        17,
+        18
+      ],
+      "physicalPdfPages": [
+        20,
+        21
+      ],
+      "disposition": "Unit/multiplier description reviewed; full appendices and meter semantics pending"
+    },
+    {
+      "section": "4.1-4.3",
+      "printedPages": [
+        24
+      ],
+      "physicalPdfPages": [
+        27
+      ],
+      "disposition": "Unknown-type whole-message ignore; MessageTypeNotSupported deprecated; extension fallback removed",
+      "visualReview": "Strikeout of payload in replacement paragraph is visible in PDF but lost by plain-text extraction; no unresolved editorial mismatch asserted"
+    },
+    {
+      "section": "6.2.13",
+      "printedPages": [
+        35,
+        36
+      ],
+      "physicalPdfPages": [
+        38,
+        39
+      ],
+      "disposition": "Retry certification stimuli clarification informs original fixture design; scripts not copied/executed"
+    },
+    {
+      "section": "6.2.14-6.2.16",
+      "printedPages": [
+        36,
+        37,
+        38
+      ],
+      "physicalPdfPages": [
+        39,
+        40,
+        41
+      ],
+      "disposition": "Connector conditional-notification boundaries reviewed; ChangeAvailability remains excluded"
+    },
+    {
+      "section": "6.2.22",
+      "printedPages": [
+        41
+      ],
+      "physicalPdfPages": [
+        44
+      ],
+      "disposition": "Heading-only review: Booted permits Unavailable; complete reusable state not reviewed"
+    }
+  ],
+  "sourceInspection": {
+    "status": "Read only; changing root worktree, not a qualified build",
+    "files": [
+      {
+        "path": "apps/api/ocpp16.ts",
+        "bytes": 18142,
+        "sha256": "b418a172bc7fd16ccd46a86c39e9e435544db3c2535ab0d563795ecb0b6aafce"
+      },
+      {
+        "path": "apps/api/reference_csms.ts",
+        "bytes": 11950,
+        "sha256": "540d60c4046f4a761cc2477a36765e7f5eb0a85bbacd1db29ac1b91c68f97e2e"
+      }
+    ],
+    "limitations": "Hashes identify bytes seen for descriptive gap inspection only; parent may subsequently change these files"
+  },
+  "proposedOriginalFixtures": [
+    {
+      "id": "PREP201-B01",
+      "actions": [
+        "BootNotification",
+        "StatusNotification",
+        "Heartbeat"
+      ],
+      "description": "Accepted registration then initial connector reports and configured heartbeat interval",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures"
+      ]
+    },
+    {
+      "id": "PREP201-B02",
+      "actions": [
+        "BootNotification"
+      ],
+      "description": "Pending then Accepted; no early retry, no close merely due to Pending; prohibited ordinary station calls observed",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures"
+      ]
+    },
+    {
+      "id": "PREP201-B03",
+      "actions": [
+        "BootNotification"
+      ],
+      "description": "Rejected and zero-interval retry policy without a request flood; boot timeout remains incomplete",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures",
+        "Explicit bounded local retry policy"
+      ]
+    },
+    {
+      "id": "PREP201-B04",
+      "actions": [
+        "BootNotification"
+      ],
+      "description": "Reconnect with unchanged boot information does not fabricate reboot; reboot is a separate scenario",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures"
+      ]
+    },
+    {
+      "id": "PREP201-H01",
+      "actions": [
+        "Heartbeat"
+      ],
+      "description": "Current-time response and interval/activity timing recorded without changing host clock",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures"
+      ]
+    },
+    {
+      "id": "PREP201-H02",
+      "actions": [
+        "Heartbeat"
+      ],
+      "description": "Dropped heartbeat response and ping/pong do not yield a false application-response observation",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures"
+      ]
+    },
+    {
+      "id": "PREP201-A01",
+      "actions": [
+        "Authorize"
+      ],
+      "description": "Accepted and rejected typed tokens; identical values of different types remain distinct",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures",
+        "Applicable D03 authorization policy selections"
+      ]
+    },
+    {
+      "id": "PREP201-A02",
+      "actions": [
+        "Authorize"
+      ],
+      "description": "EVSE-restricted acceptance is evaluated at the addressed EVSE; invalid token type rejected by schema",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures",
+        "Applicable D03 authorization policy selections"
+      ]
+    },
+    {
+      "id": "PREP201-A03",
+      "actions": [
+        "Authorize",
+        "TransactionEvent"
+      ],
+      "description": "Original token ending authorization does not become a new-token authorization; rejected token does not falsely authorize energy",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures",
+        "Explicit transaction start/stop configuration"
+      ]
+    },
+    {
+      "id": "PREP201-S01",
+      "actions": [
+        "StatusNotification"
+      ],
+      "description": "Cable state affects addressed connector; siblings and transaction charging state remain independent",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures"
+      ]
+    },
+    {
+      "id": "PREP201-S02",
+      "actions": [
+        "StatusNotification"
+      ],
+      "description": "Missing/invalid timestamp, EVSE or connector rejected; Booted observation need not always be Available",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures"
+      ]
+    },
+    {
+      "id": "PREP201-T01",
+      "actions": [
+        "TransactionEvent"
+      ],
+      "description": "Started/Updated/Ended lifecycle with station identity, event time, sequence and event-completeness evidence",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures",
+        "Explicit transaction start/stop configuration"
+      ]
+    },
+    {
+      "id": "PREP201-T02",
+      "actions": [
+        "Authorize",
+        "StatusNotification",
+        "TransactionEvent"
+      ],
+      "description": "Original cable-first and token-first traces with conditional token, EVSE and charging-state fields",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures",
+        "Explicit transaction start/stop configuration"
+      ]
+    },
+    {
+      "id": "PREP201-T03",
+      "actions": [
+        "TransactionEvent"
+      ],
+      "description": "Missing sequence, reordered delivery and duplicate retry distinguished without double-counting physical event",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures"
+      ]
+    },
+    {
+      "id": "PREP201-T04",
+      "actions": [
+        "TransactionEvent"
+      ],
+      "description": "Reboot cannot reuse station transaction ID; offline/interrupted evidence cannot yield clean complete transaction",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures",
+        "Complete E04/E05/E07-E12/reboot conditional review"
+      ]
+    },
+    {
+      "id": "PREP201-T05",
+      "actions": [
+        "TransactionEvent"
+      ],
+      "description": "Timeout and CALLERROR retry success/exhaustion preserve event identity and separate timeout from backoff",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures",
+        "Selected MessageTimeout and transaction-retry policy"
+      ]
+    },
+    {
+      "id": "PREP201-P01",
+      "actions": [
+        "BootNotification",
+        "Heartbeat",
+        "Authorize",
+        "StatusNotification",
+        "TransactionEvent"
+      ],
+      "description": "1.6 payload/schema cannot qualify on 2.0.1 path; mismatched negotiated subprotocol rejected",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures"
+      ]
+    },
+    {
+      "id": "PREP201-P02",
+      "actions": [],
+      "description": "Same-direction CALL serialization and opposite-direction crossing per connection",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures"
+      ]
+    },
+    {
+      "id": "PREP201-P03",
+      "actions": [],
+      "description": "Unknown message type ignored as whole under reviewed errata; malformed envelope/unknown action follow distinct RPC policy",
+      "status": "Not run",
+      "kind": "Original proposed product fixture",
+      "dependencies": [
+        "D02 exact-baseline selection pending",
+        "Native draft-06 validator qualification",
+        "Separate 2.0.1 adapter and original fixtures"
+      ]
+    }
+  ],
+  "execution": {
+    "offlineIntegrityVerification": "Passed",
+    "selectedHashChecks": "Passed",
+    "proposedFixtureCount": 19,
+    "fixturesRun": 0,
+    "nativeValidator": "Not run",
+    "nativeRuntime": "Not run",
+    "browser": "Not run; separate track owns UI",
+    "certification": "Not run",
+    "externalInteroperability": "Not run"
+  },
+  "limitations": [
+    "Partial source-linked preparation, not a completed baseline/action behavior review or support claim",
+    "Full Part5/Part6 and appendices semantics not reviewed",
+    "E04/E05/E07-E12 and reboot/reset conditional behavior need complete trace before applicable fixtures",
+    "Relevant optional token/cache/local-list, language display and group behavior need applicable D03 scope",
+    "Device-model commands, remote commands, profiles, reservations, certificate/ISO15118, signed messages/meters and hardware remain excluded",
+    "No official schema/PDF bodies or test scripts redistributed; no legal/publication approval inferred",
+    "No shared registers, code, generated files, API process, credentials, database or runtime activation changed"
+  ],
+  "preparationDocument": {
+    "path": "docs/74_ocpp201_behavior_review_preparation.md",
+    "bytes": 15517,
+    "sha256": "b0d63d50091d9e44416cbc95c8c5b71c2fc88e4fd2b702dce2c1e0da5741d047"
+  }
+}

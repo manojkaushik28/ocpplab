@@ -1,0 +1,21 @@
+{
+  "task": "DEV-015",
+  "scope": "Read-only review of an actual native owned run and traces in a disposable local preview.",
+  "observed": [
+    "Run shows twenty captured frames with Payload valid labels.",
+    "Expanded BootNotification shows its actual epoch, capture attempt, validation revision, baseline, exact schema ID and SHA256; intent/delivery distinction is visible.",
+    "Keyboard Tab/Shift+Tab returns focus to the disclosure with a 3px green outline.",
+    "390x844 layout has viewport/root width 390 and wrapped provenance text.",
+    "Trace rows show per-connection capture order, payload validation labels and related request links.",
+    "Related request navigation reaches the expected run URL and frame anchor; final post-navigation loading completion was not reviewed.",
+    "Temporary viewport reset and review tab closed."
+  ],
+  "notRun": [
+    "Full light/dark contrast audit, actual 200-percent zoom and reduced-motion audit.",
+    "CALLERROR/invalid/legacy display states were exercised through native DTO/export tests but not independently reviewed in this browser fixture."
+  ],
+  "limitations": [
+    "No live application data or provider configuration changed.",
+    "This is a focused consuming-screen review, not whole-release accessibility acceptance."
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "format": "dev046-original-new-work-barrier@1",
+  "title": "Original actor stop seal across asynchronous new-work boundaries",
+  "description": "One monotonic actor-created seal prevents new command/Step/identity/wire/effect work after stop; already allocated capture, source, drain and terminal observations retain their original checks.",
+  "status": "CanonicalInactiveControlled37AndScopedActualOriginalWorker14Passed",
+  "normalActivated": false,
+  "canonicalProductFiles": {
+    "apps/api/device201/runtime-new-work.ts": "6180a71a8c4eb8a6971e330c22d980831df8e6dd4ec58d413583917a245a0dbb",
+    "apps/api/device201/reference.ts": "0bd04ccfe7d014c8b940145b5178428436cb05396e0db8dfb142a0e504dc6cf2",
+    "apps/api/device201/owned-pair.ts": "898718a9c03c4dd82fc9937a4fa333ab17e07f74e77003c4d5cfafb763ce0279",
+    "apps/api/device201/station.ts": "37bcebb22128ed56d579bed202e2613fd768032b05083a777ceb5ab8de95c513",
+    "apps/api/device201/model.ts": "2be7237886f6ce5c499ef7110aa81c9419f1e48b3e7010a3e55aeb445b987d82",
+    "apps/api/device201/transport-types.ts": "36ba449939d17e02791b0fe5d7b6a4bfbb8aa6a34c6c8e2228428ce0ed70a606",
+    "apps/api/device201/runtime.ts": "26536661cc7facff75a83010690a55c1f57e994bdbc55c6f4bf3f3994cad0211",
+    "apps/api/device201/transactions.ts": "9d5b2574abf50a2d51375f4230ad5ffc2bb86c273b5194718ed727e81c93c7e8",
+    "apps/api/device201/transport.ts": "0fcb0f0adab772822469af3bd6c6ed534699158163dc49bed26056eb0b341769",
+    "apps/api/device201/results/assessed-factory.ts": "97a7a2e88ad770dd04f2f6460e3a3ded2e708adf1bc3ab3a03729114f4426abf",
+    "apps/api/device201/worker/ownership.ts": "98a731ff216f87197b2399fc4a52dd087303422c31f6e7e8abc4890d8988f190"
+  },
+  "review": ".local/dev046-original-registry-portable-tests-v2/receipt.json",
+  "reviewSha256": "54fb5b2cab29ae8c0eb4e00dfbf0782babb4959769112f0f9797962a2d22d657",
+  "currentIsolatedControlledCases": 222,
+  "canonicalFocusedCases": 37,
+  "canonicalFocusedPythonMethods": 4,
+  "canonicalFocusedSeconds": 6.784,
+  "canonicalAffectedRegression": {
+    "coreCases": 67,
+    "workerLifetimeCases": 45,
+    "workerPathPolicyCases": 28,
+    "stepPolicyCases": 73,
+    "stepRuntimeSocketCases": 11,
+    "retainedStepStoreCases": 21,
+    "retainedStepReaderCases": 16,
+    "retainedStepVolatileRuntimeCases": 6
+  },
+  "productionTypeScript": "Passed",
+  "currentActualRetainedPG": {
+    "report": ".local/dev046-barrier-owned-qualification-v3/round-1aae1cb36a91/report.json",
+    "reportSha256": "84337fbe1c68f2f00e51937ce724ae643b02e3777b94f3c0abe8a65059cf0366",
+    "passed": true,
+    "checkpoints": 14,
+    "genuineOriginalActors": 11,
+    "seconds": 57.929,
+    "reviewSha256": "df4183fb27ecbc3d7e09af4f879d0e6db28ac7ddd01ff9b9291fecab63887026",
+    "inputsUnchanged": 2143,
+    "protected164Unchanged": true,
+    "ownedResourcesRemoved": true,
+    "ownedGroupGone": true,
+    "stderrBytes": 0,
+    "originalFixedWindow": {
+      "observedWallMsAfterClose": 29960,
+      "oldLeasePassed": true,
+      "fixedDates": true,
+      "metadataExpired": true,
+      "noRenewal": true
+    },
+    "classification": "Actual current original issuing store/atomic handles/private factory/supervisor/seal/actor/admission/member-account/source/selected validator/Node/PostgreSQL/actual ws; controlled opaque registry/catalog/fixture birth and exact original COMMIT acknowledgement forwarding. Passive actual ws observation and one appended test-only readonly3-scalar export; every original ownership body recovered unchanged.",
+    "scope": "Default/no-adoption, stop-before-launch, five genuine committed late-ack boundaries preserving original capture, Ready and synchronized Pending stop, real fixed cleanup window, creator/seed loss,5100ms post-stop inactivity and independent physical/persisted/capacity facts. No Command/Step dispatch, result sealing, native/IAM/controller/activation.",
+    "evaluationCopiedOldHash": "f77f1779953b7408e3bbadb39dddaab220b6e3c373ed29d8dc637dad498f4f2e",
+    "evaluationExcluded": true,
+    "declaredCurrentEvaluationDelta": "e8f3af39b9ffab9fa3d9c729fd7cc62b151a0239984539ab7b138938804e7e16"
+  },
+  "native": "NotRun",
+  "controller": "NotImplemented",
+  "limitations": [
+    "Focused37 uses controlled in-memory peers/SQL/authority, including asynchronous controlled ws; no actual network/IAM/PG.",
+    "Affected existing11+6 socket cases are volatile Node functional regression, not current original-owner retained barrier or timing qualification.",
+    "Historical cleanupPG14 predates this seal; new combined original factory/supervisor/post-stop socket/PG qualification remains required.",
+    "Original-cap dispatch/controller, creator-loss finalizer, retirement, restart and idle-Finish proof remain open."
+  ],
+  "preservedFailures": {
+    "priorGuardAppend": "V1 allowed two forbidden post-await appends; V2 checks corrected.",
+    "asyncConnection": "V1 emitted unhandled rejected connected promise; V2 observes it without changing the original rejection.",
+    "historicalArtifactUncertainty": ".local/dev046-original-registry-barrier-v2/aggregate-helper-failure.json"
+  },
+  "priorActualFirstRound": {
+    "status": "FirstRoundFailedFixturePromiseAssertion",
+    "report": ".local/dev046-barrier-owned-qualification/round-762306de3b46/report.json",
+    "reportSha256": "d7b856f1d5bf774f9444145eee345218f24e900dc3952e6203498be4a9281ae4",
+    "runtimeReviewSha256": "4c8ddac9268302b34d7281b0cba1f6457ddbee134b1b5ae76ea6414646220e41",
+    "inputsUnchanged": 813,
+    "productModules": 166,
+    "protected164Unchanged": true,
+    "ownedResourcesRemoved": true,
+    "ownedGroupGone": true,
+    "seconds": 5.432,
+    "passedCheckpoints": 1,
+    "plannedCheckpoints": 14,
+    "actorsReached": 1,
+    "plannedActors": 11,
+    "stage": "StopBeforeLaunch",
+    "code": "ERR_ASSERTION",
+    "stderrBytes": 1180,
+    "actualStopOutcome": "Fulfilled",
+    "actualPassiveNetworkObjects": 0,
+    "cause": "Fixture uses synchronous assert.throws for issue(), whose contract returns Promise.reject. The rejected promise was left unhandled; new successor will await assert.rejects with the same exact denial code and noDB/noActor assertions. Production issue semantics unchanged.",
+    "thirtySecondWallWindow": "NotRun",
+    "laterCases": "NotRun",
+    "resultSealing": "Excluded; copied evaluator f77f is explicitly historical and uncalled.",
+    "rootPreImportGate": "All813 review inputs plus runtime/driver/qualifier hashes verified before importing driver validators."
+  },
+  "pendingCausalDiagnostic": {
+    "report": ".local/dev046-barrier-pending-diagnostic/round-8cf96f19ab56/report.json",
+    "reportSha256": "2ff6bb21a1b8d4fba53f22c126983588ed3eeb2359192df53cbb42cf4e208fcb",
+    "classification": "DiagnosticOnlyNotFeatureAcceptance",
+    "collectedActors": 2,
+    "seconds": 8.857,
+    "capturedReplyBeforeRegistration": {
+      "originalStop": "Fulfilled",
+      "legacyAssertion": "Failed",
+      "stateBeforeStop": "Connecting/Unknown",
+      "cleanup": "Complete",
+      "startupWorkAtClose": 0,
+      "workRejected": 0
+    },
+    "actualPendingRegistration": {
+      "originalStop": "Rejected/TERMINAL_WORK_REJECTED",
+      "legacyAssertion": "Passed",
+      "stateBeforeStop": "Connecting/Pending/epoch1 with original startup unsettled",
+      "cleanup": "Uncertain/OWNED_CLOSE_UNCONFIRMED",
+      "startupWorkAtClose": 1,
+      "workRejected": 1
+    },
+    "both": "Original source hashes/drain and actual2peer closure independently checked; online release observed from own SQL; neither branch proves Ready, action success or Passed."
+  },
+  "priorV2Partial": {
+    "report": ".local/dev046-barrier-owned-qualification-v2/round-7f93e2f0dfac/report.json",
+    "reportSha256": "7347a570d99d4b6cf11437a45154690e0e34cdf3db6aa461ab00e12370b4d1c6",
+    "passedCheckpoints": 8,
+    "plannedCheckpoints": 14,
+    "reason": "Pending purpose only observed four captures, not actual Pending registration. Original expected rejection did not match legitimate pre-registration close fulfillment. V3 synchronized actual public Pending state; no any-error allowance."
+  }
+}

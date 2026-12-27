@@ -1,0 +1,315 @@
+{
+  "task": "DEV-047",
+  "qualifiedAt": "2026-12-25T19:51:38.687892+00:00",
+  "host": {
+    "os": "Darwin",
+    "architecture": "arm64"
+  },
+  "sources": {
+    "scripts/qualify_fleet_inventory.py": "647ce4d54d7cb29f61f93f8818cda8ca8f4d4f52db4bb0fad337008d1a061f35",
+    "packages/contracts/fleet_inventory.ts": "3b023260eb926851ed75e1bb3b7721fd7daf4ac6c7b654b2736ee0ce435a8bda",
+    "apps/api/fleet_inventory.ts": "69b2ea6e9782bf8d948851e9fa090cb434c25eee528d3c0fd64d59553858e506",
+    "apps/api/store.ts": "4add5e46551c722a8fe183b5645104024f3e6df5db0cbca6a53c9ead44073809",
+    "apps/api/main.ts": "abf356d75601e5b07a851f51a380971b449370c08bb049766fc2b0f2980f1e4c",
+    "packages/contracts/catalog.ts": "6faa31827ca012bd21b1dea2e2f94eb184a1d102fa99af0da69a7a5408c4bf1a",
+    "packages/contracts/operation_schemas.ts": "dc8da67098d4240b9087045c40b0025f81479e27b23cda9972813954730ffaa4",
+    "packages/contracts/client_dispositions.json": "d4ef26fcb6dc18b3e72203f8f07905e8c1e5e5ef91e011c36c223f808d712d7d",
+    "apps/console/fleet_inventory.ts": "96c754cf572bae6d5c7d42a1b9dab42658906b7b6c96c59f4c17f5f47e867121",
+    "apps/console/client.ts": "ac12f3daa0611552fdd6482808f8208a67a3cc43470de31a7bf6f592d533c7bb",
+    "apps/website/public/site.css": "5a51e9638339e972ddfc65687f6eb6882263cd7cb85f08098e8c43a9054b101c",
+    "scripts/build.py": "2bdb12c743c8bc12a2d0cc18c1a132140091a4fcbceb87cf7005aa5ad408e3a4",
+    "scripts/developer_reference.py": "2441a4d4eb7702a000c2034ebc367e1a4613e1efda3a8c3583ec03d2f00a94e7",
+    "scripts/generate_clients.py": "9cb85973d11b606abc51eb3f25f2daf5f632166d9531bfa3714e338552afdf0a",
+    "packages/clients/catalog-provenance.json": "44b70e505624d0c5795be4d967a61fcf395a3b0a928a379e193cf4c9da287c58",
+    "tests/fleet_inventory_test.py": "8674c81ae8db9c250b9fd6ce4f9d1a939eb59fc551bc5551acfeba692be05ad0",
+    "tests/fleet_authority_test.py": "ceee766e98a0f4f156f470d289333ee6d8a598c75503b2843cd7c813b202c7d9",
+    "tests/result_consistency_test.py": "a772eb8df6c88d2854ea3d39852d3b5496be1e1a7f26b45b2fd92b4062dadbe2",
+    "tests/control_contracts_test.py": "d76ff3bd29efac9555a68aba87e3136bae3b0ac21bafb2352e0cea814db140a6",
+    "tests/website_examples_test.py": "4790ef07f8e8500215e6c23935a85ab07186c69c4986fbf6cd256a75c30a3d4d"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "8ff05ee9e39218e42fc810c0dfd2ad7d49e256e5faae8bdcc23db6499e533a27"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "ea0a4366784ec6d88ef0ab672f27be4ea2f531f932448b357d2fdcbafb24cf87"
+    }
+  },
+  "siteManifestSha256": "74f2c774d90ecaa22968d9a0d3dcb3906650bbdb10b5daa81b9bb6b6a92e02f6",
+  "catalogRevision": "local-v1.20",
+  "databaseMigration": "040_original_case_reviews.sql (unchanged)",
+  "inventoryRevision": "local-fleet-inventory@1",
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "node_modules/.bin/tsc",
+        "--noEmit"
+      ],
+      "tests": null,
+      "log": ".local/dev047/qualification-types.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "unit",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 79,
+      "log": ".local/dev047/qualification-unit.log",
+      "logSha256": "0cef182a5a10cd832e191fe967d46eb28b9d33454c3adf3f87d4d780ca30dc71",
+      "exitCode": 0
+    },
+    {
+      "name": "inventory",
+      "command": [
+        "python3",
+        "tests/fleet_inventory_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev047/qualification-inventory.log",
+      "logSha256": "b410ce0e2f21b110e49d0ac30ca95a5a2f645e1d9f130cc2afbfedd98dd41b7b",
+      "exitCode": 0
+    },
+    {
+      "name": "read-authority",
+      "command": [
+        "python3",
+        "tests/fleet_authority_test.py"
+      ],
+      "tests": 4,
+      "log": ".local/dev047/qualification-read-authority.log",
+      "logSha256": "308f498aae77bb56a2a5aadf512a8069c087c5fe98ea3e9f2eb768dab86da295",
+      "exitCode": 0
+    },
+    {
+      "name": "native-api",
+      "command": [
+        "python3",
+        "tests/native_api_test.py"
+      ],
+      "tests": 30,
+      "log": ".local/dev047/qualification-native-api.log",
+      "logSha256": "28db993ccaa383a1c5d1ac4d7323dbbb6ce2f9acab2c43c9396c0be45e147cca",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog",
+      "command": [
+        "python3",
+        "tests/catalog_discovery_test.py"
+      ],
+      "tests": 3,
+      "log": ".local/dev047/qualification-catalog.log",
+      "logSha256": "2006fab8f207899ff71c5ebf967744f3da023cbca3404bf7dda23529567c516d",
+      "exitCode": 0
+    },
+    {
+      "name": "control",
+      "command": [
+        "python3",
+        "tests/control_contracts_test.py"
+      ],
+      "tests": 5,
+      "log": ".local/dev047/qualification-control.log",
+      "logSha256": "0260029dac128148cfca7e9f13bedb8ed754f93506c721e1557c1e9ddfea7242",
+      "exitCode": 0
+    },
+    {
+      "name": "cli",
+      "command": [
+        "python3",
+        "tests/cli_contract_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev047/qualification-cli.log",
+      "logSha256": "87559f422454cc827dea188716b4753f42b83681432a44cfca8311cb387081b0",
+      "exitCode": 0
+    },
+    {
+      "name": "identity",
+      "command": [
+        "python3",
+        "tests/identity_lifecycle_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev047/qualification-identity.log",
+      "logSha256": "772d91de8cdd6882ed5dddf228c9bcf4fb850b25b83231ef010df25784a40603",
+      "exitCode": 0
+    },
+    {
+      "name": "cases",
+      "command": [
+        "python3",
+        "tests/case_catalog_test.py"
+      ],
+      "tests": 10,
+      "log": ".local/dev047/qualification-cases.log",
+      "logSha256": "73e1db0a6fbb363178282aecd20b562dcd17b094a967e9f68508b85b3d990794",
+      "exitCode": 0
+    },
+    {
+      "name": "reviews",
+      "command": [
+        "python3",
+        "tests/case_review_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev047/qualification-reviews.log",
+      "logSha256": "507b063f5d89c3f7e5720385c7959aed6c0ed80555850156aca814a13d5442e9",
+      "exitCode": 0
+    },
+    {
+      "name": "results",
+      "command": [
+        "python3",
+        "tests/result_consistency_test.py"
+      ],
+      "tests": 20,
+      "log": ".local/dev047/qualification-results.log",
+      "logSha256": "3f7f04e2428c879026b6bd3eb21fba71df9798927ffdc62825f55ebac2589af7",
+      "exitCode": 0
+    },
+    {
+      "name": "published-examples",
+      "command": [
+        "python3",
+        "tests/website_examples_test.py"
+      ],
+      "tests": 1,
+      "log": ".local/dev047/qualification-published-examples.log",
+      "logSha256": "d2983864af8ae9d60ba8a78ffc91e51f7c68acb74ec3ee3efb3db739e5e20989",
+      "exitCode": 0
+    },
+    {
+      "name": "publication-artifacts",
+      "command": [
+        "python3",
+        "tests/ocpp201_candidate_test.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev047/qualification-publication-artifacts.log",
+      "logSha256": "cae59eccce973266c90ac08c6eefe4fb2984c6d93dcc894325e6237c40a7ed6d",
+      "exitCode": 0
+    },
+    {
+      "name": "client-generation",
+      "command": [
+        "python3",
+        "scripts/generate_clients.py",
+        "--check"
+      ],
+      "tests": null,
+      "log": ".local/dev047/qualification-client-generation.log",
+      "logSha256": "6ab471fcefe8eafa527efd4b3d16ac24ce2bed8ea0ab95b6553407b0923a2f08",
+      "exitCode": 0
+    },
+    {
+      "name": "publication",
+      "command": [
+        "python3",
+        "scripts/check.py",
+        "--http"
+      ],
+      "tests": null,
+      "log": ".local/dev047/qualification-publication.log",
+      "logSha256": "b33d0660b1b1c6575023b678f47004916fec9a3e8de403cd21df6334f83685cc",
+      "exitCode": 0
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "exec",
+        "--ignore-scripts",
+        "--yes",
+        "--package=npm@10.8.2",
+        "--",
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "log": ".local/dev047/qualification-docs.log",
+      "logSha256": "f611e893d980e14f5c80d5d0e0689c3ec2e87102c2d2b3ff0d9224f2bea84ef0",
+      "exitCode": 0
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev047/qualification-viewer.log",
+      "logSha256": "faaa25821cf608e850fae478f3d07a5d312f2aff1c7c3d022c839893509ae0ff",
+      "exitCode": 0
+    }
+  ],
+  "totalTests": 225,
+  "coverage": [
+    "Actual scoped native current records provide literal identity search, model/target/site/tag/connection filters, stable created/identity ordering and bounded keyset pages. Count and rows share one materialized SQL observation.",
+    "Opaque cursors bind query/page size/order/principal/authority/environment; changed context and process restart cannot reuse them. Unknown/duplicate/out-of-bound inputs fail before data reads.",
+    "All-source requests retain real virtual rows while unavailable physical/proxy sources remain explicit, with unknown counts. Unknown faults never become observed zero; saved topology is distinct from physical observation.",
+    "Actual native execution updates boot/heartbeat/closed connection observations. A missing owned source produces explicit 503 and preserves real rows after restoration.",
+    "Real-account read-only service grants, Python and TypeScript generic calls/pages and native CLI agree. Foreign/revoked/narrowed access is denied; human logout and service operation removal during observed source lock waits return no inventory rows.",
+    "Affected current API/catalog/result/review/developer/client/publication/source boundaries pass; focused rendered paging/detail-return/stale recovery/history/delayed-response/mobile/theme/focus observations are recorded separately."
+  ],
+  "limitations": [
+    "Only the actual simulated source is implemented. Physical/proxy enrollment, mixed successful live adapters and their own failures remain dependent on later target/routing tasks.",
+    "The one-hour cursor policy is inspected in source; actual one-hour aging and full 1000-cursor pressure are not exercised. Each page is current, not a cross-page historical snapshot.",
+    "No fault telemetry or physical topology/interoperability is inferred. Legacy model topology can remain unavailable.",
+    "Complete SCN-26/AC-26, every-client/role/state, assistive technology, complete contrast, actual browser zoom/motion, clean package and release/performance acceptance remain open.",
+    "No external target/provider/model activation, hosted deployment, registry publication or owner credential access occurred."
+  ]
+}

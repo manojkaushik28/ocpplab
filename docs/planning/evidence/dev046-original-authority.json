@@ -1,0 +1,42 @@
+{
+  "format": "dev046-original-authority@1",
+  "status": "Tracked inactive authority/capture component; current established permission integration pending",
+  "controlledGroups": {
+    "originalAuthorityPolicy": 38,
+    "finalAtomicTail": 14,
+    "actual95DefaultDenial": 4,
+    "canonicalPythonDriverMethods": 3,
+    "canonicalDriverSeconds": 0.618,
+    "strictRootTypeScript": "Passed"
+  },
+  "scope": "Controlled source/authority/tail doubles; actual established adapter and SQL reader are tracked but current account/dispatch/capture authorization is not established by these checks.",
+  "implementationPatchSha256": "671091136a763cd1e3499bd1ef876bb91b818536bad7f686ed101405d922b6de",
+  "testsPatchSha256": "9a9ab3eb7faa36bbfae50f2e341f22bf69b7375b3db98b43365e7578d9a82881",
+  "sourceSha256": {
+    "apps/api/device201/authority/authority.ts": "e221fa546b3cdfe8de822943ed44404fe59df53bcf4bfea7cf2af5b4b3132b86",
+    "apps/api/device201/authority/capture.ts": "cdda185bf413c09cf939e68442198b1f1f7d41458c22613b6f69cda7f9692610",
+    "apps/api/device201/authority/established_ports.ts": "dcc0bb9cfe437c5a828930cce69637d7975e6861c4a3023957dec445c054a48b",
+    "apps/api/device201/authority/policy.ts": "cbec0fe37f5e0d3fe5b0000f70537be7a4d00cb44966481abad2a5c3dd9725a3",
+    "apps/api/device201/authority/ports.ts": "486e636d46b5ee14ed79734cd1f43b21c36e580b800e74ee1147c98cc8907df1",
+    "apps/api/device201/authority/postgres.ts": "edd71bc804dac5e9aa6422fa28f43d9389730a1d1694f195318f96e42df0a4a1",
+    "apps/api/device201/authority/resources.ts": "42997d07d2151e3d21365f00f24132bf6201db57cf1c145fcdd2a9b7971d997c",
+    "apps/api/device201/authority/schema.proposal.sql": "1597d91005a11d0ae38c0b30e9737e9c73856a565b6059be4fa535d305725589",
+    "apps/api/device201/authority/transaction.ts": "83fbf9afef3090bdddd148788d2399d7f61d9d71ee05766fb582614b3955bfdc"
+  },
+  "observed": [
+    "Original server-issued Session/Command/Step identity and normalized request are immutable and independently anchored",
+    "Same transaction locks current user policy/membership and exact credential generation/operation",
+    "Original creator and command/step/caller checked after awaits; final registry/clock check immediately before COMMIT",
+    "Mandatory Session hook inside fresh creation, replay revalidates retained originals without backfill",
+    "Original alias/one-use step claims bounded32; command origin remains distinct from current wire epoch",
+    "Current95 compiled catalog still denies all future dispatch operations"
+  ],
+  "legacyQualificationHelpers": "Mandatory explicit QUALIFICATION_AUTHORITY_UNAVAILABLE; older native source15/admission16 remain historical pinned graphs",
+  "normalApplicationChanged": false,
+  "normalMigrationApplied": false,
+  "notRun": [
+    "Positive current same-process OIDC/exact product grant atomic capture",
+    "Actual production worker/owned effect/drain integration",
+    "Whole feature/catalog/API/client/console activation"
+  ]
+}

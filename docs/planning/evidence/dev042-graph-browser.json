@@ -1,0 +1,30 @@
+{
+  "task": "DEV-042",
+  "reviewedAt": "2026-12-25T18:27:52.228426+00:00",
+  "sources": {
+    "apps/console/suite_builder.ts": "7cdb759daf090bd755abe861a84f02c07b454a87a2c769498b46de938482f9d5",
+    "apps/console/workflow_draft.ts": "36bbf633048c8b22bb1edf429ac6bcd0cb3bc61672b4e953ee451cf92237db12",
+    "apps/console/runs.ts": "c16b5f0e5fd01db865e509b9c1bc65144288f01f941a93c1a1ce69cdb2e19cbd",
+    "apps/website/public/site.css": "ff3d37260b013b682bc892a0875bdc19123e31caefc28f13e6b5bfe74866ab2b",
+    "packages/contracts/workflow.ts": "99a29e00d83b04c81c74421b88efe941039feca0c0d026ec1c4c1ad0ce4bd7a2"
+  },
+  "observations": [
+    "Actual native graph revision loaded under a disposable real Keycloak/MFA account in an owned PostgreSQL cluster. Login/enrollment were prepared by backend fixtures.",
+    "Keyboard activation refuses removing an action used by a following assertion or moving that assertion before its source.",
+    "Named account/environment tab draft saved, reload offered explicit restore, and restore preserved JSON and original immutable parent. Invalid JSON reported line 2/column 11, retained disabled visual nodes, saved invalid raw text and recovered after repair.",
+    "Actual browser validation confirmed no persistence/dispatch. Publishing the restored graph created revision 2; reusing historical revision 1 displayed REVISION_CONFLICT/latest ID and retained the edited draft with focused feedback.",
+    "Original authorization-rejection template replaced only the draft, reset parent, showed its negative expectation/reference, duplicated as a new unpublished family and validated successfully.",
+    "1280px desktop and 320px dark graph layouts inspected; narrow document width equals 320px and controls reflow without horizontal page overflow.",
+    "One-second owned source delay: an edit made during revision loading survived the response and displayed an explicit retained-draft notice.",
+    "Invalid reference-rule text displayed an explicit not-saved warning; repair and retry restored autosave. Empty required numeric value serialized null and remained empty/invalid after reload/restore."
+  ],
+  "limitations": [
+    "A retry action hid its focused control during review; final source now moves focus to the status on explicit retry/discard. This final focus adjustment is source/type/regression checked, not re-exercised in browser.",
+    "Storage permission/quota denial, simultaneous browser tabs, full every-role/state, AT/contrast/actual zoom/motion, cross-device/server drafts and complete SCN/AC/release acceptance remain open.",
+    "Screenshots emitted inline at desktop/mobile; no saved screenshot artifact.",
+    "Initial fixture entry attempted a second enrolled-user OTP login with a first-enrollment-only test helper and failed. Replaced fixture entry uses real token refresh; application login policy unchanged. Initial error tab remained unmarked for automatic cleanup."
+  ],
+  "cleanup": [
+    "Tabs 30 and 31 closed; viewport reset. Owned fixture coordinators stopped with exact command/PID guards; class cleanups stop their API/cluster and delete only their temporary identity users."
+  ]
+}

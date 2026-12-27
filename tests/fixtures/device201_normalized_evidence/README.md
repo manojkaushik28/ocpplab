@@ -1,0 +1,11 @@
+# Private normalized evidence tests
+
+`python3 tests/device201_normalized_evidence_test.py` runs28 private-view and56 service boundary controlled cases. The actual pre-change semantic implementation is preserved as a fixture with imports adapted to canonical modules, providing default result/query/validator/tail equivalence. Selected validator artifacts are actual; source/SQL/current authority fixtures are controlled or deny-only. The builder checks exact baseline/candidate/private aliases and refuses real auth or actor/socket imports before running Node.
+
+Coverage includes Info/Blocking diagnostics, original selected historical frames, expired/corrupt/missing sources, missing authored case, uncertain cleanup, closed nonsecret command/Step projection, malformed/accessor/private payload rejection,300000-node refusal and immutable safe copies. Supported negative/accepted variable responses are covered through the already-proven command normalizer. The command/Step projection unit positives are not full retained authored-case qualification. The private value explicitly labels captured/retained/normalized subsets and omitted histories.
+
+No PostgreSQL, actor, current IAM, native, HTTP endpoint, browser or activation is qualified here. The private opaque brand is type provenance only, never an access or current-source grant. Default evaluate behavior stays unchanged; new private output retains all original guards and cannot replace the caller's current operation/access/expiry/export/final checks. An unavailable private projection changes no valid assessment and returns no truncated private arrays.
+
+Private artifact aliases resolve first, including normal PROJECT=TOOLS invocation. Permanent code imports only canonical-relative modules. Optional explicit project/tool paths support isolated local copies; no ignored candidate source fallback or generator substitution exists.
+
+The service56 group uses actual canonical service/current gate code with a controlled original-reader substitute and SQL/opaque registry rows. It proves typed401/403/404 propagation, current-human closure403, audit INSERT→ROLLBACK/no committed audit, unchanged source503/expiry and publicJSON exclusion. Actual new loader/private subset PG coupling is a separate gate.

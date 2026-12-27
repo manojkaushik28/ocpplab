@@ -1,0 +1,92 @@
+{
+  "ok": false,
+  "stage": "ActualControl:WriteSettings",
+  "code": "RETAINED_CONTROL_DELIVERY_UNCONFIRMED",
+  "uncertain": false,
+  "databaseScopes": 109,
+  "cleanupFailures": [],
+  "lastControl": {
+    "transport": "TimedOut",
+    "response": "Unavailable",
+    "action": "SetVariables",
+    "reason": "TIMEOUT"
+  },
+  "metrics": {
+    "execution.assertCurrent": {
+      "calls": 13,
+      "totalMs": 1217.4424170000034,
+      "maxMs": 265.9973749999999
+    },
+    "identity.assertBound": {
+      "calls": 13,
+      "totalMs": 488.1585829999999,
+      "maxMs": 67.80933299999924
+    },
+    "commands.reserve": {
+      "calls": 1,
+      "totalMs": 41.71545900000001,
+      "maxMs": 41.71545900000001
+    },
+    "commands.assertOriginal": {
+      "calls": 5,
+      "totalMs": 149.11804400000028,
+      "maxMs": 60.33620900000005
+    },
+    "authority.assert": {
+      "calls": 3,
+      "totalMs": 65.44554100000005,
+      "maxMs": 22.630083000000013
+    },
+    "source.append": {
+      "calls": 4,
+      "totalMs": 648.0447930000005,
+      "maxMs": 313.37508400000024
+    },
+    "source.requireEntry": {
+      "calls": 1,
+      "totalMs": 106.72320799999989,
+      "maxMs": 106.72320799999989
+    },
+    "source.registerAllocatedWire": {
+      "calls": 1,
+      "totalMs": 257.91404200000034,
+      "maxMs": 257.91404200000034
+    },
+    "source.bindAllocatedControl": {
+      "calls": 1,
+      "totalMs": 145.432542,
+      "maxMs": 145.432542
+    },
+    "source.observe": {
+      "calls": 2,
+      "totalMs": 613.1281250000002,
+      "maxMs": 411.5335
+    },
+    "source.requireWrittenControl": {
+      "calls": 1,
+      "totalMs": 347.6865829999997,
+      "maxMs": 347.6865829999997
+    },
+    "source.requireReceivedControl": {
+      "calls": 1,
+      "totalMs": 158.70187500000065,
+      "maxMs": 158.70187500000065
+    },
+    "effects.reserve": {
+      "calls": 1,
+      "totalMs": 284.16720799999985,
+      "maxMs": 284.16720799999985
+    },
+    "effects.observeState": {
+      "calls": 1,
+      "totalMs": 283.17825000000084,
+      "maxMs": 283.17825000000084
+    }
+  },
+  "format": "local-device201-combined-control-performance@1",
+  "status": "FailedPositiveSetVariables3sQualification",
+  "rootWrapperSeconds": 10.837,
+  "scope": "Actual combined canonical PostgreSQL/owned-socket retained pipeline; controlled original SQL admission and identity registry; unchanged3s RPC deadline",
+  "sourceLogSha256": "0bf97730d8a4927e72ce386ce7c9cbcf9d23b47028d24cd9601cf39620a2d1c8",
+  "next": "Remove only proven redundant standalone Session guard work within each exact origin/current pass; preserve independent creator/origin/source/clock/final tails. Then rerun full controls."
+}

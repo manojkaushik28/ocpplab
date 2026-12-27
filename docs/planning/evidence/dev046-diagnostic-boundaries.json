@@ -1,0 +1,91 @@
+{
+  "format": "dev046-diagnostic-boundaries@1",
+  "title": "Classify original negative device observations without positive capture claims",
+  "description": "Inactive canonical private diagnostic/result classification and precise runtime negative-observation classification, with separate controlled, volatile Node socket and retained PostgreSQL qualification.",
+  "normalActivated": false,
+  "canonicalPromoted": true,
+  "reader": {
+    "namespace": ".local/dev046-diagnostic-classification-v2",
+    "status": "CanonicalInactiveControlled45AndActualRetainedPostgres9Passed",
+    "controlledCases": 45,
+    "strictTypeScript": "Passed",
+    "reportSha256": "93314de1e76283427b1196e070e454dadd5c342ce02d81ca79787e77334fbbf2",
+    "patchSha256": "fcd1e6dcb4fcb5ee37bba9ed5e0f1f72d2114e5edd05e9969e4c47563421db51",
+    "semantics": "Original static Info/Ignored adds no blocker; Blocking/Rejected adds unresolved diagnostic. Exact private payload/metadata/context/fence/source/bytes/hash/roster checked; no capture/effect repair.",
+    "history": "Initial matcher/TS preparation failures, sealed38 candidate and exact45 correction remain separate.",
+    "actualPostgres": "CombinedRetained9Passed",
+    "native": "NotRun",
+    "canonicalPermanentTest": {
+      "command": "python3 tests/device201_diagnostic_results_test.py",
+      "cases": 45,
+      "passed": true,
+      "seconds": 0.591,
+      "classification": "ControlledOriginalRowsAndSemanticClassification_NoPG_NoActor_NoIAM"
+    }
+  },
+  "runtimeStage": {
+    "namespace": ".local/dev046-runtime-negative-stage",
+    "status": "CanonicalInactiveOwnedNodeWS8AndCombinedRetainedPostgres9Passed",
+    "authoredCases": 8,
+    "reviewSha256": "6776bdd7a7edaeee4bf6ee0c659ececf83e3035e2357732843ed874d09156585",
+    "description": "Maps precisely eligible negative observations to closed Rejected diagnostic classification while preserving original Received/Written transport observations and correlated RPC error frame handling.",
+    "ownedSocketExecution": {
+      "passed": true,
+      "cases": 8,
+      "seconds": 2.256,
+      "report": ".local/dev046-runtime-negative-stage/round-v2-1/report.json",
+      "reportSha256": "6218cb608f7dc1fbad36ec1f856465b6be4e75548281ecc918444a262f5c920b",
+      "classification": "ActualOwnedNodeWSInstalledRuntimeCallbackVolatilePorts",
+      "protected164Unchanged": true,
+      "reviewed240InputsUnchanged": true,
+      "processGroupGone": true,
+      "stderrBytes": 0,
+      "native": false,
+      "PG": false,
+      "realIAM": false
+    },
+    "driverReview": "Separate V2 review25137dc3/conservative helper/protected164 and explicit receipt inputs passed. Original unexecuted V1 remains preserved.",
+    "actualPostgres": "CombinedRetained9Passed",
+    "native": "NotRun",
+    "canonicalPermanentTest": {
+      "command": "EVLAB_DEVICE_DIAGNOSTIC_OWNED_WS=root-slot-approved python3 tests/device201_runtime_negative_test.py",
+      "cases": 8,
+      "passed": true,
+      "seconds": 2.326,
+      "classification": "ActualOwnedNodeWSInstalledRuntimeCallback_VolatileCurrentAndSourcePorts",
+      "native": false,
+      "PG": false,
+      "realIAM": false
+    }
+  },
+  "limitations": [
+    "Private product components are canonical but inactive; no public journal/projection/API/capability/worker/route/migration activation.",
+    "Retained PG9 uses actual original actor/writer/selected validator/member-account SQL/cut/ledger/result reader with controlled opaque registry/catalog/plan and declared original-claim/cleanup adapters. It does not qualify the new seven-file worker supervisor.",
+    "Native Perry, real OIDC, whole device protocol acceptance and current combined fresh install remain Not run."
+  ],
+  "canonicalProductFiles": {
+    "apps/api/device201/results/diagnostic-original.ts": "55357d9aa4387026c94b93e7e8da037566eb3df044c988a1eed5c89b614de8b2",
+    "apps/api/device201/results/evidence.ts": "f77f1779953b7408e3bbadb39dddaab220b6e3c373ed29d8dc637dad498f4f2e",
+    "apps/api/device201/runtime-negative-diagnostic.ts": "3b45e06b4ae9c743b7d870163ed7ee8fead55b74677aa9adbe80b00529a7770f",
+    "apps/api/device201/runtime.ts": "6513efbd6db7f3e192c23fd6f0f280d8c29da89b4e329c0d5da1a46f71087fc0"
+  },
+  "combinedRetainedPostgres": {
+    "report": ".local/dev046-diagnostic-combined-pg-v2/round-06d19540578b/report.json",
+    "reportSha256": "b9de6c8350b8ee09c6d301397217e6b9b498cc66bb29d1733ad306e0fd6e1b35",
+    "passed": true,
+    "cases": 9,
+    "assessmentBirths": 8,
+    "seconds": 27.02,
+    "scope": "Actual retained Node/PostgreSQL/owned peers/selected validator/natural private diagnostic writer/member-account SQL/ledger/cut/semantic/current reader/parser and actual private-purge SHARE-lock races. Controlled opaque registry/catalog/plan/owned cleanup adapter/original30s claim and test-only ws forwarding/source-loss/member/grant mutations. No current-authority policy double, positive-proof fabrication, native/realOIDC/API activation.",
+    "protected164Unchanged": true,
+    "reviewed799InputsUnchanged": true,
+    "ownedResourcesRemoved": true,
+    "processGroupGone": true,
+    "stderrBytes": 0,
+    "native": false,
+    "realOIDC": false,
+    "fullWorkerOwnership": false,
+    "publicAPI": false
+  },
+  "productionTypeScript": "PassedAfterCanonicalPromotion"
+}

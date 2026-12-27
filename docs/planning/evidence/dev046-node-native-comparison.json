@@ -1,0 +1,174 @@
+{
+  "format": "local-device201-native-node-same-application-comparison@1",
+  "status": "NodeFiniteFlowPassedNativeFirstSetTimingStillBlocked",
+  "application": {
+    "byteIdenticalApplicationModules": 131,
+    "inventorySha256": "8291cbc62c7329c10714e621cf8fd87e2d9eb5a0aa8e5d2f38ce0e33ab6bb841",
+    "copiedNativeInventorySha256": "aa78ba407ae16e61623d6f3c87ecf32d35e47155db1ca932a055843c3df6218d",
+    "nodeBuildNoApplicationPluginsOrGlobalClientWrappers": true,
+    "preparedCandidatePatchSha256": "aefc47b91a8d9153c655433507d2d09740e82708c4ca7233b5042ce964439d8a",
+    "actualEstablishedMembershipAccountPolicySQL": true,
+    "controlled": [
+      "SyntheticOriginalAdmissionSQL",
+      "OpaqueHumanRegistryOnly",
+      "ProspectiveCatalog"
+    ],
+    "sameSelectedValidationSchemaAndSeedHelperBytes": true,
+    "qualifiedSourceNotCurrentLaterCanonical": true
+  },
+  "native": {
+    "report": ".local/dev046-authority-native/round2/report.json",
+    "reportSha256": "f0807cfbb1ba5d0598d4c34fc67466d03e983f564c7483902dc5f43a2b539711",
+    "binarySha256": "f6ec9a1d1d63b54efd234048b0d6ef57aa9f1709ca1210eb60a5c26efedc36c7",
+    "cases": 3,
+    "passed": 2,
+    "firstSet": {
+      "transport": "TimedOut",
+      "response": "Unavailable"
+    },
+    "laterControls": "Not run",
+    "ownerDenials": "Both beforewire and Completecleanup/release passed",
+    "rpcMs": 3000
+  },
+  "node": {
+    "report": ".local/dev046-authority-native/node-comparison/round4/report.json",
+    "reportSha256": "d3d9cab06ba275d1059f853b21e5bc55c947becd922d338e1547dba10ddb83f6",
+    "bundleSha256": "864355687bd620dab9c6e444cdf294a278a5505cca98014e2d91d73dbbf40491",
+    "engine": "v22.23.2",
+    "seconds": 28.834,
+    "cases": 3,
+    "passed": 3,
+    "controlSeconds": 20.536,
+    "controls": [
+      {
+        "kind": "WriteSettings",
+        "response": "PerItem",
+        "disposition": "Applied",
+        "independentGet": false
+      },
+      {
+        "kind": "ReadSettings",
+        "response": "PerItem",
+        "disposition": null,
+        "independentGet": true
+      },
+      {
+        "kind": "Availability",
+        "response": "Accepted",
+        "disposition": "Applied",
+        "independentGet": false
+      },
+      {
+        "kind": "Reset",
+        "response": "Accepted",
+        "disposition": "Applied",
+        "independentGet": false
+      }
+    ],
+    "epoch2Counts": [
+      {
+        "action": "BootNotification",
+        "n": 4
+      },
+      {
+        "action": "StatusNotification",
+        "n": 8
+      }
+    ],
+    "exactRoleDirectionStageTypeGroups": 8,
+    "completeBootPerTuple": 1,
+    "completeStatusPerTuple": 2,
+    "modelAndAvailabilityPreserved": true,
+    "frames": 40,
+    "wires": 10,
+    "sameBirthFingerprintSchemaProof": "Alloriginal40source frames passed same-xid/hash/Supported/valid checks",
+    "runtimeRevision": 6,
+    "cleanup": "Complete",
+    "onlineReleased": true,
+    "closed": [
+      {
+        "epoch": 1,
+        "reason": "Reboot",
+        "complete": true
+      },
+      {
+        "epoch": 2,
+        "reason": "Terminal",
+        "complete": true
+      }
+    ],
+    "negativeCases": [
+      {
+        "case": "OwnerViewerDenied",
+        "seconds": 2.039,
+        "denial": "ORIGINAL_MEMBERSHIP_REVOKED",
+        "creatorCurrent": true,
+        "frames": 8,
+        "wires": 2,
+        "cleanup": "Complete"
+      },
+      {
+        "case": "OwnerRegistryDenied",
+        "seconds": 2.056,
+        "denial": "ORIGINAL_HUMAN_AUTHORITY_REVOKED",
+        "creatorCurrent": true,
+        "frames": 8,
+        "wires": 2,
+        "cleanup": "Complete"
+      }
+    ],
+    "rpcMs": 3000,
+    "actualClock": true
+  },
+  "interpretation": "Finite evidence distinguishes native runtime-stack firstSet timeout from successful Node flow with identical application source/SQL/current checks. Does not isolate native JS/pg-binding/FFI costs or prove a timeout fix; no Node product substitution.",
+  "declaredQualifierOnlyTransforms": {
+    "path": ".local/dev046-authority-native/node-comparison/final-transform.json",
+    "sha256": "365034f89d2f1f4d0fd32d5c6c7b30e7fbf23dd99dc243eb01cbd7de9c676102",
+    "PerItem": "Exact1 Accepted Set item and existing exact Accepted Get true; other replies Accepted",
+    "epoch2": "Exactly4Boot+8Status and complete role/direction/stage/type tuple checks; Root reviewed intentional2Status source calls",
+    "unchanged": [
+      "AllApplicationModules",
+      "MainOwnedInputGuards",
+      "TimerClock",
+      "EveryCurrentSourceOwnerAndFinalCheck",
+      "Original40Frames10WiresAndCommonClose"
+    ]
+  },
+  "preservedHistories": [
+    {
+      "path": ".local/dev046-authority-native/node-comparison/round1/report.json",
+      "scope": "Exactentry:2owner negatives pass; inherited blanketAccepted qualifier rejected actualsuccessful SetPerItem reply"
+    },
+    {
+      "path": ".local/dev046-authority-native/node-comparison/round2/report.json",
+      "scope": "All4reply/effects succeed; inheritedStatus4 assertion fails"
+    },
+    {
+      "path": ".local/dev046-authority-native/node-comparison/round3/report.json",
+      "scope": "Safe diagnostic provesBoot4/Status8, allSupported/valid; originalwrongStatus4 stillfails"
+    },
+    {
+      "path": ".local/dev046-authority-native/round1/report.json",
+      "scope": "Ownednamespace guard failure beforeproductdispatch;0actualproductcase"
+    }
+  ],
+  "sourcePinsUnchanged": true,
+  "protectedUnchanged": 164,
+  "ownedCleanup": {
+    "stopped": true,
+    "dataRemoved": true,
+    "port": 64348,
+    "output": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev046-volume-6d5c2669c234",
+    "normalExcluded": true
+  },
+  "normalActivated": false,
+  "notRun": [
+    "Native full4 successfulcontrols",
+    "Currentfutureassessed-admissioncombinedSQL",
+    "RealIAM/OIDC/servicecredential",
+    "Physical/externaltargets",
+    "Commonfinalresultgate/worker/APIactivation",
+    "WholeDEV046completion"
+  ],
+  "sourceReportSha256": "158ee789c16362c1d776626a2d11c76f317d4d5f082278e911bf6eeb71b7e7b7"
+}

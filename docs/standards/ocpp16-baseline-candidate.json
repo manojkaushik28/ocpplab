@@ -1,0 +1,329 @@
+{
+  "status": "Approved by user for local R0 baseline; schema/document redistribution review remains separate",
+  "source": "https://openchargealliance.org/my-oca/ocpp/",
+  "download_url": "https://openchargealliance.org/download/7b06ab293c68fb6b4f4ae0960e502579c1c5516aa2b7acf0fdcedba585b9ea7f",
+  "retrieved": "2026-12-23 UTC",
+  "bundle_sha256": "2a1d80284ca60449e85951fc55bc0538b5d45bd6f97c6d9228745acacb52c11b",
+  "core_edition": "OCPP 1.6 edition 2 FINAL, 2017-09-28",
+  "core_errata": "2025-04, released 2025-04-30",
+  "json_errata": "2025-04, released 2025-04-30",
+  "document_notice": "CC BY-ND 4.0 notice observed in the four inspected core/JSON PDFs; schema redistribution disposition is not inferred from that observation.",
+  "json_schema_count": 56,
+  "json_schema_drafts": [
+    "http://json-schema.org/draft-04/schema#"
+  ],
+  "artifacts": [
+    {
+      "path": "ocpp-1.6 edition 2.pdf",
+      "sha256": "2dff43381502ca107b788d6aaeacc8ba329ff97a0e6dbc85401cec7d8ad7bd45",
+      "bytes": 2478486
+    },
+    {
+      "path": "ocpp-1.6-errata-sheet.pdf",
+      "sha256": "8fec6da49e35866eb3914c582507e9b6a0e3fdd86e52895353dbbb8bc1b45012",
+      "bytes": 884372
+    },
+    {
+      "path": "ocpp-j-1.6-errata-sheet.pdf",
+      "sha256": "da082ddab84718af03bad4c44366b894d9d47e2d232086692b1d925ad1bae69b",
+      "bytes": 235994
+    },
+    {
+      "path": "ocpp-j-1.6-specification.pdf",
+      "sha256": "3e4a481d74f9d290cb27acae1f4461ba7ba4feaa8a4266ef6ac8fe55a6b3db1d",
+      "bytes": 369149
+    },
+    {
+      "path": "ocpp-s-1.6-errata-sheet.pdf",
+      "sha256": "db7ccf6c63803da8e1515cc81f0c905225ba158215251df7181713b45e738708",
+      "bytes": 103976
+    },
+    {
+      "path": "ocpp-s-1.6-specification.pdf",
+      "sha256": "cd74df31b28ba1bcacb7c3e2833a8ca042b861890835ca53f70a5e014c58c022",
+      "bytes": 195946
+    },
+    {
+      "path": "schemas/json/Authorize.json",
+      "sha256": "3e99b39091f7328f0e233e136123e77a33524bf8f37619445d6a685e04ba253f",
+      "bytes": 373
+    },
+    {
+      "path": "schemas/json/AuthorizeResponse.json",
+      "sha256": "62776ce32379a5915e81e13dafbd604600b19c08cbb4858db777c5c9c7439315",
+      "bytes": 1154
+    },
+    {
+      "path": "schemas/json/BootNotification.json",
+      "sha256": "e8c5719888c26d87ef0803bce8f459f46e5f1e7749589d132fa6f3d541172ead",
+      "bytes": 1246
+    },
+    {
+      "path": "schemas/json/BootNotificationResponse.json",
+      "sha256": "8b3e57245ce87d173c3eb007e8dc0edde17efa1a20ab47e46e566cf1bb1fcd15",
+      "bytes": 744
+    },
+    {
+      "path": "schemas/json/CancelReservation.json",
+      "sha256": "8a0271fa1018a49b149d68175ff6b2be4bed1f26c70d29381ab5b6ae2b087228",
+      "bytes": 376
+    },
+    {
+      "path": "schemas/json/CancelReservationResponse.json",
+      "sha256": "490b43f08fec4b5a84a858dd1d0b08409773531f4d88b6d319cd4d18657e1700",
+      "bytes": 503
+    },
+    {
+      "path": "schemas/json/ChangeAvailability.json",
+      "sha256": "18dbf3620b5e9325410d7c7be7b706e43e91de44d6ec4e863bca828c26d6b0f7",
+      "bytes": 596
+    },
+    {
+      "path": "schemas/json/ChangeAvailabilityResponse.json",
+      "sha256": "3607fc9396d53039d4a2169df21d41716207670e2b4f215b63c3f233bac17cf3",
+      "bytes": 535
+    },
+    {
+      "path": "schemas/json/ChangeConfiguration.json",
+      "sha256": "59509bc4e1dbde648d91d1e90dd0a02269cd1e72ae7039869de2323f7d1da417",
+      "bytes": 500
+    },
+    {
+      "path": "schemas/json/ChangeConfigurationResponse.json",
+      "sha256": "cf3f3770eae607cf5c22473c3de41aed9d83ebf5eeaa8d61b84b290234ebea62",
+      "bytes": 575
+    },
+    {
+      "path": "schemas/json/ClearCache.json",
+      "sha256": "0ff38ac915aa8875cc5fdcf172264f78cdd17ba918d9da31058fb35d87fa875d",
+      "bytes": 234
+    },
+    {
+      "path": "schemas/json/ClearCacheResponse.json",
+      "sha256": "d062864211581c89f707434bc4574a1cc3a922f7a2a47dcfd522a91f23a637a5",
+      "bytes": 489
+    },
+    {
+      "path": "schemas/json/ClearChargingProfile.json",
+      "sha256": "22a84d99ab47e242c817a1cc3f34c07396a91d63b0987455a2202cd446b9485d",
+      "bytes": 726
+    },
+    {
+      "path": "schemas/json/ClearChargingProfileResponse.json",
+      "sha256": "4a576de2a37614998624984a86dcd9a42a6e6ecc51849b017e3a203dc1cce945",
+      "bytes": 508
+    },
+    {
+      "path": "schemas/json/DataTransfer.json",
+      "sha256": "b6c4155c59cac83e03c2dbd2fbd46d64ee8ee61cd586d4f3d4821b976cd2b0c4",
+      "bytes": 543
+    },
+    {
+      "path": "schemas/json/DataTransferResponse.json",
+      "sha256": "0767e3577cee5005aba57eb73e1a79241c12c97c252f078745105ffcd494ee52",
+      "bytes": 627
+    },
+    {
+      "path": "schemas/json/DiagnosticsStatusNotification.json",
+      "sha256": "090454914eb82ae715b6db266d4e84026facca8cf5e76a5659ae93dedb77776b",
+      "bytes": 584
+    },
+    {
+      "path": "schemas/json/DiagnosticsStatusNotificationResponse.json",
+      "sha256": "a980307d6d63be283cba2a50c0224f2ba8d4fec1388f1c30bc7633ab98f7eff8",
+      "bytes": 274
+    },
+    {
+      "path": "schemas/json/FirmwareStatusNotification.json",
+      "sha256": "38f2dd638037d992d3177fccff834054d42d7f3b8ef8cd683e3ff27f9e2ef5fd",
+      "bytes": 684
+    },
+    {
+      "path": "schemas/json/FirmwareStatusNotificationResponse.json",
+      "sha256": "9fa52fc47344c5f7582c030e58d33696c9dfc883c6580f381d23e6b6b1e33ce6",
+      "bytes": 268
+    },
+    {
+      "path": "schemas/json/GetCompositeSchedule.json",
+      "sha256": "e48c40527d9222d2c76ef83d6c6b9d2c1dcf34a98d722f2392353950d84e296a",
+      "bytes": 628
+    },
+    {
+      "path": "schemas/json/GetCompositeScheduleResponse.json",
+      "sha256": "19e44ab05ce67421fa4f0017f97f7e5bc926f530c7af169131531a78fd1d12c3",
+      "bytes": 2281
+    },
+    {
+      "path": "schemas/json/GetConfiguration.json",
+      "sha256": "f76e0d73cd156328c2e97e34eba2ebb3fcd1afda2976f476c9841bfa0449839f",
+      "bytes": 418
+    },
+    {
+      "path": "schemas/json/GetConfigurationResponse.json",
+      "sha256": "a2f2afa8672ea7c4c79ba4f4e011c6a2057472e8ad9c30e0451bcbf056119bc8",
+      "bytes": 1165
+    },
+    {
+      "path": "schemas/json/GetDiagnostics.json",
+      "sha256": "9f1bb93b859a1c28d3115a6d8ea18bfde08c6ab69204a0902f0ec18131237692",
+      "bytes": 728
+    },
+    {
+      "path": "schemas/json/GetDiagnosticsResponse.json",
+      "sha256": "aeecf591fb90d7d7d6bdc0a9defb08d1ccd0db7146f7308572a6ee9d9c63c21f",
+      "bytes": 345
+    },
+    {
+      "path": "schemas/json/GetLocalListVersion.json",
+      "sha256": "965b209848f6ef5655dd45d954b96e540dfe9ebd7a3a0815b89bc717fb6453cc",
+      "bytes": 252
+    },
+    {
+      "path": "schemas/json/GetLocalListVersionResponse.json",
+      "sha256": "ccdb9b915f909c56245eb7f5e3e0b3010b064003710db8a49ade3b3ff00f3014",
+      "bytes": 378
+    },
+    {
+      "path": "schemas/json/Heartbeat.json",
+      "sha256": "4b1caeadfbedccc3a993fba53249a0b45e500b3cd333b6bdb43366106dbf52d4",
+      "bytes": 232
+    },
+    {
+      "path": "schemas/json/HeartbeatResponse.json",
+      "sha256": "e1dabaca3319feb082f0f75314b33c6c5da5250a0b9c3eb569a1c8a7ded868e9",
+      "bytes": 393
+    },
+    {
+      "path": "schemas/json/MeterValues.json",
+      "sha256": "e46b84fc31e52f6963777f30651f71bf62ec46d5ace191e3e33044f96a092d14",
+      "bytes": 6847
+    },
+    {
+      "path": "schemas/json/MeterValuesResponse.json",
+      "sha256": "24c7bdb0efc0dd8990455529a38954df64c9c9bdc596487df309ecc15225246f",
+      "bytes": 238
+    },
+    {
+      "path": "schemas/json/RemoteStartTransaction.json",
+      "sha256": "d4a609f698ca2ce9e2eeccc67f50a2e793083fa93a5eeedf6dd8288a600158ba",
+      "bytes": 4574
+    },
+    {
+      "path": "schemas/json/RemoteStartTransactionResponse.json",
+      "sha256": "51dbdd14279cd0874b9b4d4c5d9bc2ec65cbed853a230ea72934c1ec26c8d691",
+      "bytes": 513
+    },
+    {
+      "path": "schemas/json/RemoteStopTransaction.json",
+      "sha256": "38dbf60d56dcc71a1b250b5bb6c9c5367412a864865b5471843abd17754ea7e3",
+      "bytes": 384
+    },
+    {
+      "path": "schemas/json/RemoteStopTransactionResponse.json",
+      "sha256": "af2a4ea273b0ced2f1ac8d2fedbbe5f0e49192fe60ba017eaffe0faf87effa74",
+      "bytes": 511
+    },
+    {
+      "path": "schemas/json/ReserveNow.json",
+      "sha256": "1e18f6ab1233858d90b33715b10778e32b70c15b295b2b2d6e4f9744e8bbf173",
+      "bytes": 789
+    },
+    {
+      "path": "schemas/json/ReserveNowResponse.json",
+      "sha256": "268259b9162138a975f78a746952b8aa0f57eedfe98294111ce0b2941ac6bb58",
+      "bytes": 578
+    },
+    {
+      "path": "schemas/json/Reset.json",
+      "sha256": "1e3cb9c696e31b91d2ba0918c0beb4096323f8022566acf05b0353eef33532b1",
+      "bytes": 465
+    },
+    {
+      "path": "schemas/json/ResetResponse.json",
+      "sha256": "42144331fe8e8e330087c7752f26569f0649d8ade6f544cb57bdbfb9d06c2b37",
+      "bytes": 479
+    },
+    {
+      "path": "schemas/json/SendLocalList.json",
+      "sha256": "9a1dd6b04dba643cc38b394706d76398a72f86573cc03946cd7a290302906327",
+      "bytes": 2269
+    },
+    {
+      "path": "schemas/json/SendLocalListResponse.json",
+      "sha256": "bba9f3b688d0374bac1c0df9e2325c46ce7bf14f167ef59ffbb7f1fb70157318",
+      "bytes": 562
+    },
+    {
+      "path": "schemas/json/SetChargingProfile.json",
+      "sha256": "fdd29c5d36a8118e462e7cf984c83ac7da8fb2b10ff285d923c016c47845df16",
+      "bytes": 4494
+    },
+    {
+      "path": "schemas/json/SetChargingProfileResponse.json",
+      "sha256": "92c93950e87fa3a97684989656f9523c42805d3929c37dd033233dc0c0ba18c5",
+      "bytes": 538
+    },
+    {
+      "path": "schemas/json/StartTransaction.json",
+      "sha256": "1cf77410bbaca77e3dbd7a5301b4a7406e9b34c6ced05dc4350cd8552c12ade0",
+      "bytes": 766
+    },
+    {
+      "path": "schemas/json/StartTransactionResponse.json",
+      "sha256": "5ed5c91a7fe1a5687ec7c5352b15a73a503a35a73c591964f69a061ae7b28fe0",
+      "bytes": 1265
+    },
+    {
+      "path": "schemas/json/StatusNotification.json",
+      "sha256": "dde56c170757a9efbadbf8c54c9ab2fd896acffad9ed908cfa84aa9ad466adc9",
+      "bytes": 1935
+    },
+    {
+      "path": "schemas/json/StatusNotificationResponse.json",
+      "sha256": "8710aa699c5cc566c02d0e434aa7e238ce2c752c7c871ceaa1686d4965b5a46e",
+      "bytes": 252
+    },
+    {
+      "path": "schemas/json/StopTransaction.json",
+      "sha256": "438aa43249c83ac761ad563bc20e84726f057bc43dd9a454859abaffe923c09c",
+      "bytes": 7370
+    },
+    {
+      "path": "schemas/json/StopTransactionResponse.json",
+      "sha256": "574cfd9b5cca07f7c19c80fc553eca291a2c39bf3ad8cdddbd11f50b366d3896",
+      "bytes": 1118
+    },
+    {
+      "path": "schemas/json/TriggerMessage.json",
+      "sha256": "35ede975c80a16c81843ba3579250116af703dfa0492bbd09cff4f66808538cf",
+      "bytes": 761
+    },
+    {
+      "path": "schemas/json/TriggerMessageResponse.json",
+      "sha256": "2bd99a632539e7699f1c9fe4eab6d2e7d2bc5f5c7ce99a5924908b29b8ac3622",
+      "bytes": 532
+    },
+    {
+      "path": "schemas/json/UnlockConnector.json",
+      "sha256": "8f432dc4fb0d879858aa1ca7afc9348179497855e54b5cc39303541228ca735f",
+      "bytes": 368
+    },
+    {
+      "path": "schemas/json/UnlockConnectorResponse.json",
+      "sha256": "193f962511bd4c2f763168e8d4ad09ffe6f45fea96f130dcc7c54651d84d2359",
+      "bytes": 536
+    },
+    {
+      "path": "schemas/json/UpdateFirmware.json",
+      "sha256": "8803a23504a06d6523448563c0aebb56be42d467311ef81560f3dafcde43ae78",
+      "bytes": 655
+    },
+    {
+      "path": "schemas/json/UpdateFirmwareResponse.json",
+      "sha256": "44dadf0fabf8286525b0f8cc0d2486dea513093baec10d3c68222844c7861954",
+      "bytes": 244
+    }
+  ],
+  "approved_at_utc": "2026-12-23",
+  "approval": "User selected option A in this conversation"
+}

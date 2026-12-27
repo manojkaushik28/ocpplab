@@ -1,0 +1,133 @@
+{
+  "format": "evlab-device201-runtime-birth-portable@1",
+  "recordedAt": "2026-12-26T14:01:16.065199+00:00",
+  "status": "Ignored runtime overlay qualified in finite Node owned-WebSocket fixture; canonical promotion and retained SQL/IAM integration not performed",
+  "patch": "runtime-birth-portable.patch",
+  "patchSha256": "e336303aa510d465e00b5ae5ced3e9cd28726afec90619c3e3e7970cd600d8c0",
+  "canonicalRelativePins": {
+    "apps/api/device201/runtime.ts": "09cc614e6a3d9ffaddf99047b65acfda336131e45a48088460f540a2373d211a",
+    "apps/api/device201/runtime-ports.ts": "b9010c04ce8201c1167f172c14b6f9c2892ac8eea0b5b7bfaf527b6f1666adb7",
+    "apps/api/device201/runtime-birth.ts": "ae71c82e95b5e28bb22b098514c28b3c136674ed68dadda7784ee35b345f7f63",
+    "tests/fixtures/device201_runtime_birth/tests.ts": "0c68a8170407394d98dbc026a9e393b06dffa4075a14e3362ffee8078cd9fccd",
+    "tests/fixtures/device201_connection/tests.ts": "1e38fa40321e3bb32cf28cf7ed12f76d6c5ce44151685db4c07ba0e2ab454d4b",
+    "tests/device201_runtime_birth_test.py": "b77de889855ccd5aa89acc871bf30b579b678eaf0d59de40be21e0c718fa986c"
+  },
+  "inputInventory": {
+    "path": "qualified-overlay-input-pins.json",
+    "files": 210,
+    "sha256": "a8e0219dc332ee4543508530142e5d46c7ae5613450ceea0f36fa7439a22ebf9"
+  },
+  "checks": {
+    "strictTypeScript": {
+      "passed": true,
+      "log": "typecheck-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actualOwnedWebSocketBirthGroups": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 11954.745084,
+      "log": "birth-tests.log",
+      "sha256": "7a374e1c9afc517876731cdbb6dff49a35ebe9a02a43532e4757c69ae298aa2c"
+    },
+    "unchangedRuntimeRegression": {
+      "tests": 34,
+      "pass": 34,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 16194.404,
+      "log": "runtime-regression.log",
+      "sha256": "8453942cfcf37006aab20825dd65044da63ab931832b11e4738a88527a0b98f8"
+    },
+    "connectionRegression": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 45324.806375,
+      "log": "connection-regression.log",
+      "sha256": "61888e9d948c7c6c09034ddb94225b4cd156819dc19c0e01d5573cde11e79069",
+      "unchangedGroups": 19,
+      "revisedNegativeGroups": 2,
+      "notSameHistoricalAcceptance": true
+    },
+    "portablePythonRunner": {
+      "passed": true,
+      "methods": 1,
+      "ownedWebSocketGroups": 8,
+      "elapsedSeconds": 12.445,
+      "log": "portable-runner.log",
+      "sha256": "8c59c48189565e7cc1da7ead1d87bb2004a75bc9f15a7edfbae5452179a2c644",
+      "layout": "Canonical-relative copied source graph; existing locked tools and selected private artifacts only; no canonical source writes"
+    },
+    "gitApplyCheck": "Passed without applying; six canonical-relative targets"
+  },
+  "historicalPhases": {
+    "initialBirth6of8": {
+      "tests": 8,
+      "pass": 6,
+      "fail": 2,
+      "skipped": 0,
+      "elapsedMs": 11799.410958,
+      "log": "checkpoint-6of8/birth-tests.log",
+      "sha256": "02a7a2f8db21ea2799ed928d4daaf51ec5c65df16dc7007db2ce203b643fe54e"
+    },
+    "initialLegacyConnection19of21": {
+      "tests": 21,
+      "pass": 19,
+      "fail": 2,
+      "skipped": 0,
+      "elapsedMs": 45117.382,
+      "log": "checkpoint-19of21/connection-regression.log",
+      "sha256": "30195319cc754bd66f2844748bb3727292853130603b6dd0411d6754de4221e3"
+    },
+    "scope": "Original logs preserved byte-for-byte. Two birth defects fixed with parent approval; two old private-hook connection scenarios explicitly adapted, never retrospectively passed."
+  },
+  "revisedNegativeCases": [
+    "Missing BirthInfo denies ORIGINAL_RPC_BIRTH_REQUIRED before any allocation/frame; separate actual Reference.handle direct call rejects mismatched termination without a wire claim",
+    "Post-startup private PowerUp denied ORIGINAL_STARTUP_BIRTH_REQUIRED before allocation/frame; ordinary reconnect retains original Accepted registration and exactly one Boot. Historical later-Rejected injection is not repeated."
+  ],
+  "invariants": [
+    "Exact original RuntimeTicket and actual input/request object; equal-hash clones fail",
+    "Scope expires finally, on thrown store, disposal, source/fence/epoch/deadline replacement; not a permission or durable receipt",
+    "Core clone hash compared independently; safe request fingerprint from actual source projection, not raw payload hash",
+    "Original Reset command epoch remains original while wire epoch/status are new; original ManualStep separately checked during Reset replay",
+    "Event delivery binds original Core and actual Prepared SourceRef; offline first-wire ordinal1 legitimate for queued Ended",
+    "Private ownedSnapshot adds statusEpoch, interval and immutable activeEffect; public snapshot unchanged"
+  ],
+  "classificationBoundary": "Actual loopback WebSocket runtime and selected private schema validation, with volatile repository/authority/effect/connection adapters and controlled SourceBirthPort. RetainedPort literal required by the hook interface is not evidence of actual SQL/IAM adapter.",
+  "notRun": [
+    "Retained SQL factory/real IAM producer resolution and same-transaction authority integration",
+    "Native Perry runtime/compiler qualification of this patch",
+    "Device API/catalog/shared-worker or browser/product activation",
+    "Actor reconstruction/restart recovery; no such authority is supplied"
+  ],
+  "protection": {
+    "normal": {
+      "dist/site-manifest.json": "6ba86f93f8ce1d51c749f814e55b21dc2fb6aeb339638fc733e891111cd2b3c7",
+      ".local/native/control-api": "8b6c4d96c7b123956f21c45a04232a587c6787a25a44454bc3d2213fcffedbc0",
+      ".local/native/lab": "251bad15440d54bd73c50e157f45ccbbe277da8b2d696f1f12a0a1b047824f15"
+    },
+    "protected": {
+      ".local/identity/app.json": "36a607eee81c819cddf1fa189f23e60576b14a65a16714729bdcb824505c313e",
+      ".local/identity/providers.json": "550f0a9990f3a3fb7e43e9680e9ef30fa4a7a31763c720fc58ebaaae64277c40",
+      ".local/identity/secrets.json": "4a57b9344c95f42a5eea798df4e1ac521061f3aeed4ed7618ef8e83e501d6e91",
+      ".local/identity/smtp.json": "922427346123764b13fa5f9b983c0c85a5787355a710a30db877ca6659c977be",
+      ".local/assistant/config.json": "346aeadf5effd2ef6c6e5de6265b56c0916c3c7e8df0271f3a9feb9edd5c1661",
+      ".local/assistant/native-qualification.json": "bfc61e1bc136ce764609cdcb0aeb03bc1b2ab3b3d7fc06ed49705a0c42effdb3",
+      ".local/identity/compose.env": "2495a73dcebba9f9b05584a7604fdb06d41663966bcca75af3a6cb0a18768ee2"
+    }
+  },
+  "normalThreeArtifactsAndSevenConfigsUnchanged": true,
+  "inactiveSqlProposalUnchangedSha256": "c4dd2edf2db5d66eb72d097c1e6c51da9a15fe7c3a9f987afef6093667e6389b",
+  "cleanup": {
+    "ownedWebSocketActors": "Closed by each fixture finally; Node processes exited",
+    "servicesCreated": false,
+    "nativeCompile": false,
+    "sqlOrMigration": false,
+    "canonicalEdits": false,
+    "temporaryRunnerBundle": "Removed by portable runner TemporaryDirectory"
+  }
+}

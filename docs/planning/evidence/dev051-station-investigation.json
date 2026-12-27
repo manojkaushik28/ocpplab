@@ -1,0 +1,385 @@
+{
+  "task": "DEV-051",
+  "qualifiedAt": "2026-12-25T21:55:25.266378+00:00",
+  "host": {
+    "os": "Darwin",
+    "architecture": "arm64"
+  },
+  "sources": {
+    "scripts/qualify_station_investigation.py": "a7765bb5ce719ecac49b82be98d0a902a01fd8e914aaf9f928bf8d24dd4a9edf",
+    "scripts/workspace_lab.py": "83feb2763f9c2ffe267edfc7e25a6221a5043b1d08471191dbc80f8b0d09638e",
+    "packages/contracts/model_catalog.ts": "c1d60503e2aca2b9b3789eed68007b2ec8947df7af682dce9fa035a1277abe44",
+    "apps/api/model_catalog.ts": "676a6581af30bdbb0ae30223cbac02d730bcbe0a9d52a54e1072c1d482c8f091",
+    "apps/api/model_catalog_policy.ts": "5e3709d3a9e919f81703f90dc7f522e55d944d9c77f9628e97761857a0c51c26",
+    "apps/api/model_policy.ts": "2d5e4931f0f2fcdad51344426239259983a40037df18610d49ad94a8ad03a93a",
+    "apps/api/migrations/042_original_model_catalog.sql": "6651bc9a82e032416bd3a2094d8e0137451af7d13ac478bc70618c6c23a62300",
+    "apps/api/operation_authority.ts": "1e82754afba99ecd8cdeecf8fe6ec2ddc197b7ddecf384f44f1050e1423473b6",
+    "apps/api/main.ts": "6fc06f75f8a3d91bdcb64623b5e88657ab9ac9f79e540752dafbd86b01d8e05f",
+    "apps/api/catalog_resources.ts": "b7d9dccea7b83fc7daa6209f9d6473b69e5b3c9a29d2028b095963f330042285",
+    "packages/contracts/catalog.ts": "1348f5e11af02eb128ff1683852849c2869ccaed46ce81d31b676e33f7eb7d0b",
+    "packages/contracts/operation_schemas.ts": "1f9e6bf26d86fe9490a846717035856130b729954df83eef319e81e76b356737",
+    "packages/contracts/client_dispositions.json": "9543fe7cb1ffe25e7e16b076c55b5039b20a8f0356defc428d96e2c3f447af5e",
+    "apps/console/model_catalog.ts": "5a949c861caca128c16a1f826e70d57a6cf48c3240f931f53f58776983e29dc0",
+    "apps/console/catalog.ts": "a119b3333d205698b98001e55b595635d01dfef876bb3338a9a13f985d312ef7",
+    "apps/console/client.ts": "95fc119ccededa2fa1a91180e6674c999536e3f38b8210f51de7d9c0c36bff61",
+    "apps/website/public/site.css": "ffbce104462e811e27dae593a262f76ee053f9286dcc4b735cce1fe3cc2eda4d",
+    "scripts/build.py": "eb5ae787d26630901be98cf0635b4ca97e57be41667de7597daba8677e0e59a9",
+    "scripts/developer_reference.py": "81db0a95da78b7d1737a6f5b477ac5241bd6e87e3521a1e70208fb96607da21f",
+    "scripts/generate_clients.py": "9cb85973d11b606abc51eb3f25f2daf5f632166d9531bfa3714e338552afdf0a",
+    "packages/clients/catalog-provenance.json": "1aed7113f793bf97f1d5b17685ba1bdc7b64fc660f1899d9b64c56049e2a3947",
+    "apps/api/station_investigation.ts": "d7f0474e5033989a228723f46f80295184c8fb5b9348fd8917346604c0ffa763",
+    "apps/api/station_connection.ts": "63228f5551c8da488a09d5b718a53c234ab44f4e22984087f27dd9657d01687e",
+    "apps/api/store.ts": "4add5e46551c722a8fe183b5645104024f3e6df5db0cbca6a53c9ead44073809",
+    "apps/api/run_store.ts": "0801988da79c33a87a590a7790d62524e9b76066d1556405f6672c2a9c2b854a",
+    "apps/console/station_investigation.ts": "de8cba8acb04c172b15c3faf3b72e28a8a78e56400a21c82025b58c07acabebf",
+    "tests/station_investigation_test.py": "6953de446db5dc4e8b3f3ef846e669094d8af584d98ab6defdcefda6374d7107",
+    "tests/station_investigation_authority_test.py": "e299674ae1c431ff16febf8e9fc9d153efe80bae102499bde91e3113a959e685",
+    "tests/station_connections_test.py": "5479fb8e09f4ff3031055e11369892a908a33432d2b90dee2b1823566d6a6828",
+    "tests/session_history_test.py": "ec3b810261e0b75ce42908364214a9b36e4bfcc4823d2b7716b835498f55f308",
+    "tests/model_catalog_test.py": "65f5c7a3c5f1f74a064b840eda788bc081a93f4e540ec3acefbdeec7cbf77959",
+    "tests/model_catalog_authority_test.py": "c0f3115bb0d48254a8857d6336a628e65b1027375949079e5f6d958dca8bc8df",
+    "tests/model_revisions_test.py": "f2f98b80bcfe1d8e098150f9c45688131ed3d064178c1ec36db1c51ec2fce77e",
+    "tests/result_consistency_test.py": "a5f8d05ef05c16f8bb551cae023bb3e7d9242cd39609c09c6f7541af9b4c0fff",
+    "tests/control_contracts_test.py": "ca99c1daccd5574f9b3cca388deed8170b6d4aec87e0022fa7423885d87bff55",
+    "tests/website_examples_test.py": "b448e655ccb9f6138ed0f93478f103a2df5ba0f8661bbaeaf40cc8c67facecf1"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "f37f57798f8b75212e4a5bf76036e717fd1e28c5e2ecd983e55c8df54dd829bd"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "74f9d83718d1a6227076f8b5aced983deb9279e46fdf73ac28f1ad010f93527b"
+    }
+  },
+  "siteManifestSha256": "87394ee5fba7b685b18262980788787067e39a577f521402fcf8e4ee63993bec",
+  "catalogRevision": "local-v1.24",
+  "databaseMigration": "042_original_model_catalog.sql (unchanged)",
+  "investigationRevision": "local-station-investigation@1",
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "node_modules/.bin/tsc",
+        "--noEmit"
+      ],
+      "tests": null,
+      "log": ".local/dev051/qualification-types.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "unit",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 79,
+      "log": ".local/dev051/qualification-unit.log",
+      "logSha256": "e8f8d5042be16fd2439befc7568ff9f875356855fc34f42c14135cede857dde1",
+      "exitCode": 0
+    },
+    {
+      "name": "station-investigation",
+      "command": [
+        "python3",
+        "tests/station_investigation_test.py"
+      ],
+      "tests": 8,
+      "log": ".local/dev051/qualification-station-investigation.log",
+      "logSha256": "2f927d740f4e0c34b40c4ff4d38dc99d5a7f0340ac842daa0e4750440bfa7f04",
+      "exitCode": 0
+    },
+    {
+      "name": "investigation-authority",
+      "command": [
+        "python3",
+        "tests/station_investigation_authority_test.py"
+      ],
+      "tests": 4,
+      "log": ".local/dev051/qualification-investigation-authority.log",
+      "logSha256": "552950174ec812144e3ac3e85996004ba1cd51b7d36f274cd96fd0dd247de3cd",
+      "exitCode": 0
+    },
+    {
+      "name": "station-connections",
+      "command": [
+        "python3",
+        "tests/station_connections_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev051/qualification-station-connections.log",
+      "logSha256": "eed60afaa4548d829324eb9b395ae912d604925459fa6f5179ae7907bfe1a200",
+      "exitCode": 0
+    },
+    {
+      "name": "session-history",
+      "command": [
+        "python3",
+        "tests/session_history_test.py"
+      ],
+      "tests": 9,
+      "log": ".local/dev051/qualification-session-history.log",
+      "logSha256": "fa3496cc83e7da0b7d0bc25f44a478158da51752f49bc776d56632e8187cc742",
+      "exitCode": 0
+    },
+    {
+      "name": "original-models",
+      "command": [
+        "python3",
+        "tests/model_catalog_test.py"
+      ],
+      "tests": 8,
+      "log": ".local/dev051/qualification-original-models.log",
+      "logSha256": "8761ecdf56ee5f2e386e820d65da69f737e528f7b1b622f07a77e726f895828e",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog-authority",
+      "command": [
+        "python3",
+        "tests/model_catalog_authority_test.py"
+      ],
+      "tests": 4,
+      "log": ".local/dev051/qualification-catalog-authority.log",
+      "logSha256": "4cbd2a2fd02ef69f6cbf4fe0c2c758c1741120dc33ecf4ae93b341bbc08dc0e9",
+      "exitCode": 0
+    },
+    {
+      "name": "model-revisions",
+      "command": [
+        "python3",
+        "tests/model_revisions_test.py"
+      ],
+      "tests": 10,
+      "log": ".local/dev051/qualification-model-revisions.log",
+      "logSha256": "9f40f83c980ea0b58ae0daae8273a7db5497292bc2bd41627a097bd613a8e109",
+      "exitCode": 0
+    },
+    {
+      "name": "native-api",
+      "command": [
+        "python3",
+        "tests/native_api_test.py"
+      ],
+      "tests": 30,
+      "log": ".local/dev051/qualification-native-api.log",
+      "logSha256": "bb48a09ccbda1cc5064f9998a3263c4d9e5f11c4a1a64521f5d8d4775ce2638d",
+      "exitCode": 0
+    },
+    {
+      "name": "results",
+      "command": [
+        "python3",
+        "tests/result_consistency_test.py"
+      ],
+      "tests": 20,
+      "log": ".local/dev051/qualification-results.log",
+      "logSha256": "db9d7e0a5a4e128e140eac75e3d39819eb826e1221a73b4095ce902576849694",
+      "exitCode": 0
+    },
+    {
+      "name": "charging",
+      "command": [
+        "python3",
+        "tests/charging_lifecycle_test.py"
+      ],
+      "tests": 16,
+      "log": ".local/dev051/qualification-charging.log",
+      "logSha256": "46632a26a73b7b9c50dbf78e6c1ae40ffc4e679785cfa6419a979794e19525ff",
+      "exitCode": 0
+    },
+    {
+      "name": "inventory",
+      "command": [
+        "python3",
+        "tests/fleet_inventory_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev051/qualification-inventory.log",
+      "logSha256": "b3ed927c8211d3462f1643450fcd83cce3254407d796f32afac184026e79bbff",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog",
+      "command": [
+        "python3",
+        "tests/catalog_discovery_test.py"
+      ],
+      "tests": 3,
+      "log": ".local/dev051/qualification-catalog.log",
+      "logSha256": "6e833de8100c8660588309781d6df22e7efaf5712cee18076fda448ecfa24132",
+      "exitCode": 0
+    },
+    {
+      "name": "control",
+      "command": [
+        "python3",
+        "tests/control_contracts_test.py"
+      ],
+      "tests": 5,
+      "log": ".local/dev051/qualification-control.log",
+      "logSha256": "8b78af07b889786144dbbf297bbdf923669db6985f3389eb660cef4afa7987cf",
+      "exitCode": 0
+    },
+    {
+      "name": "cli",
+      "command": [
+        "python3",
+        "tests/cli_contract_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev051/qualification-cli.log",
+      "logSha256": "f35b5e08265899efd5bf5b85f79ae1e0c8c18eb2bc282263f59416fb7fb106ec",
+      "exitCode": 0
+    },
+    {
+      "name": "identity",
+      "command": [
+        "python3",
+        "tests/identity_lifecycle_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev051/qualification-identity.log",
+      "logSha256": "87a214265ff90733c0a3a5227aac0120acde779cc5154a982605298e5e78c4f9",
+      "exitCode": 0
+    },
+    {
+      "name": "published-examples",
+      "command": [
+        "python3",
+        "tests/website_examples_test.py"
+      ],
+      "tests": 1,
+      "log": ".local/dev051/qualification-published-examples.log",
+      "logSha256": "16bb8e34fd7d4504b2edbf0773fa512500842a8f83b019d6f9f93cff1d1a1bb7",
+      "exitCode": 0
+    },
+    {
+      "name": "publication-artifacts",
+      "command": [
+        "python3",
+        "tests/ocpp201_candidate_test.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev051/qualification-publication-artifacts.log",
+      "logSha256": "5c93dd4619160d174de4e4dad96bf5a9918ae56b40f14b5d5962d18ae6b8aa54",
+      "exitCode": 0
+    },
+    {
+      "name": "client-generation",
+      "command": [
+        "python3",
+        "scripts/generate_clients.py",
+        "--check"
+      ],
+      "tests": null,
+      "log": ".local/dev051/qualification-client-generation.log",
+      "logSha256": "ef2b2a6221ac8fca344040e1eb23a7abd94836a4003d3bc570ceec050aba6fdb",
+      "exitCode": 0
+    },
+    {
+      "name": "publication",
+      "command": [
+        "python3",
+        "scripts/check.py",
+        "--http"
+      ],
+      "tests": null,
+      "log": ".local/dev051/qualification-publication.log",
+      "logSha256": "c23098f022b549361b9f2e229e65c311e2ac61a97c9e67e550e66bd4bb98d7c2",
+      "exitCode": 0
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "exec",
+        "--ignore-scripts",
+        "--yes",
+        "--package=npm@10.8.2",
+        "--",
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "log": ".local/dev051/qualification-docs.log",
+      "logSha256": "4d0e27979051b673edae25d16bc296e7c90b988e88220e61184a2e382a56f1f6",
+      "exitCode": 0
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev051/qualification-viewer.log",
+      "logSha256": "d0f6ae7af3dcbdaccd86925521d7e6ea741d73aa4dd441c4f5505f3801a8abd3",
+      "exitCode": 0
+    }
+  ],
+  "totalTests": 269,
+  "coverage": [
+    "Scoped read-only station projection separates immutable saved configuration/labelled legacy normalization from current readiness and historical boot/heartbeat. Real active and finished internal runs do not fabricate uptime or physical observations.",
+    "Newest-ten station run metadata includes an exact total, canonical current/recorded gates and bounded run/log/session navigation. Expired evidence keeps metadata but blocks the gate and removes log links; final preparation rechecks retention.",
+    "Unapproved model/version fixtures never substitute a generic definition or enable run admission. Viewer/read-only grants inspect without admission links; archived stations retain inspection. Unsupported diagnostics, device properties, certificates, energy flow and extra commands explain prerequisites.",
+    "Actual MFA/service Python/TypeScript/native CLI reads and read-only MCP discovery agree. Exact operation narrowing and human logout during observed database source waits deny the projection. Reads do not mutate resources, audits or protocol capture, and target secrets/addresses are excluded.",
+    "Existing native model/catalog/run/result/charging/connection/session/inventory/CLI/identity boundaries, current generated clients/reference and private publication/viewer checks pass. Focused actual browser observations are recorded separately."
+  ],
+  "limitations": [
+    "Internal approved OCPP 1.6J virtual configurations and retained native observations only. No external/physical/proxy adapter or new protocol/action/profile is activated.",
+    "D03 selected station commands and queued/accepted/observed outcomes remain unimplemented. Device diagnostics/firmware/certificates, read-only/write-only configuration properties, continuous connector/fault/network/energy telemetry and physical uptime are unavailable.",
+    "History output is bounded to the newest ten records. The exact metadata count is separate from retained evidence and is not a complete multi-request snapshot or final performance measurement.",
+    "Full FR-FLT-006/SCN-27/AC-27, every client/role/state, assistive technology, complete contrast, actual zoom/motion and final release/performance acceptance remain open.",
+    "No external target/provider/model activation, owner credential access, hosted deployment, Git push or package publication occurred."
+  ]
+}

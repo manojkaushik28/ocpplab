@@ -1,0 +1,67 @@
+{
+  "task": "DEV-037",
+  "kind": "native-private-pipes-probe@1",
+  "qualifiedAt": "2026-12-25T16:40:45.592278+00:00",
+  "sources": {
+    "apps/cli/private_process.ts": "e898f3f57765d8377f8287aa439f25e2f7a91b8be06ba6ebb9020424473c9fa9",
+    "tests/cli_private_process_native.ts": "1104f78c57116a1de765fb897660c5b702d3b6d8b7b0fd730b0b1ce70d828562",
+    "scripts/qualify_cli_pipes.py": "d923ee9300df87ef32fa78dd26ce31a454162d7824abfb170e73f03c9ea995a1"
+  },
+  "nativeBuild": {
+    "compiler": "perry 0.5.1665",
+    "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+    "entrypoint": "tests/cli_private_process_native.ts",
+    "flags": [
+      "--no-codegen",
+      "--module-alias",
+      "ws=./.local/runtime-compat/ws/wrapper.mjs"
+    ],
+    "compatibility": [
+      {
+        "revision": "ws-close-null-buffer@1",
+        "package": "ws",
+        "version": "8.23.4",
+        "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+        "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+        "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+      }
+    ],
+    "binary_sha256": "fe665a6711261b30115ce7e508c9ad849c1a9cc06b64c34f77fd515e0fc23304"
+  },
+  "nativeCases": 6,
+  "observed": {
+    "passed": true,
+    "results": [
+      {
+        "name": "private-stdin-roundtrip",
+        "passed": true
+      },
+      {
+        "name": "utf8-stream-roundtrip",
+        "passed": true
+      },
+      {
+        "name": "nonzero-exit-preserved",
+        "passed": true
+      },
+      {
+        "name": "missing-executable",
+        "passed": true
+      },
+      {
+        "name": "bounded-timeout",
+        "passed": true
+      },
+      {
+        "name": "bounded-output",
+        "passed": true
+      }
+    ],
+    "ownerKeychainAccessed": false
+  },
+  "limitations": [
+    "Only bounded native process pipes are qualified. Browser developer authorization, consent, OS keyring roundtrip and credential precedence are not yet implemented or accepted.",
+    "The owner login keychain, default keychain/search list and provider credentials were not accessed or modified.",
+    "No new production CLI command, grant, provider or model was activated."
+  ]
+}

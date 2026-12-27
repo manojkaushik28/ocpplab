@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Reproduce bounded DEV-021 required assertion identities, no-selection classification and terminal deadlines qualification."""
+import argparse
+from datetime import datetime,timezone
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import os
+from workspace_lab import free_port
+import qualify_authoring
+from build_artifacts import verify_native
+from qualification_results import test_count,catalog_revision
+ROOT=Path(__file__).resolve().parents[1]
+sha=qualify_authoring.sha
+def sources():
+    result=qualify_authoring.sources()
+    for name in ['scripts/qualify_classification.py','tests/assertion_classification_test.py','apps/api/classification-qualification.ts','apps/api/comparison_store.ts','apps/api/assertion_results.ts','packages/contracts/assertions.ts','apps/console/runs.ts','apps/console/client.ts']:result[name]=sha(ROOT/name)
+    return result
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--no-build',action='store_true');args=parser.parse_args()
+    if not args.no_build:
+        commands=[['npm','run','api:build'],['npm','run','cli:build']]
+        commands += [[sys.executable,'scripts/build_native.py','--source','apps/api/'+name+'.ts','--output','.local/native/'+name] for name in ['ocpp-qualification','job-qualification','redaction-qualification','ocpp-action-qualification','ocpp-server-qualification','websocket-compatibility','reference-qualification','station-qualification','lifecycle-qualification','lifecycle-storage-qualification','authoring-qualification','classification-qualification']]
+        commands += [['npm','run','build'],['npm','run','clients:generate'],['npm','run','clients:build']]
+        for command in commands:subprocess.run(command,cwd=ROOT,check=True)
+    builds={name:verify_native(ROOT/'.local/native'/name) for name in ['control-api','lab','ocpp-qualification','job-qualification','redaction-qualification','ocpp-action-qualification','ocpp-server-qualification','websocket-compatibility','reference-qualification','station-qualification','lifecycle-qualification','lifecycle-storage-qualification','authoring-qualification','classification-qualification']}
+    before=sources();checks=[]
+    steps=[('types',['npm','run','typecheck'],None),('charging',[sys.executable,'tests/charging_lifecycle_test.py'],16),('authoring',[sys.executable,'tests/suite_authoring_test.py'],21),('classification',[sys.executable,'tests/assertion_classification_test.py'],16),('connections',[sys.executable,'tests/station_connections_test.py'],12),('reference',[sys.executable,'tests/reference_fixtures_test.py'],12),('provenance',[sys.executable,'tests/wire_provenance_test.py'],6),('models',[sys.executable,'tests/model_revisions_test.py'],10),('retention',[sys.executable,'tests/retention_recovery_test.py'],5),('privacy',[sys.executable,'tests/evidence_redaction_test.py'],9),('jobs',[sys.executable,'tests/job_recovery_test.py'],12),
+      ('capacity',[sys.executable,'tests/capacity_reservations_test.py'],7),('mixed-admission',[sys.executable,'tests/capacity_identity_test.py'],1),
+      ('targets',[sys.executable,'tests/targets_policy_test.py'],6),('upgrade',[sys.executable,'tests/authority_upgrade_test.py'],2),
+      ('native-api',[sys.executable,'-m','unittest','discover','-s','tests','-p','native_api_test.py','-v'],30),
+      ('authority',[sys.executable,'tests/identity_lifecycle_test.py'],13),('identity',[sys.executable,'tests/identity_integration.py'],8),
+      ('workspace',[sys.executable,'tests/workspace_isolation_test.py'],7),('replay',[sys.executable,'tests/control_contracts_test.py'],5),
+      ('lifecycle',[sys.executable,'tests/workspace_lifecycle_test.py'],4),('assistant',[sys.executable,'tests/assistant_api_test.py'],8),
+      ('docs',['npm','run','docs:build'],None),('unit',[sys.executable,'-m','unittest','discover','-s','tests','-p','test_*.py'],45),
+      ('viewer',[sys.executable,'-m','unittest','discover','-s','docs/_viewer','-p','test_*.py'],11)]
+    for name,command,count in steps:
+        log=ROOT/'.local'/('dev021-qualification-'+name+'.log')
+        with log.open('w') as stream:result=subprocess.run(command,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,timeout=300)
+        if result.returncode:raise RuntimeError('Failed: '+str(log.relative_to(ROOT)))
+        count=test_count(log.read_text(),count)
+        checks.append({'name':name,'command':command,'tests':count,'exitCode':result.returncode,'log':str(log.relative_to(ROOT)),'logSha256':sha(log)})
+        print(name+' passed',flush=True)
+    if sources()!=before:raise RuntimeError('Evidence qualification inputs changed during execution.')
+    native_log=ROOT/'.local/dev021-qualification-reference-native.log'
+    with native_log.open('w') as stream:native_result=subprocess.run([sys.executable,'tests/reference_native.py'],cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,timeout=120)
+    if native_result.returncode:raise RuntimeError('Failed: '+str(native_log.relative_to(ROOT)))
+    reference_native=json.loads((ROOT/'.local/qualification/dev016-reference-native.json').read_text())
+    if not reference_native['passed'] or reference_native['checks']!=89 or not reference_native['completeSelection']:raise RuntimeError('Incomplete native reference selection.')
+    station_log=ROOT/'.local/dev021-qualification-station-native.log'
+    with station_log.open('w') as stream:station_result=subprocess.run([sys.executable,'tests/station_native.py'],cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,timeout=120)
+    if station_result.returncode:raise RuntimeError('Failed: '+str(station_log.relative_to(ROOT)))
+    station_native=json.loads((ROOT/'.local/qualification/dev017-station-native.json').read_text())
+    if not station_native['passed'] or station_native['checks']!=8 or not station_native['completeSelection']:raise RuntimeError('Incomplete native station selection.')
+    lifecycle_log=ROOT/'.local/dev021-qualification-lifecycle-native.log'
+    with lifecycle_log.open('w') as stream:lifecycle_result=subprocess.run([sys.executable,'tests/lifecycle_native.py'],cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,timeout=120)
+    if lifecycle_result.returncode:raise RuntimeError('Failed: '+str(lifecycle_log.relative_to(ROOT)))
+    lifecycle_native=json.loads((ROOT/'.local/qualification/dev018-lifecycle-native.json').read_text())
+    if not lifecycle_native['passed'] or lifecycle_native['checks']!=38 or not lifecycle_native['completeSelection']:raise RuntimeError('Incomplete native lifecycle selection.')
+    authoring_log=ROOT/'.local/dev021-qualification-authoring-native.log'
+    with authoring_log.open('w') as stream:authoring_result=subprocess.run([str(ROOT/'.local/native/authoring-qualification')],cwd=ROOT,env=dict(os.environ,LAB_MODE='local'),stdout=stream,stderr=subprocess.STDOUT,timeout=30)
+    if authoring_result.returncode:raise RuntimeError('Failed: '+str(authoring_log.relative_to(ROOT)))
+    authoring_native=json.loads(authoring_log.read_text())
+    if not authoring_native['passed'] or authoring_native['checks']!=19 or authoring_native['actualNativeExchanges']!=4 or authoring_native['persistedRunResults']:raise RuntimeError('Incomplete native authoring selection.')
+    wire=[]
+    wire_env=dict(os.environ,LAB_WS_PORT=str(free_port()));wire_env.pop('LAB_PROTOCOL_CASES',None)
+    for name,script,result_file,expected in [('actions','tests/ocpp_actions_native.mjs','dev015-actions.json',59),('transport-client','tests/ocpp_native.mjs','dev002-client.json',35),('transport-server','tests/ocpp_server_native.mjs','dev002-server.json',11),('transport-smoke','tests/websocket_native.mjs',None,1)]:
+        log=ROOT/'.local'/('dev021-qualification-'+name+'.log')
+        with log.open('w') as stream:result=subprocess.run(['node',script],cwd=ROOT,env=wire_env,stdout=stream,stderr=subprocess.STDOUT,timeout=120)
+        if result.returncode:raise RuntimeError('Failed: '+str(log.relative_to(ROOT)))
+        record=json.loads((ROOT/'.local/qualification'/result_file).read_text()) if result_file else None
+        if record and (not record['passed'] or len(record['cases'])!=expected or record.get('completeSelection',True) is not True):raise RuntimeError('Incomplete native matrix: '+name)
+        wire.append({'name':name,'cases':expected,'log':str(log.relative_to(ROOT)),'logSha256':sha(log),'result':record})
+        print(name+' passed',flush=True)
+    if sources()!=before:raise RuntimeError('Reference qualification inputs changed during execution.')
+    report={'task':'DEV-021','qualifiedAt':datetime.now(timezone.utc).isoformat(),'sources':before,'nativeBuilds':builds,'checks':checks,'totalTests':sum(c['tests'] or 0 for c in checks),
+      'wireMatrices':wire,'wireCases':sum(c['cases'] for c in wire),'referenceNative':reference_native,'referenceChecks':89,'stationNative':station_native,'stationChecks':8,'migrations':['031_station_connections.sql','032_cancelled_connection_readiness.sql','033_assertion_classification.sql'],'catalogRevision':catalog_revision(ROOT),'assertionPolicy':'local-assertion-policy@1','classificationNativeCases':{'modes':['inconclusive','late'],'includedInEngineeringTests':True},'authoringNative':authoring_native,'authoringNativeChecks':19,'lifecycleNative':lifecycle_native,'lifecycleChecks':38,'meteringRevision':'local-energy-register@1',
+      'releasedOperations':len(json.loads((ROOT/'packages/clients/parity.json').read_text())),
+      'coverage':['Immutable required assertion IDs, expected comparisons, authored steps and exact retained step evidence are sealed in admission and validated against committed case records.',
+        'Observed mismatches are Failed. An actual native empty optional Stop response is Inconclusive through the production comparison store, with four unexecuted planned checks remaining explicit and the fixture run InfrastructureError/Blocked.',
+        'Explicit empty selection is durably Skipped/Blocked with no socket, no executing/online reservation, no invented comparison and consistent JSON/JUnit/native CLI/events.',
+        'Missing required rows, substituted identities with unchanged counts, duplicate identities and wrong-step/foreign evidence cannot satisfy current qualification. Historical execution/verdicts remain unchanged.',
+        'Cancellation preserves committed comparisons and projects missing required work. Bounded owned cleanup is distinguished from authored stop evidence.',
+        'The database and coordinator both enforce the approved run wall budget. Controlled aging at active work and after the final action/comparison cannot produce a passing run, even when all comparisons passed.',
+        'Actual production capture/comparison helpers reject late writes against an already terminal owned run; terminal cancellation cannot rewrite its original result/time.',
+        'Migration 033 retains legacy snapshot/boolean values and leaves missing typed identities/applicability explicitly unavailable. Expiry blocks current evidence without retroactively failing the original comparisons.',
+        'Complete suite authoring, charging, reference, station, wire, retention, privacy, authority, isolation, client and documentation regressions.'],
+      'limitations':['Owned local native macOS ARM64/Perry/PostgreSQL and the selected internal OCPP 1.6 subset only.',
+        'Run-deadline boundary tests age only disposable recorded start times; they do not claim a real five-minute elapsed benchmark. The separate station regression still exercises a real sixty-second interval.',
+        'The inconclusive fixture uses an owned native peer emitting a legitimate empty optional response and the production capture/comparison store; it does not claim a complete passing authored workflow.',
+        'Two private native classification modes are included in the engineering tests, not added again to the standalone native assertion count.',
+        'Focused rendered review and whole-release accessibility/SCN/AC/DX acceptance remain separate.']}
+    path=ROOT/'docs/planning/evidence/dev021-assertion-classification.json';path.write_text(json.dumps(report,indent=2)+'\n');print('Recorded '+str(path.relative_to(ROOT)))
+if __name__=='__main__':
+    try:main()
+    except (RuntimeError,subprocess.SubprocessError) as error:print(str(error),file=sys.stderr);sys.exit(1)

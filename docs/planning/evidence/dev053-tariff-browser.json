@@ -1,0 +1,347 @@
+{
+  "task": "DEV-053",
+  "status": "Partial",
+  "reviewedAtUtc": "2026-12-26T01:09:50.160180+00:00",
+  "mode": "Actual native real-account MFA Administrator/Viewer UI in owned local tenant; controlled source and committed-receipt faults confined to isolated fixture",
+  "prePolish": {
+    "sourcePins": {
+      ".local/native/control-api": "ef3d036fcee15bc5d55880c3aaffa9b5a1818504f972047162ecbe06a82e5a3d",
+      ".local/native/lab": "b90f1b28e7c1d9188f75c49f98654d4308f147f92eab12aa633e8874ab3b72b7",
+      "dist/site-manifest.json": "54c1b2ad22cdee139a8bf3b8974742461f11757c2ad8726b2d1c4cb22f87028f",
+      "apps/console/test_tariffs.ts": "a324e7a72754c7abbc5b5b5c1d41b1eade6254d57f99cc4aa3a8ac2a9617daea",
+      "apps/console/session_history.ts": "130e0f2a8b3ece8016e072f183f26f945fa7723af2e80d0c5d693b99e901238c",
+      "apps/console/client.ts": "5c94d2d1407ffc14e5653d53ba81e627e354569665b20e50df38083b51815b88"
+    },
+    "sourcePinsUnchangedAfterBrowser": true,
+    "scope": {
+      "origin": "http://evlab-tariff-053.localhost:52689",
+      "fixture": ".local/dev053-parallel/ui/tariff_ui.py",
+      "databaseDirectory": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev053-parallel/ui/runtime/workspace/.local/postgres",
+      "postgresPort": "52690",
+      "apiPort": 52822,
+      "nativeRun": {
+        "state": "Passed",
+        "gate": "Passed",
+        "cleanup": "Complete"
+      },
+      "initialCounts": {
+        "tariffRevisions": 0,
+        "associations": 0,
+        "estimates": 0,
+        "runs": 1
+      },
+      "stationId": "ea254b1b-1545-4d03-a489-c01e6bf1da37",
+      "modelRevisionId": "95cf09dc-1e3e-46cb-ac62-d72eaff8c21e@1",
+      "sessionId": "07060449-5962-43b0-913a-6a287a57f488.11"
+    },
+    "checks": [
+      {
+        "name": "Tariff validation and explicit authored arithmetic",
+        "status": "Pass",
+        "observed": "Actual Administrator editor validated original definition without saving/dispatch. Authored1500Wh/90000ms example returned INR18.00, subtotal15.25, tax2.75; Energy12.75/time1.50/flat1.00 and exact rounding table visible."
+      },
+      {
+        "name": "Committed tariff receipt loss, reload, exact resolution",
+        "status": "Pass",
+        "observed": "Proxy changed only an actual committed201 into owned503. Editor locked; reload restored unresolved request; resolve returned same revision1. Counts0\u21921 at commit and remained1 after resolution. Original body/key digests identical.",
+        "receipts": [
+          {
+            "event": "native-tariff-receipt",
+            "status": 201,
+            "requestBodySha256": "3aba241e923d4824db46268071355f777b8e8ac7efe1dc379c9e27d4d0dcc573",
+            "requestKeySha256": "9a3c9631fd0c6d3d300dbbcf13708de14de7e2e707befb33684a5c41bbeb9815",
+            "discarded": true,
+            "counts": {
+              "tariffRevisions": 1,
+              "associations": 0,
+              "estimates": 0,
+              "runs": 1
+            }
+          },
+          {
+            "event": "native-tariff-receipt",
+            "status": 201,
+            "requestBodySha256": "3aba241e923d4824db46268071355f777b8e8ac7efe1dc379c9e27d4d0dcc573",
+            "requestKeySha256": "9a3c9631fd0c6d3d300dbbcf13708de14de7e2e707befb33684a5c41bbeb9815",
+            "discarded": false,
+            "counts": {
+              "tariffRevisions": 1,
+              "associations": 0,
+              "estimates": 0,
+              "runs": 1
+            }
+          }
+        ]
+      },
+      {
+        "name": "Explicit association and current station binding",
+        "status": "Pass",
+        "observed": "Browser selected fresh owned station revision1, exact model/target and exact tariff@1; no automatic selection. Saved association@1 explicitly pins EVSE1/connector1 and current station revision."
+      },
+      {
+        "name": "Retained session Unknown and Known previews",
+        "status": "Pass",
+        "observed": "No selection returned Unknown, NO_ASSOCIATION and null definitive amounts. Exact association returned Known123Wh,292msElapsedCaptureTime and INR2.42 (energy1.05/time0.00/flat1.00/subtotal2.05/tax0.37), with exact rational/remainder table. Legacy measurement price placeholder remained unavailable."
+      },
+      {
+        "name": "Committed estimate receipt loss, reload, exact resolution",
+        "status": "Pass",
+        "observed": "Actual sealed estimate201 discarded as owned503; selection locked and reload restored original body/key. Resolve returned original immutable estimate; count remained1. Original record time/fingerprint unchanged.",
+        "receipts": [
+          {
+            "event": "native-estimate-receipt",
+            "status": 201,
+            "requestBodySha256": "ffb8525b91c619d035cf51aeaa28dcaf93710e3806c2342da5664186a773d705",
+            "requestKeySha256": "e2555ef5aa0f0bd996d0694d33b7d078746746d5bc301ab58e297aad57a6b2bf",
+            "discarded": true,
+            "counts": {
+              "tariffRevisions": 1,
+              "associations": 1,
+              "estimates": 1,
+              "runs": 1
+            }
+          },
+          {
+            "event": "native-estimate-receipt",
+            "status": 201,
+            "requestBodySha256": "ffb8525b91c619d035cf51aeaa28dcaf93710e3806c2342da5664186a773d705",
+            "requestKeySha256": "e2555ef5aa0f0bd996d0694d33b7d078746746d5bc301ab58e297aad57a6b2bf",
+            "discarded": false,
+            "counts": {
+              "tariffRevisions": 1,
+              "associations": 1,
+              "estimates": 1,
+              "runs": 1
+            }
+          }
+        ]
+      },
+      {
+        "name": "Original estimate detail and entitled JSON",
+        "status": "Pass",
+        "observed": "Explicit original GET displayed original calculation time, association and fingerprint. Manual entitled JSON download completed; exact downloaded ID/session/total verified and owned artifact moved into fixture folder.",
+        "download": {
+          "artifact": ".local/dev053-parallel/ui/session-test-estimate-d9169eab-eacb-4541-9fc9-29d63a1116fa.json",
+          "sha256": "cf169a2aecacf834094003cc5a3a6fbda046c2aeeb30192e47f7f582d04b0bc3",
+          "recordId": "d9169eab-eacb-4541-9fc9-29d63a1116fa",
+          "sessionId": "07060449-5962-43b0-913a-6a287a57f488.11",
+          "total": "2.42",
+          "evidenceFingerprint": "0885ef692e249d5eb45f64cd0dd1d044c8f6538388fe1555fb2b3728359d67b1"
+        }
+      },
+      {
+        "name": "Native source outage, stale counts and exact query retry",
+        "status": "Pass",
+        "observed": "Only isolated tariff table renamed. Actual query failed, kept previous rows/counts explicitly stale and exposed Retry exact query. After source restoration and a fresh disposable MFA session, repeat fault and exactRetry loaded1 matching revision. Initial long-lived browser session401 correctly redirected for current assurance; no owner credentials entered."
+      },
+      {
+        "name": "Viewer access",
+        "status": "Pass (focused)",
+        "observed": "Actual Viewer saw no tariff/association author/revise/save controls; exact revision review worked. Retained-session read-only preview returned Unknown/NO_ASSOCIATION/null; estimate sealing absent."
+      },
+      {
+        "name": "Themes, keyboard and actual native200% private zoom",
+        "status": "Pass (focused)",
+        "observed": "Natural title\u2192description Tab and reverse observed; operation feedback focused status/heading. Private light/dark palettes rendered in screenshots. Native Chrome Zoom200% explicitly observed; sidebar became Workspace section selector, heading/header reflowed and tariff editor single-column inputs/focus ring remained readable. Zoom restored100%, theme restoredlight. No exact CSS viewport measurement or full reflow/contrast claim."
+      },
+      {
+        "name": "Private narrow device viewport",
+        "status": "Not run",
+        "observed": "No device emulation or mobile-width assertion in pre-polish phase. Actual200% zoom is recorded separately."
+      }
+    ],
+    "findings": [
+      {
+        "id": "TARIFF-UI-HIERARCHY",
+        "severity": "moderate",
+        "status": "Confirmed; narrow polish authorized after frozen checks",
+        "observed": "Always-open full retained basis and component JSON precedes Known amount and arithmetic table. Real saved record contains6679 formatted characters in these two blocks before price.",
+        "recommendation": "Lead with Known amount/currency and accessible breakdown or clear Unknown/null with plain reasons; show compact quantities/clock summary, collapse detailed evidence JSON."
+      }
+    ],
+    "cleanup": {
+      "ownedBrowserTabsClosed": true,
+      "nativeZoomRestored": "100%",
+      "themeRestored": "light",
+      "viewportEmulationUsed": false,
+      "fixtureStillRunningForCoordinatedPostPolishRecheck": true
+    }
+  },
+  "ownerDataUsed": false,
+  "normalRuntimeChanged": false,
+  "externalOrPhysicalTargetsUsed": false,
+  "providerOrBillingActivation": false,
+  "limitations": [
+    "Focused operational browser samples only; not full accessibility/client/state/release acceptance.",
+    "No product source changed during a frozen browser phase. Two narrow presentation fixes were coordinated with parent between frozen phases; all phase-specific pins and findings are retained."
+  ],
+  "postPolish": {
+    "reviewedAtUtc": "2026-12-26T00:58:11.704345+00:00",
+    "sourcePins": {
+      ".local/native/control-api": "ef3d036fcee15bc5d55880c3aaffa9b5a1818504f972047162ecbe06a82e5a3d",
+      ".local/native/lab": "b90f1b28e7c1d9188f75c49f98654d4308f147f92eab12aa633e8874ab3b72b7",
+      "dist/site-manifest.json": "b97b9466ccc6942290ff8a5143edab21e217a35897ee0202e052f27b6797c3cc",
+      "apps/console/test_tariffs.ts": "88047c72099ed95f2e2d32ed756dbea8cd2d1e179c15d5b39f1df86c7bbd50df",
+      "apps/console/session_history.ts": "130e0f2a8b3ece8016e072f183f26f945fa7723af2e80d0c5d693b99e901238c",
+      "apps/console/client.ts": "5c94d2d1407ffc14e5653d53ba81e627e354569665b20e50df38083b51815b88"
+    },
+    "sourcePinsUnchangedAtReviewEnd": true,
+    "presentationPatch": {
+      "beforeSha256": "a324e7a72754c7abbc5b5b5c1d41b1eade6254d57f99cc4aa3a8ac2a9617daea",
+      "afterSha256": "88047c72099ed95f2e2d32ed756dbea8cd2d1e179c15d5b39f1df86c7bbd50df",
+      "onlyChangedFunction": "observationMarkup",
+      "outsideFunctionUnchanged": true
+    },
+    "checks": [
+      {
+        "name": "Known answer-first original sealed estimate",
+        "status": "Pass",
+        "observed": "Actual current Viewer inspected the same original sealed record ID/time/fingerprint. Known INR2.42 and accessible arithmetic table precede compact quantity/time summary; all3evidence JSON inspectors are collapsed."
+      },
+      {
+        "name": "Unknown answer-first plain reason",
+        "status": "Pass",
+        "observed": "Actual no-association preview leads with Total Unknown(null) and plain Select an exact connector association reason; no zero/invented amount. Three original evidence inspectors collapsed."
+      },
+      {
+        "name": "Native200% responsive behavior",
+        "status": "Pass (focused)",
+        "observed": "Native Chrome explicitly reported Zoom200%; private sidebar became Workspace section selector. Current summary and optional disclosure labels wrapped. This is an actual browser zoom check, not CSS zoom or viewport substitution."
+      },
+      {
+        "name": "Genuine native Chrome narrow device viewport",
+        "status": "Partial",
+        "observed": "Chrome DevTools Responsive UI applied width390 at display100%; height was clamped to672, visibly confirmed in toolbar/screenshot. This genuine390x672emulated layout is separate from native200% zoom. Known amount remains first and arithmetic table is a bounded scroll region, but original-record fingerprint paragraph overflows the card."
+      }
+    ],
+    "findings": [
+      {
+        "id": "TARIFF-UI-LONG-FINGERPRINT",
+        "severity": "moderate",
+        "status": "Reported before edits",
+        "observed": "Original sealed-record caller paragraph renders the uninterrupted64hex evidence fingerprint without wrap at390CSSpx, extending outside card/viewport.",
+        "recommendation": "Wrap long evidence identifiers within the test-cost presentation boundary; retain exact original text and accessible table scroll."
+      },
+      {
+        "id": "TARIFF-UI-SUMMARY-SEPARATORS",
+        "severity": "minor",
+        "status": "Reported before edits",
+        "observed": "Compact summary small text is inline with preceding values: protocol/calculationKind, elapsed/Clock and association/tariff placeholders visually concatenate. Plain reason and its diagnostic code also touch.",
+        "recommendation": "Use explicit visual separators or line breaks without changing fields, amount arithmetic or state."
+      }
+    ],
+    "cleanup": {
+      "ownedTabsClosed": true,
+      "nativeBrowserZoomRestored": "100%",
+      "themeRestored": "light",
+      "deviceEmulationDisabled": true,
+      "devicePriorWidthRestored": 400,
+      "devicePriorHeightRestored": "empty / automatic",
+      "devicePriorDisplayScaleRestored": "Fit to window",
+      "devToolsPriorDockRestored": "bottom",
+      "devToolsPriorPanelRestored": "Network",
+      "devToolsClosed": true,
+      "ownedFixtureStillRunningForCoordinatedPresentationDecision": true
+    }
+  },
+  "summary": "Actual owned tariff/association/session operations and exact committed-receipt recovery passed focused pre-polish checks. Final built answer-first Known/Unknown views, actual200% browser zoom and genuine390x672 native responsive emulation passed focused rechecks; long-fingerprint wrapping and diagnostic separation findings resolved. Owned users/services were cleaned and final source/binary/site pins remained unchanged. Overall status remains Partial because this is focused browser verification, not full release/accessibility acceptance.",
+  "finalReview": {
+    "reviewedAtUtc": "2026-12-26T01:09:50.160180+00:00",
+    "sourcePins": {
+      ".local/native/control-api": "ef3d036fcee15bc5d55880c3aaffa9b5a1818504f972047162ecbe06a82e5a3d",
+      ".local/native/lab": "b90f1b28e7c1d9188f75c49f98654d4308f147f92eab12aa633e8874ab3b72b7",
+      "dist/site-manifest.json": "fe703f0d6ea319074b28493fa17a89dd2eb2be1ea22d76a7457433a8aa468cd7",
+      "apps/console/test_tariffs.ts": "502258758b6d76f38fb2dc8355b2b4bd76659fd874afb29a27e18a455f7454dd",
+      "apps/website/public/site.css": "c69bb500f94d778890d7fdda79fccf74dec5fe38289b7c183cb4d07a46c2fa34",
+      "apps/console/session_history.ts": "130e0f2a8b3ece8016e072f183f26f945fa7723af2e80d0c5d693b99e901238c",
+      "apps/console/client.ts": "5c94d2d1407ffc14e5653d53ba81e627e354569665b20e50df38083b51815b88"
+    },
+    "sourcePinsUnchangedAfterBrowserAndCleanup": true,
+    "patch": {
+      "scope": "Presentation only: observationMarkup reason-code label and two #session-test-cost CSS rules for paragraph/heading wrapping and separated compact diagnostic lines.",
+      "artifact": ".local/dev053-parallel/ui/narrow-presentation.patch",
+      "apiStateLogicChanged": false
+    },
+    "checks": [
+      {
+        "name": "Final current Known and Unknown retained session views",
+        "status": "Pass (focused)",
+        "observed": "Actual real Viewer no-association preview returned Total Unknown(null), plain exact-association instruction and Code:NO_ASSOCIATION. Original saved estimate displayed unchanged ID, calculation time, association/fingerprint and Known INR2.42. Amount and accessible arithmetic table precede quantity/source summary and initially collapsed evidence inspectors."
+      },
+      {
+        "name": "Actual native browser200% zoom on final build",
+        "status": "Pass (focused)",
+        "observed": "Native Chrome Zoom200% explicitly observed. Original sealed heading, calculation time, association/fingerprint and Known INR2.42/table-first presentation remained readable; Unknown/null/plainreason and collapsed initial inspectors checked through actual native accessibility state. This is browser zoom, not CSS zoom or a viewport substitute."
+      },
+      {
+        "name": "Genuine native Chrome390x672 responsive emulation on final build",
+        "status": "Pass (focused)",
+        "observed": "Chrome DevTools toolbar visibly applied Responsive390x672 at display100%. Original sealed heading/time/creator/association/fingerprint wrapped inside the card; Known INR2.42 remained before bounded horizontally scrollable arithmetic table. Summary protocol/calculationKind, elapsed/Clock and association/tariff lines were separated. Unknown(null), plain instruction and separate Code:NO_ASSOCIATION label were readable within card. Native Find temporarily opened one evidence inspector, which was then closed. No physical-device or exhaustive overflow-metric claim."
+      }
+    ],
+    "findingDisposition": [
+      {
+        "id": "TARIFF-UI-HIERARCHY",
+        "status": "Resolved in focused current-build recheck"
+      },
+      {
+        "id": "TARIFF-UI-LONG-FINGERPRINT",
+        "status": "Resolved in focused390x672 current-build recheck"
+      },
+      {
+        "id": "TARIFF-UI-SUMMARY-SEPARATORS",
+        "status": "Resolved in focused390x672 current-build recheck"
+      }
+    ],
+    "browserCleanup": {
+      "ownedTabsClosed": true,
+      "ownedOriginAbsentAfterClosing": true,
+      "nativeBrowserZoomRestored": "100%",
+      "themeRestored": "light",
+      "deviceEmulationDisabled": true,
+      "priorDeviceWidthRestored": 400,
+      "priorDeviceHeightRestored": "empty / automatic",
+      "priorDeviceDisplayScaleRestored": "Fit to window",
+      "priorDevToolsDockRestored": "bottom",
+      "priorDevToolsPanelRestored": "Network",
+      "drawerClosed": true,
+      "devToolsClosed": true,
+      "cuaReleasedToParent": true
+    },
+    "fixtureCleanup": {
+      "previewClosed": true,
+      "ownedUsersRemoved": true,
+      "ownedUserCountRemoved": 2,
+      "ownedApiStopped": true,
+      "ownedPgStopped": true,
+      "ownedPortsClosed": {
+        "52689": true,
+        "52822": true,
+        "52690": true
+      },
+      "sourcePinsUnchangedSinceFinalBuild": true,
+      "inheritedCleanupExitCode": 1,
+      "fallback": "Inherited cleanup exited1 before its final receipt and class cleanup; an expired long-lived test session is the suspected trigger. Exact subjects were verified in the isolated guarded database and against matching Keycloak fixture attributes, then only those two users were removed and their absence verified. Guarded owned PostgreSQL cluster stopped explicitly.",
+      "normalRuntimeChanged": false,
+      "ownedUserAbsenceVerified": true
+    },
+    "finalOwnedCounts": {
+      "counts": {
+        "tariffRevisions": 1,
+        "associations": 1,
+        "estimates": 1,
+        "runs": 1
+      },
+      "lostReceipts": [
+        "tariff",
+        "estimate"
+      ],
+      "events": 15
+    },
+    "limitations": [
+      "Focused private tariff/session samples only; not full accessibility, screen-reader, contrast, physical-device, all-route or release acceptance.",
+      "Operational mutations and exact-receipt recovery were verified on pre-polish frozen build; later changes were limited presentation patches, with final Known/Unknown/zoom/narrow rechecks.",
+      "API and CLI binaries remained unchanged across all phases. Product UI/site hashes changed only through centrally coordinated authorized builds between phases."
+    ]
+  }
+}

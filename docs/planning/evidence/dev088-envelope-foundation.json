@@ -1,0 +1,272 @@
+{
+  "format": "dev088-offline-envelope-foundation@1",
+  "title": "Import private trace envelopes and inspect recorded exchanges offline",
+  "description": "A canonical pure parser removes all payload bodies and error descriptions, replaces connection/RPC identities with local aliases, preserves recorded UTC microseconds/order and folds exchange state deterministically. This first slice does not replay charger behavior or validate payload schemas.",
+  "status": "CanonicalNode87SharedNativeFixture53ControlledDOM22Native53FiniteCurrentBrowserPassed;APIMountNotRun",
+  "normalMounted": false,
+  "files": {
+    "packages/contracts/imported_trace.ts": "54ac5245cd067b51c83e87321f09cf48975e91707b3022e067c69852ed479142",
+    "tests/test_offline_trace.py": "bc8e6f7f9d6fa6212bed289791608e4d8ca9e66810cffbe5f319fb5a93c01485",
+    "tests/fixtures/offline_trace/runtime.ts": "6b326c424d222f3f9125e08d273db697abaf5c0534d2efa7336bc58e8c0693d5",
+    "tests/fixtures/offline_trace/build.mjs": "7e7de379c5ba1d33add8c40d42f654f32f1eef07809b37ec32e992b0ccc473b6",
+    "tests/fixtures/offline_trace/no_transport.cjs": "d729d8b194273440c6b232c97c0524d6bcb139400d726c7fe7250b7c7746a56e"
+  },
+  "focusedVerification": {
+    "permanentPythonMethods": 1,
+    "controlledNodeCases": 87,
+    "strictTypeScript": "Passed",
+    "globalProductionTypeScript": "Passed",
+    "actualBundledSourceInputs": 2,
+    "contractImports": 0,
+    "transportAndTimerTripwireAttempts": 0,
+    "sourcePinsBeforeAfter": "Five contract/fixture inputs unchanged in focused Node wrapper",
+    "sharedNativeFixtureNodeCases": 53,
+    "latestSeconds": 1.186
+  },
+  "privacy": "Every payload body and CALLERROR description is omitted. Original connection/RPC identities stay only in transient maps and are absent from the returned bundle; errors contain static codes/line numbers.",
+  "clock": "Declared external UTC only, up to6fractionaldigits; decimal-string microsecond offsets, Unknown for missing time, original input order and explicit regression count. No Date.now, timers or replay delays.",
+  "correlation": "Connection+original sender scoped IDs; independent opposite-direction calls and completed-ID reuse; duplicate pending IDs rejected; orphan/duplicate replies remain explicit.",
+  "boundaries": [
+    "No transport parameter/module, target enrollment, socket, fetch, timer, dynamic evaluator, device effect or test-gate evaluation.",
+    "Replayer accepts only sanitizer-produced immutable instances; brand is data validation, not permission or native retained evidence.",
+    "Node module/global tripwires and closed imports are not an OS packet capture or browser/native zero-egress qualification."
+  ],
+  "fullTaskRemaining": [
+    "Reviewed safe payload projections and actual selected-schema validation",
+    "Scoped Operator API/review quarantine, current authorization/idempotency and sanitized-only storage",
+    "Expiry/deletion, read/export boundaries, CLI/SDK and neutral viewer",
+    "Browser/native/actualOS-egress, full role/state/accessibility and SCN11/AC11/release qualification"
+  ],
+  "notRun": [
+    "Wire payload schema validation",
+    "API/IAM/storage/retention/normal platform mount",
+    "Full native hostile-input and browser/AT acceptance",
+    "Actual OS network capture",
+    "Full DEV088 acceptance"
+  ],
+  "normalCatalogOperations": 95,
+  "ownerDecisionRequired": false,
+  "initialFoundationFiles": {
+    "packages/contracts/imported_trace.ts": "e3947b50bd34349a09af989a9e64790e37f856407e45a8723d91476ee16caa14",
+    "tests/test_offline_trace.py": "e35fb7eaa8f274407bf68cd4eeff7b494755c47c7b4a4bf9281a5cb46c491c2a",
+    "tests/fixtures/offline_trace/runtime.ts": "6a6d83bfa92d614f2a697da9575a39dcf908d17d5f91cf00190d9989f3fe831d",
+    "tests/fixtures/offline_trace/build.mjs": "b519ba7d67ee244670ee947a287e6b56d1a37762c598f8fb3430f8d0f1768583",
+    "tests/fixtures/offline_trace/no_transport.cjs": "d729d8b194273440c6b232c97c0524d6bcb139400d726c7fe7250b7c7746a56e"
+  },
+  "sanitizedBundleDecoder": {
+    "status": "CanonicalPureNode87AndFocusedStrictPassed",
+    "permanentTest": "tests/test_offline_trace.py",
+    "focusedWrapperMethods": 1,
+    "actualControlledCases": 87,
+    "seconds": 0.806,
+    "closedGraphInputs": 2,
+    "transportTimerModuleTripwireAttempts": 0,
+    "coverage": "EnvelopeAndCorrelationOnly",
+    "authenticity": "NotAttested",
+    "payloadValidation": "NotEvaluated",
+    "deviceEffect": "NotEvaluated",
+    "testGate": "NotEvaluated",
+    "checks": [
+      "Fresh frozen instance; parsed DTO cannot replay",
+      "Exact omitted body markers and closed fields",
+      "Sequential aliases and complete opposite-peer correlation",
+      "Orphan/duplicate classifications",
+      "Recorded microsecond offsets/regressions and summary totals",
+      "Roundtrip at each replay cursor"
+    ],
+    "notRun": [
+      "Exhaustive native hostile-input combinations",
+      "Full browser/AT matrix",
+      "API/storage/currentIAM",
+      "Actual OS egress capture",
+      "Full DEV-088 acceptance"
+    ],
+    "additionalLimitChecks": [
+      "Two-million-node rejection with bounded per-line/input sizes",
+      "UTF8compact-framebytes beyond64KiB below metadata-line allowance"
+    ]
+  },
+  "unmountedViewer": {
+    "status": "ControlledDOM22AndFiniteActualBrowserBranchesPassed;MountNotRun",
+    "files": {
+      "apps/console/offline_trace.ts": "4a4c89756e946ee5e10659f3e8156122cba29a78d5534b213078b787e25a3f4f",
+      "tests/fixtures/offline_trace/ui.ts": "660c18d52699b45c69c285ee5702ceadfecd370a2860ddc9cfdd2ccb04f95356",
+      "tests/test_offline_trace_ui.py": "e072a895938069ad34198843c4b515eb9e8ea076bb5905cd9346c715f97364d3",
+      "apps/console/offline_trace.css": "8413f19320fb82b34751b95856c7ba10b2adfeed04ddb1dd2847d65e30907f68"
+    },
+    "permanentTest": "tests/test_offline_trace_ui.py",
+    "nodeGraphInputs": 4,
+    "browserArtifactInputs": 3,
+    "browserArtifactExternalImports": 0,
+    "transportTimerModuleTripwireAttempts": 0,
+    "styles": "Existing button/actions/table-scroll tokens; no new palette",
+    "manualPlayback": true,
+    "tablePageSize": 16,
+    "clearing": [
+      "Rejected input",
+      "Access check failure",
+      "Reentrant clear/dispose",
+      "Explicit clear",
+      "Host replacement",
+      "Page hide"
+    ],
+    "IAM": "Client callback only; no server authorization proof",
+    "notRun": [
+      "Mobile/200percent zoom/AT/whole contrast",
+      "API/current IAM/storage/route activation",
+      "Native",
+      "Actual OS egress capture",
+      "Actual200percent/fullAT/contrast/reduced-motion and remaining browser branches"
+    ],
+    "controlledCaseCount": 22,
+    "actualBrowser": {
+      "report": ".local/dev088-browser-review-v4/observations.json",
+      "sha256": "dc2286824f3d864d08288aa6037a79a23808e3d39e8738cbde0a18fd0d4559d1",
+      "canonicalCurrentSource": true,
+      "viewport": 320,
+      "documentWidth": 320,
+      "keyboardFinalFocus": "status",
+      "serverStopped": true,
+      "viewportReset": true
+    },
+    "priorBrowser": {
+      "report": ".local/dev088-browser-review-v2/observations.json",
+      "sha256": "91c9a837ca9e7b8f73ff4bd6aa413295d3b7793b9ca4b11a51cd40d5209403c4",
+      "firstFailure": ".local/dev088-browser-review/first-observations.json",
+      "firstFailureSha256": "f8404647d11badbe23c25c4789eecb62ae49605d46ad05b1e7a9ff2d2a5c7f41",
+      "scope": "Finite component fixture; local client callback only",
+      "pageWidth320": 320,
+      "pageWidth390": 390,
+      "serverStopped": true,
+      "viewportReset": true
+    },
+    "earlierBrowserBeforeParserRevision": {
+      "report": ".local/dev088-browser-review-v3/observations.json",
+      "sha256": "8e79e88d81cc58b4eff6ba18806bbeb0c5c120793c813b6b7f4ae48fa0ef2380",
+      "canonicalCurrentSource": false,
+      "loaded320DocumentWidth": 320,
+      "longRejection320DocumentWidth": 320,
+      "keyboardEndFocus": "status",
+      "serverStopped": true,
+      "viewportReset": true,
+      "note": "Qualified source at time of run; parser subsequently revised, current parser browser regression pending."
+    }
+  },
+  "nativeLeaf": {
+    "status": "CanonicalCompileNoargsAnd53FiniteChecksPassed",
+    "firstAttempt": {
+      "status": "FirstCompileFailed;NoargsAndBodyNotRun",
+      "report": ".local/dev088-native-leaf/compile-round1/report.json",
+      "sha256": "ebf944794a6c7f1f9cd6d395b86c18614032b741964947cb28b36175b607585e",
+      "seconds": 1.782,
+      "sourceAndToolInputs": 84,
+      "protectedCount": 164,
+      "inputsUnchanged": true,
+      "allOwnedGroupsGone": true,
+      "diagnostic": "Perry LLVM lowering of importTraceEnvelopes: ArrayPush local not in scope",
+      "partialCodegenOrStubsAllowed": false,
+      "canonicalChangedToWorkAroundCompiler": false,
+      "compatibilityCandidate": {
+        "path": ".local/dev088-native-leaf-v2/stack-scope-only.patch",
+        "sha256": "86ac81d2e6b4da89ec570b62063958fcb89c603e1de0e2481b6eefba44ad4433",
+        "change": "Move transient traversal stack from loop scope to function scope; preserve structural walk order/bounds",
+        "actualUnchangedNodeCases": 85,
+        "closedNodeGraphInputs": 2,
+        "transportTripwireAttempts": 0,
+        "nativeCompile": "NotRun",
+        "canonicalPromotion": false
+      }
+    },
+    "canonicalContractSha256": "54ac5245cd067b51c83e87321f09cf48975e91707b3022e067c69852ed479142",
+    "canonicalCompileReport": ".local/qualification/offline-trace-native-2603f282ca55/report.json",
+    "canonicalCompileReportSha256": "69b5ba3af4ff300c964b9e8287d138418134316deb7ac66eb434c71eacf1a885",
+    "canonicalBodyReport": ".local/qualification/offline-trace-native-2603f282ca55/report.json",
+    "canonicalBodyReportSha256": "69b5ba3af4ff300c964b9e8287d138418134316deb7ac66eb434c71eacf1a885",
+    "permanentCommand": "python3 tests/offline_trace_native_test.py",
+    "permanentReport": ".local/qualification/offline-trace-native-2603f282ca55/report.json",
+    "permanentReportSha256": "69b5ba3af4ff300c964b9e8287d138418134316deb7ac66eb434c71eacf1a885",
+    "permanentMethods": 1,
+    "representativeNativeChecks": 53,
+    "protectedCount": 164,
+    "sourceToolProtectedUnchanged": true,
+    "allGroupsGone": true,
+    "partialCodegenOrStubs": false,
+    "NodeBackendFallback": false,
+    "notRun": [
+      "Exhaustive native hostile-input combinations",
+      "Main/API/storage/IAM integration",
+      "Actual OS network capture",
+      "Full DEV-088 acceptance"
+    ],
+    "permanentFiles": {
+      "tests/offline_trace_native_test.py": "5dc5a2b7404d801d53d3ba1816085243121b68751e542cb97acdce3ed96c3674",
+      "tests/fixtures/offline_trace/native.ts": "ff86c21da3d9a4c2596a0b4d54128b572c5cbf7aefa01bae178e1f58fcc7b299",
+      "tests/fixtures/offline_trace/qualification/bounded-child-v2.py": "ff1ef8be8d974e6959659d5d2b6e817cbad449f342155c571ac70ff3e5b0d086",
+      "tests/fixtures/offline_trace/qualification/owned-group-v2.py": "a8b6bd5d5bfb2ca26a393eed6b381419c5a39aa2933322b1cbb4b13cd698d62d"
+    },
+    "priorPermanentReport": {
+      "path": ".local/qualification/offline-trace-native-d8e7afb00ebc/report.json",
+      "sha256": "48a76186f8a42231994f89ac1312ea3a893a6416cf2bda74c2291566834a8377"
+    },
+    "prior17CurrentSourceQualification": {
+      "canonicalContractSha256": "6a2c4e29b62559c3ef1c21a78a8e74c73f5987b3cea09a418e2506495a36b52f",
+      "canonicalCompileReport": ".local/dev088-native-leaf-canonical/compile-round1/report.json",
+      "canonicalCompileReportSha256": "acf541d63936115468f9cfb26ccee2ff47fa3a21a2bb22843510ff1b95207bc5",
+      "canonicalBodyReport": ".local/dev088-native-leaf-canonical/body-round1/report.json",
+      "canonicalBodyReportSha256": "0cd97b05ddf626aa8cc9efb21ff66240512eafa198d784708909f0cd0891ea1e",
+      "permanentReport": ".local/qualification/offline-trace-native-00e38adfb0f2/report.json",
+      "permanentReportSha256": "7065c1f8d56f49e2c05bdb680def8552ba563805316b37a8ce65f9726a7df090",
+      "representativeNativeChecks": 17
+    },
+    "compileSeconds": 3.17,
+    "bodySeconds": 0.643,
+    "bodyWatchdogSeconds": 15,
+    "finiteHostileInputCases": "Input/line/UTF8frame/record/depth/two-million-node ceilings, malformed envelopes/decoder, alias/correlation/calendar/offset errors; exhaustive combinations remain unqualified.",
+    "expandedPriorFailures": [
+      {
+        "report": ".local/qualification/offline-trace-native-5decdb0e71d8/report.json",
+        "status": "TimedOutAtUnchanged15SecondBodyWatchdog",
+        "completedCases": null,
+        "nodeLimitInputPrepared": null,
+        "ownedGroupsGone": true,
+        "sourceToolProtectedUnchanged": true
+      },
+      {
+        "report": ".local/qualification/offline-trace-native-f16a0fff756f/report.json",
+        "status": "TimedOutAtUnchanged15SecondBodyWatchdog",
+        "completedCases": 22,
+        "nodeLimitInputPrepared": null,
+        "ownedGroupsGone": true,
+        "sourceToolProtectedUnchanged": true
+      },
+      {
+        "report": ".local/qualification/offline-trace-native-565785bbde3c/report.json",
+        "status": "TimedOutAtUnchanged15SecondBodyWatchdog",
+        "completedCases": 22,
+        "nodeLimitInputPrepared": null,
+        "ownedGroupsGone": true,
+        "sourceToolProtectedUnchanged": true
+      },
+      {
+        "report": ".local/qualification/offline-trace-native-b2edb5d2e8c7/report.json",
+        "status": "TimedOutAtUnchanged15SecondBodyWatchdog",
+        "completedCases": 22,
+        "nodeLimitInputPrepared": true,
+        "ownedGroupsGone": true,
+        "sourceToolProtectedUnchanged": true
+      }
+    ],
+    "changes": "Early UTF16 lower-bound rejection; exact ASCII byte fast path; reverse-order depth-first traversal with one frame per active container. Accepted bounds, node/depth accounting, omission and correlation unchanged. All prior failures and source snapshots retained.",
+    "initialCanonicalPromotion": ".local/dev088-native-leaf-v2/promotion.json"
+  },
+  "initialFoundationVerification": {
+    "permanentPythonMethods": 1,
+    "controlledNodeCases": 48,
+    "strictTypeScript": "Passed",
+    "globalProductionTypeScript": "Passed",
+    "actualBundledSourceInputs": 2,
+    "contractImports": 0,
+    "transportAndTimerTripwireAttempts": 0,
+    "sourcePinsBeforeAfter": "Four permanent contract/fixture inputs unchanged in focused wrapper"
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "task": "DEV-032",
+  "qualifiedAt": "2026-12-25T14:10:01.370022+00:00",
+  "cleanResult": {
+    "path": ".local/qualification/dev032-3_sh_mj1/result.json",
+    "sha256": "848f086966de1573e72735f8d50e3cd220bed5bd2b05b059e18c594639700d71",
+    "sourceInventorySha256": "32c22c37c078ecfc392241fd445ae29d0f9af2818047a4fcfba4688bf40e5574",
+    "functionalSourcesMatchCurrentWorkspace": true,
+    "snapshotRetained": true
+  },
+  "hostTools": {
+    "mode": "accounts",
+    "beforeInstall": false,
+    "passed": true,
+    "checks": [
+      {
+        "name": "supported-host",
+        "ok": true,
+        "version": "macOS-27.2.1-arm64-arm-64bit; Python 3.11.6"
+      },
+      {
+        "name": "node",
+        "ok": true,
+        "version": "v22.23.2"
+      },
+      {
+        "name": "npm",
+        "ok": true,
+        "version": "10.8.2"
+      },
+      {
+        "name": "@perryts/perry",
+        "ok": true,
+        "version": "0.5.1665"
+      },
+      {
+        "name": "typescript",
+        "ok": true,
+        "version": "5.9.3"
+      },
+      {
+        "name": "pg",
+        "ok": true,
+        "version": "8.16.3"
+      },
+      {
+        "name": "ws",
+        "ok": true,
+        "version": "8.23.4"
+      },
+      {
+        "name": "jsonschema",
+        "ok": true,
+        "version": "1.5.0"
+      },
+      {
+        "name": "keycloak-js",
+        "ok": true,
+        "version": "26.2.5"
+      },
+      {
+        "name": "project-perry",
+        "ok": true,
+        "version": "perry 0.5.1665"
+      },
+      {
+        "name": "xcode-tools",
+        "ok": true,
+        "version": "/Library/Developer/CommandLineTools"
+      },
+      {
+        "name": "llvm-object-tools",
+        "ok": true,
+        "version": "LLVM version 23.1.8-rust-1.103.0-nightly"
+      },
+      {
+        "name": "initdb",
+        "ok": true,
+        "version": "initdb (PostgreSQL) 18.6 (Homebrew)"
+      },
+      {
+        "name": "pg_ctl",
+        "ok": true,
+        "version": "pg_ctl (PostgreSQL) 18.6 (Homebrew)"
+      },
+      {
+        "name": "psql",
+        "ok": true,
+        "version": "psql (PostgreSQL) 18.6 (Homebrew)"
+      },
+      {
+        "name": "docker-engine",
+        "ok": true,
+        "version": "27.5.1"
+      },
+      {
+        "name": "docker-compose",
+        "ok": true,
+        "version": "5.6.1"
+      }
+    ]
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "a7e0a3361001a29e97112291adf72e946891751fb91c7d9cc5d3c50cd44cbe76"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "2b8152ba86952897c1f0716ff120947e54745d421a11740d03aa97e7d5b496e1"
+    }
+  },
+  "steps": [
+    {
+      "name": "published-scoped-npm-selection",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 0.618
+    },
+    {
+      "name": "published-pre-install-doctor",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 1.425
+    },
+    {
+      "name": "published-locked-install",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 1.839
+    },
+    {
+      "name": "published-installed-doctor",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 1.254
+    },
+    {
+      "name": "published-approved-artifacts",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 3.248
+    },
+    {
+      "name": "clean-accounts-startup-and-readiness",
+      "passed": true
+    },
+    {
+      "name": "published-optional-cli-build",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 9.054
+    },
+    {
+      "name": "real-account-first-result-and-investigation",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 8.566
+    },
+    {
+      "name": "sigint-releases-application-ports",
+      "passed": true
+    },
+    {
+      "name": "clean-accounts-startup-and-readiness",
+      "passed": true
+    },
+    {
+      "name": "real-application-restart-evidence-and-new-run",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 1.772
+    },
+    {
+      "name": "sigterm-releases-application-ports",
+      "passed": true
+    },
+    {
+      "name": "public-link-and-claim-checks",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 0.424
+    },
+    {
+      "name": "public-browser-and-publication-regressions",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 4.47
+    },
+    {
+      "name": "generated-specification-checks",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 0.698
+    },
+    {
+      "name": "cleanup-owned-database",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 0.264
+    },
+    {
+      "name": "cleanup-owned-identity",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 1.715
+    }
+  ],
+  "checks": [
+    {
+      "name": "real-account-first-result-and-investigation",
+      "tests": 3,
+      "log": ".local/qualification/dev032-3_sh_mj1/real-account-first-result-and-investigation.log",
+      "sha256": "2d5665692016238ced2cbd19b6c0593accf3cf1c60da4edf2417b3b763a57218"
+    },
+    {
+      "name": "real-application-restart-evidence-and-new-run",
+      "tests": 1,
+      "log": ".local/qualification/dev032-3_sh_mj1/real-application-restart-evidence-and-new-run.log",
+      "sha256": "fe91f0073855278d61df8467d70b5e629459037402e6ccacd5099e8bfd96d890"
+    },
+    {
+      "name": "public-browser-and-publication-regressions",
+      "tests": 64,
+      "log": ".local/qualification/dev032-3_sh_mj1/public-browser-and-publication-regressions.log",
+      "sha256": "19ac83e4ed84daab31d90e816886a1b2fd1625c5e945bdce1cfe8137960e53a9"
+    }
+  ],
+  "totalTests": 68,
+  "journey": {
+    "publicRegistrationUsed": true,
+    "workspace": "090c5fe3-11b7-468b-8fab-887015b29bdc",
+    "base": "/v1/workspaces/090c5fe3-11b7-468b-8fab-887015b29bdc/environments/local",
+    "stationId": "d2e55231-b15e-4fc3-993b-38a588a61947",
+    "passedRun": "c13cb041-db7e-4a10-af90-ad6a1ceeeb26",
+    "failedRun": "52b14467-e1d7-466f-bc9a-db06638e05b8",
+    "failedFramesSha256": "a4e0c83112cd8c6381ce7617a2a2ad8f8a7ca56f59b0fb3cf0712598268d7944",
+    "failedEpochs": [
+      "294a82b0-b071-4ce0-b98b-ff2d669b7423"
+    ],
+    "failure": {
+      "expected": 150,
+      "observed": 123,
+      "action": "MeterValues",
+      "sequence": "53"
+    },
+    "userId": "e7ba4176-701d-43be-8e59-9f70432c05d3",
+    "restartVerified": true,
+    "recoveredRun": "619ea44c-2a04-40fa-9f06-43e77d05496c",
+    "recoveredEpochs": [
+      "fb6697d0-061a-45ff-adba-15c8fdfcc322"
+    ]
+  },
+  "coverage": [
+    "A fresh source snapshot excludes inherited dependencies, builds, .local state, credentials and databases. Scoped npm 10.8.2, preflight, locked install, installed doctor and approved-artifact preparation execute successfully without modifying global npm.",
+    "The published Python startup entry builds native Perry/browser assets and initializes independent PostgreSQL/Keycloak/Mailpit services. Customer tests use that coordinator\u2019s actual application database, not the owner stack or a substitute fixture API.",
+    "The same account created through public registration completes real local verification/recovery mail, MFA, organization/workspace setup, station creation, Passed execution and deliberate Failed/Blocked energy assertion (150 expected, 123 observed) with its actual MeterValues source and JSON/JUnit report.",
+    "After coordinator stop/restart, original failed frames retain their exact digest. An explicitly admitted corrected run passes with a new epoch and leaves the original failure intact. Current authority is checked using an explicitly issued scoped credential; fixture tokens are cleared and accounts revoked afterward.",
+    "Local native CLI, SDK/MCP and public route/fragment/publication/preview checks execute from the clean built source. Only owned services are stopped and data remains for review."
+  ],
+  "limitations": [
+    "Clean source/dependency/runtime state on the current prerequisite-equipped macOS ARM64 host, not a fresh operating system.",
+    "npm may use integrity-checked registry cache; Docker may reuse pinned image layers.",
+    "No external OAuth/SMTP, model, cloud, physical device or full release/NFR acceptance.",
+    "Backend OIDC/HTML verification/recovery/enrollment is not interactive browser enrollment, screen-reader, contrast or zoom coverage.",
+    "The source snapshot receives its own real local Keycloak/Mailpit/PostgreSQL services and actual application database; no owner runtime/configuration is copied.",
+    "68 is the observed test execution count; the inherited publication-boundary checks also run within the expanded public-page suite. It is not a cumulative count of all historical checkpoints.",
+    "Fresh prerequisite-equipped macOS ARM64 source/dependency/runtime state is not a fresh operating system or cross-platform installer qualification.",
+    "OIDC form integration is not interactive browser password/authenticator enrollment coverage. Full rendered accessibility/zoom and whole release acceptance remain open."
+  ]
+}

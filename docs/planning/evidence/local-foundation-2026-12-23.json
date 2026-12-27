@@ -1,0 +1,169 @@
+{
+  "title": "W1 local run-integrity and immutable admission engineering evidence",
+  "recordedAt": "2026-12-23T13:20:38.204755+00:00",
+  "closedTasks": [
+    "DEV-020"
+  ],
+  "scope": "Bounded local engineering qualification; no whole release/AC/DX acceptance promotion.",
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s tests -p native_api_test.py -v",
+      "result": "Passed",
+      "cases": 30,
+      "log": ".local/integrity-final-api-tests.log"
+    },
+    {
+      "command": "npm run test:ocpp",
+      "result": "Passed",
+      "cases": 9,
+      "log": ".local/integrity-protocol-tests.log"
+    },
+    {
+      "command": "npm run test:identity",
+      "result": "Passed",
+      "cases": 7,
+      "log": ".local/integrity-identity-tests.log"
+    }
+  ],
+  "sourceSha256": {
+    "apps/api/run_store.ts": "73c0efbffc340cb42461fae02aaac2e3c9120055af8352b3e1d4c41bc4b757c1",
+    "apps/api/runner.ts": "880fbbc3b8ab82ef1630eaa96de8aab447d3e8932b0401d22b59b7b29214c09a",
+    "apps/api/ocpp16.ts": "13771fbadce5a1f98ab95e73abb88f76f9c9225318c3f4925bc41b0e5591795e",
+    "apps/api/reference_csms.ts": "c6e44389ec616dd184b54cb1870c2660a853d1137c38a87fce71e0a2d6a7a8dc",
+    "apps/api/reports.ts": "761d95b2d45af1f6d12d79a3b62716059727df6178dc8b97598b7832eb21299f",
+    "apps/api/insights.ts": "4d94da975d739280bb4d793f429a41e155b8440aff0ddea7d73716f2e1cbdc84",
+    "apps/api/migrations/015_run_integrity.sql": "238b7f86a7427d9bf2de1ed59189983b0cc92c58009683d7e7671b94f5b81e5d",
+    "tests/native_api_test.py": "c49450bb03410e7b1a5e41065f7b5ab11380cde60840d81c2fe66d30a0a5e25e",
+    "tests/ocpp_native.mjs": "5d612c2b6474f82c2210629fb7321e83188fed8453c9a615536943b13224b5ac",
+    "scripts/qualify_clean_build.py": "d039326c5291f900678f5ec47f4aea4fce75cb71c751ed0b37db549534a4af9a"
+  },
+  "closedTaskEvidence": {
+    "DEV-020": [
+      "Six concurrent same-key requests return one persisted run and one creation audit",
+      "New model/suite revisions do not change the admitted snapshot",
+      "Baseline/engine/policy/fixture/seed/budget values remain frozen",
+      "Changed-body retry conflicts",
+      "Lost HTTP response retries recover the one logical run"
+    ]
+  },
+  "limitations": [
+    "Other W1 tasks and full 40 SCN/AC families, 24 DX cases and 20 NFRs remain pending",
+    "No external charger/provider, AI runtime, cloud deployment or package distribution approval is implied",
+    "Build qualification source snapshot and details are retained separately under .local/qualification"
+  ],
+  "cleanBuildQualification": {
+    "result": ".local/qualification/clean-build-rwpjs1iz/result.json",
+    "passed": true,
+    "host": "darwin",
+    "startedAt": "2026-12-23T13:18:27.063801+00:00",
+    "finishedAt": "2026-12-23T13:19:20.049196+00:00",
+    "commands": [
+      {
+        "name": "install",
+        "command": [
+          "npm",
+          "ci",
+          "--ignore-scripts"
+        ],
+        "exitCode": 0,
+        "seconds": 1.58
+      },
+      {
+        "name": "typecheck",
+        "command": [
+          "npm",
+          "run",
+          "typecheck"
+        ],
+        "exitCode": 0,
+        "seconds": 1.15
+      },
+      {
+        "name": "standards",
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+          "scripts/fetch_standards.py"
+        ],
+        "exitCode": 0,
+        "seconds": 3.24
+      },
+      {
+        "name": "native-api",
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+          "scripts/build_native.py"
+        ],
+        "exitCode": 0,
+        "seconds": 28.18
+      },
+      {
+        "name": "native-cli",
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+          "scripts/build_native.py",
+          "--source",
+          "apps/cli/main.ts",
+          "--output",
+          ".local/native/lab"
+        ],
+        "exitCode": 0,
+        "seconds": 7.82
+      },
+      {
+        "name": "browser",
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "exitCode": 0,
+        "seconds": 2.94
+      },
+      {
+        "name": "links",
+        "command": [
+          "npm",
+          "run",
+          "lint"
+        ],
+        "exitCode": 0,
+        "seconds": 0.23
+      },
+      {
+        "name": "planning-viewer",
+        "command": [
+          "npm",
+          "run",
+          "docs:check"
+        ],
+        "exitCode": 0,
+        "seconds": 0.46
+      },
+      {
+        "name": "regressions",
+        "command": [
+          "npm",
+          "test"
+        ],
+        "exitCode": 0,
+        "seconds": 3.48
+      }
+    ],
+    "buildRecovery": {
+      "failedSourcePreservesPublishedSite": true,
+      "missingToolGuidanceAndPreservation": true,
+      "restoredSourceAndToolBuildsSuccessfully": true
+    },
+    "listener": {
+      "mode": "local",
+      "runtime": "Perry",
+      "protocolExecution": "Internal OCPP 1.6J subset",
+      "runnerEnabled": false
+    },
+    "limitations": [
+      "Same supported host/toolchain, not a fresh operating system.",
+      "npm may use its integrity-checked package cache.",
+      "No PostgreSQL/Keycloak/provider/hardware/cloud acceptance is claimed."
+    ]
+  }
+}

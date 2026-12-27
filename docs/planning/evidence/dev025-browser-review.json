@@ -1,0 +1,44 @@
+{
+  "task": "DEV-025",
+  "reviewedAt": "2026-12-25T11:40:29.707514+00:00",
+  "method": "Owner-approved CUA review of actual native observations in a guarded disposable PostgreSQL/API/preview workspace.",
+  "sources": {
+    "apps/api/health_observations.ts": "f3a698451d92275b388b26e577b163365d9b1009242630b3fa4406a91f4af63e",
+    "apps/api/operations.ts": "84b2c0b3a46e6e8966b9921b6dd0ef838461640760d4e48a7c3edc4930ded5f7",
+    "apps/console/health_view.ts": "2c1e52a9cf5b9466bb3e732278b4532b0c7037187c347f758272382d3c81dbbd",
+    "apps/console/operations.ts": "92b49c28ef9708ee0e5ddd5a8961a2ec1194f7d7aad4570565eb83f9a717b8fe",
+    "apps/console/client.ts": "3102ee218164a91cb8a85f0834a6fe97da63687a3e82f583bcbbebd5f79970a6",
+    "apps/console/runs.ts": "dac0e938dc639b47a891e18aaeb3664e36e1d3df9ca0df78f7f66998531c1bd2",
+    "apps/console/trace_view.ts": "e7bf6f74355ce5098c7c3f160654d4207950c5391f1994572f950fb31fffeef1",
+    "packages/contracts/operation_schemas.ts": "e14bcbb1d069658fe8f42b101ef04ddfd4f733ab14074fa4d9e2e6adf6e6fbce",
+    "packages/ui/tokens.css": "86518e86b7a142a9cce9c10f67a92e180a175212949b9bfa0369768a119fc515"
+  },
+  "fixtureOutput": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-cyykwvhh",
+  "selectedRunFeed": {
+    "runId": "3c1dd895-68c6-430c-b4c0-08631b0e04a2",
+    "eventCursorCounts": {
+      "selected": 20,
+      "unfiltered": 0
+    },
+    "verifiedOwnedFixture": true
+  },
+  "observed": [
+    "Actual negative BootNotification RPC response is Degraded with CALLERROR and original valid envelope validation, distinct from an explicitly Disconnected station and historical InfrastructureError run.",
+    "Controlled response aging changes current freshness to Stale while retaining Last retained signal: Degraded, original timestamp and exact retained frame. A stale observation never erases its original negative classification.",
+    "A separate empty environment shows Unknown reference observation, no frame link, no active stations and no local problem runs while point-in-time API/database and actual worker observations remain independent.",
+    "Actual metrics metadata unavailability produces a safe dependency error, preserves refresh-button focus and renders prior values as neutral Last observed badges with an explicit historical/unavailable warning. Computed colors are neutral, not healthy green.",
+    "Restoring the owned source and explicit refresh obtains a fresh authorized observation without reloading or replaying any mutation.",
+    "A real twenty-second native workflow shows Ready/Healthy with accepted boot, original epoch, active leased owner, original sixty-second interval and 150-second expiry. A completed workflow instead shows Disconnected beside its retained healthy response, without claiming continuous uptime.",
+    "Original error frame links open and focus the exact retained disclosure, showing the valid error envelope and redacted payload. Return to internal health restores the health route.",
+    "At desktop 1280 and mobile 390 document width equals viewport width. Neutral light/dark surfaces reviewed. The mobile station-table region accepts keyboard focus and ArrowRight scrolling (356-pixel region, 539-pixel table, observed scrollLeft 40).",
+    "A selected-run Live trace view preserves its run filter and only that run in frame links. Guarded metadata confirms twenty selected-run event cursors and zero unfiltered event cursors; this fixes large-history investigation narrowing.",
+    "Current membership revocation followed by refresh removes all protected rows and source links. Restoring the disposable membership and explicit refresh recovers permitted data, retaining button focus.",
+    "Repeated health views keep the same original local problem identity and cause, separate cleanup/recovery and Not configured delivery with zero external attempts."
+  ],
+  "limitations": [
+    "Focused browser evidence only. Actual 200-percent browser zoom and complete rendered reduced-motion/contrast/screen-reader and whole SCN/AC/DX acceptance remain open.",
+    "Freshness expiry uses controlled metadata ages in the disposable database; the separate native station regression exercises a real sixty-second heartbeat.",
+    "Operational SMTP/webhook provider adapter, routing, retry/receipt qualification and external delivery remain gated/deferred under D11. This review does not claim they are implemented or activated.",
+    "No owner workspace was faulted; normal application configuration, external targets, physical devices and provider credentials were not changed."
+  ]
+}

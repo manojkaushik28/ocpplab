@@ -1,0 +1,170 @@
+{
+  "task": "DEV-030",
+  "qualifiedAt": "2026-12-25T13:34:00.184791+00:00",
+  "sources": {
+    "scripts/qualify_public_preview.py": "264775512a95b68ab48952892d0fe62ce28537114802d27737b3cd6c8911d079",
+    "scripts/pages.py": "4cdbb63f584eec2e7e1156f071bc8f1455a9118a165fc1ee08ce03b17b40de8a",
+    "scripts/website_content.py": "b394467bb2b075a45831ffcc29c15fcb0abcc51bc92cb490174061b06650c8cd",
+    "scripts/build.py": "fa73e0429b676a370a8ba28f1311c67d9cd56fa6631a8e8f31b9caa20b301e9b",
+    "scripts/dev.py": "43ebc94f9d587e8638440da749873dd585ad012fcd06b3d2ab01e91a556ea126",
+    "apps/website/src/bridge.ts": "480dd5a6114902ef5ea958acc772f49ee77cdaeb0afdf07d4604e8b0e076f5c4",
+    "apps/website/src/demo.ts": "c00fc0606248adcf74b5856555a122edd7dcec06c3d6e7fa6bb5e63303cdb9a2",
+    "apps/website/public/site.css": "9d6a3e9dc0b8da4b3d73a3b2d88038ca5f00342243d914bd7b6cf53710f34717",
+    "packages/ui/tokens.css": "86518e86b7a142a9cce9c10f67a92e180a175212949b9bfa0369768a119fc515",
+    "packages/contracts/catalog.ts": "f4d7e1fc5e19bca1f80b4fdba9aa674d1100f6b999c509ef993d4696ee7a80fe",
+    "tests/test_public_website.py": "fa048b8a1f8ed03737a175e6d1559bc196d658d5ca25a37e0940b658de8a2271",
+    "tests/website_examples_test.py": "952eb7a7d86d8ed1afa7a220d93c98144e68758ce7fc7eaa126b88cd144f082a",
+    "tests/workflow.mjs": "3ff105db00c7a3095e969c86f683012091bf3e9cd306cfae9b227679e5c0873b",
+    "tests/preview_bridge.mjs": "266e62387e488fde426cd5ef7110cb6326826494cae107ba0472f621c5275e38",
+    "tests/test_preview_bridge.py": "18c2bf56ac46257fa86326c52cbc5d7c236d1760bbc2f548403d2632db4d0767",
+    "packages/clients/python/evcharginglab/__init__.py": "75a04e75d8e180ffad6ea93215fe89397abbc0cfdee269fab9a38077852cbf95",
+    "packages/clients/typescript/src/index.ts": "e62f28e22e8bdf72ff3d91c29e0eba50c1d819516021982413a951e6bdc34710"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "a28b0cc2c9f859f4a31afcbc8acf3af8d8d9d83a62507e16ec4354e4d5a4cc36"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "ab96b0972fa6d6920510df11905bcc8d709971ff9149e5f5f3af58806c3daba7"
+    }
+  },
+  "siteManifestSha256": "5e88f4bc7f4e9583e2639052c0732f49b2c249b9867d32b766b7da22be556b16",
+  "catalogRevision": "local-v1.15",
+  "publicAccountRoutes": 30,
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev030-qualification-types.log",
+      "logSha256": "7ebd5c38c0c805cb3fbb636946889d3bd15a2ce7f16e0fa0d783c400b2498f53"
+    },
+    {
+      "name": "public-links",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/check.py"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev030-qualification-public-links.log",
+      "logSha256": "f473184c26a1a1c9b4c96fc6d4917208acaafa5255fb1ef127b8d91603110986"
+    },
+    {
+      "name": "unit",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 62,
+      "exitCode": 0,
+      "log": ".local/dev030-qualification-unit.log",
+      "logSha256": "fd085c966fd01f5936a4b4a421210d4747739945f0948f2b77fd14f67ad412c7"
+    },
+    {
+      "name": "published-examples",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/website_examples_test.py"
+      ],
+      "tests": 1,
+      "exitCode": 0,
+      "log": ".local/dev030-qualification-published-examples.log",
+      "logSha256": "e8b5e5681ca2f06a10dc0584ba3f5b69a9866199a24a4a91d5a433af7177346f"
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev030-qualification-docs.log",
+      "logSha256": "866e849ba1cc80864ae17ec451910deb381d9ef7a53374a1b06cad22fd968d1b"
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "exitCode": 0,
+      "log": ".local/dev030-qualification-viewer.log",
+      "logSha256": "8e43d080086e1b7885efa9e3b64e90e1f2251b304bc787f8810067ac9021d553"
+    }
+  ],
+  "totalTests": 74,
+  "historicalCheckpoint": {
+    "path": "docs/planning/evidence/dev029-public-website.json",
+    "sha256": "dd446c13d689f8a001871669ebc1d3a8328075114453b552fa972f2533a13a57",
+    "sameSources": false
+  },
+  "coverage": [
+    "Actual Perry-compiled WASM exercises reduced-motion completed entry, playback, pause, completion, reset, direct stage bounds and repeated failure toggles with network/WebSocket/HTTP constructors denied.",
+    "The shipped ESM DOM bridge executes nine controlled host checks: reduced-motion/manual controls, timeout/late recovery, immediate missing-engine failure, preference/visibility priority pause, failure/report/reset agreement, dialog/trigger focus, bounded action queue and clipboard success/rejection. These are controlled-host cases, not real browser preference or assistive-technology coverage.",
+    "Generated no-JavaScript preview controls begin disabled and findings Pending, with an independent static report path. Actual HTTP publication/link/anchor and real-credential published SDK regressions remain exercised.",
+    "Real isolated browser observations and local request-log boundary evidence are recorded separately. Native API and CLI binaries remain unchanged."
+  ],
+  "limitations": [
+    "74 affected tests are a separate checkpoint; the nine controlled bridge cases are inside one unittest and are not separately inflated into the total.",
+    "Actual browser reduced-motion preference, complete cross-origin browser network instrumentation, assistive-technology/contrast/200-percent zoom and whole release/publication acceptance remain open.",
+    "Local request logs establish the observed same-origin paths only. The denied-transport execution host and import boundary supplement rather than replace full browser network inspection.",
+    "No external target, identity provider, hosted deployment or model activation occurred."
+  ]
+}

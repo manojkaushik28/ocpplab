@@ -1,0 +1,35 @@
+{
+  "task": "DEV-030",
+  "reviewedAt": "2026-12-25T13:35:01.502242+00:00",
+  "origin": "http://evlab-public-029.localhost:61619",
+  "siteManifestSha256": "5e88f4bc7f4e9583e2639052c0732f49b2c249b9867d32b766b7da22be556b16",
+  "observed": [
+    "1280px browser Play completes all six stages, returns to Available, shows transaction 41 completed, 123 Wh and 12 illustrative frames; playback stops with Replay workflow.",
+    "Failure toggle produces expected 150 Wh / observed 123 Wh in the actual meter dialog and linked sample report. Escape returns focus to the original finding.",
+    "Reset clears failure and restores initial logical time; direct Start shows Charging, 0 Wh and 8 frames. 320px document width remains 320.",
+    "Explicit Play/Pause settles with aria-pressed=false; StartTransaction response detail displays the actual paired synthetic request and correlation sample-start.",
+    "Owned engine asset refusal returns 503, exposes static-report recovery and disables workflow controls. Static report opens independently. Restoring the owned asset allows a new navigation to initialize and complete playback.",
+    "Viewport override reset; all created QA tabs closed."
+  ],
+  "localRequestLog": {
+    "path": ".local/dev030-public-preview.log",
+    "sha256": "77207d1a66154338d41113638a2f9426f99ad635eeef35a95f2b2f9ee544fa40",
+    "requests": 33,
+    "observedPrivateRequests": 0,
+    "paths": [
+      "/assets/apps/website/src/bridge.js",
+      "/assets/packages/test-fixtures/charging.js",
+      "/assets/perry-demo.js",
+      "/assets/site.css",
+      "/assets/tokens.css",
+      "/demo/index.html",
+      "/developers/sdk/index.html",
+      "/sample-report/index.html"
+    ]
+  },
+  "limitations": [
+    "Same-origin server log is not complete browser cross-origin network instrumentation.",
+    "Reduced-motion preference changes, hidden-document queue clearing, timeout/late recovery and clipboard rejection ran in the shipped-bridge controlled host, not through OS/browser preference manipulation.",
+    "Actual browser zoom, full contrast/screen-reader and whole release/publication acceptance remain open."
+  ]
+}

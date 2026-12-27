@@ -1,0 +1,174 @@
+{
+  "format": "evlab-device201-runtime-evidence-portable@1",
+  "recordedAt": "2026-12-26T16:11:08.914525+00:00",
+  "status": "Ignored shared original-reader extraction and same-scope Ready/Open/Transition implementation qualified by finite controlled fixtures; actual PostgreSQL/IAM/retained actor/native/central composition Not run",
+  "patch": "runtime-evidence-portable.patch",
+  "patchSha256": "cded35d61f28be76db1d4ac77f5db79bab00138648f8c5ac1b29111db913e500",
+  "canonicalRelativePins": {
+    "apps/api/device201/connection/postgres.ts": "029a182647cd25805bd7071ac370886bf8b3961cd495a694bdd0bbf4b577cff7",
+    "apps/api/device201/connection/originals.ts": "089babdd91325e9d4bf92ce5c47daf80ca4691711b5511fe1c7ce28ef025324a",
+    "apps/api/device201/runtime-evidence.ts": "88be677ec987a20a3239cdb39d2e73d7014e618bdfd1492f8de6eb4af8da5ed3",
+    "tests/fixtures/device201_connection_sql/producer_fixture.ts": "753eb118cfb6db6cfe96f87752e46e2a87c8b1eade7337bfa4779ab078046cc1",
+    "tests/fixtures/device201_runtime_evidence/fixture.ts": "5d765e980c73f309d87bff464f2cd2c41b554344f7e1b17fab46e6a326e3289d",
+    "tests/fixtures/device201_runtime_evidence/tests.ts": "827c9ee16879860f265ec0672e38263be147f4be7205af720708cd6d5fbfd6a0",
+    "tests/device201_runtime_evidence_test.py": "0420e713f8f18b1daa82876a33faecee959b6a37eef5dc1ad0e181f79e11173d"
+  },
+  "specSha256": "c407e1fe0e9f3627106f4dd98bf5adc23c924873b48903a1d3ac13c7f7d45f30",
+  "qualifiedInputInventory": {
+    "path": "qualified-input-pins.json",
+    "files": 228,
+    "sha256": "d214f0064ce86e4b0232da93567788516d0617c05266e3d38a10e350caf45e41"
+  },
+  "excludedStandardsTypeDependency": {
+    "path": "source/apps/api/device201/runtime-execution.ts",
+    "sha256": "cfabe30fe48cc88cd9ae3514314bf95fac6f150b04cc06883841eb82b8118339",
+    "scope": "Type-only RuntimeExecutionEvidence/three return interfaces from standards agent draft; excluded from this patch; central promotion must provide canonical module. No duplicate interface or fake execution implementation."
+  },
+  "checks": {
+    "strictTypeScript": {
+      "passed": true,
+      "log": "typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controlledSameScopeEvidence": {
+      "tests": 38,
+      "pass": 38,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 379.870458,
+      "log": "tests.log",
+      "sha256": "55dc3f3c979b0ff899af22e710188e78b6e2b39c19686741560f2d7de3bde4c2"
+    },
+    "normalConnectionRegression": {
+      "tests": 46,
+      "pass": 46,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 624.37775,
+      "log": "connection46.log",
+      "sha256": "0e6e102269e0eba2a0a1a5c7c40e2d64b727d63860d8602de9936f9312cc910a",
+      "scope": "Preserved full extraction regression from the preceding37 graph; files it exercises are unchanged by the subsequent helper deadline-tail fix."
+    },
+    "currentProducerRegression": {
+      "tests": 70,
+      "pass": 70,
+      "fail": 0,
+      "skipped": 0,
+      "elapsedMs": 320.329625,
+      "log": "producer70.log",
+      "sha256": "601c811a14553b9601b2106068f7e6eae2bf34c9b24a0b75757b69296767ece1",
+      "scope": "Preserved full extraction regression from the preceding37 graph; files it exercises are unchanged by the subsequent helper deadline-tail fix."
+    },
+    "portablePythonRunner": {
+      "passed": true,
+      "methods": 1,
+      "controlledGroups": 38,
+      "elapsedSeconds": 0.876,
+      "log": "portable-runner.log",
+      "sha256": "17c77f7120ed6010b40352ea559815c68589be19736d31d91ce367b56c0b27c9"
+    },
+    "gitApplyCheck": "Passed without applying; seven canonical-relative targets",
+    "deadlineRegressionMutation": {
+      "classification": "ControlledRegressionMutation",
+      "historicalSource": "checkpoint37/inputs/apps/api/device201/runtime-evidence.ts",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "meaning": "New independent-clock regression fails under historical tail-replacement logic; current38 passes",
+      "log": "mutation-old37.log",
+      "sha256": "b7d6a25d5f7efe1a16b375deb57d4faa53d519c9bea4b5d345486b06e252b10c",
+      "probe": "mutation-check.cjs",
+      "probeSha256": "0168819b3453f39b9a320619a790a4c340b8c4c26717d312111d8727a44c4440",
+      "historicalHelperSha256": "57a174830baf803dc8b642d75796c49058147b41fd3a8a1a772197551646d69e"
+    }
+  },
+  "historicalFirstRun": {
+    "tests": 24,
+    "pass": 22,
+    "fail": 2,
+    "skipped": 0,
+    "elapsedMs": 333.831833,
+    "log": "checkpoint22of24/tests.log",
+    "sha256": "ac9d769d827216074341b7357216a7d38e8910abddfe61059ae933bcb980cda6",
+    "cause": "Initial count-query SQL double was incomplete; historical-author assertion included prior Disconnect transaction logs. Fixture-only corrections, no positive permission fallback introduced."
+  },
+  "sharedReader": {
+    "class": "PgConnectionOriginals",
+    "scope": "Extracted original frame/receipt/provenance/cap/proof integrity reused by normal46 adapter and execution evidence. Read-only and no former-author current grant. Not a new payload validator.",
+    "pairAssociation": "PgRuntimeConnection.assertOriginalPair performs existing WeakMap lookup only; no create/hydrate/rebind. Same actual instance required."
+  },
+  "methods": [
+    "assertOpenPredecessor(scope,ticket,actualOwnedOpening) -> original predecessor|null +checkFresh; full identity current-cursor evidence, no nested active/socket grant",
+    "assertReady(scope,ticket,actualOwnedConnection) -> exact actual original acceptedBoot/statusRequest/statusResponse refs+checkFresh; source-only identity, no DBcursor==oldactor requirement",
+    "assertTransition(scope,ticket,actualOwnedTransition) -> original causal source refs+checkFresh; Initial/Reset/Reconnect Ready, closed Reset/Reconnect Connecting, original Disconnect/Detached; source-only identity for all CAS paths"
+  ],
+  "currentGrantBoundary": "Execution owner alone authorizes current Session/acting Step/Command and validates exact old actor/new DB intent ledger. These helpers do not call a current former-author grant or create a transaction, CAS, receipt or wire permit.",
+  "idempotence": "Per same ExecutionScope plus exact original observation/intent; one hook, immutable first tail and newest source/observation tail only. Checking rereads never register a hook, renew the first deadline or silently rebind a new actor.",
+  "qualificationBoundary": "Controlled SQL/actor/intent/authority/CAS doubles, with original selected Boot/Status/Reset payload schema verdicts used by fixture. No actual PostgreSQL, live IAM, actual owned retained actor/socket or native qualification. Root identity43 and prior actor/opening/transition/socket evidence remain separate.",
+  "coverage": [
+    "Old actor/new DB cursor Ready and every causal transition; repeated afterFence reads/hook idempotence",
+    "Initial actor0/rev1 + original identity/no history/null predecessor; clone/expired opening denied",
+    "Reconnect actual disposed pair map + original Detached/Complete source, current exact live step and original Boot integrity; former author not a new grant",
+    "Reset original command/received/reply/effect/private source + actual Reboot close and strict original cap; no fabricated Detached",
+    "Causal Reset/Reconnect Ready with actual current Boot/Status pointers and original Attached source/handshake",
+    "Private source/pair/cap/step/identity/creator/frames/wire/request loss, no writes/backfill/nested active",
+    "Status pointer and actor revision changes after source waits/final tail, not silent rebase",
+    "Reset DB deadline anchor with conservative monotonic/wall final elapsed; wall advance/rollback cannot extend cap",
+    "Normal connection full identity checks and current producer guards preserved by46/70 regressions",
+    "Backward DB wall movement on repeated explicit/afterFence evidence reads cannot renew the first monotonic Reset actuation window."
+  ],
+  "notRun": [
+    "Actual SQL/schema application/trigger/FK/retention and real connection/transaction rollback",
+    "Established account/session/developer credential current IAM in combined retained factory",
+    "Actual private retained actor and socket interaction through ExecutionPort/helper",
+    "Native Perry and API/catalog/worker/client activation or whole product acceptance"
+  ],
+  "protection": {
+    "normal": {
+      "dist/site-manifest.json": "6ba86f93f8ce1d51c749f814e55b21dc2fb6aeb339638fc733e891111cd2b3c7",
+      ".local/native/control-api": "8b6c4d96c7b123956f21c45a04232a587c6787a25a44454bc3d2213fcffedbc0",
+      ".local/native/lab": "251bad15440d54bd73c50e157f45ccbbe277da8b2d696f1f12a0a1b047824f15"
+    },
+    "protected": {
+      ".local/identity/app.json": "36a607eee81c819cddf1fa189f23e60576b14a65a16714729bdcb824505c313e",
+      ".local/identity/providers.json": "550f0a9990f3a3fb7e43e9680e9ef30fa4a7a31763c720fc58ebaaae64277c40",
+      ".local/identity/secrets.json": "4a57b9344c95f42a5eea798df4e1ac521061f3aeed4ed7618ef8e83e501d6e91",
+      ".local/identity/smtp.json": "922427346123764b13fa5f9b983c0c85a5787355a710a30db877ca6659c977be",
+      ".local/assistant/config.json": "346aeadf5effd2ef6c6e5de6265b56c0916c3c7e8df0271f3a9feb9edd5c1661",
+      ".local/assistant/native-qualification.json": "bfc61e1bc136ce764609cdcb0aeb03bc1b2ab3b3d7fc06ed49705a0c42effdb3",
+      ".local/identity/compose.env": "2495a73dcebba9f9b05584a7604fdb06d41663966bcca75af3a6cb0a18768ee2"
+    }
+  },
+  "normalThreeAndProtectedSevenUnchanged": true,
+  "unchangedInactiveConnectionSchemaSha256": "55fd8c9a1fddffc3eef9fa3f7d78301699da9eef93adadbacd7489fbd3615bc1",
+  "cleanup": {
+    "canonicalEdits": false,
+    "nativeCompiler": false,
+    "actualSqlOrServices": false,
+    "processes": "All test Node/Python processes exited",
+    "temporaryRunnerBundle": "Removed by TemporaryDirectory"
+  },
+  "historical37": {
+    "path": "checkpoint37",
+    "status": "Preserved prior37/37 controlled result and seven source inputs; superseded by38 only for the deadline-tail correction, not relabelled as updated qualification.",
+    "reportSha256": "28aa842d7867592df9cfc861ebb56876b84d0e0d01e52ce40a505deff41d62f8",
+    "patchSha256": "931933747c523ea8a45109b980920db7c9c552b1cdf679b02dab089d37dbc9b1"
+  },
+  "initial38FixtureClockCorrection": {
+    "log": "checkpoint38-fixture-clock/tests.log",
+    "sha256": "44e4c81b1e20a1299cdebad040c9ca9bcea40feaf7cea6184df773425f0e8ca6",
+    "meaning": "Independent DB/wall and monotonic clock fixture required wallOverride to avoid adding monotonic elapsed twice; initial38 fixture-only failure preserved."
+  },
+  "deadlineNonRenewal": {
+    "policy": "Each same-key evidence State retains an immutable originalTail plus only the newest currentTail. Both must pass. Rereads/afterFence can refresh source observations but cannot discard the first bounded monotonic actuation deadline.",
+    "bound": "At most two tails and one existing registered hook per scope/key; no recursive self-tail capture or accumulating per-read tail array.",
+    "case": "Original remaining30s at monotonic0/DB10; reread monotonic29s/DB19 after backward wall movement; final monotonic31s denies RESET_ACTUATION_CAP_EXPIRED through final hook and both receipt tails.",
+    "historicalMutation": "The exact old37 helper fails this new test with Missing expected rejection; current38 passes."
+  },
+  "rootIntegration": {
+    "canonicalPromoted": true,
+    "wrapperSeconds": 0.702,
+    "sameCases": 38,
+    "originalDeadlineTail": "Original and latest monotonic tails retained; re-reading or backward DB time cannot renew Reset actuation deadline.",
+    "actualRetainedComposition": "Not run"
+  }
+}

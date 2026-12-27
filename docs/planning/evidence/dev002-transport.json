@@ -1,0 +1,601 @@
+{
+  "task": "DEV-002",
+  "startedAt": "2026-12-24T03:12:08.875083+00:00",
+  "scope": "Bounded local native WebSocket upgrade, text frames, correlation, deadlines, cancellation, closure and reconnect epochs.",
+  "limitations": [
+    "Current supported macOS architecture and pinned native toolchain only.",
+    "No TLS, compression, external or physical charger interoperability or complete OCPP certification claim.",
+    "Closing a local wait does not prove cancellation of a remote command effect.",
+    "No whole SCN/AC family or release acceptance is implied."
+  ],
+  "passed": true,
+  "sources": {
+    "apps/api/ocpp16.ts": "e12c0aba1db9c1754b1f279fea7b488ed9394484aa45ff0a8669cb753fbb15a2",
+    "apps/api/reference_csms.ts": "be992305f4b2d4b6c7d17e3ade973f81ebe08cbd5e88b362b5d13829ef3e8d8a",
+    "apps/api/ocpp-qualification.ts": "8e17d4481289833e6059383af8879c254e4425d8e9ab8b5a033141ced6d19230",
+    "apps/api/ocpp-server-qualification.ts": "e48d7e1bc71fc9253e02af10d2b74827f55bcb1bdab6df73a458d8df93b0302c",
+    "apps/api/websocket-compatibility.ts": "c9dbfb738dc539041bde24f2a9ed0d80995f9a1f397b4c3723db3a429230a4fa",
+    "tests/ocpp_native.mjs": "9825d32cbe1d7fc29877aa8c9158c832560755b4adcb0d9aef735c8e92c9495f",
+    "tests/ocpp_server_native.mjs": "6bf2ea5c2ee6b8ad5a1ad51bba9d38fbb5e23fdd0073a1d025bfaf1c955e4f3d",
+    "tests/websocket_native.mjs": "c8cc6adcf816b187a02c42c7efd99eb24368787272cc6c9053e8837aedd178e6",
+    "scripts/build_native.py": "0af72336fcd44955a4b24a1a036bfac4937f1c5844ce205d7249efcc6c83013d",
+    "scripts/runtime_compat.py": "1b5035b0218d8dc3637429e5672699a6fea2a819ebff0c1000d4c31cbf7a0eda",
+    "scripts/qualify_transport.py": "5e96fe0fa718a8c0510aa6589b9b51a1a2190df943a2e88aab66f5b3f1e4b562",
+    "package-lock.json": "7a6289347e953aad308e2586f43f764c2b05203fa52f77a8d10907c05b37af46",
+    "docs/standards/ocpp16-baseline-candidate.json": "819127cccb37d8b2fe0daaa61d562fdfca1e0669ab3e7eab73160d435c15523e",
+    "apps/api/run_store.ts": "22e84d6bf8dc5a3ee41c10991009e3e7cfe581d60ec9a06b1670b32cf0353bd5",
+    "tests/native_api_test.py": "c49450bb03410e7b1a5e41065f7b5ab11380cde60840d81c2fe66d30a0a5e25e",
+    "tests/identity_integration.py": "ace762b909ac2595f8cf91626301307cb13f99449ba3c0cbb66dd5d008b56053"
+  },
+  "steps": [
+    {
+      "command": [
+        "node",
+        "tests/ocpp_native.mjs"
+      ],
+      "exitCode": 0,
+      "log": ".local/qualification/dev002-client.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/ocpp_server_native.mjs"
+      ],
+      "exitCode": 0,
+      "log": ".local/qualification/dev002-server.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/websocket_native.mjs"
+      ],
+      "exitCode": 0,
+      "log": ".local/qualification/dev002-smoke.log"
+    }
+  ],
+  "builds": {
+    "ocpp-qualification": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/ocpp-qualification.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "57c67b1643cb5c24b84268ab8c72398dc8e8ead9ebe24a4040c5cb42d54ad5ec"
+    },
+    "ocpp-server-qualification": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/ocpp-server-qualification.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "eefff7f833da60c5513d895488ec10ab185b15a0c173e8ef854e0194ee71aeb1"
+    },
+    "websocket-compatibility": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/websocket-compatibility.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "6b7058047cd60a095b744e3e069b8b3e01d1a70f25b25bac77a67f9b3334913f"
+    }
+  },
+  "client": {
+    "task": "DEV-002",
+    "startedAt": "2026-12-24T03:12:21.945Z",
+    "runtime": "Native Perry with controlled Node loopback peer",
+    "completeSelection": true,
+    "cases": [
+      {
+        "scenario": "correlation",
+        "passed": true,
+        "milliseconds": 362,
+        "result": {
+          "valid": true,
+          "unmatched": 3,
+          "epochs": [
+            "f6de50eb-fdb6-4d7c-a2b2-d0d516f4d90f",
+            "f6de50eb-fdb6-4d7c-a2b2-d0d516f4d90f",
+            "f6de50eb-fdb6-4d7c-a2b2-d0d516f4d90f",
+            "f6de50eb-fdb6-4d7c-a2b2-d0d516f4d90f"
+          ]
+        }
+      },
+      {
+        "scenario": "callerror",
+        "passed": true,
+        "milliseconds": 20,
+        "result": {
+          "code": "NotSupported",
+          "diagnostics": []
+        }
+      },
+      {
+        "scenario": "invalid-response",
+        "passed": true,
+        "milliseconds": 18,
+        "result": {
+          "code": "INVALID_RESPONSE",
+          "diagnostics": []
+        }
+      },
+      {
+        "scenario": "timeout-reconnect",
+        "passed": true,
+        "milliseconds": 122,
+        "result": {
+          "first": "STEP_TIMEOUT",
+          "valid": true,
+          "newEpoch": true,
+          "unmatched": true
+        }
+      },
+      {
+        "scenario": "capacity",
+        "passed": true,
+        "milliseconds": 130,
+        "result": {
+          "ninth": "CAPACITY_EXCEEDED",
+          "pending": [
+            "STEP_TIMEOUT",
+            "STEP_TIMEOUT",
+            "STEP_TIMEOUT",
+            "STEP_TIMEOUT",
+            "STEP_TIMEOUT",
+            "STEP_TIMEOUT",
+            "STEP_TIMEOUT",
+            "STEP_TIMEOUT"
+          ]
+        }
+      },
+      {
+        "scenario": "oversize",
+        "passed": true,
+        "milliseconds": 31,
+        "result": {
+          "code": "CONNECTION_ERROR",
+          "diagnostics": []
+        }
+      },
+      {
+        "scenario": "disconnect",
+        "passed": true,
+        "milliseconds": 22,
+        "result": {
+          "code": "CONNECTION_CLOSED",
+          "diagnostics": []
+        }
+      },
+      {
+        "scenario": "sink-revoked",
+        "passed": true,
+        "milliseconds": 20,
+        "result": {
+          "code": "RUN_CANCELLED",
+          "diagnostics": []
+        }
+      },
+      {
+        "scenario": "receive-burst",
+        "passed": true,
+        "milliseconds": 202,
+        "result": {
+          "code": "RECEIVE_CAPACITY_EXCEEDED",
+          "diagnostics": [
+            "RECEIVE_CAPACITY_EXCEEDED"
+          ]
+        }
+      },
+      {
+        "scenario": "abrupt-disconnect",
+        "passed": true,
+        "milliseconds": 39,
+        "result": {
+          "code": "CONNECTION_CLOSED",
+          "diagnostics": []
+        }
+      },
+      {
+        "scenario": "cancel-before-send",
+        "passed": true,
+        "milliseconds": 244,
+        "result": {
+          "code": "CONNECTION_CLOSED"
+        }
+      },
+      {
+        "scenario": "cancel-inflight",
+        "passed": true,
+        "milliseconds": 113,
+        "result": {
+          "pending": [
+            "CONNECTION_CLOSED",
+            "CONNECTION_CLOSED",
+            "CONNECTION_CLOSED",
+            "CONNECTION_CLOSED",
+            "CONNECTION_CLOSED",
+            "CONNECTION_CLOSED",
+            "CONNECTION_CLOSED",
+            "CONNECTION_CLOSED"
+          ]
+        }
+      },
+      {
+        "scenario": "cancel-response",
+        "passed": true,
+        "milliseconds": 260,
+        "result": {
+          "code": "CONNECTION_CLOSED",
+          "settlements": 1,
+          "handlerCalls": 0,
+          "diagnostics": [
+            "LATE_RESPONSE"
+          ]
+        }
+      },
+      {
+        "scenario": "late-same-connection",
+        "passed": true,
+        "milliseconds": 339,
+        "result": {
+          "first": "STEP_TIMEOUT",
+          "valid": true,
+          "unmatched": true
+        }
+      },
+      {
+        "scenario": "abrupt-reconnect",
+        "passed": true,
+        "milliseconds": 38,
+        "result": {
+          "first": "CONNECTION_CLOSED",
+          "valid": true,
+          "newEpoch": true,
+          "unmatched": true
+        }
+      },
+      {
+        "scenario": "out-of-order",
+        "passed": true,
+        "milliseconds": 25,
+        "result": {
+          "clocks": [
+            "2026-12-23T10:00:00Z",
+            "2026-12-23T10:00:01Z",
+            "2026-12-23T10:00:02Z",
+            "2026-12-23T10:00:03Z",
+            "2026-12-23T10:00:04Z",
+            "2026-12-23T10:00:05Z",
+            "2026-12-23T10:00:06Z",
+            "2026-12-23T10:00:07Z"
+          ],
+          "ids": [
+            "0d841c27-1b50-432f-bb7d-589773f6c176",
+            "25d6aab1-3f3a-4c79-92c9-fcc09bb22eb4",
+            "283152fe-d0e1-4f93-b671-cbad53ba8e7b",
+            "6fcaf55b-2b0f-4eb9-9c22-aa1be07d3e40",
+            "180c676c-209c-4dba-84b9-2df3f428447a",
+            "8752fbf4-176b-4469-b81e-ccf8ba9eacb6",
+            "3ba5eff0-7f90-430d-abb5-1688d3d51066",
+            "ddce0cfb-1a7d-4c30-87e4-12578b307c7c"
+          ]
+        }
+      },
+      {
+        "scenario": "duplicate-call",
+        "passed": true,
+        "milliseconds": 44,
+        "result": {
+          "valid": true,
+          "handlerCalls": 1,
+          "diagnostics": [
+            "DUPLICATE_CALL"
+          ]
+        }
+      },
+      {
+        "scenario": "malformed-valid",
+        "passed": true,
+        "milliseconds": 43,
+        "result": {
+          "valid": true,
+          "handlerCalls": 0,
+          "diagnostics": [
+            "MALFORMED_FRAME",
+            "MALFORMED_FRAME"
+          ]
+        }
+      },
+      {
+        "scenario": "binary",
+        "passed": true,
+        "milliseconds": 20,
+        "result": {
+          "code": "BINARY_FRAME_REJECTED",
+          "diagnostics": []
+        }
+      },
+      {
+        "scenario": "no-subprotocol",
+        "passed": true,
+        "milliseconds": 17,
+        "result": {
+          "code": "HANDSHAKE_REJECTED"
+        }
+      },
+      {
+        "scenario": "wrong-subprotocol",
+        "passed": true,
+        "milliseconds": 16,
+        "result": {
+          "code": "HANDSHAKE_REJECTED"
+        }
+      },
+      {
+        "scenario": "upgrade-rejected",
+        "passed": true,
+        "milliseconds": 17,
+        "result": {
+          "code": "HANDSHAKE_REJECTED"
+        }
+      },
+      {
+        "scenario": "handshake-timeout",
+        "passed": true,
+        "milliseconds": 1018,
+        "result": {
+          "code": "HANDSHAKE_TIMEOUT"
+        }
+      },
+      {
+        "scenario": "close-unresponsive",
+        "passed": true,
+        "milliseconds": 2286,
+        "result": {
+          "forced": true
+        }
+      },
+      {
+        "scenario": "receive-byte-burst",
+        "passed": true,
+        "milliseconds": 225,
+        "result": {
+          "code": "RECEIVE_CAPACITY_EXCEEDED",
+          "diagnostics": [
+            "RECEIVE_CAPACITY_EXCEEDED"
+          ]
+        }
+      },
+      {
+        "scenario": "closed-handler",
+        "passed": true,
+        "milliseconds": 269,
+        "result": {
+          "code": "CONNECTION_CLOSED",
+          "settlements": 1,
+          "handlerCalls": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "scenario": "outgoing-oversize",
+        "passed": true,
+        "milliseconds": 40,
+        "result": {
+          "code": "FormationViolation",
+          "frames": 0
+        }
+      },
+      {
+        "scenario": "utf8-oversize",
+        "passed": true,
+        "milliseconds": 26,
+        "result": {
+          "code": "FormationViolation",
+          "frames": 0
+        }
+      },
+      {
+        "scenario": "outgoing-snapshot",
+        "passed": true,
+        "milliseconds": 210,
+        "result": {
+          "status": "Accepted",
+          "vendor": "Initial vendor"
+        }
+      },
+      {
+        "scenario": "incoming-sink-failure",
+        "passed": true,
+        "milliseconds": 35,
+        "result": {
+          "code": "CONNECTION_CLOSED",
+          "diagnostics": [
+            "EVIDENCE_OR_HANDLER_FAILURE"
+          ]
+        }
+      },
+      {
+        "scenario": "after-close",
+        "passed": true,
+        "milliseconds": 25,
+        "result": {
+          "code": "CONNECTION_CLOSED",
+          "frames": 0
+        }
+      },
+      {
+        "scenario": "nonlocal-endpoint",
+        "passed": true,
+        "milliseconds": 18,
+        "result": {
+          "code": "INVALID_LOCAL_ENDPOINT"
+        }
+      },
+      {
+        "scenario": "timeout-before-send",
+        "passed": true,
+        "milliseconds": 482,
+        "result": {
+          "first": "STEP_TIMEOUT",
+          "valid": true,
+          "diagnostics": []
+        }
+      },
+      {
+        "scenario": "timeout-response",
+        "passed": true,
+        "milliseconds": 496,
+        "result": {
+          "first": "STEP_TIMEOUT",
+          "valid": true,
+          "diagnostics": [
+            "LATE_RESPONSE"
+          ]
+        }
+      },
+      {
+        "scenario": "reconnect-cycles",
+        "passed": true,
+        "milliseconds": 197,
+        "result": {
+          "valid": true,
+          "epochs": [
+            "69d8492b-86ee-4d18-bf20-6ff43206c438",
+            "26956c13-6959-4fab-ae92-66993ac01dbc",
+            "8c288f25-1206-4fe8-ad11-cbbbb6440181",
+            "3f88c16b-88c0-445a-898f-0b4b5b57a354",
+            "b690c994-5ecb-4084-b6db-01d3977d867b",
+            "853366a8-e18f-48cd-83a2-623d342e01d0",
+            "4d389c4d-47a4-4795-9f15-1abb79f601e7",
+            "285f3037-d090-41cf-893b-abc5001b4aff",
+            "b10807b7-d55b-42de-9183-6457230afc34",
+            "78c056bd-f038-488e-a1af-7bf85506b857",
+            "a4d6d6d1-3065-4552-ad94-aa06548101b5",
+            "6d51aaf6-36b0-42e3-8411-63cf6fb1afeb",
+            "dc0511df-e1f2-4705-b78c-ab4374716445",
+            "a6658bbf-8da8-417e-ac1a-d81bbba6a798",
+            "4d5cc8b0-8050-4315-b472-77e15ca92854",
+            "efcfc89a-bc33-408d-88d5-6655da1ffdb0",
+            "eaefc0f8-8324-4c3b-9714-12cae149425c",
+            "0ff6b416-f1b9-45a9-a82f-9cc2a9c19be9",
+            "155b65ee-1b8d-49b9-9c5e-75ed6deda997",
+            "394933b8-a1d8-4249-9562-1c818f4ba01a"
+          ]
+        }
+      }
+    ],
+    "passed": true,
+    "finishedAt": "2026-12-24T03:12:29.422Z",
+    "sources": {
+      "apps/api/ocpp16.ts": "e12c0aba1db9c1754b1f279fea7b488ed9394484aa45ff0a8669cb753fbb15a2",
+      "apps/api/ocpp-qualification.ts": "8e17d4481289833e6059383af8879c254e4425d8e9ab8b5a033141ced6d19230",
+      "tests/ocpp_native.mjs": "9825d32cbe1d7fc29877aa8c9158c832560755b4adcb0d9aef735c8e92c9495f"
+    }
+  },
+  "server": {
+    "task": "DEV-002",
+    "startedAt": "2026-12-24T03:12:29.500Z",
+    "cases": [
+      "Non-upgrade HTTP refused",
+      "Unsupported WebSocket version refused",
+      "Wrong path refused",
+      "Missing OCPP subprotocol refused without consuming admission",
+      "Wrong OCPP subprotocol refused without consuming admission",
+      "Valid offered OCPP subprotocol selected after rejected attempts",
+      "Second station refused",
+      "Fragmented valid CALL assembled and correlated",
+      "Duplicate incoming CALL has one handler response",
+      "Oversized fragmented message rejected by aggregate byte bound",
+      "Native listener exits and its port is reusable"
+    ],
+    "passed": true,
+    "summary": {
+      "closed": true,
+      "captured": 4,
+      "diagnostics": [
+        "DUPLICATE_CALL"
+      ]
+    },
+    "finishedAt": "2026-12-24T03:12:30.098Z",
+    "sources": {
+      "apps/api/ocpp16.ts": "e12c0aba1db9c1754b1f279fea7b488ed9394484aa45ff0a8669cb753fbb15a2",
+      "apps/api/reference_csms.ts": "be992305f4b2d4b6c7d17e3ade973f81ebe08cbd5e88b362b5d13829ef3e8d8a",
+      "apps/api/ocpp-server-qualification.ts": "e48d7e1bc71fc9253e02af10d2b74827f55bcb1bdab6df73a458d8df93b0302c",
+      "tests/ocpp_server_native.mjs": "6bf2ea5c2ee6b8ad5a1ad51bba9d38fbb5e23fdd0073a1d025bfaf1c955e4f3d"
+    }
+  },
+  "smoke": "Passed",
+  "finishedAt": "2026-12-24T03:12:33.148432+00:00",
+  "applicationRegressions": {
+    "nativeApi": {
+      "cases": 30,
+      "passed": true,
+      "log": ".local/dev002-api-tests.log"
+    },
+    "identity": {
+      "cases": 7,
+      "passed": true,
+      "log": ".local/dev002-identity-tests.log"
+    }
+  },
+  "sourceCopyIndependence": {
+    "startedAt": "2026-12-24T03:13:51.491248+00:00",
+    "scope": "Native transport executes while its generated JavaScript source copy is absent",
+    "passed": true,
+    "steps": [
+      {
+        "name": "client",
+        "exitCode": 0
+      },
+      {
+        "name": "server",
+        "exitCode": 0
+      }
+    ],
+    "finishedAt": "2026-12-24T03:13:57.705351+00:00"
+  },
+  "closedTasks": [
+    "DEV-002"
+  ],
+  "review": "Codex bounded engineering verification; whole release/SCN/AC/DX acceptance remains pending.",
+  "recordedAt": "2026-12-24T03:16:44.912498+00:00"
+}

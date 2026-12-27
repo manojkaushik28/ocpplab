@@ -1,0 +1,166 @@
+{
+  "task": "DEV-029",
+  "qualifiedAt": "2026-12-25T13:27:48.068166+00:00",
+  "sources": {
+    "scripts/qualify_public_website.py": "99f280287d512e4ebf59771eb2a71e7d8abf8a5396e32fdf0d6c056c7094e410",
+    "scripts/pages.py": "d1f96c79b22da12ed141d96b69abc5b330d6309a2184b7213d51a5cb72d2ebee",
+    "scripts/website_content.py": "b394467bb2b075a45831ffcc29c15fcb0abcc51bc92cb490174061b06650c8cd",
+    "scripts/build.py": "fa73e0429b676a370a8ba28f1311c67d9cd56fa6631a8e8f31b9caa20b301e9b",
+    "scripts/dev.py": "43ebc94f9d587e8638440da749873dd585ad012fcd06b3d2ab01e91a556ea126",
+    "apps/website/src/bridge.ts": "a296b4bc285a92fd5e4659db05e8da3e7cf3657a26f0f79cac9a03c023bb606f",
+    "apps/website/src/demo.ts": "c00fc0606248adcf74b5856555a122edd7dcec06c3d6e7fa6bb5e63303cdb9a2",
+    "apps/website/public/site.css": "0911f651457c948f01e7e5f96b9f29ac8a155d56f83ab59da2c5db258b2491b5",
+    "packages/ui/tokens.css": "86518e86b7a142a9cce9c10f67a92e180a175212949b9bfa0369768a119fc515",
+    "packages/contracts/catalog.ts": "f4d7e1fc5e19bca1f80b4fdba9aa674d1100f6b999c509ef993d4696ee7a80fe",
+    "tests/test_public_website.py": "fa048b8a1f8ed03737a175e6d1559bc196d658d5ca25a37e0940b658de8a2271",
+    "tests/website_examples_test.py": "952eb7a7d86d8ed1afa7a220d93c98144e68758ce7fc7eaa126b88cd144f082a",
+    "packages/clients/python/evcharginglab/__init__.py": "75a04e75d8e180ffad6ea93215fe89397abbc0cfdee269fab9a38077852cbf95",
+    "packages/clients/typescript/src/index.ts": "e62f28e22e8bdf72ff3d91c29e0eba50c1d819516021982413a951e6bdc34710"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "a28b0cc2c9f859f4a31afcbc8acf3af8d8d9d83a62507e16ec4354e4d5a4cc36"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "ab96b0972fa6d6920510df11905bcc8d709971ff9149e5f5f3af58806c3daba7"
+    }
+  },
+  "siteManifestSha256": "e765ca82051965882d91c0e4aca2c841c68db1f23d2ed8625172156e115b065c",
+  "catalogRevision": "local-v1.15",
+  "publicAccountRoutes": 30,
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev029-qualification-types.log",
+      "logSha256": "7ebd5c38c0c805cb3fbb636946889d3bd15a2ce7f16e0fa0d783c400b2498f53"
+    },
+    {
+      "name": "public-links",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/check.py"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev029-qualification-public-links.log",
+      "logSha256": "2ad5d4ab976cc441a4e51eee93c077b544fa7843bc37110e0906536ee802f156"
+    },
+    {
+      "name": "unit",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 60,
+      "exitCode": 0,
+      "log": ".local/dev029-qualification-unit.log",
+      "logSha256": "6b9a8b1f66556110ceb2ed89ab36e51d529fc7ddaf4613c0e107b3c3283748ac"
+    },
+    {
+      "name": "published-examples",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/website_examples_test.py"
+      ],
+      "tests": 1,
+      "exitCode": 0,
+      "log": ".local/dev029-qualification-published-examples.log",
+      "logSha256": "33bbdaab147cf2a1c3939eb6e27c25564659041b2abafed9dced80ea6663d0ad"
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev029-qualification-docs.log",
+      "logSha256": "0f51abde9c57ae93b329b86fb2af9a76bfd43abe38732103e095c47f8cf58367"
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "exitCode": 0,
+      "log": ".local/dev029-qualification-viewer.log",
+      "logSha256": "72107599411a8df4a9577890d6901e29eefd94bef378e1e32ca62ae19447f5b3"
+    }
+  ],
+  "totalTests": 72,
+  "historicalCheckpoint": {
+    "path": "docs/planning/evidence/dev028-console-workflow.json",
+    "sha256": "32d5ac4d8980d4962c09f075dc836eb38349fcbf5c3878f2b00e2a29ef784b38",
+    "sameSources": false
+  },
+  "coverage": [
+    "Actual HTTP crawl of all 31 public/account routes, every generated customer link/fragment, unique heading IDs and meaningful metadata; negative repository/normative/API/module publication probes remain in the 60 unit tests.",
+    "Six current-product guides, four developer-tool guides, first-run/API/troubleshooting/changelog pages distinguish actual local functionality, synthetic samples and unfinished distribution/providers/protocols.",
+    "The exact published Python and compiled TypeScript station-list examples run with a real Keycloak MFA account, newly created tenant/station and native read-only machine grant. Only disposable API origin and checkout module import location are substituted. Native API confirms 37 catalog operations, 28 offline forms and seven execution actions; the read credential cannot create a station.",
+    "Private authentication/API/CLI binaries are unchanged from DEV-028; native run/transport scenarios are not rerun or cumulatively recounted here."
+  ],
+  "limitations": [
+    "Browser observations are recorded separately. Full screen-reader/contrast/200-percent zoom and complete release acceptance remain unexecuted.",
+    "No hosted deployment, public indexing/domain, booking/delivery, commercial rates, approved security/legal publication or external provider activation is performed.",
+    "Repository package installation/distribution across all runtimes remains unfinished; examples are exercised from the current built checkout."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "task": "DEV-018",
+  "reviewedAt": "2026-12-25T05:06:47.432070+00:00",
+  "method": "Approved CUA browser review in a disposable WorkspaceLab PostgreSQL/API/preview; controlled pause/resume only of verified owned API. No normal application fault.",
+  "sources": {
+    "apps/console/suite_builder.ts": "7d8527ed2504769fe2abfe61561239225edd2a72847e43656b50bbd4de7b2edb",
+    "apps/console/runs.ts": "15ead1385921552f1066c3a9def37039166503abc9ec3adfd578e07efacb8a7a",
+    "apps/console/client.ts": "043ca98ed899503bc0abbb7b19f489f0d5fd62f1ecf6a8dfc3ea9bb3e785c5bf",
+    "apps/console/insights.ts": "121ffc59af667d2f0cf08474212d9f13f6ce74f8271ab6e7ded61d043a8ac126",
+    "packages/ui/tokens.css": "86518e86b7a142a9cce9c10f67a92e180a175212949b9bfa0369768a119fc515",
+    "apps/website/public/site.css": "e84988baa6a1239334276bea08e48adb161dad3a5c33cfd4907c8891a78d0f89"
+  },
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "observed": [
+    "Neutral desktop shell, grouped independent sidebar and bottom account access; light/dark theme controls change the rendered palette.",
+    "Mobile section/environment navigation fits 390 CSS pixels with no page horizontal overflow on reviewed session/run screens.",
+    "Homepage mobile navigation opens by keyboard and Escape closes it while retaining focus. Hero actions remain reachable.",
+    "Synthetic preview meter step updates Charging, 7.4 kW, 123 Wh, transaction and correlated log together.",
+    "Model empty state, invalid DC/Type2 retained draft with focused error, corrected DC/CCS2 save and focused success were observed.",
+    "Saved fixture editor synchronizes typed rules and meter inputs immediately. An over-limit 30001 ms rule is rejected rather than silently saving older JSON.",
+    "Keyboard reorder and remove preserve focus on the moved/neighboring step control and announce the change.",
+    "Session list exposes original start/delta/register/time, separate run/cleanup and expandable acknowledgment evidence. Empty sessions explain the next action.",
+    "Wide session table has named region/tabindex 0, visible neutral focus ring and actual keyboard horizontal scroll; document remains 390 pixels.",
+    "Station detail separates current Disconnected from historical Accepted boot with epoch, clock and observed-run link. Run reference state remains Closed/Available with no active transaction.",
+    "Assertion frame link opens the matching original capture, updates fragment and retains SUMMARY focus with visible three-pixel outline.",
+    "Actual disposable API pause yields bounded unavailable state with no success claim; keyboard Try again restores the authenticated real-data session empty state after resume.",
+    "Rendered dark run-detail contrast measurement checked 338 visible direct-text elements against opaque ancestor surfaces with zero WCAG text-threshold failures; source-token contrast checks remain separate."
+  ],
+  "checks": {
+    "unitLog": ".local/dev018-ui-unit.log",
+    "linksLog": ".local/dev018-ui-links.log",
+    "webBuildLog": ".local/dev018-ui-web-build.log"
+  },
+  "limitations": [
+    "This is focused rendered review, not a complete accessibility audit or whole-task/release acceptance.",
+    "Actual 200-percent browser zoom and operating-system reduced-motion rendering remain pending; narrow viewport is not claimed as actual zoom.",
+    "No Google/GitHub/SMTP/model credentials configured, no real or external charger action.",
+    "Initial run-detail contrast measurement preceded focus-only fixes; it does not assert full-site rendered contrast coverage."
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "format": "dev046-journal-ui@1",
+  "title": "Inspect a retained device journal without triggering a protocol action",
+  "description": "An unmounted Codex-neutral component shows separate device/common/cleanup gates, human subset labels, original comparison titles/descriptions, paged captures/core/attempt/case/diagnostic facts, original independent clocks and optional exact coverage/ref/payload details.",
+  "status": "CanonicalUnmountedControlled56TypeScriptAndFiniteSyntheticBrowserObserved",
+  "normalMounted": false,
+  "files": {
+    "apps/console/ocpp201_device_journal.ts": "537120a870b1a74e0d5232474eb53e3491e7904d0014145a8c67540be94e279b",
+    "tests/ocpp201_device_journal_ui_test.py": "297b557852794f87031f505f084c02ec3183358bd641f43a0650cffab9d11a3f"
+  },
+  "sourcePacket": {
+    "path": ".local/dev046-device-journal-ui-v2/completion-review.json",
+    "sha256": "c7da163b6ca19880ffdfaf907e4be561b62dd8af27ba134475d9d10e9617f5fd"
+  },
+  "controlledDOMCases": 56,
+  "browserRuntimeModules": 4,
+  "nodeFixtureModules": 7,
+  "globalTypeScript": "Passed",
+  "permanentCanonicalWrapper": "Passed",
+  "exactRequest": "Injected GET deviceResults201.journal with current3-key scope and AbortSignal; no global fetch, result/report/export fallback or protocol mutation",
+  "privateStateClearing": [
+    "Before reload",
+    "Invalidation including unknown/detached reason",
+    "Current access/scope/contract or source failure",
+    "Dispose or host-owner replacement",
+    "Stale and superseded responses cannot restore content"
+  ],
+  "safeRendering": "Dynamic textContent/createElement; document-realm Element guards; plain logical references with no implicit fetch; bounded local paging; no timers or added animation",
+  "superseded51CasePackagePreserved": true,
+  "existingResultUI56AndCss": "Unchanged",
+  "actualBrowser": {
+    "status": "FiniteObserved; no product defect observed in completed checks",
+    "report": {
+      "path": ".local/dev046-device-journal-browser/observations-desktop-1/finite-report.json",
+      "sha256": "5a405ce92cc75a5c41c23f33d04386531bc0f6103b238dd2eae33a84d55d254f"
+    },
+    "manifestSha256": "e5336c83c52772242ee64fd1faa76cddb106a53d46292895fb1b7106d45b7551",
+    "scope": "Actual native Chrome/AX and rendered observation of ControlledUIFixture synthetic public DTOs. No real journal HTTP, API, IAM, retained-source, actor or physical-device proof; component remains unmounted.",
+    "functional": [
+      "Initial no automatic callback; explicit held Load cleared private DOM and focused the named loading status before disabling Load.",
+      "Inert HTML-like authored labels, human coverage and explicit omissions observed; clock, capture stage, delivery phase and epoch labels remained distinct.",
+      "Reference Enter/Space paging, explicit close/reopen, last-page marker and comparison paging retained local focus/open choices with no extra synthetic callback.",
+      "Synthetic 409/410/503/403, malformed document and foreign scope cleared visible private content; held late response after expiry did not restore it.",
+      "Detached-host invalidation/reattach, actor/environment replacement, injected current-guard denial and dispose/remount cleared content; no automatic retrieval on remount or restored guard."
+    ],
+    "responsive": {
+      "light390": "Native responsive 390×640, preview 100%, page zoom 100%; named comparison region focused and native Right keys revealed right-hand outcome/reference cells.",
+      "light320": "Native responsive 320×640, preview 100%, page zoom 100%; independent Tab sequence reached expected/actual cells and reference disclosure with visible focus and horizontal reveal.",
+      "actual200": {
+        "control": "Native Chrome page zoom 200%; device emulation off and DevTools closed",
+        "viewportAt100": {
+          "width": 1512,
+          "height": 759
+        },
+        "viewportAt200": {
+          "width": 756,
+          "height": 379
+        },
+        "observed": "Comparison text/cells and visible keyboard focus remained accessible; no CSS scale or deviceScale substitute."
+      },
+      "themes": "Light desktop/mobile and dark desktop observed; dark mobile and dark 200% not run."
+    },
+    "reducedMotion": {
+      "control": "Native DevTools Rendering prefers-reduced-motion: reduce",
+      "observed": {
+        "reduced": true,
+        "htmlScrollBehavior": "auto",
+        "buttonTransitionProperty": "none",
+        "buttonTransitionDuration": "0s",
+        "buttonAnimationName": "none"
+      },
+      "limit": "Finite browser media behavior, not OS-motion or all-interaction qualification."
+    },
+    "finiteOpaqueContrast": {
+      "scope": "Only rendered Journal load button direct opaque pairs; no full contrast claim",
+      "pairs": [
+        {
+          "element": "Journal load button light",
+          "foreground": [
+            32,
+            32,
+            32
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "elementOpacity": 1,
+          "backgroundImage": "none",
+          "ratio": 16.29325535858735
+        },
+        {
+          "element": "Journal load button dark",
+          "foreground": [
+            240,
+            240,
+            240
+          ],
+          "background": [
+            33,
+            33,
+            33
+          ],
+          "elementOpacity": 1,
+          "backgroundImage": "none",
+          "ratio": 14.129552365251413
+        }
+      ],
+      "unresolved": "Alpha/composited pairs and all other text/control/status/focus pairs not audited."
+    },
+    "limitations": [
+      "Full screen-reader/AT and full WCAG/contrast NotRun.",
+      "Combined 320 pixels plus actual 200% zoom, dark mobile/200%, and devicePixelRatio observation NotRun.",
+      "Individual 401/404 callback branches and all 15 success variants in the actual browser NotRun; pure parser preflight is separate.",
+      "Synthetic callback counts are fixture callbacks, not API requests. Malformed/foreign callback readouts lag until the next scenario refresh.",
+      "Native control reset interrupted one 320-pixel arrow sequence; preserved as infrastructure failure, with no product pass/failure assigned. Subsequent Tab observations are independent."
+    ],
+    "cleanup": {
+      "protectedFilesUnchanged": 164,
+      "canonicalInputsUnchanged": 6,
+      "staticAssetsUnchanged": 4,
+      "ownedWindowClosed": true,
+      "ownedServerStopped": true,
+      "listener61527Absent": true,
+      "restored": "Native page zoom 100%, light document theme, motion No emulation, responsive width 400/height empty/Fit to window/device toolbar off, DevTools dock bottom and closed. OS settings/audio untouched.",
+      "afterReceipt": ".local/dev046-device-journal-browser/observations-desktop-1/after.json"
+    }
+  },
+  "actualHTTPAndCurrentIAM": "NotRun",
+  "fullContrastScreenReaderAndAT": "NotRun",
+  "catalogCapabilityMainMountAndCombinedInstall": "NotRun"
+}

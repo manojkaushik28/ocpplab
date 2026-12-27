@@ -1,0 +1,75 @@
+{
+  "task": "DEV-045",
+  "recordedAt": "2026-12-26T06:23:29.115059+00:00",
+  "status": "Partial: qualified local five-action subset activated; whole task/release acceptance open",
+  "mode": "Real Keycloak accounts; loopback-only; no external deployment",
+  "catalog": "local-v1.27",
+  "operations": 94,
+  "migrationsApplied": [
+    "045",
+    "046",
+    "047",
+    "048",
+    "049"
+  ],
+  "beforeCounts": {
+    "migrations": "044_original_test_tariffs.sql",
+    "activeRuns": 0,
+    "unreleasedOnline": 0,
+    "models": 4,
+    "stations": 2,
+    "suites": 3,
+    "runs": 3,
+    "frames": 58,
+    "checks": 17,
+    "targets": 3,
+    "environments": 3
+  },
+  "afterCounts": {
+    "migrations": "049_ocpp_terminal_inventory.sql",
+    "activeRuns": 0,
+    "unreleasedOnline": 0,
+    "models": 4,
+    "stations": 2,
+    "suites": 3,
+    "runs": 3,
+    "frames": 58,
+    "checks": 17,
+    "targets": 6,
+    "environments": 3
+  },
+  "preservedLegacyCounts": true,
+  "protectedConfigurationsUnchanged": true,
+  "protectedFilesChecked": 7,
+  "backup": {
+    "format": "PostgreSQL custom dump",
+    "bytes": 208510,
+    "sha256": "e5f9bab09a9dce34e427da9b9c31b5d8b289affbc0022a817dc15d3bf12286e5",
+    "protectedLocalOnly": true
+  },
+  "artifacts": {
+    "apiSha256": "e536f3634d46c2f99cbcbcde44bfca8ffb75263701bbf6184aaa4e9db5b0d237",
+    "cliSha256": "83416e5a3f78c360ddad61a16bcf7906b044eaad634de9d879002cc5c60294e4",
+    "siteManifestSha256": "a864fd32746d31ee4ee561167999f228c1f003f1e7b9eaa396abc9eb5c13be29"
+  },
+  "healthObservations": {
+    "http://127.0.0.1:8792/health/ready": 200,
+    "http://127.0.0.1:8787/login": 200,
+    "http://127.0.0.1:8792/v1/catalog": 401
+  },
+  "privateEvidence": {
+    ".local/dev045-normal-refresh/before.json": "805665aa943598e8ab96d84305451c9040f7518f08a41a52e699cdecdfbaeb7d",
+    ".local/dev045-normal-refresh/after.json": "35c9ac07f59142e0a3fb0de6d3df809946b4f1174a352dcc4b4d7a201f66deeb",
+    ".local/dev045-normal-refresh/migrate.log": "99ab749d31e097b48ac9bec007c4dcf673278cf1a77ae91b727cf09b913ec706"
+  },
+  "normalSyntheticOcpp201RunsCreated": 0,
+  "selectedValidatorUnavailableDiagnosticObserved": false,
+  "limitations": [
+    "Existing local records retained; only three independent selected target metadata records added.",
+    "Broader lifecycle/high-water/profile/release and accessibility acceptance remain incomplete.",
+    "Historical full11 client parity used the pre-audit API; the current API has separately scoped HTTP26 and realMCP1 audit qualification.",
+    "Final two export-status text changes were inventory-verified; browser interaction was qualified on the prior wording.",
+    "Fresh source bootstrap qualification is separate and in progress.",
+    "No provider activation, external CSMS/physical charger, public protocol certification, hosted deployment or package publication."
+  ]
+}

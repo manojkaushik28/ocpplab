@@ -1,0 +1,107 @@
+{
+  "status": "Passed",
+  "scope": "Actual disposable PostgreSQL structural constraints with synthetic admitted authority/claims; no API/native/current IAM/wire/effect-domain acceptance",
+  "checks": [
+    {
+      "name": "actual-49-migrations-source-authority-effect-drain-ddl",
+      "status": "Passed"
+    },
+    {
+      "name": "actual-original-command-authority-birth-and-alias-structural-fixture",
+      "status": "Passed"
+    },
+    {
+      "name": "reject-foreign-original-epoch",
+      "status": "Passed"
+    },
+    {
+      "name": "reject-foreign-original-source",
+      "status": "Passed"
+    },
+    {
+      "name": "actual-effect-reservation-and-private-payload-birth",
+      "status": "Passed"
+    },
+    {
+      "name": "reject-effect-metadata-replacement",
+      "status": "Passed"
+    },
+    {
+      "name": "reject-effect-private-replacement",
+      "status": "Passed"
+    },
+    {
+      "name": "reject-skipped-effect-ordinal",
+      "status": "Passed"
+    },
+    {
+      "name": "append-scheduled-effect-disposition",
+      "status": "Passed"
+    },
+    {
+      "name": "reject-scheduled-protocol-rejected",
+      "status": "Passed"
+    },
+    {
+      "name": "append-original-unconfirmed-effect-disposition",
+      "status": "Passed"
+    },
+    {
+      "name": "reject-terminal-late-success",
+      "status": "Passed"
+    },
+    {
+      "name": "reject-deleted-effect-payload-reconstruction",
+      "status": "Passed"
+    },
+    {
+      "name": "reject-drain-runtime-revision-substitution",
+      "status": "Passed"
+    },
+    {
+      "name": "reject-drain-deadline-extension",
+      "status": "Passed"
+    },
+    {
+      "name": "actual-reboot-drain-original-five-minute-deadline",
+      "status": "Passed"
+    },
+    {
+      "name": "reject-duplicate-epoch-drain-extension",
+      "status": "Passed"
+    },
+    {
+      "name": "reject-drain-metadata-replacement",
+      "status": "Passed"
+    },
+    {
+      "name": "reject-deleted-drain-reconstruction",
+      "status": "Passed"
+    },
+    {
+      "name": "actual-terminal-common-thirty-second-deadline",
+      "status": "Passed"
+    }
+  ],
+  "durationSeconds": 4.056,
+  "pins": {
+    "apps/api/device201/source/schema.proposal.sql": "a4d5dcf0933bc387173f37a08791a8997eba1a9e079c294966e8ecdbe3ec02a6",
+    ".local/dev046-authority/schema-checkpoint/authority.proposal.sql": "1597d91005a11d0ae38c0b30e9737e9c73856a565b6059be4fa535d305725589",
+    ".local/dev046-retained-effects/schema.proposal.sql": "2820bf6e249b834924900f22165f1953a9b89c750bdd2bc987329e1d6778946e",
+    ".local/dev046-retained-effects/qualify_sql.py": "dcae29afeba485d509ba1849c7dc7be23c489f0d4d36884b3600e7c166fb3c18"
+  },
+  "protectedFilesUnchanged": 164,
+  "normalDatabaseExcluded": true,
+  "ownClusterStopped": true,
+  "ownDataRemoved": true,
+  "port": 54142,
+  "notRun": [
+    "Native/Perry SQL adapter",
+    "Real current identity or exact catalog operations",
+    "Actual effect/transport/drain observations",
+    "Retained runtime/shared queue integration"
+  ],
+  "format": "dev046-effect-drain-sql-structure@1",
+  "historicalFailure": "Prior round1 applied all proposals but stopped at a missing test-fixture manifest attribute; one DDL check only, fixture repaired without changing SQL. Original failed report/source retained.",
+  "normalMigrationApplied": false
+}

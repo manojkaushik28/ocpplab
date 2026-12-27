@@ -1,0 +1,391 @@
+{
+  "task": "DEV-043",
+  "qualifiedAt": "2026-12-25T19:19:04.515129+00:00",
+  "host": {
+    "os": "Darwin",
+    "architecture": "arm64"
+  },
+  "sources": {
+    "scripts/qualify_case_catalog.py": "01e0259c906a8d54e1d6f298d69c6046158657a5d0eaa845dc009ef128009837",
+    "packages/contracts/case_catalog.ts": "b7e1610fafcb46d3c52cb432c6cc528b4cfecf34308e7932a05953c8ff7c180b",
+    "packages/contracts/results.ts": "62a8a983fb105ff99cf309f08f2f777c96cf42a93d0473760cea0eb34dfdbdef",
+    "packages/contracts/runs.ts": "79bc611bde1d6415286aed14f583372d17bf0265a70837825e8d999c7b288f82",
+    "packages/contracts/operation_schemas.ts": "53c800dab375bd384c0188e7641779ef7fa8b8391f568a238798ba140d385b8c",
+    "packages/contracts/catalog.ts": "3f94b8eb93bc3052cad68f67bb2254343038b57415d30055d84ee8af15e5b63f",
+    "packages/contracts/console_workflow.ts": "98fad878b4780a4217621bb887eb7ebfffcb4560e6836de3d561f504e0a99cdf",
+    "apps/api/case_policy.ts": "dd61c4f697b49a9de79b268564d4fccb30feebfef6dc7ffc40e7379055845f0d",
+    "apps/api/case_reviews.ts": "5551f9a893f950bb9a8f9106759f4452626d58d4d477b9d23f975957e018bdb7",
+    "apps/api/case_review_projection.ts": "c00ac1e7709bde4ae449de9279d6bb10ec30b081710ba42d0ef21a748f62c885",
+    "apps/api/migrations/040_original_case_reviews.sql": "bb9501bf40cc9fae69da5e5b735f4e8e8ad139a420a3e15bf430e8aa46411c8e",
+    "apps/api/run_store.ts": "0801988da79c33a87a590a7790d62524e9b76066d1556405f6672c2a9c2b854a",
+    "apps/api/main.ts": "03b9cff7baac6ef832771b1f9b0bd75c33e0da7fbf83c1027e0aabba1352c343",
+    "apps/api/suite_policy.ts": "3666ee2b788663976c5d22fe0d6505c98635d99eba9f396cb1896d5ba5a58cc6",
+    "apps/api/reports.ts": "317de988b9cbcb891b95847b4a5678f05e2ea8bb16a8fce7da4b5c84ecc16e9b",
+    "apps/api/operations.ts": "ca916ac105c7078b9055b1b0df43151e25386f43245ca0baba143dbaf460d5aa",
+    "apps/api/webhook_worker.ts": "0400c9ab948118415b30b66e76e3892bda4858988e80c9a8d46730c6ece96d84",
+    "apps/console/case_catalog.ts": "650edaecc6b42cf61bcac6c10a6c385ee6cacd07c5322d83f0914d124a4e9272",
+    "apps/console/runs.ts": "3bc804c7596390f92d4d078689c5cb40025209078932af5d9de38127f6595d2f",
+    "apps/console/client.ts": "d1449b60ed84d528c415294ff66226fd0f06923a77c950e901e807ec5433c669",
+    "scripts/build.py": "95fd078c50fb5f6c8ebd9818c618f1474c65ebe3a38cf4e507adcb943d5b0861",
+    "scripts/developer_reference.py": "5420bfae0b536de65e0379e95ab8e24de51b5c9472961f4cb1f3c3ebf1faff32",
+    "scripts/generate_clients.py": "9cb85973d11b606abc51eb3f25f2daf5f632166d9531bfa3714e338552afdf0a",
+    "scripts/website_content.py": "b398dd331890d4eefb084f9174efd99c95f05f4c88753bdbfdc66f4eae8fd7a7",
+    "apps/website/public/site.css": "20a430e8949e93b86d38d20099bf193290b2f749c4b2dc3a06d0daab2ffd5744",
+    "packages/clients/catalog-provenance.json": "05da62776c1ec61227eede942e49c02341318bc621a635d22c2c3fcf0072ece9",
+    "tests/case_catalog_test.py": "ca8d09d7e1a7ed3d6f5e93bff5e58491465604000c795bf05ac81d3fb6b64559",
+    "tests/case_review_test.py": "1d225b68d962eea0b05cc3347d65df0734eae3f558200a2d697f7889ad72ce19",
+    "tests/webhook_native.ts": "e831b7d8a1c7585fd6357668f31249248cbb19b4292d13df93c3f15428e4e09c",
+    "tests/result_consistency_test.py": "d609818903b238a52594a4938c550a630ae8a3385ff45d33d4e3b8e870d25121"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "f4698e0e3212578d264f59930a538d4e500988801f50cc844724ed9971a8c181"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "0aac704f4cdaec3cc55410b32233493a694d81e0a2ad5369b943da1f79e14b12"
+    }
+  },
+  "webhookProbeBuild": {
+    "compiler": "perry 0.5.1665",
+    "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+    "entrypoint": "tests/webhook_native.ts",
+    "flags": [
+      "--no-codegen",
+      "--module-alias",
+      "ws=./.local/runtime-compat/ws/wrapper.mjs"
+    ],
+    "compatibility": [
+      {
+        "revision": "ws-close-null-buffer@1",
+        "package": "ws",
+        "version": "8.23.4",
+        "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+        "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+        "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+      }
+    ],
+    "binary_sha256": "f8a29dfe7f222ff81498d146ee7f11410554afc1d3b6417ab6a8f31dfe08ed3c"
+  },
+  "siteManifestSha256": "b0ab47bea0bc51c931efb4bd8d289af95b3ff46b7b79b262fad1a4a41a06ad49",
+  "catalogRevision": "local-v1.19",
+  "databaseMigration": "040_original_case_reviews.sql",
+  "originalCatalogRevision": "evlab-original-regressions@1",
+  "originalCaseCount": 3,
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "node_modules/.bin/tsc",
+        "--noEmit"
+      ],
+      "tests": null,
+      "log": ".local/dev043/qualification-types.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "unit",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 79,
+      "log": ".local/dev043/qualification-unit.log",
+      "logSha256": "8d3529c06422fadad7b964107226f519f1fc0c152ebd2e7e576f7d71d7cb09c7",
+      "exitCode": 0
+    },
+    {
+      "name": "cases",
+      "command": [
+        "python3",
+        "tests/case_catalog_test.py"
+      ],
+      "tests": 10,
+      "log": ".local/dev043/qualification-cases.log",
+      "logSha256": "3a05826091af8afc124a35f04dd8815118dabf1799f98b5e7ebf967dd9dcad0e",
+      "exitCode": 0
+    },
+    {
+      "name": "reviews",
+      "command": [
+        "python3",
+        "tests/case_review_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev043/qualification-reviews.log",
+      "logSha256": "21636faea4acf107204c45d4ca4ee65762ff10a97cde58d1d714204b9bccc73b",
+      "exitCode": 0
+    },
+    {
+      "name": "graph",
+      "command": [
+        "python3",
+        "tests/workflow_authoring_test.py"
+      ],
+      "tests": 10,
+      "log": ".local/dev043/qualification-graph.log",
+      "logSha256": "e1ca10c5a70ea9c2e4a1bec5da8251e9e7a886e8c3b3a3cb05d023b263a86737",
+      "exitCode": 0
+    },
+    {
+      "name": "typed-authoring",
+      "command": [
+        "python3",
+        "tests/suite_authoring_test.py"
+      ],
+      "tests": 21,
+      "log": ".local/dev043/qualification-typed-authoring.log",
+      "logSha256": "386ed90240a7f5520285794572f2afbeb2252273cd0b63540e4f4a47792d1dbc",
+      "exitCode": 0
+    },
+    {
+      "name": "classification",
+      "command": [
+        "python3",
+        "tests/assertion_classification_test.py"
+      ],
+      "tests": 16,
+      "log": ".local/dev043/qualification-classification.log",
+      "logSha256": "06bdb3fb9ffec907ee13b7ddd33cbb40d0389a6a35c539ffab3d5820af0448cf",
+      "exitCode": 0
+    },
+    {
+      "name": "results",
+      "command": [
+        "python3",
+        "tests/result_consistency_test.py"
+      ],
+      "tests": 20,
+      "log": ".local/dev043/qualification-results.log",
+      "logSha256": "daf52638869d3c2c8428665c9408df603c30e316baa98b3a153ffd7cc22de186",
+      "exitCode": 0
+    },
+    {
+      "name": "console",
+      "command": [
+        "python3",
+        "tests/console_workflow_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev043/qualification-console.log",
+      "logSha256": "ca773480fb33b0df0401c7d690228b598487043e51a56678cc68a4564467f37c",
+      "exitCode": 0
+    },
+    {
+      "name": "native-api",
+      "command": [
+        "python3",
+        "tests/native_api_test.py"
+      ],
+      "tests": 30,
+      "log": ".local/dev043/qualification-native-api.log",
+      "logSha256": "7f125d12126dc79755bd73c562a9cd1d87dd1b1222e3ee3336839da4e73040f0",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog",
+      "command": [
+        "python3",
+        "tests/catalog_discovery_test.py"
+      ],
+      "tests": 3,
+      "log": ".local/dev043/qualification-catalog.log",
+      "logSha256": "7c569e710d565965414b554113465a1f98fc1b1a49de6a7ca8ac31f671930cc0",
+      "exitCode": 0
+    },
+    {
+      "name": "control",
+      "command": [
+        "python3",
+        "tests/control_contracts_test.py"
+      ],
+      "tests": 5,
+      "log": ".local/dev043/qualification-control.log",
+      "logSha256": "25ae42d6a5041439aef887cd79e5605ad05397c961907e38bdbafc79dd894d04",
+      "exitCode": 0
+    },
+    {
+      "name": "retention",
+      "command": [
+        "python3",
+        "tests/retention_recovery_test.py"
+      ],
+      "tests": 5,
+      "log": ".local/dev043/qualification-retention.log",
+      "logSha256": "eabca53472a8a91c365283f2029e9eefc5d09883f815b7ec17c8c55fa9874cd9",
+      "exitCode": 0
+    },
+    {
+      "name": "webhooks",
+      "command": [
+        "python3",
+        "tests/webhook_delivery_test.py"
+      ],
+      "tests": 18,
+      "log": ".local/dev043/qualification-webhooks.log",
+      "logSha256": "0869f24c4713107da37edfd4814aa23f1e7db4972594d3a6abdcc29ae315fa78",
+      "exitCode": 0
+    },
+    {
+      "name": "ci-schedule",
+      "command": [
+        "python3",
+        "tests/ci_schedule_test.py"
+      ],
+      "tests": 16,
+      "log": ".local/dev043/qualification-ci-schedule.log",
+      "logSha256": "1124729536687793a5e52832e63952e5aefe07aa8b1d984918dfda67ce0b94b8",
+      "exitCode": 0
+    },
+    {
+      "name": "cli",
+      "command": [
+        "python3",
+        "tests/cli_contract_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev043/qualification-cli.log",
+      "logSha256": "be97d03e0da298c5942cace94d04bd3797133156d23db32ec02d039e3caacfb5",
+      "exitCode": 0
+    },
+    {
+      "name": "identity",
+      "command": [
+        "python3",
+        "tests/identity_lifecycle_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev043/qualification-identity.log",
+      "logSha256": "bdf383546178342f7772925e01d4b0cf322b865410203b886dab63e3ee376c44",
+      "exitCode": 0
+    },
+    {
+      "name": "published-examples",
+      "command": [
+        "python3",
+        "tests/website_examples_test.py"
+      ],
+      "tests": 1,
+      "log": ".local/dev043/qualification-published-examples.log",
+      "logSha256": "7a3d74c9a2c2611f454831faa0af1a28df9d92308d27de265ffdfe2cbbe7dc94",
+      "exitCode": 0
+    },
+    {
+      "name": "client-generation",
+      "command": [
+        "python3",
+        "scripts/generate_clients.py",
+        "--check"
+      ],
+      "tests": null,
+      "log": ".local/dev043/qualification-client-generation.log",
+      "logSha256": "ea0d815764ddcb6c6c8a333798099c91761ab71bcf8b0eb76d79e1666693bb1c",
+      "exitCode": 0
+    },
+    {
+      "name": "publication",
+      "command": [
+        "python3",
+        "scripts/check.py",
+        "--http"
+      ],
+      "tests": null,
+      "log": ".local/dev043/qualification-publication.log",
+      "logSha256": "6a6207bd3b8960b5a0eefbc7079da5a138f6d150cacb72840c91051e7de628d4",
+      "exitCode": 0
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "exec",
+        "--ignore-scripts",
+        "--yes",
+        "--package=npm@10.8.2",
+        "--",
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "log": ".local/dev043/qualification-docs.log",
+      "logSha256": "f611e893d980e14f5c80d5d0e0689c3ec2e87102c2d2b3ff0d9224f2bea84ef0",
+      "exitCode": 0
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev043/qualification-viewer.log",
+      "logSha256": "faaa25821cf608e850fae478f3d07a5d312f2aff1c7c3d022c839893509ae0ff",
+      "exitCode": 0
+    }
+  ],
+  "totalTests": 296,
+  "coverage": [
+    "Three original product-regression cases bind exact immutable saved definitions, original source, protocol/role and sealed run fingerprints. Unknown/changed selections fail before admission. Custom non-catalog workflows remain distinct.",
+    "Queued/running evidence stays Pending; skipped, invalid, incomplete/tampered or missing captures cannot qualify. Detail, ordinary lists and case history all reject changed original metadata, changed/missing definitions and missing catalog execution bindings. Latest case results never borrow a prior passing run or independent confirmation.",
+    "Real disposable MFA identities exercise independent review, self/machine/foreign denial, concurrent stale revisions, exact replay after withdrawal, append-only history, authority lost during an observed lock wait, retention hiding and payload purge.",
+    "Current native API/JSON reports/CLI/Python and TypeScript gates agree before and after confirmation; withdrawal does not rewrite automated execution.",
+    "A native signed delivery to an owned literal-loopback receiver records its original Blocked terminal observation. Later review qualifies current inspection without rewriting the acknowledged event or emitting a duplicate.",
+    "Affected existing suite/graph/assertion/result/console/catalog/identity/retention/schedule/delivery contracts and generated publication/client provenance are checked serially in owned fixtures."
+  ],
+  "limitations": [
+    "Only three original local OCPP 1.6 internal-counterpart product regressions are offered; no copied external catalog, certification, normative-completeness, physical station or external peer claim.",
+    "Results are bounded to the latest twenty runs per case and review history to 128 events; no module-wide execution, branching or unselected-case pass.",
+    "Focused rendered review is recorded separately. Complete assistive-technology, contrast, actual zoom, motion, every-role/state, clean-package/every-operation/client and full SCN-36/AC-36/release acceptance remain open.",
+    "Normal app migration/restart is a separate guarded refresh; this report alone does not prove the running app uses these artifacts.",
+    "No external model/provider/destination activation, hosted deployment, registry publication or owner credential access occurred."
+  ]
+}

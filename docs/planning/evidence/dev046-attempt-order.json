@@ -1,0 +1,46 @@
+{
+  "format": "dev046-original-attempt-order@1",
+  "title": "Original attempt chronology fixes a falsely blocked complete delivery",
+  "description": "Evaluate each original core using contiguous original retry ordinals and validated unique append sequence, never inventory identifier/family order. Preserve genuine pending/timeouts/uncertainty and all independent original frame/state/producer/current proofs.",
+  "status": "CanonicalInactiveControlled72_RegressionAndActualPG10Passed",
+  "normalActivated": false,
+  "files": {
+    "apps/api/device201/results/attempt-delivery.ts": "6835207ca9764790f18e47b762d10c1822b9aab8298ea100fc24ff000e63e27b",
+    "apps/api/device201/results/evidence.ts": "e8f3af39b9ffab9fa3d9c729fd7cc62b151a0239984539ab7b138938804e7e16",
+    "tests/device201_attempt_order_test.py": "0ce4cfc9128782be8bcc1c900c237facba28ef90c718fee53ac81b039d7dd2d0"
+  },
+  "review": ".local/dev046-attempt-order/review.json",
+  "reviewSha256": "ce2b6fe7df8df98e62a991bd05dd9969fc61f8d8255b3570de7b394972acf973",
+  "canonicalCases": 72,
+  "canonicalPythonSeconds": 0.589,
+  "resultRegressionCases": 281,
+  "resultRegressionSeconds": 7.191,
+  "historyRegressionCases": 64,
+  "normalizedRegressionCases": 28,
+  "serviceRegressionCases": 56,
+  "productionTypeScript": "Passed",
+  "actualRetainedPG": {
+    "report": ".local/dev046-transaction-history-order-pg-v2/round-fdccea28aa8e/report.json",
+    "reportSha256": "fcd3720881c9dd4078b031f1566299de3a460a069baa23931ee53b236a9e3e15",
+    "reviewSha256": "8264cc1f5096f8ab49200ac3a0571d82f17114e42a19e1b0a53cc58ac0cf6e68",
+    "passed": true,
+    "checkpoints": 10,
+    "genuineAdmissions": 4,
+    "seconds": 88.676,
+    "inputsUnchanged": 853,
+    "protected164Unchanged": true,
+    "ownedResourcesRemoved": true,
+    "ownedGroupGone": true,
+    "stderrBytes": 0,
+    "classification": "Actual Node/PostgreSQL/owned sockets/selected validator/member-account SQL/current retained loader/independent source/result/policy/audit and exact lock races; opaque registry/catalog/plan/historical atomic30s claim3/cleanup adapter and explicit faults controlled. No native actor/IAM/public journal activation."
+  },
+  "native": "NotRun",
+  "finalDeviceFreshInstall": "NotRun",
+  "historicalFalseBlock": {
+    "report": ".local/dev046-transaction-history-gate-diagnostic/round-c96c369dd03d/report.json",
+    "sha256": "744e6a0c96e70fa1983dc506c3f1274bcae0673e62e723bcabe4998df2167e90",
+    "actualOnlyReason": "RESULT_UNRESOLVED_DELIVERY",
+    "currentAndRecordedOriginalFacts": "Bound/Complete/Matched/Complete/Completed with5comparisons; old invalid inventory-order selector blocked genuine ACKs."
+  },
+  "scope": "No actual send or acknowledgement is manufactured, and no prior recorded result is silently upgraded; qualified corrected runs are new disposable admissions. The profile remains inactive."
+}

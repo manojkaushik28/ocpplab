@@ -1,0 +1,86 @@
+{
+  "format": "local-device201-current-retained-offline-replay@1",
+  "status": "FiniteCurrentNodePostgres2PassedNativeNotRun",
+  "sourceReceiptSha256": "1b34d9a7d7035c7c582c0e0d19481458b216b459073c146a282bf58fbe8da20a",
+  "runReportSha256": "1f00da4f1b9657cd782a2d26dceca279cc0e99a176a358722bfbcf1ffdc05e49",
+  "verifierSha256": "d13a77d843ebad2b10e1925c191e51af7145ef6a892497e2df0219bcb38fdbd6",
+  "preparationAttestationSha256": "b664945b430a9533a1d457e40d24448579d6d8da8acf8d8f8f7ce6f199113847",
+  "scope": "Actual Node/PostgreSQL18/retained original adapters/selected validator/owned peers/PgStepOutcomes/common terminal with controlled opaque registry+original SQL admission and actual membership/account/policy SQL.",
+  "currentGraph": "Canonical result actor plus original-final-hook observer, actual retained adapters; not a whole release",
+  "casesPassed": 2,
+  "seconds": 37.356,
+  "normal": {
+    "seconds": 13.601,
+    "steps": 5,
+    "frames": 28,
+    "coreEnergyWh": [
+      0,
+      1250,
+      1250
+    ],
+    "allOriginalCoreAttemptsAcknowledged": true,
+    "commonCleanup": "Complete",
+    "onlineReleased": true,
+    "runtimeRevision": 4
+  },
+  "offlineReplay": {
+    "seconds": 19.607,
+    "steps": 7,
+    "frames": 32,
+    "originalQueuedUpdatedEnergyWh": 900,
+    "coreCreatedEpoch": 1,
+    "coreDeliveredEpoch": 2,
+    "offline": true,
+    "originalBootCount": 1,
+    "detachedAttachedSuccessorProven": true,
+    "originalMeterProducerAndReconnectCoordinatorProven": true,
+    "attemptOrdinal": 1,
+    "attemptStages": [
+      "Prepared",
+      "Written",
+      "Acknowledged"
+    ],
+    "endedSeqNo": 2,
+    "endedEnergyWh": 900,
+    "endedEpoch": 2,
+    "originalOfflineMeterOutcome": "PendingImmutable",
+    "laterReconnectDelivery": "Acknowledged",
+    "noOfflineAllocationWireAttemptOrCapture": true,
+    "commonCleanup": "Complete",
+    "onlineReleased": true,
+    "runtimeRevision": 6
+  },
+  "coreAndStepTotals": {
+    "cores": 6,
+    "durableSteps": 12,
+    "outcomeInventoryRows": 222,
+    "normalSteps": 5,
+    "offlineSteps": 7
+  },
+  "originalLimits": {
+    "rpcMs": 3000,
+    "stepMs": 30000,
+    "runMs": 300000,
+    "cleanupMs": 30000
+  },
+  "sourcePinCount": 440,
+  "sourcePinsUnchanged": true,
+  "canonicalOriginalPinsUnchanged": 353,
+  "protectedUnchanged": true,
+  "protectedFiles": 164,
+  "cleanup": {
+    "port": 61961,
+    "stopped": true,
+    "ownedPgdataRemoved": true,
+    "normalPortsExcluded": true
+  },
+  "normalActivated": false,
+  "notRun": [
+    "Native replay/charging on this source graph",
+    "Real IAM/OIDC/service credentials",
+    "Authored terminal comparison/result gate for these unassessed workflows",
+    "HTTP/worker/client/console activation",
+    "Whole DEV-046 or release acceptance"
+  ],
+  "historical": "Earlier3s/reconnect failures and read-only timing records remain preserved on their original source graphs. This finite later Node pass does not overwrite them."
+}

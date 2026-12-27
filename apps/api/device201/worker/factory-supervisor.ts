@@ -1,0 +1,1 @@
+export {OriginalFactorySupervisor}from'./ownership';

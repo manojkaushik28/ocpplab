@@ -1,0 +1,2850 @@
+{
+  "task": "DEV-007",
+  "checkpoint": "Backend and exercised UI lifecycle behavior; final browser zoom check remains open",
+  "qualifiedAt": "2026-12-24T09:42:24.609400+00:00",
+  "sources": {
+    "apps/api/assistant.ts": "242a86d2722d711193201801dd2ae75926c34bb580ca4d337359e6a208de161c",
+    "apps/api/assistant_evidence.ts": "1798fe76cf165e415fd63c36118f2b37687852f2974da54b06b0c7470daaf665",
+    "apps/api/auth.ts": "8f3dec34a3efb652740cc573fca11618fd35dff82bae85f1dd774a171db8ad15",
+    "apps/api/catalog_resources.ts": "579b0da5211d94ffebfd88f70bd23b07e45603647a859b5c633fabeb52b56155",
+    "apps/api/compatibility.ts": "6bb6bf1598914b512fff422b7ae022a5e8f4176a03a8a6f5ad92ef391cce946a",
+    "apps/api/control_contracts.ts": "85d3f548218f36f79199470acb1d0979c1ce202fc40f677bd9ed7fb3233a9029",
+    "apps/api/credentials.ts": "bf2a79647b9cbc4f9117061011d30a06fd23934a2131b7c40afea0ffbe0bd757",
+    "apps/api/events.ts": "c7c96b5ad807e9012e81e818b314cb70696afa9e1fa86c680a5120b90c5e6029",
+    "apps/api/insights.ts": "cbc9b81c6f64db75f1294b08ecd564ddddc0842c711955948b047f0523a74501",
+    "apps/api/main.ts": "1eed4ff355bd2728240bf400215e10f9c2462476bdde8b1d6723e22f40ec064b",
+    "apps/api/mcp.ts": "d615da1a009d0e8266169236e84c3755bd9bd6a133bb314c18c2b3326848955d",
+    "apps/api/membership.ts": "e5f696e37b4ea5ac1860e58e07245e42b9f086183944ab6d4cffc9e6e763033b",
+    "apps/api/migrations/001_workspace.sql": "6ceddb05fc70d38ce0fad901a27b53a06fe92646e9177c8826937170cf31e968",
+    "apps/api/migrations/002_local_seed.sql": "4f4e5aae04037023340f80a6aa396c408edefb2d0149065fc6db65405f0951b8",
+    "apps/api/migrations/003_runs.sql": "26d277df229e5d1df2aad1abe25f0c93881ae4926becf3cdd4e05166aa1a2a6a",
+    "apps/api/migrations/004_local_suite.sql": "bd686f2687091085980a83391984a9a0157d0f5fbc2523e2e00a7062923e4972",
+    "apps/api/migrations/005_local_exports.sql": "f6dafd292bfa1f3840d161d0d22c117273e7fda3a8720790aba731f159e441dc",
+    "apps/api/migrations/006_operations.sql": "e515600e0cbe369604eaf7b9e1e7f927e49293bf8953ebf4efedde2b171b5bf1",
+    "apps/api/migrations/007_identity.sql": "6fb830120fe6c3ccf27568ca3ebfa29269ccf633d2e3549dbd099e7bfadb4a83",
+    "apps/api/migrations/008_membership.sql": "7b1c08190ed3af74d47db19b8cbfdcc1e4f9a81a4d0f69c37281f95cf1562545",
+    "apps/api/migrations/009_account_security.sql": "150b18e9a34ff8b7b3b65f7b5d23a8eaf2f8401d4e680be2d0812ed1293963b0",
+    "apps/api/migrations/010_developer_credentials.sql": "71db2ab784650faaad504c7f81b5e933ab53596a5196e168be020ffcd6dd7885",
+    "apps/api/migrations/011_catalog_and_sites.sql": "bf96c0790c19d2affaf4cb8e94dac917734ac0ba43068f1a9d9547aea910bee7",
+    "apps/api/migrations/012_run_events.sql": "08e85f17056ffe23dd84ce8af5fe97775fa9723e8eed9daee85a70528765d5e7",
+    "apps/api/migrations/013_run_schedules.sql": "3eea5b6518136cd7692b4429dd7feef02b024b5d34275add5fdab9a22ec37815",
+    "apps/api/migrations/014_credential_operations.sql": "595b2fa16b3cf7b1b91a3687997c3577bb55d48803d2dc204a99834dea56b2cf",
+    "apps/api/migrations/015_run_integrity.sql": "238b7f86a7427d9bf2de1ed59189983b0cc92c58009683d7e7671b94f5b81e5d",
+    "apps/api/migrations/016_event_replay.sql": "49e5432a318a39dfd22e560cfad8eded1e6f78394215bb414fc6bd279630988e",
+    "apps/api/migrations/017_event_metadata_ownership.sql": "17784efe8ad9a262e2b7bca14a5382d17e267feda126c788546e0c5e0a54d82b",
+    "apps/api/migrations/018_typed_run_events.sql": "74d685fc958b75606a81d99fde8f3274c29d462b1a5ea89c900b4d92dde5f33c",
+    "apps/api/migrations/019_workspace_lifecycle.sql": "476277ac9f77b7eedcf5d301e197b28fba80668c64ca99ad744bde3bbd477feb",
+    "apps/api/migrations/020_assistant_jobs.sql": "45ac06c5fa756c4cbd3455db0269ef20b84f878c964c329ca72ae3821a173a48",
+    "apps/api/migrations/021_schedule_scope.sql": "35a970ce34c003467bba2976b51cf5be3b6641325d9a78ea021cb590fdcbee4c",
+    "apps/api/ocpp-qualification.ts": "8e17d4481289833e6059383af8879c254e4425d8e9ab8b5a033141ced6d19230",
+    "apps/api/ocpp-server-qualification.ts": "e48d7e1bc71fc9253e02af10d2b74827f55bcb1bdab6df73a458d8df93b0302c",
+    "apps/api/ocpp16.ts": "e12c0aba1db9c1754b1f279fea7b488ed9394484aa45ff0a8669cb753fbb15a2",
+    "apps/api/operations.ts": "6b7f546d62e45ba972824d622950576175caba584a3c439726973d5e3843aaa8",
+    "apps/api/pagination.ts": "ab9fca465cdde58e28bb5b405641a534fbb3ba02c55b9c7368c61cfa8d235ff3",
+    "apps/api/persistence-qualification.ts": "cf21bfb68758c295672abd150933bf87d050b5ec7b2a4aec6c207bf7ac1a9280",
+    "apps/api/postgres-compatibility.ts": "bad0dc8215b6c5134e42259ab63cbef27f97f7dc09b3dc2c7c5cf60057627307",
+    "apps/api/reference_csms.ts": "be992305f4b2d4b6c7d17e3ade973f81ebe08cbd5e88b362b5d13829ef3e8d8a",
+    "apps/api/reports.ts": "761d95b2d45af1f6d12d79a3b62716059727df6178dc8b97598b7832eb21299f",
+    "apps/api/run_store.ts": "2a4c6f51bfe43c15700ff23676c96af8197c48c07cce9c478dbd84ec1e7a0d7d",
+    "apps/api/runner.ts": "7c23ceaf2e6e0acdee52dbe5623fff07bc61883a3f552842e2cde49372dd2481",
+    "apps/api/schedules.ts": "13b41754670d04bce227d2604ecbfb3f9587632d7d46ba3796743bb0f16388b0",
+    "apps/api/schema-compatibility.ts": "1a365de03510d7d5ebe954c690312224126849e2f4952f66b042a54e75e71390",
+    "apps/api/seed_environment.ts": "592eb7c3c0e8f0d87af04556f4adcfd59eb7d9c8e30441fcf6a0dbb34badeebb",
+    "apps/api/standards-qualification.ts": "9f2627c497f61c0695bce1342cde9143bedc8719a956f9760d53f4946e140139",
+    "apps/api/store.ts": "58dfb3f2537bd92b51e77ca1d89639fd9ea34e356daab581ec4b867057eae6b4",
+    "apps/api/traces.ts": "eafea677c0e349fa9ae64fdd2b7550eab195e3b5e84b25208f556a92f57633bd",
+    "apps/api/websocket-compatibility.ts": "c9dbfb738dc539041bde24f2a9ed0d80995f9a1f397b4c3723db3a429230a4fa",
+    "apps/api/workspaces.ts": "838e98dd7b1d1bc1c2bcad164cfe622cdfff86a7b49b509b5d9fecbcc2b289f0",
+    "apps/console/client.ts": "de5037cddfa6c93a9529e4d4298f99d95a04e7ee74c470520df6b5708e131832",
+    "apps/console/workspaces.ts": "21cfce81c344fd53d973f761c2e9606e87caccdd52b5f5ab81d6dbc4e1a898b6",
+    "package-lock.json": "99ee17eb0c36d1c1a74d8a40832902db4d239fb16e1f3c5492e235ec4b9bc3e5",
+    "package.json": "c51ee59af41922471e9a9cc79d4558170784413029c17be15facc3080b9f9eab",
+    "packages/contracts/catalog.ts": "4eac3a4c472261672bf5b58af4b5f447e7da9372d98c8c4773382800220a4ab6",
+    "packages/contracts/local.ts": "f645bdf4740ceb8526af04b6cb15568ec3fcd761d041477a67a27f1fe660a762",
+    "packages/contracts/operation_schemas.ts": "259ed40465f29c9a7a1f26df5a8fa49c7bb9e1d0b8e3a33a2093e14153b2d5b5",
+    "packages/contracts/runs.ts": "ce84f115deb1eec7329023d67610393b481fe51412703ca110ae77306b094ed6",
+    "scripts/build.py": "4d431db7541bf030f5f34a578200495b0d3af0520c13013a9ac37ead548e7113",
+    "scripts/build_native.py": "412b8ccaabe6e6524c34dbf8ea05e7f2d8d7eefc417a421e219a07bbaac51560",
+    "scripts/dev.py": "7a8832f36b924bbeab19d8c8980f9124ceb59a0ab22c9a964c344ea97fc73052",
+    "scripts/qualify_workspaces.py": "e40d8af700b8888e0f02acc7ae8f24dc9a064eeaaa159d3723a5993991eae121",
+    "scripts/workspace_lab.py": "87c62c5072cfbe7397c8a9bf0c16fca6bf5fe64c7d8c260445c78b51bd33d905",
+    "tests/control_contracts_test.py": "456229c0822f0bbe480ada9f0de7b77bd71b6c1958c1f329b75a40980df86ed1",
+    "tests/identity_integration.py": "09ccf3482fdd6d27b77b898372b6789ca4cbc3f6c63d1ef5cfc9abcb6da47e87",
+    "tests/native_api_test.py": "759e730f2d44ae8a4d142f9f78d9c6be9b055e6efd2a396deda1c2332d419847",
+    "tests/workspace_isolation_test.py": "47ff54d5ddc2553cd1b76c50846d4967e3ffb4a9355f6786daa6be8c33e9b666",
+    "tests/workspace_lifecycle_test.py": "e6043574854f6d7c612bf99541d27fd7485a2e9f476c4bbe9ed708f27bec636a"
+  },
+  "checks": [
+    {
+      "name": "types",
+      "tests": null,
+      "exitCode": 0,
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "log": ".local/dev007-qualification-types.log",
+      "logSha256": "7ebd5c38c0c805cb3fbb636946889d3bd15a2ce7f16e0fa0d783c400b2498f53"
+    },
+    {
+      "name": "native-build",
+      "tests": null,
+      "exitCode": 0,
+      "command": [
+        "npm",
+        "run",
+        "api:build"
+      ],
+      "log": ".local/dev007-qualification-native-build.log",
+      "logSha256": "23f14f85f4964337764cba3e326052a35f36ab94671133afd914607db61c843d"
+    },
+    {
+      "name": "web-build",
+      "tests": null,
+      "exitCode": 0,
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "log": ".local/dev007-qualification-web-build.log",
+      "logSha256": "4fe734a94a7f38c456b8a5249fb1b9ef40ccd05cc0a9eebb0bbe4be1e85cffdc"
+    },
+    {
+      "name": "isolated-workspace",
+      "tests": 7,
+      "exitCode": 0,
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/workspace_isolation_test.py"
+      ],
+      "log": ".local/dev007-qualification-isolated-workspace.log",
+      "logSha256": "16cf22f6492caa12e3de7b71c7e02fd3c746e7fc5b5421de2d7c0d2a3d7c1090"
+    },
+    {
+      "name": "lifecycle",
+      "tests": 4,
+      "exitCode": 0,
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/workspace_lifecycle_test.py"
+      ],
+      "log": ".local/dev007-qualification-lifecycle.log",
+      "logSha256": "2a073d59cc2751ab1fe501cd5c5f822d844bf094f81c058ff84c81e0c7db52c6"
+    },
+    {
+      "name": "replay",
+      "tests": 5,
+      "exitCode": 0,
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/control_contracts_test.py"
+      ],
+      "log": ".local/dev007-qualification-replay.log",
+      "logSha256": "bd39f2f189e1fa61c4fb6b62ada8b10a5aa23286f74f3a2ddd63e617d6d2593f"
+    },
+    {
+      "name": "native-api",
+      "tests": 30,
+      "exitCode": 0,
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "native_api_test.py",
+        "-v"
+      ],
+      "log": ".local/dev007-qualification-native-api.log",
+      "logSha256": "c9e7d34791901c2b2882f97b3884ab9beff77abb41ea8f54a31c6466e94e23df"
+    },
+    {
+      "name": "identity",
+      "tests": 8,
+      "exitCode": 0,
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/identity_integration.py"
+      ],
+      "log": ".local/dev007-qualification-identity.log",
+      "logSha256": "622c70956d833183757cb313f299dd3d8d57c91c039a674687f1af2815263727"
+    },
+    {
+      "name": "unit-http",
+      "tests": 36,
+      "exitCode": 0,
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "log": ".local/dev007-qualification-unit-http.log",
+      "logSha256": "ae3004b416c95ca3055b02f230d21e8131ec05f6c79815d0e028764977bda264"
+    },
+    {
+      "name": "viewer",
+      "tests": 11,
+      "exitCode": 0,
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "log": ".local/dev007-qualification-viewer.log",
+      "logSha256": "1f60fad230ef064ff729f690f43bb2773a91a83018a836410eaaae51662ed398"
+    }
+  ],
+  "totalTests": 101,
+  "nativeBuild": {
+    "compiler": "perry 0.5.1665",
+    "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+    "entrypoint": "apps/api/main.ts",
+    "flags": [
+      "--no-codegen",
+      "--module-alias",
+      "ws=./.local/runtime-compat/ws/wrapper.mjs"
+    ],
+    "compatibility": [
+      {
+        "revision": "ws-close-null-buffer@1",
+        "package": "ws",
+        "version": "8.23.4",
+        "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+        "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+        "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+      }
+    ],
+    "binary_sha256": "d40587700dafc3693fc91664f7b1a5c474f985ac866233bafc08a3299a22debd"
+  },
+  "disposableFixture": {
+    "output": ".local/qualification/dev007-zt2bcpt3",
+    "databasePort": 52449,
+    "dataDirectory": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-zt2bcpt3/workspace/.local/postgres",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/health/ready",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/dev/session",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/dev/session",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/dev/session",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/models",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/suites",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/sites",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 201
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/workspaces/owned-a/environments/local/stations/c4d13a05-4c06-47e1-a0a2-1d84b9558b1c",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/runs",
+        "status": 202
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/events",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/alternate/models",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/alternate/suites",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/alternate/sites",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/alternate/stations",
+        "status": 201
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/workspaces/owned-a/environments/alternate/stations/040c6714-f1e5-49f7-8f45-00867fc29012",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs",
+        "status": 202
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/alternate/schedules",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/events",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-b/environments/local/models",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-b/environments/local/suites",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-b/environments/local/sites",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-b/environments/local/stations",
+        "status": 201
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/workspaces/owned-b/environments/local/stations/aee9facc-ff97-4773-9491-688c9b6dba10",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-b/environments/local/runs",
+        "status": 202
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-b/environments/local/schedules",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/events",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-b/environments/alternate/models",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-b/environments/alternate/suites",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-b/environments/alternate/sites",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-b/environments/alternate/stations",
+        "status": 201
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/workspaces/owned-b/environments/alternate/stations/1281ce18-eb97-43a8-9824-5b877aa57437",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs",
+        "status": 202
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-b/environments/alternate/schedules",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/events",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-b/projects",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/stations/c4d13a05-4c06-47e1-a0a2-1d84b9558b1c",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/models",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/models/f83f92be-f1f7-462e-9ec6-08ea11dc3a12@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/targets",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/suites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/suites/54362b0e-4fa9-4075-b45f-e560b20d2713@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/sites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/operations/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/frames",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/traces",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/sessions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/analytics",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/health",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/retention",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/assistant/jobs/93b565ba-fddc-4298-8bea-33ee6d1c9521",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/analytics",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/sessions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/stations",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/stations/040c6714-f1e5-49f7-8f45-00867fc29012",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/models",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/models/271c689e-b0d5-4684-845a-0f410e8fe571@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/targets",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/suites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/suites/8105b239-ae43-4f6c-9ff4-cac2f46c661a@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/sites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/operations/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/frames",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/traces",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/schedules",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/sessions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/analytics",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/health",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/retention",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/assistant/jobs/ed12087f-0e34-43ac-b66c-279571f1615d",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/analytics",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/sessions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/stations",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/stations/aee9facc-ff97-4773-9491-688c9b6dba10",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/models",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/models/23671813-3da8-41cb-b3bc-82717b178cba@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/targets",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/suites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/suites/bc34eb86-b7ee-4b15-b049-90916860e719@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/sites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/operations/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/frames",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/traces",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/schedules",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/sessions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/analytics",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/health",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/retention",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/assistant/jobs/dbcbb3f0-5029-4da3-a9fe-13a07413b623",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/analytics",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/sessions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/stations",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/stations/1281ce18-eb97-43a8-9824-5b877aa57437",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/models",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/models/f72eb96a-5a0e-4148-9b23-026ae26fd453@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/targets",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/suites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/suites/a39ee9d2-1282-4b42-b563-ef2cf5335d8f@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/sites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/operations/c64bc055-8181-4ef8-ae71-c7df32aca4c4",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/frames",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/traces",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/schedules",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/sessions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/analytics",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/health",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/retention",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/assistant/jobs/5d439e91-4e3c-4a20-9142-71f633250c0f",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/analytics",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/sessions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/projects/6cd1f256-0761-4480-b6f5-46c68549a591",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/stations/040c6714-f1e5-49f7-8f45-00867fc29012",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/models/271c689e-b0d5-4684-845a-0f410e8fe571@1",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/suites/8105b239-ae43-4f6c-9ff4-cac2f46c661a@1",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/operations/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/frames",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/report",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/events",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/assistant/jobs/ed12087f-0e34-43ac-b66c-279571f1615d",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 400
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/workspaces/owned-a/environments/local/stations/c4d13a05-4c06-47e1-a0a2-1d84b9558b1c",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/runs",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/runs",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/cancel",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/models/271c689e-b0d5-4684-845a-0f410e8fe571@1/revisions",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/suites/8105b239-ae43-4f6c-9ff4-cac2f46c661a@1/revisions",
+        "status": 404
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules/6d50cb86-1aff-4a52-9667-35fec66e8514",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/assistant/jobs/ed12087f-0e34-43ac-b66c-279571f1615d/cancel",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/events",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules",
+        "status": 403
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/stations/aee9facc-ff97-4773-9491-688c9b6dba10",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/models/23671813-3da8-41cb-b3bc-82717b178cba@1",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/suites/bc34eb86-b7ee-4b15-b049-90916860e719@1",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/operations/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/frames",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/report",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/events",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/assistant/jobs/dbcbb3f0-5029-4da3-a9fe-13a07413b623",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 400
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/workspaces/owned-a/environments/local/stations/c4d13a05-4c06-47e1-a0a2-1d84b9558b1c",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/runs",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/runs",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/cancel",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/models/23671813-3da8-41cb-b3bc-82717b178cba@1/revisions",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/suites/bc34eb86-b7ee-4b15-b049-90916860e719@1/revisions",
+        "status": 404
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules/54d3c171-fee2-4eac-932a-8166fbd31b8c",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/assistant/jobs/dbcbb3f0-5029-4da3-a9fe-13a07413b623/cancel",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/events",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules",
+        "status": 403
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/stations/1281ce18-eb97-43a8-9824-5b877aa57437",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/models/f72eb96a-5a0e-4148-9b23-026ae26fd453@1",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/suites/a39ee9d2-1282-4b42-b563-ef2cf5335d8f@1",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/operations/c64bc055-8181-4ef8-ae71-c7df32aca4c4",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/frames",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/report",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/events",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/assistant/jobs/5d439e91-4e3c-4a20-9142-71f633250c0f",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 400
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/workspaces/owned-a/environments/local/stations/c4d13a05-4c06-47e1-a0a2-1d84b9558b1c",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/runs",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/runs",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/cancel",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/models/f72eb96a-5a0e-4148-9b23-026ae26fd453@1/revisions",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/suites/a39ee9d2-1282-4b42-b563-ef2cf5335d8f@1/revisions",
+        "status": 404
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules/77fa43d4-f032-4b5f-a393-2a2153752321",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/assistant/jobs/5d439e91-4e3c-4a20-9142-71f633250c0f/cancel",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/events",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules",
+        "status": 403
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/stations/c4d13a05-4c06-47e1-a0a2-1d84b9558b1c",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/models",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/models/f83f92be-f1f7-462e-9ec6-08ea11dc3a12@1",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/targets",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/suites",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/suites/54362b0e-4fa9-4075-b45f-e560b20d2713@1",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/sites",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/operations/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/frames",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/report",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/report",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/traces",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/events",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/events",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/sessions",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/analytics",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/health",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/retention",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/assistant/jobs/93b565ba-fddc-4298-8bea-33ee6d1c9521",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/projects",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/projects/engineering",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/events",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/models",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/suites",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/sites",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/runs",
+        "status": 404
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/workspaces/owned-a/environments/local/stations/c4d13a05-4c06-47e1-a0a2-1d84b9558b1c",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/cancel",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules",
+        "status": 404
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules/78b342ba-63a9-4da4-a70a-3f228ee5af14",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/protocol/validate",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/retention/sweep",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/assistant/jobs",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments/local/assistant/jobs/93b565ba-fddc-4298-8bea-33ee6d1c9521/cancel",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/stations/c4d13a05-4c06-47e1-a0a2-1d84b9558b1c",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/projects/engineering",
+        "status": 200
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/workspaces/owned-a/environments/alternate",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/stations",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/stations/040c6714-f1e5-49f7-8f45-00867fc29012",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/models",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/models/271c689e-b0d5-4684-845a-0f410e8fe571@1",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/targets",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/suites",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/suites/8105b239-ae43-4f6c-9ff4-cac2f46c661a@1",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/sites",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/operations/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/frames",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/report",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/report",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/traces",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/events",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/events",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/schedules",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/sessions",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/analytics",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/health",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/retention",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/assistant/jobs/ed12087f-0e34-43ac-b66c-279571f1615d",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces",
+        "status": 200
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/workspaces/owned-a/environments/alternate",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/stations/c4d13a05-4c06-47e1-a0a2-1d84b9558b1c",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/models",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/models/f83f92be-f1f7-462e-9ec6-08ea11dc3a12@1",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/targets",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/suites",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/suites/54362b0e-4fa9-4075-b45f-e560b20d2713@1",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/sites",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/operations/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/frames",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/report",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/report",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/traces",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/events",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/events",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/sessions",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/analytics",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/health",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/retention",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/assistant/jobs/93b565ba-fddc-4298-8bea-33ee6d1c9521",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/stations",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/stations/040c6714-f1e5-49f7-8f45-00867fc29012",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/models",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/models/271c689e-b0d5-4684-845a-0f410e8fe571@1",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/targets",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/suites",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/suites/8105b239-ae43-4f6c-9ff4-cac2f46c661a@1",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/sites",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/operations/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/frames",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/report",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/report",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/traces",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/events",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/events",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/schedules",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/sessions",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/analytics",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/health",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/retention",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/assistant/jobs/ed12087f-0e34-43ac-b66c-279571f1615d",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/stations",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/stations/aee9facc-ff97-4773-9491-688c9b6dba10",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/models",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/models/23671813-3da8-41cb-b3bc-82717b178cba@1",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/targets",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/suites",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/suites/bc34eb86-b7ee-4b15-b049-90916860e719@1",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/sites",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/operations/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/frames",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/report",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/report",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/traces",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/events",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/events",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/schedules",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/sessions",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/analytics",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/health",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/retention",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/assistant/jobs/dbcbb3f0-5029-4da3-a9fe-13a07413b623",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/stations",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/stations/1281ce18-eb97-43a8-9824-5b877aa57437",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/models",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/models/f72eb96a-5a0e-4148-9b23-026ae26fd453@1",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/targets",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/suites",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/suites/a39ee9d2-1282-4b42-b563-ef2cf5335d8f@1",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/sites",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/operations/c64bc055-8181-4ef8-ae71-c7df32aca4c4",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/frames",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/report",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/report",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/traces",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/events",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/events",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/schedules",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/sessions",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/analytics",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/health",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/retention",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/assistant/jobs/5d439e91-4e3c-4a20-9142-71f633250c0f",
+        "status": 503
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/environments",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/ca04ccd6-5adf-405f-950f-16ce8313534a/models",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/ca04ccd6-5adf-405f-950f-16ce8313534a/suites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/health/ready",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/dev/session",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/dev/session",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/dev/session",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/stations",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/stations/c4d13a05-4c06-47e1-a0a2-1d84b9558b1c",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/models",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/models/f83f92be-f1f7-462e-9ec6-08ea11dc3a12@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/targets",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/suites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/suites/54362b0e-4fa9-4075-b45f-e560b20d2713@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/sites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/operations/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/frames",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/traces",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/runs/4b99ec3c-9a18-46b2-bbb2-34f5dd29bdcd/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/schedules",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/sessions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/analytics",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/health",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/retention",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/assistant/jobs/93b565ba-fddc-4298-8bea-33ee6d1c9521",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/local/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/stations",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/stations/040c6714-f1e5-49f7-8f45-00867fc29012",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/models",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/models/271c689e-b0d5-4684-845a-0f410e8fe571@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/targets",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/suites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/suites/8105b239-ae43-4f6c-9ff4-cac2f46c661a@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/sites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/operations/518eb5e8-a791-492d-b231-0500c2c57b2a",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/frames",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/traces",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/runs/518eb5e8-a791-492d-b231-0500c2c57b2a/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/schedules",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/sessions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/analytics",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/health",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/retention",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/assistant/jobs/ed12087f-0e34-43ac-b66c-279571f1615d",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-a/environments/alternate/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/stations",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/stations/aee9facc-ff97-4773-9491-688c9b6dba10",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/models",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/models/23671813-3da8-41cb-b3bc-82717b178cba@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/targets",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/suites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/suites/bc34eb86-b7ee-4b15-b049-90916860e719@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/sites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/operations/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/frames",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/traces",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/runs/1e67031d-fdb1-4e18-a8fc-feed2dd77e2d/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/schedules",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/sessions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/analytics",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/health",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/retention",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/assistant/jobs/dbcbb3f0-5029-4da3-a9fe-13a07413b623",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/local/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/stations",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/stations/1281ce18-eb97-43a8-9824-5b877aa57437",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/models",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/models/f72eb96a-5a0e-4148-9b23-026ae26fd453@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/targets",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/suites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/suites/a39ee9d2-1282-4b42-b563-ef2cf5335d8f@1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/sites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/operations/c64bc055-8181-4ef8-ae71-c7df32aca4c4",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/frames",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/report",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/traces",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/runs/c64bc055-8181-4ef8-ae71-c7df32aca4c4/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/schedules",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/sessions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/analytics",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/health",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/retention",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/assistant/jobs/5d439e91-4e3c-4a20-9142-71f633250c0f",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/v1/workspaces/owned-b/environments/alternate/events",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/projects",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/projects",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/projects",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/v1/workspaces/owned-a/projects",
+        "status": 404
+      }
+    ],
+    "scopes": [
+      {
+        "workspace": "owned-a",
+        "environment": "local"
+      },
+      {
+        "workspace": "owned-a",
+        "environment": "alternate"
+      },
+      {
+        "workspace": "owned-b",
+        "environment": "local"
+      },
+      {
+        "workspace": "owned-b",
+        "environment": "alternate"
+      }
+    ],
+    "servicesStopped": true
+  },
+  "coverage": [
+    "Four environment scopes across two workspaces, including identical environment identifiers.",
+    "Every implemented environment read family, direct and indirect foreign references, actor/filter-bound cursors and unchanged mutation counts after denial.",
+    "Real captured internal charging runs and separately entitled scoped reports.",
+    "Current membership on reads/writes and after waiting for the workspace admission lock.",
+    "Database-enforced model/site/station/suite/credential scope references.",
+    "Actual isolated PostgreSQL crash during environment seeding: no partial environment or idempotency record, safe retry and retained scoped records.",
+    "API/database restart, persistent event checkpoint, concurrent duplicate create and discarded response-body recovery.",
+    "Real Keycloak MFA, membership revocation and service-credential discovery/lifecycle restrictions."
+  ],
+  "limitations": [
+    "Local macOS ARM64/Perry/PostgreSQL 18 only.",
+    "No application cluster was stopped for fault injection; disposable data/logs retained for inspection.",
+    "The browser driver failed during 200-percent zoom review; this check is Not run, not Passed. DEV-007 remains Partial until its remaining UI qualification closes.",
+    "Full SCN/AC/DX acceptance, external identities/providers, hosted deployment and later protocol/device behavior remain separate."
+  ]
+}

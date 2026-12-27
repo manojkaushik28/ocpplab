@@ -1,0 +1,90 @@
+{
+  "format": "local-device201-retained-component-checks@1",
+  "status": "FiniteControlledChecksPassed",
+  "groups": [
+    {
+      "scope": "Session request and execution budget",
+      "cases": 24,
+      "pins": {
+        "apps/api/device201/authority/postgres.ts": "1388be0d44059d673cca8cbfe1bfdbe6270b964cbf881d85933dcac95feec076",
+        "apps/api/device201/authority/session_source.ts": "f9fd186a6d0bcc26dee2e2fb194f5f68251fc6fe3a8d781fbf424ae99d849e30",
+        "tests/device201_session_source_test.py": "83611370ddf6d5887e43b039cd3e65075a1065640a25c1f53bfb3970b5cf1d94"
+      }
+    },
+    {
+      "scope": "Original first execution bootstrap",
+      "cases": 17,
+      "pins": {
+        "apps/api/device201/authority/bootstrap.ts": "4e25742540dd6e8b6d4cd8b19f772ffb848ae2c3228d4621e7ae8fb618cac532",
+        "tests/device201_bootstrap_test.py": "68eb9c583eb8558a6425a5fe5638f32ff9ea2cfeb74fd3c6dce484a94e255a28"
+      }
+    },
+    {
+      "scope": "Original producer provenance",
+      "cases": 73,
+      "pins": {
+        "apps/api/device201/provenance.ts": "8b38ed78b000dabc2d841158b5f0442b531e6df594421f0c3f6c51728bce074d",
+        "tests/device201_provenance_test.py": "447be8da5571dbdec5fcd6036997ec107b443944e1fca55accd4450f834c30ea"
+      }
+    },
+    {
+      "scope": "Effect SQL-client and actor doubles",
+      "cases": 25,
+      "pins": {
+        "apps/api/device201/effects/postgres.ts": "2113498d5596144a9dd5d5dd1045af0884791b846567e47173f59ed2a01ebca8",
+        "tests/device201_effects_test.py": "5196a4f64370406ca8a61fc16eca2c10c3de3195253f4286d18358f611d32f7f"
+      }
+    },
+    {
+      "scope": "Cleanup selected validation with SQL-client and actor doubles",
+      "cases": 31,
+      "pins": {
+        "apps/api/device201/effects/cleanup.ts": "81ef214754e7bb6b2a4e531d586d3bf45af86d2f35305a8ce7a6e49fed607866",
+        "apps/api/device201/effects/cleanup-ports.ts": "cfe8ffe9ec03bb396540bdc2610a3ebcdd58bebcfc9290d2492f53465b76a235",
+        "apps/api/device201/effects/drain-policy.ts": "d9adc5a52d0989e2a9ca9236d2f37edfdb08756c38f46b629dd9ac5af91b5c53",
+        "tests/device201_cleanup_test.py": "fe50dee69e0ec25af565bc807e1f95c62ce6b12e4cc25867e3c9c3f329c18ec5"
+      }
+    },
+    {
+      "scope": "Actual cleanupScoped with SQL-client and guards doubles",
+      "cases": 21,
+      "pins": {
+        "apps/api/device201/source/postgres.ts": "e408dbd246d59d04147252e52c5ccd9867d55158f6137adebcae2eab7d09d3af",
+        "tests/device201_cleanup_scope_test.py": "5cfda7f8f037c9b1b9616ad9b708f284705add66a080d86c3d9770428dd81f21"
+      }
+    },
+    {
+      "scope": "Source birth same-transaction callback boundaries with selected validation",
+      "cases": 33,
+      "pins": {
+        "apps/api/device201/source/birth.ts": "be2ed16e1ef1bcf79c759b6c10a800ebb5eb6f51c17fb45c330fd72ef8c414c1",
+        "apps/api/device201/source/store.ts": "64d3dd3b1feba64aec32e8b90354025d59e5af428ae5a35383c6d82ff3398602",
+        "tests/device201_source_birth_test.py": "630558cda20666018666fcfbed4b1ec2f9aa54e659484a3bb8640bc1e1e64179"
+      }
+    }
+  ],
+  "actualSelectedValidation": "Cleanup31 and SourceBirth33 use unchanged selected private Ocpp201Validation/Device201Validation; no fabricated Qualified validator. Source birth repository/SQL/producer remains controlled.",
+  "canonicalRootRepeats": {
+    "Session24": "2 wrappers/0.559s",
+    "Bootstrap17": "2 wrappers/0.426s",
+    "Provenance73": "1 wrapper/0.176s",
+    "Effect25": "1 wrapper/0.709s",
+    "SourceBirth33": "1 wrapper/1.106s",
+    "source73Regression": "1 wrapper/0.570s"
+  },
+  "sqlEvidence": [
+    "dev046-effect-drain-sql47.json",
+    "dev046-effect-drain-sql-ms19.json"
+  ],
+  "inactiveSchemaSha256": "680347f6c28df401afd697e86ff62b1701cbf308915f4133739d69027916f4b6",
+  "normalMigrationApplied": false,
+  "normalCatalogExpanded": false,
+  "notRun": [
+    "Retained factory/runtime/producer integration",
+    "Actual effect/drain native+PostgreSQL+owned socket/current IAM integration",
+    "Device HTTP/SDK/console activation",
+    "New full source-only Main installation"
+  ],
+  "countsOverlapNotCumulative": true,
+  "wholeTaskAccepted": false
+}

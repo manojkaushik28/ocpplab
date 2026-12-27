@@ -1,0 +1,41 @@
+import {legacyStationSql} from './protocol_scope';
+import type {Client} from 'pg';
+import {randomUUID} from 'node:crypto';
+import {ControlError} from '../../packages/contracts/local';
+import {FLEET_CONNECTIONS} from '../../packages/contracts/fleet_inventory';
+import {SITE_POLICY,countryCode,siteFailure} from '../../packages/contracts/sites';
+import {verifyScope,type Scope} from './store';
+import {assertCurrentOperation} from './operation_authority';
+const allowed=['source','q','countryCode','operatorLabel','hasCoordinates','favoritesOnly','connection','includeArchived','sort','limit','cursor'];
+const cursors=new Map<string,{context:string;query:string;key:string;id:string;expiresAt:number}>();
+export function siteQuery(params:URLSearchParams):any{
+ for(const name of params.keys())if(!allowed.includes(name) || params.getAll(name).length!==1)siteFailure(name,'Use supported site query fields once each.');
+ const text=(name:string,max:number,fallback='')=>{const value=params.get(name)??fallback;if(value.length>max || /[\u0000-\u001f\u007f]/.test(value))siteFailure(name,'Use bounded query text without control characters.');return value.trim();};
+ const source=text('source',16,'Simulated'),sort=text('sort',20,'created-asc'),connection=text('connection',24),limit=text('limit',3,'200'),country=text('countryCode',12),boolean=(name:string,nullable=false)=>{const value=text(name,5,nullable?'':'false');if(nullable && !value)return null;if(!['true','false'].includes(value))siteFailure(name,'Use true or false.');return value==='true';};
+ if(!['Simulated','Managed','All'].includes(source))siteFailure('source','Choose Simulated, Managed or All.');if(!['created-asc','created-desc','name-asc','name-desc'].includes(sort))siteFailure('sort','Choose a supported created/name order.');if(connection && !FLEET_CONNECTIONS.includes(connection))siteFailure('connection','Choose a known station connection observation.');if(!/^(?:[1-9]|[1-9][0-9]|1[0-9]{2}|200)$/.test(limit))siteFailure('limit','Use a page size between 1 and 200 without leading zeros.');
+ return {source,sort,connection,limit:Number(limit),q:text('q',120),countryCode:country.toLowerCase()==='unknown'?'unknown':country?countryCode(country):'',operatorLabel:text('operatorLabel',120),hasCoordinates:boolean('hasCoordinates',true),favoritesOnly:boolean('favoritesOnly'),includeArchived:boolean('includeArchived'),cursor:text('cursor',64)};
+}
+export async function sitePage(client:Client,scope:Scope,url:URL,siteId?:string):Promise<any>{
+ const query=siteId?siteQuery(new URLSearchParams('includeArchived=true&limit=1')):siteQuery(url.searchParams),{cursor:token,...filters}=query,human=!!scope.authority && !scope.authority.startsWith('credential:'),context=JSON.stringify([scope.principal,scope.workspaceId,scope.environmentId,scope.authority || '']),key=JSON.stringify(filters);
+ if(query.favoritesOnly && !human)throw new ControlError(403,'HUMAN_PREFERENCE_REQUIRED','Personal favorite filtering requires a human account.');
+ for(const [id,value] of cursors)if(value.expiresAt<=Date.now())cursors.delete(id);const cursor=token?cursors.get(token):undefined;if(token && (!cursor || cursor.context!==context || cursor.query!==key))throw new ControlError(400,'VALIDATION_FAILED','Site cursor expired or does not match this query/context.',{cursor:'Apply the query from its first page.'});
+ const byName=query.sort.startsWith('name'),descending=query.sort.endsWith('desc'),column=byName?'name COLLATE "C"':'"_cursorTime"::timestamptz',operator=descending?'<':'>',direction=descending?'DESC':'ASC',cast=byName?'::text COLLATE "C"':'::timestamptz';
+ await client.query('BEGIN');try{
+  await verifyScope(client,scope.principal,scope.workspaceId,scope.environmentId,scope.acr,scope.authority);
+  const result=(await client.query(`WITH observations AS MATERIALIZED(SELECT st.site_id,st.archived_at,CASE WHEN st.archived_at IS NULL THEN evlab.station_current_connection(st) ELSE NULL END AS state FROM evlab.stations st WHERE st.workspace_id=$1 AND st.environment_id=$2 AND st.site_id IS NOT NULL AND ${legacyStationSql('st')}), observed AS MATERIALIZED(
+   SELECT s.id,s.name,s.latitude,s.longitude,s.revision,s.country_code AS "countryCode",s.operator_label AS "operatorLabel",s.archived_at AS "archivedAt",to_char(s.created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS "createdAt",s.created_at::text AS "_cursorTime",'Simulated'::text AS source,
+    CASE WHEN $3::boolean THEN coalesce(f.favorite,false) ELSE NULL END AS favorite,CASE WHEN $3::boolean THEN coalesce(f.revision,0) ELSE NULL END AS "favoriteRevision",
+    (SELECT count(*)::int FROM observations o WHERE o.site_id=s.id AND o.archived_at IS NULL) AS "stationCount",(SELECT count(*)::int FROM observations o WHERE o.site_id=s.id AND o.archived_at IS NOT NULL) AS "archivedStationCount",
+    (SELECT coalesce(jsonb_object_agg(counts.state,counts.total),'{}'::jsonb) FROM(SELECT o.state,count(*)::int AS total FROM observations o WHERE o.site_id=s.id AND o.archived_at IS NULL GROUP BY o.state)counts) AS "connectionCounts"
+   FROM evlab.sites s LEFT JOIN evlab.site_favorites f ON f.workspace_id=s.workspace_id AND f.environment_id=s.environment_id AND f.site_id=s.id AND f.user_id=$4 AND $3::boolean WHERE s.workspace_id=$1 AND s.environment_id=$2 AND($5::text IS NULL OR s.id=$5)), filtered AS MATERIALIZED(
+    SELECT * FROM observed WHERE $6 IN ('Simulated','All') AND($7='' OR strpos(lower(name),lower($7))>0) AND($8='' OR $8='unknown' AND "countryCode" IS NULL OR "countryCode"=$8) AND($9='' OR strpos(lower(coalesce("operatorLabel",'')),lower($9))>0) AND($10::boolean IS NULL OR(latitude IS NOT NULL)=$10) AND(NOT $11::boolean OR favorite=true) AND($12='' OR "connectionCounts" ? $12) AND($13::boolean OR "archivedAt" IS NULL))
+   SELECT to_char(statement_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS "evaluatedAt",(SELECT count(*)::int FROM filtered) AS total,(SELECT coalesce(jsonb_agg(to_jsonb(page)),'[]'::jsonb) FROM(SELECT * FROM filtered WHERE($14::text IS NULL OR(${column},id)${operator}($14${cast},$15::text)) ORDER BY ${column} ${direction},id ${direction} LIMIT $16)page) AS rows`,[scope.workspaceId,scope.environmentId,human,scope.principal,siteId || null,query.source,query.q,query.countryCode,query.operatorLabel,query.hasCoordinates,query.favoritesOnly,query.connection,query.includeArchived,cursor?.key || null,cursor?.id || '',query.limit+1])).rows[0];
+  await assertCurrentOperation(client,scope,siteId?'sites.get':'sites.list');if(siteId && !result.rows.length)throw new ControlError(404,'NOT_FOUND','Site unavailable.');await client.query('COMMIT');
+  const items=result.rows.slice(0,query.limit);let nextCursor:string|null=null;
+  if(result.rows.length>query.limit){if(cursors.size>=1000)for(const old of cursors.keys()){cursors.delete(old);break;}const last=items[items.length-1];nextCursor=randomUUID();cursors.set(nextCursor,{context,query:key,key:byName?last.name:last._cursorTime,id:last.id,expiresAt:Date.now()+3600000});}
+  for(const item of items)delete item._cursorTime;
+  const sources=(query.source==='All'?['Simulated','Managed']:[query.source]).map((source:string)=>source==='Simulated'?{source,status:'Available',matchedCount:result.total,meaning:'Current private virtual-site records; station and connection counts include OCPP 1.6J bindings only.'}:{source,status:'NotImplemented',matchedCount:null,meaning:'Managed physical-site integration is unavailable; its inventory is unknown.'}),complete=sources.every((row:any)=>row.status==='Available');
+  const page={revision:SITE_POLICY,scope:{workspaceId:scope.workspaceId,environmentId:scope.environmentId},evaluatedAt:result.evaluatedAt,query:filters,personalPreferences:human?'Available':'UnavailableForMachine',sources,completeness:complete?'Complete':'Partial',matchedCount:complete?result.total:null,items,nextCursor,pagingMeaning:'Station/archive/connection counts cover OCPP 1.6J bindings only. Map, clusters and list describe this current page; later pages are fresh observations. Supplied locations are not geocoded or published.'};
+  if(siteId){return {...items[0],scope:page.scope,evaluatedAt:page.evaluatedAt,personalPreferences:page.personalPreferences};}return page;
+ }catch(error){await client.query('ROLLBACK');throw error;}
+}

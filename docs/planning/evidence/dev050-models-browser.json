@@ -1,0 +1,23 @@
+{
+  "task": "DEV-050",
+  "reviewedAt": "2026-12-25T21:33:48.272044+00:00",
+  "status": "Focused actual native browser observations passed; full task/release acceptance remains open",
+  "observations": [
+    "Three project-original AC/DC/custom templates expose declared single-connector diagrams and explicit physical Unverified/no OEM endorsement claims. Station models remains the page h1 and catalog the subordinate h2.",
+    "Actual DC filtering returned one template; keyboard review focused its detail. Explicit customization copied DC/50 kW/CCS2 into an authored form without model/station/run mutation. Saving the edited authored model displayed no saved catalog binding.",
+    "Creating the unchanged AC template twice returned the same saved model revision. Exact model handoff selected that revision and 7.4 kW in the station form; saving created the station without any run or charging connection.",
+    "A nonexistent explicit model revision left selection blank, showed Model revision not found and disabled station creation instead of substituting another model.",
+    "An actual owned scope-table outage retained stale template results and returned native 503. An initially misleading creation warning on read-only failure was corrected. Final reload showed the read-only stale-query wording; restoring the source and pressing Enter on Retry removed the stale marker and focused catalog status.",
+    "A real MFA Viewer could inspect templates and definitions, with no unchanged-template creation control or authored-model form. Desktop light and actual 320px dark layouts were inspected; document width remained 320 and Station models was selected in mobile navigation.",
+    "Owned control counts moved from one model/one station/zero runs to three models/two stations/zero runs. Selecting, reviewing and customizing alone did not create persistent resources."
+  ],
+  "limitations": [
+    "Only the approved internal OCPP 1.6J single-EVSE/connector workflow and original finite simulator catalog were exercised; no OEM media, physical interoperability or external protocol/provider claims.",
+    "Focused role/filter/replay/prefill/recovery/mobile/theme observations do not establish full client/state/pointer/role, assistive-technology, complete contrast, actual zoom/motion, SCN/AC or final release/performance acceptance.",
+    "Screenshots were emitted inline; no saved screenshot artifact. One heading wait used the wrong expected name; the actual Original simulator catalog heading was confirmed. An expired fixture browser session was refreshed through its owned entry endpoint; no product identity configuration was changed."
+  ],
+  "cleanup": [
+    "Temporary viewport reset; owned tabs 47\u201350 closed. No browser warning or security policy bypass.",
+    "All owned source-table renames restored. Verified fixture coordinator signalled for API/database/account teardown."
+  ]
+}

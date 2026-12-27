@@ -1,0 +1,36 @@
+import type {Client} from 'pg';
+import type {Ocpp201Fixture} from '../../../../packages/contracts/ocpp201_runtime';
+import type {Context,SourceRef,Action,CallMeta,Command} from '../types';
+export type {Context,SourceRef,Action,CallMeta,Command};
+export const PROFILE='local-ocpp201-device-controls@1';export const BASELINE='ocpp201-ed4-errata-2026-11-app15';export const RECEIPT='f5741287efb9a833710740b9c6f28fea863b4599c964d97d6137f7605d78a978';
+export const LIMITS={entries:8192,captures:4096,controls:32,events:256,attempts:3,entryBytes:65536,totalBytes:16777216,items:16};
+export class SourceFault extends Error{constructor(readonly code:string,readonly uncertain=false){super(code);}}
+export type SchemaRef={schemaId:string;schemaPath:string;schemaSha256:string};
+export type ValidatorSeal={buildId:string;manifestSha256:string;schemas:Record<string,SchemaRef>};
+export type SourceSeal={format:'local-device201-source@1';context:Context;profile:typeof PROFILE;baseline:typeof BASELINE;receiptSha256:typeof RECEIPT;seed:number;identitySeedFingerprint:string;modelRevisionId:string;targetRevisionId:string;extensionRevisionId:string;sourceSuiteRevisionId:string;sourceSuiteFingerprint:string;sourceSuiteUse:'FixtureOnlyNotAuthoredSteps';sourceFixture:Ocpp201Fixture;stationRevision:number;modelFingerprint:string;targetFingerprint:string;extensionFingerprint:string;validator:ValidatorSeal;chargingStation:{model:string;vendorName:string;firmwareVersion?:string};identityAliases:string[]};
+export type RevisionBindings={modelRevisionId:string;targetRevisionId:string;extensionRevisionId:string;sourceSuiteRevisionId:string;sourceSuiteFingerprint:string;identitySeedFingerprint:string;seed:number;stationRevision:number};
+export type ExecutionMetadata={fence:string;startedAt:string;sourceFingerprint:string;recordedAt:string};
+export type RuntimePhase='Connecting'|'Ready'|'Cleaning'|'Terminal';
+export type RuntimeState={executionFence:string;phase:RuntimePhase;revision:number;recordedAt:string;updatedAt:string};
+export type AdmissionRows={context:Context;runSeed:number;identitySeed:string|null;metadataIdentitySeedFingerprint:string;fence:string|null;state:string;sharedPhase:string|null;cleanupStartedAt:string|null;cleanupDeadline:string|null;cancelRequested:boolean;leaseUntil:string|null;startedAt:string|null;sourceExpiredAt:string|null;sourceFaultCode:string|null;sourceFaultFence:string|null;now:string;admissionFingerprint:string;metadataFingerprint:string;payloadFingerprint:string;snapshotBindings:RevisionBindings;metadataBindings:RevisionBindings;execution:ExecutionMetadata|null;runtime:RuntimeState|null;modelDefinition:unknown;targetDefinition:unknown;extensionDefinition:unknown;sourceSuiteDefinition:unknown;payload:unknown};
+export type CurrentGuard=(tx:Transaction,seal:SourceSeal,stage:'Before'|'AfterAwait'|'BeforeCommit',subject:{kind:string;id:string;controlAlias:string|null;epoch:number|null})=>Promise<void>;
+export type StoredRow={id:string;kind:string;epoch:number|null;fingerprint:string;payload:unknown|null;semantics:'Intent'|'Observation'|'PrivateBinding';byteLength:number};
+export type FrameMatch={role:'Station'|'CSMS';direction:'Inbound'|'Outbound';stage:'Written'|'Received';epoch:number;action:string;type:2|3|4;rpcAlias?:string;payloadFingerprint?:string;schemaValid?:boolean};
+export type ValidationReceipt={valid:boolean;kind:'PayloadSchema'|'RpcErrorEnvelope'|'UnsupportedAction';faultCode:string|null;schemaId:string|null;schemaPath:string|null;schemaSha256:string|null;buildId:string;manifestSha256:string;profile:typeof PROFILE;baseline:typeof BASELINE;receiptSha256:typeof RECEIPT};
+export interface ValidatorPort{readonly classification:'ControlledBoundary'|'QualifiedPort';validate(frame:unknown,action:string,seal:SourceSeal):Promise<ValidationReceipt>}
+export type WireIdentity={rpcAlias:string;action:string;epoch:number;sender:'Station'|'CSMS';requestFingerprint:string;controlAlias:string|null};
+export type RawObservation={context:Context;role:'Station'|'CSMS';direction:'Inbound'|'Outbound';stage:'Written'|'Received';epoch:number;action:string;wallTimestamp:string;logicalTimestamp:string;frame:unknown};
+export type SafeFrame={format:'local-device201-safe-frame@1';context:Context;profile:typeof PROFILE;baseline:typeof BASELINE;receiptSha256:typeof RECEIPT;role:'Station'|'CSMS';direction:'Inbound'|'Outbound';stage:'Written'|'Received';epoch:number;action:string;wallTimestamp:string;logicalTimestamp:string;type:2|3|4;rpcAlias:string;projection:'Supported'|'Unproven';omissions:string[];payload:Record<string,unknown>;validation:ValidationReceipt};
+export interface PrivateIdentityPort{rpc(tx:Transaction,rawId:string,epoch:number,action:string):Promise<WireIdentity>;identity(tx:Transaction,rawToken:string):Promise<string|null>;transaction(tx:Transaction,rawId:string):Promise<string|null>}
+export type RunCreatorReservation=Readonly<{
+ created_by:string;authority:string|null;acr:string|null;membership_revision:string|null;
+ revision:number;role:string;active:boolean;state:string;fence:string|null;station_id:string;
+ quality:string;online_reserved_at:Date|string|null;online_released_at:Date|string|null;
+ executing_count:number;online_count:number;
+}>;
+export type RunGuardRead=Readonly<{context:Readonly<Context>;presenceCount:number;admission:AdmissionRows|null;creator:RunCreatorReservation|null}>;
+export interface Transaction{readonly authority:{kind:'PostgreSQL';client:Client}|{kind:'ControlledFixture'};readonly classification:'VolatileFixture'|'RetainedPort';loadAdmission():Promise<AdmissionRows>;loadRunGuard():Promise<RunGuardRead>;get(kind:string,id:string):Promise<StoredRow|null>;list(kind?:string):Promise<StoredRow[]>;insert(row:StoredRow):Promise<void>;appendFrame(frame:SafeFrame):Promise<StoredRow>;wireIdentity(rawId:string,epoch:number):Promise<WireIdentity|null>;putWireIdentity(rawId:string,value:WireIdentity):Promise<void>;privateRpc(rawId:string,epoch:number):Promise<{rpcAlias:string;controlAlias:string;action:Action;epoch:number}|null>;putPrivateRpc(rawId:string,value:{rpcAlias:string;controlAlias:string;action:Action;epoch:number}):Promise<void>;command(controlAlias:string):Promise<{id:string;command:Command;action:Action;fingerprint:string;ownerPrincipal:string;sourceFingerprint:string;epoch:number;operation:string;authorityReference:string}|null>}
+export interface Repository{readonly classification:'VolatileFixture'|'RetainedPort';atomic<T>(context:Context,fence:string,body:(tx:Transaction)=>Promise<T>):Promise<T>;markSourceFailed(context:Context,fence:string,code:string):Promise<void>;beginFirstExecution(context:Context,fence:string,guard:CurrentGuard):Promise<ExecutionMetadata>;transitionRuntime(context:Context,fence:string,expectedRevision:number,phase:RuntimePhase,guard:CurrentGuard):Promise<RuntimeState>}
+export type CaptureProof={source:SourceRef;frame:SafeFrame;payloadFingerprint:string};
+export type BindingRef={id:string;fingerprint:string};
+export type BindingPayload={format:'local-device201-rpc-binding@1';context:Context;profile:typeof PROFILE;epoch:number;rpcAlias:string;controlAlias:string;action:Action;coreFingerprint:string;requestFingerprint:string;commandId:string};

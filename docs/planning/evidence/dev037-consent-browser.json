@@ -1,0 +1,21 @@
+{
+  "task": "DEV-037",
+  "origin": "http://evlab-consent-037.localhost:56823",
+  "observed": [
+    "Actual verified/MFA fixture account inspects the requested workspace/environment, read scope, 25 frozen operations, explicit expiry and exact callback.",
+    "1280px and 320px surrounding document widths fit; aria-busy resolves false.",
+    "Keyboard expands the consented operation list; Tab from Authorize moves to Deny with a solid 3px focus outline.",
+    "Light/dark controls remain usable at 320px.",
+    "Actual expired, denied and consumed server requests display distinct terminal/error states with no repeat authorization button.",
+    "Keyboard Deny disables both decisions, announces recording, reaches the owned local callback and persists Denied when revisited."
+  ],
+  "limitations": [
+    "The actual account/session was bootstrapped using owned real OIDC backend fixtures; interactive password/MFA sign-in is not claimed.",
+    "Authorize was inspected and focused but not activated in this browser review. Actual approval/code/token/storage paths are exercised by the native end-to-end tests.",
+    "Full assistive-technology/actual browser zoom/motion preference/interactive locked-keychain prompts remain open."
+  ],
+  "cleanup": {
+    "viewportReset": true,
+    "createdTabClosed": true
+  }
+}

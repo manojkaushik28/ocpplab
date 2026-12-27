@@ -1,0 +1,578 @@
+{
+  "revision": "local-ocpp201-validator-feasibility@1",
+  "task": "DEV-044",
+  "relatedTask": "DEV-045",
+  "preparedAt": "2026-12-26T00:42:55.348370+00:00",
+  "qualificationObservedAt": "2026-12-26T00:38:16.912560+00:00",
+  "status": "Partial: exact pinned-schema feasibility passed; general draft06 compatibility remains unqualified",
+  "productIntegration": "Not run",
+  "fullProtocolSupport": false,
+  "fullDraft06Support": false,
+  "adapterCapabilityEnabled": false,
+  "protocolActionsExecuted": false,
+  "scope": "Original metadata and case outcomes only. No normative schemas, generated validator code, PDF text or certification scripts are included.",
+  "contract": "docs/75_ocpp201_native_validation_contract.md",
+  "contractSha256": "db335cbba0fd16af89ddec6980011e05ddb985993e067dae95d47d1f5c07697a",
+  "ownerSelections": {
+    "baseline": {
+      "path": "docs/standards/ocpp201-local-selection.json",
+      "sha256": "e43d44cd564500c2725073318a499183ccd3dfea04d9a31358a3fb923b4f4d6d",
+      "baselineId": "ocpp201-ed4-errata-2026-11-app15",
+      "edition": "OCPP 2.0.1 Edition 4, 2025-12-03",
+      "errata": "2026-11",
+      "appendices": "Part 2 appendices v1.5",
+      "candidateManifest": "docs/standards/ocpp201-baseline-candidate.json",
+      "candidateManifestSha256": "d990a144dfc340b3cea0426b9a71d416afd2aa39d0e1abe585286fbf0afd9c94",
+      "archivePins": [
+        {
+          "archive": "appendices-v1.5.zip",
+          "sha256": "2a2f49b6138bc09d7467580639656bd738be0693e572d4c6a96313053df90780"
+        },
+        {
+          "archive": "edition4.zip",
+          "sha256": "b9d4f2aa7a8064662b5bf68108b73dd91dc6279bcdb6033fed1bd31563c98109"
+        },
+        {
+          "archive": "errata-2026-11.zip",
+          "sha256": "f48904cecffde9cf30cecebcd0cc2fba072d16a194053f92bf5df1c7c840ede7"
+        }
+      ]
+    },
+    "initialActions": {
+      "path": "docs/standards/ocpp201-internal-action-selection.json",
+      "sha256": "53bcf00416dddc47675c1351929503cec36731645471c66a3bd975eee0d85311",
+      "baselineSelectionSha256": "e43d44cd564500c2725073318a499183ccd3dfea04d9a31358a3fb923b4f4d6d",
+      "actions": [
+        "BootNotification",
+        "Heartbeat",
+        "Authorize",
+        "StatusNotification",
+        "TransactionEvent"
+      ],
+      "scope": "Owned local virtual station and internal counterpart only",
+      "optionalProfilesApproved": false,
+      "externalPhysicalHostedAccessApproved": false
+    },
+    "interpretation": "Baseline and the five local internal actions are already selected. Historical preparation wording does not reopen them. No further owner selection is required by this documentation task."
+  },
+  "observedCorpus": {
+    "totalCases": 1940,
+    "totalNativeMatched": 1939,
+    "totalNodeMatched": 1939,
+    "totalDiscrepancies": 1,
+    "nodeNativeValidityDifferences": 0,
+    "pinned201": {
+      "schemaCount": 128,
+      "checks": 1844,
+      "nativeMatched": 1844,
+      "nodeMatched": 1844,
+      "status": "Passed finite original-schema checks"
+    },
+    "initialFivePairs": {
+      "requestResponsePairs": 5,
+      "checks": 858,
+      "nativeMatched": 858,
+      "nodeMatched": 858,
+      "subsetOfPinned1844": true
+    },
+    "additionalGeneralAndVersion": {
+      "checks": 96,
+      "nativeMatched": 95,
+      "nodeMatched": 95,
+      "breakdown": {
+        "generalDraft06": {
+          "cases": 56,
+          "nativeMatched": 55,
+          "nodeMatched": 55
+        },
+        "versionRegistry": {
+          "cases": 32,
+          "nativeMatched": 32,
+          "nodeMatched": 32
+        },
+        "crossPayloadTo16": {
+          "cases": 8,
+          "nativeMatched": 8,
+          "nodeMatched": 8
+        }
+      }
+    },
+    "countInterpretation": "1844 +96 =1940;858 initial-five-pair checks are a subset of1844. The96 additional checks include56 general draft06 cases,32 registry checks and8 cross-payload checks against1.6. General draft06 alone matches55/56, not95/96.",
+    "knownDiscrepancy": {
+      "caseId": "1881",
+      "group": "draft06-ref-ignore-sibling",
+      "expectedValid": true,
+      "nativeValid": false,
+      "nodeValid": false,
+      "occursInPinnedOriginals": false
+    }
+  },
+  "originalVocabulary": {
+    "schemaCount": 128,
+    "keywordOccurrences": {
+      "$id": 128,
+      "$ref": 667,
+      "$schema": 128,
+      "additionalItems": 68,
+      "additionalProperties": 470,
+      "comment": 128,
+      "default": 27,
+      "definitions": 128,
+      "description": 1014,
+      "enum": 150,
+      "format": 38,
+      "items": 68,
+      "javaType": 470,
+      "maxItems": 29,
+      "maxLength": 390,
+      "maximum": 3,
+      "minItems": 68,
+      "minimum": 8,
+      "properties": 448,
+      "required": 419,
+      "type": 1344
+    },
+    "typeOccurrences": {
+      "object": 448,
+      "string": 578,
+      "array": 68,
+      "integer": 207,
+      "number": 24,
+      "boolean": 19
+    },
+    "formatOccurrences": {
+      "date-time": 38
+    },
+    "referenceOccurrences": {
+      "local": 667
+    },
+    "booleanSchemaValues": {
+      "False": 538
+    }
+  },
+  "actualRefShape": {
+    "referenceCount": 667,
+    "allLocal": true,
+    "referenceObjectsWithSiblings": 0,
+    "observedKeysets": {
+      "": 667
+    }
+  },
+  "installedLibrary": {
+    "name": "jsonschema",
+    "version": "1.5.0",
+    "status": "Blocked for exact unchanged201 originals",
+    "node": {
+      "processExitCode": 0,
+      "cases": 1940,
+      "matched": 68,
+      "discrepancies": 1872,
+      "original201Cases": 1844,
+      "original201Matched": 0,
+      "initialFivePairCases": 858,
+      "initialFivePairMatched": 0,
+      "registrationCounts": [
+        {
+          "version": "v201",
+          "successful": false,
+          "count": 128
+        },
+        {
+          "version": "v16",
+          "successful": false,
+          "count": 8
+        },
+        {
+          "version": "v16",
+          "successful": true,
+          "count": 2
+        }
+      ],
+      "runtimeSeconds": 0.084039
+    },
+    "native": {
+      "processExitCode": 0,
+      "cases": 1940,
+      "matched": 722,
+      "discrepancies": 1218,
+      "original201Cases": 1844,
+      "original201Matched": 650,
+      "initialFivePairCases": 858,
+      "initialFivePairMatched": 60,
+      "registrationCounts": [
+        {
+          "version": "v201",
+          "successful": true,
+          "count": 128
+        },
+        {
+          "version": "v16",
+          "successful": true,
+          "count": 10
+        }
+      ],
+      "runtimeSeconds": 0.320573
+    },
+    "findings": [
+      "URN/$id child scanning fails under Node URL resolution; native Perry resolves original local refs incorrectly and differs from Node.",
+      "General nested-ID registration and registered false schemas fail selected original edge cases.",
+      "The built-in date-time regex accepts tested invalid calendar dates, hour24 and an invalid timezone offset."
+    ],
+    "existing16Disposition": "This isolated201 failure is not a requalification or revocation of the existing independently qualified1.6 runtime."
+  },
+  "standaloneCandidate": {
+    "name": "Ajv standalone with bundled runtime helpers",
+    "versions": {
+      "ajv": "8.20.0",
+      "formats": "3.0.1",
+      "draft4": "1.0.0"
+    },
+    "buildOptions": {
+      "strict": false,
+      "allErrors": false,
+      "coerceTypes": false,
+      "useDefaults": false,
+      "removeAdditional": false,
+      "validateFormats": true,
+      "ignoreKeywordsWithRef": true,
+      "code": {
+        "source": true,
+        "esm": true,
+        "es5": true,
+        "lines": true,
+        "optimize": false
+      }
+    },
+    "dependencyPins": {
+      "node_modules/ajv": {
+        "version": "8.20.0",
+        "resolved": "https://registry.npmjs.org/ajv/-/ajv-8.20.0.tgz",
+        "integrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA=="
+      },
+      "node_modules/ajv-draft-04": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/ajv-draft-04/-/ajv-draft-04-1.0.0.tgz",
+        "integrity": "sha512-mv00Te6nmYbRp5DCwclxtt7yV/joXJPGS7nM+97GdxvuttCOfgI3K4U25zboyeX0O+myI8ERluxQe5wljMmVIw=="
+      },
+      "node_modules/ajv-formats": {
+        "version": "3.0.1",
+        "resolved": "https://registry.npmjs.org/ajv-formats/-/ajv-formats-3.0.1.tgz",
+        "integrity": "sha512-8iUql50EUR+uUcdRQ3HDqa6EVyo3docL8g5WJ3FNcWmu62IbkGUue/pEyLBW8VGKKucTPgqeks4fIU1DA4yowQ=="
+      },
+      "node_modules/fast-deep-equal": {
+        "version": "3.1.3",
+        "resolved": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz",
+        "integrity": "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q=="
+      },
+      "node_modules/fast-uri": {
+        "version": "3.1.9",
+        "resolved": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz",
+        "integrity": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ=="
+      },
+      "node_modules/json-schema-traverse": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz",
+        "integrity": "sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug=="
+      },
+      "node_modules/require-from-string": {
+        "version": "2.0.2",
+        "resolved": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz",
+        "integrity": "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw=="
+      }
+    },
+    "nodeBuildToolingOnly": true,
+    "nativeProductRuntime": "Perry 0.5.1665; no Node product service tested or required",
+    "runtimeGenerationAbsent": {
+      "evalCallAbsent": true,
+      "newFunctionAbsent": true
+    },
+    "node": {
+      "processExitCode": 0,
+      "cases": 1940,
+      "matched": 1939,
+      "discrepancies": 1,
+      "original201Cases": 1844,
+      "original201Matched": 1844,
+      "initialFivePairCases": 858,
+      "initialFivePairMatched": 858,
+      "registrationCounts": [],
+      "runtimeSeconds": 0.079495
+    },
+    "native": {
+      "processExitCode": 0,
+      "cases": 1940,
+      "matched": 1939,
+      "discrepancies": 1,
+      "original201Cases": 1844,
+      "original201Matched": 1844,
+      "initialFivePairCases": 858,
+      "initialFivePairMatched": 858,
+      "registrationCounts": [],
+      "runtimeSeconds": 0.032671
+    },
+    "nativeBuild": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": ".local/dev044-validator/ajv-all-probe.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "77b8262def914a8c905424934689e89f8e5adf33644e4ac068b2ed3a94a9b4a1"
+    },
+    "privateGeneratedBundle": {
+      "sha256": "c995d400ab0b6f0554baf3e52a2dd7c093763ea395d160472000167a0651b968",
+      "bytes": 2687614
+    },
+    "generalBoundary": "Draft06 reference siblings must be ignored; a synthetic ref/type-sibling case is rejected in both runtimes despite ignoreKeywordsWithRef:true. It is absent from the pinned originals. Do not claim complete draft06 support.",
+    "formatPolicy": "ajv-formats full mode, format assertions enabled; selected invalid calendar/leap/hour/offset/missing-timezone cases matched the independent expectations. Full RFC3339 suite conformance is not established.",
+    "unicodePolicy": "Actual-schema astral maxLength and original paired/unpaired-surrogate/combining/joiner cases matched across Node/native; production transport Unicode acceptance remains a separate parser policy.",
+    "sourceEligibility": "Only exact checksum-pinned original schemas may feed the baseline-only generator. No draft conversion or silent original rewriting is allowed."
+  },
+  "versionIsolation": {
+    "status": "Separate native validator function maps and schema-ID registries checked; payload shape alone cannot negotiate a version.",
+    "structuralOverlap": [
+      {
+        "caseId": "1893",
+        "direction": "version-cross-201-to16",
+        "schemaName": "BootNotification.json",
+        "bothAcceptPayload": false
+      },
+      {
+        "caseId": "1894",
+        "direction": "version-cross-16-to201",
+        "schemaName": "BootNotificationRequest.json",
+        "bothAcceptPayload": false
+      },
+      {
+        "caseId": "1899",
+        "direction": "version-cross-201-to16",
+        "schemaName": "BootNotificationResponse.json",
+        "bothAcceptPayload": true
+      },
+      {
+        "caseId": "1900",
+        "direction": "version-cross-16-to201",
+        "schemaName": "BootNotificationResponse.json",
+        "bothAcceptPayload": true
+      },
+      {
+        "caseId": "1905",
+        "direction": "version-cross-201-to16",
+        "schemaName": "Heartbeat.json",
+        "bothAcceptPayload": true
+      },
+      {
+        "caseId": "1906",
+        "direction": "version-cross-16-to201",
+        "schemaName": "HeartbeatRequest.json",
+        "bothAcceptPayload": true
+      },
+      {
+        "caseId": "1911",
+        "direction": "version-cross-201-to16",
+        "schemaName": "HeartbeatResponse.json",
+        "bothAcceptPayload": true
+      },
+      {
+        "caseId": "1912",
+        "direction": "version-cross-16-to201",
+        "schemaName": "HeartbeatResponse.json",
+        "bothAcceptPayload": true
+      },
+      {
+        "caseId": "1917",
+        "direction": "version-cross-201-to16",
+        "schemaName": "Authorize.json",
+        "bothAcceptPayload": false
+      },
+      {
+        "caseId": "1918",
+        "direction": "version-cross-16-to201",
+        "schemaName": "AuthorizeRequest.json",
+        "bothAcceptPayload": false
+      },
+      {
+        "caseId": "1923",
+        "direction": "version-cross-201-to16",
+        "schemaName": "AuthorizeResponse.json",
+        "bothAcceptPayload": false
+      },
+      {
+        "caseId": "1924",
+        "direction": "version-cross-16-to201",
+        "schemaName": "AuthorizeResponse.json",
+        "bothAcceptPayload": false
+      },
+      {
+        "caseId": "1929",
+        "direction": "version-cross-201-to16",
+        "schemaName": "StatusNotification.json",
+        "bothAcceptPayload": false
+      },
+      {
+        "caseId": "1930",
+        "direction": "version-cross-16-to201",
+        "schemaName": "StatusNotificationRequest.json",
+        "bothAcceptPayload": false
+      },
+      {
+        "caseId": "1935",
+        "direction": "version-cross-201-to16",
+        "schemaName": "StatusNotificationResponse.json",
+        "bothAcceptPayload": true
+      },
+      {
+        "caseId": "1936",
+        "direction": "version-cross-16-to201",
+        "schemaName": "StatusNotificationResponse.json",
+        "bothAcceptPayload": true
+      }
+    ]
+  },
+  "oracle": {
+    "pythonJsonschema": "4.24.0",
+    "rfc3339Validator": "0.1.4",
+    "method": "Independent Python Draft6/Draft4 validators plus original manually expected draft06 vocabulary edge cases; protocol behavior is not inferred from structural validation."
+  },
+  "environment": {
+    "os": "Darwin",
+    "architecture": "arm64",
+    "node": "v22.23.2",
+    "python": "3.11.6"
+  },
+  "baselineOnlyGuard": {
+    "implementationStatus": "Not run",
+    "centralIntegrationStatus": "Not run",
+    "requiredChecks": [
+      "Owner baseline/action receipt chain and exact candidate-manifest hash.",
+      "Exact three archive lengths/hashes; bounded safe original/nested member inventory; no moving fetch.",
+      "All128 exact schema byte hashes/names/lengths, draft06 declaration, unique recorded IDs and request/response inventory.",
+      "Only recorded resolvable local refs, no external refs and no ref siblings; reject unsupported shape before compilation.",
+      "Reviewed vocabulary and schema-node shape allowlist; recorded annotations remain nonassertive; no arbitrary caller schemas.",
+      "Private generated-bundle manifest binds original schema hashes, dependency lock, generator/options and native source/binary hashes.",
+      "Separate protocol-version/action/function/ID registries, no filename-based fallback; negotiated context governs structural overlap.",
+      "No runtime Node/eval/code generation/remote schema loading; retain reviewed frame/structure/resource limits and strict full formats.",
+      "Publication exclusions cover original, reformatted, nested, generated and bundled normative material."
+    ]
+  },
+  "integrationAcceptance": {
+    "status": "Not run",
+    "order": [
+      "Central review and disjoint promotion of build-only dependencies and original integration source, preserving qualified1.6 runtime.",
+      "Implement and fault-test checksum/ID/draft/vocabulary/local-ref/no-sibling guards and private manifest before generation/loading.",
+      "Generate privately from unchanged originals, freeze sources/dependencies/catalog/artifacts and rerun all128 plus initial-five-pair cases under native Perry.",
+      "Expand and test generated-normative publication exclusions before package/site/export integration.",
+      "Execute changed/missing/stale/tampered schema/bundle/manifest/source/dependency and cross-version failures across a clean restart.",
+      "Complete reviewed behavior/errata mapping; implement and qualify separately approved internal adapter transport/state/evidence/recovery.",
+      "Run integrated native/API/client/provenance/retention/restart/accessibility checks before advertising the exact executable capability."
+    ],
+    "requiredFutureFaults": [
+      "Changed archive/schema/hash/ID/draft/vocabulary/ref/sibling/manifest/lock rejected before effect",
+      "Malformed calendar/timezone/Unicode/type/numeric/bounded input handled by reviewed policy",
+      "Overlapping payload still rejected under wrong negotiated/admitted version",
+      "Source/binary/catalog qualification invalidated on relevant changes",
+      "Stale cached validators cannot bypass source guards after restart",
+      "Generated normative code remains excluded from public assets/packages/exports",
+      "Historical1.6 evidence/provenance/receipts preserved"
+    ],
+    "fullOcppBehaviorCertificationExternalPhysicalHosted": "Not run; not established or enabled by these schema checks"
+  },
+  "privateReproduction": {
+    "directory": ".local/dev044-validator",
+    "readme": ".local/dev044-validator/README.md",
+    "privateReport": ".local/dev044-validator/report.json",
+    "privateReportSha256": "fa4097e49442e21ede476c644f967ee949178ffb39807714394d373a132836bd",
+    "commands": [
+      "npm ci --prefix .local/dev044-validator/deps --ignore-scripts --no-audit --no-fund --cache .local/dev044-validator/npm-cache",
+      "PYTHONDONTWRITEBYTECODE=1 python3 .local/dev044-validator/prepare.py",
+      "node .local/dev044-validator/generate-ajv.mjs",
+      "PYTHONDONTWRITEBYTECODE=1 python3 scripts/build_native.py --source .local/dev044-validator/probe.ts --output .local/dev044-validator/native-probe",
+      "PYTHONDONTWRITEBYTECODE=1 python3 scripts/build_native.py --source .local/dev044-validator/ajv-all-probe.ts --output .local/dev044-validator/ajv-all-native-probe",
+      "PYTHONDONTWRITEBYTECODE=1 python3 .local/dev044-validator/qualify.py"
+    ],
+    "executionMeaning": "Four independent probes run in parallel; zero process exit records comparison completion, not universal validator qualification. Inspect Partial/Blocked statuses and case discrepancies.",
+    "normativeOriginalsUnchanged": true,
+    "publicNormativeRedistribution": false
+  },
+  "qualificationSourceAndArtifactSha256": {
+    ".local/dev044-validator/prepare.py": "1fbd84978394f45fcf5213f60ea6885d2270d4315d7e11e6ae69080c7f220d40",
+    ".local/dev044-validator/probe.ts": "2fe79a4bc44532e7f9ac58c72f0c00b66f8b2fce67e1f86f1a7410c811ebaa72",
+    ".local/dev044-validator/node/probe.js": "6a6351e6dddafe0f0ae7842045a7e73840f1a87280d20fdf6a91bb5d36af57f3",
+    ".local/dev044-validator/ajv-probe.ts": "ba9a03cbe6767ddc8d630bb71cebd564168abd351138e967a2c7d6e076800868",
+    ".local/dev044-validator/ajv-all-probe.ts": "1cbb4ef5af326a928d065c48f93098fcd6a39212c01462bb91c2e10e2629e9a5",
+    ".local/dev044-validator/ajv-node-probe.mjs": "5b57a7bc5cf2546e80586442296b009689eced2728a8cf166ae7f4ba66e980fc",
+    ".local/dev044-validator/generate-ajv.mjs": "318e5e45cc7726d5a45e3e34decf0debd43d2372914d88204b7b31ebf22b81c6",
+    ".local/dev044-validator/qualify.py": "041097c33231aafe86e50bef470b1318be817aa9d85a4432a3fe24354061a44c",
+    ".local/dev044-validator/input.json": "1cab5b171a3b56279a7c42c9160c689851981ca1aca54ab2de80ed9c6908d3b8",
+    ".local/dev044-validator/expectations.json": "25174df5db96822b9023b1a5504abdf5d9e0bc3c32d2c52f42b60280a8b7e0f0",
+    ".local/dev044-validator/inventory.json": "1cef6e6a4f22f5e569b7c02e2213a2c733b523333938609b904176b4422cfe81",
+    ".local/dev044-validator/ajv-generation.json": "3ea2a5629b483e857498cb74e90630d6ac00c3e8ef45644774d951ba760584b5",
+    ".local/dev044-validator/deps/package.json": "253708f4025e428fe0375d2399357e98d75d674fec080d9c8010067ba05526f2",
+    ".local/dev044-validator/deps/package-lock.json": "262a80e9c30e2859f5bccb0819432c0635381d7a5e90d210e5582adc769744b4",
+    ".local/dev044-validator/generated/validators-all.mjs": "c995d400ab0b6f0554baf3e52a2dd7c093763ea395d160472000167a0651b968",
+    ".local/dev044-validator/generated/validators-selected.mjs": "eea1689f08e0c13f9b868dfb7cd97ace92d5b5bb5bfa0c10f4e1962d5de7c29e",
+    ".local/dev044-validator/native-probe": "8c4da192c5d6b1765b702f972b6fd2fa95ea10e4daa0f216094b617edf44c136",
+    ".local/dev044-validator/ajv-all-native-probe": "77b8262def914a8c905424934689e89f8e5adf33644e4ac068b2ed3a94a9b4a1",
+    "docs/standards/ocpp201-baseline-candidate.json": "d990a144dfc340b3cea0426b9a71d416afd2aa39d0e1abe585286fbf0afd9c94",
+    "docs/standards/ocpp201-local-selection.json": "e43d44cd564500c2725073318a499183ccd3dfea04d9a31358a3fb923b4f4d6d",
+    "docs/standards/ocpp201-internal-action-selection.json": "53bcf00416dddc47675c1351929503cec36731645471c66a3bd975eee0d85311",
+    "docs/standards/ocpp16-baseline-candidate.json": "819127cccb37d8b2fe0daaa61d562fdfca1e0669ab3e7eab73160d435c15523e",
+    "node_modules/jsonschema/package.json": "2127f29395b1c163c1408b19cbb18dd1426a0e2577e3c04a1d7173858d7ed7bb",
+    "node_modules/jsonschema/lib/validator.js": "bba94419cf048bb70fe897d8095daf18e5fd7f629f0ab98069ad0ab07598a096",
+    "node_modules/jsonschema/lib/attribute.js": "5ab2a7ae9b51cc7d2242a60ff52cac38b67dc7007e68ec2b39744047c10dc269",
+    "node_modules/jsonschema/lib/helpers.js": "69fef90bacc712a7e19696997bfa7fe857341b2fec0718ae8ce7b27b3acb68e6",
+    "node_modules/jsonschema/lib/scan.js": "67b90565133aecb737a9c30d1d90207a86eaa6ddf9324b6de7fcea2f16b40626"
+  },
+  "sourceDocumentSha256": {
+    "docs/66_ocpp201_independent_baseline_contract.md": "34b9a7d05efb79706775152226356e557f243e51373c4130b474d600c82c8987",
+    "docs/74_ocpp201_behavior_review_preparation.md": "d73c12481af80d7c29d45cf98b4b64ac7c83a32eda3e3bd16e944eddcd29700c"
+  },
+  "pinsRecheckedDuringDocumentationPreparation": true,
+  "officialSourcesConsulted": [
+    {
+      "title": "jsonschema declared support and usage",
+      "url": "https://github.com/tdegrunt/jsonschema"
+    },
+    {
+      "title": "JSON Schema draft06 core, including reference siblings",
+      "url": "https://json-schema.org/draft-06/json-schema-core"
+    },
+    {
+      "title": "JSON Schema draft06 validation and date-time",
+      "url": "https://json-schema.org/draft-06/json-schema-validation"
+    },
+    {
+      "title": "Ajv draft06 support and separate draft04 instance",
+      "url": "https://ajv.js.org/json-schema.html"
+    },
+    {
+      "title": "Ajv standalone build and bundling",
+      "url": "https://ajv.js.org/standalone.html"
+    },
+    {
+      "title": "ajv-formats full versus fast mode",
+      "url": "https://github.com/ajv-validator/ajv-formats"
+    },
+    {
+      "title": "Ajv format integration",
+      "url": "https://ajv.js.org/guide/formats.html"
+    }
+  ],
+  "changesForThisCheckpoint": [
+    "docs/75_ocpp201_native_validation_contract.md",
+    "docs/planning/evidence/dev044-validator-feasibility.json"
+  ],
+  "unchangedScope": "No shared dependency/lock, runtime, source adapter, catalog, migration, generated client, normal state or other document was edited for this checkpoint. Runtime integration and all protocol actions remain Not run."
+}

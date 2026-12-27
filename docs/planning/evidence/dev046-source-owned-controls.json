@@ -1,0 +1,643 @@
+{
+  "format": "dev046-source-owned-controls@1",
+  "title": "Four controls on the source-owned run guard",
+  "description": "New frozen comparison graph, separate from historical graphs. Actual retained control workflow on Node and later Perry qualification, with explicitly controlled registry/catalog/admission.",
+  "status": "NodePostgres3Passed_PerryFirstSetTimedOut_2of3",
+  "canonicalPromotion": "Source-owned port already inactive canonical; qualification adds no activation",
+  "normalActivated": false,
+  "nodeReportSha256": "ede5162f2ced9a422ff55a61fbe7589d117fa9195ab4bdf23d3e97c2ef0cb6e8",
+  "nodeReport": {
+    "format": "local-device201-current-node-retained-controls@1",
+    "status": "Passed",
+    "phase": "OwnerRegistryDenied",
+    "cases": [
+      {
+        "case": "Controls",
+        "seconds": 16.53,
+        "exit": 0,
+        "stderrBytes": 0,
+        "observed": {
+          "ok": true,
+          "mode": "Controls",
+          "runtime": "RecordedByDriver",
+          "controls": [
+            {
+              "kind": "WriteSettings",
+              "response": "PerItem",
+              "disposition": "Applied",
+              "independentGet": false
+            },
+            {
+              "kind": "ReadSettings",
+              "response": "PerItem",
+              "disposition": null,
+              "independentGet": true
+            },
+            {
+              "kind": "Availability",
+              "response": "Accepted",
+              "disposition": "Applied",
+              "independentGet": false
+            },
+            {
+              "kind": "Reset",
+              "response": "Accepted",
+              "disposition": "Applied",
+              "independentGet": false
+            }
+          ],
+          "denial": null,
+          "creatorCurrent": false,
+          "epoch2Groups": [
+            {
+              "action": "BootNotification",
+              "n": 4
+            },
+            {
+              "action": "StatusNotification",
+              "n": 8
+            }
+          ],
+          "epoch2Shape": [
+            {
+              "metadata_epoch": 2,
+              "payload_epoch": "2",
+              "format": "local-device201-safe-frame@1",
+              "action": "BootNotification",
+              "role": "CSMS",
+              "direction": "Inbound",
+              "stage": "Received",
+              "type": "2",
+              "projection": "Supported",
+              "valid": "true",
+              "n": 1
+            },
+            {
+              "metadata_epoch": 2,
+              "payload_epoch": "2",
+              "format": "local-device201-safe-frame@1",
+              "action": "BootNotification",
+              "role": "CSMS",
+              "direction": "Outbound",
+              "stage": "Written",
+              "type": "3",
+              "projection": "Supported",
+              "valid": "true",
+              "n": 1
+            },
+            {
+              "metadata_epoch": 2,
+              "payload_epoch": "2",
+              "format": "local-device201-safe-frame@1",
+              "action": "BootNotification",
+              "role": "Station",
+              "direction": "Inbound",
+              "stage": "Received",
+              "type": "3",
+              "projection": "Supported",
+              "valid": "true",
+              "n": 1
+            },
+            {
+              "metadata_epoch": 2,
+              "payload_epoch": "2",
+              "format": "local-device201-safe-frame@1",
+              "action": "BootNotification",
+              "role": "Station",
+              "direction": "Outbound",
+              "stage": "Written",
+              "type": "2",
+              "projection": "Supported",
+              "valid": "true",
+              "n": 1
+            },
+            {
+              "metadata_epoch": 2,
+              "payload_epoch": "2",
+              "format": "local-device201-safe-frame@1",
+              "action": "StatusNotification",
+              "role": "CSMS",
+              "direction": "Inbound",
+              "stage": "Received",
+              "type": "2",
+              "projection": "Supported",
+              "valid": "true",
+              "n": 2
+            },
+            {
+              "metadata_epoch": 2,
+              "payload_epoch": "2",
+              "format": "local-device201-safe-frame@1",
+              "action": "StatusNotification",
+              "role": "CSMS",
+              "direction": "Outbound",
+              "stage": "Written",
+              "type": "3",
+              "projection": "Supported",
+              "valid": "true",
+              "n": 2
+            },
+            {
+              "metadata_epoch": 2,
+              "payload_epoch": "2",
+              "format": "local-device201-safe-frame@1",
+              "action": "StatusNotification",
+              "role": "Station",
+              "direction": "Inbound",
+              "stage": "Received",
+              "type": "3",
+              "projection": "Supported",
+              "valid": "true",
+              "n": 2
+            },
+            {
+              "metadata_epoch": 2,
+              "payload_epoch": "2",
+              "format": "local-device201-safe-frame@1",
+              "action": "StatusNotification",
+              "role": "Station",
+              "direction": "Outbound",
+              "stage": "Written",
+              "type": "2",
+              "projection": "Supported",
+              "valid": "true",
+              "n": 2
+            }
+          ],
+          "initialFrames": 8,
+          "initialWires": 2,
+          "frames": 40,
+          "wires": 10,
+          "finalInventory": {
+            "AvailabilityCommit": 1,
+            "AvailabilityIntent": 1,
+            "ControlCore": 4,
+            "ControlReceived": 4,
+            "ControlResponse": 4,
+            "ControlWritten": 4,
+            "DeviceFrame": 40,
+            "ModelCommit": 1,
+            "PrivateBinding": 4,
+            "PrivateIdentityBinding": 1,
+            "RebootObserved": 1,
+            "ReplyPlan": 4,
+            "ReplyWritten": 4,
+            "ResetIntent": 1,
+            "ResetStarted": 1,
+            "RuntimeCommit": 1,
+            "RuntimeTransition": 3,
+            "WireIdentity": 10
+          },
+          "terminal": {
+            "source": {
+              "kind": "RuntimeCleanup",
+              "id": "terminal",
+              "fingerprint": "eff0ec7ee7ddc3ebd7c73692c5acf014dad8acfcc59dbcd119bd4a6d829b8da9",
+              "classification": "RetainedPort"
+            },
+            "cleanup": "Complete",
+            "reason": null,
+            "runtimeRevision": 6,
+            "onlineReleased": true,
+            "termination": {
+              "state": "Cancelled",
+              "reason": "OWNER_REQUESTED_CLOSE",
+              "cancelRequested": false
+            }
+          },
+          "closes": [
+            {
+              "epoch": 1,
+              "reason": "Reboot",
+              "complete": true
+            },
+            {
+              "epoch": 2,
+              "reason": "Terminal",
+              "complete": true
+            }
+          ],
+          "databaseScopes": 806,
+          "actual": {
+            "PostgreSQL": true,
+            "selectedValidator": true,
+            "ownedStationCsmsSockets": true,
+            "retainedAdapters": true,
+            "originalMembershipAccountPolicySQL": true,
+            "commonTerminal": true
+          },
+          "controlled": {
+            "originalAdmissionSQL": true,
+            "opaqueHumanRegistryOnly": true,
+            "prospectiveCatalog": true
+          },
+          "rpcBudgetMs": 3000,
+          "normalActivated": false,
+          "notRun": [
+            "Real IAM/OIDC/service credential",
+            "Physical effects",
+            "Active transaction/reconnect traffic",
+            "Common final result/gate",
+            "Worker/API activation"
+          ]
+        }
+      },
+      {
+        "case": "OwnerViewerDenied",
+        "seconds": 1.645,
+        "exit": 0,
+        "stderrBytes": 0,
+        "observed": {
+          "ok": true,
+          "mode": "OwnerViewerDenied",
+          "runtime": "RecordedByDriver",
+          "controls": [],
+          "denial": "ORIGINAL_MEMBERSHIP_REVOKED",
+          "creatorCurrent": true,
+          "epoch2Groups": null,
+          "epoch2Shape": null,
+          "initialFrames": 8,
+          "initialWires": 2,
+          "frames": 8,
+          "wires": 2,
+          "finalInventory": {
+            "DeviceFrame": 8,
+            "PrivateIdentityBinding": 1,
+            "RuntimeTransition": 1,
+            "WireIdentity": 2
+          },
+          "terminal": {
+            "source": {
+              "kind": "RuntimeCleanup",
+              "id": "terminal",
+              "fingerprint": "9d0045c57f1e2ffaa7e8cd1f94735eb70b797437adf30393b6a910f57a6c100b",
+              "classification": "RetainedPort"
+            },
+            "cleanup": "Complete",
+            "reason": null,
+            "runtimeRevision": 4,
+            "onlineReleased": true,
+            "termination": {
+              "state": "Cancelled",
+              "reason": "OWNER_REQUESTED_CLOSE",
+              "cancelRequested": false
+            }
+          },
+          "closes": [
+            {
+              "epoch": 1,
+              "reason": "Terminal",
+              "complete": true
+            }
+          ],
+          "databaseScopes": 56,
+          "actual": {
+            "PostgreSQL": true,
+            "selectedValidator": true,
+            "ownedStationCsmsSockets": true,
+            "retainedAdapters": true,
+            "originalMembershipAccountPolicySQL": true,
+            "commonTerminal": true
+          },
+          "controlled": {
+            "originalAdmissionSQL": true,
+            "opaqueHumanRegistryOnly": true,
+            "prospectiveCatalog": true
+          },
+          "rpcBudgetMs": 3000,
+          "normalActivated": false,
+          "notRun": [
+            "Real IAM/OIDC/service credential",
+            "Physical effects",
+            "Active transaction/reconnect traffic",
+            "Common final result/gate",
+            "Worker/API activation"
+          ]
+        }
+      },
+      {
+        "case": "OwnerRegistryDenied",
+        "seconds": 1.609,
+        "exit": 0,
+        "stderrBytes": 0,
+        "observed": {
+          "ok": true,
+          "mode": "OwnerRegistryDenied",
+          "runtime": "RecordedByDriver",
+          "controls": [],
+          "denial": "ORIGINAL_HUMAN_AUTHORITY_REVOKED",
+          "creatorCurrent": true,
+          "epoch2Groups": null,
+          "epoch2Shape": null,
+          "initialFrames": 8,
+          "initialWires": 2,
+          "frames": 8,
+          "wires": 2,
+          "finalInventory": {
+            "DeviceFrame": 8,
+            "PrivateIdentityBinding": 1,
+            "RuntimeTransition": 1,
+            "WireIdentity": 2
+          },
+          "terminal": {
+            "source": {
+              "kind": "RuntimeCleanup",
+              "id": "terminal",
+              "fingerprint": "9b95b7cedc365d5c83583f4b1485d4c65b329e1a130ab59b2b48c6ef5a7b1416",
+              "classification": "RetainedPort"
+            },
+            "cleanup": "Complete",
+            "reason": null,
+            "runtimeRevision": 4,
+            "onlineReleased": true,
+            "termination": {
+              "state": "Cancelled",
+              "reason": "OWNER_REQUESTED_CLOSE",
+              "cancelRequested": false
+            }
+          },
+          "closes": [
+            {
+              "epoch": 1,
+              "reason": "Terminal",
+              "complete": true
+            }
+          ],
+          "databaseScopes": 55,
+          "actual": {
+            "PostgreSQL": true,
+            "selectedValidator": true,
+            "ownedStationCsmsSockets": true,
+            "retainedAdapters": true,
+            "originalMembershipAccountPolicySQL": true,
+            "commonTerminal": true
+          },
+          "controlled": {
+            "originalAdmissionSQL": true,
+            "opaqueHumanRegistryOnly": true,
+            "prospectiveCatalog": true
+          },
+          "rpcBudgetMs": 3000,
+          "normalActivated": false,
+          "notRun": [
+            "Real IAM/OIDC/service credential",
+            "Physical effects",
+            "Active transaction/reconnect traffic",
+            "Common final result/gate",
+            "Worker/API activation"
+          ]
+        }
+      }
+    ],
+    "caseCount": 3,
+    "passed": 3,
+    "seconds": 24.126,
+    "rpcBudgetMs": 3000,
+    "actualClock": true,
+    "engine": "Node",
+    "engineVersion": "v22.23.2",
+    "sourcePinsUnchanged": true,
+    "protectedUnchanged": true,
+    "protectedFiles": 164,
+    "expectedProtectedFiles": 164,
+    "exactOrderedCases": true,
+    "allStderrEmpty": true,
+    "ownedCleanupVerified": true,
+    "normalActivated": false,
+    "scope": "Actual Node source-owned loadRunGuard plus unchanged original checks/current authority/selected validation/PostgreSQL/selected validator/owned Station-CSMS peers/retained adapters/common terminal; synthetic original SQL admission and opaque registry ONLY controlled. Original Established membership/account/policy SQL actual. Not real IAM/OIDC.",
+    "notRun": [
+      "Real IAM/OIDC/service credentials",
+      "Physical effects",
+      "Active transaction/reconnect traffic",
+      "Common final result/gate",
+      "Worker/HTTP/normal activation"
+    ]
+  },
+  "native": "First WriteSettings TimedOut/Unavailable; later Get, Availability and Reset NotRun. Both distinct-owner denials pass. No native control success or effect inference.",
+  "notRun": [
+    "Later three controls after first native timeout",
+    "Result gate and complete worker composition on this graph",
+    "Real IAM, HTTP, clients and console activation",
+    "Final integrated fresh install"
+  ],
+  "nativeReportSha256": "eb46bc40d58464fe0f8726721069ad20eda9a6cc5760707e8373b3310d8dfd7c",
+  "nativeReport": {
+    "format": "local-device201-bound-current-native-retained-controls@1",
+    "status": "Failed",
+    "phase": "OwnerRegistryDenied",
+    "cases": [
+      {
+        "case": "Controls",
+        "seconds": 6.228,
+        "exit": 2,
+        "stderrBytes": 0,
+        "observed": {
+          "ok": false,
+          "mode": "Controls",
+          "runtime": "RecordedByDriver",
+          "stage": "ActualNativeControl:WriteSettings",
+          "code": "NATIVE_CONTROL_REPLY_NOT_RECEIVED",
+          "uncertain": false,
+          "controls": [],
+          "lastControl": {
+            "kind": "WriteSettings",
+            "transport": "TimedOut",
+            "response": "Unavailable",
+            "submitAwaitMs": 3613.199291
+          },
+          "denial": null,
+          "creatorCurrent": false,
+          "actorStatus": {
+            "state": "Ready",
+            "wireEpoch": 1,
+            "sourceClass": "RetainedPort",
+            "blockedReason": null,
+            "registration": "Accepted",
+            "heartbeatInFlight": false
+          },
+          "stationLastEffectFault": null,
+          "epoch2Groups": null,
+          "epoch2Shape": null,
+          "databaseScopes": 91
+        }
+      },
+      {
+        "case": "OwnerViewerDenied",
+        "seconds": 2.617,
+        "exit": 0,
+        "stderrBytes": 0,
+        "observed": {
+          "ok": true,
+          "mode": "OwnerViewerDenied",
+          "runtime": "RecordedByDriver",
+          "controls": [],
+          "denial": "ORIGINAL_MEMBERSHIP_REVOKED",
+          "creatorCurrent": true,
+          "epoch2Groups": null,
+          "epoch2Shape": null,
+          "initialFrames": 8,
+          "initialWires": 2,
+          "frames": 8,
+          "wires": 2,
+          "finalInventory": {
+            "DeviceFrame": 8,
+            "PrivateIdentityBinding": 1,
+            "RuntimeTransition": 1,
+            "WireIdentity": 2
+          },
+          "terminal": {
+            "source": {
+              "kind": "RuntimeCleanup",
+              "id": "terminal",
+              "fingerprint": "4c6cdae985c1394c834d9344b465b048ad32da96af706ecc525f03826cb09b41",
+              "classification": "RetainedPort"
+            },
+            "cleanup": "Complete",
+            "reason": null,
+            "runtimeRevision": 4,
+            "onlineReleased": true,
+            "termination": {
+              "state": "Cancelled",
+              "reason": "OWNER_REQUESTED_CLOSE",
+              "cancelRequested": false
+            }
+          },
+          "closes": [
+            {
+              "epoch": 1,
+              "reason": "Terminal",
+              "complete": true
+            }
+          ],
+          "databaseScopes": 56,
+          "actual": {
+            "PostgreSQL": true,
+            "selectedValidator": true,
+            "ownedStationCsmsSockets": true,
+            "retainedAdapters": true,
+            "originalMembershipAccountPolicySQL": true,
+            "commonTerminal": true
+          },
+          "controlled": {
+            "originalAdmissionSQL": true,
+            "opaqueHumanRegistryOnly": true,
+            "prospectiveCatalog": true
+          },
+          "rpcBudgetMs": 3000,
+          "normalActivated": false,
+          "notRun": [
+            "Real IAM/OIDC/service credential",
+            "Physical effects",
+            "Active transaction/reconnect traffic",
+            "Common final result/gate",
+            "Worker/API activation"
+          ]
+        }
+      },
+      {
+        "case": "OwnerRegistryDenied",
+        "seconds": 2.623,
+        "exit": 0,
+        "stderrBytes": 0,
+        "observed": {
+          "ok": true,
+          "mode": "OwnerRegistryDenied",
+          "runtime": "RecordedByDriver",
+          "controls": [],
+          "denial": "ORIGINAL_HUMAN_AUTHORITY_REVOKED",
+          "creatorCurrent": true,
+          "epoch2Groups": null,
+          "epoch2Shape": null,
+          "initialFrames": 8,
+          "initialWires": 2,
+          "frames": 8,
+          "wires": 2,
+          "finalInventory": {
+            "DeviceFrame": 8,
+            "PrivateIdentityBinding": 1,
+            "RuntimeTransition": 1,
+            "WireIdentity": 2
+          },
+          "terminal": {
+            "source": {
+              "kind": "RuntimeCleanup",
+              "id": "terminal",
+              "fingerprint": "a66000fc05348628544cd55cd73b7e8920d1cb8dd201aa0117c417e8d809545f",
+              "classification": "RetainedPort"
+            },
+            "cleanup": "Complete",
+            "reason": null,
+            "runtimeRevision": 4,
+            "onlineReleased": true,
+            "termination": {
+              "state": "Cancelled",
+              "reason": "OWNER_REQUESTED_CLOSE",
+              "cancelRequested": false
+            }
+          },
+          "closes": [
+            {
+              "epoch": 1,
+              "reason": "Terminal",
+              "complete": true
+            }
+          ],
+          "databaseScopes": 55,
+          "actual": {
+            "PostgreSQL": true,
+            "selectedValidator": true,
+            "ownedStationCsmsSockets": true,
+            "retainedAdapters": true,
+            "originalMembershipAccountPolicySQL": true,
+            "commonTerminal": true
+          },
+          "controlled": {
+            "originalAdmissionSQL": true,
+            "opaqueHumanRegistryOnly": true,
+            "prospectiveCatalog": true
+          },
+          "rpcBudgetMs": 3000,
+          "normalActivated": false,
+          "notRun": [
+            "Real IAM/OIDC/service credential",
+            "Physical effects",
+            "Active transaction/reconnect traffic",
+            "Common final result/gate",
+            "Worker/API activation"
+          ]
+        }
+      }
+    ],
+    "caseCount": 3,
+    "passed": 2,
+    "seconds": 15.621,
+    "rpcBudgetMs": 3000,
+    "actualClock": true,
+    "engine": "Perry",
+    "engineVersion": "perry 0.5.1665",
+    "binarySha256": "abd41c2b3bba372fc579df4388033615c1eda3270abd6b5383219d2797c70b9e",
+    "binaryMetadataSha256": "9762af29271a52d82c8af52a24f39caa1f01722fb9f1338ea1fe363285234ceb",
+    "sourcePinsUnchanged": true,
+    "protectedUnchanged": true,
+    "protectedFiles": 164,
+    "expectedProtectedFiles": 164,
+    "exactOrderedCases": true,
+    "allStderrEmpty": true,
+    "ownedCleanupVerified": true,
+    "normalActivated": false,
+    "scope": "Actual native Perry source-owned loadRunGuard plus unchanged original checks/current authority/selected validation/PostgreSQL/selected validator/owned Station-CSMS peers/retained adapters/common terminal; synthetic original SQL admission and opaque registry ONLY controlled. Original Established membership/account/policy SQL actual. Not real IAM/OIDC.",
+    "notRun": [
+      "Real IAM/OIDC/service credentials",
+      "Physical effects",
+      "Active transaction/reconnect traffic",
+      "Common final result/gate",
+      "Worker/HTTP/normal activation"
+    ]
+  },
+  "nativeBuild": {
+    "status": "BoundedCompileAndNoargsPassed",
+    "outerReportSha256": "d151dac09aefb5e2e5c3f3a2c84c9c5b807708cd426b52ccf27789364f3e892b",
+    "binarySha256": "abd41c2b3bba372fc579df4388033615c1eda3270abd6b5383219d2797c70b9e",
+    "metadataSha256": "9762af29271a52d82c8af52a24f39caa1f01722fb9f1338ea1fe363285234ceb"
+  }
+}

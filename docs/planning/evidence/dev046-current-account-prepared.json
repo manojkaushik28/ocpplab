@@ -1,0 +1,162 @@
+{
+  "format": "dev046-current-account-prepared@1",
+  "title": "Exact fresh-account named SELECT candidate",
+  "description": "Reuse only server parse/plan for the unchanged account SELECT with fresh parameters, current account reads, SHARE locks and existing policy/lifetime guards. No source/hash/permission/row cache.",
+  "status": "CanonicalInactive63RegressionsPassed_NodeAndNativePostgreSQLLeaf11",
+  "canonicalPromoted": true,
+  "normalActivated": false,
+  "productionTargets": [
+    "apps/api/device201/prepared_select.ts",
+    "apps/api/device201/authority/policy.ts"
+  ],
+  "candidatePatchSha256": "2ccdfd9f6a2af42e0a39b6588b8a8c174554b6246d85bc238197a6ce27ab6629",
+  "controlledCases": 63,
+  "unchangedRegressions": {
+    "prepared": 40,
+    "authority": 38
+  },
+  "strictTypeScript": "Passed",
+  "actualPostgreSQL": {
+    "reportSha256": "bd0eddff1e566e94b78532a98be84b31d1064d535c65e8755c5578fb2107fbbc",
+    "driverSha256": "b473b211ef69b808318c63b82d31612d5d31c21c15275d527a4a6189fb0a9c24",
+    "reviewSha256": "eb1835c910881aea21f409d44761f9f8d24f6e19cbb8cfb600cc0514bf706aad",
+    "checks": 11,
+    "names": [
+      "same-actual-transaction",
+      "fresh-distinct-account-values",
+      "own-write-rollback",
+      "missing-policy-domain",
+      "share-update-conflict",
+      "share-delete-conflict",
+      "fresh-revocation-after-release",
+      "actual-sqlstate-no-retry",
+      "same-name-wrong-text-rejected",
+      "checking-and-closed-lifetime",
+      "actual-named-plan-present"
+    ],
+    "seconds": 4.358,
+    "migrations": 49,
+    "frozenInputs": 386,
+    "inputsUnchanged": true,
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "stderrBytes": 0,
+    "ownedProcessGroupGone": true,
+    "cleanup": {
+      "dataRemoved": true,
+      "ownedPort": 58273,
+      "portClosed": true,
+      "stopped": true
+    },
+    "scope": "Actual PostgreSQL policy/lifetime only; controlled original account rows; no IAM, runtime owner/source final-tail, or performance proof"
+  },
+  "noRetry": true,
+  "commitUncertainty": "NotRun",
+  "runtimeOwnerAndSourceFinalTails": "NotRun",
+  "native": "ActualPerryLeafPostgreSQL11Passed_NotWholeRuntime",
+  "benchmark": "NotRun",
+  "wholeRpcTimeoutResolved": false,
+  "performancePrediction": false,
+  "next": "Whole-runtime current-owner/source/final-tail PostgreSQL and original3s control timing require a separate current combined graph. Normal activation remains pending; no speedup established.",
+  "nativeCompileAndNoargs": {
+    "reportSha256": "1805831c8f43e18925f8e0d5311a9a46d8a0c7bf14c7de5dd41c7b50f5954e01",
+    "reviewSha256": "0559a826d84a4ae6be1972f019d8a0a197883d86ae9671ddd6bddd906701278a",
+    "capturedInputs": 611,
+    "inputsUnchanged": true,
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "artifactPins": {
+      ".local/dev046-current-account-native-compile-v2/account-policy": "3855e10b0c6b824911f18731d0c6a2f22b4c174280dc8e6c2cf99c1ccaaedc84",
+      ".local/dev046-current-account-native-compile-v2/account-policy.build.json": "22500b9696e0746bfbf9461911ea7cf5c8b7c48faf6908b87bbea5f79cc55773"
+    },
+    "seconds": 14.615,
+    "exactMetadataValidated": true,
+    "compileAndNoargsGroupsGone": true,
+    "stderrBytes": 0,
+    "nativeBody": "NotRun"
+  },
+  "controlledCompatibility": {
+    "cases": 159,
+    "groups": {
+      "cleanup": 48,
+      "currentPass": 34,
+      "boundCurrent": 44,
+      "executionScope": 33
+    },
+    "fixtureMatcherEdits": 0,
+    "reportSha256": "30e9916543d7b089adfaca2fe0f04ec0902f5f4e5911a385735bd825af975f99",
+    "scope": "Actual selected validator; controlled SQL/registry/original owned state; no actual PG/socket/IAM inference."
+  },
+  "actualNativePostgreSQL": {
+    "reportSha256": "41c100dda0e7d6d96eb84fb0dcca8cf024c574d3957befd4c49efa34b0244266",
+    "reviewSha256": "5435c4ca37796123addfd2f31620a0d23296e3581d8c3abebaf382daf8e09ce5",
+    "binarySha256": "3855e10b0c6b824911f18731d0c6a2f22b4c174280dc8e6c2cf99c1ccaaedc84",
+    "metadataSha256": "22500b9696e0746bfbf9461911ea7cf5c8b7c48faf6908b87bbea5f79cc55773",
+    "checks": 11,
+    "names": [
+      "same-actual-transaction",
+      "fresh-distinct-account-values",
+      "own-write-rollback",
+      "missing-policy-domain",
+      "share-update-conflict",
+      "share-delete-conflict",
+      "fresh-revocation-after-release",
+      "actual-sqlstate-no-retry",
+      "same-name-wrong-text-rejected",
+      "checking-and-closed-lifetime",
+      "actual-named-plan-present"
+    ],
+    "seconds": 5.187,
+    "bodySeconds": 0.284,
+    "capturedInputCount": 625,
+    "inputsUnchanged": true,
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "stderrBytes": 0,
+    "ownedProcessGroupGone": true,
+    "migrationsApplied": 49,
+    "cleanup": {
+      "dataRemoved": true,
+      "ownedPort": 56505,
+      "portClosed": true,
+      "privateInputRemoved": true,
+      "stopped": true
+    },
+    "scope": "Actual Perry/PG leaf policy and lifetime; controlled original accounts; runtime owner/source/final-tail and COMMIT uncertainty NotRun",
+    "inputPreflightBeforePostgreSQLStart": true,
+    "unchangedEntryScopeLabel": "The preserved probe prints its original no-native-inference disclaimer. Native qualification here comes from actually executing the independently pinned Perry binary, not inference from Node or that text."
+  },
+  "canonicalFiles": {
+    "apps/api/device201/authority/policy.ts": "abcacf830f5358e25dd42ddf49a7eeffbc6afa544bc6b41c74d44d2af811aea5",
+    "apps/api/device201/prepared_select.ts": "91b853425ffe0d917979c7ca493cb76e43cba46d62ba4170fe81f0617742c523",
+    "tests/device201_current_account_test.py": "7fad0c4ec92a63adfdd20a0cb8e82f8e6bd0cb50f8e3183502ea07fe447b2b8f",
+    "tests/fixtures/device201_current_account/build.mjs": "04bd15c52dc10cf6a0fbe407f5bd4c8abb0aadaa8fe3755639b33db8eb1ecb91",
+    "tests/fixtures/device201_current_account/controlled.ts": "041411ee782a545597806d8ec406a772c16f9754b4ed4b95f7dc6fc4df6066fa",
+    "tests/fixtures/device201_current_account/policy_baseline.ts": "1da6b3228ac0c648c8487e2cf6a84efe57d24c7df82d8bfcbedbe738e363e014",
+    "tests/fixtures/device201_current_account/prepared_baseline.ts": "e36d3a175ace8d063b0ae29c8b121560dcc08b928e950aab759412a707405f3d"
+  },
+  "canonicalPromotion": {
+    "implementationPatchSha256": "7858939137b5c3555d4ede766898ad4bd943ffc76801daee461116e660f708d9",
+    "productPatchSha256": "2ccdfd9f6a2af42e0a39b6588b8a8c174554b6246d85bc238197a6ce27ab6629",
+    "promotionReceiptSha256": "5e60ae0b209a13ea5e215e92c63e129ca7349e2b1d332aab1dc6617a5e1c1a9b",
+    "verifiedPortableInputs": 648,
+    "exactTwoProductHashesMatchActualNativePGGraph": true,
+    "canonical63": {
+      "wrapperMethods": 3,
+      "controlledCases": 63,
+      "zeroBodyDenial": true
+    },
+    "unchangedRegressions": {
+      "prepared": 40,
+      "authority": 38,
+      "authorityFinalTails": 14,
+      "authorityDefaultCapture": 4,
+      "cleanup": 48,
+      "currentPass": 34,
+      "boundCurrent": 44,
+      "executionScope": 33,
+      "unaliasedDefaultDenials": 3
+    },
+    "strictTypeScript": "Passed"
+  }
+}

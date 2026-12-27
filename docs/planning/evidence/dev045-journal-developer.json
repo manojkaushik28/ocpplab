@@ -1,0 +1,256 @@
+{
+  "task": "DEV-045",
+  "title": "Real-account OCPP2.0.1 journal upgrade and developer parity",
+  "description": "Actual owned049/catalog94\u219295 upgrade, frozen old credentials/consent and journal-specific real-account Python/TypeScript/nativeCLI/read-onlyMCP qualification.",
+  "status": "Passed finite nine-method checkpoint; full release and unrelated operations are separate",
+  "qualification": {
+    "methodsPassed": 9,
+    "methodsFailed": 0,
+    "durationSeconds": 187.088,
+    "firstRound": true,
+    "fixtureOrProductCorrectionsDuringBatch": false
+  },
+  "upgrade": {
+    "catalogRevisionBefore": "local-v1.27",
+    "catalogOperationCountBefore": 94,
+    "catalogRevisionAfter": "local-v1.28",
+    "catalogOperationCountAfter": 95,
+    "migrationStages": [
+      49,
+      49
+    ],
+    "migrationUpgradePerformed": false,
+    "sameOwnedOriginIssuerDatabase": true,
+    "original201OperationCount": 21,
+    "current201OperationCount": 22,
+    "current201NonwriteCount": 13,
+    "current201WriteCount": 9
+  },
+  "sourceAndArtifactPinCount": 166,
+  "sourceAndArtifactPinsUnchangedAtQualificationCleanup": true,
+  "scopedArtifactSha256": {
+    ".local/native/control-api": "e536f3634d46c2f99cbcbcde44bfca8ffb75263701bbf6184aaa4e9db5b0d237",
+    ".local/native/lab": "83416e5a3f78c360ddad61a16bcf7906b044eaad634de9d879002cc5c60294e4",
+    ".local/dev045-journal-http/control-api": "7274f6c9244021b1334b8efbcdfd7c3597329498f56c872de6fc9cc74c2ee697",
+    ".local/dev045-journal-developer/lab": "8df7632b5ac85021a3db6edae1d9278b34700dba17b1edefb919691945eda650",
+    "packages/clients/typescript/dist/index.js": "74ae8398245226f9d469c664973a96eaef3b0256c182c01c419f1aa59083c53f",
+    "packages/clients/typescript/dist/operations.js": "48c583417e65cb6c71fbc0abe1e7d44132f97039261727f36651123874ad4a78",
+    "packages/clients/operations.json": "0297c56f52881639b662682149531bf9f6279abda889a8ddde22357ec1c60453",
+    "package-lock.json": "be441e96f4fba5363fcdc2a55a585d4e4027341a796abcdc41080eccfd1b0f47",
+    "tests/ocpp201_journal_developer_test.py": "98396e01a8981f44873a51426f23c0395a4bfdd94d94ca407f0eb4d0c1049111",
+    "tests/ocpp201_developer_parity_test.py": "5daa1b8f0ffb27a50ad5afa24f73c85d0e67ef61f6b7861857c34191f081e385"
+  },
+  "observations": [
+    {
+      "kind": "old94-ceilings",
+      "manualDeniedJournal": true,
+      "rotatedOperations": 94,
+      "pendingConsentOperations": 94,
+      "old201WriteAndReadsWorked": true,
+      "oldCliCompatible": true
+    },
+    {
+      "kind": "journal-only-current-reader",
+      "consentOperations": 95,
+      "roleCeiling": "Viewer",
+      "scopes": [
+        "read"
+      ],
+      "operations": [
+        "runs201.journal"
+      ],
+      "exportEntitlementAbsent": true,
+      "allFourClientsMatched": true,
+      "ordinaryAuditDelta": 0,
+      "cores": 4,
+      "attempts": 12,
+      "comparisons": 2
+    },
+    {
+      "kind": "nonwrite-parity",
+      "operationCount": 13,
+      "operationIds": [
+        "models201.get",
+        "models201.list",
+        "protocol201.validate",
+        "runs201.frames",
+        "runs201.get",
+        "runs201.journal",
+        "runs201.list",
+        "runs201.report",
+        "stations201.get",
+        "stations201.list",
+        "suites201.get",
+        "suites201.list",
+        "targets201.list"
+      ],
+      "clients": [
+        "Python",
+        "TypeScript",
+        "NativeCLI",
+        "ActualReadOnlyMCP"
+      ],
+      "writeToolsPresent": false
+    },
+    {
+      "kind": "actual-journal-workspace-wait",
+      "mode": "revoke",
+      "status": 403,
+      "journalPayloadReturned": false,
+      "ordinaryAuditDelta": 0
+    },
+    {
+      "kind": "actual-journal-workspace-wait",
+      "mode": "expire",
+      "status": 403,
+      "journalPayloadReturned": false,
+      "ordinaryAuditDelta": 0
+    },
+    {
+      "kind": "transport-source-errors",
+      "foreign": 404,
+      "missingOriginalPayload": 503,
+      "expiredSource": 410,
+      "unsupportedLiveModeRejected": true,
+      "clients": [
+        "Python",
+        "TypeScript",
+        "NativeCLI",
+        "ActualReadOnlyMCP"
+      ]
+    },
+    {
+      "kind": "typed-journal-quickstart",
+      "operation": "runs201.journal",
+      "compilePassed": true,
+      "runtimePassed": true,
+      "credentialEmbedded": false
+    }
+  ],
+  "semanticComparisonPolicy": "Only journal document top evaluatedAt and existing current.evaluatedAt fields are removed from comparison copies. Immutable semantic event/sample/attempt timestamps, aliases, numeric values, fingerprints, references, original expected/actual/title/description/status remain unchanged.",
+  "grantFixtureBoundary": "Current credentials are genuinely human-issued. Their current-operation test ceilings are narrowed in their own disposable developer_credentials rows. That fixture narrowing is not an additional product OAuth/UI operation-selection feature. Pre-upgrade manual/rotated/pending94 ceilings are never expanded/narrowed via SQL.",
+  "cleanup": {
+    "postgres": {
+      "fixture": ".local/qualification/dev007-fz0vuyd5",
+      "port": 51180,
+      "apiPort": 51181,
+      "normalDatabaseExcluded": true,
+      "normalApiExcluded": true,
+      "normalPreviewExcluded": true,
+      "apiStopped": true,
+      "postgresStopped": true,
+      "ownedPgdataRemoved": true,
+      "migrationStages": [
+        49,
+        49
+      ],
+      "migrationUpgradePerformed": false
+    },
+    "identity": {
+      "project": "ev-charging-lab-dev045-journal-parity-8d67c98314",
+      "state": ".local/dev045-journal-developer/identity-5f0f6e96c6",
+      "identityPort": 51182,
+      "mailPort": 51183,
+      "normalIdentityExcluded": true,
+      "normalMailExcluded": true,
+      "normalApiPreviewAndDatabasePortsExcluded": true,
+      "containerAndVolumeTeardownRequested": true,
+      "remainingContainers": 0,
+      "remainingVolumes": 0,
+      "remainingNetworks": 0
+    },
+    "normalProtectedHashCount": 7,
+    "normalProtectedHashesUnchanged": true,
+    "actualPorts": [
+      51180,
+      51181,
+      51182,
+      51183
+    ],
+    "actualPortsDisjointFromBrowserReservation": [
+      61010,
+      61011,
+      61012
+    ],
+    "allFourListenersProbedClosed": true,
+    "generatedOwnIdentityCredentialFilesDeleted": true
+  },
+  "privateEvidenceSha256": {
+    ".local/dev045-journal-developer/qualification-summary.json": "7c05a7582e9adfaa9a32978c33c6f18a45a0df2bf9bc519a4c861d78f54f7fb4",
+    ".local/dev045-journal-developer/report.json": "0c1ab2105ea44c509599489cece89dbf3a3cd4817ce93dd6d770ba7ca639d595",
+    ".local/dev045-journal-developer/real-parity-round1.log": "4625cf47cf96be45f4410c259beb3021762eec781f505e03af37e30e028e8106",
+    ".local/dev045-journal-developer/postgres-fixture-receipt.json": "bc2785365fa37bd678296670797882c73c7ef31094527f7d4ed7159c701ec2b4",
+    ".local/dev045-journal-developer/identity-fixture-receipt.json": "27737b9a1f34890805874d963e1a297a6f126263b14218adf558c4a24efd124c",
+    ".local/dev045-journal-developer/normal-config-hash-receipt.json": "e86281ad6f15f3795f8f42045f07fc6b0597492270407a0281ad56eb234f8dcd",
+    ".local/dev045-journal-developer/typed-journal.ts": "c36cf72a81530837da22e2f7b24c76bb4fdb7b7ee1fd3634f2e321d18310323a",
+    ".local/dev045-journal-developer/typed-journal.mjs": "27a6b7e83d717d61e6189c24d82e8b4835baa7598c4a40232365ab1a724dbd9a"
+  },
+  "migrationCount": 49,
+  "migrationHashes": {
+    "apps/api/migrations/001_workspace.sql": "6ceddb05fc70d38ce0fad901a27b53a06fe92646e9177c8826937170cf31e968",
+    "apps/api/migrations/002_local_seed.sql": "4f4e5aae04037023340f80a6aa396c408edefb2d0149065fc6db65405f0951b8",
+    "apps/api/migrations/003_runs.sql": "26d277df229e5d1df2aad1abe25f0c93881ae4926becf3cdd4e05166aa1a2a6a",
+    "apps/api/migrations/004_local_suite.sql": "bd686f2687091085980a83391984a9a0157d0f5fbc2523e2e00a7062923e4972",
+    "apps/api/migrations/005_local_exports.sql": "f6dafd292bfa1f3840d161d0d22c117273e7fda3a8720790aba731f159e441dc",
+    "apps/api/migrations/006_operations.sql": "e515600e0cbe369604eaf7b9e1e7f927e49293bf8953ebf4efedde2b171b5bf1",
+    "apps/api/migrations/007_identity.sql": "6fb830120fe6c3ccf27568ca3ebfa29269ccf633d2e3549dbd099e7bfadb4a83",
+    "apps/api/migrations/008_membership.sql": "7b1c08190ed3af74d47db19b8cbfdcc1e4f9a81a4d0f69c37281f95cf1562545",
+    "apps/api/migrations/009_account_security.sql": "150b18e9a34ff8b7b3b65f7b5d23a8eaf2f8401d4e680be2d0812ed1293963b0",
+    "apps/api/migrations/010_developer_credentials.sql": "71db2ab784650faaad504c7f81b5e933ab53596a5196e168be020ffcd6dd7885",
+    "apps/api/migrations/011_catalog_and_sites.sql": "bf96c0790c19d2affaf4cb8e94dac917734ac0ba43068f1a9d9547aea910bee7",
+    "apps/api/migrations/012_run_events.sql": "08e85f17056ffe23dd84ce8af5fe97775fa9723e8eed9daee85a70528765d5e7",
+    "apps/api/migrations/013_run_schedules.sql": "3eea5b6518136cd7692b4429dd7feef02b024b5d34275add5fdab9a22ec37815",
+    "apps/api/migrations/014_credential_operations.sql": "595b2fa16b3cf7b1b91a3687997c3577bb55d48803d2dc204a99834dea56b2cf",
+    "apps/api/migrations/015_run_integrity.sql": "238b7f86a7427d9bf2de1ed59189983b0cc92c58009683d7e7671b94f5b81e5d",
+    "apps/api/migrations/016_event_replay.sql": "49e5432a318a39dfd22e560cfad8eded1e6f78394215bb414fc6bd279630988e",
+    "apps/api/migrations/017_event_metadata_ownership.sql": "17784efe8ad9a262e2b7bca14a5382d17e267feda126c788546e0c5e0a54d82b",
+    "apps/api/migrations/018_typed_run_events.sql": "74d685fc958b75606a81d99fde8f3274c29d462b1a5ea89c900b4d92dde5f33c",
+    "apps/api/migrations/019_workspace_lifecycle.sql": "476277ac9f77b7eedcf5d301e197b28fba80668c64ca99ad744bde3bbd477feb",
+    "apps/api/migrations/020_assistant_jobs.sql": "45ac06c5fa756c4cbd3455db0269ef20b84f878c964c329ca72ae3821a173a48",
+    "apps/api/migrations/021_schedule_scope.sql": "35a970ce34c003467bba2976b51cf5be3b6641325d9a78ea021cb590fdcbee4c",
+    "apps/api/migrations/022_authority_lifecycle.sql": "65377091bb768149efcc9ba761fc679d0bbf6d97f3bfcf83e99b20577d0aa521",
+    "apps/api/migrations/023_internal_targets.sql": "601e7cfc287b50908cb1fca5dc022945983d6edceb120e26a703b8fbd214ebff",
+    "apps/api/migrations/024_workload_reservations.sql": "acec57cb7210f6838d7ec6863aacfee848ac6a3e7ede20c6235d5c518a348784",
+    "apps/api/migrations/025_fenced_run_mutations.sql": "222e80cb36909d420219947253cd1c6d20e7fc124a9277df279b5028e1e1c400",
+    "apps/api/migrations/026_evidence_redaction.sql": "f0c586b126a8ebc15fd8a9bf2694fcfcdbe2a3498965b5722375da3dad5729d3",
+    "apps/api/migrations/027_retention_artifacts.sql": "d72551668d676f943f119d310d225dbc8ba06f62afe5b5414f30e82b56c55e2a",
+    "apps/api/migrations/028_model_revisions.sql": "7e3d96e6ae45bf02c5838091c5d9ffb1df6d6e32d3d171d2ed1853fffacb2f26",
+    "apps/api/migrations/029_wire_provenance.sql": "71e0af5b23f501562ca2c14be12be1722ad089c03228510a546b3d6a5b70f79f",
+    "apps/api/migrations/030_reference_fixtures.sql": "418c871d38977a3f6d384bb5704770218c27fece0238cef5f3fb65420d28c314",
+    "apps/api/migrations/031_station_connections.sql": "b7d043d85bd3e071b2af2292ed7c5e69024bb7ea886bf2c303b5ae83badec0a3",
+    "apps/api/migrations/032_cancelled_connection_readiness.sql": "f6e7d3905c1f9b271a78ee80574a42b1b046936b68fab9f51cc0fecbac3c4668",
+    "apps/api/migrations/033_assertion_classification.sql": "1d5a32f3e4aca9939960a02eccb9b2d25cdc99420fd5ccd03a9accff8790c335",
+    "apps/api/migrations/034_run_termination.sql": "6230b48a0550cce5d3b0fc20819b80197108ab688ca9dbe2881e58252c617d9c",
+    "apps/api/migrations/035_trace_snapshots.sql": "60b8a6eccd112c8f199e0823251bc818a3b8f3fc9630fc00008c7549515a49c8",
+    "apps/api/migrations/036_public_enquiries.sql": "df2db9114dcf760f68afe4db992309546be5a9bedeeea194dc823c642b37b7bb",
+    "apps/api/migrations/037_developer_authorizations.sql": "6394f910629dde2b0ca1b79a03ddc24e146d85f4d5662f383292c1624c7ffce4",
+    "apps/api/migrations/038_ci_triggers.sql": "6e9338f99d4cea19f9491775308c9fda35ad34104e477b517a31a9c7cdfa734b",
+    "apps/api/migrations/039_result_webhooks.sql": "6a94f013cacdab3c5c58ef6ae7516216f8790afe5338412bba88ea933446ed67",
+    "apps/api/migrations/040_original_case_reviews.sql": "bb9501bf40cc9fae69da5e5b735f4e8e8ad139a420a3e15bf430e8aa46411c8e",
+    "apps/api/migrations/041_site_lifecycle.sql": "4c05c35cd5be0fa8d6807c0f7258cd863ecb95e0b8f6064f6a8121bdbcb7eaa4",
+    "apps/api/migrations/042_original_model_catalog.sql": "6651bc9a82e032416bd3a2094d8e0137451af7d13ac478bc70618c6c23a62300",
+    "apps/api/migrations/043_synthetic_authorization_catalog.sql": "074179215ff061043ab2701811b02e683fc11767fa0524177135cdb0b833dad5",
+    "apps/api/migrations/044_original_test_tariffs.sql": "eaef3f8f0e98301518db00115985aa3ef82f52543f38b4cda3dddb8075bbeb03",
+    "apps/api/migrations/045_ocpp_event_journals.sql": "44f7d8ac9710a49d037a3eed9037a728e0d7c89ff81039895657d87235647071",
+    "apps/api/migrations/046_ocpp_frame_context.sql": "de14e3ce61268348f3845fc0d8c3bb79ff3ca4005bf6cbf13f0351e4d56b421a",
+    "apps/api/migrations/047_ocpp_execution_checkpoints.sql": "b1b9538b2fe28c076b34695ed456b23831161d7be8086e88e1d7cdaacf5f7f7e",
+    "apps/api/migrations/048_ocpp_assertion_sources.sql": "b333fd444b6a0f9383b7f578dce0ce579408213e9af093da87ef78ee2056d3f4",
+    "apps/api/migrations/049_ocpp_terminal_inventory.sql": "52cbb5b0e1d5425bc0c75a61193ea7169ed94ddcd562f3770551118a22d970e5"
+  },
+  "retainedHistoricalEvidence": [
+    "docs/planning/evidence/dev045-developer-parity.json",
+    "docs/planning/evidence/dev045-http-audit.json",
+    "docs/planning/evidence/dev045-mcp-audit.json"
+  ],
+  "limitations": [
+    "This nine-method checkpoint is not a claim that all95 operations were exhaustively tested through every client. It covers22 selected201 operations and stated old94 ceilings/compatibility.",
+    "The journal mounted response uses real authenticated source; live proven-prefix mode remains unsupported and its unknown mode is refused.",
+    "Expired source uses actual retained expiry marker; Root HTTP34 separately qualifies clock-only seven-day expiry during a workspace wait. That separate check is not counted here.",
+    "UI/browser, full fresh release qualification, hosted deployment, external/physical protocol targets, optional profiles and external identity/SMTP/model providers are not activated or qualified by this batch.",
+    "The hardcoded test port exclusions predate late browser reservation61010\u201361012; actual selected ports were verified disjoint without modifying frozen tracked test during the Fresh snapshot."
+  ],
+  "physicalExternalHostedActivation": false,
+  "publicationPerformedByThisTask": false,
+  "privacy": "Metadata and synthetic owned-fixture outcomes only. No tokens, raw IDs/seeds, normal configuration values, normative schemas or generated validator source.",
+  "recordedAt": "2026-12-26T07:20:03.033561+00:00"
+}

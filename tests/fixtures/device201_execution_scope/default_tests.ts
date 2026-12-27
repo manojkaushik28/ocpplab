@@ -1,0 +1,4 @@
+/** No test alias: actual unexpanded95 catalog must deny before database or actor calls. */
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {PgExecutionTransactions} from '../../../apps/api/device201/authority/execution';
+test('actual default execution transaction cannot release a prospective device operation',async()=>{let calls=0;const db=async<T>(_body:unknown):Promise<T>=>{calls++;throw Error('Must not connect');};const owner={classification:'OwnedRuntime' as const,assertCurrent:async()=>{calls++;throw Error('Must not inspect');},checkFresh:()=>{calls++;throw Error('Must not inspect');}};await assert.rejects(()=>new PgExecutionTransactions(db).active({context:{workspaceId:'workspace',environmentId:'local',runId:'run',stationId:'station'},executionFence:'fence',sourceFingerprint:'ab'.repeat(32)},owner,{kind:'Session',wireEpoch:null},async()=>{calls++;}),{code:'DEVICE_OPERATION_NOT_RELEASED'});assert.equal(calls,0);});

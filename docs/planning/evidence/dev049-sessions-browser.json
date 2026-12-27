@@ -1,0 +1,27 @@
+{
+  "task": "DEV-049",
+  "reviewedAt": "2026-12-25T21:01:40.515225+00:00",
+  "status": "Focused actual native browser observations passed; full task/release acceptance remains open",
+  "observations": [
+    "The first review found a missing feature-flag state copy, an unallowed nested detail route and invalid developer-disposition metadata. All were corrected; actual HTTP shell routing and regenerated client metadata are checked by the final regression run.",
+    "Actual original attempts showed a whole matching-retained denominator of five and two loaded rows per page. Keyboard Next/Previous retained the denominator and focused query status.",
+    "Keyboard Inspect session opened the stable original attempt detail; Return to session query preserved limit=2. Pointer navigation from an offscreen table link initially focused/scrolled the table rather than navigating; complete pointer-state acceptance is not claimed.",
+    "Native original captured power was visible as one 3700 W point in the first transaction and one known 0 W point in the second. Start/stop power stayed Unknown; configured capacity and energy did not fabricate power. Incomplete capture and the custom fixture InfrastructureError/Blocked state remained explicit.",
+    "An actual entitled browser JSON download completed. Its three original points matched displayed energy [0,5,5] Wh and power [null,0,null] W; the synthetic raw token was absent. The file was verified and moved from Downloads into ignored private test artifacts.",
+    "A selected exact UTC capture range returned one point while keeping the lifetime summary separate. Unapplied range edits disabled export, and successful refresh focused the detail status.",
+    "An actual owned frame-table outage returned native 503 while retaining stale rows/denominator. Restoring the source and keyboard Retry cleared stale markers, preserved limit=2 and focused the successful query status.",
+    "A separate real MFA Viewer could inspect details and original measured power but had no enabled JSON download. Actual service/export permission and lost-authority checks are in native qualification.",
+    "Final UI reload verified chart metric Power persisted across an actual refresh, with a visible observed 3700\u20133700 W range. The 320px dark detail selected Sessions in the mobile section selector. Document width remained 320; the named 244px table region contained 570px content, had a visible focus outline and scrolled with ArrowRight.",
+    "Following the actual MeterValues request link opened the original frame-67 inline disclosure and focused its summary. The retained payload contained the original 0.0011 kWh and 3.7 kW readings; the run gate remained Blocked."
+  ],
+  "limitations": [
+    "Internal virtual native runs/captures only; no continuous physical/proxy metering or enabled external provider/model.",
+    "Focused rendered review does not close every pointer/client/role/state, screen-reader, complete contrast, actual zoom/motion, cursor aging/capacity, SCN-27/AC-27 or final release/performance acceptance.",
+    "Screenshots emitted inline; no saved screenshot file artifact. The first dialog lookup was an incorrect test assumption: provenance opens an inline capture disclosure, which was verified from the live DOM.",
+    "The first candidate fixture was cleaned and rebuilt after route fixes. The final actual downloaded file remains in ignored private test artifacts; its safe verification metadata is recorded locally."
+  ],
+  "cleanup": [
+    "Temporary viewport reset. Owned tabs 42,43,44,45,46 closed; no new browser warning or policy bypass occurred.",
+    "All owned source renames restored. Verified final fixture coordinator signalled for API/database/account teardown."
+  ]
+}

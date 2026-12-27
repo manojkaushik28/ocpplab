@@ -1,0 +1,145 @@
+{
+  "format": "dev046-original-action-overlap@1",
+  "title": "Preserve acknowledged original ownership across local action admission",
+  "description": "Six actual PostgreSQL and owned-socket checkpoints distinguish acknowledged leases from committed rows, keep healthy action dispatch live during renewal, and seal the original actor on uncertain ownership before an admitted command enters it.",
+  "status": "IsolatedNodeActualSQLSocketSixPassed;CanonicalPromotionPending",
+  "normalActivated": false,
+  "report": {
+    "path": ".local/dev046-original-action-overlap-pg/round-8fa25a584dcf/report.json",
+    "sha256": "04df15ea6b1b79c05beab13386e49b1618276d800c6e0901fa53b782b20ac986"
+  },
+  "runtimeReview": {
+    "path": ".local/dev046-original-action-overlap-pg/runtime-review.json",
+    "sha256": "04858a44a79809bae34471c58203f73f408b2ca5fd21e86aa4e15795253304f8"
+  },
+  "driverReview": {
+    "path": ".local/dev046-original-action-overlap-pg/driver-review.json",
+    "sha256": "dd9acaa930871e0692a3e298c9b4ccb36a8ce79fad7e7d81522da7c4236e8363"
+  },
+  "cases": [
+    {
+      "name": "ClaimAcknowledgement",
+      "passed": true,
+      "witnesses": {
+        "handleOnlyAfterAcknowledgement": true,
+        "actualCommittedUnknownClaim": true,
+        "noReconstruction": true,
+        "noActor": true
+      }
+    },
+    {
+      "name": "HealthyRenewAndOldExpiry",
+      "passed": true,
+      "witnesses": {
+        "realOriginalThirtySecondLease": true,
+        "elapsedWallMs": 30045,
+        "healthyNewAcknowledgement": true,
+        "oldStopProofExpired": true,
+        "storedExtensionNotReceipt": true,
+        "noActorCleanupClaim": true
+      }
+    },
+    {
+      "name": "PrecommitExpiry",
+      "passed": true,
+      "witnesses": {
+        "actualUpdateAndFinalClock": true,
+        "crossedActualOldDeadline": true,
+        "exactLeaseExpired": true,
+        "rollback": true,
+        "noCommit": true,
+        "noRenewedReceipt": true
+      }
+    },
+    {
+      "name": "UnknownRenewAck",
+      "passed": true,
+      "witnesses": {
+        "actualCommittedExtension": true,
+        "exactUnknownAcknowledgement": true,
+        "stickyUncertain": true,
+        "noRetryOrReceipt": true,
+        "noActor": true
+      }
+    },
+    {
+      "name": "LiveActionDuringHealthyRenew",
+      "passed": true,
+      "witnesses": {
+        "oneGenuineActor": true,
+        "actualReady": true,
+        "typedCurrentMembershipDenial": true,
+        "authorDistinctFromDispatcher": true,
+        "actualStepAppliedDuringPendingRenewal": true,
+        "oneCheckpoint": true,
+        "healthyAcknowledgement": true,
+        "autonomousHeartbeatNotQualified": true
+      }
+    },
+    {
+      "name": "LiveAdmissionWhileRenewBecomesUncertain",
+      "passed": true,
+      "witnesses": {
+        "sameOriginalActor": true,
+        "actualCommandAdmissionCommitted": true,
+        "currentDispatcherCaptured": true,
+        "originalAckLost": true,
+        "exactSealedContinuationDenial": true,
+        "admittedRowsPreserved": true,
+        "noAliasWireOrMutation": true,
+        "originalCloseCode": "CLEANUP_UNCERTAIN",
+        "physicalClosedPeers": 2,
+        "persistedCleanupRows": 0,
+        "persistedDrainRows": 0,
+        "onlineHeld": true,
+        "resultRows": 0,
+        "physicalClosureNotComplete": true
+      }
+    }
+  ],
+  "seconds": 47.181,
+  "sourceInputs": 1484,
+  "inputsUnchanged": true,
+  "protectedCount": 164,
+  "protectedUnchanged": true,
+  "stderrBytes": 0,
+  "cleanup": {
+    "stopped": true,
+    "portClosed": true,
+    "dataRemoved": true,
+    "ownedPort": 64000,
+    "ownedOutput": ".local/qualification/dev046-volume-c08a02507e9c"
+  },
+  "processGroup": {
+    "started": true,
+    "mainExited": true,
+    "gone": true,
+    "termSent": false,
+    "killSent": false
+  },
+  "authorityScope": "Actual shared scoped membership/account and captured dispatcher on PostgreSQL; controlled opaque human registry, operation catalog and fixture plan birth. No real OIDC or released operation.",
+  "limits": "Original 30-second lease, five-second renewal, one-second watch, 3-second RPC, 30-second Step/cleanup, five-minute run and existing SQL bounds retained.",
+  "importantDistinction": "Two physical peers closed after uncertain renewal, while cleanup/drain/result rows remain absent and the online slot stays held. Physical closure does not prove Complete cleanup.",
+  "notRun": [
+    "Native",
+    "Real OIDC/exact developer grants",
+    "Autonomous heartbeat/renewal overlap",
+    "Full replay/owner-reference/purge/capacity matrix",
+    "Command/effect execution",
+    "Result sealing",
+    "Blocked finalization",
+    "Public idle Finish",
+    "Retirement/recovery/controller/routes/catalog/normal activation"
+  ],
+  "noRetry": true,
+  "canonicalEdits": false,
+  "independentCleanup": {
+    "path": ".local/dev046-original-action-overlap-pg/round-8fa25a584dcf/post-cleanup-receipt.json",
+    "sha256": "2d20ed5cd7a51e9e83f4facfb3848df99d358e8ea55aa2e6be5280ec195e154e",
+    "inputRemoved": true,
+    "normalReadiness": {
+      "ready": true,
+      "mode": "local"
+    }
+  }
+}

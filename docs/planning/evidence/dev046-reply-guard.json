@@ -1,0 +1,159 @@
+{
+  "format": "local-device201-reply-guard-review@1",
+  "state": "Candidate qualified in finite scopes; portable patch reviewed separately",
+  "canonicalEditsByThisTrack": false,
+  "patch": {
+    "path": ".local/dev046-reply-guard/portable.patch",
+    "sha256": "f901f9ee36332f3b4752a786ff616c33077d7d526adca15d821355233faec2c2",
+    "gitApplyCheck": "Passed",
+    "files": {
+      "apps/api/device201/runtime.ts": {
+        "base": "9750074818b0eafb295f01e0ada3afe2d1dd4cd6498d3f9a02ded3cdce579d47",
+        "proposed": "b078407e25528493d20b4dddd902c7818aa70bad6ffcbb4e1e1ba7b628672c82"
+      },
+      "apps/api/device201/reply-guards.ts": {
+        "base": null,
+        "proposed": "9a293fcc62ead417daf32c9c97b9ce0b6aa238049d6c0cd53215af5fd2b76065"
+      },
+      "tests/fixtures/device201_reply_guards/tests.ts": {
+        "base": null,
+        "proposed": "da183ab86480139018b1b4e0aefb2a67635f420b2dfdf97237b580100975d4d0"
+      },
+      "tests/fixtures/device201_reply_guards/build.mjs": {
+        "base": null,
+        "proposed": "520514f577be257f08f28393783fb2c7ce05f3af50b3875d49c38f09029cd1ee"
+      },
+      "tests/device201_reply_guards_test.py": {
+        "base": null,
+        "proposed": "444316d7d4d498187e50d6841681a2745e52040d120ca1cf1a2a30db2caf8404"
+      }
+    }
+  },
+  "checkpoint": {
+    "path": ".local/dev046-reply-guard/checkpoint-reply16-pg1",
+    "manifestSha256": "529b65ca5bc5528208452900303f203dc2fd860af8cd4ea9e6197d160579f145",
+    "immutableFiles": true,
+    "privateInputFilesExcluded": true
+  },
+  "cause": {
+    "observed": "Original Step reply-written guard still held old connection observation when Station caller published new status source pointer",
+    "changedFacts": [
+      "statusResponseSource"
+    ],
+    "sameFacts": [
+      "state",
+      "epoch",
+      "pair",
+      "revision",
+      "registration",
+      "acceptedBootSource",
+      "transactionActive",
+      "identity"
+    ]
+  },
+  "implementation": {
+    "binding": "Exact original RuntimeTicket object, epoch, action and private RPC ID",
+    "deadline": "Same original Station RPC deadline; repeats after caller source waits; no renewal",
+    "limits": {
+      "pending": 8,
+      "history": 4096
+    },
+    "scope": "Station-origin five approved actions only",
+    "excluded": "No wait on Station control plan.afterWritten; avoids Reset effect cycle",
+    "guardsPreserved": true,
+    "rawIDsExported": false
+  },
+  "qualification": {
+    "newTests": {
+      "groups": 1,
+      "cases": 16,
+      "passed": 16,
+      "split": {
+        "pure": 12,
+        "ownedNodeWsSelectedValidatorVolatilePorts": 4
+      },
+      "directMilliseconds": 3879.123667,
+      "portableWrapperSeconds": 4.242
+    },
+    "regressions": {
+      "core": 67,
+      "runtimeOwnedWs": 34,
+      "connectionOwnedWs": 21,
+      "allPassed": true
+    },
+    "strictFixtureTypeScript": "Passed",
+    "mutation": {
+      "actualOriginalRuntime": "Fails status pointer publication assertion while CSMS guard held",
+      "path": ".local/dev046-reply-guard/before-causal.log",
+      "initialCalibration": "Earlier pendingCount inspection failed noncausally and is preserved, not counted as causal proof"
+    },
+    "portableFixtureSetup": {
+      "round1": "Failed4cases because copied root lacked receipt metadata, pure12 passed",
+      "round2": "Exact original four receipt metadata files copied to fixture only; all16passed; no validator substitute"
+    },
+    "actualNodePostgres": {
+      "passed": 1,
+      "seconds": 16.964,
+      "totalSeconds": 21.037,
+      "originalCores": [
+        {
+          "eventType": "Started",
+          "seqNo": 0,
+          "energyWh": 0
+        },
+        {
+          "eventType": "Updated",
+          "seqNo": 1,
+          "energyWh": 1250
+        },
+        {
+          "eventType": "Ended",
+          "seqNo": 2,
+          "energyWh": 1250
+        }
+      ],
+      "allAcknowledged": true,
+      "durableSteps": 5,
+      "retainedFrames": 28,
+      "originalBootRequests": 1,
+      "terminal": {
+        "cleanup": "Complete",
+        "revision": 4,
+        "onlineReleased": true
+      },
+      "sourceVerifier": true,
+      "accountMembershipPolicy": "Actual same-client SQL",
+      "admission": "Controlled SQL fixture",
+      "opaqueRegistry": "ControlledFixture",
+      "cleanup": {
+        "stopped": true,
+        "dataRemoved": true,
+        "port": 60998,
+        "output": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev046-volume-07d6e43ea1c5",
+        "normalExcluded": true
+      },
+      "sourcePinsUnchanged": true,
+      "protectedFiles": 164,
+      "protectedUnchanged": true
+    }
+  },
+  "separateCanonicalDelta": "Parent reservation-only prepared query promotion occurred outside this copied historical graph; no refresh or inclusion claimed",
+  "notRun": [
+    "Native/Perry on reply-barrier workflow graph",
+    "ActiveUnplug and offline/reconnect retained workflow in this checkpoint",
+    "Offline provenance loss measurements",
+    "Real IAM/OIDC",
+    "Physical effects",
+    "Common final result/gate",
+    "API/worker/normal activation"
+  ],
+  "candidateReportSha256": "632eb429af98fec2e62533cf3db6c5efa6046261787e7ca42ffc1ec5821e4d64",
+  "rootPromotion": {
+    "canonical": true,
+    "portable16WrapperSeconds": 4.201,
+    "terminal32WrapperSeconds": 2.079,
+    "productionTypeScript": "Passed",
+    "candidatePGNotRepeatedOnCanonical": true,
+    "normalActivated": false
+  }
+}

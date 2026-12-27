@@ -1,0 +1,159 @@
+{
+  "task": "DEV-033",
+  "qualifiedAt": "2026-12-25T14:43:12.160943+00:00",
+  "sources": {
+    "packages/ui/form_submission.ts": "43c2a97161abf599bf7acece5962344940f4e24eaf3d4567a16ee2846976e7c8",
+    "packages/ui/tokens.css": "0a9c21887926c0aacad4155bec4f966262d8a8ed646433fb0110fdedf09e5b4b",
+    "apps/console/client.ts": "14a47dc1749a28447dc2c8f07aefb5ae46034f9d9b8a9f8da3df7e33b60af83c",
+    "apps/console/loading_watchdog.ts": "7097dda00eb877e7d917f78594054a6685267b422a6f593ced4bd5f6d253861b",
+    "apps/website/src/enquiries.ts": "d4dd5571cd296c98054f23c98e93765c8c70db8115d867e60e2e299a8b3aabb9",
+    "apps/website/public/site.css": "d2214943d49e2dd1c07438aef10446ce836838e9c6e33d189f6102a4953cfc2c",
+    "scripts/pages.py": "9be8ba677b7ace7348ed8d59f3dc4ccfcca1ce57a9a1f6af54f5e17b61c9514e",
+    "scripts/build.py": "0296d2631881deacff636c3eb5566ffb7459e2e75cab0fa2406a9efe2240bbf0",
+    "scripts/workspace_lab.py": "1cfb651b1fa7d3ea75a7727fcb11b875fac66fb91b0302e610dcc0ab493597da",
+    "tests/test_ui_contrast.py": "3e299acb165419d9a3e090983c794569d317d94fbbe27d96610751474da3eeed",
+    "tests/test_public_website.py": "258654f9843dbd3a849eac66ab1b0f4ab38ace462ac02e7b284ebccfb3318db3",
+    "scripts/qualify_ui_states.py": "5f33762bc017a10738ab4aa67a51a74a69294df92182bc473962cb25d298aa22"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "5cfc57b9cb46b56bd32c630c0070b266271b7da33e3d34c5fef2c15a41c6214a"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "ab96b0972fa6d6920510df11905bcc8d709971ff9149e5f5f3af58806c3daba7"
+    }
+  },
+  "siteManifestSha256": "89b1e22d6cf5e6c9df63f6ac5a7bbb55830e2a3cfe41e1d93420df6416a1fb2c",
+  "catalogRevision": "local-v1.15",
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "node_modules/.bin/tsc",
+        "--noEmit"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev033-qualification-types.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "public-links",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/check.py"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev033-qualification-public-links.log",
+      "logSha256": "4eda2b5cd7434db7c398239076a59f3fc04d31cc25d5dbc802c4ce43ef23baea"
+    },
+    {
+      "name": "unit",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 61,
+      "exitCode": 0,
+      "log": ".local/dev033-qualification-unit.log",
+      "logSha256": "28dbc9c68825e388f3c5d9aecad1c14fae8542844247511ee4f5776f40620e5e"
+    },
+    {
+      "name": "workflow",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/console_workflow_test.py"
+      ],
+      "tests": 13,
+      "exitCode": 0,
+      "log": ".local/dev033-qualification-workflow.log",
+      "logSha256": "bdbfe8428c71580054a678de46a5541bc3ff0d40481f4864edd4089b0950e755"
+    },
+    {
+      "name": "enquiries",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/enquiry_delivery_test.py"
+      ],
+      "tests": 18,
+      "exitCode": 0,
+      "log": ".local/dev033-qualification-enquiries.log",
+      "logSha256": "7ab61cc05235238b75a874087f83d0d4be5aa6f4e556b8e4340725dbcbe92ed3"
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "exitCode": 0,
+      "log": ".local/dev033-qualification-viewer.log",
+      "logSha256": "3419f5771a918c7bf16554489c6eba6996afa5460367d5b806559a9a2524d5d6"
+    }
+  ],
+  "totalTests": 103,
+  "historicalNativeCheckpoint": {
+    "path": "docs/planning/evidence/dev031-enquiry-delivery.json",
+    "sha256": "2b1e7165fbf88e87dd85e5b9a60b29b7618364177b6805c0426ef1aac6972346"
+  },
+  "coverage": [
+    "61 unit tests include original generated HTTP publication/preview boundaries and four shared-token contrast calculations. Seven inherited duplicate HTTP executions were removed; historical totals are unchanged.",
+    "13 real native console workflow and 18 native enquiry tests cover scoped real data, uncertainty, same-key recovery and receiver/privacy boundaries.",
+    "11 documentation viewer tests remain distinct from actual browser review. Rendered observations and incomplete rows are recorded separately."
+  ],
+  "limitations": [
+    "This is an affected checkpoint, not complete WCAG or release acceptance.",
+    "Actual 200-percent browser zoom, assistive technology, browser motion preferences, account enrollment and remaining state/role interactions stay open.",
+    "No external enquiry provider, identity provider, model or deployment is activated."
+  ]
+}

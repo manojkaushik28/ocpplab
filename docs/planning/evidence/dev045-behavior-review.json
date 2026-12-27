@@ -1,0 +1,469 @@
+{
+  "task": "DEV-045",
+  "status": "Selected-role implementation contract prepared; product integration and lifecycle qualification Not run",
+  "reviewedAt": "2026-12-26T00:52:33.536660+00:00",
+  "baselineId": "ocpp201-ed4-errata-2026-11-app15",
+  "scope": "Owned local virtual station/internal counterpart; five selected actions only",
+  "ownerSelections": {
+    "baselineSelected": true,
+    "actionsSelected": [
+      "BootNotification",
+      "Heartbeat",
+      "Authorize",
+      "StatusNotification",
+      "TransactionEvent"
+    ],
+    "baselineReceipt": {
+      "path": "docs/standards/ocpp201-local-selection.json",
+      "bytes": 1511,
+      "sha256": "e43d44cd564500c2725073318a499183ccd3dfea04d9a31358a3fb923b4f4d6d"
+    },
+    "actionReceipt": {
+      "path": "docs/standards/ocpp201-internal-action-selection.json",
+      "bytes": 913,
+      "sha256": "53bcf00416dddc47675c1351929503cec36731645471c66a3bd975eee0d85311"
+    },
+    "candidateManifest": {
+      "path": "docs/standards/ocpp201-baseline-candidate.json",
+      "bytes": 109317,
+      "sha256": "d990a144dfc340b3cea0426b9a71d416afd2aa39d0e1abe585286fbf0afd9c94"
+    },
+    "optionalProfilesApproved": false,
+    "runtimeEnabled": false,
+    "publicRedistributionApproved": false
+  },
+  "offlineInventory": {
+    "archives": 3,
+    "topLevelArtifacts": 16,
+    "nestedArtifacts": 142,
+    "schemas": 128,
+    "actionPairs": 64,
+    "result": "Matched existing verifier and source inventory",
+    "networkActions": 0
+  },
+  "sourcePdfs": [
+    {
+      "path": ".local/standards/ocpp201-candidate/extracted/edition4/OCPP-2.0.1_edition4_part2_specification.pdf",
+      "bytes": 14588209,
+      "sha256": "2bd854c01abdf20290d016e05779f952655177f09fedff2149126921dd5557e2"
+    },
+    {
+      "path": ".local/standards/ocpp201-candidate/extracted/edition4/OCPP-2.0.1_edition4_part4_ocpp-j-specification.pdf",
+      "bytes": 1131010,
+      "sha256": "63eff96483d453b79b299e0a40b054d106f28dfc9a6c175f1d97d82fbeba47b3"
+    },
+    {
+      "path": ".local/standards/ocpp201-candidate/extracted/edition4/OCPP-2.0.1_edition4_errata_2026-11.pdf",
+      "bytes": 1776518,
+      "sha256": "670c1ce9615f478c300169fae0576424b807c5feaa11307c33809ec7cec8d45a"
+    },
+    {
+      "path": ".local/standards/ocpp201-candidate/extracted/edition4/OCPP-2.0.1_edition4_part2_appendices_v15.pdf",
+      "bytes": 2381445,
+      "sha256": "3a8a97133ed904047b128a9bbb906e110f899d42b9f99423c2df27e0327338b3"
+    }
+  ],
+  "selectedSchemaMetadata": [
+    {
+      "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/AuthorizeRequest.json",
+      "bytes": 4982,
+      "sha256": "efb21c974640b3dd4f2ffcf2db64c49eba5312d25dd1e44c921f766d63f5fb89",
+      "schemaId": "urn:OCPP:Cp:2:2020:3:AuthorizeRequest",
+      "draft": "http://json-schema.org/draft-06/schema#"
+    },
+    {
+      "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/AuthorizeResponse.json",
+      "bytes": 8312,
+      "sha256": "71d49a93d797502c5a6d8c65b9fccd4a64722be8b575159fb38a2886ee4dc104",
+      "schemaId": "urn:OCPP:Cp:2:2020:3:AuthorizeResponse",
+      "draft": "http://json-schema.org/draft-06/schema#"
+    },
+    {
+      "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/BootNotificationRequest.json",
+      "bytes": 3686,
+      "sha256": "ebdfc73f9621ebe96380ce370d523e9ef7100072f017ef6a40f73bf034556b89",
+      "schemaId": "urn:OCPP:Cp:2:2020:3:BootNotificationRequest",
+      "draft": "http://json-schema.org/draft-06/schema#"
+    },
+    {
+      "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/BootNotificationResponse.json",
+      "bytes": 2604,
+      "sha256": "b7e29ca71b3afcc1b88e9b928eb40b3faa7d40399e05df6128faa83e42f39aad",
+      "schemaId": "urn:OCPP:Cp:2:2020:3:BootNotificationResponse",
+      "draft": "http://json-schema.org/draft-06/schema#"
+    },
+    {
+      "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/HeartbeatRequest.json",
+      "bytes": 750,
+      "sha256": "c36a20fb3e26e6eea624838336fc6325ceff1ab83d1ea17d69d32724bea48ea6",
+      "schemaId": "urn:OCPP:Cp:2:2020:3:HeartbeatRequest",
+      "draft": "http://json-schema.org/draft-06/schema#"
+    },
+    {
+      "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/HeartbeatResponse.json",
+      "bytes": 937,
+      "sha256": "77957bfad5a7adec2bbc8071b9813cb918888c3ad12b7d1e9741ba9bf49d764d",
+      "schemaId": "urn:OCPP:Cp:2:2020:3:HeartbeatResponse",
+      "draft": "http://json-schema.org/draft-06/schema#"
+    },
+    {
+      "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/StatusNotificationRequest.json",
+      "bytes": 1809,
+      "sha256": "a68770c6ed899ec589ed0ca2fa349ea9ffd95fd4f67dccbb666095ecea277033",
+      "schemaId": "urn:OCPP:Cp:2:2020:3:StatusNotificationRequest",
+      "draft": "http://json-schema.org/draft-06/schema#"
+    },
+    {
+      "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/StatusNotificationResponse.json",
+      "bytes": 760,
+      "sha256": "0ab85d9ab9ea4665fb6ce38b23cd4b52aba78f011bf341075476a793b66f0d75",
+      "schemaId": "urn:OCPP:Cp:2:2020:3:StatusNotificationResponse",
+      "draft": "http://json-schema.org/draft-06/schema#"
+    },
+    {
+      "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/TransactionEventRequest.json",
+      "bytes": 17137,
+      "sha256": "a427597761d49f5b43520abd6140e158edd8caee72e174d68214ce745b63c415",
+      "schemaId": "urn:OCPP:Cp:2:2020:3:TransactionEventRequest",
+      "draft": "http://json-schema.org/draft-06/schema#"
+    },
+    {
+      "path": ".local/standards/ocpp201-candidate/schemas/OCPP-2.0.1_part3_JSON_schemas/TransactionEventResponse.json",
+      "bytes": 8672,
+      "sha256": "94f71c40e4959dc8b3f78f1544deff149c405749ebc83572c5ac2722230014b8",
+      "schemaId": "urn:OCPP:Cp:2:2020:3:TransactionEventResponse",
+      "draft": "http://json-schema.org/draft-06/schema#"
+    }
+  ],
+  "preparationReferences": [
+    {
+      "path": "docs/66_ocpp201_independent_baseline_contract.md",
+      "bytes": 7987,
+      "sha256": "f4d4c85e01b9e9159a26ce96b9709ea348cfb67aa36cba3705cb33ea33e03eb2"
+    },
+    {
+      "path": "docs/74_ocpp201_behavior_review_preparation.md",
+      "bytes": 15937,
+      "sha256": "282a85140a87cfd714d7283c3d8fcbc91a90fa42e2b1a0e27b2b79a2a9735523"
+    },
+    {
+      "path": "docs/75_ocpp201_native_validation_contract.md",
+      "bytes": 15615,
+      "sha256": "db335cbba0fd16af89ddec6980011e05ddb985993e067dae95d47d1f5c07697a"
+    }
+  ],
+  "reviewExtent": {
+    "fullStandardOrCertificationReview": false,
+    "roleMappingPrepared": true,
+    "reusedInitialReview": "docs/planning/evidence/dev044-parallel-behavior-preparation.json",
+    "additionalPart2PhysicalPagesTextReviewed": [
+      61,
+      101,
+      102,
+      146,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      162,
+      163,
+      174,
+      175,
+      176,
+      177,
+      237,
+      238,
+      239,
+      243,
+      244,
+      245,
+      413,
+      414,
+      426,
+      449,
+      450,
+      456,
+      457,
+      475,
+      476,
+      477,
+      479
+    ],
+    "additionalPart2PhysicalPagesVisuallyReviewed": [
+      61,
+      102,
+      175,
+      426,
+      476,
+      479
+    ],
+    "errataPhysicalPagesVisuallyRechecked": [
+      27
+    ],
+    "markupDisposition": "Errata4.1 replacement strikes out payload; ignore whole unknown message. Plain extraction loses this markup.",
+    "privateRenderDirectory": ".local/dev045-behavior-review/rendered/"
+  },
+  "proposedProfile": {
+    "revision": "local-ocpp201-internal@1",
+    "status": "Proposed bounded implementation choices; not runtime support",
+    "txStartPoint": [
+      "PowerPathClosed"
+    ],
+    "txStopPoint": [
+      "Authorized",
+      "EVConnected"
+    ],
+    "typedToken": "Local",
+    "beforeAcceptedTransactions": false,
+    "offlineAuthorization": false,
+    "identityLimit": 64,
+    "eventLimit": 256,
+    "messageTimeoutWallMs": 3000,
+    "transactionTotalTransmissionAttempts": 3,
+    "retryBaseWallMs": 1000,
+    "heartbeatLogicalSeconds": 60,
+    "periodicMeterLogicalSeconds": 5,
+    "globalUpperLimitsUnchanged": {
+      "expandedTextBytes": 65536,
+      "outstandingRequests": 8,
+      "stepWallMs": 30000
+    },
+    "sameDirectionPendingCallsPerConnection": 1
+  },
+  "substantiveDispositions": [
+    "ConcurrentTx belongs only to TransactionEvent Started response; genuine multi-station positive fixture is not provided",
+    "Case-insensitive token value plus exact type; cache expiry is not token validity or automatic active-session expiry",
+    "PowerPathClosed is logical authorized AND EVConnected, not physical relay observation",
+    "TxEndedInterval0 transmits original beginning and ending samples",
+    "E11.FR07 allows queued offline flag transition; event core/sequence/time remain fixed",
+    "Initial sender uses fresh RPC attempt IDs; permitted injected reuse retains uncertain attempt attribution",
+    "Schema-valid semantic TransactionEvent sanity failures receive normal reply plus blocking diagnostic",
+    "Accepted zero boot interval is outside initial positive profile; no invented standard fallback",
+    "Original1.6 catalog/validator/lifecycle evidence is not2.0.1 proof"
+  ],
+  "acceptance": {
+    "testsRun": 0,
+    "nativeAdapter": "Not run",
+    "productValidatorIntegration": "Not run",
+    "fullDraft06Support": "Not established",
+    "fullOcpp201Support": "Not established",
+    "cases": [
+      {
+        "id": "L201-01",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-02",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-03",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-04",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-05",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-06",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-07",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-08",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-09",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-10",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-11",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-12",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-13",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-14",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-15",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-16",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-17",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-18",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-19",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-20",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-21",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-22",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-23",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-24",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-25",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-26",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-27",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-28",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-29",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-30",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-31",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-32",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-33",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-34",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-35",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-36",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-37",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-38",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-39",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-40",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-41",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-42",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-43",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-44",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-45",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-46",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-47",
+        "status": "Not run"
+      },
+      {
+        "id": "L201-48",
+        "status": "Not run"
+      }
+    ]
+  },
+  "limitations": [
+    "No adapter, shared source/dependency/runtime/catalog/generated-file changes",
+    "No external/physical/hosted target or normal-data/provider access",
+    "Advanced start/stop/cache/list/group/concurrency/certification/device/meter/cost profiles explicitly unsupported",
+    "Native standalone validator finite feasibility remains separate from product integration",
+    "No normative bodies/schemas/official test scripts redistributed"
+  ],
+  "document": {
+    "path": "docs/76_ocpp201_internal_lifecycle_contract.md",
+    "bytes": 42141,
+    "sha256": "263b6e2bf5d8095667ba20c6048f96744deb12fea548352bcfef97882e91fd17"
+  },
+  "updatedAt": "2026-12-26T02:29:39.604357+00:00",
+  "prerequisiteFollowup": {
+    "transportEvidence": "docs/planning/evidence/dev045-transport-feasibility.json",
+    "genericTransportCasesPassed": 10,
+    "scope": "Generic native transport only; L201-08 and all lifecycle cases remain Not run.",
+    "localErrorPolicy": "Fail-fast first pinned-schema assertion; keyword mapping is an explicit local policy, not a mandated multi-error precedence.",
+    "concurrentTxDisposition": "Normal single-EVSE controller prevents a second start. A negative injection can derive ConcurrentTx for txB only after actual accepted txA using the same token; no positive multi-station capability is claimed.",
+    "attemptBudgetDisposition": "Conservative local bound of3 durably Prepared dispatch intents, including prewrite loss; knownofflinequeue consumesnone; actualWritten/ack evidence remains separate. No expandedretryconformanceclaim."
+  }
+}

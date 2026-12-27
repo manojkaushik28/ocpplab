@@ -1,0 +1,17 @@
+import {createRequire} from 'node:module';
+import {existsSync,lstatSync,realpathSync,writeFileSync} from 'node:fs';
+import path from 'node:path';
+const root=process.cwd(),args=process.argv.slice(2);
+if((args.length!==1&&args.length!==2)||!path.isAbsolute(args[0])||(args.length===2&&args[1]!=='native-fixture'))throw Error('OWNED_TEST_OUTPUT_REQUIRED');
+const fixture=args.length===2?'native.ts':'runtime.ts';
+const directory=args[0],st=lstatSync(directory);
+if(realpathSync(directory)!==directory||!st.isDirectory()||st.isSymbolicLink()||st.uid!==process.getuid()||(st.mode&0o077)!==0)throw Error('OWNED_PRIVATE_TEST_DIRECTORY_REQUIRED');
+const output=directory+'/offline-trace-test.cjs',metadata=directory+'/metafile.json';
+if(existsSync(output)||existsSync(metadata))throw Error('NEW_TEST_OUTPUT_REQUIRED');
+const require=createRequire(root+'/package.json');
+const result=await require('esbuild').build({entryPoints:[root+'/tests/fixtures/offline_trace/'+fixture],bundle:true,platform:'node',format:'cjs',outfile:output,metafile:true,logLevel:'silent'});
+const expected=['packages/contracts/imported_trace.ts','tests/fixtures/offline_trace/'+fixture];
+const inputs=Object.keys(result.metafile.inputs).sort();
+if(JSON.stringify(inputs)!==JSON.stringify(expected.sort()))throw Error('EXACT_OFFLINE_SOURCE_GRAPH_REQUIRED');
+for(const row of Object.values(result.metafile.inputs))for(const edge of row.imports??[])if(edge.external&&edge.path!=='node:assert/strict')throw Error('UNEXPECTED_EXTERNAL_IMPORT');
+writeFileSync(metadata,JSON.stringify(result.metafile,null,2)+'\n');

@@ -1,0 +1,25 @@
+{
+  "format": "local-device201-runtime-authority-port@1",
+  "description": "Actual core command authority forwarding with exact minimal original ticket and independently retained operation/owner.",
+  "classification": "Actual canonical transaction/readers with controlled SQL/auth/owned observations",
+  "tests": 10,
+  "passed": 10,
+  "failed": 0,
+  "skipped": 0,
+  "rootWrapperSeconds": 0.366,
+  "strictFixtureTypeScript": "Passed",
+  "sourcePins": {
+    "apps/api/device201/runtime-authority-port.ts": "331c9ff626bf0e5b87c22ed32098d6d54d9657cf18d7272d9d9f9f388e774994",
+    "tests/fixtures/device201_runtime_authority_port/tests.ts": "119dceb9a9ab80d7ca300cb4a87896a249b7c27a6b2b353c89b1d4dd900a63d2"
+  },
+  "developmentHistory": {
+    "initialFixture": "1/10; controlled catalog path lacked mandatory namespace.",
+    "subsequent": "3/10 exposed full RuntimeTicket incorrectly passed to minimal authority ticket guard. Implementation now forwards exact context/fence/source only; original guard unchanged."
+  },
+  "notRun": [
+    "Actual PostgreSQL and real IAM/actor composition",
+    "Native Perry for this adapter",
+    "Main worker/API activation"
+  ],
+  "normalActivated": false
+}

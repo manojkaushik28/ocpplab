@@ -1,0 +1,7 @@
+# Private original transaction history controlled fixture
+
+Run `python3 tests/device201_transaction_history_test.py` after existing selected private artifact preparation. The wrapper checks closed import metadata/auth/actor boundaries BEFORE executing the Node tests. There is no ignored-source fallback; tools and project roots are explicit for copied-source qualification.
+
+Actual classes: HistoricalStateOriginals, HistoricalProducerOriginals, selected schema validator, private collectors and SemanticDeviceResult. SQL/source/authority are controlled fixtures, not retained PostgreSQL/actor/IAM/native proof. The imported28 normalized evidence cases preserve assessment/default query/tail coupling, with the sole old transaction-omission assertion updated to exact inspected empty transaction coverage. New cases exercise original binding creation epochs, active/Ended/queued/replayed events, coordinator lineage, per-ordinal conflicts, whole metadata+payload inventory bijection, source identity, immutability and private-unavailable semantics. Existing service56/public parser coupling remains separately scoped.
+
+No current permission is inferred from historical facts or the opaque brand. No private source request, authority, wire ID, seed or raw control command is projected. Original energy observations remain unchanged and have no computed delta/cost meaning. Successful authored transaction-case-to-loader and actual retained replay coupling require a future independently reviewed actual-PG graph. Public per-action frame projection remains a separate gate.

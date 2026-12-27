@@ -1,0 +1,24 @@
+{
+  "task": "DEV-052",
+  "refreshedAt": "2026-12-26T00:07:02.870465+00:00",
+  "runtime": "ready",
+  "health": {
+    "ready": true,
+    "mode": "local"
+  },
+  "previewOrigin": "http://127.0.0.1:8787",
+  "catalogRevision": "local-v1.25",
+  "operations": 56,
+  "apiReferenceHttpStatus": 200,
+  "authorizationScreenShellHttpStatus": 200,
+  "nativeApiSha256": "1a3a21cfbd08a4b3e5dd62759d65da33ff1af93ad7ed056d6955df6414226208",
+  "siteManifestSha256": "7ae4f8888c7ca22b728ddddc003216647406e4fd799f839501315a1b5f7ef7f8",
+  "databaseMigration": "043_synthetic_authorization_catalog.sql",
+  "protectedConfigurationUnchanged": true,
+  "applicationCountsRetained": true,
+  "originalModelSuiteTargetRowsRetained": true,
+  "admittedRunSnapshotsRetained": true,
+  "limitations": [
+    "Normal readiness/current reference/nested authorization HTML shell and post-start record preservation verified. Actual writes, fault injection, run dispatch and browser review occurred only in owned disposable workspaces; no owner station was operated."
+  ]
+}

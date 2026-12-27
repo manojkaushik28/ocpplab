@@ -1,0 +1,133 @@
+{
+  "task": "DEV-041",
+  "recordedAt": "2026-12-26T09:52:21.866467+00:00",
+  "status": "Partial; local artifacts and finite native quickstarts qualified",
+  "description": "Finite actual local artifact build/install, executable public SDK snippets and original OCPP1.6 authorization quickstart. No registry publication, wholeSDK/SCN closure, additionalOS/runtime, fullprotocol or productionADKworker claim.",
+  "sourceReportSha256": "81577b384d92935677ba7be72da27485681cad752172452c95bfaf26352de5cc",
+  "sourceSha256": {
+    "packages/clients/python/README.md": "56a7515ba503bf509bd7c11eb7ac64e3407847e7cc3390167a1749d25d209d4b",
+    "packages/clients/typescript/README.md": "2f146a07b9fb78f5839f4b0b449c14676d0a281955168f04140ddb2f744aa81d",
+    "packages/clients/examples/authorization-quickstart.ts": "4ca9c15da03ea1963323986ddf010a5296c5babceaa622e6cd7d91080203e2c5",
+    "tests/sdk_package_install_test.py": "eb6b9e76fea37a775fce96f34b984f671b07e6e7f3a4145a287db7bf2c98650b"
+  },
+  "artifactQualification": {
+    "methodsPassed": 5,
+    "elapsedSeconds": 6.519,
+    "report": ".local/sdk-artifact-n73hb_gx/report.json",
+    "reportSha256": "60b9d51b5dce1f3e106a80c80d9840139da1ae4ef97d9819f2d9dbcf4a474fa8",
+    "npm": "10.8.2",
+    "node": "22.23.2",
+    "python": "3.11.6",
+    "platform": "macOS ARM64",
+    "publicationGuardArchiveCount": 3,
+    "artifacts": [
+      {
+        "name": "ev-lab-client-0.1.0.tgz",
+        "bytes": 196758,
+        "sha256": "dd5e0e6369e025a757514d0b77d8ece07bf01b0772daa4e8c876b6ffe9e3a5ea",
+        "members": [
+          "package/dist/index.js",
+          "package/dist/operations.js",
+          "package/package.json",
+          "package/README.md",
+          "package/dist/index.d.ts",
+          "package/dist/operations.d.ts"
+        ]
+      },
+      {
+        "name": "ev_charging_lab_client-0.1.0-py3-none-any.whl",
+        "bytes": 32981,
+        "sha256": "d61d7b274add4a2225fe3529c7805b0bea161ed91969320df09917669090a808",
+        "members": [
+          "evcharginglab/__init__.py",
+          "evcharginglab/operations.py",
+          "ev_charging_lab_client-0.1.0.dist-info/METADATA",
+          "ev_charging_lab_client-0.1.0.dist-info/WHEEL",
+          "ev_charging_lab_client-0.1.0.dist-info/top_level.txt",
+          "ev_charging_lab_client-0.1.0.dist-info/RECORD"
+        ]
+      },
+      {
+        "name": "ev_charging_lab_client-0.1.0.tar.gz",
+        "bytes": 32603,
+        "sha256": "6ba790354308174cf03155cb5755126f7e04d7e41f108497ef4eb971c48eba3c",
+        "members": [
+          "ev_charging_lab_client-0.1.0",
+          "ev_charging_lab_client-0.1.0/PKG-INFO",
+          "ev_charging_lab_client-0.1.0/README.md",
+          "ev_charging_lab_client-0.1.0/ev_charging_lab_client.egg-info",
+          "ev_charging_lab_client-0.1.0/ev_charging_lab_client.egg-info/PKG-INFO",
+          "ev_charging_lab_client-0.1.0/ev_charging_lab_client.egg-info/SOURCES.txt",
+          "ev_charging_lab_client-0.1.0/ev_charging_lab_client.egg-info/dependency_links.txt",
+          "ev_charging_lab_client-0.1.0/ev_charging_lab_client.egg-info/top_level.txt",
+          "ev_charging_lab_client-0.1.0/evcharginglab",
+          "ev_charging_lab_client-0.1.0/evcharginglab/__init__.py",
+          "ev_charging_lab_client-0.1.0/evcharginglab/operations.py",
+          "ev_charging_lab_client-0.1.0/pyproject.toml",
+          "ev_charging_lab_client-0.1.0/setup.cfg"
+        ]
+      }
+    ],
+    "sourceA": "Missing dist entrypoint before explicit build reproduced",
+    "sourceB": "Same source installation imported after explicit npm run build",
+    "originalAuthorizationExample": "Unchanged corrected package import compiled against installed declarations",
+    "schemaMeaning": "Complete95 generated operation/schema records match both installed catalogs. Known/unknown TSoperation literals checked. General runtime response-schema validation is not implemented by these clients."
+  },
+  "installedIntegrityAfterNative": {
+    "pythonWheelImplementationBytesMatch": true,
+    "pythonNoSystemSitePackages": true,
+    "pythonNoEditableInstall": true,
+    "typescriptPackageNotSymlink": true,
+    "typescriptAllPackageBytesMatchTarball": true,
+    "sourceFallback": false
+  },
+  "nativeQualification": {
+    "status": "Passed finite installed-artifact native quickstarts",
+    "apiSha256": "8b6c4d96c7b123956f21c45a04232a587c6787a25a44454bc3d2213fcffedbc0",
+    "catalogRevision": "local-v1.28",
+    "operations": 95,
+    "publicExamples": "Both actual package imports executed; only API origin adapted",
+    "typescriptOriginalExample": {
+      "id": "daf915c8-ed9c-4f77-ba24-0511ad5e74bb",
+      "state": "Passed",
+      "gate": "Passed",
+      "cleanup": "Complete",
+      "evidenceState": "Available",
+      "checks": 5
+    },
+    "pythonSdkOnlyWorkflow": {
+      "id": "9a528649-945b-4c16-a381-aef2d432abc5",
+      "state": "Passed",
+      "gate": "Passed",
+      "cleanup": "Complete",
+      "evidenceState": "Available"
+    },
+    "nativeMissingStructured404": "Both installed clients retained status/code/requestId",
+    "sourceFallback": false
+  },
+  "cleanup": {
+    "apiStopped": true,
+    "postgresStopped": true,
+    "ownedPgdataRemoved": true,
+    "identityContainersVolumesNetworksRemoved": true,
+    "ownedUsersDeleted": 1,
+    "normalArtifactsUnchanged": true,
+    "protectedConfigurationsUnchanged": true,
+    "apiCandidateUnchanged": true
+  },
+  "remaining": [
+    "D12 registry publication and license/namespace decisions remain separate owner gates; no publish attempted.",
+    "Additional OS/runtime installation matrix remains Not run.",
+    "Full SDK operation/response-shape/race/transport qualification and complete protocol acceptance remain separate.",
+    "Native export entitlement/revocation/session-loss and machine grant parity were not repeated comprehensively here; existing dedicated qualification remains separate."
+  ],
+  "distinctions": [
+    "Five actual artifact test methods, earlier30declared controlled groups and the later native SDK executions are separate counts and evidence phases; not one aggregate test total.",
+    "Fresh own users were pre-provisioned through the isolated identity administration API and authenticated using actual hosted PKCE/MFA forms. This does not qualify public self-signup.",
+    "Public example package imports were unchanged; only the API origin literal changed from8787 to the dedicated native port for isolation. No claim that8787 is invalid.",
+    "The original TypeScript authorization example no longer needs a source import adapter. Python executed the same original authored workflow through the installed wheel, not that TypeScript function.",
+    "Only an original1.6 internal simulated workflow was executed here. The95operation catalogs include other operations but this finite native phase did not requalify every endpoint or a2.0.1journal.",
+    "Native helper checked before/after normal artifact and7config hashes in memory and emitted exact unchanged booleans. A separately labelled post-cleanup hash snapshot is retained; no fabricated saved pre-start snapshot.",
+    "No own fixture token/password/OTP was persisted in reports or SDKartifacts, and no owner credentials/keychain/provider configuration was used."
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "format": "local-device201-terminal-proposal@1",
+  "state": "IgnoredReviewOnly",
+  "lifecycle": {
+    "checks": 12,
+    "pass": 12,
+    "actual": [
+      "AsyncDeviceRuntime",
+      "Owned loopback WebSockets",
+      "Selected original schemas"
+    ],
+    "controlled": [
+      "Volatile source/authority persistence",
+      "Injected delayed/hung async work"
+    ],
+    "wrapperSeconds": 7.449,
+    "proofLimit": "Actual close/frontier behavior only; no retained/current IAM qualification"
+  },
+  "bridge": {
+    "checks": 26,
+    "pass": 26,
+    "actual": [
+      "run_termination.beginCleanup",
+      "PgDeviceRepository.cleanupScoped",
+      "PgTransaction",
+      "SqlCleanupPort",
+      "PgCleanupTransactions",
+      "Shared lifecycle/source locking wrappers"
+    ],
+    "controlled": [
+      "SQL rows/client outcomes",
+      "Owned lifecycle observation"
+    ],
+    "wrapperSeconds": 1.606,
+    "protocolActions": 0,
+    "proofLimit": "Controlled actual-helper flow only; no PostgreSQL/native/retained actor proof"
+  },
+  "runtimeRegression": {
+    "checks": 34,
+    "pass": 34,
+    "seconds": 18.8843405,
+    "scope": "Existing owned-loopback with Volatile ports on exact proposed actor"
+  },
+  "strictFixtureTypescript": "Passed",
+  "patches": {
+    "lifecycle": {
+      "path": "owned-terminal12-portable.patch",
+      "sha256": "1bd3b7a603ced054a6b68408aa8b08b6d0d8c227d0d79a731fffce645d9da495"
+    },
+    "bridge": {
+      "path": "runtime-terminal26-portable.patch",
+      "sha256": "16552b3c4d87908639f50b2eca490cf1379ee7f82b5c0b3c67508a2a5313ca3c"
+    }
+  },
+  "snapshot": {
+    "path": "checkpoint38/manifest.json",
+    "sha256": "a242a86e7a3b149040f35dda308406bb2aabf904128825d07d1555c4f95acfe3"
+  },
+  "importInventory": {
+    "count": 115,
+    "sha256": "e1fdd4a2effb2d7a3de7069dea6bb3b1ff78f266742f37442ee3397d72d092ea"
+  },
+  "resultBoundary": {
+    "commonRunStateFinalization": "Not implemented/Root-owned",
+    "passedGate": "Never inferred or written",
+    "legacyFiveSerializer": "Not imported",
+    "publicRoutesCatalog": "Not changed"
+  },
+  "notRun": [
+    "Actual PostgreSQL bridge",
+    "Native terminal bridge",
+    "Real IAM on terminal integration",
+    "Full retained runtime workflow",
+    "Independent device terminal result writer"
+  ],
+  "productionEdits": false,
+  "normalConfigDataArtifactMutations": false,
+  "nativeCompilerStarted": false,
+  "postgresIdentityServicesStarted": false,
+  "history": {
+    "owned6": "Preserved, incomplete frontier; not Complete proof",
+    "owned10": "Preserved, before startup-close correction",
+    "bridgeFirst19of20": "Diagnostic log preserved; full source was not frozen; not qualification"
+  },
+  "rootPromotion": {
+    "canonical": true,
+    "owned12WrapperSeconds": 7.58,
+    "bridge26WrapperSeconds": 1.651,
+    "productionTypeScript": "Passed",
+    "actualPGReference": "docs/planning/evidence/dev046-retained-terminal-postgres.json"
+  }
+}

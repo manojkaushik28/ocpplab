@@ -1,0 +1,1927 @@
+# Complete task plan and closure checklist for EV Lab
+
+**Description:** This register gives every existing development task a clear title, original deliverable, current implemented subset, remaining work, prerequisites, responsible discipline and evidence required to finish. It includes all 106 tasks; no unfinished feature is removed because it is later, optional, credential-dependent or deferred.
+
+Status: Updated 2026-12-26 from repository source and recorded engineering tests. Bounded task closures reference executed engineering evidence; they do not promote whole release, SCN/AC or DX acceptance. Start with the [master execution plan](14_development_execution_plan.md).
+
+Generated from [the machine-readable task register](planning/tasks.json) by `python3 scripts/plan.py`. Edit that register and regenerate this document and the backlog status cells together. The [backlog](15_development_backlog.md) retains original deliverables, requirement mappings, dependencies and relative sizes.
+
+## Current task accounting
+
+| State | Tasks | Meaning |
+| --- | --- | --- |
+| Done | 10 | The bounded original task has recorded completion evidence; this does not accept a whole release. |
+| Partial | 55 | Some working code or qualification exists; the full original task and its closure checks remain unfinished. |
+| Not started | 39 | No delivered implementation of this task; specifications and related source references are preparation only. |
+| Deferred | 2 | Hosting work explicitly postponed by the user; it remains part of the full completion target. |
+| Total | 106 | 35 R0 + 42 R1 + 29 R2 tasks, preserving all original IDs. |
+
+Partial is intentionally conservative. A working local SDK or signup path does not finish distribution, provider paths and all acceptance conditions of its parent task. These counts are not a percentage of effort and do not mean only one working product feature exists. Source links identify inspected code or specifications, not proof that every check passed.
+
+## Execution wave index
+
+| Wave | Outcome | Tasks | Completion boundary |
+| --- | --- | --- | --- |
+| [W1](#w1) | Close the local charging foundation | 35 | Every listed task must satisfy its individual closure check; dependencies and owner-controlled gates still apply. |
+| [W2](#w2) | Complete real accounts, privacy and sharing | 6 | Every listed task must satisfy its individual closure check; dependencies and owner-controlled gates still apply. |
+| [W3](#w3) | Complete developer tooling and automation | 10 | Every listed task must satisfy its individual closure check; dependencies and owner-controlled gates still apply. |
+| [W4](#w4) | Complete test authoring and fleet operations | 10 | Every listed task must satisfy its individual closure check; dependencies and owner-controlled gates still apply. |
+| [W5](#w5) | Deliver read-only Google ADK fleet chat | 3 | Every listed task must satisfy its individual closure check; dependencies and owner-controlled gates still apply. |
+| [W6](#w6) | Qualify OCPP 2.0.1 and selected 1.6 profiles | 4 | Every listed task must satisfy its individual closure check; dependencies and owner-controlled gates still apply. |
+| [W7](#w7) | Deliver external lab, proxy, private runner and bounded load | 8 | Every listed task must satisfy its individual closure check; dependencies and owner-controlled gates still apply. |
+| [W8](#w8) | Deliver OCPI 2.2.1 and deterministic roaming data | 10 | Every listed task must satisfy its individual closure check; dependencies and owner-controlled gates still apply. |
+| [W9](#w9) | Deliver later protocols, replay, comparison and energy | 11 | Every listed task must satisfy its individual closure check; dependencies and owner-controlled gates still apply. |
+| [W10](#w10) | Deliver individually confirmed agent actions | 2 | Every listed task must satisfy its individual closure check; dependencies and owner-controlled gates still apply. |
+| [W11](#w11) | Complete commerce and the customer portal | 4 | Every listed task must satisfy its individual closure check; dependencies and owner-controlled gates still apply. |
+| [W12](#w12) | Complete deferred hosted and enterprise qualification | 3 | Every listed task must satisfy its individual closure check; dependencies and owner-controlled gates still apply. |
+
+Implementation work may overlap only where prerequisites are satisfied. This is engineering sequencing, not authorization to provision infrastructure or run external/physical effects. W12 hosting remains deferred. The final cross-product release audit in the master plan is mandatory after applicable waves; it is not a substitute for completing these tasks.
+
+## Decisions and owner configuration
+
+The user selected the Google ADK JavaScript SDK; D01 now tracks runtime qualification, not a pending Python exception. Later questions are asked one at a time when they become blocking. Already selected product name, green highlights, Perry/PostgreSQL, Keycloak, public signup, social providers, MFA audience, local-first priority and the approved local OCPP baseline/limits must not be asked again.
+
+| Gate | Clear question or configuration | When needed | Recommendation | Current state |
+| --- | --- | --- | --- | --- |
+| D01 — Google ADK JavaScript runtime compatibility | Use the qualified bundled official ADK JavaScript SDK under native Perry; qualify each added model/worker/API path separately. | Before connecting ADK to the product in W5 | Retain native Perry API, charging runner and optional ADK worker. No Python or Node product service is needed for the qualified orchestration path. | Resolved for native Perry ADK JavaScript orchestration and worker/API loopback-provider qualification, 2026-12-24. No Python or Node product-service exception. Live configured models and complete AI acceptance remain unfinished. |
+| D02 — Normative artifacts, provenance and distribution | Resolve exact edition/errata and usage rights for new OCPP/OCPI versions and any licensed cases/media. | Before the affected version/catalog handler and before public redistribution | Use official immutable artifacts, original fixtures and internal artifact storage; review distribution separately. | Local OCPP 1.6 already approved. Owner selected exact OCPP 2.0.1 Edition 4 / November 2026 errata / appendices v1.5 on 2026-12-26, recorded in docs/standards/ocpp201-local-selection.json. No runtime support or redistribution implied. Later OCPI/version/artifact rights choices remain open; do not re-ask these approved local pins. |
+| D03 — Version-specific action and optional-module scope | Select concrete action/profile/module rows per version, including hub or energy features; broad version names are insufficient. | Before the affected W6/W9 adapter or profile execution | Qualify core lifecycle first, then individual device and optional profiles with positive/negative/recovery evidence. | Owner selected BootNotification/Heartbeat/Authorize/StatusNotification/TransactionEvent for the first local internal profile, then separately approved Reset/ChangeAvailability/GetVariables/SetVariables for owned local virtual/internal device work. Immutable receipts: docs/standards/ocpp201-internal-action-selection.json and docs/standards/ocpp201-device-action-selection.json. The existing five-action profile/grants are unchanged; new device runtime needs separate qualification. Physical/external enrollment and all other action/module selections remain open. |
+| D04 — External targets and assigned lab devices | Actual authorized staging URLs, device assignments, credential references and network/route ownership. | Before any non-fixture external or physical connection in W7 onward | Build and test locally first; enroll explicit staging/lab destinations before external execution. | No actual external target or assigned physical device supplied. This does not block local fixture development. |
+| D05 — Confirmed agent write subset | Select operations/targets and exact user confirmation/expiry/revocation behavior. | Before enabling an action-taking MCP/operator path in W10 | Keep fleet chat read-only; start with bounded virtual-lab operations and precise per-action confirmation. | No write subset approved; current MCP remains read-only. |
+| D06 — Commercial offerings and provider | Plans/units/rates/currency/tax rules, billing provider and sandbox credentials. | Before commercial pricing, checkout or billed entitlement activation in W11 | Build a versioned usage ledger and sandbox reconciliation before offering purchase flows. | Open; no invented prices, provider or successful purchases. |
+| D07 — Owned public/legal/privacy content | Owned domain/contact/legal text, data controller and deletion/retention exceptions. | Before publishing legal claims or final account/commercial data policy | Implement technical controls locally; use owner-reviewed policies and truthful unavailable states until configured. | Open for affected public/legal claims; does not block ordinary local engineering. |
+| D08 — Resume AWS India hosting | Exact India AWS region, account/compute/server, budget, domain/TLS and operational owner. | Only when the user resumes the deferred W12 hosting phase | Use the already-selected single-server Docker Compose approach with off-host backups and a measured restore drill. | Explicitly deferred; no provisioning, spending or deployment authorization inferred. |
+| D09 — Private-runner, load and enterprise deployment profile | Execution host/network, workload/stop budget and selected enterprise requirements. | Before the relevant W7/W12 measured workload or topology qualification | Use isolated local runners and bounded local load fixtures first; offer only measured deployment profiles. | Open for external capacity/topology; no enterprise SLA or unlimited workload assumed. |
+| D10 — Optional energy and booking extension definition | Choose the version/profile and a named separately packaged booking extension, schema, budget and expected effects. | Before affected W9 extension execution | Keep sandbox extensions explicitly named and isolated; separate accepted requests from observed charging effects. | Open; full planning includes these tasks rather than silently dropping them. |
+| D11 — Notification/enquiry destinations | Approved destination, sender/recipient routing and integration secrets. | Before external mail, webhook or enquiry acceptance | Use Mailpit/local callback fixtures during development, then verify actual configured delivery and retries. | External SMTP credentials deferred by user; webhook/enquiry destinations not provided. |
+| D12 — Offered client/agent compatibility matrix | Supported runtime/OS/architecture, MCP client and agent integration inventory with test evidence. | Before publishing installers or compatibility claims | Qualify the current macOS local packages first; add Linux/Windows and named clients individually before offering them. | Engineering can draft and test the matrix without requesting routine implementation approval. |
+| C01 — Google/GitHub OAuth credentials | Owner-configured local provider app credentials in protected configuration. | Final provider activation and end-to-end account/MFA tests | Use separate local OAuth apps and documented callback URLs; do not paste secrets into chat. | User will configure later; broker templates already exist. |
+| C02 — External SMTP credentials | Owner-configured host, port, sender and protected authentication credentials. | Final external signup/recovery/invitation/alert delivery tests | Continue real local mail tests with Mailpit; qualify external delivery after configuration. | User will configure later; protected SMTP template already exists. |
+| C03 — Selected LLM model/provider credentials | A selected provider adapter and provider-specific model ID, protected API key/gateway configuration and explicit remote-evidence setting. | Live model compatibility and fleet-answer acceptance | Use disabled defaults and offline runner tests; verify each configured provider rather than promising universal compatibility. | User will configure a model/provider later. Native JS orchestration is qualified; hosted/provider-specific live acceptance remains pending. |
+
+## W1
+
+**Close the local charging foundation**
+
+### DEV-001
+
+**Qualify the native Perry HTTP listener**
+
+**Description:** Reproduce the maintained listener failure; inspect native server/event-loop bindings using the existing HIR evidence; patch or qualify a supported Perry path and retain a failing reproduction until a real loopback response is observed.
+
+State: **Done**. Original release: R0. Package: PC-01. Responsible discipline: Platform. Relative size: Spike.
+
+- Current subset: Native listener and LLVM wrapper qualification work.
+- Remaining work: Retain the pinned toolchain reproduction in clean-install checks; no new listener implementation is needed.
+- Complete only when: A native loopback response and orderly shutdown are evidenced on the pinned compiler; retain the manifest and reproduction.
+- Prerequisites: None.
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [scripts/build_native.py](../scripts/build_native.py), [apps/api/compatibility.ts](../apps/api/compatibility.ts).
+
+- Implementation brief: [Qualify the native Perry HTTP listener](tasks/DEV-001.md).
+
+### DEV-002
+
+**Qualify WebSocket lifecycle and correlation**
+
+**Description:** Verify upgrade/subprotocol, bounded frames, unique CALL correlation, disconnect, timeout, cancellation and reconnect epochs on a local-only Perry transport.
+
+State: **Done**. Original release: R0. Package: PC-01. Responsible discipline: Protocol/runtime. Relative size: Spike.
+
+- Current subset: 35 native client cases, 11 native server checks and the original smoke fixture qualify loopback upgrade/subprotocol, immutable bounded frames, correlation, deadlines/cancellation, abrupt loss, forced close and reconnect epochs. API/identity regressions pass.
+- Remaining work: No remaining implementation identified in the bounded DEV-002 transport contract. Preserve these cases; other lifecycle, platform, external/TLS and release acceptance tasks remain separate.
+- Complete only when: All declared transport branches terminate within budget with no unmatched response accepted or leaked connection.
+- Prerequisites: [DEV-001](#dev-001).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/ocpp16.ts](../apps/api/ocpp16.ts), [tests/ocpp_native.mjs](../tests/ocpp_native.mjs), [tests/websocket_native.mjs](../tests/websocket_native.mjs), [docs/22_local_foundation_integrity.md](../docs/22_local_foundation_integrity.md), [scripts/qualify_transport.py](../scripts/qualify_transport.py), [scripts/runtime_compat.py](../scripts/runtime_compat.py), [tests/ocpp_server_native.mjs](../tests/ocpp_server_native.mjs), [docs/23_native_transport_qualification.md](../docs/23_native_transport_qualification.md), [docs/planning/evidence/dev002-transport.json](../docs/planning/evidence/dev002-transport.json).
+
+- Implementation brief: [Qualify WebSocket lifecycle and correlation](tasks/DEV-002.md).
+
+### DEV-003
+
+**Qualify persistence and runtime validation**
+
+**Description:** Extend the existing successful pg probes to committed writes, rollback, concurrent admission, restart and supported non-dynamic payload validation; inspect the actual dependency graph.
+
+State: **Done**. Original release: R0. Package: PC-01. Responsible discipline: Platform. Relative size: Spike.
+
+- Current subset: Real native commit/rollback/value binding, concurrent migration recovery, idle/deadline outage handling, two-process idempotent/run admission, pinned validation and bounded sustained resource checks are qualified; 30 API and seven identity regressions pass.
+- Remaining work: No remaining implementation identified in the bounded DEV-003 qualification task. Full reference-workload NFRs, hosted recovery, other task contracts and whole release acceptance remain separate.
+- Complete only when: Commit/rollback/restart and conflicting admission fixtures preserve scoped records and limits with bounded resources.
+- Prerequisites: None.
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/store.ts](../apps/api/store.ts), [tests/native_api_test.py](../tests/native_api_test.py), [scripts/qualify_persistence.py](../scripts/qualify_persistence.py), [scripts/local_db.py](../scripts/local_db.py), [apps/api/persistence-qualification.ts](../apps/api/persistence-qualification.ts), [docs/24_persistence_runtime_qualification.md](../docs/24_persistence_runtime_qualification.md), [docs/planning/evidence/dev003-persistence.json](../docs/planning/evidence/dev003-persistence.json).
+
+- Implementation brief: [Qualify persistence and runtime validation](tasks/DEV-003.md).
+
+### DEV-004
+
+**Pin the official OCPP 1.6J baseline**
+
+**Description:** Inspect the complete official package, errata, schemas and usage terms; record immutable digests and action coverage. Obtain the required standard/license review before handler work.
+
+State: **Done**. Original release: R0. Package: PC-02. Responsible discipline: Protocol/licensing. Relative size: Spike.
+
+- Current subset: The unchanged approved baseline and all 64 archive identities, 56 schemas and 28 action pairs have reviewed provenance. Local-only usage and excluded redistribution are explicit. Twenty-two native checks, eight fault/boundary tests, six HTTP boundary tests and guarded website build pass.
+- Remaining work: No remaining work identified for the approved local R0 engineering baseline task. Public redistribution/external rights review, later version pins and full per-action/profile behavior acceptance remain separate D02/feature gates.
+- Complete only when: Every implemented action resolves to an approved artifact digest and reviewed usage disposition; no normative files leak into public assets.
+- Prerequisites: None.
+- Owner decision/configuration: D02.
+- Inspected source or existing evidence: [docs/25_ocpp16_baseline_review.md](../docs/25_ocpp16_baseline_review.md), [docs/standards/ocpp16-baseline-candidate.json](../docs/standards/ocpp16-baseline-candidate.json), [docs/standards/ocpp16-local-review.json](../docs/standards/ocpp16-local-review.json), [scripts/fetch_standards.py](../scripts/fetch_standards.py), [scripts/standards_guard.py](../scripts/standards_guard.py), [scripts/qualify_standards.py](../scripts/qualify_standards.py), [apps/api/standards-qualification.ts](../apps/api/standards-qualification.ts), [tests/test_standards.py](../tests/test_standards.py), [docs/planning/evidence/dev004-standards.json](../docs/planning/evidence/dev004-standards.json).
+
+- Implementation brief: [Pin the official OCPP 1.6J baseline](tasks/DEV-004.md).
+
+### DEV-005
+
+**Make local tooling reproducible**
+
+**Description:** Document pinned tools, environment placeholders, isolated PostgreSQL lifecycle and build inputs; keep preview and full-stack startup modes explicit. Add actual full-stack commands only as their services become runnable.
+
+State: **Done**. Original release: R0. Package: PC-01. Responsible discipline: Platform. Relative size: M.
+
+- Current subset: A 200-file clean source snapshot installed locked dependencies, built native API/CLI/browser artifacts, and passed 39 tooling steps. Prerequisite reporting, artifact integrity/recovery, owned service isolation, real-account and fixture startup, both application signals, failed-child shutdown, port-conflict refusal and retained-data restarts are qualified. Thirty source tests, 30 native API/CLI tests and seven real Keycloak tests pass. Committed application data, cluster identity and a Keycloak user survive explicit service stops/restarts.
+- Remaining work: No remaining work identified in the supported-host local tooling task. Fresh OS provisioning, Linux/Windows distribution, full in-flight-run NFR/SCN acceptance, external provider activation and hosted deployment remain separate tasks/gates.
+- Complete only when: A clean supported machine follows the guide without relying on old .local or dist artifacts.
+- Prerequisites: [DEV-001](#dev-001), [DEV-003](#dev-003).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/tasks/DEV-005_local_tooling.md](../docs/tasks/DEV-005_local_tooling.md), [docs/26_local_tooling_and_recovery.md](../docs/26_local_tooling_and_recovery.md), [docs/planning/evidence/dev005-local-tooling.json](../docs/planning/evidence/dev005-local-tooling.json), [scripts/doctor.py](../scripts/doctor.py), [scripts/build_artifacts.py](../scripts/build_artifacts.py), [scripts/build.py](../scripts/build.py), [scripts/build_native.py](../scripts/build_native.py), [scripts/dev_local.py](../scripts/dev_local.py), [scripts/local_db.py](../scripts/local_db.py), [scripts/identity.py](../scripts/identity.py), [scripts/local_config.py](../scripts/local_config.py), [scripts/qualify_clean_build.py](../scripts/qualify_clean_build.py), [scripts/qualify_local_tooling.py](../scripts/qualify_local_tooling.py), [tests/test_local_tooling.py](../tests/test_local_tooling.py), [package-lock.json](../package-lock.json), [.env.example](../.env.example).
+
+- Implementation brief: [Make local tooling reproducible](tasks/DEV-005_local_tooling.md).
+
+### DEV-006
+
+**Implement scoped control and event contracts**
+
+**Description:** Define /v1 resource discovery/mutations, typed errors, filter-bound cursors, event ordering, idempotency and operation states; validate request bodies server-side.
+
+State: **Done**. Original release: R0. Package: PC-03. Responsible discipline: Platform. Relative size: M.
+
+- Current subset: All 35 released environment operations have typed status/body/query/response/error contracts. Durable per-run replay, gap/reset, finite SSE batches and operation monitoring pass native and real-identity qualification.
+- Remaining work: No DEV-006 local contract work remains; full release SCN/AC/DX acceptance and later feature contracts remain separate.
+- Complete only when: Reviewed catalog-to-handler/schema fixtures prove scope, idempotency, errors and replay semantics for every released operation.
+- Prerequisites: [DEV-001](#dev-001), [DEV-003](#dev-003).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/main.ts](../apps/api/main.ts), [packages/contracts/catalog.ts](../packages/contracts/catalog.ts), [apps/api/pagination.ts](../apps/api/pagination.ts), [apps/api/control_contracts.ts](../apps/api/control_contracts.ts), [apps/api/events.ts](../apps/api/events.ts), [packages/contracts/operation_schemas.ts](../packages/contracts/operation_schemas.ts), [scripts/qualify_control.py](../scripts/qualify_control.py), [tests/control_contracts_test.py](../tests/control_contracts_test.py), [docs/planning/evidence/dev006-control-contracts.json](../docs/planning/evidence/dev006-control-contracts.json), [docs/27_control_contracts_and_replay.md](../docs/27_control_contracts_and_replay.md).
+
+- Implementation brief: [Implement scoped control and event contracts](tasks/DEV-006.md).
+
+### DEV-007
+
+**Persist isolated workspace environments**
+
+**Description:** Create migrations, scoped repositories, membership-derived queries, project/environment/internal-target seed and foreign-scope fixtures.
+
+State: **Partial**. Original release: R0. Package: PC-03. Responsible discipline: Platform. Relative size: M.
+
+- Current subset: Implemented scoped project detail and environment metadata, revisioned lifecycle with Location/idempotency, transactional original seeds, current membership checks after admission waits, composite schedule/credential storage constraint, and labelled feedback/focus-aware forms. A reproducible 101-test qualification passes across four scopes, isolated database crashes/restarts, native API, real Keycloak, replay and UI tooling. Finite actual real-account Settings project/environment keyboard creation, named errors, rename/archive/restore and context switch were additionally observed, including native browser200%, genuine390px and light/dark boundaries in separately pinned phases.
+- Remaining work: Complete screen-reader/whole contrast and every applicable role/state/account/invitation transition and release-qualified acceptance. Actual200-percent Settings zoom and finite keyboard/mobile lifecycle observations are now recorded; they do not qualify the entire task or a newer authentication source build.
+- Complete only when: Foreign IDs and stale memberships cannot expose or mutate any environment resource, including indirect references.
+- Prerequisites: [DEV-006](#dev-006).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/store.ts](../apps/api/store.ts), [apps/api/migrations/007_identity.sql](../apps/api/migrations/007_identity.sql), [tests/identity_integration.py](../tests/identity_integration.py), [apps/api/workspaces.ts](../apps/api/workspaces.ts), [apps/api/seed_environment.ts](../apps/api/seed_environment.ts), [apps/api/migrations/019_workspace_lifecycle.sql](../apps/api/migrations/019_workspace_lifecycle.sql), [apps/console/workspaces.ts](../apps/console/workspaces.ts), [tests/workspace_lifecycle_test.py](../tests/workspace_lifecycle_test.py), [apps/api/migrations/021_schedule_scope.sql](../apps/api/migrations/021_schedule_scope.sql), [tests/workspace_isolation_test.py](../tests/workspace_isolation_test.py), [scripts/workspace_lab.py](../scripts/workspace_lab.py), [scripts/qualify_workspaces.py](../scripts/qualify_workspaces.py), [docs/planning/evidence/dev007-workspace-isolation.json](../docs/planning/evidence/dev007-workspace-isolation.json), [docs/planning/evidence/dev007-workspace-ui.json](../docs/planning/evidence/dev007-workspace-ui.json), [docs/29_workspace_isolation_qualification.md](../docs/29_workspace_isolation_qualification.md), [docs/planning/evidence/dev033-team-accessibility.json](../docs/planning/evidence/dev033-team-accessibility.json).
+
+- Implementation brief: [Persist isolated workspace environments](tasks/DEV-007.md).
+
+### DEV-008
+
+**Enforce seeded roles and local service identities**
+
+**Description:** Implement Admin/Engineer/Viewer mapping, scoped service identity expiry/revocation, local invitation lifecycle fixtures and last-admin guards in explicit loopback-only development mode. Real hosted invitations are a later increment.
+
+State: **Partial**. Original release: R0. Package: PC-03. Responsible discipline: Platform. Relative size: M.
+
+- Current subset: Implemented monotonic membership/account authority, permanent credential revocation on membership/MFA-policy changes, exact dispatch scope/role ceiling, real Keycloak owner-status checks through a read-only client, non-revivable refreshed-token logout, stale invitation conflict checks, concurrent last-Administrator protection and run-owned cleanup. Dedicated native identity, scheduled-run and ADK active/queued lifecycle tests accompany the implementation; qualification evidence records exact source hashes and executed checks. The final qualification passed 121 tests, and two separate disposable-cluster upgrade cases prove pending-link revocation, accepted history/expiry preservation and zero-frame failure of old unversioned queued work. Separate finite real-account Team observations now cover recipient-specific action names, distinct table regions, actual role/revoke/remove focused feedback, committed mutation/list503 recovery, Viewer read-only screens, genuine390px/light-dark and native200%.
+- Remaining work: Complete credential/accessibility and every account/invitation/role/state transition, including browser invitation acceptance, full screen-reader/contrast/motion and release acceptance. Recorded finite Team keyboard/focus/error/mobile/actual200-percent checks do not close those broader branches or qualify newer authentication source.
+- Complete only when: Role removal, credential revocation and MFA changes stop new dispatch while run-owned cleanup remains possible.
+- Prerequisites: [DEV-007](#dev-007).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/auth.ts](../apps/api/auth.ts), [apps/api/credentials.ts](../apps/api/credentials.ts), [apps/api/membership.ts](../apps/api/membership.ts), [apps/api/owner_status.ts](../apps/api/owner_status.ts), [apps/api/migrations/022_authority_lifecycle.sql](../apps/api/migrations/022_authority_lifecycle.sql), [apps/api/assistant.ts](../apps/api/assistant.ts), [apps/api/run_store.ts](../apps/api/run_store.ts), [apps/api/schedules.ts](../apps/api/schedules.ts), [apps/console/team.ts](../apps/console/team.ts), [scripts/identity.py](../scripts/identity.py), [scripts/qualify_authority.py](../scripts/qualify_authority.py), [tests/identity_lifecycle_test.py](../tests/identity_lifecycle_test.py), [tests/assistant_api_test.py](../tests/assistant_api_test.py), [docs/30_authority_lifecycle_qualification.md](../docs/30_authority_lifecycle_qualification.md), [docs/planning/evidence/dev008-authority-lifecycle.json](../docs/planning/evidence/dev008-authority-lifecycle.json), [tests/authority_upgrade_test.py](../tests/authority_upgrade_test.py), [docs/planning/evidence/dev008-authority-upgrade.json](../docs/planning/evidence/dev008-authority-upgrade.json), [docs/planning/evidence/dev033-team-accessibility.json](../docs/planning/evidence/dev033-team-accessibility.json).
+
+- Implementation brief: [Enforce seeded roles and local service identities](tasks/DEV-008.md).
+
+### DEV-009
+
+**Register only internal R0 targets**
+
+**Description:** Persist the seeded reference target, immutable revisions and deny-default external dispatch. Reject foreign/changed/unapproved targets before transport use.
+
+State: **Partial**. Original release: R0. Package: PC-03. Responsible discipline: Platform. Relative size: M.
+
+- Current subset: Implemented immutable persisted internal target definitions, exact scoped target detail/list and captured revision fingerprints, rechecked before normal dispatch. Unsupported definitions and queued substitution are denied; native transport explicitly refuses redirects; target chooser checks the actual saved revision. API/CLI/OpenAPI/catalog parity includes the new read-only target-detail operation without widening old machine grants. Reproducible qualification passed 129 tests against exact source/build hashes. Finite actual target-choice keyboard/focus, native200%, genuine390px and owned target-read503/explicit recovery were observed against the immutable internal-target artifact; unsupported choices were not silently substituted.
+- Remaining work: Complete every applicable target/role/state and assistive-technology/contrast/release-qualified acceptance beyond the recorded finite target-choice keyboard/focus/error/mobile/actual200-percent observations. External enrollment remains its later gated task.
+- Complete only when: A forged, changed or external target cannot send traffic through local admission or tooling.
+- Prerequisites: [DEV-008](#dev-008).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/store.ts](../apps/api/store.ts), [apps/api/run_store.ts](../apps/api/run_store.ts), [apps/api/targets.ts](../apps/api/targets.ts), [apps/api/migrations/023_internal_targets.sql](../apps/api/migrations/023_internal_targets.sql), [apps/api/ocpp16.ts](../apps/api/ocpp16.ts), [packages/contracts/catalog.ts](../packages/contracts/catalog.ts), [packages/clients/openapi.json](../packages/clients/openapi.json), [tests/targets_policy_test.py](../tests/targets_policy_test.py), [scripts/qualify_targets.py](../scripts/qualify_targets.py), [docs/31_internal_target_policy.md](../docs/31_internal_target_policy.md), [docs/planning/evidence/dev009-internal-targets.json](../docs/planning/evidence/dev009-internal-targets.json), [docs/planning/evidence/dev033-team-accessibility.json](../docs/planning/evidence/dev033-team-accessibility.json).
+
+- Implementation brief: [Register only internal R0 targets](tasks/DEV-009.md).
+
+### DEV-010
+
+**Reserve workload limits atomically**
+
+**Description:** Apply the eight accepted defaults; serialize concurrent admission, queue expiry, wall-clock usage and release/reconciliation. Keep unapproved commercial prices separate.
+
+State: **Partial**. Original release: R0. Package: PC-03. Responsible discipline: Platform. Relative size: M.
+
+- Current subset: Implemented transaction-owned per-run reservations, database-enforced two-run execution capacity, ten online reservations before transport, explicit release and bounded uncertain-owner quarantine/reconciliation, scoped operational durations and peaks, and a health capacity panel. Native two-process, retry, queue/cancel, crash and real-identity scheduled/API admission fixtures exercise the implementation. Reproducible qualification passed 137 tests with exact source/build hashes. Finite actual Health UI observations now cover idle and one legitimate native internal run usage, explicit denominators/meaning, owned read503 with historical labels, keyboard focus/region access, explicit recovery, genuine390px/light-dark and native200%.
+- Remaining work: Complete every applicable health/capacity role/state, full assistive-technology/contrast and release acceptance beyond the finite recorded Health panel observations. One internal run is not ten-online/two-concurrent capacity-exhaustion or commercial billing proof.
+- Complete only when: Concurrent API, scheduler and retry submissions never overshoot the approved capacities or strand reservations.
+- Prerequisites: [DEV-009](#dev-009).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/run_store.ts](../apps/api/run_store.ts), [apps/api/runner.ts](../apps/api/runner.ts), [tests/native_api_test.py](../tests/native_api_test.py), [apps/api/capacity.ts](../apps/api/capacity.ts), [apps/api/migrations/024_workload_reservations.sql](../apps/api/migrations/024_workload_reservations.sql), [apps/console/operations.ts](../apps/console/operations.ts), [tests/capacity_reservations_test.py](../tests/capacity_reservations_test.py), [tests/capacity_identity_test.py](../tests/capacity_identity_test.py), [scripts/qualify_capacity.py](../scripts/qualify_capacity.py), [docs/32_workload_capacity_and_usage.md](../docs/32_workload_capacity_and_usage.md), [docs/planning/evidence/dev010-capacity-reservations.json](../docs/planning/evidence/dev010-capacity-reservations.json), [docs/planning/evidence/dev033-team-accessibility.json](../docs/planning/evidence/dev033-team-accessibility.json).
+
+- Implementation brief: [Reserve workload limits atomically](tasks/DEV-010.md).
+
+### DEV-011
+
+**Implement durable jobs, leases and outbox**
+
+**Description:** Atomically commit admission, immutable snapshot, reservation and outbox event; fence stale workers and deduplicate events. Persist cleanup status separately from run outcome.
+
+State: **Done**. Original release: R0. Package: PC-03. Responsible discipline: Platform. Relative size: M.
+
+- Current subset: Implemented row-locked active lease/fence checks with current time after lock waits; explicit pre/post-guarded evidence/check/observation transactions; consistent run-first locking; deadline verification before terminal commit. Existing atomic run/snapshot/reservation/idempotency/events and durable checkpoints are exercised through eleven actual native/database failure boundaries. Reproducible qualification passed 148 tests, including eleven actual native/database failure and expiry boundaries.
+- Remaining work: No remaining work identified in the bounded local durable-job/fence/metadata-outbox task. External broker/webhook delivery, hosted failover topology and whole release acceptance remain separate tasks/gates.
+- Complete only when: Kill/restart at each state boundary preserves one logical admission, fenced writes and explainable recovery.
+- Prerequisites: [DEV-010](#dev-010).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/runner.ts](../apps/api/runner.ts), [apps/api/schedules.ts](../apps/api/schedules.ts), [apps/api/migrations/012_run_events.sql](../apps/api/migrations/012_run_events.sql), [docs/22_local_foundation_integrity.md](../docs/22_local_foundation_integrity.md), [apps/api/run_fence.ts](../apps/api/run_fence.ts), [apps/api/migrations/025_fenced_run_mutations.sql](../apps/api/migrations/025_fenced_run_mutations.sql), [apps/api/job-qualification.ts](../apps/api/job-qualification.ts), [tests/job_recovery_test.py](../tests/job_recovery_test.py), [scripts/qualify_jobs.py](../scripts/qualify_jobs.py), [docs/33_durable_job_and_outbox_recovery.md](../docs/33_durable_job_and_outbox_recovery.md), [docs/planning/evidence/dev011-job-recovery.json](../docs/planning/evidence/dev011-job-recovery.json).
+
+- Implementation brief: [Implement durable jobs, leases and outbox](tasks/DEV-011.md).
+
+### DEV-012
+
+**Redact evidence before durable storage**
+
+**Description:** Validate original volatile input, apply consistent safe aliases, persist original schema verdict and redacted display evidence; record capture gaps and scoped audit.
+
+State: **Done**. Original release: R0. Package: PC-03. Responsible discipline: Platform/security. Relative size: M.
+
+- Current subset: Implemented original-wire validation with stable run-scoped private aliases before durable capture, immutable wire input, bounded fail-closed redaction and cleanup reserve, metadata-only capture diagnostics, blocking integrity gaps, safe validation paths and legacy scrubbing with protected restorable rollback. Native/API/trace/JSON/JUnit/CLI/database/audit/log and assistant sentinel fixtures pass. Reproducible qualification passed 157 engineering tests, plus the separate 35-client/11-server transport matrix and smoke fixture.
+- Remaining work: No remaining work identified in the bounded local evidence privacy task. Unknown arbitrary free-text semantic detection is not claimed. Backup lifecycle belongs to DEV-013; complete release and unrelated interactive UI acceptance remain separate.
+- Complete only when: Sentinel credentials and identifiers are absent from persisted frames, errors, exports and diagnostics across all tested paths.
+- Prerequisites: [DEV-007](#dev-007).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/ocpp16.ts](../apps/api/ocpp16.ts), [apps/api/reports.ts](../apps/api/reports.ts), [apps/api/traces.ts](../apps/api/traces.ts), [apps/api/evidence.ts](../apps/api/evidence.ts), [apps/api/evidence_capture.ts](../apps/api/evidence_capture.ts), [apps/api/evidence_read.ts](../apps/api/evidence_read.ts), [apps/api/migrations/026_evidence_redaction.sql](../apps/api/migrations/026_evidence_redaction.sql), [apps/api/redaction-qualification.ts](../apps/api/redaction-qualification.ts), [tests/evidence_redaction_test.py](../tests/evidence_redaction_test.py), [tests/evidence_peer.mjs](../tests/evidence_peer.mjs), [scripts/qualify_evidence.py](../scripts/qualify_evidence.py), [docs/34_evidence_privacy_and_capture_gaps.md](../docs/34_evidence_privacy_and_capture_gaps.md), [docs/planning/evidence/dev012-evidence-redaction.json](../docs/planning/evidence/dev012-evidence-redaction.json), [docs/planning/evidence/dev012-transport-regression.json](../docs/planning/evidence/dev012-transport-regression.json).
+
+- Implementation brief: [Redact evidence before durable storage](tasks/DEV-012.md).
+
+### DEV-013
+
+**Expire retained evidence and exports**
+
+**Description:** Implement scoped artifact references, retention/deletion jobs, index/blob cleanup and export invalidation using accepted evidence/audit defaults; document local recovery.
+
+State: **Partial**. Original release: R0. Package: PC-03. Responsible discipline: Data/platform. Relative size: M.
+
+- Current subset: Implemented immediate source-bound expiry, transactional 100-run/100-derived/5000-event/audit maintenance, metadata tombstones, repaired-copy cleanup and protocol-index invalidation. Owned private backup creation is journaled before bytes; source deadlines, hashes, permissions, resumable manifest batches and ninety-day tombstones govern recovery/cleanup. Fixed concurrent sweep lock upgrading and cancellation-vs-fence reason races. Qualification passed 173 engineering tests; actual settings loading, keyboard focus and 390px reflow were observed.
+- Remaining work: Complete interactive cleanup success/empty/error transitions, full contrast review and actual 200-percent browser zoom. Backend expiry, deletion, concurrency, interrupted recovery and model-source invalidation are qualified.
+- Complete only when: Expiry immediately blocks evidence use; resumable cleanup removes every retained copy within the approved policy.
+- Prerequisites: [DEV-012](#dev-012), [DEV-010](#dev-010).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/operations.ts](../apps/api/operations.ts), [apps/api/reports.ts](../apps/api/reports.ts), [apps/api/migrations/027_retention_artifacts.sql](../apps/api/migrations/027_retention_artifacts.sql), [scripts/artifact_retention.py](../scripts/artifact_retention.py), [scripts/local_db.py](../scripts/local_db.py), [scripts/dev_local.py](../scripts/dev_local.py), [tests/retention_recovery_test.py](../tests/retention_recovery_test.py), [tests/test_artifact_retention.py](../tests/test_artifact_retention.py), [scripts/qualify_retention.py](../scripts/qualify_retention.py), [docs/35_retention_artifact_and_recovery_policy.md](../docs/35_retention_artifact_and_recovery_policy.md), [docs/planning/evidence/dev013-retention-recovery.json](../docs/planning/evidence/dev013-retention-recovery.json), [docs/planning/evidence/dev013-settings-review.json](../docs/planning/evidence/dev013-settings-review.json).
+
+- Implementation brief: [Expire retained evidence and exports](tasks/DEV-013.md).
+
+### DEV-014
+
+**Create versioned single-station models**
+
+**Description:** Persist original AC/DC/custom model revisions, EVSE/connector identity mapping and bounded limits; label all created stations simulated.
+
+State: **Partial**. Original release: R0. Package: PC-04. Responsible discipline: Protocol. Relative size: M.
+
+- Current subset: Implemented local-single-model@2 with explicit EVSE/connector/OCPP mapping, kW limits, local AC/DC/Custom compatibility and bounded protocol metadata used by native BootNotification. Model revisions are database-immutable with recorded parent lineage; legacy definitions and prior snapshots stay unchanged. Snapshot v5 seals full model content/fingerprint and dispatch rejects substituted, missing or altered definitions while retaining owned cleanup. Legacy flat request keys resolve original results; new create/revise bindings are separate. Fresh-source local-v1.5 client generation, native CLI and actual create/revise/detail/empty/readonly/station-selection/mobile UI checks are recorded. Full qualification passed 183 engineering tests.
+- Remaining work: Complete backend-unavailable interactive recovery, full light/dark contrast/reduced-motion audit and actual 200-percent browser zoom for model create/revise/detail/select screens. Electrical dynamics, fleet topology, physical interoperability and other profiles remain separate tasks.
+- Complete only when: Changing a model never changes an existing station revision or prior run; invalid combinations are rejected.
+- Prerequisites: [DEV-007](#dev-007), [DEV-004](#dev-004).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/catalog_resources.ts](../apps/api/catalog_resources.ts), [apps/api/migrations/011_catalog_and_sites.sql](../apps/api/migrations/011_catalog_and_sites.sql), [apps/api/model_policy.ts](../apps/api/model_policy.ts), [apps/api/migrations/028_model_revisions.sql](../apps/api/migrations/028_model_revisions.sql), [apps/console/catalog.ts](../apps/console/catalog.ts), [tests/model_revisions_test.py](../tests/model_revisions_test.py), [scripts/generate_clients.py](../scripts/generate_clients.py), [scripts/qualification_results.py](../scripts/qualification_results.py), [scripts/qualify_models.py](../scripts/qualify_models.py), [docs/36_model_revisions_and_compatibility.md](../docs/36_model_revisions_and_compatibility.md), [docs/planning/evidence/dev014-model-revisions.json](../docs/planning/evidence/dev014-model-revisions.json), [docs/planning/evidence/dev014-model-ui-review.json](../docs/planning/evidence/dev014-model-ui-review.json).
+
+- Implementation brief: [Create versioned single-station models](tasks/DEV-014.md).
+
+### DEV-015
+
+**Implement the OCPP 1.6J wire adapter**
+
+**Description:** Use pinned schemas for OCPP-J framing, correlation, validation/errors and reviewed action subset; separate transport identity/sequence from payload fields.
+
+State: **Done**. Original release: R0. Package: PC-04. Responsible discipline: Protocol. Relative size: L.
+
+- Current subset: Seven selected native actions now preserve exact pinned schema identities, original safe fault categories and per-epoch capture-attempt order. Bidirectional trace correlation, offline validation and bounded capture draining share the original-wire evidence contract.
+- Remaining work: Bounded DEV-015 engineering scope complete. External/physical transport, other action profiles, whole-release acceptance and shared screen accessibility retain their separate tasks/gates.
+- Complete only when: Each approved 1.6 action has positive, expected-negative and recovery evidence tied to its schema revision.
+- Prerequisites: [DEV-002](#dev-002), [DEV-004](#dev-004), [DEV-012](#dev-012).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/ocpp16.ts](../apps/api/ocpp16.ts), [apps/api/migrations/029_wire_provenance.sql](../apps/api/migrations/029_wire_provenance.sql), [apps/api/ocpp-action-qualification.ts](../apps/api/ocpp-action-qualification.ts), [tests/ocpp_actions_native.mjs](../tests/ocpp_actions_native.mjs), [tests/wire_provenance_test.py](../tests/wire_provenance_test.py), [scripts/qualify_adapter.py](../scripts/qualify_adapter.py), [docs/37_wire_adapter_provenance.md](../docs/37_wire_adapter_provenance.md), [docs/planning/evidence/dev015-wire-adapter.json](../docs/planning/evidence/dev015-wire-adapter.json), [docs/planning/evidence/dev015-provenance-ui-review.json](../docs/planning/evidence/dev015-provenance-ui-review.json).
+
+- Implementation brief: [Implement the OCPP 1.6J wire adapter](tasks/DEV-015.md).
+
+### DEV-016
+
+**Build the internal reference CSMS**
+
+**Description:** Implement accepted/rejected/error/delay fixtures with visible station/session state, unsupported-action errors and logical-time controls only for synthetic counterparts.
+
+State: **Partial**. Original release: R0. Package: PC-04. Responsible discipline: Protocol. Relative size: L.
+
+- Current subset: Immutable suite-owned reference profiles, original scoped admission seals, deterministic synthetic clocks, bounded selected-action errors/delays, atomic business rejection and fenced retained state are implemented. Friendly suite fields and run-state panels use the neutral UI.
+- Remaining work: Rendered reference editor/state-panel keyboard/mobile/error/readonly/contrast/zoom review remains pending after declined local-origin browser access; whole-release acceptance is separate.
+- Complete only when: Reference behavior is reproducible by saved revision and cannot affect another run or hide an unsupported action.
+- Prerequisites: [DEV-015](#dev-015), [DEV-014](#dev-014).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/reference_csms.ts](../apps/api/reference_csms.ts), [apps/api/reference_policy.ts](../apps/api/reference_policy.ts), [apps/api/migrations/030_reference_fixtures.sql](../apps/api/migrations/030_reference_fixtures.sql), [packages/contracts/reference.ts](../packages/contracts/reference.ts), [apps/console/suite_builder.ts](../apps/console/suite_builder.ts), [apps/console/runs.ts](../apps/console/runs.ts), [tests/reference_fixtures_test.py](../tests/reference_fixtures_test.py), [tests/reference_native.py](../tests/reference_native.py), [scripts/qualify_reference.py](../scripts/qualify_reference.py), [docs/38_internal_reference_fixtures.md](../docs/38_internal_reference_fixtures.md), [docs/planning/evidence/dev016-reference-fixtures.json](../docs/planning/evidence/dev016-reference-fixtures.json).
+
+- Implementation brief: [Build the internal reference CSMS](tasks/DEV-016.md).
+
+### DEV-017
+
+**Connect, boot and maintain a virtual station**
+
+**Description:** Implement accepted/pending/rejected boot, heartbeat and reconnect; station readiness requires accepted observed boot.
+
+State: **Partial**. Original release: R0. Package: PC-04. Responsible discipline: Protocol. Relative size: M.
+
+- Current subset: Original boot replies establish run/epoch-owned readiness; current station reads distinguish history, lease/cancellation/freshness and live socket loss. Serialized wall-time heartbeats and bounded safe boot retries/reconnect execute over owned native sockets. Local-v1.6 retains older client revisions.
+- Remaining work: Rendered station list/detail/reconnect/editor keyboard/mobile/contrast/zoom review remains pending after declined browser-origin permission. Physical/external provisioning and whole-release acceptance remain separate.
+- Complete only when: Accepted, pending, rejected and lost-connection cases show observed state and leave no abandoned station connection.
+- Prerequisites: [DEV-016](#dev-016).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/station_connection.ts](../apps/api/station_connection.ts), [apps/api/runner.ts](../apps/api/runner.ts), [apps/api/migrations/031_station_connections.sql](../apps/api/migrations/031_station_connections.sql), [apps/api/migrations/032_cancelled_connection_readiness.sql](../apps/api/migrations/032_cancelled_connection_readiness.sql), [tests/station_connections_test.py](../tests/station_connections_test.py), [tests/station_native.py](../tests/station_native.py), [scripts/qualify_connections.py](../scripts/qualify_connections.py), [docs/39_station_connection_observations.md](../docs/39_station_connection_observations.md), [docs/planning/evidence/dev017-station-connections.json](../docs/planning/evidence/dev017-station-connections.json).
+
+- Implementation brief: [Connect, boot and maintain a virtual station](tasks/DEV-017.md).
+
+### DEV-018
+
+**Complete the internal charging lifecycle**
+
+**Description:** Implement plug/authorize/start/meter/stop with one transaction, explicit units and nondecreasing energy; rejected authorization creates no transaction.
+
+State: **Partial**. Original release: R0. Package: PC-04. Responsible discipline: Protocol. Relative size: L.
+
+- Current subset: Virtual plug/unplug, accepted/rejected/concurrent transaction boundaries, exact decimal Wh/kWh register normalization, nonzero delivered-energy deltas and strict retained session acknowledgment/correlation are implemented; missing effects remain uncertain and cleanup preserves original run outcome.
+- Remaining work: Complete full rendered accessibility acceptance including actual 200-percent browser zoom/reduced-motion review. Focused approved desktop/mobile/form/error/recovery/keyboard review passed; complete SCN/AC release acceptance remains separate.
+- Complete only when: Each session transition has correlated evidence; uncertain or incomplete transactions never become a passing result.
+- Prerequisites: [DEV-017](#dev-017).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/runner.ts](../apps/api/runner.ts), [apps/api/insights.ts](../apps/api/insights.ts), [packages/contracts/energy.ts](../packages/contracts/energy.ts), [apps/api/session_evidence.ts](../apps/api/session_evidence.ts), [tests/charging_lifecycle_test.py](../tests/charging_lifecycle_test.py), [scripts/qualify_lifecycle.py](../scripts/qualify_lifecycle.py), [docs/40_charging_lifecycle_contract.md](../docs/40_charging_lifecycle_contract.md), [docs/planning/evidence/dev018-charging-lifecycle.json](../docs/planning/evidence/dev018-charging-lifecycle.json), [docs/planning/evidence/dev018-browser-review.json](../docs/planning/evidence/dev018-browser-review.json).
+
+- Implementation brief: [Complete the internal charging lifecycle](tasks/DEV-018.md).
+
+### DEV-019
+
+**Author and save typed suite revisions**
+
+**Description:** Implement declarative suite schema, bounded waits/assertions/parameters/seed, immutable revisions and unsupported-action diagnostics. The enhanced canvas comes later.
+
+State: **Partial**. Original release: R0. Package: PC-04. Responsible discipline: Runner. Relative size: M.
+
+- Current subset: Immutable local-suite@2 authoring, scoped non-persisting validation, original JSON import/export, five typed capture-backed assertion kinds, persisted expected negative outcomes, eight unit-typed parameters, sixteen explicit cases and sealed one-input-set admission are implemented. Input-key normalization preserves concurrent idempotent retries; legacy defaults remain 20 frames/six checks.
+- Remaining work: Complete full rendered accessibility acceptance including actual browser 200-percent zoom and reduced-motion coverage; enhanced graph/autosave stays DEV-042. Focused desktop/mobile/light/dark/import/export/save/case-run/error/keyboard and Viewer outage feedback review passed.
+- Complete only when: All supported suites round-trip with stable semantics; unsupported or unsafe step sequences fail before dispatch.
+- Prerequisites: [DEV-006](#dev-006), [DEV-004](#dev-004).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/console/suite_builder.ts](../apps/console/suite_builder.ts), [packages/contracts/runs.ts](../packages/contracts/runs.ts), [apps/api/run_store.ts](../apps/api/run_store.ts), [packages/contracts/suite_authoring.ts](../packages/contracts/suite_authoring.ts), [apps/api/suite_assertions.ts](../apps/api/suite_assertions.ts), [apps/api/suite_policy.ts](../apps/api/suite_policy.ts), [tests/suite_authoring_test.py](../tests/suite_authoring_test.py), [scripts/qualify_authoring.py](../scripts/qualify_authoring.py), [docs/41_typed_suite_authoring_contract.md](../docs/41_typed_suite_authoring_contract.md), [docs/planning/evidence/dev019-typed-suite-authoring.json](../docs/planning/evidence/dev019-typed-suite-authoring.json), [docs/planning/evidence/dev019-browser-review.json](../docs/planning/evidence/dev019-browser-review.json).
+
+- Implementation brief: [Author and save typed suite revisions](tasks/DEV-019.md).
+
+### DEV-020
+
+**Snapshot and deduplicate run admission**
+
+**Description:** Bind suite, model, target, engine, fixture and schema versions; canonical-body retries return one logical run/reservation, conflicts remain explicit.
+
+State: **Done**. Original release: R0. Package: PC-04. Responsible discipline: Runner. Relative size: M.
+
+- Current subset: Immutable suite/model/target/fixture/schema/engine/policy/seed/budget snapshots with six-way concurrent same-key admission, conflict and lost-response retry qualification.
+- Remaining work: No known remaining implementation in this bounded admission task. Preserve these regression cases as new triggers or adapters are added; full release and adjacent task gates remain separate.
+- Complete only when: One logical request produces one run using immutable revisions; changed input with the same key conflicts.
+- Prerequisites: [DEV-011](#dev-011), [DEV-019](#dev-019), [DEV-014](#dev-014).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/run_store.ts](../apps/api/run_store.ts), [tests/native_api_test.py](../tests/native_api_test.py), [tests/native_api_test.py](../tests/native_api_test.py), [docs/planning/evidence/local-foundation-2026-12-23.json](../docs/planning/evidence/local-foundation-2026-12-23.json).
+
+- Implementation brief: [Snapshot and deduplicate run admission](tasks/DEV-020.md).
+
+### DEV-021
+
+**Execute assertions and classify outcomes**
+
+**Description:** Execute saved suites over the internal charge path; persist per-case expected/actual evidence, required applicability, stable terminal outcome and capture completeness.
+
+State: **Partial**. Original release: R0. Package: PC-04. Responsible discipline: Runner. Relative size: L.
+
+- Current subset: Sealed required assertion IDs/steps/evidence, Passed/Failed/Inconclusive comparisons, explicit no-selection Skipped results and Pending/NotRun/Skipped planned projections are implemented. Missing/substituted/wrong-step/foreign proof blocks qualification; database/worker deadline and terminal guards preserve original outcomes. Focused approved desktop/mobile/keyboard/light/dark browser review completed. Schedule summary/tick reads now use a consistent snapshot.
+- Remaining work: Actual 200-percent browser zoom and complete rendered reduced-motion/contrast/screen-reader acceptance. Subsequent DEV-022 review verified the mobile pointer breadcrumb when visible; whole release SCN/AC/DX acceptance remains separate.
+- Complete only when: A missing required assertion, incomplete capture or uncertain cleanup cannot produce a current passing gate.
+- Prerequisites: [DEV-018](#dev-018), [DEV-020](#dev-020).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/runner.ts](../apps/api/runner.ts), [apps/api/reports.ts](../apps/api/reports.ts), [docs/22_local_foundation_integrity.md](../docs/22_local_foundation_integrity.md), [docs/42_assertion_classification_contract.md](../docs/42_assertion_classification_contract.md), [docs/planning/evidence/dev021-assertion-classification.json](../docs/planning/evidence/dev021-assertion-classification.json), [docs/planning/evidence/dev021-browser-review.json](../docs/planning/evidence/dev021-browser-review.json), [tests/assertion_classification_test.py](../tests/assertion_classification_test.py), [apps/api/comparison_store.ts](../apps/api/comparison_store.ts).
+
+- Implementation brief: [Execute assertions and classify outcomes](tasks/DEV-021.md).
+
+### DEV-022
+
+**Cancel, clean up and recover interrupted runs**
+
+**Description:** Stop admission/dispatch, enforce separate cancellation/cleanup deadlines, reconcile leases on restart and preserve uncertain effects without unsafe retry.
+
+State: **Partial**. Original release: R0. Package: PC-04. Responsible discipline: Runner. Relative size: L.
+
+- Current subset: First durable non-success termination cause is immutable across late cleanup cancellation and actual worker loss. All cleanup protocol/close/drain stages share one recorded 30-second budget; uncertain stop is never blindly replayed. Normal work and expired cleanup capture are fenced. Recovery preserves intent, records a separate reason/audit and reclaims capacity. Additive legacy metadata remains unavailable. Focused browser review fixed NotRun-at-cleanup projection, padded details and focused cancellation feedback.
+- Remaining work: Actual 200-percent browser zoom and complete rendered reduced-motion/contrast/screen-reader acceptance. Whole release SCN/AC/DX acceptance remains separate.
+- Complete only when: Cancellation preserves the first terminal cause, attempts bounded cleanup and exposes uncertainty without replaying effects.
+- Prerequisites: [DEV-021](#dev-021).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/runner.ts](../apps/api/runner.ts), [apps/api/run_store.ts](../apps/api/run_store.ts), [docs/22_local_foundation_integrity.md](../docs/22_local_foundation_integrity.md), [docs/43_run_termination_and_cleanup_contract.md](../docs/43_run_termination_and_cleanup_contract.md), [docs/planning/evidence/dev022-run-termination.json](../docs/planning/evidence/dev022-run-termination.json), [docs/planning/evidence/dev022-browser-review.json](../docs/planning/evidence/dev022-browser-review.json), [tests/run_termination_test.py](../tests/run_termination_test.py), [apps/api/run_termination.ts](../apps/api/run_termination.ts), [apps/api/migrations/034_run_termination.sql](../apps/api/migrations/034_run_termination.sql).
+
+- Implementation brief: [Cancel, clean up and recover interrupted runs](tasks/DEV-022.md).
+
+### DEV-023
+
+**Export consistent local machine results**
+
+**Description:** Produce JSON/JUnit plus stable local verification exit status; missing, skipped-required or incomplete evidence cannot yield a passing gate. No SDK/CLI is required for this R0 increment.
+
+State: **Partial**. Original release: R0. Package: PC-04. Responsible discipline: Runner/QA. Relative size: M.
+
+- Current subset: Single-observation API run details and repeatable scoped JSON/JUnit report transactions prevent mixed evidence snapshots. Versioned verification/blocker metadata is shared with the native CLI; exit 0/1/2 distinguishes qualified, obtained blocked and unavailable/malformed/watch-timeout results. Actual terminal classes, pruning interleavings, expiry, export denial, audit rollback, XML safety and six negative native-client responses are qualified. Approved browser review saved/parsed real JSON/JUnit downloads and verified focused revocation denial and refreshed controls.
+- Remaining work: Complete rendered accessibility including actual 200-percent zoom/reduced motion/contrast/screen-reader acceptance. Investigate the one-off loading stall recovered by reload and followed by successful repeat navigation; carry into DEV-024. Whole release SCN/AC/DX acceptance stays separate.
+- Complete only when: API, JSON, JUnit and CLI agree on outcome, required evidence, cleanup and current gate for every terminal class.
+- Prerequisites: [DEV-021](#dev-021), [DEV-022](#dev-022).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/reports.ts](../apps/api/reports.ts), [apps/cli/main.ts](../apps/cli/main.ts), [docs/22_local_foundation_integrity.md](../docs/22_local_foundation_integrity.md), [docs/44_machine_result_contract.md](../docs/44_machine_result_contract.md), [docs/planning/evidence/dev023-machine-results.json](../docs/planning/evidence/dev023-machine-results.json), [docs/planning/evidence/dev023-browser-review.json](../docs/planning/evidence/dev023-browser-review.json), [tests/result_consistency_test.py](../tests/result_consistency_test.py), [packages/contracts/results.ts](../packages/contracts/results.ts).
+
+- Implementation brief: [Export consistent local machine results](tasks/DEV-023.md).
+
+### DEV-024
+
+**Wire correlated trace investigation**
+
+**Description:** Implement scoped queries/streams, pagination and failure-to-frame/state navigation with preserved filters, connection epochs and completeness indicators.
+
+State: **Partial**. Original release: R0. Package: PC-05. Responsible discipline: Console. Relative size: M.
+
+- Current subset: Persisted scoped committed-identity snapshots, exact filter/page/authority binding, stable pagination, current retention gaps, original request correlation and live/pause event updates work. Exact frame/return navigation and bounded loading/retry are verified through approved browser review. The full checkpoint passed 325 engineering tests and 266 standalone native checks.
+- Remaining work: Complete whole-release rendered accessibility, actual 200-percent browser zoom and remaining SCN/AC/DX acceptance. Selected-run event-feed narrowing is implemented and browser/backend qualified with DEV-025.
+- Complete only when: Investigators reach the correct frame from a failed check; foreign/stale cursors cannot widen the query.
+- Prerequisites: [DEV-021](#dev-021), [DEV-012](#dev-012).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/45_trace_investigation_contract.md](../docs/45_trace_investigation_contract.md), [apps/api/traces.ts](../apps/api/traces.ts), [apps/api/migrations/035_trace_snapshots.sql](../apps/api/migrations/035_trace_snapshots.sql), [apps/console/trace_view.ts](../apps/console/trace_view.ts), [apps/console/loading_watchdog.ts](../apps/console/loading_watchdog.ts), [tests/trace_investigation_test.py](../tests/trace_investigation_test.py), [scripts/qualify_traces.py](../scripts/qualify_traces.py), [docs/planning/evidence/dev024-trace-investigation.json](../docs/planning/evidence/dev024-trace-investigation.json), [docs/planning/evidence/dev024-browser-review.json](../docs/planning/evidence/dev024-browser-review.json).
+
+- Implementation brief: [Wire correlated trace investigation](tasks/DEV-024.md).
+
+### DEV-025
+
+**Show evidence-backed internal health**
+
+**Description:** Separate charger/backend Unknown/fresh/Stale states, last-seen and stream-pause indicators; deduplicate internal alerts without configured external notifications.
+
+State: **Partial**. Original release: R0. Package: PC-05. Responsible discipline: Console/platform. Relative size: M.
+
+- Current subset: Independent point-in-time API/database, actual worker, current station and original retained reference-response health is qualified. Negotiated 60-second heartbeat freshness uses 150 seconds; Stale retains the original signal. Scoped original problem projections preserve cause/cleanup/recovery and NotConfigured delivery with zero attempts. The local checkpoint passed 346 engineering tests and 266 standalone native checks, plus approved focused browser recovery/access/mobile review.
+- Remaining work: Operational alert provider adapter, destination/routing, retries and receipt qualification remain deferred/gated under D11. Complete whole-release rendered accessibility, actual browser zoom and SCN-21/AC-21 acceptance.
+- Complete only when: Unknown, stale and degraded sources remain distinct; each alert has evidence, deduplication and delivery status.
+- Prerequisites: [DEV-017](#dev-017), [DEV-024](#dev-024).
+- Owner decision/configuration: D11.
+- Inspected source or existing evidence: [docs/46_internal_health_contract.md](../docs/46_internal_health_contract.md), [apps/api/health_observations.ts](../apps/api/health_observations.ts), [apps/console/health_view.ts](../apps/console/health_view.ts), [tests/health_observations_test.py](../tests/health_observations_test.py), [scripts/qualify_health.py](../scripts/qualify_health.py), [docs/planning/evidence/dev025-internal-health.json](../docs/planning/evidence/dev025-internal-health.json), [docs/planning/evidence/dev025-browser-review.json](../docs/planning/evidence/dev025-browser-review.json).
+
+- Implementation brief: [Show evidence-backed internal health](tasks/DEV-025.md).
+
+### DEV-026
+
+**Deliver scoped redacted reports and downloads**
+
+**Description:** Render human reports and authorized JSON/JUnit artifacts with manifest/version/source/completeness links; foreign or revoked downloads fail.
+
+State: **Partial**. Original release: R0. Package: PC-05. Responsible discipline: Console/platform. Relative size: M.
+
+- Current subset: Coherent included-evidence inspection, shared source/version/inventory manifests, independent recording completeness and qualification, bounded entitled JSON/JUnit preparation and audited downloads. Actual saved artifacts, body/source failure and explicit retry, revocation, expiry and focus qualified locally; 368 engineering tests and 266 standalone native checks passed.
+- Remaining work: Complete whole SCN-17/AC-17, actual browser 200-percent zoom and full rendered accessibility/release acceptance; public sharing remains outside this local scope.
+- Complete only when: Allowed downloads contain complete redacted evidence; foreign/revoked/expired requests fail at delivery time.
+- Prerequisites: [DEV-023](#dev-023), [DEV-013](#dev-013), [DEV-024](#dev-024).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/run_inspection.ts](../apps/api/run_inspection.ts), [apps/api/artifact_manifest.ts](../apps/api/artifact_manifest.ts), [apps/api/reports.ts](../apps/api/reports.ts), [apps/console/report_view.ts](../apps/console/report_view.ts), [packages/contracts/artifacts.ts](../packages/contracts/artifacts.ts), [docs/47_report_manifest_and_delivery_contract.md](../docs/47_report_manifest_and_delivery_contract.md), [docs/planning/evidence/dev026-report-manifests.json](../docs/planning/evidence/dev026-report-manifests.json), [docs/planning/evidence/dev026-browser-review.json](../docs/planning/evidence/dev026-browser-review.json).
+
+- Implementation brief: [Deliver scoped redacted reports and downloads](tasks/DEV-026.md).
+
+### DEV-027
+
+**Replace shape checks with offline schema validation**
+
+**Description:** Generate supported action forms from the pinned artifact, field-level errors and saved synthetic examples; prove zero send capability in R0.
+
+State: **Partial**. Original release: R0. Package: PC-05. Responsible discipline: Console/protocol. Relative size: M.
+
+- Current subset: 28 private schema-derived request forms, original validated synthetic examples, safe bounded nested field diagnostics, zero-dispatch validation and reusable versioned example files. 130 affected-boundary engineering tests and focused approved browser edit/error/download/import/outage/recovery/access/mobile review passed.
+- Remaining work: Complete whole SCN-23/AC-23, actual 200-percent browser zoom and full rendered accessibility/release acceptance; protocol send remains a separate later scope.
+- Complete only when: Every released offline action example passes the pinned validator; missing fields fail without any transport call.
+- Prerequisites: [DEV-015](#dev-015), [DEV-006](#dev-006).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/offline_forms.ts](../apps/api/offline_forms.ts), [apps/api/ocpp16.ts](../apps/api/ocpp16.ts), [apps/console/playground.ts](../apps/console/playground.ts), [tests/offline_playground_test.py](../tests/offline_playground_test.py), [docs/48_offline_playground_contract.md](../docs/48_offline_playground_contract.md), [docs/planning/evidence/dev027-offline-playground.json](../docs/planning/evidence/dev027-offline-playground.json), [docs/planning/evidence/dev027-browser-review.json](../docs/planning/evidence/dev027-browser-review.json).
+
+- Implementation brief: [Replace shape checks with offline schema validation](tasks/DEV-027.md).
+
+### DEV-028
+
+**Enable the real local first-run console**
+
+**Description:** Connect local access, workspace/environment context, station creation, saved suite, run start, detail and rerun to real /v1 records. Keep public synthetic routes isolated.
+
+State: **Partial**. Original release: R0. Package: PC-05. Responsible discipline: Console. Relative size: L.
+
+- Current subset: Reviewed new-run preparation preserves actual admitted defaults/cases/overrides/no-case input and exact source context; current source/authority/revision checks prevent silent substitution. Account-scoped drafts, safe sign-in return and current-session-only cross-tab recovery implemented. 124 affected tests and isolated real-account email/MFA/onboarding/station/run/repeat/mobile review passed.
+- Remaining work: Complete browser signup/recovery/enrollment and environment-switch/uncertain-admission/outage matrix, actual 200-percent zoom and full rendered/release acceptance.
+- Complete only when: A new verified user completes the real local workflow and recovers from denied, unavailable and stale-state cases.
+- Prerequisites: [DEV-008](#dev-008), [DEV-014](#dev-014), [DEV-021](#dev-021), [DEV-024](#dev-024).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/console/runs.ts](../apps/console/runs.ts), [apps/console/auth.ts](../apps/console/auth.ts), [apps/console/onboarding.ts](../apps/console/onboarding.ts), [packages/contracts/console_workflow.ts](../packages/contracts/console_workflow.ts), [docs/49_signed_in_workflow_and_rerun_contract.md](../docs/49_signed_in_workflow_and_rerun_contract.md), [docs/planning/evidence/dev028-console-workflow.json](../docs/planning/evidence/dev028-console-workflow.json), [docs/planning/evidence/dev028-browser-review.json](../docs/planning/evidence/dev028-browser-review.json).
+
+- Implementation brief: [Enable the real local first-run console](tasks/DEV-028.md).
+
+### DEV-029
+
+**Finish the original product-led website**
+
+**Description:** Reuse the owner-selected codex-neutral@1 system, outcome-led hero, product navigation, original previews and exact coverage labels; every active CTA leads to an available account/demo/docs flow.
+
+State: **Partial**. Original release: R0. Package: PC-17. Responsible discipline: UI/content. Relative size: M.
+
+- Current subset: Original neutral website now has six current-product guides, dedicated SDK/CLI/read-only MCP/skill pages, accurate scoped API/onboarding/troubleshooting/changelog guidance and usable next actions. 72 tests include actual HTTP route/fragment/publication checks and real native/Keycloak execution of both published SDK examples; focused desktop/mobile/keyboard/theme review corrected 320px header overflow. Current selected1.6/201 scope, terminal journal, JSON-only201 vs JSON/JUnit1.6 and CLI limits are corrected in the public copy. Eighteen actual static HTTP methods and four focused browser groups pass, including actual200% and390px; the merged copy/contrast site is active with19 database table hashes and seven protected configurations unchanged.
+- Remaining work: Full rendered accessibility/zoom and whole release/publication acceptance; later solution/resource/search/commercial/legal/delivery work remains tracked separately.
+- Complete only when: Each public CTA reaches a working flow; every support claim links to accepted coverage and demo data is labelled.
+- Prerequisites: [DEV-028](#dev-028).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [scripts/pages.py](../scripts/pages.py), [apps/website](../apps/website), [docs/50_public_product_website_contract.md](../docs/50_public_product_website_contract.md), [scripts/website_content.py](../scripts/website_content.py), [docs/planning/evidence/dev029-public-website.json](../docs/planning/evidence/dev029-public-website.json), [docs/planning/evidence/dev029-browser-review.json](../docs/planning/evidence/dev029-browser-review.json), [docs/planning/evidence/dev029-public-copy.json](../docs/planning/evidence/dev029-public-copy.json), [docs/planning/evidence/dev029-public-css-activation.json](../docs/planning/evidence/dev029-public-css-activation.json).
+
+- Implementation brief: [Finish the original product-led website](tasks/DEV-029.md).
+
+### DEV-030
+
+**Harden the isolated charging preview**
+
+**Description:** Retain Perry/WASM full workflow, failure inspection, reduced-motion static state and explicit synthetic sample report; verify that public previews never call product transports.
+
+State: **Partial**. Original release: R0. Package: PC-17. Responsible discipline: UI/QA. Relative size: M.
+
+- Current subset: Perry/WASM lifecycle, priority pause on hidden/preference/dialog changes, static reduced-motion/manual path, pending disabled initialization, immediate load failure and late recovery implemented. 74 affected tests include actual compiled WASM with transports denied and nine shipped-bridge host cases; isolated real browser completion/failure/report/focus/reset/mobile/asset-outage recovery passed.
+- Remaining work: Full cross-origin browser network instrumentation, actual browser motion preference, complete assistive-technology/contrast/zoom and whole release/publication acceptance.
+- Complete only when: The public preview completes its workflow without a private API or live target request and remains usable without motion.
+- Prerequisites: None.
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/website/src/demo.ts](../apps/website/src/demo.ts), [tests/test_workflow.py](../tests/test_workflow.py), [tests/test_http.py](../tests/test_http.py), [docs/51_isolated_public_preview_contract.md](../docs/51_isolated_public_preview_contract.md), [tests/preview_bridge.mjs](../tests/preview_bridge.mjs), [docs/planning/evidence/dev030-public-preview.json](../docs/planning/evidence/dev030-public-preview.json), [docs/planning/evidence/dev030-browser-review.json](../docs/planning/evidence/dev030-browser-review.json).
+
+- Implementation brief: [Harden the isolated charging preview](tasks/DEV-030.md).
+
+### DEV-031
+
+**Make enquiry availability truthful**
+
+**Description:** Show unconfigured status by default. Implement bounded validation and delivery-result behavior only with a configured approved integration; never show fake success.
+
+State: **Partial**. Original release: R0. Package: PC-17. Responsible discipline: UI/platform. Relative size: M.
+
+- Current subset: Disabled-by-default contact/demo/plan availability, strict input/origin validation, protected fixed local callback, real validated receipts, salted minimal metadata, fenced exact-key retry/rotation/restart handling and bounded budgets implemented. 161 affected tests and isolated actual browser validation/uncertainty/retry/focus/theme/mobile/outage/recovery/final-receipt checks passed.
+- Remaining work: D11 external provider/destination/routing/credential activation and qualification; complete pending/edit/availability-focus rendered matrix and full accessibility/zoom/release acceptance.
+- Complete only when: Configured delivery produces a real receipt; unavailable or failed delivery never displays success.
+- Prerequisites: [DEV-006](#dev-006).
+- Owner decision/configuration: D11.
+- Inspected source or existing evidence: [scripts/pages.py](../scripts/pages.py), [docs/specs/website.md](../docs/specs/website.md), [docs/52_enquiry_delivery_contract.md](../docs/52_enquiry_delivery_contract.md), [apps/api/enquiries.ts](../apps/api/enquiries.ts), [apps/website/src/enquiries.ts](../apps/website/src/enquiries.ts), [docs/planning/evidence/dev031-enquiry-delivery.json](../docs/planning/evidence/dev031-enquiry-delivery.json), [docs/planning/evidence/dev031-browser-review.json](../docs/planning/evidence/dev031-browser-review.json).
+
+- Implementation brief: [Make enquiry availability truthful](tasks/DEV-031.md).
+
+### DEV-032
+
+**Publish tested local onboarding guidance**
+
+**Description:** Document actual prerequisites and scoped package-manager selection, real account setup, first station/suite/run, evidence and safe recovery; keep fixture identities separate and exclude internal requirements/unavailable installers from customer output.
+
+State: **Partial**. Original release: R0. Package: PC-17. Responsible discipline: Developer experience. Relative size: M.
+
+- Current subset: Published local setup/first-run/recovery guide with scoped npm pin selection. Clean source/dependency/runtime qualification executes documented commands and 68 tests against independent actual application services; the same publicly registered account completes verification/recovery/MFA/onboarding/Passed and Failed runs, reports and restart recovery with preserved evidence/new epochs. Focused 320px/copy/keyboard/theme guide review passed.
+- Remaining work: Interactive browser password/authenticator enrollment and complete accessibility/zoom/whole release acceptance; other host/installer compatibility remains separately qualified.
+- Complete only when: A new reader completes setup, first run, failure investigation and recovery without undocumented fixtures.
+- Prerequisites: [DEV-028](#dev-028), [DEV-026](#dev-026), [DEV-027](#dev-027).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [README.md](../README.md), [docs/17_local_execution_delivery.md](../docs/17_local_execution_delivery.md), [docs/19_identity_and_tenant_onboarding.md](../docs/19_identity_and_tenant_onboarding.md), [docs/53_customer_local_onboarding_contract.md](../docs/53_customer_local_onboarding_contract.md), [scripts/qualify_customer_onboarding.py](../scripts/qualify_customer_onboarding.py), [tests/customer_onboarding_test.py](../tests/customer_onboarding_test.py), [docs/planning/evidence/dev032-customer-onboarding.json](../docs/planning/evidence/dev032-customer-onboarding.json), [docs/planning/evidence/dev032-browser-review.json](../docs/planning/evidence/dev032-browser-review.json).
+
+- Implementation brief: [Publish tested local onboarding guidance](tasks/DEV-032.md).
+
+### DEV-033
+
+**Verify shared operational UI states**
+
+**Description:** Review shared tokens/components, compact list/detail/log paths, loading/empty/error/success, keyboard/focus, screen reader, 200% zoom and mobile layouts on real local screens.
+
+State: **Partial**. Original release: R0. Package: PC-05. Responsible discipline: UI/QA. Relative size: L.
+
+- Current subset: Shared pending/uncertain form controls and focus recovery, Viewer-safe station route, named code/table regions, measured neutral contrast and intermediate header reflow are implemented. 103 affected tests and recorded role/theme/responsive/native-result/error recovery browser observations pass within their stated limits. Separate finite administration phases now record actual native200%, genuine390px/light-dark/reduced-motion static usability, Settings/target/Health states, Team focus and recipient naming corrections, committed-write/list503 recovery and fresh Viewer restrictions. Read-only documentation-viewer14-group search/filter/detail/keyboard/390/theme/actual200/reduced-motion observations are separately pinned; all226 embedded documents have headings and explicit descriptions. Source-derived contrast review found readable stale-result text faded below4.5:1. Four container-opacity declarations were removed; measured muted-on-surface contrast is5.742 light and7.175 dark. A scoped authorization action rule prevents character-level wrapping. Four source-derived contrast regressions and separate finite actual component browser checks pass. Whole rendered/WCAG conformance remains open; static activation is tracked separately.
+- Remaining work: Complete full screen-reader/assistive-technology and measured whole contrast/compositing, every applicable role/state/account/invitation and loading/network transition, full motion conformance, pointer source-link follow-up and whole release acceptance. Actual200%/reduced-motion results are finite named-screen observations, not a full matrix; original source/evidence backlinks were resolved on disk but not browser-followed outside the static copy.
+- Complete only when: Loading, empty, error, success, focus and contrast checks pass on the complete screen matrix with recorded evidence.
+- Prerequisites: [DEV-028](#dev-028), [DEV-024](#dev-024), [DEV-026](#dev-026).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/console](../apps/console), [docs/93_ui_ux_guidelines.md](../docs/93_ui_ux_guidelines.md), [tests/test_http.py](../tests/test_http.py), [docs/54_operational_accessibility_contract.md](../docs/54_operational_accessibility_contract.md), [docs/planning/ui_state_matrix.json](../docs/planning/ui_state_matrix.json), [docs/planning/evidence/dev033-ui-states.json](../docs/planning/evidence/dev033-ui-states.json), [docs/planning/evidence/dev033-browser-review.json](../docs/planning/evidence/dev033-browser-review.json), [scripts/qualify_ui_states.py](../scripts/qualify_ui_states.py), [docs/planning/evidence/dev033-team-accessibility.json](../docs/planning/evidence/dev033-team-accessibility.json), [docs/planning/evidence/dev033-docs-viewer.json](../docs/planning/evidence/dev033-docs-viewer.json), [docs/planning/evidence/dev033-stale-contrast.json](../docs/planning/evidence/dev033-stale-contrast.json), [tests/ui_contrast_test.py](../tests/ui_contrast_test.py), [docs/planning/evidence/dev029-public-css-activation.json](../docs/planning/evidence/dev029-public-css-activation.json).
+
+- Implementation brief: [Verify shared operational UI states](tasks/DEV-033.md).
+
+### DEV-034
+
+**Package reproducible local startup and recovery**
+
+**Description:** Wire actual migrate/seed/start/stop/reset tooling, readiness checks, clear port/config errors and isolated data handling. Native services must shut down cleanly without leaving test processes.
+
+State: **Partial**. Original release: R0. Package: PC-05. Responsible discipline: Platform/QA. Relative size: M.
+
+- Current subset: Private coordinator ownership journal, exclusive lock, actual status/stop/explicit orphan recovery and current setup guidance are implemented. Nine real process/data recovery drills and 77 unit/viewer executions pass; actual private dump/isolated restore retains the canary and migration ledger.
+- Remaining work: Destructive reset and live restore remain unavailable pending the complete scoped retention/recovery contract. Identity backup and whole release acceptance remain open.
+- Complete only when: Startup/restart/stop recover cleanly and never change an unrelated process, cluster or user's data.
+- Prerequisites: [DEV-005](#dev-005), [DEV-022](#dev-022), [DEV-013](#dev-013).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [scripts/dev_local.py](../scripts/dev_local.py), [scripts/local_db.py](../scripts/local_db.py), [scripts/identity.py](../scripts/identity.py), [scripts/local_runtime.py](../scripts/local_runtime.py), [scripts/qualify_local_runtime.py](../scripts/qualify_local_runtime.py), [docs/55_local_runtime_recovery_contract.md](../docs/55_local_runtime_recovery_contract.md), [docs/planning/evidence/dev034-local-runtime.json](../docs/planning/evidence/dev034-local-runtime.json).
+
+- Implementation brief: [Package reproducible local startup and recovery](tasks/DEV-034.md).
+
+### DEV-035
+
+**Accept the complete local R0 release**
+
+**Description:** Run the release-qualified R0 scenarios, isolation/redaction/limits/restart and real transport workflow; attach immutable evidence and reviewer findings. Existing preview tests are only regression coverage.
+
+State: **Partial**. Original release: R0. Package: PC-05. Responsible discipline: QA/release. Relative size: L.
+
+- Current subset: Generated an assertion/evidence index for 12 local scenario branches and 14 NFRs. A separate pinned pre-DEV-036 binary completed 1229 passing charges over 600.719 seconds with 8444 read and 24580 capture-to-API visibility samples, no errors or observed overshoot, and recorded sampled resources.
+- Remaining work: Close incomplete tasks 001-034; execute and review every required local release assertion, full accessibility and browser display/network checks. Requalify measurements against the final release artifact; the current compatibility-fixed API is a different binary. No full R0/SCN/AC acceptance is recorded.
+- Complete only when: Each required R0 assertion has fixture, expected/actual, artifact and reviewer evidence; no unresolved blocking defect remains.
+- Prerequisites: [DEV-023](#dev-023), [DEV-024](#dev-024), [DEV-025](#dev-025), [DEV-026](#dev-026), [DEV-027](#dev-027), [DEV-029](#dev-029), [DEV-030](#dev-030), [DEV-031](#dev-031), [DEV-032](#dev-032), [DEV-033](#dev-033), [DEV-034](#dev-034).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/10_delivery_and_acceptance.md](../docs/10_delivery_and_acceptance.md), [docs/05_non_functional_requirements.md](../docs/05_non_functional_requirements.md), [docs/56_local_release_qualification_contract.md](../docs/56_local_release_qualification_contract.md), [scripts/qualify_local_workload.py](../scripts/qualify_local_workload.py), [docs/planning/r0_release_matrix.json](../docs/planning/r0_release_matrix.json), [docs/planning/evidence/dev035-native-workload.json](../docs/planning/evidence/dev035-native-workload.json), [scripts/release_matrix.py](../scripts/release_matrix.py).
+
+- Implementation brief: [Accept the complete local R0 release](tasks/DEV-035.md).
+
+
+## W2
+
+**Complete real accounts, privacy and sharing**
+
+### DEV-070
+
+**Qualify self-hosted Keycloak integration**
+
+**Description:** Pin stable service/client artifacts; implement supported OIDC interfaces and issuer/subject mappings; reject local development identities outside local mode.
+
+State: **Partial**. Original release: R1. Package: PC-06. Responsible discipline: Identity/platform. Relative size: L.
+
+- Current subset: Local real Keycloak OIDC/PKCE, introspection/UserInfo and stable subject accounts work.
+- Remaining work: Complete dependency/outage/recovery/session and hosted configuration qualification.
+- Complete only when: Real tokens, issuer/client constraints, logout and outage cases fail closed; fixture identities cannot authenticate remotely.
+- Prerequisites: [DEV-035](#dev-035), [DEV-008](#dev-008).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [scripts/identity.py](../scripts/identity.py), [apps/api/auth.ts](../apps/api/auth.ts), [tests/identity_integration.py](../tests/identity_integration.py).
+
+- Implementation brief: [Qualify self-hosted Keycloak integration](tasks/DEV-070.md).
+
+### DEV-071
+
+**Deliver public signup with three login methods**
+
+**Description:** Implement verified email/password, Google and GitHub through Keycloak; isolated workspace setup, safe account linking, recovery and sessions; no manual admission gate.
+
+State: **Partial**. Original release: R1. Package: PC-06. Responsible discipline: Identity/UI. Relative size: L.
+
+- Current subset: Public email signup, verification/recovery and tenant creation work; social broker templates exist.
+- Remaining work: Activate and qualify Google/GitHub, safe linking and provider failure/recovery after credentials arrive.
+- Complete only when: All three real login paths create/access the correct account and tenant without email-only implicit merging.
+- Prerequisites: [DEV-070](#dev-070).
+- Owner decision/configuration: C01, C02.
+- Inspected source or existing evidence: [apps/console/login.ts](../apps/console/login.ts), [apps/console/onboarding.ts](../apps/console/onboarding.ts), [scripts/identity.py](../scripts/identity.py).
+
+- Implementation brief: [Deliver public signup with three login methods](tasks/DEV-071.md).
+
+### DEV-072
+
+**Require administrator MFA across every login path**
+
+**Description:** Gate new creator and promoted-administrator access on enrolled MFA assurance; optional enrollment for other members. Qualify chosen factors, recovery and revoked sessions.
+
+State: **Partial**. Original release: R1. Package: PC-06. Responsible discipline: Identity/security. Relative size: L.
+
+- Current subset: Creator/admin MFA and persistent optional non-admin MFA work for local password accounts.
+- Remaining work: Qualify promotion, recovery, weak sessions and administrator MFA across both social providers.
+- Complete only when: No login or stale pre-promotion session bypasses administrator MFA; recovery preserves the platform assurance requirement.
+- Prerequisites: [DEV-071](#dev-071).
+- Owner decision/configuration: C01.
+- Inspected source or existing evidence: [apps/api/auth.ts](../apps/api/auth.ts), [apps/console/onboarding.ts](../apps/console/onboarding.ts), [tests/identity_integration.py](../tests/identity_integration.py).
+
+- Implementation brief: [Require administrator MFA across every login path](tasks/DEV-072.md).
+
+### DEV-073
+
+**Deliver hosted memberships and account administration**
+
+**Description:** Add actual invitation expiry/single use, workspace switching, scoped role changes, profile/session settings and last-admin guards; organization grouping never implies membership.
+
+State: **Partial**. Original release: R1. Package: PC-06. Responsible discipline: Platform/console. Relative size: M.
+
+- Current subset: Recipient-bound invitations, role revisions, workspace switching and last-admin guards exist.
+- Remaining work: Complete invitation mail delivery, profile/session administration and full expiry/race/revocation coverage.
+- Complete only when: Expired/reused invitations fail, changed roles apply promptly and the last active Administrator cannot be removed.
+- Prerequisites: [DEV-072](#dev-072).
+- Owner decision/configuration: C02.
+- Inspected source or existing evidence: [apps/api/membership.ts](../apps/api/membership.ts), [apps/console/team.ts](../apps/console/team.ts), [apps/console/onboarding.ts](../apps/console/onboarding.ts).
+
+- Implementation brief: [Deliver hosted memberships and account administration](tasks/DEV-073.md).
+
+### DEV-074
+
+**Implement hosted privacy and deletion controls**
+
+**Description:** Separate optional analytics consent, account versus shared-data ownership, export/deletion status and backup/legal retention; configure owned legal/security-contact content.
+
+State: **Not started**. Original release: R1. Package: PC-06. Responsible discipline: Privacy/platform. Relative size: L.
+
+- Current subset: Account deletion and full privacy controls are not implemented.
+- Remaining work: Build own-data export/deletion jobs, shared-data ownership/last-admin safeguards, consent and retention/tombstone behavior.
+- Complete only when: Deletion/export are authorized, resumable and scoped; required shared records remain protected and backup policy is explicit.
+- Prerequisites: [DEV-073](#dev-073), [DEV-013](#dev-013).
+- Owner decision/configuration: D07.
+- Inspected source or existing evidence: [docs/specs/product_access.md](../docs/specs/product_access.md), [docs/08_security_and_permissions.md](../docs/08_security_and_permissions.md).
+
+- Implementation brief: [Implement hosted privacy and deletion controls](tasks/DEV-074.md).
+
+### DEV-075
+
+**Release expiring authorized evidence sharing**
+
+**Description:** Implement scoped sharing grants, expiry/revocation and download-time authorization; no public access through predictable artifact URLs.
+
+State: **Not started**. Original release: R1. Package: PC-06. Responsible discipline: Platform/security. Relative size: M.
+
+- Current subset: Reports require current authenticated access; expiring sharing is not delivered.
+- Remaining work: Add explicit scope-bound sharing grants, expiry/revocation and delivery-time entitlement checks.
+- Complete only when: Expired/revoked/foreign shares cannot resolve or download artifacts; no predictable URL grants access.
+- Prerequisites: [DEV-073](#dev-073), [DEV-026](#dev-026).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/specs/observability.md](../docs/specs/observability.md), [docs/specs/product_access.md](../docs/specs/product_access.md).
+
+- Implementation brief: [Release expiring authorized evidence sharing](tasks/DEV-075.md).
+
+
+## W3
+
+**Complete developer tooling and automation**
+
+### DEV-036
+
+**Generate the reviewed operation catalog**
+
+**Description:** Define stable operation IDs, schemas, scopes, read/write classes, pagination/idempotency and operation lifecycle; generate discovery from reviewed released contracts.
+
+State: **Partial**. Original release: R1. Package: PC-08. Responsible discipline: Developer experience. Relative size: M.
+
+- Current subset: Current local-v1.28 catalog has95 released operations with explicit client dispositions. Exact-operation selection is active in the normal local API/CLI/console, preserving omission defaults and frozen ceilings. Separate controlled25/DOM20, candidate native16, old-server compatibility1, central native16 and corrected-build browser12 groups pass. A missing browser module was repaired with a five-case static-import publication guard. Guarded paired activation preserved19 tables and seven protected configurations; no migration or protocol expansion.
+- Remaining work: Complete success/error/request/response parity for every released operation across every client and whole SCN-28/AC-28/NFR-17 acceptance. Broader browser/role/assistive-technology coverage and registry/hosted distribution remain separate.
+- Complete only when: Every released operation has matching schemas and an explicit UI/CLI/SDK/MCP/documentation disposition.
+- Prerequisites: [DEV-006](#dev-006), [DEV-023](#dev-023).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [packages/contracts/catalog.ts](../packages/contracts/catalog.ts), [scripts/generate_clients.py](../scripts/generate_clients.py), [packages/clients/parity.json](../packages/clients/parity.json), [docs/57_developer_catalog_discovery_contract.md](../docs/57_developer_catalog_discovery_contract.md), [packages/contracts/client_dispositions.json](../packages/contracts/client_dispositions.json), [tests/catalog_discovery_test.py](../tests/catalog_discovery_test.py), [scripts/qualify_client_discovery.py](../scripts/qualify_client_discovery.py), [docs/planning/evidence/dev036-client-discovery.json](../docs/planning/evidence/dev036-client-discovery.json), [docs/planning/evidence/dev045-journal-developer.json](../docs/planning/evidence/dev045-journal-developer.json), [docs/specs/developer_operation_selection.md](../docs/specs/developer_operation_selection.md), [docs/planning/evidence/dev036-operation-selection.json](../docs/planning/evidence/dev036-operation-selection.json), [packages/contracts/operation_selection.ts](../packages/contracts/operation_selection.ts), [apps/console/operation_selection_ui.ts](../apps/console/operation_selection_ui.ts), [tests/operation_selection_test.py](../tests/operation_selection_test.py), [tests/operation_selection_ui_test.py](../tests/operation_selection_ui_test.py), [tests/test_build_import_graph.py](../tests/test_build_import_graph.py), [docs/planning/evidence/dev036-operation-selection-central.json](../docs/planning/evidence/dev036-operation-selection-central.json), [docs/planning/evidence/dev036-operation-selection-ui.json](../docs/planning/evidence/dev036-operation-selection-ui.json), [docs/planning/evidence/dev036-operation-selection-activation.json](../docs/planning/evidence/dev036-operation-selection-activation.json).
+
+- Implementation brief: [Generate the reviewed operation catalog](tasks/DEV-036.md).
+
+### DEV-037
+
+**Implement developer credentials and local sign-in storage**
+
+**Description:** Complete show-once grant creation/expiry/revocation/rotation, scoped browser authorization through the selected Keycloak service, OS credential storage and explicit CI service-token precedence.
+
+State: **Partial**. Original release: R1. Package: PC-08. Responsible discipline: Platform/security. Relative size: L.
+
+- Current subset: Scoped show-once grants, real verified/MFA account browser consent, exact loopback/S256/one-use exchange, connected-app self-revocation, native macOS encrypted storage, explicit CI precedence and fixture selection, secret-free status/logout and storage-failure recovery. 165 regression tests, six native OS-store and six pipe cases pass; focused consent denial/mobile/theme/keyboard review recorded.
+- Remaining work: Full interactive browser approval and locked-store prompts, complete credential/accessibility/release acceptance and additional OS providers remain unqualified. Local first-party client only; no remote third-party OAuth activation.
+- Complete only when: All credential sources obey scope/expiry/revocation, safe precedence and no plaintext or diagnostic fallback leakage.
+- Prerequisites: [DEV-036](#dev-036), [DEV-008](#dev-008).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/credentials.ts](../apps/api/credentials.ts), [apps/console/developers.ts](../apps/console/developers.ts), [tests/identity_integration.py](../tests/identity_integration.py), [docs/58_developer_login_and_keyring_contract.md](../docs/58_developer_login_and_keyring_contract.md), [apps/cli/private_process.ts](../apps/cli/private_process.ts), [tests/cli_private_process_native.ts](../tests/cli_private_process_native.ts), [scripts/qualify_cli_pipes.py](../scripts/qualify_cli_pipes.py), [docs/planning/evidence/dev037-private-pipes.json](../docs/planning/evidence/dev037-private-pipes.json), [apps/api/developer_authorization.ts](../apps/api/developer_authorization.ts), [apps/api/migrations/037_developer_authorizations.sql](../apps/api/migrations/037_developer_authorizations.sql), [apps/console/developer_consent.ts](../apps/console/developer_consent.ts), [apps/cli/developer_login.ts](../apps/cli/developer_login.ts), [apps/cli/keyring.ts](../apps/cli/keyring.ts), [tests/developer_authorization_test.py](../tests/developer_authorization_test.py), [scripts/qualify_developer_login.py](../scripts/qualify_developer_login.py), [docs/planning/evidence/dev037-developer-login.json](../docs/planning/evidence/dev037-developer-login.json), [docs/planning/evidence/dev037-native-keyring.json](../docs/planning/evidence/dev037-native-keyring.json), [docs/planning/evidence/dev037-consent-browser.json](../docs/planning/evidence/dev037-consent-browser.json).
+
+- Implementation brief: [Implement developer credentials and local sign-in storage](tasks/DEV-037.md).
+
+### DEV-038
+
+**Ship the discoverable command line**
+
+**Description:** Implement help/schema/human/JSON modes, bounded file/stdin inputs, submit/watch/cancel/export, safe retries and stable exits; qualify each supported OS independently.
+
+State: **Partial**. Original release: R1. Package: PC-08. Responsible discipline: Developer experience. Relative size: L.
+
+- Current subset: Current-host native CLI has exact account-free schema/discovery, command help, default JSON/explicit human tables and qualification, bounded UTF-8 regular-file/stdin input with five-second EOF, pre-authentication generic catalog body validation, original-key replay/conflict, safe typed errors and unchanged gate/JUnit semantics. 138 affected regression tests passed.
+- Remaining work: Full every-operation/every-client DX acceptance and D12 supported installer/OS/architecture distribution matrix. Only the actual local macOS source-built binary is qualified; no untested downloads offered.
+- Complete only when: DX command/output/exit fixtures pass on each offered OS/architecture; only qualified binaries are downloadable.
+- Prerequisites: [DEV-036](#dev-036), [DEV-037](#dev-037), [DEV-023](#dev-023).
+- Owner decision/configuration: D12.
+- Inspected source or existing evidence: [apps/cli/main.ts](../apps/cli/main.ts), [apps/cli/skills.ts](../apps/cli/skills.ts), [docs/59_discoverable_cli_contract.md](../docs/59_discoverable_cli_contract.md), [apps/cli/input.ts](../apps/cli/input.ts), [apps/cli/output.ts](../apps/cli/output.ts), [apps/cli/call.ts](../apps/cli/call.ts), [tests/cli_contract_test.py](../tests/cli_contract_test.py), [scripts/qualify_discoverable_cli.py](../scripts/qualify_discoverable_cli.py), [docs/planning/evidence/dev038-discoverable-cli.json](../docs/planning/evidence/dev038-discoverable-cli.json).
+
+- Implementation brief: [Ship the discoverable command line](tasks/DEV-038.md).
+
+### DEV-039
+
+**Integrate scheduled and CI-triggered runs**
+
+**Description:** Persist trigger/commit identity, deduplicate schedule ticks and implement non-overlap/misfire semantics plus incomplete-evidence CI failure.
+
+State: **Partial**. Original release: R1. Package: PC-08. Responsible discipline: Runner/platform. Relative size: M.
+
+- Current subset: Durable scoped CI execution/commit identity, cross-key concurrent deduplication and canonical conflicts; caller-supplied provenance in results/UI, current typed CLI/SDK inputs and tested provider-neutral CI example. Scheduled run/tick linkage is atomic; competing/stale/killed/finalizer-failed/dependency-interrupted workers recover the original tick and current authority without catch-up bursts. 193 affected regressions pass, including sixteen owned real-account/native fault cases.
+- Remaining work: Complete rendered CI-provenance/schedule-recovery accessibility, full every-client and SCN/AC/release acceptance. Hosted runner access and code-host commit verification are not activated.
+- Complete only when: Duplicate ticks/triggers have one run; revoked access stops admission and incomplete evidence fails CI.
+- Prerequisites: [DEV-038](#dev-038), [DEV-011](#dev-011).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/schedules.ts](../apps/api/schedules.ts), [apps/console/schedules.ts](../apps/console/schedules.ts), [docs/60_ci_trigger_and_schedule_recovery_contract.md](../docs/60_ci_trigger_and_schedule_recovery_contract.md), [apps/api/migrations/038_ci_triggers.sql](../apps/api/migrations/038_ci_triggers.sql), [packages/contracts/triggers.ts](../packages/contracts/triggers.ts), [apps/api/run_store.ts](../apps/api/run_store.ts), [tests/ci_schedule_test.py](../tests/ci_schedule_test.py), [tests/schedule_tick_native.ts](../tests/schedule_tick_native.ts), [scripts/ci_run.py](../scripts/ci_run.py), [scripts/qualify_ci_schedule.py](../scripts/qualify_ci_schedule.py), [docs/planning/evidence/dev039-ci-schedule.json](../docs/planning/evidence/dev039-ci-schedule.json).
+
+- Implementation brief: [Integrate scheduled and CI-triggered runs](tasks/DEV-039.md).
+
+### DEV-040
+
+**Deliver inspectable result webhooks**
+
+**Description:** Implement destination approval, supported signing library integration, event IDs, replay-window validation, bounded retry and delivery history. No notification destination is preconfigured.
+
+State: **Partial**. Original release: R1. Package: PC-08. Responsible discipline: Platform/security. Relative size: M.
+
+- Current subset: Human Administrator/MFA approved local aliases, scoped read-grant bindings, original-key/revision controls and reviewed replacement; stable minimal signed result events, fenced durable attempts and five-attempt bounded retry; independent delivery history/exact event inspection and no verdict changes. Native HMAC signing/window checks, protected disabled bootstrap and 90-day payload purge with replay-preventing identity tombstones. 211 affected regressions and eight separate native signature cases passed; focused desktop/mobile/theme/keyboard/unconfigured review corrected heading hierarchy.
+- Remaining work: D11 external destination/secrets/routing and actual live delivery acceptance; browser notification/binding submissions, full pointer/AT/zoom/motion/every-role-state and SCN/AC/client/release acceptance. No external receiver is configured.
+- Complete only when: Lost responses, duplicate/reordered events and denied destinations produce one explainable delivery outcome without secret leakage.
+- Prerequisites: [DEV-036](#dev-036), [DEV-023](#dev-023).
+- Owner decision/configuration: D11.
+- Inspected source or existing evidence: [docs/specs/automation.md](../docs/specs/automation.md), [docs/61_result_webhook_delivery_contract.md](../docs/61_result_webhook_delivery_contract.md), [apps/api/migrations/039_result_webhooks.sql](../apps/api/migrations/039_result_webhooks.sql), [apps/api/webhook_admin.ts](../apps/api/webhook_admin.ts), [apps/api/webhook_config.ts](../apps/api/webhook_config.ts), [apps/api/webhook_worker.ts](../apps/api/webhook_worker.ts), [packages/contracts/webhook_signature.ts](../packages/contracts/webhook_signature.ts), [apps/console/webhooks.ts](../apps/console/webhooks.ts), [scripts/configure_webhooks.py](../scripts/configure_webhooks.py), [tests/webhook_delivery_test.py](../tests/webhook_delivery_test.py), [tests/webhook_signature_native.ts](../tests/webhook_signature_native.ts), [scripts/qualify_result_webhooks.py](../scripts/qualify_result_webhooks.py), [docs/planning/evidence/dev040-result-webhooks.json](../docs/planning/evidence/dev040-result-webhooks.json), [docs/planning/evidence/dev040-delivery-browser.json](../docs/planning/evidence/dev040-delivery-browser.json).
+
+- Implementation brief: [Deliver inspectable result webhooks](tasks/DEV-040.md).
+
+### DEV-041
+
+**Release CLI and API customer guides**
+
+**Description:** Generate released endpoint/CLI docs, auth, async polling, errors/quotas, compatibility and changelog; execute each quickstart against synthetic targets.
+
+State: **Partial**. Original release: R1. Package: PC-17. Responsible discipline: Developer experience. Relative size: M.
+
+- Current subset: Generated local-v1.28/95-operation reference and explicit local-package prerequisites. Separate five clean artifact checks use declared npm10.8.2, Python wheel/sdist and TypeScript tarball without source fallback. The installed-package TypeScript authorization quickstart and Python SDK workflow separately passed against the actual native API with real PKCE/MFA and a public exact seven-operation credential. Package READMEs and public setup now require the TypeScript build before install; no registry publication. Historical89/reference-browser proof remains separate.
+- Remaining work: Complete every-operation/client quickstart and full SCN-39/AC-39/release/assistive-technology/zoom acceptance; additional OS/runtime installation matrix and D12 publication/license decisions remain open. Hosted/provider prerequisites stay explicit.
+- Complete only when: Every published local quickstart executes; unavailable packages, commands and configuration show accurate prerequisites.
+- Prerequisites: [DEV-038](#dev-038), [DEV-039](#dev-039), [DEV-040](#dev-040).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/18_local_operations_and_cli.md](../docs/18_local_operations_and_cli.md), [docs/20_developer_and_fleet_delivery.md](../docs/20_developer_and_fleet_delivery.md), [docs/63_generated_developer_reference_contract.md](../docs/63_generated_developer_reference_contract.md), [scripts/developer_reference.py](../scripts/developer_reference.py), [packages/clients/catalog-provenance.json](../packages/clients/catalog-provenance.json), [docs/planning/evidence/dev041-developer-reference.json](../docs/planning/evidence/dev041-developer-reference.json), [docs/planning/evidence/dev041-reference-browser.json](../docs/planning/evidence/dev041-reference-browser.json), [docs/planning/evidence/dev041-installed-sdk.json](../docs/planning/evidence/dev041-installed-sdk.json), [packages/clients/python/README.md](../packages/clients/python/README.md), [packages/clients/typescript/README.md](../packages/clients/typescript/README.md), [packages/clients/examples/authorization-quickstart.ts](../packages/clients/examples/authorization-quickstart.ts), [tests/sdk_package_install_test.py](../tests/sdk_package_install_test.py).
+
+- Implementation brief: [Release CLI and API customer guides](tasks/DEV-041.md).
+
+### DEV-078
+
+**Ship Python and TypeScript clients**
+
+**Description:** Generate resource models, paging/polling, cancellation, authorized downloads, safe retries and pinned compatibility tests over the released operation catalog.
+
+State: **Partial**. Original release: R2. Package: PC-12. Responsible discipline: Developer experience. Relative size: L.
+
+- Current subset: Local Python/TypeScript clients cover the implemented catalog and are integration-tested.
+- Remaining work: Finish generated response models, cancellation/download parity, compatibility, packaging and distribution checks.
+- Complete only when: Released client/runtime combinations pass cross-client positive/negative fixtures and clean package installation.
+- Prerequisites: [DEV-036](#dev-036), [DEV-038](#dev-038).
+- Owner decision/configuration: D12.
+- Inspected source or existing evidence: [packages/clients/python/evcharginglab/__init__.py](../packages/clients/python/evcharginglab/__init__.py), [packages/clients/typescript/src/index.ts](../packages/clients/typescript/src/index.ts), [tests/sdk_integration.mjs](../tests/sdk_integration.mjs).
+
+- Implementation brief: [Ship Python and TypeScript clients](tasks/DEV-078.md).
+
+### DEV-079
+
+**Implement workspace-scoped read-only MCP**
+
+**Description:** Generate narrowed tool catalogs with consent, pagination, safe evidence links, expiry and revocation; omit and reject writes for read-only grants.
+
+State: **Partial**. Original release: R2. Package: PC-12. Responsible discipline: Developer experience/security. Relative size: L.
+
+- Current subset: Native stateless read-only MCP discovery/calls enforce frozen scoped token grants.
+- Remaining work: Complete connected-app OAuth/consent, narrowed domain discovery, paging and selected client compatibility.
+- Complete only when: Read-only clients cannot invoke writes; consent denial/revocation/foreign scope and bounded-result fixtures pass.
+- Prerequisites: [DEV-036](#dev-036), [DEV-037](#dev-037), [DEV-026](#dev-026).
+- Owner decision/configuration: D12.
+- Inspected source or existing evidence: [apps/api/mcp.ts](../apps/api/mcp.ts), [tests/identity_integration.py](../tests/identity_integration.py).
+
+- Implementation brief: [Implement workspace-scoped read-only MCP](tasks/DEV-079.md).
+
+### DEV-080
+
+**Publish versioned agent workflow skills**
+
+**Description:** Implement manifest-derived generate-skills output and original install/update/remove guidance for selected agent paths; include provenance, managed-file lifecycle and tested drive/run/investigate/cleanup examples without credentials.
+
+State: **Partial**. Original release: R2. Package: PC-12. Responsible discipline: Developer experience. Relative size: M.
+
+- Current subset: Three original managed skills support generation/update/removal with inventory hashes.
+- Remaining work: Finish selected agent installation guidance, versioned distribution and end-to-end compatibility fixtures.
+- Complete only when: Install/update/remove preserve unrelated files and generated guidance contains only shipped commands with no credentials.
+- Prerequisites: [DEV-038](#dev-038), [DEV-079](#dev-079).
+- Owner decision/configuration: D12.
+- Inspected source or existing evidence: [apps/cli/skills.ts](../apps/cli/skills.ts), [tests/test_skill_generation.py](../tests/test_skill_generation.py).
+
+- Implementation brief: [Publish versioned agent workflow skills](tasks/DEV-080.md).
+
+### DEV-081
+
+**Complete SDK, MCP and skills quickstarts**
+
+**Description:** Release separate client guides, compatibility/changelog and end-to-end examples only for shipped packages; test setup, failure and revoked-access guidance.
+
+State: **Partial**. Original release: R2. Package: PC-17. Responsible discipline: Developer experience. Relative size: M.
+
+- Current subset: Local developer guidance exists; full released quickstarts are not accepted.
+- Remaining work: Write and execute separate SDK/MCP/skills guides, revocation/failure examples and package compatibility/changelog.
+- Complete only when: Every offered quickstart succeeds on a clean supported environment and unsupported installs are absent.
+- Prerequisites: [DEV-078](#dev-078), [DEV-079](#dev-079), [DEV-080](#dev-080), [DEV-041](#dev-041).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/20_developer_and_fleet_delivery.md](../docs/20_developer_and_fleet_delivery.md), [docs/16_developer_delivery_contracts.md](../docs/16_developer_delivery_contracts.md).
+
+- Implementation brief: [Complete SDK, MCP and skills quickstarts](tasks/DEV-081.md).
+
+
+## W4
+
+**Complete test authoring and fleet operations**
+
+### DEV-042
+
+**Build the visual and declarative workflow editor**
+
+**Description:** Use one typed graph/file schema for nodes/templates/tags, validation, accessible editing, autosave/conflicts and immutable saved-run revisions.
+
+State: **Partial**. Original release: R1. Package: PC-09. Responsible discipline: UI/runner. Relative size: L.
+
+- Current subset: Qualified finite local-suite@3 graph/file equivalence, original templates/tags, accessible stable-reference node editing, explicit account/environment tab draft recovery, delayed-response preservation and concurrent immutable-parent conflict protection. Separate finite production-module UI-only browser observations cover natural keyboard reference protection/reorder, malformed JSON and explicit invalid-tab restore, discard status focus, opaque-origin denied-storage in-memory retention/failed Retry, actual200% and genuine390px light/dark nodes/code/diagnostics. No API validation/save/run or authentication result is inferred from that static host.
+- Remaining work: Server-synchronized draft/ETag collaboration, recovered-storage Retry success/hidden-control focus, quota or policy-regrant, simultaneous browsers/every role/state/client, complete AT/contrast/motion and SCN-36/AC-36/release acceptance remain open. Finite UI-only storage-denial and actual200% observations supplement the separate historical native/real-account graph qualification; they do not close full-task acceptance.
+- Complete only when: Visual and declarative representations execute identically and cannot silently overwrite a newer saved revision.
+- Prerequisites: [DEV-019](#dev-019), [DEV-021](#dev-021).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/console/suite_builder.ts](../apps/console/suite_builder.ts), [packages/contracts/runs.ts](../packages/contracts/runs.ts), [docs/64_visual_workflow_authoring_contract.md](../docs/64_visual_workflow_authoring_contract.md), [apps/console/workflow_draft.ts](../apps/console/workflow_draft.ts), [packages/contracts/workflow.ts](../packages/contracts/workflow.ts), [tests/workflow_authoring_test.py](../tests/workflow_authoring_test.py), [docs/planning/evidence/dev042-workflow-graph.json](../docs/planning/evidence/dev042-workflow-graph.json), [docs/planning/evidence/dev042-graph-browser.json](../docs/planning/evidence/dev042-graph-browser.json), [docs/planning/evidence/dev042-editor-accessibility.json](../docs/planning/evidence/dev042-editor-accessibility.json).
+
+- Implementation brief: [Build the visual and declarative workflow editor](tasks/DEV-042.md).
+
+### DEV-043
+
+**Add licensed original catalogs and per-case review**
+
+**Description:** Implement module/case selection, source provenance, manual/inconclusive evidence, required skipped behavior, latest versus historical evidence and reviewer withdrawal.
+
+State: **Partial**. Original release: R1. Package: PC-09. Responsible discipline: Protocol/QA. Relative size: L.
+
+- Current subset: Three original local cases bind exact saved definitions and sealed provenance; human Administrator/MFA independent review, append-only conflict/idempotency/withdrawal history and current gate parity across API/lists/reports/CLI/SDK/delivery are implemented. 296 affected tests and focused browser review passed; normal app refreshed to catalog local-v1.19/migration 040.
+- Remaining work: Broader original/licensed module/case coverage and complete SCN-36/AC-36, every-client, rendered accessibility/zoom/motion/role/state and release acceptance remain open. Only one explicitly selected case runs; no module-wide pass or fan-out is offered.
+- Complete only when: Required skipped/inconclusive cases block pass; every case identifies source, revision, applicability and evidence.
+- Prerequisites: [DEV-042](#dev-042), [DEV-026](#dev-026), [DEV-004](#dev-004).
+- Owner decision/configuration: D02.
+- Inspected source or existing evidence: [docs/specs/scenario_runs.md](../docs/specs/scenario_runs.md), [docs/65_original_case_catalog_and_review_contract.md](../docs/65_original_case_catalog_and_review_contract.md), [docs/planning/evidence/dev043-case-catalog.json](../docs/planning/evidence/dev043-case-catalog.json), [docs/planning/evidence/dev043-cases-browser.json](../docs/planning/evidence/dev043-cases-browser.json), [docs/planning/evidence/dev043-local-refresh.json](../docs/planning/evidence/dev043-local-refresh.json).
+
+- Implementation brief: [Add licensed original catalogs and per-case review](tasks/DEV-043.md).
+
+### DEV-047
+
+**Build source-separated fleet inventories**
+
+**Description:** Query/filter/sort/page simulated, physical and proxy observations with Never connected, unknown faults, partial-source failures and scope labels.
+
+State: **Partial**. Original release: R1. Package: PC-07. Responsible discipline: Console/platform. Relative size: M.
+
+- Current subset: Scoped source-separated inventory now supports bounded search/model/target/site/tag/connection filters, stable keyset sorting/paging, source availability, unknown faults, explicit saved topology and current observations. Native CLI/Python/TypeScript and current read authority agree. 225 affected tests and focused paging/detail-return/real outage/retry/history/delayed-response/320px/theme/focus browser checks passed; normal app refreshed to local-v1.20 / 40 operations.
+- Remaining work: Physical/proxy adapter observations and mixed successful live-source failures depend on later enrollment/routing. Fault telemetry, actual one-hour cursor aging/pressure and complete SCN-26/AC-26/every-client/role/state/accessibility/zoom/motion/release/performance acceptance remain open.
+- Complete only when: Never connected, unknown and partial-source failures remain explicit; inventory does not present demo data as managed devices.
+- Prerequisites: [DEV-028](#dev-028), [DEV-025](#dev-025).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/store.ts](../apps/api/store.ts), [apps/console/client.ts](../apps/console/client.ts), [docs/67_source_separated_inventory_contract.md](../docs/67_source_separated_inventory_contract.md), [docs/planning/evidence/dev047-fleet-inventory.json](../docs/planning/evidence/dev047-fleet-inventory.json), [docs/planning/evidence/dev047-fleet-browser.json](../docs/planning/evidence/dev047-fleet-browser.json), [docs/planning/evidence/dev047-local-refresh.json](../docs/planning/evidence/dev047-local-refresh.json).
+
+- Implementation brief: [Build source-separated fleet inventories](tasks/DEV-047.md).
+
+### DEV-048
+
+**Implement sites and accessible maps**
+
+**Description:** Add site CRUD/assignment, filters/favorites/clusters and non-map navigation; absent coordinates remain usable. Mapping/geocoding and partner publication require separate configuration.
+
+State: **Partial**. Original release: R1. Package: PC-07. Responsible discipline: Console/platform. Relative size: L.
+
+- Current subset: Revision-safe virtual site create/get/update, paired coordinate clears, supplied country/operator grouping, guarded archive/restore, explicit atomic station assignments, human-only private favorites and shared filtered/paged offline map/list/clusters. 203 affected tests and focused browser checks passed; normal app refreshed to local-v1.21 / migration 041 with records/configuration retained.
+- Remaining work: Full address/time-zone and managed-site modeling, verified party/publication associations, any external map/geocoder adapter, actual cursor aging/pressure and complete SCN-26/AC-26/client/role/state/AT/contrast/zoom/motion/release/performance acceptance.
+- Complete only when: Coordinate-free sites remain usable; site changes preserve references and map/list results share the same authorized scope.
+- Prerequisites: [DEV-047](#dev-047).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/68_site_lifecycle_and_coordinate_map_contract.md](../docs/68_site_lifecycle_and_coordinate_map_contract.md), [apps/api/site_lifecycle.ts](../apps/api/site_lifecycle.ts), [apps/api/site_query.ts](../apps/api/site_query.ts), [apps/console/site_management.ts](../apps/console/site_management.ts), [packages/ui/site_map.ts](../packages/ui/site_map.ts), [scripts/qualify_site_lifecycle.py](../scripts/qualify_site_lifecycle.py), [docs/planning/evidence/dev048-site-lifecycle.json](../docs/planning/evidence/dev048-site-lifecycle.json), [docs/planning/evidence/dev048-sites-browser.json](../docs/planning/evidence/dev048-sites-browser.json), [docs/planning/evidence/dev048-local-refresh.json](../docs/planning/evidence/dev048-local-refresh.json).
+
+- Implementation brief: [Implement sites and accessible maps](tasks/DEV-048.md).
+
+### DEV-049
+
+**Expose fleet sessions and power history**
+
+**Description:** Add active/completed list/detail, chart/table/JSON, station/frame links, gap/unknown values and explicit whole-scope versus loaded-data denominators.
+
+State: **Partial**. Original release: R1. Package: PC-07. Responsible discipline: Console/data. Relative size: M.
+
+- Current subset: Scoped retained-attempt paging/detail, original correlated decimal energy/measured-power projection, explicit unknown/gap/price semantics, capture versus payload clocks, shared scatter/table/JSON, source/frame links and entitled audited export. 238 affected tests and focused real-account native/browser checks passed; normal app refreshed to local-v1.22 / 46 operations / unchanged migration 041 with records/configuration retained.
+- Remaining work: Broader operational-state/source filters, physical/proxy adapters, production power authoring beyond the current energy-only suite editor, actual cursor aging/capacity pressure, every client/role/state, full SCN-27/AC-27/AT/contrast/actual zoom/motion and final release/performance acceptance.
+- Complete only when: Chart/table/JSON agree on units, source, gaps and time range; absent measurements are not zero.
+- Prerequisites: [DEV-047](#dev-047), [DEV-024](#dev-024).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/69_session_history_and_measurement_contract.md](../docs/69_session_history_and_measurement_contract.md), [apps/api/session_history.ts](../apps/api/session_history.ts), [apps/api/session_measurements.ts](../apps/api/session_measurements.ts), [apps/console/session_history.ts](../apps/console/session_history.ts), [scripts/qualify_session_history.py](../scripts/qualify_session_history.py), [docs/planning/evidence/dev049-session-history.json](../docs/planning/evidence/dev049-session-history.json), [docs/planning/evidence/dev049-sessions-browser.json](../docs/planning/evidence/dev049-sessions-browser.json), [docs/planning/evidence/dev049-local-refresh.json](../docs/planning/evidence/dev049-local-refresh.json).
+
+- Implementation brief: [Expose fleet sessions and power history](tasks/DEV-049.md).
+
+### DEV-050
+
+**Publish a reviewed station model catalog**
+
+**Description:** Create original/licensed model metadata/media, filters and immutable prefill revisions; simulated models never imply qualified physical behavior or vendor endorsement.
+
+State: **Partial**. Original release: R1. Package: PC-07. Responsible discipline: Protocol/UI. Relative size: M.
+
+- Current subset: Three project-original AC/DC/custom templates expose finite filters, exact definition/source metadata and an original virtual diagram. Explicit idempotent unchanged-template creation records immutable provenance; authored customization and exact saved-revision station handoff are separate. Legacy model resources/fingerprints and admitted snapshots are preserved. 236 affected tests, focused real-account browser checks and a guarded normal refresh to local-v1.23/49 operations/migration 042 passed.
+- Remaining work: Additional D02 protocol/role baselines, licensed external OEM inventory/media if selected, broader catalog families/version rollout and large-catalog performance, complete every-client/role/state/AT/contrast/actual zoom/motion/SCN-26/AC-26 and final release/performance acceptance.
+- Complete only when: Only reviewed model properties appear; prefill retains immutable provenance and implies no vendor endorsement.
+- Prerequisites: [DEV-014](#dev-014), [DEV-047](#dev-047).
+- Owner decision/configuration: D02.
+- Inspected source or existing evidence: [apps/api/catalog_resources.ts](../apps/api/catalog_resources.ts), [apps/console/catalog.ts](../apps/console/catalog.ts), [docs/70_original_model_catalog_and_prefill_contract.md](../docs/70_original_model_catalog_and_prefill_contract.md), [apps/api/model_catalog.ts](../apps/api/model_catalog.ts), [apps/api/model_catalog_policy.ts](../apps/api/model_catalog_policy.ts), [packages/contracts/model_catalog.ts](../packages/contracts/model_catalog.ts), [apps/console/model_catalog.ts](../apps/console/model_catalog.ts), [docs/planning/evidence/dev050-model-catalog.json](../docs/planning/evidence/dev050-model-catalog.json), [docs/planning/evidence/dev050-models-browser.json](../docs/planning/evidence/dev050-models-browser.json), [docs/planning/evidence/dev050-local-refresh.json](../docs/planning/evidence/dev050-local-refresh.json).
+
+- Implementation brief: [Publish a reviewed station model catalog](tasks/DEV-050.md).
+
+### DEV-051
+
+**Add version-aware station investigation panels**
+
+**Description:** Show available network/connector/configuration/log/diagnostic data and permissioned selected action panels; unsupported or missing tabs explain prerequisites.
+
+State: **Partial**. Original release: R1. Package: PC-07. Responsible discipline: Console/protocol. Relative size: L.
+
+- Current subset: Version-aware read-only investigation separates saved model/labelled legacy normalization, current readiness and historical boot/heartbeat from missing device telemetry. Exact station history counts/newest-ten canonical gates and scoped run/log/session links preserve expiry; additional commands stay unavailable. Current exact operation checks after waits deny revoked service/human access. 269 affected tests and focused actual browser recovery/navigation/Viewer/320px/theme/focus checks passed; normal local-v1.24/50-operation/migration-042 app refreshed with records/configuration retained.
+- Remaining work: D03 selected authorized commands and separate queued/accepted/observed outcomes; real device diagnostics/firmware/certificates/read-only-write-only properties, continuous connector/fault/physical-network/energy-flow observations and physical uptime; additional protocol/source adapters; complete FR-FLT-006/SCN-27/AC-27/every-client/role/state/AT/contrast/actual zoom/motion and final release/performance acceptance.
+- Complete only when: Panels show real available data, explicit unsupported states and final command evidence for selected actions.
+- Prerequisites: [DEV-047](#dev-047), [DEV-049](#dev-049), [DEV-043](#dev-043).
+- Owner decision/configuration: D03.
+- Inspected source or existing evidence: [apps/console/client.ts](../apps/console/client.ts), [apps/api/catalog_resources.ts](../apps/api/catalog_resources.ts), [docs/71_station_investigation_contract.md](../docs/71_station_investigation_contract.md), [apps/api/station_investigation.ts](../apps/api/station_investigation.ts), [apps/console/station_investigation.ts](../apps/console/station_investigation.ts), [docs/planning/evidence/dev051-station-investigation.json](../docs/planning/evidence/dev051-station-investigation.json), [docs/planning/evidence/dev051-investigation-browser.json](../docs/planning/evidence/dev051-investigation-browser.json), [docs/planning/evidence/dev051-local-refresh.json](../docs/planning/evidence/dev051-local-refresh.json).
+
+- Implementation brief: [Add version-aware station investigation panels](tasks/DEV-051.md).
+
+### DEV-052
+
+**Implement test authorization catalogs**
+
+**Description:** Separate station/proxy/roaming stores and versioned accepted/blocked/expired/invalid/concurrent-transaction fixtures; cache invalidation remains a separate action.
+
+State: **Partial**. Original release: R1. Package: PC-07. Responsible discipline: Protocol. Relative size: M.
+
+- Current subset: Approved OCPP 1.6J StationTest immutable synthetic catalogs, strict aliases/status/expiry, explicit sealed run selection, native derived expiry/concurrent-start rejection, v4 fenced test-cache reset journal and retained observation UI. Six API/CLI/SDK/read-only MCP operations qualified with 401 affected tests and 89 separate native reference checks; focused actual browser recovery/run/Viewer checks pass.
+- Remaining work: ProxyTest/RoamingTest and additional approved-version adapters; broader cache/local-list/device-command policies; complete FR-FLT-007/SCN-27/AC-27/every-client/role/state/private-mobile/AT/contrast/actual-zoom/motion and release/performance acceptance. No physical ClearCache or offline cache-hit charging claim.
+- Complete only when: Expired/blocked/invalid and concurrent-use fixtures behave by version and cannot alter another authorization store.
+- Prerequisites: [DEV-047](#dev-047), [DEV-043](#dev-043).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [apps/api/reference_csms.ts](../apps/api/reference_csms.ts), [packages/contracts/runs.ts](../packages/contracts/runs.ts), [docs/72_synthetic_authorization_catalog_contract.md](../docs/72_synthetic_authorization_catalog_contract.md), [docs/planning/evidence/dev052-authorization-baseline-preparation.json](../docs/planning/evidence/dev052-authorization-baseline-preparation.json), [apps/api/authorization_catalog.ts](../apps/api/authorization_catalog.ts), [apps/api/authorization_runtime.ts](../apps/api/authorization_runtime.ts), [apps/api/migrations/043_synthetic_authorization_catalog.sql](../apps/api/migrations/043_synthetic_authorization_catalog.sql), [tests/authorization_catalog_test.py](../tests/authorization_catalog_test.py), [tests/authorization_authority_test.py](../tests/authorization_authority_test.py), [tests/authorization_developer_parity_test.py](../tests/authorization_developer_parity_test.py), [packages/clients/examples/authorization-quickstart.ts](../packages/clients/examples/authorization-quickstart.ts), [docs/planning/evidence/dev052-authorization-catalog.json](../docs/planning/evidence/dev052-authorization-catalog.json), [docs/planning/evidence/dev052-authorization-browser.json](../docs/planning/evidence/dev052-authorization-browser.json), [docs/planning/evidence/dev052-parallel-ui.json](../docs/planning/evidence/dev052-parallel-ui.json), [docs/planning/evidence/dev052-local-refresh.json](../docs/planning/evidence/dev052-local-refresh.json).
+
+- Implementation brief: [Implement test authorization catalogs](tasks/DEV-052.md).
+
+### DEV-053
+
+**Add basic test tariff cost breakdowns**
+
+**Description:** Implement version-scoped tariffs, associations, decimal energy/time examples and unknown-price states; changing party invalidates incompatible associations.
+
+State: **Partial**. Original release: R1. Package: PC-07. Responsible discipline: Data/protocol. Relative size: M.
+
+- Current subset: Original immutable StationTest tariff and connector-association revisions, append-only retirement, scoped current bindings, exact digit-string arithmetic and original retained-session Known/Unknown preview plus immutable sealing/export/retention. Seventeen API/CLI/SDK/read-only MCP operations qualified with 432 affected tests, 1745 separate native arithmetic and 89 native reference checks. Focused real-account browser recovery/Viewer/mobile/actual 200% checks are recorded separately; guarded local refresh retained original records and protected configuration.
+- Remaining work: ProxyTest/RoamingTest, live OCPI party/imported tariffs and physical/additional protocol adapters; tiers/parking/demand/proration/multiple taxes/additional currency precision and billing/payment behavior; broader capture/role/state/client/AT/contrast/motion/performance and full FR-FLT-008/SCN-27/AC-27/release acceptance.
+- Complete only when: Fixture totals reproduce the selected tariff revision and rounding; missing prices stay unknown, not free.
+- Prerequisites: [DEV-049](#dev-049).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/specs/fleet_management.md](../docs/specs/fleet_management.md), [docs/73_test_tariff_cost_contract.md](../docs/73_test_tariff_cost_contract.md), [packages/contracts/test_tariff_math.ts](../packages/contracts/test_tariff_math.ts), [packages/contracts/test_tariffs.ts](../packages/contracts/test_tariffs.ts), [docs/planning/evidence/dev053-exact-arithmetic.json](../docs/planning/evidence/dev053-exact-arithmetic.json), [packages/contracts/test_price_schemas.ts](../packages/contracts/test_price_schemas.ts), [apps/api/test_tariffs.ts](../apps/api/test_tariffs.ts), [apps/api/test_tariff_policy.ts](../apps/api/test_tariff_policy.ts), [apps/api/test_cost_basis.ts](../apps/api/test_cost_basis.ts), [apps/api/test_session_cost.ts](../apps/api/test_session_cost.ts), [apps/api/migrations/044_original_test_tariffs.sql](../apps/api/migrations/044_original_test_tariffs.sql), [apps/console/test_tariffs.ts](../apps/console/test_tariffs.ts), [tests/tariff_cost_test.py](../tests/tariff_cost_test.py), [tests/tariff_developer_parity_test.py](../tests/tariff_developer_parity_test.py), [docs/planning/evidence/dev053-test-tariffs.json](../docs/planning/evidence/dev053-test-tariffs.json), [docs/planning/evidence/dev053-developer-parity.json](../docs/planning/evidence/dev053-developer-parity.json), [docs/planning/evidence/dev053-tariff-browser.json](../docs/planning/evidence/dev053-tariff-browser.json), [docs/planning/evidence/dev053-local-refresh.json](../docs/planning/evidence/dev053-local-refresh.json).
+
+- Implementation brief: [Add basic test tariff cost breakdowns](tasks/DEV-053.md).
+
+### DEV-091
+
+**Deploy bounded fleets as durable asynchronous jobs**
+
+**Description:** Preview unique identities/capacity, persist per-item stages, pause/resume/admission stop and retry-only-failed work; browser closure/restart cannot duplicate identities.
+
+State: **Not started**. Original release: R2. Package: PC-14. Responsible discipline: Simulation/platform. Relative size: L.
+
+- Current subset: Stations are created individually; no durable bulk deployment engine exists.
+- Remaining work: Build bounded deployment plans, identity reservations, per-item progress, resume/retry/cancel and actual capacity accounting.
+- Complete only when: Concurrent/restarted bulk jobs never duplicate identities or exceed limits; partial success lists actual created/connected items.
+- Prerequisites: [DEV-050](#dev-050), [DEV-011](#dev-011), [DEV-010](#dev-010).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/specs/fleet_management.md](../docs/specs/fleet_management.md), [apps/api/run_store.ts](../apps/api/run_store.ts).
+
+- Implementation brief: [Deploy bounded fleets as durable asynchronous jobs](tasks/DEV-091.md).
+
+
+## W5
+
+**Deliver read-only Google ADK fleet chat**
+
+### DEV-096
+
+**Explain failed assertions from cited evidence**
+
+**Description:** Retrieve only authorized redacted frames/assertions; distinguish observed facts from suggestions and offer reviewed draft edits without any execution path.
+
+State: **Partial**. Original release: R2. Package: PC-15. Responsible discipline: AI/security. Relative size: L.
+
+- Current subset: Official Google ADK JavaScript SDK runs in a native Perry worker. Private scoped evidence jobs, cited failed-run explanations, redaction, deadlines, cancellation, revocation and expiry pass native loopback-provider qualification.
+- Remaining work: Qualify configured live model/provider answer quality, supported runtime distribution and complete AI/release security/accessibility cases; broader evidence and draft-edit acceptance remain unfinished.
+- Complete only when: Known failures produce authorized valid citations, No data where needed and no write/arbitrary-query capability.
+- Prerequisites: [DEV-026](#dev-026), [DEV-037](#dev-037).
+- Owner decision/configuration: D01, C03.
+- Inspected source or existing evidence: [apps/assistant/worker.py](../apps/assistant/worker.py), [tests/assistant/test_adk_runner.py](../tests/assistant/test_adk_runner.py), [scripts/qualification/adk-native/main.ts](../scripts/qualification/adk-native/main.ts), [scripts/qualify_adk_js.py](../scripts/qualify_adk_js.py), [scripts/qualification/adk-native/bridge.mjs](../scripts/qualification/adk-native/bridge.mjs), [scripts/qualification/adk-native/bundle-entry.ts](../scripts/qualification/adk-native/bundle-entry.ts), [docs/planning/evidence/adk-js-native-compatibility.json](../docs/planning/evidence/adk-js-native-compatibility.json), [apps/assistant-js/agent.mjs](../apps/assistant-js/agent.mjs), [apps/assistant-js/worker.ts](../apps/assistant-js/worker.ts), [apps/api/assistant.ts](../apps/api/assistant.ts), [apps/api/assistant_evidence.ts](../apps/api/assistant_evidence.ts), [apps/console/assistant.ts](../apps/console/assistant.ts), [scripts/qualify_assistant.py](../scripts/qualify_assistant.py), [tests/assistant_js_native_test.py](../tests/assistant_js_native_test.py), [tests/assistant_api_test.py](../tests/assistant_api_test.py), [docs/planning/evidence/adk-js-worker-and-api.json](../docs/planning/evidence/adk-js-worker-and-api.json), [docs/28_native_adk_js_fleet_insight.md](../docs/28_native_adk_js_fleet_insight.md).
+
+- Implementation brief: [Explain failed assertions from cited evidence](tasks/DEV-096.md).
+
+### DEV-097
+
+**Answer read-only fleet questions with tables and charts**
+
+**Description:** Use reviewed constrained query interfaces, explicit time/denominators/citations and No data states; clarify ambiguous scope and exclude all writes.
+
+State: **Partial**. Original release: R2. Package: PC-15. Responsible discipline: AI/data. Relative size: L.
+
+- Current subset: Private Fleet insight uses four constrained environment evidence views and native ADK JS asynchronous jobs, with validated citations and database-derived accessible tables/charts. Twelve worker/API tests pass using owned loopback model fixtures.
+- Remaining work: Complete richer fleet/roaming/time-range question coverage, real configured-model known-answer/security qualification and interactive accessibility/full acceptance. Full conversation history/budgets belong to DEV-098.
+- Complete only when: Known-answer/foreign-sentinel fixtures prove scope, units, time, denominators and truthful missing-data behavior.
+- Prerequisites: [DEV-047](#dev-047), [DEV-049](#dev-049), [DEV-096](#dev-096).
+- Owner decision/configuration: D01, C03.
+- Inspected source or existing evidence: [apps/api/insights.ts](../apps/api/insights.ts), [apps/console/insights.ts](../apps/console/insights.ts), [apps/assistant/worker.py](../apps/assistant/worker.py), [apps/api/assistant.ts](../apps/api/assistant.ts), [apps/api/assistant_evidence.ts](../apps/api/assistant_evidence.ts), [apps/console/assistant.ts](../apps/console/assistant.ts), [docs/planning/evidence/adk-js-worker-and-api.json](../docs/planning/evidence/adk-js-worker-and-api.json).
+
+- Implementation brief: [Answer read-only fleet questions with tables and charts](tasks/DEV-097.md).
+
+### DEV-098
+
+**Persist scoped conversation history and AI budgets**
+
+**Description:** Support suggested/new/recent conversations, streaming/cancel/delete, per-turn citation authorization and redaction before model delivery/storage; qualify provider/privacy policies first.
+
+State: **Not started**. Original release: R2. Package: PC-15. Responsible discipline: AI/platform. Relative size: L.
+
+- Current subset: No persisted fleet-chat history, stream/cancel UI or AI budget ledger exists.
+- Remaining work: Build user-owned conversations, per-turn reauthorization, deletion/retention, usage budgets and partial-output handling.
+- Complete only when: Scope switch/revocation prevents context reuse; budget/model failure preserves drafts and incomplete output cannot appear final.
+- Prerequisites: [DEV-097](#dev-097).
+- Owner decision/configuration: D01, C03.
+- Inspected source or existing evidence: [docs/specs/ai_tools.md](../docs/specs/ai_tools.md).
+
+- Implementation brief: [Persist scoped conversation history and AI budgets](tasks/DEV-098.md).
+
+
+## W6
+
+**Qualify OCPP 2.0.1 and selected 1.6 profiles**
+
+### DEV-044
+
+**Pin OCPP 2.0.1 independently**
+
+**Description:** Review STD-02 edition/errata/schemas/license and selected lifecycle/action subset. Do not inherit 1.6J validators or support claims.
+
+State: **Partial**. Original release: R1. Package: PC-18. Responsible discipline: Protocol/licensing. Relative size: Spike.
+
+- Current subset: Independent owner-selected Edition4/November2026/appendicesv1.5 baseline, immutable five-action selection, exact archive/schema/vocabulary/ref guards and private deterministic AOT validator. Historical validator checkpoint passes167 tests plus1844 separate native checks across128 schemas. The guarded validator is now integrated into the qualified local five-action service. A complete source-only locked install separately fetched/generated its own validator, compiled Main/CLI and exercised actual five-action execution and restart without copying normal private outputs.
+- Remaining work: Complete wider selected behavior/profile/release acceptance and any newly approved action registry qualification. Full general draft-06 compatibility, full OCPP support/certification and public normative redistribution are not established.
+- Complete only when: An immutable independently reviewed manifest and per-action plan exist without inheriting 1.6 coverage.
+- Prerequisites: [DEV-035](#dev-035).
+- Owner decision/configuration: D02.
+- Inspected source or existing evidence: [docs/standards](../docs/standards), [docs/03_capability_and_protocol_coverage.md](../docs/03_capability_and_protocol_coverage.md), [docs/66_ocpp201_independent_baseline_contract.md](../docs/66_ocpp201_independent_baseline_contract.md), [docs/standards/ocpp201-baseline-candidate.json](../docs/standards/ocpp201-baseline-candidate.json), [docs/planning/evidence/dev044-candidate-preparation.json](../docs/planning/evidence/dev044-candidate-preparation.json), [scripts/ocpp201_candidate.py](../scripts/ocpp201_candidate.py), [docs/74_ocpp201_behavior_review_preparation.md](../docs/74_ocpp201_behavior_review_preparation.md), [docs/planning/evidence/dev044-parallel-behavior-preparation.json](../docs/planning/evidence/dev044-parallel-behavior-preparation.json), [docs/standards/ocpp201-local-selection.json](../docs/standards/ocpp201-local-selection.json), [docs/standards/ocpp201-internal-action-selection.json](../docs/standards/ocpp201-internal-action-selection.json), [docs/75_ocpp201_native_validation_contract.md](../docs/75_ocpp201_native_validation_contract.md), [docs/76_ocpp201_internal_lifecycle_contract.md](../docs/76_ocpp201_internal_lifecycle_contract.md), [scripts/ocpp201_schema_guard.py](../scripts/ocpp201_schema_guard.py), [scripts/build_ocpp201_validator.py](../scripts/build_ocpp201_validator.py), [scripts/ocpp201_validator_corpus.py](../scripts/ocpp201_validator_corpus.py), [scripts/qualify_ocpp201_validator.py](../scripts/qualify_ocpp201_validator.py), [tools/ocpp201-validator](../tools/ocpp201-validator), [apps/api/ocpp201_validation.ts](../apps/api/ocpp201_validation.ts), [apps/api/ocpp201-private.d.ts](../apps/api/ocpp201-private.d.ts), [apps/api/ocpp201-validator-qualification.ts](../apps/api/ocpp201-validator-qualification.ts), [tests/ocpp201_validator_guard_test.py](../tests/ocpp201_validator_guard_test.py), [tests/ocpp201_validation_test.py](../tests/ocpp201_validation_test.py), [tests/ocpp201_publication_test.py](../tests/ocpp201_publication_test.py), [docs/planning/evidence/dev044-native-validator.json](../docs/planning/evidence/dev044-native-validator.json), [docs/planning/evidence/dev045-transport-feasibility.json](../docs/planning/evidence/dev045-transport-feasibility.json), [docs/planning/evidence/dev045-behavior-review.json](../docs/planning/evidence/dev045-behavior-review.json), [docs/planning/evidence/dev045-fresh-install.json](../docs/planning/evidence/dev045-fresh-install.json).
+
+- Implementation brief: [Pin OCPP 2.0.1 independently](tasks/DEV-044.md).
+
+### DEV-045
+
+**Qualify virtual OCPP 2.0.1 lifecycle**
+
+**Description:** Implement reviewed Boot/heartbeat and TransactionEvent lifecycle in separate adapters, including rejected, reconnect and interrupted-session cases; connect editor/case evidence.
+
+State: **Partial**. Original release: R1. Package: PC-18. Responsible discipline: Protocol. Relative size: L.
+
+- Current subset: Selected five-action internal OCPP2.0.1 and retained journal are active in the normal real-account local platform on local-v1.28/95 operations/schema049. Journal uses exact read grants, whole-source originals and independent authored comparison reevaluation, separate v1/v2 capability negotiation and private loader-limit discrimination. Separate finite checkpoints: native/Pg12, mountedHTTP34, real-account old94/new95 SDK/nativeCLI/read-onlyMCP9, controlled journal19/workspace26 and18 actual final-browser observation groups. Actual final browser covers retained positive/reconnect/unended/zero-event/failed comparisons,404/410/503 recovery, background focus retention, Viewer,390px/themes/reduced-motion/actual200% and download. Full source-only npm10.8.2 install, private generation, cold Main/CLI/site builds, default96 checks and real signup/verification/recovery/tenant/local charging/audit/restart pass in separate10-step backend and later6-step all-five-action checkpoints. Guarded paired normal refresh preserved hashes of all original records and seven protected configurations, without schema migration or synthetic normal runs. Earlier transport/lifecycle/storage/worker/client/browser/checkpoint counts remain historical and overlap these finite groups; none is a full-task/release total.
+- Remaining work: Finish the remaining lifecycle/high-water/profile/recovery, every client/role/state, full rendered accessibility and SCN/AC/release matrix. Live-prefix journal, additional device actions, later protocols and physical/external/provider/hosted work retain their own scopes and gates.
+- Complete only when: Positive, rejected, reconnect and interrupted lifecycle branches pass against the selected 2.0.1 baseline.
+- Prerequisites: [DEV-044](#dev-044), [DEV-017](#dev-017), [DEV-018](#dev-018), [DEV-021](#dev-021).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/specs/simulation.md](../docs/specs/simulation.md), [docs/standards/ocpp201-internal-action-selection.json](../docs/standards/ocpp201-internal-action-selection.json), [docs/76_ocpp201_internal_lifecycle_contract.md](../docs/76_ocpp201_internal_lifecycle_contract.md), [docs/77_ocpp201_admission_and_evidence_contract.md](../docs/77_ocpp201_admission_and_evidence_contract.md), [docs/78_ocpp201_console_and_results_contract.md](../docs/78_ocpp201_console_and_results_contract.md), [docs/79_ocpp201_control_and_journal_contract.md](../docs/79_ocpp201_control_and_journal_contract.md), [packages/contracts/ocpp201_runtime.ts](../packages/contracts/ocpp201_runtime.ts), [packages/contracts/ocpp201_resources.ts](../packages/contracts/ocpp201_resources.ts), [apps/api/ocpp201_clock.ts](../apps/api/ocpp201_clock.ts), [apps/api/ocpp201_transport.ts](../apps/api/ocpp201_transport.ts), [apps/api/reference_csms201.ts](../apps/api/reference_csms201.ts), [apps/api/runner201.ts](../apps/api/runner201.ts), [apps/api/identity201.ts](../apps/api/identity201.ts), [apps/api/transaction_events201.ts](../apps/api/transaction_events201.ts), [docs/planning/evidence/dev045-engine-foundations.json](../docs/planning/evidence/dev045-engine-foundations.json), [docs/80_ocpp201_assertion_evidence_contract.md](../docs/80_ocpp201_assertion_evidence_contract.md), [docs/81_ocpp201_station_resource_contract.md](../docs/81_ocpp201_station_resource_contract.md), [docs/82_ocpp201_private_retention_contract.md](../docs/82_ocpp201_private_retention_contract.md), [apps/api/ocpp201_resources.ts](../apps/api/ocpp201_resources.ts), [apps/api/ocpp201_stations.ts](../apps/api/ocpp201_stations.ts), [apps/api/ocpp201_admission.ts](../apps/api/ocpp201_admission.ts), [apps/api/ocpp201_journal.ts](../apps/api/ocpp201_journal.ts), [apps/api/evidence201.ts](../apps/api/evidence201.ts), [apps/api/evidence_capture201.ts](../apps/api/evidence_capture201.ts), [apps/api/ocpp201_execution.ts](../apps/api/ocpp201_execution.ts), [apps/api/ocpp201_assertions.ts](../apps/api/ocpp201_assertions.ts), [apps/api/ocpp201_assertion_store.ts](../apps/api/ocpp201_assertion_store.ts), [apps/api/ocpp201_retention.ts](../apps/api/ocpp201_retention.ts), [docs/planning/evidence/dev045-storage-execution.json](../docs/planning/evidence/dev045-storage-execution.json), [docs/planning/evidence/dev045-control-resources.json](../docs/planning/evidence/dev045-control-resources.json), [docs/83_ocpp201_terminal_result_contract.md](../docs/83_ocpp201_terminal_result_contract.md), [docs/84_ocpp201_legacy_namespace_contract.md](../docs/84_ocpp201_legacy_namespace_contract.md), [docs/85_ocpp201_http_and_client_contract.md](../docs/85_ocpp201_http_and_client_contract.md), [docs/planning/evidence/dev045-terminal-results.json](../docs/planning/evidence/dev045-terminal-results.json), [docs/86_ocpp201_worker_observation_contract.md](../docs/86_ocpp201_worker_observation_contract.md), [docs/planning/evidence/dev045-worker-integration.json](../docs/planning/evidence/dev045-worker-integration.json), [docs/planning/evidence/dev045-http-control.json](../docs/planning/evidence/dev045-http-control.json), [docs/87_ocpp201_console_capability_contract.md](../docs/87_ocpp201_console_capability_contract.md), [docs/planning/evidence/dev045-http-capability.json](../docs/planning/evidence/dev045-http-capability.json), [docs/planning/evidence/dev045-developer-parity.json](../docs/planning/evidence/dev045-developer-parity.json), [docs/planning/evidence/dev045-public-ui.json](../docs/planning/evidence/dev045-public-ui.json), [docs/planning/evidence/dev045-private-ui.json](../docs/planning/evidence/dev045-private-ui.json), [docs/planning/evidence/dev045-proxy-ui-regression.json](../docs/planning/evidence/dev045-proxy-ui-regression.json), [docs/planning/evidence/dev045-http-audit.json](../docs/planning/evidence/dev045-http-audit.json), [docs/planning/evidence/dev045-mcp-audit.json](../docs/planning/evidence/dev045-mcp-audit.json), [docs/planning/evidence/dev045-local-refresh.json](../docs/planning/evidence/dev045-local-refresh.json), [docs/88_ocpp201_journal_projection_contract.md](../docs/88_ocpp201_journal_projection_contract.md), [docs/local_selected_standards_bootstrap.md](../docs/local_selected_standards_bootstrap.md), [docs/planning/evidence/dev045-console-followup.json](../docs/planning/evidence/dev045-console-followup.json), [docs/planning/evidence/dev045-selected-bootstrap.json](../docs/planning/evidence/dev045-selected-bootstrap.json), [apps/api/ocpp201_journal_read.ts](../apps/api/ocpp201_journal_read.ts), [apps/api/ocpp201_journal_projection.ts](../apps/api/ocpp201_journal_projection.ts), [packages/contracts/ocpp201_journal_projection.ts](../packages/contracts/ocpp201_journal_projection.ts), [docs/planning/evidence/dev045-journal-native.json](../docs/planning/evidence/dev045-journal-native.json), [docs/planning/evidence/dev045-journal-http.json](../docs/planning/evidence/dev045-journal-http.json), [docs/planning/evidence/dev045-journal-developer.json](../docs/planning/evidence/dev045-journal-developer.json), [docs/planning/evidence/dev045-journal-ui.json](../docs/planning/evidence/dev045-journal-ui.json), [docs/planning/evidence/dev045-fresh-install.json](../docs/planning/evidence/dev045-fresh-install.json), [docs/planning/evidence/dev045-journal-activation.json](../docs/planning/evidence/dev045-journal-activation.json).
+
+- Implementation brief: [Qualify virtual OCPP 2.0.1 lifecycle](tasks/DEV-045.md).
+
+### DEV-046
+
+**Qualify selected 2.0.1 device actions**
+
+**Description:** Implement only approved reset/availability/configuration/diagnostics and other individually selected profiles; preserve queued/accepted/observed outcome separation.
+
+State: **Partial**. Original release: R1. Package: PC-18. Responsible discipline: Protocol. Relative size: L.
+
+- Current subset: Inactive canonical source covers the four approved local device controls, original authority/source/connection/effect/Step/cleanup adapters, authored comparisons, whole retained inventories and closed result/journal contracts. The new journal parser/composer and exact-read service pass129 pure and33 controlled checks, original/shared/differential payload71, UTF8extra3/frame84 and TypeScript; its current public reader passes10 checks separately under Node/PostgreSQL (101.168s) and pinned Perry/PostgreSQL (107.924s) over4 genuine fixedV2 Node-authored workflows. Normal, active Unplug and OfflineReplay derivePassed; Unended remainsBlocked. Independent fingerprints/counts, current read denial/expiry and exact purge-lock orders pass. Separate frozen native retained-history10, actual original factory/supervisor14 and inactive stop/history/order/current-account regressions retain their own recorded scopes. The CurrentAccount delta passes11 actual leaf checks separately under Node and Perry. An ignored original-cap action/acknowledged-lease candidate passes44 controlled and6 actual SQL/socket overlap checks; it is not promoted. Native passive-observer mechanics24 pass without a performance claim. Normal local-v1.28/95 operations/schema049 and protected configurations remain unchanged; all historical failures remain linked in the evidence register. The unmounted journal viewer passes56 controlled DOM cases, exactbrowser4/Node7 closure and TypeScript; finite synthetic Chrome/AX checks cover keyboard paging, stale/access clearing, 320/390-pixel layouts, actual 200-percent zoom, dark desktop and reduced-motion media with no observed defect; actual HTTP/current-IAM and full accessibility remain pending. The ignored original-cap action/lease candidate now passes all20 actual replay/ownership/body-loss/8-pending checkpoints and28 exact negative diagnostics in76.146s. Its narrow replay-callback correction preserves deterministic missing-completion errors while leaving unknown storage and commit uncertainty unchanged. Eighteen closures prove Complete cleanup/online release; two deliberate missing-source cases retain exact uncertainty/held-slot outcomes. All40 physical peers close, no result is sealed, and canonical promotion awaits capacity/effect/native/IAM qualification. Earlier14/20 and15/20 failures remain preserved. The frozen passive await/query attachment separately passes34 controlled mechanics and3 actual Node/PostgreSQL cases (all four controls and two owner denials), with a balanced5798-query first-Set cohort. Native attachment and a native performance fix remain unqualified. Separate original-capacity C61 nowpassesall3actualNode/PostgreSQL/socket checkpoints in148.919s:32Steps+32Commands,64completions,64fullreplays+oldreplay,exactearly65thdenialbeforeDB,61-family completecuts andoriginaldrain/physicalclose/online release. Terminalevent/head andpaidfamilyaccounting areverified; CleaningexactbytesremainNotObserved withthedeclaredlowerbound. Native/currentIAM/D-effect/activation stillunqualified. A separate real-IAM journal run passes6/9 checkpoints, including real administrator MFA fixture membership, invited Viewer and manual service access plus exact issuance400/sibling403 denials. Membership loss/restoration then fails EXACT_PRODUCT_SUCCESS_REQUIRED; the exact positive sub-call was not captured. Owned resources are independently absent and1541 inputs/protected164 unchanged. Full IAM integration remains partial. Separate effect-stop projection32 controls, strict build and constructor-free noargs pass with7 tripwire channels allzero; this proves the closed read-only observer and actual VariableModel behavior only. Six actual actor/SQL/socket effect-stop purposes remain NotRun. The distinct corrected membership-fixture successor now passesall9 real-current-IAM journal checkpoints in118.446s, including restoredhuman read, oldcredential401, freshsingleton issuance/read, ownerdisabled403 withdurable revoke, reenabledoldcredential401 andsourceexpiry410. Independentcleanup confirmsallownedresources absent and1584/protected164 unchanged; normalcatalog/HTTP/clients/nativeactor remainunactivated. A separate two-named-entry-read/three-target candidate passes148 controlled cases and20 actualNode/PostgreSQL correctness conditions (worker7.078s), with genuine fresh reads, SHARE-lock/purge ordering, rollback/ledger and scope/fence failures. Independentcleanup verifiesstatus3beforedata removal, allgroupsgone and941/protected164 unchanged. Nativecompatibility/full4-control3s performance andcanonicalpromotion remainNotRun.
+- Remaining work: Resolve full native controls under the original3-second RPC budget; finish the journal’s full consent/expiry/concurrency lifecycle and qualify the final combined actor; its finite real-current-IAM nine-checkpoint integration is now qualified. The original-cap64-resource matrix is now separately Node-qualified; complete the effect-stop matrix, then promote only qualified action/acknowledged-lease source. The separate replay/owner/body-loss/8-pending Node matrix is qualified; combined native/current-IAM remains open. Complete blocked-only finalization, verified retirement, interrupted recovery and independent idle Finish. Mount the seven proposed exact plan/test/result/journal operations with reviewed catalog/capability/frozen-consent rules, generated CLI/SDK/read-only MCP and console; the journal DTO/service are now canonical but inactive. Qualify final combined cancellation/source/retention/restart/uncertainty and source-only fresh installation. Physical/external targets, later baselines, hosted provider/deployment activation and publication retain separate gates. No owner decision currently blocks local engineering. Earlier capacity fixture failures remain historical and are preserved. The corrected FullRows61 capacity successor is now separately qualified; native/current-IAM integration and D effects remain open. The corrected fixture and all nine finite IAM checkpoints are qualified separately; preserve earlier failures and complete normal HTTP/client/console plus full credential lifecycle acceptance.
+- Complete only when: Each selected action has clause/schema/fixture evidence and separates command acceptance from observed effect.
+- Prerequisites: [DEV-045](#dev-045), [DEV-043](#dev-043).
+- Owner decision/configuration: D03.
+- Inspected source or existing evidence: [docs/03_capability_and_protocol_coverage.md](../docs/03_capability_and_protocol_coverage.md), [docs/standards/ocpp201-device-action-selection.json](../docs/standards/ocpp201-device-action-selection.json), [docs/specs/ocpp201_device_controls.md](../docs/specs/ocpp201_device_controls.md), [apps/api/device201](../apps/api/device201), [tests/ocpp201_device_core_test.py](../tests/ocpp201_device_core_test.py), [docs/planning/evidence/dev046-device-core.json](../docs/planning/evidence/dev046-device-core.json), [docs/planning/evidence/dev046-profile-transport.json](../docs/planning/evidence/dev046-profile-transport.json), [docs/planning/evidence/dev046-wire-core.json](../docs/planning/evidence/dev046-wire-core.json), [docs/planning/evidence/dev046-promoted-transport.json](../docs/planning/evidence/dev046-promoted-transport.json), [packages/contracts/ocpp201_device.ts](../packages/contracts/ocpp201_device.ts), [tests/ocpp201_device_requests_test.py](../tests/ocpp201_device_requests_test.py), [docs/planning/evidence/dev046-request-contracts.json](../docs/planning/evidence/dev046-request-contracts.json), [docs/planning/evidence/dev046-diagnostic-transport.json](../docs/planning/evidence/dev046-diagnostic-transport.json), [apps/api/device201/source](../apps/api/device201/source), [apps/api/device201/admission.ts](../apps/api/device201/admission.ts), [apps/api/device201/private_identity.ts](../apps/api/device201/private_identity.ts), [tests/ocpp201_device_source_test.py](../tests/ocpp201_device_source_test.py), [docs/planning/evidence/dev046-durable-source.json](../docs/planning/evidence/dev046-durable-source.json), [apps/api/device201-source-qualification.ts](../apps/api/device201-source-qualification.ts), [apps/api/device201-admission-qualification.ts](../apps/api/device201-admission-qualification.ts), [tests/device201_source_store_test.py](../tests/device201_source_store_test.py), [docs/planning/evidence/dev046-canonical-source.json](../docs/planning/evidence/dev046-canonical-source.json), [apps/api/authority_snapshot.ts](../apps/api/authority_snapshot.ts), [tests/human_authority_proof_test.py](../tests/human_authority_proof_test.py), [docs/planning/evidence/dev046-human-authority-proof.json](../docs/planning/evidence/dev046-human-authority-proof.json), [apps/api/device201/runtime.ts](../apps/api/device201/runtime.ts), [tests/device201_runtime_test.py](../tests/device201_runtime_test.py), [docs/planning/evidence/dev046-runtime-composition.json](../docs/planning/evidence/dev046-runtime-composition.json), [apps/api/device201/effects/state.ts](../apps/api/device201/effects/state.ts), [tests/device201_effect_state_test.py](../tests/device201_effect_state_test.py), [docs/planning/evidence/dev046-effect-state.json](../docs/planning/evidence/dev046-effect-state.json), [docs/planning/evidence/dev046-connection-seam.json](../docs/planning/evidence/dev046-connection-seam.json), [tests/device201_connection_test.py](../tests/device201_connection_test.py), [docs/planning/evidence/dev046-effect-drain-sql-structure.json](../docs/planning/evidence/dev046-effect-drain-sql-structure.json), [apps/api/device201/effects/owned.ts](../apps/api/device201/effects/owned.ts), [docs/planning/evidence/dev046-owned-actor-state.json](../docs/planning/evidence/dev046-owned-actor-state.json), [apps/api/device201/authority](../apps/api/device201/authority), [tests/ocpp201_device_authority_test.py](../tests/ocpp201_device_authority_test.py), [docs/planning/evidence/dev046-original-authority.json](../docs/planning/evidence/dev046-original-authority.json), [docs/planning/evidence/dev046-authority-reader.json](../docs/planning/evidence/dev046-authority-reader.json), [docs/planning/evidence/dev046-established-authority.json](../docs/planning/evidence/dev046-established-authority.json), [docs/planning/evidence/dev046-retained-components.json](../docs/planning/evidence/dev046-retained-components.json), [docs/planning/evidence/dev046-effect-drain-sql47.json](../docs/planning/evidence/dev046-effect-drain-sql47.json), [docs/planning/evidence/dev046-effect-drain-sql-ms19.json](../docs/planning/evidence/dev046-effect-drain-sql-ms19.json), [apps/api/device201/authority/bootstrap.ts](../apps/api/device201/authority/bootstrap.ts), [apps/api/device201/provenance.ts](../apps/api/device201/provenance.ts), [apps/api/device201/source/birth.ts](../apps/api/device201/source/birth.ts), [docs/planning/evidence/dev046-native-bootstrap.json](../docs/planning/evidence/dev046-native-bootstrap.json), [docs/planning/evidence/dev046-runtime-producers.json](../docs/planning/evidence/dev046-runtime-producers.json), [docs/planning/evidence/dev046-provenance-sql.json](../docs/planning/evidence/dev046-provenance-sql.json), [apps/api/device201/provenance.schema.proposal.sql](../apps/api/device201/provenance.schema.proposal.sql), [docs/planning/evidence/dev046-native-execution-scope.json](../docs/planning/evidence/dev046-native-execution-scope.json), [docs/planning/evidence/dev046-native-runtime-compatibility.json](../docs/planning/evidence/dev046-native-runtime-compatibility.json), [docs/planning/evidence/dev046-capture-producers.json](../docs/planning/evidence/dev046-capture-producers.json), [docs/planning/evidence/dev046-cleanup-factory.json](../docs/planning/evidence/dev046-cleanup-factory.json), [docs/planning/evidence/dev046-source-owned-binding.json](../docs/planning/evidence/dev046-source-owned-binding.json), [apps/api/device201/source/owned.ts](../apps/api/device201/source/owned.ts), [tests/device201_cleanup_factory_test.py](../tests/device201_cleanup_factory_test.py), [tests/device201_source_owned_test.py](../tests/device201_source_owned_test.py), [docs/planning/evidence/dev046-cleanup-postgres.json](../docs/planning/evidence/dev046-cleanup-postgres.json), [docs/planning/evidence/dev046-runtime-authority-bridges.json](../docs/planning/evidence/dev046-runtime-authority-bridges.json), [docs/planning/evidence/dev046-runtime-claim.json](../docs/planning/evidence/dev046-runtime-claim.json), [apps/api/device201/runtime-authority.ts](../apps/api/device201/runtime-authority.ts), [apps/api/device201/identity-owned.ts](../apps/api/device201/identity-owned.ts), [docs/planning/evidence/dev046-cleanup-native.json](../docs/planning/evidence/dev046-cleanup-native.json), [docs/planning/evidence/dev046-identity-owned.json](../docs/planning/evidence/dev046-identity-owned.json), [docs/planning/evidence/dev046-owned-opening.json](../docs/planning/evidence/dev046-owned-opening.json), [docs/planning/evidence/dev046-connection-sql.json](../docs/planning/evidence/dev046-connection-sql.json), [docs/planning/evidence/dev046-owned-transition.json](../docs/planning/evidence/dev046-owned-transition.json), [docs/planning/evidence/dev046-runtime-authority-port.json](../docs/planning/evidence/dev046-runtime-authority-port.json), [docs/planning/evidence/dev046-diagnostic-port.json](../docs/planning/evidence/dev046-diagnostic-port.json), [docs/planning/evidence/dev046-source-validator-adapter.json](../docs/planning/evidence/dev046-source-validator-adapter.json), [docs/planning/evidence/dev046-runtime-execution.json](../docs/planning/evidence/dev046-runtime-execution.json), [docs/planning/evidence/dev046-runtime-evidence.json](../docs/planning/evidence/dev046-runtime-evidence.json), [docs/planning/evidence/dev046-step-branch.json](../docs/planning/evidence/dev046-step-branch.json), [docs/planning/evidence/dev046-retained-factory.json](../docs/planning/evidence/dev046-retained-factory.json), [docs/planning/evidence/dev046-evidence-volume.json](../docs/planning/evidence/dev046-evidence-volume.json), [docs/planning/evidence/dev046-native-factory.json](../docs/planning/evidence/dev046-native-factory.json), [docs/planning/evidence/dev046-retained-initial-postgres.json](../docs/planning/evidence/dev046-retained-initial-postgres.json), [docs/planning/evidence/dev046-terminal-lifecycle.json](../docs/planning/evidence/dev046-terminal-lifecycle.json), [docs/planning/evidence/dev046-retained-terminal-postgres.json](../docs/planning/evidence/dev046-retained-terminal-postgres.json), [docs/planning/evidence/dev046-retained-control-performance.json](../docs/planning/evidence/dev046-retained-control-performance.json), [docs/planning/evidence/dev046-retained-steps.json](../docs/planning/evidence/dev046-retained-steps.json), [docs/planning/evidence/dev046-drain-deadline-boundary.json](../docs/planning/evidence/dev046-drain-deadline-boundary.json), [docs/planning/evidence/dev046-compact-drain.json](../docs/planning/evidence/dev046-compact-drain.json), [docs/planning/evidence/dev046-source-performance.json](../docs/planning/evidence/dev046-source-performance.json), [docs/planning/evidence/dev046-retained-local-steps-postgres.json](../docs/planning/evidence/dev046-retained-local-steps-postgres.json), [docs/planning/evidence/dev046-retained-terminal-combined.json](../docs/planning/evidence/dev046-retained-terminal-combined.json), [docs/planning/evidence/dev046-retained-control-performance-combined.json](../docs/planning/evidence/dev046-retained-control-performance-combined.json), [docs/planning/evidence/dev046-frozen-planner-comparison.json](../docs/planning/evidence/dev046-frozen-planner-comparison.json), [docs/planning/evidence/dev046-source-batch-canonical-postgres.json](../docs/planning/evidence/dev046-source-batch-canonical-postgres.json), [docs/planning/evidence/dev046-compact-drain-canonical-postgres.json](../docs/planning/evidence/dev046-compact-drain-canonical-postgres.json), [docs/planning/evidence/dev046-entry-payload-boundary.json](../docs/planning/evidence/dev046-entry-payload-boundary.json), [docs/planning/evidence/dev046-retained-runtime-native.json](../docs/planning/evidence/dev046-retained-runtime-native.json), [docs/planning/evidence/dev046-execution-pass-selection.json](../docs/planning/evidence/dev046-execution-pass-selection.json), [docs/planning/evidence/dev046-prepared-selects.json](../docs/planning/evidence/dev046-prepared-selects.json), [docs/planning/evidence/dev046-four-controls-canonical-postgres.json](../docs/planning/evidence/dev046-four-controls-canonical-postgres.json), [docs/planning/evidence/dev046-prepared-selects-canonical-postgres.json](../docs/planning/evidence/dev046-prepared-selects-canonical-postgres.json), [docs/planning/evidence/dev046-offline-meter.json](../docs/planning/evidence/dev046-offline-meter.json), [docs/planning/evidence/dev046-reply-close-race.json](../docs/planning/evidence/dev046-reply-close-race.json), [docs/planning/evidence/dev046-native-controls-round1.json](../docs/planning/evidence/dev046-native-controls-round1.json), [docs/planning/evidence/dev046-native-pool.json](../docs/planning/evidence/dev046-native-pool.json), [docs/planning/evidence/dev046-terminal-fractional-budget.json](../docs/planning/evidence/dev046-terminal-fractional-budget.json), [docs/planning/evidence/dev046-reservation-prepared.json](../docs/planning/evidence/dev046-reservation-prepared.json), [docs/planning/evidence/dev046-reply-guard.json](../docs/planning/evidence/dev046-reply-guard.json), [docs/planning/evidence/dev046-offline-source-proof.json](../docs/planning/evidence/dev046-offline-source-proof.json), [docs/planning/evidence/dev046-reconnect-reader.json](../docs/planning/evidence/dev046-reconnect-reader.json), [docs/planning/evidence/dev046-assessed-admission.json](../docs/planning/evidence/dev046-assessed-admission.json), [docs/planning/evidence/dev046-plan-resources.json](../docs/planning/evidence/dev046-plan-resources.json), [docs/planning/evidence/dev046-node-native-comparison.json](../docs/planning/evidence/dev046-node-native-comparison.json), [docs/planning/evidence/dev046-replay-critical-path.json](../docs/planning/evidence/dev046-replay-critical-path.json), [docs/planning/evidence/dev046-current-scope-checkpoint.json](../docs/planning/evidence/dev046-current-scope-checkpoint.json), [docs/planning/evidence/dev046-assessed-results-integration.json](../docs/planning/evidence/dev046-assessed-results-integration.json), [docs/planning/evidence/dev046-current-offline-replay.json](../docs/planning/evidence/dev046-current-offline-replay.json), [docs/planning/evidence/dev046-public-result-contract.json](../docs/planning/evidence/dev046-public-result-contract.json), [docs/planning/evidence/dev046-current-native-critical-path.json](../docs/planning/evidence/dev046-current-native-critical-path.json), [docs/planning/evidence/dev046-private-registry.json](../docs/planning/evidence/dev046-private-registry.json), [docs/planning/evidence/dev046-result-ui.json](../docs/planning/evidence/dev046-result-ui.json), [docs/planning/evidence/dev046-queued-maintenance.json](../docs/planning/evidence/dev046-queued-maintenance.json), [docs/planning/evidence/dev046-source-owned-run-guard.json](../docs/planning/evidence/dev046-source-owned-run-guard.json), [docs/planning/evidence/dev046-source-owned-controls.json](../docs/planning/evidence/dev046-source-owned-controls.json), [docs/planning/evidence/dev046-original-worker-ownership.json](../docs/planning/evidence/dev046-original-worker-ownership.json), [docs/planning/evidence/dev046-shared-worker-isolation.json](../docs/planning/evidence/dev046-shared-worker-isolation.json), [docs/planning/evidence/dev046-original-factory-lifetime.json](../docs/planning/evidence/dev046-original-factory-lifetime.json), [docs/planning/evidence/dev046-queued-result-reader.json](../docs/planning/evidence/dev046-queued-result-reader.json), [docs/planning/evidence/dev046-source-owned-profile.json](../docs/planning/evidence/dev046-source-owned-profile.json), [docs/planning/evidence/dev046-cleanup-ownership-candidate.json](../docs/planning/evidence/dev046-cleanup-ownership-candidate.json), [docs/planning/evidence/dev046-first-cause-candidate.json](../docs/planning/evidence/dev046-first-cause-candidate.json), [docs/planning/evidence/dev046-public-admission-contract.json](../docs/planning/evidence/dev046-public-admission-contract.json), [docs/planning/evidence/dev046-diagnostic-boundaries.json](../docs/planning/evidence/dev046-diagnostic-boundaries.json), [docs/planning/evidence/dev046-normalized-evidence.json](../docs/planning/evidence/dev046-normalized-evidence.json), [docs/planning/evidence/dev046-device-retention.json](../docs/planning/evidence/dev046-device-retention.json), [docs/planning/evidence/dev046-transaction-history.json](../docs/planning/evidence/dev046-transaction-history.json), [docs/planning/evidence/dev046-original-new-work-barrier.json](../docs/planning/evidence/dev046-original-new-work-barrier.json), [docs/planning/evidence/dev046-journal-payload.json](../docs/planning/evidence/dev046-journal-payload.json), [docs/planning/evidence/dev046-attempt-order.json](../docs/planning/evidence/dev046-attempt-order.json), [docs/planning/evidence/dev046-journal-frames.json](../docs/planning/evidence/dev046-journal-frames.json), [docs/planning/evidence/dev046-current-account-prepared.json](../docs/planning/evidence/dev046-current-account-prepared.json), [docs/planning/evidence/dev046-native-reader-calibration.json](../docs/planning/evidence/dev046-native-reader-calibration.json), [docs/planning/evidence/dev046-native-retained-history.json](../docs/planning/evidence/dev046-native-retained-history.json), [docs/planning/evidence/dev046-original-action-overlap.json](../docs/planning/evidence/dev046-original-action-overlap.json), [docs/planning/evidence/dev046-journal-contract.json](../docs/planning/evidence/dev046-journal-contract.json), [docs/planning/evidence/dev046-journal-service.json](../docs/planning/evidence/dev046-journal-service.json), [docs/planning/evidence/dev046-native-await-mechanics.json](../docs/planning/evidence/dev046-native-await-mechanics.json), [docs/planning/evidence/dev046-public-journal-postgresql.json](../docs/planning/evidence/dev046-public-journal-postgresql.json), [docs/planning/evidence/dev046-journal-ui.json](../docs/planning/evidence/dev046-journal-ui.json), [docs/planning/evidence/dev046-public-journal-native.json](../docs/planning/evidence/dev046-public-journal-native.json), [docs/planning/evidence/dev046-original-action-replay.json](../docs/planning/evidence/dev046-original-action-replay.json), [docs/planning/evidence/dev046-await-attachment.json](../docs/planning/evidence/dev046-await-attachment.json), [docs/planning/evidence/dev046-original-action-capacity.json](../docs/planning/evidence/dev046-original-action-capacity.json), [docs/planning/evidence/dev046-real-iam-journal.json](../docs/planning/evidence/dev046-real-iam-journal.json), [docs/planning/evidence/dev046-effect-stop-projection.json](../docs/planning/evidence/dev046-effect-stop-projection.json), [docs/planning/evidence/dev046-entry-prepared-correctness.json](../docs/planning/evidence/dev046-entry-prepared-correctness.json).
+
+- Implementation brief: [Qualify selected 2.0.1 device actions](tasks/DEV-046.md).
+
+### DEV-055
+
+**Qualify selected OCPP 1.6J device profiles**
+
+**Description:** Review and implement selected remote start/stop, reset, availability, configuration, diagnostics, firmware, reservation/local-auth or smart-charging actions independently under STD-01. Start with virtual fixtures; hardware effects still require lab enrollment.
+
+State: **Not started**. Original release: R1. Package: PC-10. Responsible discipline: Protocol. Relative size: L.
+
+- Current subset: The core 1.6J action subset does not implement optional device profiles.
+- Remaining work: Implement each selected 1.6 remote/configuration/diagnostic/firmware/reservation/auth/smart-charging profile independently.
+- Complete only when: Selected profiles have positive, denial and recovery cases; optional capabilities are never inherited from core support.
+- Prerequisites: [DEV-035](#dev-035), [DEV-043](#dev-043), [DEV-004](#dev-004).
+- Owner decision/configuration: D03.
+- Inspected source or existing evidence: [docs/03_capability_and_protocol_coverage.md](../docs/03_capability_and_protocol_coverage.md).
+
+- Implementation brief: [Qualify selected OCPP 1.6J device profiles](tasks/DEV-055.md).
+
+
+## W7
+
+**Deliver external lab, proxy, private runner and bounded load**
+
+### DEV-054
+
+**Enable reviewed external target enrollment**
+
+**Description:** Implement authorization attestation, independent approval, destination revalidation and deny-default network policy. Use local negative fixtures before any authorized staging connection.
+
+State: **Not started**. Original release: R1. Package: PC-10. Responsible discipline: Security/platform. Relative size: L.
+
+- Current subset: External targets are not enabled.
+- Remaining work: Build destination review, credential references, revalidation and deny-default transport policy using local fixtures first.
+- Complete only when: Redirect/DNS/substitution/revocation denial cases pass before any explicitly approved staging connection.
+- Prerequisites: [DEV-009](#dev-009), [DEV-035](#dev-035).
+- Owner decision/configuration: D04.
+- Inspected source or existing evidence: [docs/specs/workspace.md](../docs/specs/workspace.md).
+
+- Implementation brief: [Enable reviewed external target enrollment](tasks/DEV-054.md).
+
+### DEV-056
+
+**Enroll assigned physical lab chargers**
+
+**Description:** Implement assignment, credential references, bounded ingress/reference connection and physical evidence labels. Only enrolled authorized lab devices may connect.
+
+State: **Not started**. Original release: R1. Package: PC-10. Responsible discipline: Lab/protocol. Relative size: L.
+
+- Current subset: No physical lab charger is enrolled.
+- Remaining work: Build assignment, credential references, bounded ingress and physical evidence labels; qualify with an assigned device.
+- Complete only when: Only the assigned authorized device connects; revocation stops new control and observed physical results are recorded.
+- Prerequisites: [DEV-054](#dev-054), [DEV-017](#dev-017).
+- Owner decision/configuration: D04.
+- Inspected source or existing evidence: [docs/specs/simulation.md](../docs/specs/simulation.md).
+
+- Implementation brief: [Enroll assigned physical lab chargers](tasks/DEV-056.md).
+
+### DEV-057
+
+**Implement route review, drain and rollback**
+
+**Description:** Persist immutable routing revisions, precedence, independent review and single upstream; block active-session cutover until reviewed drain/stop conditions hold.
+
+State: **Not started**. Original release: R1. Package: PC-10. Responsible discipline: Lab/platform. Relative size: L.
+
+- Current subset: No live proxy route activation exists.
+- Remaining work: Implement immutable route review, single-upstream precedence, active-session drain and rollback.
+- Complete only when: Unreviewed or active-session cutover is refused; reviewed drain/rollback preserves one command authority.
+- Prerequisites: [DEV-056](#dev-056).
+- Owner decision/configuration: D04.
+- Inspected source or existing evidence: [docs/specs/routing_traces.md](../docs/specs/routing_traces.md).
+
+- Implementation brief: [Implement route review, drain and rollback](tasks/DEV-057.md).
+
+### DEV-058
+
+**Forward and capture one authoritative OCPP path**
+
+**Description:** Preserve wire semantics, bounded capture/backpressure, direction/epoch/correlation and redacted copy; never duplicate device commands.
+
+State: **Not started**. Original release: R1. Package: PC-10. Responsible discipline: Protocol. Relative size: L.
+
+- Current subset: No live charger/backend forwarding path is delivered.
+- Remaining work: Implement bounded forwarding, backpressure and redacted correlated capture without command duplication.
+- Complete only when: Loss/backpressure fixtures preserve wire semantics, expose capture gaps and never dispatch a duplicated command.
+- Prerequisites: [DEV-057](#dev-057), [DEV-012](#dev-012).
+- Owner decision/configuration: D04.
+- Inspected source or existing evidence: [docs/specs/routing_traces.md](../docs/specs/routing_traces.md).
+
+- Implementation brief: [Forward and capture one authoritative OCPP path](tasks/DEV-058.md).
+
+### DEV-059
+
+**Enforce proxy groups and admission profiles**
+
+**Description:** Implement known-device admission, enable/disable, backend eligibility, group/scoped token and transport evidence; qualify opt-in version-reviewed fallback fixtures separately and retain a deny-on-outage default.
+
+State: **Not started**. Original release: R1. Package: PC-10. Responsible discipline: Lab/security. Relative size: L.
+
+- Current subset: No proxy-group/admission-profile implementation exists.
+- Remaining work: Add known-device admission, backend eligibility, scoped group grants and individually selected fallback behavior.
+- Complete only when: Outage defaults to denial; group/fallback policy cannot confer another device's or backend's authority.
+- Prerequisites: [DEV-058](#dev-058), [DEV-052](#dev-052).
+- Owner decision/configuration: D03, D04.
+- Inspected source or existing evidence: [docs/specs/routing_traces.md](../docs/specs/routing_traces.md).
+
+- Implementation brief: [Enforce proxy groups and admission profiles](tasks/DEV-059.md).
+
+### DEV-060
+
+**Extend health and playground to approved targets**
+
+**Description:** Add separate external path freshness and authorized playground sends linked to response/callback evidence; preserve the offline no-send mode.
+
+State: **Not started**. Original release: R1. Package: PC-10. Responsible discipline: Platform/console. Relative size: M.
+
+- Current subset: Current health and Playground cover internal observations/offline validation only.
+- Remaining work: Add external path freshness and permissioned sends for reviewed targets while preserving offline no-send mode.
+- Complete only when: Each authorized send links its actual response/effect; stale or denied external sources never appear healthy.
+- Prerequisites: [DEV-054](#dev-054), [DEV-025](#dev-025), [DEV-027](#dev-027).
+- Owner decision/configuration: D04.
+- Inspected source or existing evidence: [docs/specs/observability.md](../docs/specs/observability.md).
+
+- Implementation brief: [Extend health and playground to approved targets](tasks/DEV-060.md).
+
+### DEV-103
+
+**Enroll scoped private runners and job leases**
+
+**Description:** Implement outbound polling, short-lived grants/lease epochs, target/env boundaries, revocation and reconcile-on-loss; no arbitrary shell jobs or broad network access.
+
+State: **Not started**. Original release: R2. Package: PC-16. Responsible discipline: Platform/security. Relative size: L.
+
+- Current subset: No customer private-runner enrollment exists.
+- Remaining work: Build scoped enrollment, short-lived job grants, leases, target policy and revocation with a local runner fixture.
+- Complete only when: A runner cannot take another tenant's job or exceed its target grant; stale/revoked workers cannot commit results.
+- Prerequisites: [DEV-011](#dev-011), [DEV-054](#dev-054), [DEV-037](#dev-037).
+- Owner decision/configuration: D04, D09.
+- Inspected source or existing evidence: [docs/specs/automation.md](../docs/specs/automation.md), [docs/08_security_and_permissions.md](../docs/08_security_and_permissions.md).
+
+- Implementation brief: [Enroll scoped private runners and job leases](tasks/DEV-103.md).
+
+### DEV-104
+
+**Execute bounded load and resilience plans**
+
+**Description:** Implement reviewed ramp/hold/cooldown, ceilings, stop thresholds, wall-time latency/error/resource metrics and independent recovery evidence; benchmark only authorized targets.
+
+State: **Not started**. Original release: R2. Package: PC-16. Responsible discipline: Performance/QA. Relative size: L.
+
+- Current subset: Large-scale load/resilience qualification is not delivered.
+- Remaining work: Implement approved bounded workloads, growth/stop thresholds and wall-time/resource/latency/error metrics.
+- Complete only when: Stop thresholds bound load and recovery is measured with sample counts/denominators; no uncontrolled external traffic occurs.
+- Prerequisites: [DEV-054](#dev-054), [DEV-010](#dev-010), [DEV-025](#dev-025).
+- Owner decision/configuration: D04, D09.
+- Inspected source or existing evidence: [docs/05_non_functional_requirements.md](../docs/05_non_functional_requirements.md), [docs/specs/automation.md](../docs/specs/automation.md).
+
+- Implementation brief: [Execute bounded load and resilience plans](tasks/DEV-104.md).
+
+
+## W8
+
+**Deliver OCPI 2.2.1 and deterministic roaming data**
+
+### DEV-061
+
+**Resolve and pin the OCPI 2.2.1 baseline**
+
+**Description:** Resolve STD-05 document/edition ambiguity, select CPO/eMSP directions/modules and record immutable artifacts plus derived-validator provenance.
+
+State: **Not started**. Original release: R1. Package: PC-11. Responsible discipline: Roaming/licensing. Relative size: Spike.
+
+- Current subset: No independently pinned OCPI 2.2.1 baseline exists.
+- Remaining work: Resolve edition/document ambiguity and pin role/module/method artifacts and derived-validator provenance.
+- Complete only when: Each selected CPO/eMSP interface resolves to reviewed immutable artifacts before handler implementation.
+- Prerequisites: [DEV-035](#dev-035).
+- Owner decision/configuration: D02.
+- Inspected source or existing evidence: [docs/standards](../docs/standards), [docs/specs/roaming.md](../docs/specs/roaming.md).
+
+- Implementation brief: [Resolve and pin the OCPI 2.2.1 baseline](tasks/DEV-061.md).
+
+### DEV-062
+
+**Persist reviewed roaming business identities**
+
+**Description:** Validate role, country/party IDs and display/legal fields against selected edition; identity changes create reviewed partner revisions.
+
+State: **Not started**. Original release: R1. Package: PC-11. Responsible discipline: Roaming. Relative size: M.
+
+- Current subset: No roaming party/business identity store exists.
+- Remaining work: Add version-aware country/party/role identity revisions and association validation.
+- Complete only when: Party changes invalidate incompatible associations and cannot silently relabel historical roaming records.
+- Prerequisites: [DEV-061](#dev-061), [DEV-007](#dev-007).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/specs/roaming.md](../docs/specs/roaming.md).
+
+- Implementation brief: [Persist reviewed roaming business identities](tasks/DEV-062.md).
+
+### DEV-063
+
+**Implement bilateral peer discovery and registration**
+
+**Description:** Discover versions/endpoints and explicit module directions; review returned destinations and bootstrap references before exchanging credentials.
+
+State: **Not started**. Original release: R1. Package: PC-11. Responsible discipline: Roaming. Relative size: L.
+
+- Current subset: No bilateral peer onboarding exists.
+- Remaining work: Implement versions/endpoints discovery, module directions, bootstrap exchange and reviewed destination changes.
+- Complete only when: Local CPO/eMSP peers onboard both ways; foreign/returned unapproved destinations are refused.
+- Prerequisites: [DEV-062](#dev-062), [DEV-054](#dev-054).
+- Owner decision/configuration: D04.
+- Inspected source or existing evidence: [docs/specs/roaming.md](../docs/specs/roaming.md).
+
+- Implementation brief: [Implement bilateral peer discovery and registration](tasks/DEV-063.md).
+
+### DEV-064
+
+**Rotate and revoke partner credentials safely**
+
+**Description:** Model bootstrap/exchange/active/rotating/revoked states, bounded overlap and failed exchange recovery without durable secret leakage.
+
+State: **Not started**. Original release: R1. Package: PC-11. Responsible discipline: Roaming/security. Relative size: M.
+
+- Current subset: No partner-token exchange/rotation lifecycle exists.
+- Remaining work: Implement bootstrap/exchange/active/rotating/revoked states and bounded overlap with protected secret references.
+- Complete only when: Failed exchanges recover without mixed authority; old/revoked tokens cannot read or mutate partner data.
+- Prerequisites: [DEV-063](#dev-063).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/specs/roaming.md](../docs/specs/roaming.md).
+
+- Implementation brief: [Rotate and revoke partner credentials safely](tasks/DEV-064.md).
+
+### DEV-065
+
+**Synchronize selected roaming modules**
+
+**Description:** Implement version-specific Locations/Tokens/Tariffs/Sessions/CDRs, push/pull paging, deduplication, conflicts and per-page durable checkpoints without advancing past missing data.
+
+State: **Not started**. Original release: R1. Package: PC-11. Responsible discipline: Roaming. Relative size: L.
+
+- Current subset: No OCPI module synchronization is delivered.
+- Remaining work: Build selected Locations/Tokens/Tariffs/Sessions/CDRs push/pull with durable paging, conflicts and deduplication.
+- Complete only when: Interrupted paging never skips missing data; retries and reordered updates preserve one scoped object history.
+- Prerequisites: [DEV-064](#dev-064).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/specs/roaming.md](../docs/specs/roaming.md).
+
+- Implementation brief: [Synchronize selected roaming modules](tasks/DEV-065.md).
+
+### DEV-066
+
+**Track asynchronous command final outcomes**
+
+**Description:** Separate transport/command acceptance from callback/final result; bind authenticated peer and response URL, deduplicate repeats and preserve late evidence.
+
+State: **Not started**. Original release: R1. Package: PC-11. Responsible discipline: Roaming. Relative size: L.
+
+- Current subset: No roaming asynchronous command/callback engine exists.
+- Remaining work: Implement peer-bound response URLs, callback authentication, deadlines and separate accepted/final outcomes.
+- Complete only when: A 2xx or accepted command never proves charger effect; duplicate, late and denied callbacks remain explainable.
+- Prerequisites: [DEV-065](#dev-065).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/specs/roaming.md](../docs/specs/roaming.md).
+
+- Implementation brief: [Track asynchronous command final outcomes](tasks/DEV-066.md).
+
+### DEV-067
+
+**Reconcile transaction, Session and CDR records**
+
+**Description:** Link charging and roaming records using versioned tariffs, decimal units/tax/rounding, duplicates and explicit mismatch evidence; no settlement or payments.
+
+State: **Not started**. Original release: R1. Package: PC-11. Responsible discipline: Roaming/data. Relative size: L.
+
+- Current subset: No transaction/Session/CDR reconciliation exists.
+- Remaining work: Build versioned links, decimal tariff/unit/tax/rounding comparison and explicit mismatch evidence.
+- Complete only when: Known fixtures identify exact missing/duplicate/cost mismatches without rewriting immutable CDRs or claiming settlement.
+- Prerequisites: [DEV-066](#dev-066), [DEV-018](#dev-018), [DEV-053](#dev-053).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/specs/roaming.md](../docs/specs/roaming.md).
+
+- Implementation brief: [Reconcile transaction, Session and CDR records](tasks/DEV-067.md).
+
+### DEV-068
+
+**Implement roaming delivery queues and retry history**
+
+**Description:** Persist exact object/peer revisions, attempts, accepted/refused/expired outcomes, next retry and reviewed rebuild/resubmission; queue receipts are not peer success.
+
+State: **Not started**. Original release: R1. Package: PC-11. Responsible discipline: Roaming. Relative size: M.
+
+- Current subset: No roaming delivery attempt queue exists.
+- Remaining work: Persist object/peer revisions, attempts, retry deadlines and reviewed resubmission/rebuild history.
+- Complete only when: Process loss, rejection and retry preserve payload provenance and never report a queue receipt as peer success.
+- Prerequisites: [DEV-065](#dev-065), [DEV-011](#dev-011).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/specs/roaming.md](../docs/specs/roaming.md).
+
+- Implementation brief: [Implement roaming delivery queues and retry history](tasks/DEV-068.md).
+
+### DEV-069
+
+**Author role-aware core roaming workflows**
+
+**Description:** Add push/pull/command/wait/session/CDR typed nodes with supported-role filtering and final effect assertions; optional extensions stay unavailable.
+
+State: **Not started**. Original release: R1. Package: PC-11. Responsible discipline: Roaming/runner. Relative size: L.
+
+- Current subset: No role-aware roaming workflow nodes exist.
+- Remaining work: Add supported push/pull/command/wait/session/CDR nodes and final-effect assertions to the editor/runner.
+- Complete only when: Unsupported roles/versions are blocked and an onboarding-to-session-to-CDR scenario has actual correlated evidence.
+- Prerequisites: [DEV-042](#dev-042), [DEV-066](#dev-066), [DEV-068](#dev-068), [DEV-067](#dev-067).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/specs/roaming.md](../docs/specs/roaming.md), [docs/specs/scenario_runs.md](../docs/specs/scenario_runs.md).
+
+- Implementation brief: [Author role-aware core roaming workflows](tasks/DEV-069.md).
+
+### DEV-092
+
+**Generate deterministic synthetic roaming datasets**
+
+**Description:** Create dependent object families in order, persist seed/revisions, safe preview and scoped clear; no automatic partner publication or deletion of captured data.
+
+State: **Not started**. Original release: R2. Package: PC-14. Responsible discipline: Roaming/data. Relative size: L.
+
+- Current subset: No deterministic synthetic roaming dataset jobs exist.
+- Remaining work: Add seeded Locations/Tokens/Tariffs/Sessions/CDR datasets and reviewed publish/delivery selection.
+- Complete only when: Same revision/seed reproduces the dataset; generation never publishes implicitly and delivery reports actual outcomes.
+- Prerequisites: [DEV-065](#dev-065), [DEV-068](#dev-068).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/specs/roaming.md](../docs/specs/roaming.md).
+
+- Implementation brief: [Generate deterministic synthetic roaming datasets](tasks/DEV-092.md).
+
+
+## W9
+
+**Deliver later protocols, replay, comparison and energy**
+
+### DEV-083
+
+**Pin later standards and profile selections**
+
+**Description:** Independently inspect STD-03/04/06 and select reviewed action/module/profile subsets, derived validators and original/licensed fixtures before adapters.
+
+State: **Not started**. Original release: R2. Package: PC-13. Responsible discipline: Protocol/licensing. Relative size: Spike.
+
+- Current subset: Later OCPP/OCPI artifacts and optional profile selections are not qualified.
+- Remaining work: Pin each later standard/edition/schema/license and expand selected profiles into independent coverage rows.
+- Complete only when: No adapter or public support claim inherits another version's approval, validator or test result.
+- Prerequisites: [DEV-045](#dev-045), [DEV-061](#dev-061).
+- Owner decision/configuration: D02, D03.
+- Inspected source or existing evidence: [docs/standards](../docs/standards), [docs/03_capability_and_protocol_coverage.md](../docs/03_capability_and_protocol_coverage.md).
+
+- Implementation brief: [Pin later standards and profile selections](tasks/DEV-083.md).
+
+### DEV-084
+
+**Qualify OCPP 2.1 lifecycle and selected features**
+
+**Description:** Implement independent connection/TransactionEvent/device-profile adapters and complete lifecycle evidence; bidirectional/DER behavior is never inherited from core support.
+
+State: **Not started**. Original release: R2. Package: PC-13. Responsible discipline: Protocol. Relative size: L.
+
+- Current subset: No OCPP 2.1 adapter or lifecycle exists.
+- Remaining work: Implement independently selected 2.1 lifecycle/device features and original version-specific cases.
+- Complete only when: Selected 2.1 lifecycle/error/recovery fixtures pass; DER/bidirectional features are claimed only with their own evidence.
+- Prerequisites: [DEV-083](#dev-083), [DEV-045](#dev-045), [DEV-043](#dev-043).
+- Owner decision/configuration: D03.
+- Inspected source or existing evidence: [docs/specs/simulation.md](../docs/specs/simulation.md).
+
+- Implementation brief: [Qualify OCPP 2.1 lifecycle and selected features](tasks/DEV-084.md).
+
+### DEV-085
+
+**Qualify OCPI 2.1.1 and 2.3.0 separately**
+
+**Description:** Implement role/module-specific discovery, sync, command and reconciliation differences; preserve independent version coverage and tariff revisions.
+
+State: **Not started**. Original release: R2. Package: PC-13. Responsible discipline: Roaming. Relative size: L.
+
+- Current subset: OCPI 2.1.1 and 2.3.0 are not implemented.
+- Remaining work: Build independent version/role/module discovery, sync, commands, reconciliation and tariff differences.
+- Complete only when: Both versions pass their own bilateral lifecycle and negative cases without cross-version field assumptions.
+- Prerequisites: [DEV-083](#dev-083), [DEV-069](#dev-069).
+- Owner decision/configuration: D03.
+- Inspected source or existing evidence: [docs/specs/roaming.md](../docs/specs/roaming.md).
+
+- Implementation brief: [Qualify OCPI 2.1.1 and 2.3.0 separately](tasks/DEV-085.md).
+
+### DEV-086
+
+**Qualify selected hubs and optional roaming modules**
+
+**Description:** Implement only approved hub identities, HubClientInfo, ChargingProfiles and independently selected packaged extensions with their own artifacts and namespace.
+
+State: **Not started**. Original release: R2. Package: PC-13. Responsible discipline: Roaming. Relative size: L.
+
+- Current subset: No hub/optional roaming module implementation exists.
+- Remaining work: Build only explicitly selected hub identities, HubClientInfo/ChargingProfiles or separately named packaged extensions.
+- Complete only when: Each selected topology/module has role-specific positive/negative evidence and distinct extension provenance.
+- Prerequisites: [DEV-085](#dev-085).
+- Owner decision/configuration: D03.
+- Inspected source or existing evidence: [docs/specs/roaming.md](../docs/specs/roaming.md).
+
+- Implementation brief: [Qualify selected hubs and optional roaming modules](tasks/DEV-086.md).
+
+### DEV-087
+
+**Extend catalogs without rewriting historical results**
+
+**Description:** Add per-version original/licensed test cases and manual review where relevant; required applicability and source/engine/suite revisions remain explicit.
+
+State: **Not started**. Original release: R2. Package: PC-13. Responsible discipline: Protocol/QA. Relative size: L.
+
+- Current subset: The expanded per-version reviewed case catalog is not delivered.
+- Remaining work: Extend original/licensed case applicability, provenance/manual review and immutable historical result mapping.
+- Complete only when: Adding or withdrawing a case cannot rewrite prior verdicts; new coverage identifies exact applicable case revisions.
+- Prerequisites: [DEV-084](#dev-084), [DEV-085](#dev-085), [DEV-043](#dev-043), [DEV-051](#dev-051).
+- Owner decision/configuration: D02.
+- Inspected source or existing evidence: [docs/specs/scenario_runs.md](../docs/specs/scenario_runs.md).
+
+- Implementation brief: [Extend catalogs without rewriting historical results](tasks/DEV-087.md).
+
+### DEV-088
+
+**Import sanitized traces for deterministic offline replay**
+
+**Description:** Bound parse size/depth, preserve correlation and declared alias/time mappings; disable transports and prove zero egress on repeated playback.
+
+State: **Partial**. Original release: R2. Package: PC-13. Responsible discipline: Runner/security. Relative size: L.
+
+- Current subset: Canonical envelope sanitizer, strict sanitized-bundle decoder and deterministic exchange fold pass87 controlled Node cases, including the two-million-node and UTF8frame bounds, under zero-attempt transport/timer tripwires. All payloads/error descriptions are omitted; aliases, recorded microsecond timing/order and correlation gaps stay explicit. A separate unmounted neutral viewer passes22 controlled DOM cases and finite browser320/390 sanitization, playback, rejection, clearing and keyboard-focus branches. A durable explicit test compiles the canonical contract under Perry and passes53 finite native checks, including size/record/depth/node ceilings and malformed decoder/time/correlation, under the unchanged15-second body watchdog. Coverage remains EnvelopeAndCorrelationOnly / WireSchemaNotValidated / device and test effects NotEvaluated. No API, persistence or normal-platform mount is claimed; exhaustive native hostile-input/browser/AT and OS-egress acceptance remains open. Earlier expanded native timeouts are preserved. An exact ASCII byte fast path and container-frame traversal reduce avoidable work while retaining the same technical bounds and walk order; Node87 plus shared native-fixture53 pass with zero tripwire attempts. A separate current-parser browser recheck passes320-pixel sanitized review, recorded microsecond regression, Tab/Enter pending-to-completed playback, status focus and client-denial/rejection clearing; full accessibility/server authorization remains open.
+- Remaining work: Add reviewed safe payload projections and selected-schema validation; scoped Operator import/review quarantine, current permission/idempotency, sanitized-only persistence/expiry/deletion/read/export; API/CLI/SDK and neutral viewer. Qualify native/browser/actual OS egress, complete role/state/accessibility and SCN-11/AC-11/release acceptance. The initial all-payloads-omitted envelope bundle cannot supply runnable payloads for differential CSMS testing.
+- Complete only when: Untrusted traces cannot send live traffic; repeats yield reproducible results and malformed/secret-bearing inputs are handled safely.
+- Prerequisites: [DEV-012](#dev-012), [DEV-021](#dev-021).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/specs/routing_traces.md](../docs/specs/routing_traces.md), [docs/specs/trace_import_replay.md](../docs/specs/trace_import_replay.md), [packages/contracts/imported_trace.ts](../packages/contracts/imported_trace.ts), [tests/test_offline_trace.py](../tests/test_offline_trace.py), [docs/planning/evidence/dev088-envelope-foundation.json](../docs/planning/evidence/dev088-envelope-foundation.json), [apps/console/offline_trace.ts](../apps/console/offline_trace.ts), [tests/test_offline_trace_ui.py](../tests/test_offline_trace_ui.py), [tests/offline_trace_native_test.py](../tests/offline_trace_native_test.py), [tests/fixtures/offline_trace/native.ts](../tests/fixtures/offline_trace/native.ts).
+
+- Implementation brief: [Import sanitized traces for deterministic offline replay](tasks/DEV-088.md).
+
+### DEV-089
+
+**Compare two approved CSMS builds**
+
+**Description:** Use equivalent virtual inputs and explicit versioned normalization; preserve semantic differences and prohibit physical fan-out or live shadow commands.
+
+State: **Not started**. Original release: R2. Package: PC-13. Responsible discipline: Runner/protocol. Relative size: L.
+
+- Current subset: No differential CSMS comparison exists.
+- Remaining work: Run identical immutable fixtures against two approved builds and report semantic result differences with evidence.
+- Complete only when: Both targets are explicitly authorized and each difference resolves to correlated inputs/outcomes, not ordering noise.
+- Prerequisites: [DEV-088](#dev-088), [DEV-054](#dev-054).
+- Owner decision/configuration: D04.
+- Inspected source or existing evidence: [docs/specs/scenario_runs.md](../docs/specs/scenario_runs.md).
+
+- Implementation brief: [Compare two approved CSMS builds](tasks/DEV-089.md).
+
+### DEV-090
+
+**Add reviewed multi-backend investigation**
+
+**Description:** Keep default priority, per-device route and health distinct; receive-only shadow evidence suppresses commands and cutover waits for drain/revision approval.
+
+State: **Not started**. Original release: R2. Package: PC-13. Responsible discipline: Lab/security. Relative size: L.
+
+- Current subset: No reviewed multi-backend investigation surface exists.
+- Remaining work: Add independently scoped routes/backend views and comparison while retaining one authoritative device command path.
+- Complete only when: Additional backends cannot duplicate physical commands; drain/revoke/failure cases preserve authority and clear source labels.
+- Prerequisites: [DEV-058](#dev-058), [DEV-059](#dev-059).
+- Owner decision/configuration: D04.
+- Inspected source or existing evidence: [docs/specs/routing_traces.md](../docs/specs/routing_traces.md).
+
+- Implementation brief: [Add reviewed multi-backend investigation](tasks/DEV-090.md).
+
+### DEV-093
+
+**Simulate EV arrivals and bounded site power sharing**
+
+**Description:** Model logical-time state of charge, connector/site demand and energy integration with unit invariants; qualify any version-specific smart-charging commands separately.
+
+State: **Not started**. Original release: R2. Package: PC-14. Responsible discipline: Simulation. Relative size: L.
+
+- Current subset: No fleet arrival/power-sharing simulation exists.
+- Remaining work: Implement seeded EV arrivals, demand, site limits and observable simulated power/session series.
+- Complete only when: Bounded simulations are reproducible, preserve units/limits and separate requested allocation from observed power.
+- Prerequisites: [DEV-091](#dev-091), [DEV-018](#dev-018), [DEV-048](#dev-048).
+- Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
+- Inspected source or existing evidence: [docs/specs/energy_and_extensions.md](../docs/specs/energy_and_extensions.md).
+
+- Implementation brief: [Simulate EV arrivals and bounded site power sharing](tasks/DEV-093.md).
+
+### DEV-094
+
+**Qualify scoped energy-limit experiments**
+
+**Description:** Implement reviewed limit/clear operations with units/timezone/validity/freshness and distinct queued/acknowledged/observed outcomes; physical writes retain lab grants.
+
+State: **Not started**. Original release: R2. Package: PC-14. Responsible discipline: Simulation/protocol. Relative size: L.
+
+- Current subset: No energy-limit experiment feature is delivered.
+- Remaining work: Build the selected version/profile limit requests, admission/expiry and observed-power evidence.
+- Complete only when: Accepted requests alone cannot prove compliance; rejected/expired/missing-observation cases retain explicit uncertainty.
+- Prerequisites: [DEV-093](#dev-093), [DEV-046](#dev-046).
+- Owner decision/configuration: D03, D10.
+- Inspected source or existing evidence: [docs/specs/energy_and_extensions.md](../docs/specs/energy_and_extensions.md).
+
+- Implementation brief: [Qualify scoped energy-limit experiments](tasks/DEV-094.md).
+
+### DEV-095
+
+**Build the optional sandbox booking extension**
+
+**Description:** Use a separately named extension and bounded state machine, concurrency/idempotency and expiry/no-show/fulfillment evidence; never label it an official OCPI core module.
+
+State: **Not started**. Original release: R2. Package: PC-14. Responsible discipline: Roaming/platform. Relative size: L.
+
+- Current subset: No optional sandbox booking extension exists.
+- Remaining work: Select a named non-core extension schema and implement its scoped state machine and workflow fixtures.
+- Complete only when: Booking acceptance, expiry/cancellation and charging effects remain distinct; no unsupported core-OCPI claim appears.
+- Prerequisites: [DEV-092](#dev-092), [DEV-069](#dev-069).
+- Owner decision/configuration: D10.
+- Inspected source or existing evidence: [docs/specs/energy_and_extensions.md](../docs/specs/energy_and_extensions.md).
+
+- Implementation brief: [Build the optional sandbox booking extension](tasks/DEV-095.md).
+
+
+## W10
+
+**Deliver individually confirmed agent actions**
+
+### DEV-082
+
+**Enable only separately selected confirmed write tools**
+
+**Description:** Bind proposal/confirmation to principal, workspace, target/resource revisions, canonical inputs, expiry and budget; recheck before dispatch and deduplicate effects.
+
+State: **Not started**. Original release: R2. Package: PC-12. Responsible discipline: Security/platform. Relative size: L.
+
+- Current subset: MCP is deliberately read-only; no agent mutation path exists.
+- Remaining work: Build proposals and precise bound confirmations for individually selected actions, with current permission and idempotent dispatch.
+- Complete only when: Changed/expired/revoked proposals cannot run; one exact confirmation yields at most one authorized effect.
+- Prerequisites: [DEV-079](#dev-079), [DEV-036](#dev-036).
+- Owner decision/configuration: D05.
+- Inspected source or existing evidence: [docs/specs/developer_tools.md](../docs/specs/developer_tools.md), [docs/08_security_and_permissions.md](../docs/08_security_and_permissions.md).
+
+- Implementation brief: [Enable only separately selected confirmed write tools](tasks/DEV-082.md).
+
+### DEV-099
+
+**Add individually confirmed operator proposals**
+
+**Description:** Use the same scoped write/confirmation interface for station proposals; revoked access or changed targets cancel dispatch and read-only chat retains no write capability.
+
+State: **Not started**. Original release: R2. Package: PC-15. Responsible discipline: AI/security. Relative size: L.
+
+- Current subset: No action-taking operator assistant is enabled.
+- Remaining work: Build reviewed action proposals over the separately selected confirmed-tool contract; start from cited read-only investigation.
+- Complete only when: Each effect requires an exact current confirmation; target/revision/permission changes invalidate the proposal.
+- Prerequisites: [DEV-098](#dev-098), [DEV-082](#dev-082).
+- Owner decision/configuration: D05.
+- Inspected source or existing evidence: [docs/specs/ai_tools.md](../docs/specs/ai_tools.md).
+
+- Implementation brief: [Add individually confirmed operator proposals](tasks/DEV-099.md).
+
+
+## W11
+
+**Complete commerce and the customer portal**
+
+### DEV-100
+
+**Implement explainable service usage and estimates**
+
+**Description:** Define approved meters, clocks, rounding and late-event reconciliation; deduplicate usage and distinguish observation/estimate/quota/invoice without reference-price assumptions.
+
+State: **Not started**. Original release: R2. Package: PC-16. Responsible discipline: Data/commercial. Relative size: L.
+
+- Current subset: Current run counts are observations, not a commercial usage ledger.
+- Remaining work: Implement versioned usage units, deduplication/effective dates and explainable estimates with unknown measurement states.
+- Complete only when: Replay/reordered observations produce one auditable ledger effect and no definitive charge from missing measurements.
+- Prerequisites: [DEV-010](#dev-010), [DEV-011](#dev-011).
+- Owner decision/configuration: D06.
+- Inspected source or existing evidence: [docs/specs/product_access.md](../docs/specs/product_access.md).
+
+- Implementation brief: [Implement explainable service usage and estimates](tasks/DEV-100.md).
+
+### DEV-101
+
+**Integrate approved subscriptions and entitlements**
+
+**Description:** After plan/provider/rate approval, implement verified events, effective-date changes/cancel, invoices and billing portal handoff; entitlement never creates membership.
+
+State: **Not started**. Original release: R2. Package: PC-16. Responsible discipline: Platform/commercial. Relative size: L.
+
+- Current subset: No subscriptions, payment-provider flow or plan entitlements exist.
+- Remaining work: Select provider/offerings, then build sandbox checkout/portal, webhook processing and server-side entitlements.
+- Complete only when: Duplicate/reordered billing events reconcile once and unconfigured/failed payments never appear purchased.
+- Prerequisites: [DEV-100](#dev-100), [DEV-074](#dev-074).
+- Owner decision/configuration: D06.
+- Inspected source or existing evidence: [docs/specs/product_access.md](../docs/specs/product_access.md).
+
+- Implementation brief: [Integrate approved subscriptions and entitlements](tasks/DEV-101.md).
+
+### DEV-102
+
+**Apply privacy to commercial records**
+
+**Description:** Extend consent/deletion/retention and shared ownership rules to invoices/usage/provider events using approved legal retention; disclose actual outstanding obligations.
+
+State: **Not started**. Original release: R2. Package: PC-16. Responsible discipline: Privacy/platform. Relative size: M.
+
+- Current subset: Commercial data privacy/retention is not implemented.
+- Remaining work: Apply selected purposes, ownership, retention/export/deletion rules to commercial identities and ledger records.
+- Complete only when: Account deletion and commercial retention interact according to the approved policy without foreign-data disclosure.
+- Prerequisites: [DEV-101](#dev-101).
+- Owner decision/configuration: D06, D07.
+- Inspected source or existing evidence: [docs/specs/product_access.md](../docs/specs/product_access.md).
+
+- Implementation brief: [Apply privacy to commercial records](tasks/DEV-102.md).
+
+### DEV-106
+
+**Complete original product and learning content**
+
+**Description:** Publish available solutions/integrations/resources/author metadata, searchable customer docs and configured security/contact/legal pages; calculators require approved rates and claims require evidence.
+
+State: **Partial**. Original release: R2. Package: PC-17. Responsible discipline: Product/content. Relative size: M.
+
+- Current subset: Original product/developer/customer pages exist for the current subset.
+- Remaining work: Complete all released product/solution/integration/resource pages, searchable customer docs, authorship and release notes.
+- Complete only when: The complete route/content audit has working CTAs, tested snippets, accurate claims and no leaked internal documents.
+- Prerequisites: [DEV-081](#dev-081), [DEV-032](#dev-032).
+- Owner decision/configuration: D07, D11.
+- Inspected source or existing evidence: [scripts/pages.py](../scripts/pages.py), [docs/09_public_website.md](../docs/09_public_website.md), [docs/specs/website.md](../docs/specs/website.md).
+
+- Implementation brief: [Complete original product and learning content](tasks/DEV-106.md).
+
+
+## W12
+
+**Complete deferred hosted and enterprise qualification**
+
+### DEV-076
+
+**Prepare deferred AWS India Compose delivery**
+
+**Description:** Choose exact India region, account/eligible server, sizing and budget later; create pinned Compose configuration, TLS/DNS, scoped secret references, durable volumes and resource/health controls.
+
+State: **Deferred**. Original release: R1. Package: PC-06. Responsible discipline: Operations. Relative size: L.
+
+- Current subset: Local identity containers exist; no AWS environment has been provisioned.
+- Remaining work: When hosting resumes, select exact India region/account/compute/budget and prepare pinned TLS/DNS/secret/volume/health Compose deployment.
+- Complete only when: A reviewable package passes isolated staging checks and uses approved resources; deployment requires explicit authorization.
+- Prerequisites: [DEV-070](#dev-070), [DEV-034](#dev-034).
+- Owner decision/configuration: D08.
+- Inspected source or existing evidence: [infra/identity](../infra/identity), [docs/11_deployment_and_operations.md](../docs/11_deployment_and_operations.md).
+
+- Implementation brief: [Prepare deferred AWS India Compose delivery](tasks/DEV-076.md).
+
+### DEV-077
+
+**Prove off-host recovery and hosted release readiness**
+
+**Description:** Restore application/identity/evidence artifacts into isolation, preserve revoked access and deletion tombstones, measure proposed recovery targets and run all signup/MFA/provider-outage cases.
+
+State: **Deferred**. Original release: R1. Package: PC-06. Responsible discipline: Operations/QA. Relative size: L.
+
+- Current subset: Off-host hosted recovery and release evidence are not complete.
+- Remaining work: Back up and restore application/identity/evidence to an isolated host, preserve revocations/deletions and measure recovery.
+- Complete only when: A lost-host drill restores permitted state from off-host backups within selected targets and all hosted login/outage cases pass.
+- Prerequisites: [DEV-076](#dev-076), [DEV-074](#dev-074), [DEV-075](#dev-075), [DEV-073](#dev-073).
+- Owner decision/configuration: D08.
+- Inspected source or existing evidence: [docs/11_deployment_and_operations.md](../docs/11_deployment_and_operations.md), [docs/05_non_functional_requirements.md](../docs/05_non_functional_requirements.md).
+
+- Implementation brief: [Prove off-host recovery and hosted release readiness](tasks/DEV-077.md).
+
+### DEV-105
+
+**Qualify selected enterprise deployment policies**
+
+**Description:** Implement only selected dedicated/private-runner/data-location/identity controls and tested backup/export boundaries. AWS India first-hosting selection is not an enterprise SLA.
+
+State: **Not started**. Original release: R2. Package: PC-16. Responsible discipline: Operations/security. Relative size: L.
+
+- Current subset: No enterprise topology or deployment policy has been qualified.
+- Remaining work: Select an enterprise profile and validate network/data boundaries, deployment/recovery and private-runner controls.
+- Complete only when: Only the selected measured topology is offered; customer isolation and restore/revocation cases pass without an invented SLA.
+- Prerequisites: [DEV-103](#dev-103), [DEV-077](#dev-077).
+- Owner decision/configuration: D08, D09.
+- Inspected source or existing evidence: [docs/11_deployment_and_operations.md](../docs/11_deployment_and_operations.md), [docs/specs/product_access.md](../docs/specs/product_access.md).
+
+- Implementation brief: [Qualify selected enterprise deployment policies](tasks/DEV-105.md).
+
+## Updating completion evidence
+
+For each task attach the source revision, exact fixture/environment/artifact revisions, expected and actual outcome, positive/denial/recovery results, applicable SCN/AC/DX/NFR child evidence, known limitations and reviewer. A complete feature includes its API/data model, private UI states, developer-client disposition and customer documentation wherever its original deliverable requires them. A mock, accepted request or compile-only probe cannot close the task.
+
+Do not mark a task Done solely because some constituent code works. Keep credential activation, standards qualification, hardware evidence, distribution and deferred hosting visible until satisfied. Any scope reduction needs an explicit recorded user decision and must not be reported as completion of the original full scope.

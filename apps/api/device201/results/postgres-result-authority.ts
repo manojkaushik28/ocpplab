@@ -1,0 +1,13 @@
+/** Cleanup-only original Session authority. No actor, command, Step/effect grant,
+ * fixture identity or public operation is manufactured by this adapter. */
+import type {Client} from 'pg';import {OriginalAuthority,record,compiledCatalog} from '../authority/authority';import {EstablishedAuthority} from '../authority/established_ports';import type {CatalogPort} from '../authority/ports';import {PgHistoricalSource} from './historical-source';import {PgHistoricalAuthority} from './historical-authority';import {PgResultHeader} from './postgres-header';import type {ResultAuthorityPort,ResultTicket} from './ports';import {ResultFault} from './types';
+function fail(c:string):never{throw new ResultFault(c);}const keys=(t:ResultTicket)=>[t.context.workspaceId,t.context.environmentId,t.context.runId];
+export class PgResultAuthority implements ResultAuthorityPort{
+ private headers:PgResultHeader;
+ constructor(nowMs:()=>number,private catalog:CatalogPort=compiledCatalog){this.headers=new PgResultHeader(nowMs);}
+ async assertCurrent(client:Client,ticket:ResultTicket,_stage:'Before'|'AfterRead'|'BeforeCommit'){
+  const op=this.catalog.find('deviceTests201.create');if(!op||op.id!=='deviceTests201.create'||op.method!=='POST'||op.capability!=='write'||!op.path.startsWith('ocpp201-device/'))fail('RESULT_OPERATION_NOT_RELEASED');const header=await this.headers.forSeal(client,ticket),check=header.fresh.checkFresh,source=new PgHistoricalSource(client,ticket.context,check),tx=new PgHistoricalAuthority(client,ticket,source,check),session=record(await tx.session(ticket.context),'Session',ticket,ticket.context.runId);if(session.snapshot.operation!=='deviceTests201.create')fail('ORIGINAL_ASSESSED_SESSION_AUTHORITY_REQUIRED');
+  const authority=new OriginalAuthority(new EstablishedAuthority(client),this.catalog);await authority.assertAdmissionIdentity(session.snapshot);
+  const rows=(await client.query("SELECT r.created_by,r.snapshot->>'authority' AS authority,r.snapshot->>'admittedAcr' AS acr,r.snapshot->>'membershipRevision' AS membership_revision,m.revision,m.role,m.active FROM evlab.runs r JOIN evlab.members m ON(m.workspace_id,m.identity)=(r.workspace_id,r.created_by) WHERE(r.workspace_id,r.environment_id,r.id)=($1,$2,$3) FOR SHARE OF r,m",keys(ticket))).rows;const s=session.snapshot,r=rows[0];if(rows.length!==1||r.created_by!==s.principal||r.authority!==s.authorityRef||r.acr!==s.acr||r.membership_revision!==String(s.membershipRevision)||r.revision!==s.membershipRevision||r.active!==true||!['Operator','Administrator'].includes(r.role))fail('ORIGINAL_RESULT_MEMBERSHIP_REVOKED');check();authority.checkFreshTail();return Object.freeze({checkFresh:()=>{check();authority.checkFreshTail();}});
+ }
+}

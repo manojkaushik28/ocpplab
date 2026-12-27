@@ -1,0 +1,108 @@
+{
+  "format": "device201-prepared-select-qualification@1",
+  "status": "FiniteQualifiedCandidate",
+  "scope": "Actual Node/PG/owned sockets/retained adapters with CurrentAuthorityPortControlled and original synthetic admission; real IAM/native fullfactory Not run",
+  "canonicalChangedByAgent": false,
+  "patchSha256": "8d569452e3023f7646a37618a830773a6cf61579e19d1c57ea2035ddcc745c33",
+  "targets": 14,
+  "targetPins": {
+    "apps/api/device201/prepared_select.ts": "4d24f1a07f0b8f1d0247515db95700b674ae95d0a7c414b9f610a5b82848738d",
+    "apps/api/device201/source/postgres.ts": "7e99a25c4b45c2fef69d97ffd9cc97cc7d14052ffb7a77c0602266f00215d7ff",
+    "apps/api/device201/authority/postgres.ts": "243a409bf5d910d5b9c0d8eabd374d41c95a680e26d8546a68e31918652e38c5",
+    "apps/api/device201/authority/lifetime.ts": "3b94e71340f55dd08e9b1c17f4b48d7785a2390136d4f0882424baa036985152",
+    "tests/fixtures/device201_session_source/fixture.ts": "20602ef2bb8a096cc5c1c85173e1d60a09740481920fe997bf9298f7075d6aaa",
+    "tests/fixtures/device201_retained_factory/build_pg.mjs": "de7a6ad794a509613c65791a2f144131d9a2f238cba6e5523b5523144faab922",
+    "tests/fixtures/device201_retained_factory/pg_probe.ts": "b8836a7540d342194a02262802ccb6c6657fb2b458a0e2ebda7855b56373bfe5",
+    "tests/device201_prepared_select_test.py": "bee31d5dafde7d6993084a1f2ed4567b06ef301db29f615c108efdeb10679359",
+    "tests/fixtures/device201_prepared_select/build.mjs": "4ee01050faaa76f28bd50bb4c5b33552db13b14e960ae55886aa504248ddcd79",
+    "tests/fixtures/device201_prepared_select/build_queries.mjs": "6da735c04a314ba96020b39ef86caa3877f8669094ea5788de432df383a70573",
+    "tests/fixtures/device201_prepared_select/controlled.ts": "21cba5b164ea0cfbc04f687c154230fc1ae788ffd79f874ee6258a9e4be513f2",
+    "tests/fixtures/device201_prepared_select/lifetime_tests.ts": "2cdfc680e71b93123ec2610ff0b18068a3430b158f918d8229746a59c0f0634a",
+    "tests/fixtures/device201_prepared_select/native_fixed.ts": "8d218dffe19e75b8dee35be4e471042b2781eb0e95611d1cca2b829248752947",
+    "tests/fixtures/device201_prepared_select/queries.ts": "9d5c728d270b0a263d84f76094d15db17422752a8a84659e2d3de5d678bbb112"
+  },
+  "controlled": {
+    "newLifetimeCases": 36,
+    "existingLifecycleCases": 33,
+    "defaultCatalogDenial": 1,
+    "originalAuthoritySelectionCases": 40,
+    "strictTypeScript": "Passed",
+    "portablePythonWrapper": "36 Passed; PG case skipped in default wrapper and actual14 separately executed"
+  },
+  "actualPgStatic": {
+    "cases": 14,
+    "seconds": 5.677,
+    "reportSha256": "2d3368ded659ffbe520750b611106d345e587842e3abbd602edc4db28ca1f73f",
+    "sourceInventorySha256": "9b3d79314ce6c75e5507cabe9ae1b6b03399d35014486cf55791ec4204278ae3",
+    "planCacheMode": "auto",
+    "exactSqlFreshParamsAndClockLocks": true
+  },
+  "nativeFacade": {
+    "cases": 8,
+    "seconds": 4.42,
+    "binarySha256": "cbfc0928aefb1ac39274c17c930eba2608a47910f638710ed67651f2f97c63d8",
+    "sourceSha256": "8d218dffe19e75b8dee35be4e471042b2781eb0e95611d1cca2b829248752947",
+    "reportSha256": "a46ea918c80a6815fb50ad11af746562445c9026e4d788674770d0491e21e100",
+    "scope": "Actual fixed SQL/lifetime facade only; no actor/current IAM/native fullfactory"
+  },
+  "wholeFactory": {
+    "controls": [
+      {
+        "kind": "WriteSettings",
+        "disposition": "Applied"
+      },
+      {
+        "kind": "ReadSettings",
+        "disposition": null
+      },
+      {
+        "kind": "Availability",
+        "disposition": "Applied"
+      },
+      {
+        "kind": "Reset",
+        "disposition": "Applied"
+      }
+    ],
+    "seconds": 24.832,
+    "rpcBudgetMs": 3000,
+    "actualClock": true,
+    "reportSha256": "176d3cdab9fbde2a49b85b387a0753c7d0b56471e92d36c933ff00f718e0e16d",
+    "sourceFiles": 129,
+    "sourceInventorySha256": "9e18b3963c4aba7627e860b4502586e9c493202d57455024efa9dfe23262b7af",
+    "currentAuthority": "Entire LiveAuthorityPortControlled; actual original run/member/source SQL",
+    "exactImportConsumers": 7,
+    "coverageReceiptSha256": "90f9c75ba642cb1d4e87189e8182fcfe95b0f8996bea069f675b437c89cc887a",
+    "normalActivated": false
+  },
+  "protectedUnchanged": true,
+  "ownedServicesCleaned": true,
+  "officialReferences": [
+    "https://node-postgres.com/features/queries",
+    "https://www.postgresql.org/docs/18/sql-prepare.html"
+  ],
+  "history": [
+    "lifetime-initial24-of25.log",
+    "checkpoint-pre-shape",
+    "checkpoint-first-three-reset-blocked",
+    "checkpoint-hardened-startup-failure",
+    "checkpoint-reset-mixed-registry",
+    "native-fixed-build-attempt1"
+  ],
+  "remaining": [
+    "Actual current-account/IAM/account-policy qualification",
+    "Native complete retained4controls",
+    "MultipleOS/production workloads",
+    "Normal activation/API/catalog/worker/protocol acceptance"
+  ],
+  "findingsSha256": "2ac1af6f595561bcb7cf6ef4994052db80162dd52b7817193589f76d2474d44c",
+  "rootCanonicalPromotion": {
+    "canonical": true,
+    "patchSha256": "8d569452e3023f7646a37618a830773a6cf61579e19d1c57ea2035ddcc745c33",
+    "controlledLifetimeCases": 36,
+    "rootWrapperSeconds": 0.378,
+    "productionTypeScript": "Passed",
+    "rootOtherRegressions": "Selection40,identity43,terminal26,Step writer21/reader12/ownedvolatile6 passed",
+    "normalActivated": false
+  }
+}

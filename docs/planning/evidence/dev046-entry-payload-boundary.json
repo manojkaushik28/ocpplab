@@ -1,0 +1,115 @@
+{
+  "format": "local-device201-entry-boundary-evidence-proposal@1",
+  "status": "PassedFiniteControlledAndNodePostgreSQL",
+  "controlledCheckpoint": {
+    "path": "checkpoint29/manifest.json",
+    "sha256": "a2f70d18b7100d9e0118ddea7746569584f2675ecbe4b739108f9977b957740b",
+    "newCases": 29,
+    "batchRegressions": 26,
+    "executionRegressions": 34,
+    "strictTypecheck": "Passed"
+  },
+  "actualPgCheckpoint": {
+    "cases": 6,
+    "seconds": 4.843,
+    "observed": {
+      "ok": true,
+      "format": "local-device201-entry-boundary-pg@1",
+      "caseCount": 6,
+      "cases": [
+        {
+          "id": "canonical65024",
+          "canonicalBytes": 65024,
+          "jsonbTextBytes": 65025,
+          "declaredBytes": 65024,
+          "logicalEnvelopeSpentBytes": 142917,
+          "chargedRows": 10
+        },
+        {
+          "id": "canonical65408",
+          "canonicalBytes": 65408,
+          "jsonbTextBytes": 65409,
+          "declaredBytes": 65408,
+          "logicalEnvelopeSpentBytes": 143686,
+          "chargedRows": 10
+        },
+        {
+          "id": "canonical65536",
+          "canonicalBytes": 65536,
+          "jsonbTextBytes": 65537,
+          "declaredBytes": 65536,
+          "logicalEnvelopeSpentBytes": 143940,
+          "chargedRows": 10
+        },
+        {
+          "id": "metadata65537DbConstraint",
+          "sqlstate": "23514"
+        },
+        {
+          "id": "actualOversizedBodyNotSourceAccepted",
+          "canonicalBytes": 65537,
+          "jsonbTextBytes": 65538,
+          "acceptedBySource": false
+        },
+        {
+          "id": "actualMissingBodyNotReconstructed"
+        }
+      ],
+      "actual": {
+        "postgresql": true,
+        "sourceRepository": true,
+        "sourceLockedGetListFinal": true,
+        "unchangedProposals": true
+      },
+      "controlled": {
+        "admission": true,
+        "authoredBodies": true
+      },
+      "notRun": [
+        "Native/Perry",
+        "Current IAM",
+        "Owned protocol execution",
+        "Whole control latency"
+      ]
+    },
+    "sourceInventorySha256": "86924752d6ae5e85289644add84b3cf5f5bb6733e05fc1b3d77a9bc66c41e82c",
+    "sourceFiles": 24,
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "port": 61700,
+      "output": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev046-volume-a7c25d837f83",
+      "normalExcluded": true
+    }
+  },
+  "conclusion": "Separate validated scalar metadata and canonical payload body. Keep65536bytes per canonical entry, existing metadata/body object DB constraints, existing wire and aggregate accounting unchanged. JSONB textual spaces are separate from canonical payload size; actual volume accounting charges full logical JSONB row envelopes independently. No DDL change.",
+  "patch": {
+    "path": "entry-boundary29-portable.patch",
+    "sha256": "4ec901fa9a0e38bb94a37056918cf2cea3a25b0404d7c93f66940c79361d7fb2"
+  },
+  "normalProtection": {
+    "files": 164,
+    "unchanged": true
+  },
+  "notRun": [
+    "Native/Perry on boundary graph",
+    "Current real IAM",
+    "Owned actor/protocol execution",
+    "Whole control deadline improvement",
+    "Canonical activation"
+  ],
+  "rootCanonicalPromotion": {
+    "canonical": true,
+    "patchSha256": "4ec901fa9a0e38bb94a37056918cf2cea3a25b0404d7c93f66940c79361d7fb2",
+    "newControlledCases": 29,
+    "rootWrapperSeconds": 0.543,
+    "sourceBatchRegressionCases": 26,
+    "sourceBatchWrapperSeconds": 0.377,
+    "executionRegressionCases": 34,
+    "executionWrapperSeconds": 0.428,
+    "identityRegressionCases": 43,
+    "identityWrapperSeconds": 0.395,
+    "productionTypeScript": "Passed",
+    "normalActivated": false
+  }
+}

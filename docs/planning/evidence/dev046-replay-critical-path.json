@@ -1,0 +1,451 @@
+{
+  "format": "local-device201-replay-critical-path-review@1",
+  "state": "Diagnostic negative; not release qualification",
+  "canonicalEdits": false,
+  "checkpoint": {
+    "path": ".local/dev046-replay-critical-path/checkpoint-timing1",
+    "manifestSha256": "73318c6bbfee0b93f92af70584debb92549466780b50bbe78b748f91f599cbdb",
+    "privateInputsExcluded": true
+  },
+  "actualGraph": "Frozen historical397 product/fixture inputs plus declared numeric observer only; separate assessed-admission canonical changes excluded",
+  "canonicalDelta": {
+    "reason": "Parent-approved separate assessed-admission promotion after historical workflow checkpoint; NOT included in diagnostic source/SQL",
+    "paths": {
+      "apps/api/device201/admission.ts": {
+        "frozen": "f1b8a8862a7fa95214e9f514efe558a441af66dd4bbe88531535c4677f47416a",
+        "current": "12cfa27daacf99af2b8782d98f1e445dea4f1d31ba7a15ec7ecbcd6b5b99f85e"
+      },
+      "apps/api/device201/authority/session_source.ts": {
+        "frozen": "f9fd186a6d0bcc26dee2e2fb194f5f68251fc6fe3a8d781fbf424ae99d849e30",
+        "current": "1b7575b9f8cdb84b3be605d3a581ec0daaf6f9317fa250c9b7f1df265a648af5"
+      },
+      "apps/api/device201/authority/postgres.ts": {
+        "frozen": "12fe4230d3b17be6e4a6cefe57c096e9e122b34b8eacb74212ffd79057d67481",
+        "current": "ffc97d90ba98795c6cc8e0983c00e31bdbd78d34ca67aab44e7e7419e655caac"
+      },
+      "apps/api/device201/authority/authority.ts": {
+        "frozen": "e221fa546b3cdfe8de822943ed44404fe59df53bcf4bfea7cf2af5b4b3132b86",
+        "current": "a0c94fdcd2d86a4954443c6c423a58886042d56a6b85d6c0700a61a70892883b"
+      },
+      "apps/api/device201/authority/capture.ts": {
+        "frozen": "cdda185bf413c09cf939e68442198b1f1f7d41458c22613b6f69cda7f9692610",
+        "current": "b9e0d5dffb957215636f0e2bdd0b1f522187207718f65b390e2d14bbaf7eda42"
+      },
+      "apps/api/device201/authority/schema.proposal.sql": {
+        "frozen": "1597d91005a11d0ae38c0b30e9737e9c73856a565b6059be4fa535d305725589",
+        "current": "ea8335c33956b6cc50cc420094f1e8ffa7639fca913b30696d534133ec585f4b"
+      },
+      "apps/api/device201/authority/ports.ts": {
+        "frozen": "486e636d46b5ee14ed79734cd1f43b21c36e580b800e74ee1147c98cc8907df1",
+        "current": "cad77b4cb1bdcc236d39169f4cce56afb76692c8a65cfaee50149597d7d59b21"
+      },
+      "apps/api/device201/authority/bootstrap.ts": {
+        "frozen": "4e25742540dd6e8b6d4cd8b19f772ffb848ae2c3228d4621e7ae8fb618cac532",
+        "current": "de2921405c7dd6cb5618b758cbe64dbfb343ff01bd8392c63d6614c97d9424ff"
+      },
+      "packages/contracts/ocpp201_device.ts": {
+        "frozen": "64a45456f10918f9f6e05ef87b9b69ee10e69dbc71287355fc71608569edbf98",
+        "current": "e6390ccc42783297d37e409841431c0bafa5b66bd4a556ade94c075d77fd6f6b"
+      },
+      "tests/fixtures/device201_session_source/fixture.ts": {
+        "frozen": "20602ef2bb8a096cc5c1c85173e1d60a09740481920fe997bf9298f7075d6aaa",
+        "current": "278c65a98f91ffecc29e5debc8af3a1d0d722fd2d16b2ba1fa5319d264f378e2"
+      },
+      "tests/fixtures/device201_authority/atomic_tests.ts": {
+        "frozen": "fba450a6564d54d451145cd8d0a1fb5f3d129e864333b8f9068805f010293135",
+        "current": "c881cb59ac521ed737685068d1551572d2ec133bd0c75affdece9c657430ee31"
+      }
+    }
+  },
+  "database": "Actual owned PostgreSQL with exact frozen seven DDL proposals and unchanged001..049 migrations; guarded lifecycle and original seed helpers",
+  "authority": "Actual same-client membership/account SQL plus ControlledFixture opaque registry; admission SQL synthetic",
+  "qualification": {
+    "passed": 0,
+    "failed": 1,
+    "workflowSeconds": 21.618,
+    "totalSeconds": 25.698,
+    "phase": "IndependentOriginalSourceVerification",
+    "code": "WORKFLOW_ATTEMPT_SEQUENCE",
+    "strictTypeScript": "Passed",
+    "observerControlledTests": {
+      "passed": 4,
+      "milliseconds": 84.827208
+    },
+    "noGuardOrTimerChanges": true
+  },
+  "criticalRpc": {
+    "action": "TransactionEvent",
+    "wireEpoch": 2,
+    "safeOrdinal": 7,
+    "originalAttempt": {
+      "coreId": "device-event-2",
+      "ordinal": 1,
+      "offline": true,
+      "outcomes": [
+        "Prepared",
+        "Written",
+        "TimedOut"
+      ],
+      "sourcePointersRemainOriginal": true
+    },
+    "events": [
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "Allocated",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 16367.963332999998,
+        "remainingMs": 2625.4218750000036
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "ResponseIngress",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18253.355958,
+        "remainingMs": 740.0292500000032,
+        "originalObservedMs": 18253.33475
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "CsmsReplyEnter",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18713.939375,
+        "remainingMs": 279.4458330000016
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "EnsureEnter",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18713.967125000003,
+        "remainingMs": 279.4180830000005
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "EnsureFinished",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18781.234875000002,
+        "remainingMs": 212.1503330000014
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "MeterStepEnter",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18781.24625,
+        "remainingMs": 212.13895800000319
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "EnsureEnter",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18781.282125,
+        "remainingMs": 212.1030830000018
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "EnsureFinished",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18853.790292,
+        "remainingMs": 139.59491600000183
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "MeterStepFinished",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18886.197875,
+        "remainingMs": 107.18733300000167
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "ReconnectStepEnter",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18886.208833,
+        "remainingMs": 107.17637500000274
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "EnsureEnter",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18886.218125,
+        "remainingMs": 107.16708300000391
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "ResponsePersisted",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18902.81725,
+        "remainingMs": 90.56795800000327,
+        "frameSequence": "28"
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "WaitEnter",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18903.003542000002,
+        "remainingMs": 90.38166600000113
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "EnsureFinished",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18939.808583,
+        "remainingMs": 53.57662500000151
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "ReconnectStepFinished",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18955.365708,
+        "remainingMs": 38.019500000002154
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "CompleteAttempt",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18955.433333,
+        "remainingMs": 37.951875000002474
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "CompleteSuccess",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18955.490250000003,
+        "remainingMs": 37.89495800000077
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "WaitSuccess",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18955.493042000002,
+        "remainingMs": 37.89216600000145
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "CsmsReplyFinished",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 18955.579083,
+        "remainingMs": 37.806125000002794
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "WaitEnter",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 19142.352375000002,
+        "remainingMs": -148.96716699999888
+      },
+      {
+        "phase": "StepReconnect",
+        "observedPhase": "StepReconnect",
+        "stage": "WaitFailed",
+        "action": "TransactionEvent",
+        "epoch": 2,
+        "ordinal": 7,
+        "atMs": 19142.801333,
+        "remainingMs": -149.4161249999961,
+        "code": "TIMEOUT"
+      }
+    ],
+    "finding": "Peer current ensure/original Meter/Reconnect checks completed before original deadline with37.9ms remaining in this sample. The first barrier wait succeeded. Existing caller postresponse source/Step checks then consumed remaining margin; final originaldeadline recheck arrived149ms late and correctly rejected. This does not authorize removing checks or renewing deadline.",
+    "previousSample": "Prior unprofiled sample timed out at first wait; scheduling can shift which stage exhausts margin.",
+    "originalPairRefusal": "Earlier ACTUAL_OWNED_PAIR_REQUIRED not reproduced by these two dedicated diagnostics; no exception added"
+  },
+  "metrics": {
+    "processElapsedMs": 21541.546917,
+    "cpuMicroseconds": {
+      "user": 10336046,
+      "system": 1763673
+    },
+    "allQueryInvocations": 82964,
+    "allBeginInvocations": 710,
+    "stepReconnectQueryInvocations": 30741,
+    "stepReconnectBegins": 281,
+    "peerStageMetrics": {
+      "StepReconnect:Peer.Execution": {
+        "calls": 5,
+        "failures": 0,
+        "totalMs": 175.17087400000128,
+        "maxMs": 42.407750000002125
+      },
+      "StepReconnect:Peer.Identity": {
+        "calls": 5,
+        "failures": 0,
+        "totalMs": 99.13616700000057,
+        "maxMs": 36.41349999999875
+      },
+      "StepReconnect:Peer.Ensure": {
+        "calls": 5,
+        "failures": 0,
+        "totalMs": 274.4522910000014,
+        "maxMs": 72.50554199999897
+      },
+      "StepReconnect:Peer.Step.Reconnect": {
+        "calls": 2,
+        "failures": 0,
+        "totalMs": 115.30279200000041,
+        "maxMs": 69.15350000000035
+      },
+      "StepReconnect:Peer.ReplyWritten": {
+        "calls": 2,
+        "failures": 0,
+        "totalMs": 337.1394999999993,
+        "maxMs": 241.6297080000004
+      },
+      "StepReconnect:Peer.Step.Meter": {
+        "calls": 1,
+        "failures": 0,
+        "totalMs": 104.94733399999677,
+        "maxMs": 104.94733399999677
+      }
+    },
+    "sqlCategories": {
+      "StepReconnect:Other": {
+        "calls": 11934,
+        "failures": 0,
+        "totalMs": 4502.743341999689,
+        "maxMs": 134.20816700000069,
+        "rowCount": 11416
+      },
+      "StepReconnect:BEGIN": {
+        "calls": 281,
+        "failures": 0,
+        "totalMs": 24.00174200000947,
+        "maxMs": 0.324958000001061,
+        "rowCount": 0
+      },
+      "StepReconnect:OriginalResource": {
+        "calls": 4461,
+        "failures": 0,
+        "totalMs": 758.6640099999386,
+        "maxMs": 1.2505000000019209,
+        "rowCount": 4461
+      },
+      "StepReconnect:COMMIT": {
+        "calls": 281,
+        "failures": 0,
+        "totalMs": 72.25473499999316,
+        "maxMs": 1.5258749999993597,
+        "rowCount": 0
+      },
+      "StepReconnect:Fence": {
+        "calls": 560,
+        "failures": 0,
+        "totalMs": 73.93344799998704,
+        "maxMs": 0.9249999999992724,
+        "rowCount": 560
+      },
+      "StepReconnect:OriginalAuthorityPresence": {
+        "calls": 6960,
+        "failures": 0,
+        "totalMs": 1382.1012979998468,
+        "maxMs": 4.751166000001831,
+        "rowCount": 6960
+      },
+      "StepReconnect:Reservation": {
+        "calls": 3667,
+        "failures": 0,
+        "totalMs": 500.56274200004555,
+        "maxMs": 2.712082999998529,
+        "rowCount": 3667
+      },
+      "StepReconnect:Evidence": {
+        "calls": 2042,
+        "failures": 0,
+        "totalMs": 403.8807690001031,
+        "maxMs": 2.4384589999972377,
+        "rowCount": 7867
+      },
+      "StepReconnect:Producer": {
+        "calls": 555,
+        "failures": 0,
+        "totalMs": 80.90008200003467,
+        "maxMs": 0.7342919999991864,
+        "rowCount": 521
+      }
+    },
+    "overflow": false,
+    "limits": {
+      "events": 512,
+      "metrics": 512,
+      "privateRpcMap": 256
+    },
+    "interpretation": "Inclusive method/authority/SQL wall durations overlap and must not be summed. Phases assigned at observation/end; raw query count is not independent time or proof of delivery. Observer overhead included. Canonical/hash self-cost not measured here; sibling track owns it."
+  },
+  "sourcePinsUnchanged": true,
+  "protectedFiles": 164,
+  "protectedUnchanged": true,
+  "cleanup": {
+    "stopped": true,
+    "dataRemoved": true,
+    "port": 54266,
+    "output": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev046-volume-088946da8ee2",
+    "normalExcluded": true
+  },
+  "notRun": [
+    "Successful full retained offline replay",
+    "Native/Perry on current graph",
+    "Real IAM/OIDC",
+    "Physical effects",
+    "Common final result/gate",
+    "API/worker/normal activation"
+  ],
+  "nextEngineering": "Reduce same-client scope/source/authority persistence cost while retaining all current original-source/owner/actor/fence/deadline tails; independent wholeworkflow requalification afterward",
+  "sourceReportSha256": "d13ef8307f6c081a539513a54ff7bf0f6ec1a0d6951344c38e4f2cccbc965e22"
+}

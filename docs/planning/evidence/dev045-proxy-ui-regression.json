@@ -1,0 +1,90 @@
+{
+  "format": "evlab-private-ui-regression@1",
+  "recordedAt": "2026-12-26T05:51:30.513374+00:00",
+  "status": "Partial",
+  "origin": "http://127.0.0.1:60716",
+  "ownedServicePorts": {
+    "postgres": 60714,
+    "api": 60715,
+    "preview": 60716
+  },
+  "method": "Documented native Chrome CUA, task-owned Incognito window. Fresh disposable Operator identity; browser-only mutations. Root controlled owned export grant revocation/restoration and run expiry after requests/confirmation.",
+  "pins": {
+    "scripts/dev.py": "7d44dfdc94a552223b6493e31deae5e2c7eb3ddd0a38ba512e143af155755908",
+    ".local/dev045-ui/site/site-manifest.json": "f69381b55517fdb250cbfdcaa875c8cf8cb99abf9c514d59ae9c5c01a7b9b9d7",
+    "apps/console/ocpp201_workspace.ts": "bf5ca64a1e62fb6f9b0b6b2a466ae555d882ce98c15b75c59b99d999c21a54d1",
+    "apps/console/ocpp201_models.ts": "0669a5cd7c6307c0fd5985a297186317870b887570a3292938259c198f6d0709",
+    "apps/console/ocpp201_suites.ts": "5609f0e1ba4a5cf7984258ddf1ff0fa078d7b980fbe8c8b895958c3fd0a7acea"
+  },
+  "apiSha256ProvidedByParent": "900ca7be55b76a860c74ac7863db9f22bacef55908f35294598a2137bd394fde",
+  "fixtures": {
+    "modelRevisionId": "555ed8b5-10e0-4653-8ebd-59f5022bf8ce@1",
+    "suiteRevisionId": "d1c3794e-2fd6-4f8b-a39f-1edef9281cda@1",
+    "stationId": "f2b35ce4-eefd-4784-9f20-4ab2043fbe03",
+    "stationIdentity": "PROXY_FIX_201",
+    "runId": "a9d4f2c9-2db1-42f4-a54e-14e641c39440"
+  },
+  "observations": [
+    {
+      "id": "proxy-if-match-rebind",
+      "result": "Observed",
+      "detail": "Fresh station revision1 created using exact model/target choices. Save deliberate rebind at reviewed revision1 with same exact bindings succeeded through corrected preview proxy, yielding current revision2 and retained expected revision2. Earlier If-Match400 did not recur."
+    },
+    {
+      "id": "actual-rebound-run",
+      "result": "Observed",
+      "detail": "Original suite admitted on rebound station. Actual refresh showed current evidence gate Passed,Recorded Passed/Passed,CleanupComplete."
+    },
+    {
+      "id": "natural-frame-keyboard",
+      "result": "Observed",
+      "detail": "After Inspect retained original frames, naturalTab moved from frame heading to named Original redacted OCPP2.0.1 frame evidence region; nextTab reached first Original redacted JSON and provenance disclosure. Return opened it; nextTab reached named Original redacted frame1 JSON region."
+    },
+    {
+      "id": "revoked-export",
+      "result": "Observed",
+      "detail": "After root confirmed export revoked in only owned fixture, activating existing export control denied exact action. UI Current operation access was denied; Protected observations were removed; refresh current access explicitly. Additional current grant does not permit exact action text. No download observed."
+    },
+    {
+      "id": "restored-export",
+      "result": "Observed",
+      "detail": "After root confirmed grant restored, explicit currentcapability refresh loaded1/1 metadata; selecting exact original run restored current Passed/CleanupComplete and Export entitled JSON control. No automatic export/mutation replay."
+    },
+    {
+      "id": "expired-evidence",
+      "result": "Observed",
+      "detail": "After root confirmed original run evidenceExpired, refresh showed current gate Blocked but Recorded Passed/Passed and CleanupComplete retained. SourceExpired/Unproven,CaptureIncomplete,EVIDENCE_EXPIRED. Derived event counts Unknown; recorded checks5 preserved with current expiry reasons. Frame/export controls absent. Browser did not directly exercise HTTP410 because UI removed those controls."
+    },
+    {
+      "id": "proxy-if-match-archive",
+      "result": "Observed",
+      "detail": "After runcompleted/expired, explicitly inspected station currentrevision2. Archive this reviewed revision succeeded through proxy, currentrevision3 and Archived2026-12-26T05:50:48.190Z. Active inventory0/0 with successful Noactivevirtualstations empty state. Historical selected station remains inspectable as Archived/UnknownUnverified."
+    }
+  ],
+  "auditCorrection": {
+    "status": "Missing implementation before separate root fix",
+    "detail": "Earlier UI displayed The service audited this export, and browser proved an actualJSON download. Parent subsequent read-only source review found report201 had no auditinsert. That text is not evidence of an audit row; previous browser report observation must not be read as verified audit persistence. Root will implement/qualify separately.",
+    "earlierReport": "docs/planning/evidence/dev045-private-ui.json"
+  },
+  "screenshots": {
+    "delivery": "Inline CUA only",
+    "localFiles": [],
+    "limitation": "Native screenshot bytes returned; no documented localexport mechanism claimed."
+  },
+  "remainingNotRun": [
+    "Exact uncertain POST receiptloss/reload/replay browser path",
+    "Immutable model/suite revision editor UI path",
+    "Direct expired frames/report HTTP410 browser request",
+    "Full smalllayout/keyboardscreenreader/numericalcontrastmatrix",
+    "Audit persistence until separate implementation/qualification",
+    "Full release acceptance"
+  ],
+  "cleanup": {
+    "ownedIncognitoWindowClosed": true,
+    "cuaReleasedToParent": true,
+    "sourceChanges": "Only metadata evidence. No source/build/DB mutations by this agent.",
+    "themeZoomEmulation": "No changes this phase.",
+    "ownerWindows": "Unchanged.",
+    "fixtureServices": "Root-owned; parent coordinates cleanup."
+  }
+}

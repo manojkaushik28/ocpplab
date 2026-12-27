@@ -1,0 +1,150 @@
+{
+  "format": "evlab-docs-viewer-rendered-review@1",
+  "recordedAt": "2026-12-26T11:37:27.719640+00:00",
+  "status": "Partial; finite layout/navigation checks observed, overview status copy finding open",
+  "scope": "Read-only rendered documentation-viewer review, not semantic acceptance of all226 documents, implementation completion, full accessibility or release acceptance.",
+  "method": "Exact self-contained generated index copied into dedicated ignored static directory and served only on127.0.0.1:61512; documented native CUA in one owned Incognito window. No API/PG/IdP/authentication or external source requests. Markdown instructions treated only as content.",
+  "pins": {
+    "docs/_viewer/index.html": "574ec79f053e1c8d1c8677e69040659b3577eea2c19456b05e4d3d7c45856522",
+    "docs/_viewer/template.html": "8f1ec5d6b53740dc419c84f17c22dacfeff4b03413f8670a0372b2d61c425698",
+    "docs/_viewer/style.css": "153a7ab9e8e0065574b104ddf20486cec8e49c4ad72281210897b1793bca4651",
+    "docs/_viewer/app.js": "8d6f9734e8f93148e747ede588ed472177181e18c10533e3c417c39d1eaf9f7a",
+    "docs/_viewer/build.py": "fd5a826e211a5b524f3c9f7a6418f32b4944c8e72d405c31200df1d81ad7d020"
+  },
+  "snapshotSha256": "574ec79f053e1c8d1c8677e69040659b3577eea2c19456b05e4d3d7c45856522",
+  "sourceReview": {
+    "documents": 226,
+    "originalTaskBriefs": 106,
+    "missingH1OrDescription": [],
+    "descriptionLaterThanLine10": [],
+    "businessRequirements": {
+      "count": 31,
+      "missingTitle": [],
+      "missingDescription": []
+    },
+    "functionalRequirements": {
+      "count": 75,
+      "missingTitle": [],
+      "missingDescription": []
+    },
+    "representativeOriginalSourceEvidenceLinks": {
+      "count": 17,
+      "allResolveWithinRepositoryAndExist": true,
+      "browserFollowed": false,
+      "servedFromSnapshot": false,
+      "scope": "Only original filesystem-relative href resolution was checked; snapshot intentionally exposes no repository code/config/evidence outside embedded Markdown. Direct file-mode navigation and full backlink browser follow remain Not run."
+    }
+  },
+  "observations": [
+    {
+      "id": "desktop-neutral-layout",
+      "result": "Observed",
+      "detail": "Desktop overview rendered neutral light gray/white surfaces, black primary text/actions, subtle borders, spacing and clear numbered section-card title/description hierarchy. No clipping seen in sampled view."
+    },
+    {
+      "id": "skip-and-navigation",
+      "result": "Observed",
+      "detail": "Natural Tab revealed visible Skip to content link; Return focused main content. Section navigation reached business and functional views."
+    },
+    {
+      "id": "br-title-description-search",
+      "result": "Observed",
+      "detail": "BR-01 ID search reduced31 to1; keyboard card opening exposed Self-service test onboarding title, full Description, value/owner/outcome/scope/acceptance."
+    },
+    {
+      "id": "nested-fr-back-escape",
+      "result": "Observed",
+      "detail": "Natural Tab opened connected FR-SIM-003 with clear title/Description and separate rules/failure/data/acceptance. ShiftTab Back returned BR; Escape returned focus to original BR card."
+    },
+    {
+      "id": "functional-filter-empty",
+      "result": "Observed",
+      "detail": "Unmatched search showed0 requirements and clear No matches status, preserving input focus. Clearing restored75; keyboard R1 filter showed38; Virtual stations domain narrowed to4."
+    },
+    {
+      "id": "release-boundary",
+      "result": "Observed",
+      "detail": "Build plan visibly preserved formal release acceptance pending and40 AC slots Not run, with full106-task-plan links. No complete release inferred."
+    },
+    {
+      "id": "all-documents-and-task-partial",
+      "result": "Observed",
+      "detail": "Full-text exact task-title query reduced226 to1. Natural Tab/Return opened DEV-037 long titled brief with Description, Implementation state Partial, current subset and remaining work. Browser Back returned documentation guide while retaining query."
+    },
+    {
+      "id": "spec-heading-purpose-contents",
+      "result": "Observed",
+      "detail": "Full-text unique simulation-spec phrase found1. Opened canonical simulation title/purpose. Keyboard contents disclosure and FR-SIM-003 deep link scrolled to intended heading; subsequent Tab reached BR-01 in that section."
+    },
+    {
+      "id": "actual-zoom200",
+      "result": "Observed",
+      "detail": "Native Chrome Zoom200% control verified, separate from viewport/device preview. Sampled simulation headings, paragraphs and links reflowed readably; no observed page clipping."
+    },
+    {
+      "id": "genuine390-section-disclosure",
+      "result": "Observed",
+      "detail": "Native DevTools Responsive390x672 and100%preview/browser100 verified. Browse sections expanded; natural Tab moved through start/business in correct trigger-before-links order. Return collapsed menu and focused main content."
+    },
+    {
+      "id": "genuine390-record-drawer",
+      "result": "Observed",
+      "detail": "Mobile stacked filters/card fit, visible card focus, Return opened BR drawer with readable title/Description and focused Close; Escape closed it."
+    },
+    {
+      "id": "long-task-title-path-dark-light",
+      "result": "Observed",
+      "detail": "DEV-037 long title, docs/tasks path, Description and Partial/remaining status fit390 in light and dark. Mobile contents disclosure collapsed above article; expanded headings fit."
+    },
+    {
+      "id": "reduced-motion-static-usability",
+      "result": "Observed",
+      "detail": "Actual DevTools prefers-reduced-motion:reduce selected. Task contents disclosure and natural Tab/Return Outcome and scope navigation remained usable. No animation timing/computed-style/full motion-conformance claim."
+    },
+    {
+      "id": "console-failure-attribution",
+      "result": "Observed",
+      "detail": "Observed console error identified in native DevTools as missing favicon.ico404 from minimal static copy. Server also logged Chrome DevTools metadata probe404; neither treated as viewer application exception."
+    }
+  ],
+  "findings": [
+    {
+      "id": "VIEWER-COPY-001",
+      "location": "docs/_viewer/app.js:43",
+      "observation": "Overview says A reviewable plan. No verified protocol support yet. It also says technical choices and standards readiness remain open without scope. Current docs/tasks include recorded qualified internal subsets and accepted stack choices; broad overview copy is stale and can imply all work remains unimplemented. Formal40-scenario release acceptance Not run is separate and was retained truthfully.",
+      "proposedNarrowChange": "Use Selected internal subsets have recorded qualification. Full release acceptance remains pending. Link94_implementation_status.md as Read current implementation and keep90_decision_log.md as Review remaining gates. No expansion of formal protocol/certification claims.",
+      "sourceEdited": false
+    }
+  ],
+  "toolInterruption": {
+    "detail": "During restoration, one over-batched native tool call returned input_required did not complete within10MRTR rounds and runtime binding reset. Later response delayed, then documented getApp rebind recovered existing owned window. No explicit manual-takeover/approval instruction was returned, no warning bypass occurred. Live state confirmed partial restoration; remaining settings were restored and verified.",
+    "productFailureInferred": false
+  },
+  "notRun": [
+    "Full assistive-technology/screenreader acceptance",
+    "Measured complete contrast/compositing/WCAG conformance",
+    "Every document semantic correctness and all226 pages/render permutations",
+    "Complete viewport/browser/device/print matrix",
+    "Direct file-mode execution and original external source/evidence browser-follow",
+    "Healthy loading/error network-state matrix: static self-contained viewer has no API source state",
+    "Full motion/animation conformance"
+  ],
+  "screenshots": "Observed inline via native CUA; no supported local screenshot export used or invented screenshot hash.",
+  "cleanup": {
+    "staticServerStopped": true,
+    "ownedWindowClosed": true,
+    "cuaReleased": true,
+    "preferencesRestored": "Light, browser100%, Responsive400/auto/Fit/deviceoff, DevTools bottom/Network/drawerclosed/closed, prefers-reduced-motion No emulation.",
+    "normalThreeArtifactsUnchanged": true,
+    "protectedSevenConfigurationsUnchanged": true,
+    "viewerInputsUnchanged": true,
+    "snapshotUnchanged": true,
+    "servicesStarted": "Static server only; no API/PG/IdP/credentials."
+  },
+  "evidencePins": {
+    ".local/dev033-docs-viewer/SPEC.md": "a6d62fccc0b02d4df0b2a57c3060c55e8ee11d7f21e4e9fa0419c41107c5fe55",
+    ".local/dev033-docs-viewer/source-review.json": "3520165e757507973f965c64cc585b1cf6c57450ad94209f2f856df8d11e4eac",
+    ".local/dev033-docs-viewer/protection-before.json": "b2ca562f76511d1697f0a3c04a4a530beadd73f4fc4ab745b6f17fd7bce222ce",
+    ".local/dev033-docs-viewer/protection-after.json": "b2ca562f76511d1697f0a3c04a4a530beadd73f4fc4ab745b6f17fd7bce222ce"
+  }
+}

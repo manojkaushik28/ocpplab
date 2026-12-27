@@ -1,0 +1,4 @@
+/** Explicit controlled SQL/auth/actor fixture. No real owned-runtime qualification. */
+import {createRequire} from 'node:module';import path from 'node:path';import fs from 'node:fs';
+const [root,out]=process.argv.slice(2),require=createRequire(path.join(root,'package.json')),esbuild=require('esbuild');
+await esbuild.build({entryPoints:[path.join(root,'tests/fixtures/device201_runtime_authority/tests.ts')],bundle:true,platform:'node',format:'cjs',outfile:out,external:['@evlab/ocpp201-private-validator','@evlab/ocpp201-private-build'],plugins:[{name:'TEST_ONLY_CONTROLLED_AUTH_RUNTIME_AUTHORITY',setup(build){build.onResolve({filter:/^\.\/established_ports$/},args=>['postgres.ts','resources.ts'].some(n=>args.importer.endsWith('/apps/api/device201/authority/'+n))?{path:fs.realpathSync(path.join(root,'tests/fixtures/device201_session_source/auth_fixture.ts'))}:null);}}]});

@@ -1,0 +1,1245 @@
+{
+  "mode": "Automatic continuation authorized by the owner",
+  "currentTask": "DEV-046",
+  "stage": "Normal local-v1.28 / 95 operations / schema049 preserved and ready. DEV-046 remains Partial: the original action replay/body-loss matrix passes20cases/28exactdiagnostics; actual Node FullRows61 capacity passes3checkpoints/64originals/65replays and verified originalclose, while D-effect and native/current-IAM combined acceptance remain open. The first nativefullcontrol SetVariables stilltimesout; otherthreecontrols areNotRun. The separate prepared-entry candidate passes148controlled and20actualNode/PostgreSQLcorrectness cases withindependentcleanup; nativecompatibility/full4-control3s/performance remainNotRun. Two earlier journal IAM attempts failed during owned setup. The explicit-port v4 real-IAM run passed6/9 checkpoints, then membership loss/restoration failed EXACT_PRODUCT_SUCCESS_REQUIRED; exact positive sub-call was not captured. All owned resources cleaned and1541/164 pins unchanged. A distinct corrected-membership/closed-diagnostics V5 passed20 controlled and wiring checks; its one actual IAM attempt passes9/9 in118.446s underunchangedbudgets, withindependentcleanup/1584+164unchanged. NormalHTTP/client/console andfullconsent/nativeactor integration remainopen. DEV-088 remainsPartial withcanonicalNode87/sharednativefixture53/DOM22/Perry53 andfinitecurrentbrowser320 checks; nativebody0.643s underunchanged15s watchdog, noAPI/storage/mount/fullacceptance. Effect-stop observer32purecontrols pass, actualsixpurposesNotRun. PendingownerD05 firstconfirmedlocalagentwritescope; independentengineeringcontinuesautomatically.",
+  "lastQualifiedTask": "DEV-044 independent pinned native OCPP 2.0.1 validator",
+  "lastQualificationTests": 167,
+  "lastEvidence": "docs/planning/evidence/dev044-native-validator.json",
+  "currentCounts": {
+    "Done": 10,
+    "Partial": 55,
+    "Not started": 39,
+    "Deferred": 2
+  },
+  "pendingOwnerDecision": {
+    "gate": "D05",
+    "scope": "First separately confirmed local MCP/operator subset",
+    "proposed": [
+      "stations.create",
+      "runs.create",
+      "runs.cancel"
+    ],
+    "confirmationExpirySeconds": 60,
+    "status": "AskedOneQuestion;AwaitingOwner;OtherEngineeringContinues"
+  },
+  "carryForward": {
+    "DEV-007": "Complete screen-reader/whole contrast and every applicable role/state/account/invitation transition and release-qualified acceptance. Actual200-percent Settings zoom and finite keyboard/mobile lifecycle observations are now recorded; they do not qualify the entire task or a newer authentication source build.",
+    "DEV-008": "Complete credential/accessibility and every account/invitation/role/state transition, including browser invitation acceptance, full screen-reader/contrast/motion and release acceptance. Recorded finite Team keyboard/focus/error/mobile/actual200-percent checks do not close those broader branches or qualify newer authentication source.",
+    "DEV-009": "Complete every applicable target/role/state and assistive-technology/contrast/release-qualified acceptance beyond the recorded finite target-choice keyboard/focus/error/mobile/actual200-percent observations. External enrollment remains its later gated task.",
+    "DEV-010": "Complete every applicable health/capacity role/state, full assistive-technology/contrast and release acceptance beyond the finite recorded Health panel observations. One internal run is not ten-online/two-concurrent capacity-exhaustion or commercial billing proof.",
+    "DEV-013": "Interactive success/empty/error transitions, full contrast review and actual 200-percent zoom pending",
+    "DEV-014": "Backend-unavailable interactive recovery, complete contrast/reduced-motion review and actual 200-percent zoom pending",
+    "UI-neutral": "Public header natural disclosure tab order corrected; actual public Chrome 200% and reduced-motion/manual-preview checks recorded in DEV052 parallel evidence. Full private screen/AT/contrast/actual zoom/motion acceptance stays open.",
+    "DEV-016": "Focused reference-editor/state review completed with approved browser permission; complete rendered accessibility acceptance remains pending.",
+    "DEV-017": "Focused station current/history/epoch/observed-run navigation review completed with approved browser permission; complete rendered accessibility acceptance remains pending.",
+    "DEV-018": "Focused approved desktop/mobile/form/keyboard/outage recovery review passed; actual browser zoom and complete reduced-motion/accessibility review pending.",
+    "DEV-019": "Focused approved desktop/mobile/form/JSON exchange/case execution/Viewer error/keyboard review passed. Actual browser 200-percent zoom and complete reduced-motion/accessibility acceptance remain pending.",
+    "DEV-021": "Focused approved desktop/mobile/keyboard/no-case/inconclusive/source-link review completed. Actual browser zoom and complete rendered accessibility remain pending; pointer breadcrumb limitation recorded. Subsequent DEV-022 review verified the on-screen mobile pointer breadcrumb.",
+    "DEV-022": "Focused approved desktop/mobile/light/dark/cancel-during-cleanup/NotRun/focus/pointer review passed. Actual browser zoom and complete rendered accessibility remain pending.",
+    "DEV-023": "Focused approved actual-download/revoked-export/focus/mobile/theme/pass/fail review passed. One loading stall recovered by reload; repeat navigation passed. Complete rendered accessibility and actual zoom remain pending.",
+    "DEV-024": "Focused stable-page/frame/return/live/pause/gap/focus/access/expiry/outage/loading review passed. Selected-run feed narrowing is also qualified with DEV-025; actual browser zoom and complete rendered accessibility remain open.",
+    "DEV-025": "Focused approved active/closed/unknown/stale/negative/source-failure/recovery/access/mobile/table-focus review passed. D11 operational delivery provider/routing/retry/receipts and complete rendered/release acceptance remain pending.",
+    "DEV-026": "Focused approved actual JSON/JUnit saves/source-body faults/retry/revoked export/expiry/mobile/themes/focus passed. Whole SCN-17/AC-17, actual zoom and complete rendered acceptance remain open.",
+    "DEV-027": "130 affected-boundary tests and focused browser actual saved/imported examples, field errors/focus, outage and access recovery, 320/390 themes passed. Whole SCN-23/AC-23, actual zoom and complete rendered acceptance remain open. Historical full DEV-026 checkpoint is separate.",
+    "DEV-028": "124 affected tests and isolated real-account email/MFA/tenant/station/charging/repeat/source/session/mobile review passed. Signup/password recovery/enrollment and rendered environment-switch/outage/uncertain-admission/full accessibility/zoom/release acceptance remain open.",
+    "DEV-029": "72 tests and focused 1280/390/320 neutral theme/keyboard/navigation/copy review passed. Full rendered screen-reader/contrast/zoom and whole release/publication acceptance remain open.",
+    "DEV-030": "74 tests and actual isolated preview completion/failure/dialog/report/reset/pause/mobile/owned-asset failure recovery passed. Full browser motion/cross-origin network/assistive-technology/contrast/zoom/release acceptance remains open.",
+    "DEV-031": "161 historical tests plus DEV-033 shared pending-controls/availability-focus/same-receipt browser recovery. External D11 provider/routing and full accessibility/release acceptance remain open.",
+    "DEV-032": "68 clean-checkout test executions and same-public-account verification/recovery/MFA/tenant/actual Passed/Failed/source/report/restart/new-epoch journey passed. Guide 320px/copy/keyboard/themes passed. Interactive browser enrollment/full accessibility/zoom/release acceptance remains open.",
+    "DEV-033": "Complete full screen-reader/assistive-technology and measured whole contrast/compositing, every applicable role/state/account/invitation and loading/network transition, full motion conformance, pointer source-link follow-up and whole release acceptance. Actual200%/reduced-motion results are finite named-screen observations, not a full matrix; original source/evidence backlinks were resolved on disk but not browser-followed outside the static copy.",
+    "DEV-034": "Nine owned runtime/restore drills and 77 tests passed. Destructive reset/live restore/identity backup and complete release remain open.",
+    "DEV-035": "Pinned pre-DEV-036 API: 1229 passing charges in 600.719s, all measured workload checks passed. Full R0 assertion/reviewer/accessibility checks and final-artifact measurement remain open; see r0_release_matrix.json.",
+    "DEV-036": "Complete success/error/request/response parity for every released operation across every client and whole SCN-28/AC-28/NFR-17 acceptance. Broader browser/role/assistive-technology coverage and registry/hosted distribution remain separate.",
+    "DEV-037": "165 regression tests, six native keyring and six pipe cases passed; focused consent deny/terminal/mobile/theme/keyboard review passed. Interactive approval/locked-store prompts, complete accessibility/additional OS and release acceptance remain open.",
+    "DEV-038": "138 current-host regression tests passed; full every-operation/client and D12 installer/additional OS distribution remain unqualified.",
+    "DEV-039": "193 affected tests including sixteen owned real-account/native CI/schedule faults passed. Full rendered UI/accessibility, every-client and SCN/AC/release acceptance remain open.",
+    "DEV-040": "211 affected tests and eight native signature cases passed; focused browser read/state/layout/keyboard review recorded. External D11, notification/binding browser submissions, complete pointer/AT/zoom/motion/roles/SCN/AC/client/release acceptance remain open.",
+    "DEV-041": "Complete every-operation/client quickstart and full SCN-39/AC-39/release/assistive-technology/zoom acceptance; additional OS/runtime installation matrix and D12 publication/license decisions remain open. Hosted/provider prerequisites stay explicit.",
+    "DEV-042": "Historical184 affected tests and real-account graph/save/conflict qualification remain separate. New finite production-module UI-only keyboard/ref/parse/tabrestore/discardfocus, opaque denied-storage memory/failedRetry and actual200%/390 light-dark observations recorded in dev042-editor-accessibility.json. Server draft/ETag, recovered-storage Retry success, quota/policyregrant, simultaneous browsers/every role/state/client, full AT/contrast/motion/SCN36/AC36/release remain open; no API save/run/auth proof from static fixture.",
+    "DEV-043": "296 affected tests and focused real-account native/browser case/review/withdrawal/focus checks passed. Broader catalogs, module selection, full SCN-36/AC-36, every-client and complete rendered/zoom/motion/release acceptance remain open.",
+    "DEV-044": "Selected guarded validator active in five-action local execution; the pinned DEV045 source-only fresh install/private generation/cold Main/start/restart checkpoint passed. Full draft-06/protocol/certification and wider final-source release acceptance remain separate.",
+    "DEV-047": "225 affected tests and focused actual paging/detail return/native source outage/retry/history/delayed response/320px/dark/focus checks passed. Physical/proxy adapters, fault telemetry, actual cursor aging/pressure and complete SCN-26/AC-26/client/AT/contrast/zoom/motion/role/state/release/performance acceptance remain open.",
+    "DEV-048": "203 affected tests and focused actual site create/edit/coordinate-clear/assignment/archive/restore/private Viewer favorite/native-source-outage/retry/320px/theme/focus checks passed. Address/time zone, managed sources/verified party/publication, optional external map provider, cursor aging/pressure and full SCN/AC/client/AT/contrast/zoom/motion/role/state/release/performance acceptance remain open.",
+    "DEV-049": "Broader operational-state/source filters, physical/proxy adapters, production power authoring beyond the current energy-only suite editor, actual cursor aging/capacity pressure, every client/role/state, full SCN-27/AC-27/AT/contrast/actual zoom/motion and final release/performance acceptance.",
+    "DEV-050": "Additional D02 protocol/role baselines, licensed external OEM inventory/media if selected, broader catalog families/version rollout and large-catalog performance, complete every-client/role/state/AT/contrast/actual zoom/motion/SCN-26/AC-26 and final release/performance acceptance.",
+    "DEV-051": "D03 selected authorized commands and separate queued/accepted/observed outcomes; real device diagnostics/firmware/certificates/read-only-write-only properties, continuous connector/fault/physical-network/energy-flow observations and physical uptime; additional protocol/source adapters; complete FR-FLT-006/SCN-27/AC-27/every-client/role/state/AT/contrast/actual zoom/motion and final release/performance acceptance.",
+    "DEV-052": "ProxyTest/RoamingTest and additional approved-version adapters; broader cache/local-list/device-command policies; complete FR-FLT-007/SCN-27/AC-27/every-client/role/state/private-mobile/AT/contrast/actual-zoom/motion and release/performance acceptance. No physical ClearCache or offline cache-hit charging claim.",
+    "DEV-053": "ProxyTest/RoamingTest, live OCPI party/imported tariffs and physical/additional protocol adapters; tiers/parking/demand/proration/multiple taxes/additional currency precision and billing/payment behavior; broader capture/role/state/client/AT/contrast/motion/performance and full FR-FLT-008/SCN-27/AC-27/release acceptance.",
+    "DEV-045": "Finish the remaining lifecycle/high-water/profile/recovery, every client/role/state, full rendered accessibility and SCN/AC/release matrix. Live-prefix journal, additional device actions, later protocols and physical/external/provider/hosted work retain their own scopes and gates.",
+    "DEV-046": "Resolve and qualify native controls within the approved3second RPC budget, using equivalent actual-SQL Node comparison and measured critical paths. Complete owned-pair reconnect/offline replay and active/deferred controls, original-owner loss, cancellation, retention, restart and uncertainty on native/PostgreSQL/current-IAM builds. Finish and integrate separately authored immutable comparison plans, whole semantic original readers, complete terminal inventory and independent result evaluation. Then integrate exact API/catalog grants, worker lifecycle, CLI/SDK/read-only MCP/console and final source-only fresh Main/release acceptance. Physical/external, later baseline/profile selections, hosted/provider and publication gates remain explicit."
+  },
+  "continuation": "Continue through unblocked tasks in dependency order; retain incomplete checks and existing activation/deployment gates.",
+  "activeUIChange": "codex-neutral@1. Retrospective cost total/breakdown first, technical inspectors collapsed, readable Unknown reasons, scoped mobile fingerprint wrapping and compact summary separation. Focused final-build 390px and actual 200% evidence is separate; full AT/contrast/motion/roles/states acceptance remains open.",
+  "browserPermission": "Owner explicitly approved browser testing of local disposable workspaces, desktop/mobile/forms/keyboard/themes.",
+  "modelSelection": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "ownerAuthorization": "Use any low-cost OpenAI, Google or Anthropic model",
+    "state": "Protected non-secret Anthropic/claude-haiku-5-5 preset prepared; worker/remote evidence disabled, API key absent, no paid calls",
+    "source": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+    "configurationGuide": "docs/62_low_cost_assistant_model.md"
+  },
+  "pendingConfiguration": {
+    "assistantApiKey": "Requested local Anthropic key; no secret requested in chat. Live activation/test waits for owner confirmation; other tasks continue."
+  },
+  "preparedNext": {
+    "DEV-044": "Selected guarded validator active in five-action local execution; the pinned DEV045 source-only fresh install/private generation/cold Main/start/restart checkpoint passed. Full draft-06/protocol/certification and wider final-source release acceptance remain separate.",
+    "DEV-053": "Qualified current local subset; canonical task remains Partial for broader source/pricing/release acceptance.",
+    "DEV-045": "Finish the remaining lifecycle/high-water/profile/recovery, every client/role/state, full rendered accessibility and SCN/AC/release matrix. Live-prefix journal, additional device actions, later protocols and physical/external/provider/hosted work retain their own scopes and gates.",
+    "DEV-046": "Resolve and qualify native controls within the approved3second RPC budget, using equivalent actual-SQL Node comparison and measured critical paths. Complete owned-pair reconnect/offline replay and active/deferred controls, original-owner loss, cancellation, retention, restart and uncertainty on native/PostgreSQL/current-IAM builds. Finish and integrate separately authored immutable comparison plans, whole semantic original readers, complete terminal inventory and independent result evaluation. Then integrate exact API/catalog grants, worker lifecycle, CLI/SDK/read-only MCP/console and final source-only fresh Main/release acceptance. Physical/external, later baseline/profile selections, hosted/provider and publication gates remain explicit."
+  },
+  "lastNativeSchemaChecks": 1844,
+  "normalApplicationCheckpoint": "DEV-045 selected five-action internal OCPP2.0.1 + retained journal and DEV-036 exact-operation selection; local-v1.28/95/schema049; real Keycloak accounts",
+  "scopedComponentCheckpoint": {
+    "task": "DEV-045",
+    "evidence": "docs/planning/evidence/dev045-terminal-results.json",
+    "methodsPassed": 42,
+    "mainPlatformEnabled": false,
+    "wholeTaskAccepted": false
+  },
+  "scopedWorkerCheckpoint": {
+    "task": "DEV-045",
+    "evidence": "docs/planning/evidence/dev045-worker-integration.json",
+    "methodsPassed": 15,
+    "workerInvocations": 14,
+    "selectorVectors": 12,
+    "mainPlatformEnabled": false,
+    "wholeTaskAccepted": false
+  },
+  "scopedHttpCheckpoint": {
+    "task": "DEV-045",
+    "evidence": "docs/planning/evidence/dev045-http-audit.json",
+    "methodsPassed": 26,
+    "requestsObserved": 684,
+    "requestsWithExplicitCaseAssertions": 652,
+    "catalog": "local-v1.27",
+    "operations": 94,
+    "mainPlatformEnabledAfterSeparateRefresh": true,
+    "wholeTaskAccepted": false
+  },
+  "normalLocalActivation": {
+    "evidence": "docs/planning/evidence/dev045-local-refresh.json",
+    "mainPlatformEnabled": true,
+    "wholeTaskAccepted": false,
+    "recordsAndProtectedConfigurationsPreserved": true
+  },
+  "scopedDeveloperCheckpoint": {
+    "task": "DEV-045",
+    "historicalFullParityEvidence": "docs/planning/evidence/dev045-developer-parity.json",
+    "historicalMethodsPassed": 11,
+    "laterFocusedAuditEvidence": "docs/planning/evidence/dev045-mcp-audit.json",
+    "laterMethodsPassed": 1,
+    "fullElevenRepeatedOnAuditApi": false,
+    "wholeTaskAccepted": false
+  },
+  "normalConsoleFollowup": {
+    "evidence": "docs/planning/evidence/dev045-console-followup.json",
+    "siteManifestSha256": "d0d819e540a66b85f02db57cc4769e17fb83f28fdf935159eead70f26367d55c",
+    "controlledUiGroupsPassed": 19,
+    "assetHttpMethodsPassed": 17,
+    "changedLabelsBrowser": "NotRun",
+    "apiAndProtectedConfigurationUnchanged": true
+  },
+  "selectedBootstrapCheckpoint": {
+    "evidence": "docs/planning/evidence/dev045-selected-bootstrap.json",
+    "controlledMethodsPassed": 17,
+    "actualMinimalSourceFixtures": 2,
+    "stepsPassedPerFixture": 8,
+    "declaredNpm1082Fixture": "Passed",
+    "normalPrivateRuntimeChanged": false,
+    "fullFreshMainInstallAndStartup": "NotRun"
+  },
+  "preparedJournalIntegration": {
+    "contract": "docs/88_ocpp201_journal_projection_contract.md",
+    "productionPromoted": true,
+    "normalApplicationActive": true,
+    "pureProjectionMethods": 18,
+    "mockPortServiceMethods": 16,
+    "nativePostgresMethods": 12,
+    "mountedHttpMethods": 34,
+    "realAccountDeveloperMethods": 9,
+    "controlledJournalGroups": 19,
+    "controlledWorkspaceGroups": 26,
+    "actualBrowserObservationGroups": 18,
+    "freshBackendSteps": 10,
+    "freshAdditionalFiveActionSteps": 6,
+    "normalPairedRefreshEvidence": "docs/planning/evidence/dev045-journal-activation.json",
+    "countsOverlapNotCumulative": true,
+    "wholeTaskAccepted": false,
+    "journalOnlyCandidate": {
+      "status": "SourceImplementationInProgress;Unmounted;Unqualified",
+      "namespace": ".local/dev046-journal-integration-candidate",
+      "selectedIncrement": "One exact journal GET/read; writer/admission/control activation separate",
+      "canonicalChanges": "None",
+      "normalOperations": 95,
+      "futureProposedOperations": 96,
+      "mainHttpClientsMigrationConsoleFreshInstall": "NotRun"
+    }
+  },
+  "exactOperationSelectionCheckpoint": {
+    "evidence": "docs/planning/evidence/dev036-operation-selection-activation.json",
+    "browserEvidence": "docs/planning/evidence/dev036-operation-selection-ui.json",
+    "mainPlatformEnabled": true,
+    "wholeTaskAccepted": false
+  },
+  "installedSdkCheckpoint": {
+    "evidence": "docs/planning/evidence/dev041-installed-sdk.json",
+    "artifactMethods": 5,
+    "nativeQuickstarts": "Separate installed TypeScript and Python original1.6 workflows",
+    "publishedToRegistry": false,
+    "wholeTaskAccepted": false
+  },
+  "deviceContractCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-request-contracts.json",
+    "controlledCases": 16,
+    "nativeCompatibilityChecks": 10,
+    "newApiOrCatalogActive": false,
+    "wholeTaskAccepted": false
+  },
+  "canonicalDeviceSourceCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-canonical-source.json",
+    "sourceControlledCases": 73,
+    "nativeSqlMethods": 15,
+    "nativeInvocations": 100,
+    "actualSocketOrRealPermissionQualified": false,
+    "mainPlatformEnabled": false,
+    "sourcePins": "Earlier nativeSQL15 graph; later source73 controlled connection-seam graph separately qualified"
+  },
+  "teamUiCheckpoint": {
+    "evidence": "docs/planning/evidence/dev033-team-accessibility.json",
+    "activationEvidence": "docs/planning/evidence/dev033-team-sdk-site-activation.json",
+    "actualBrowserGroups": 14,
+    "mainPlatformStaticActive": true,
+    "wholeTaskAccepted": false
+  },
+  "docsViewerCheckpoint": {
+    "evidence": "docs/planning/evidence/dev033-docs-viewer.json",
+    "postCopyFix": "docs/planning/evidence/dev033-docs-viewer-copy-fix.json",
+    "actualBrowserGroups": 14,
+    "structuralDocuments": 226,
+    "postFixNewBrowser": "NotRun",
+    "wholeAccessibilityAccepted": false
+  },
+  "deviceRuntimeCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-owned-actor-state.json",
+    "actualOwnedWebsocketCases": 34,
+    "classification": "VolatileFixture",
+    "mainPlatformEnabled": false,
+    "historicalRuntimeCases": 30,
+    "connectionCases": 21,
+    "connectionCasesOnEarlierPinnedGraph": 21,
+    "connectionCasesOnCurrentOwnedStateGraph": 21
+  },
+  "deviceStateCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-effect-state.json",
+    "controlledCases": 18,
+    "retainedAdapterQualified": false
+  },
+  "deviceSqlStructureCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-effect-drain-sql-structure.json",
+    "structuralChecks": 20,
+    "runtimeAdapterQualified": false,
+    "normalMigrationApplied": false,
+    "later47Evidence": "docs/planning/evidence/dev046-effect-drain-sql47.json",
+    "focusedMs19Evidence": "docs/planning/evidence/dev046-effect-drain-sql-ms19.json"
+  },
+  "publicUiActivation": {
+    "evidence": "docs/planning/evidence/dev029-public-css-activation.json",
+    "siteManifestSha256": "6ba86f93f8ce1d51c749f814e55b21dc2fb6aeb339638fc733e891111cd2b3c7",
+    "normalTablesPreserved": 19,
+    "protectedConfigsPreserved": 7,
+    "backendRestarted": false
+  },
+  "deviceAuthorityCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-original-authority.json",
+    "controlledGroups": [
+      38,
+      14,
+      4
+    ],
+    "realCurrentPermission": "Separate isolated prospective102 real same-process native13 passed; no public activation or retained wire proof"
+  },
+  "deviceAuthorityReaderCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-authority-reader.json",
+    "nativePgMethods": 12,
+    "nativeInvocations": 36,
+    "positivePermissionProven": false
+  },
+  "deviceEstablishedAuthorityCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-established-authority.json",
+    "realNativePgKeycloakMethods": 13,
+    "httpObservations": 125,
+    "initialHandshakeOnly": true,
+    "protocolActions": 0,
+    "retainedWireCapture": "Not run",
+    "wholeTaskAccepted": false
+  },
+  "deviceRetainedComponentCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-retained-components.json",
+    "finiteGroups": [
+      24,
+      17,
+      73,
+      25,
+      31,
+      21,
+      33
+    ],
+    "actualFactoriesQualified": false,
+    "normalMigrationApplied": false
+  },
+  "deviceBootstrapNativeCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-native-bootstrap.json",
+    "nativePgKeycloakDeltaMethods": 5,
+    "httpObservations": 48,
+    "exactOuterFinalFenceExpiryMethods": 3,
+    "noActorAfterRejection": true,
+    "protocolActions": 0,
+    "fullRetainedRuntimeQualified": false
+  },
+  "deviceRuntimeProducerCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-runtime-producers.json",
+    "newActualOwnedWebSocketGroups": 8,
+    "existingRuntimeGroups": 34,
+    "existingConnectionGroups": 19,
+    "revisedNegativeConnectionGroups": 2,
+    "canonicalRootNew8WrapperSeconds": 12.443,
+    "classification": "Actual owned loopback sockets, volatile repository/current-authority/effect adapters",
+    "retainedFactoriesQualified": false
+  },
+  "deviceProducerSqlCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-provenance-sql.json",
+    "actualPgStructuralMethods": 20,
+    "subjectTransactions": 58,
+    "positiveTransactions": 22,
+    "expectedNegatives": 36,
+    "deferredNegatives": 12,
+    "privateOwnedProducerOrCurrentIamProven": false,
+    "normalMigrationApplied": false
+  },
+  "deviceSharedExecutionCheckpoint": {
+    "controlledCases": 33,
+    "defaultCatalogDenial": 1,
+    "nativePgKeycloakMethods": 9,
+    "httpObservations": 83,
+    "evidence": "docs/planning/evidence/dev046-native-execution-scope.json",
+    "nativeSyntheticDiagnosticOnly": true,
+    "retainedProtocolCaptureProven": false,
+    "nativeGraph": "Historical c7f3 execution source before shared helper extraction; not relabeled as current extraction proof"
+  },
+  "deviceNativeRuntimeCompatibilityCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-native-runtime-compatibility.json",
+    "nativeOwnedLoopbackFlows": 3,
+    "classification": "VolatileFixture",
+    "normalActivation": false
+  },
+  "deviceCaptureProducersCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-capture-producers.json",
+    "selectedValidationSourceCases": 47,
+    "controlledSqlCases": 70,
+    "originalCountsIncluded": [
+      33,
+      52
+    ],
+    "rootSelected47WrapperSeconds": 1.777,
+    "rootControlled70WrapperSeconds": 0.544,
+    "actualRetainedNativeCapture": "Not run"
+  },
+  "deviceCleanupFactoryCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-cleanup-factory.json",
+    "factoryControlled": 48,
+    "defaultCatalogDenial": 1,
+    "sharedLifecycleRegression": 34,
+    "realPostgreSQLFactory": "Not run at this checkpoint",
+    "normalApplicationActive": false,
+    "actualPostgreSQLFactory": {
+      "evidence": "docs/planning/evidence/dev046-cleanup-postgres.json",
+      "aggregateGroups": 13,
+      "registryAndOwnedPort": "ControlledFixture",
+      "native": "Not run in PG13 checkpoint"
+    },
+    "nativeFactory": {
+      "evidence": "docs/planning/evidence/dev046-cleanup-native.json",
+      "aggregateGroups": 6,
+      "registryOwnedPort": "ControlledFixture",
+      "genuineOwnedSocketOrRealIAM": "Not run"
+    }
+  },
+  "deviceOwnedSourceBindingCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-source-owned-binding.json",
+    "controlledCases": 20,
+    "actualRetainedRuntimeComposition": "Not run",
+    "nativePerry": "Not run",
+    "normalApplicationActive": false
+  },
+  "deviceRuntimeClaimCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-runtime-claim.json",
+    "controlledCases": 27,
+    "actualSelectedValidator": true,
+    "actualPGOrActor": "Not run"
+  },
+  "deviceResourceBridgeCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-runtime-authority-bridges.json",
+    "controlledCases": 27,
+    "stepFinish": "Unavailable until independently retained outcome proof",
+    "actualPGOrActor": "Not run"
+  },
+  "deviceIdentityBindingCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-identity-owned.json",
+    "controlledCases": 43,
+    "actualPGIAMActor": "Not run"
+  },
+  "deviceOpeningCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-owned-opening.json",
+    "actualOwnedSocketGroups": 8,
+    "classification": "VolatileFixture ports",
+    "retainedOpeningAuthority": "Not run"
+  },
+  "deviceConnectionSqlCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-connection-sql.json",
+    "controlledCases": 46,
+    "originalProducerRegressions": 70,
+    "schemaApplied": false,
+    "actualPGIAMNative": "Not run"
+  },
+  "deviceTransitionCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-owned-transition.json",
+    "actualOwnedSocketGroups": 6,
+    "classification": "VolatileFixture ports",
+    "actualRetainedCAS": "Not run"
+  },
+  "deviceRuntimeAuthorityPortCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-runtime-authority-port.json",
+    "controlledCases": 10
+  },
+  "deviceDiagnosticPortCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-diagnostic-port.json",
+    "controlledCases": 13,
+    "maxRecords": 64,
+    "maxPending": 8
+  },
+  "deviceSourceValidatorCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-source-validator-adapter.json",
+    "actualSelectedArtifactGroups": 6,
+    "positiveSchemaPairs": 18,
+    "nativeAdapter": "Not run"
+  },
+  "deviceExecutionPortCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-runtime-execution.json",
+    "controlledCases": 40,
+    "actualSocketFullRetained": "Not run"
+  },
+  "deviceExecutionEvidenceCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-runtime-evidence.json",
+    "controlledCases": 38,
+    "originalMonotonicDeadlinePreserved": true
+  },
+  "deviceStepBranchCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-step-branch.json",
+    "policyPrivateRegistry": 48,
+    "actualOwnedNodeVolatile": 11,
+    "retainedOutcomeStore": "Unavailable"
+  },
+  "deviceRetainedFactoryCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-retained-factory.json",
+    "constructionDenialAndFactualChecks": 7,
+    "fullRetainedFactory": "Not run",
+    "normalActivated": false,
+    "latestConstructionAndPreclaimDenialCases": 9,
+    "latestWrapperSeconds": 0.69
+  },
+  "deviceEvidenceVolumeCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-evidence-volume.json",
+    "actualPostgreSQLStructuralCases": 18,
+    "canonicalWrapperSeconds": 9.39,
+    "runScopedTables": 34,
+    "limitBytes": 16777216,
+    "normalActivated": false,
+    "fullRetainedRuntime": "Not run"
+  },
+  "deviceNativeFactoryCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-native-factory.json",
+    "nativeConstructionDenialChecks": 4,
+    "binarySha256": "49dd54f0cc8bf7c3ca108ce8ded8e60cbe452486a84e9bc171ad705df56d1aa7",
+    "protectedUnchanged": 164,
+    "integratedProtocolExecution": "Not run at this constructor checkpoint"
+  },
+  "deviceRetainedInitialPostgresCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-retained-initial-postgres.json",
+    "actualReady": true,
+    "actualFrames": 8,
+    "actualWires": 2,
+    "retainedOwnedClose": true,
+    "controlled": [
+      "OriginalAdmissionSQL",
+      "CurrentIdentityRegistry",
+      "CommonCleanupIntentSQL"
+    ],
+    "fullRetainedActionsRealIAMNative": "Not run"
+  },
+  "deviceTerminalLifecycleCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-terminal-lifecycle.json",
+    "ownedVolatile12": 12,
+    "controlledBridge26": 26,
+    "actualRetainedPG": "docs/planning/evidence/dev046-retained-terminal-postgres.json",
+    "normalActivated": false,
+    "actualCombinedRetainedPG": "docs/planning/evidence/dev046-retained-terminal-combined.json"
+  },
+  "deviceRetainedControlPerformanceCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-retained-control-performance.json",
+    "state": "ResolvedForFourCanonicalNodePGOwnedControls",
+    "decisionRequired": false,
+    "fix": "Investigate parsed/planned static SQL reuse with fresh parameters/data/locks; no authority/source cache or deadline changes",
+    "latestCombinedEvidence": "docs/planning/evidence/dev046-retained-control-performance-combined.json",
+    "latestEvidence": "docs/planning/evidence/dev046-four-controls-canonical-postgres.json",
+    "limits": "Original3s; no cache of source/authority/data",
+    "remaining": "Native actual-member/account-policy controls and real OIDC/current-account qualification"
+  },
+  "verificationAfterTerminal": {
+    "defaultTests": 102,
+    "defaultWrapperSeconds": 9.388,
+    "productionTypeScript": "Passed",
+    "strictAffectedFixtureTypeScript": "Passed",
+    "clientsCatalog": "95 operations/6 generated files unchanged",
+    "docs": "226 documents/75 requirements/275 IDs/4 structural checks passed",
+    "normalHealth": "Ready200; original API/CLI/site artifacts unchanged",
+    "note": "Separate focused protocol/PG reports retain their scopes; default tests are not full release acceptance."
+  },
+  "deviceRetainedStepsCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-retained-steps.json",
+    "canonicalPrivateFactoryWired": true,
+    "scopedCases": 123,
+    "actualRetainedPostgreSQL": {
+      "evidence": "docs/planning/evidence/dev046-retained-local-steps-postgres.json",
+      "localSteps": [
+        "PlugApplied",
+        "IndependentPlugUnchanged"
+      ],
+      "wrapperSeconds": 9.407,
+      "controlled": [
+        "OriginalAdmissionSQL",
+        "CurrentIdentityRegistry"
+      ],
+      "normalActivated": false
+    },
+    "nativeIntegrated": "Not run",
+    "normalActivated": false
+  },
+  "deviceDrainDeadlineBoundary": {
+    "evidence": "docs/planning/evidence/dev046-drain-deadline-boundary.json",
+    "actualSQLPredicateCases": 3,
+    "syntheticMetadataOnly": true,
+    "runtimeProof": false
+  },
+  "deviceCompactDrainCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-compact-drain.json",
+    "canonicalPrivate": true,
+    "normalActivated": false,
+    "canonicalActualPG": "docs/planning/evidence/dev046-compact-drain-canonical-postgres.json"
+  },
+  "deviceSourcePerformanceCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-source-performance.json",
+    "batchPGCases": 8,
+    "exactSQLPlannerMeasurements": 54,
+    "wholeControlState": "StillFails3sOnFrozenJoin1Graph",
+    "canonicalCombined": {
+      "localPlugSteps": "Passed",
+      "commonTerminal": "Passed",
+      "idleControls": "Failed3secondSetVariablesTimeout"
+    },
+    "canonicalActualPG": "docs/planning/evidence/dev046-source-batch-canonical-postgres.json"
+  },
+  "verificationAfterCombinedComponents": {
+    "defaultTests": 102,
+    "wrapperSeconds": 9.372,
+    "docs": "226 before new result spec; rebuild pending",
+    "clientsCatalog": "95 operations/6 generated files unchanged",
+    "normalReady": "200",
+    "componentReports": "Separate scoped controlled/volatile/SQL/owned-socket reports; full release acceptance pending"
+  },
+  "deviceEntryPayloadBoundaryCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-entry-payload-boundary.json",
+    "newControlledCases": 29,
+    "actualPGCases": 6,
+    "perEntryBytes": 65536,
+    "schemaChange": false,
+    "normalActivated": false
+  },
+  "deviceRetainedRuntimeNativeCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-retained-runtime-native.json",
+    "cases": 4,
+    "wrapperSeconds": 20.247,
+    "controlled": "IdentityRegistryOnly; actual member/account/policy SQL",
+    "graph": "PreSessionPassSelectionFrozen",
+    "actualFrames": 24,
+    "actualWires": 6,
+    "normalActivated": false
+  },
+  "deviceExecutionPassSelectionCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-execution-pass-selection.json",
+    "canonical": true,
+    "controlledCases": 40,
+    "actualControl": "SetVariablesStillTimesOut3s",
+    "laterControls": "Not run",
+    "normalActivated": false
+  },
+  "devicePreparedSelectCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-prepared-selects.json",
+    "canonicalActualQueries": "docs/planning/evidence/dev046-prepared-selects-canonical-postgres.json",
+    "controlledCases": 36,
+    "actualPGCases": 14,
+    "nativeFacadeCases": 8,
+    "dataOrAuthorityCache": false,
+    "normalActivated": false
+  },
+  "deviceFourControlsCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-four-controls-canonical-postgres.json",
+    "actualCanonicalPGOwnedSockets": true,
+    "rpcMs": 3000,
+    "controls": 4,
+    "finalFrames": 40,
+    "finalWires": 10,
+    "authority": "Entire LiveAuthorityPort controlled; original run/member/source SQL actual",
+    "realOIDC": "Not run",
+    "nativeFullControls": "Round1 failed firstSet3s; direct profiling continues",
+    "normalActivated": false
+  },
+  "deviceOfflineMeterCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-offline-meter.json",
+    "canonicalPrivate": true,
+    "volatileOwnedNodeCases": 10,
+    "pureCases": 5,
+    "actualRetainedWorkflow": "Not run",
+    "normalActivated": false
+  },
+  "deviceReplyCloseCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-reply-close-race.json",
+    "canonical": true,
+    "focusedCases": 17,
+    "originalCases": 26,
+    "nativeRetained": "Not run on changed graph",
+    "normalActivated": false
+  },
+  "deviceNativeControlsCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-native-controls-round1.json",
+    "fullCasesPassed": 0,
+    "fullCases": 3,
+    "firstControl": "SetVariablesTimedOut3s",
+    "beforeWireNegativePortions": "Viewer and opaque-proof revocation assertions reached; teardown not fully passed",
+    "realOIDC": "Not run",
+    "normalActivated": false
+  },
+  "deviceNativePoolCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-native-pool.json",
+    "nodeChecks": 10,
+    "nativeChecks": 10,
+    "reuseHypothesis": "Refuted for finite probe",
+    "performanceCause": "Not established"
+  },
+  "verificationAfterPreparedOffline": {
+    "defaultTests": 102,
+    "defaultWrapperSeconds": 9.286,
+    "docs": "227 documents/75requirements/275IDs/4structural checks passed",
+    "generatedClients": "95operations/6files unchanged",
+    "normalReady": "200",
+    "nativeWorkflowAndRealOIDCRelease": "Pending"
+  },
+  "deviceTerminalFractionalBudgetCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-terminal-fractional-budget.json",
+    "controlledCases": 32,
+    "budgetMs": 2500,
+    "toleranceOrRenewal": false,
+    "normalActivated": false
+  },
+  "deviceReservationPreparedCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-reservation-prepared.json",
+    "canonical": true,
+    "actualPgCandidateCases": 11,
+    "canonicalClosedConfigurationCases": 40,
+    "nativeCandidateCompleteCases": 2,
+    "nativeCandidateCases": 3,
+    "nativeControls": "FirstSetTimedOut_LaterThreeNotRun",
+    "realOIDC": "NotRun",
+    "normalActivated": false
+  },
+  "deviceReplyGuardCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-reply-guard.json",
+    "canonical": true,
+    "newChecks": 16,
+    "terminalRegressionChecks": 32,
+    "actualNodePgNormalWorkflow": "PassedPinnedCandidate",
+    "nativeWorkflow": "NotRun",
+    "realOIDC": "NotRun",
+    "normalActivated": false
+  },
+  "verificationAfterReplyAndReservation": {
+    "defaultTests": 102,
+    "defaultSeconds": 9.319,
+    "productionTypeScript": "Passed",
+    "canonicalReplyGuardCases": 16,
+    "canonicalReplyGuardSeconds": 4.201,
+    "canonicalTerminalBridgeCases": 32,
+    "canonicalTerminalBridgeSeconds": 2.079,
+    "canonicalPreparedSelectCases": 40,
+    "canonicalPreparedSelectSeconds": 0.233,
+    "generatedOperations": 95,
+    "generatedDiscoveryFiles": 6,
+    "documentation": {
+      "documents": 227,
+      "requirements": 75,
+      "ids": 275,
+      "structuralChecks": 4,
+      "specsTasks": 106
+    },
+    "normalArtifactPinsUnchanged": true,
+    "normalReadyHttpStatus": 200,
+    "fullNativeControls": "FailedFirstSet3s_PendingFix",
+    "finalFreshInstallOnDeviceGraph": "NotRun"
+  },
+  "deviceOfflineSourceProofCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-offline-source-proof.json",
+    "canonical": true,
+    "controlledCases": 13,
+    "actualLossDenials": 6,
+    "normalActivated": false
+  },
+  "deviceReconnectReaderCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-reconnect-reader.json",
+    "canonical": true,
+    "readerCases": 16,
+    "latestWholeReplay": "BlockedActualOwnedPairRequired",
+    "normalActivated": false
+  },
+  "deviceAssessedAdmissionCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-assessed-admission.json",
+    "canonical": true,
+    "actualQueuedCases": 9,
+    "fullDDLAllGuards": "Passed",
+    "protocolDispatch": 0,
+    "realOIDC": "NotRun",
+    "native": "NotRun",
+    "normalActivated": false,
+    "activation": "InactiveNoPublicCatalogOrRoute"
+  },
+  "devicePlanResourcesCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-plan-resources.json",
+    "canonical": true,
+    "controlledCases": 19,
+    "actualPGCases": 9,
+    "native": "NotRun",
+    "realOIDC": "NotRun",
+    "normalActivated": false
+  },
+  "verificationAfterAssessedAdmission": {
+    "defaultTests": 102,
+    "defaultSeconds": 9.328,
+    "generatedOperations": 95,
+    "generatedDiscoveryFiles": 6,
+    "documentationDocuments": 227,
+    "requirements": 75,
+    "ids": 275,
+    "structuralChecks": 4,
+    "taskSpecs": 106
+  },
+  "deviceNodeNativeSameSourceCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-node-native-comparison.json",
+    "nodeCasesPassed": 3,
+    "nativeCasesPassed": 2,
+    "nativeFirstSet": "TimedOut",
+    "sameApplicationFiles": 131,
+    "realOIDC": "NotRun",
+    "normalActivated": false
+  },
+  "deviceReplayCriticalPathCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-replay-critical-path.json",
+    "status": "DiagnosticNegative",
+    "originalRPCBudgetMs": 3000,
+    "acknowledged": false,
+    "normalActivated": false
+  },
+  "deviceCurrentScopeCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-current-scope-checkpoint.json",
+    "combinedNodeCasesPassed": 3,
+    "combinedNodeSeconds": 27.702,
+    "currentNative": "2/3; firstSet TimedOut; later controls NotRun",
+    "normalActivated": false,
+    "nativeBinary": "7df70dbb18667f175baf4e91bdb4ab4740119f66c64c0064aaaafd05b7d57a14"
+  },
+  "deviceAssessedResultsIntegration": {
+    "evidence": "docs/planning/evidence/dev046-assessed-results-integration.json",
+    "componentCases": 274,
+    "readExportControlledCases": 42,
+    "actualPostgresPassedCheckpoints": 11,
+    "actualPostgresFailure": null,
+    "canonicalPromotion": true,
+    "normalActivated": false,
+    "latestGraphQualification": "Node/PostgreSQL scoped11Passed;NativeNotRun",
+    "currentCanonicalPostgresPassedCheckpoints": 11,
+    "currentCanonicalSeconds": 14.129,
+    "currentCanonicalProductModules": 159,
+    "native": "Original5checkpoints then finalAssertionFailed;separate actual diagnosticGetTimedOut/Blocked/InfrastructureError/sourceComplete/cleanupComplete;noPassedclaim"
+  },
+  "verificationAfterCurrentScope": {
+    "defaultTests": 102,
+    "defaultSeconds": 9.39,
+    "generatedOperations": 95,
+    "generatedDiscoveryFiles": 6,
+    "documentationDocuments": 227,
+    "requirements": 75,
+    "ids": 275,
+    "structuralChecks": 4,
+    "taskSpecs": 106
+  },
+  "deviceCurrentControlsCheckpoint": {
+    "sourceClosure": 141,
+    "copiedFiles": 144,
+    "engine": "Node",
+    "casesPassed": 3,
+    "seconds": 26.302,
+    "frames": 40,
+    "wires": 10,
+    "protectedFiles": 164,
+    "native": "BuildPassed;2/3 native cases;firstSetTimedOut3593ms/laterControlsNotRun",
+    "normalActivated": false
+  },
+  "deviceCurrentOfflineReplayCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-current-offline-replay.json",
+    "nodeCasesPassed": 2,
+    "seconds": 37.356,
+    "normalSteps": 5,
+    "offlineSteps": 7,
+    "native": "NotRun",
+    "normalActivated": false
+  },
+  "deviceCurrentNativeCriticalPath": {
+    "evidence": "docs/planning/evidence/dev046-current-native-critical-path.json",
+    "status": "ValidDiagnosticNativeTimedOut",
+    "candidateProjectionPgGroups": 12,
+    "candidateCanonicalPromoted": false,
+    "projectionWorkflow": "Node3/3;Perry2/3 firstSetTimedOut, later3NotRun;notpromoted"
+  },
+  "devicePrivateRegistryCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-private-registry.json",
+    "status": "IgnoredCandidateActualNodePostgres15Passed",
+    "seconds": 33.756,
+    "normalActivated": false,
+    "canonicalPromoted": false,
+    "workerLoop": "NotImplemented",
+    "native": "NotRun"
+  },
+  "deviceNativeResultDiagnostic": {
+    "evidence": "docs/planning/evidence/dev046-assessed-results-integration.json",
+    "status": "GetTimedOutCorrectlyBlocked",
+    "seconds": 18.227,
+    "comparisonCount": 4,
+    "currentGate": "Blocked",
+    "commonState": "InfrastructureError",
+    "normalActivated": false
+  },
+  "deviceResultUICheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-result-ui.json",
+    "status": "CanonicalUnmountedControlled56Passed_FiniteBrowserV4Passed",
+    "normalActivated": false,
+    "actualBrowser": "Finite Chrome/AX paging, focus, six states, stale response, native200percent zoom,390x672dark and320x672light passed. Full accessibility not qualified.",
+    "expirySignalIntegration": "NotRun",
+    "tableFollowup": "Actual390/320px keyboard table/disclosure reach, separate native200percent data-cell access and browser reduce emulation passed finite checks; source unchanged; no fullAT/WCAG/contrast/OSmotion."
+  },
+  "deviceQueueMaintenanceCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-queued-maintenance.json",
+    "status": "CanonicalInactiveActualPostgres18Passed",
+    "seconds": 9.056,
+    "controlledCasesSeparate": 79,
+    "canonicalPromoted": true,
+    "normalActivated": false,
+    "workerLeaseAndRecovery": "NotImplemented",
+    "canonicalControlledCases": 79,
+    "resultReaderGap": "Resolved by separate canonical inactive queued-result-reader140/Postgres39 checkpoint; full worker remains incomplete"
+  },
+  "deviceSourceOwnedGuardCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-source-owned-run-guard.json",
+    "status": "CanonicalInactiveControlled127AndPostgres20Passed_FixtureCompatibilityCorrected",
+    "normalActivated": false,
+    "wholeWorkflow": "NotRunOnPromotedGraph",
+    "nativeRPC": "NotRunOnPromotedGraph"
+  },
+  "deviceOriginalOwnershipCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-original-worker-ownership.json",
+    "status": "IgnoredCandidateActualPostgres14Passed",
+    "normalActivated": false,
+    "actorFactoryIntegration": "NotRun"
+  },
+  "deviceSourceOwnedControlsCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-source-owned-controls.json",
+    "node": "3/3 actual PostgreSQL, all original four-control and both owner-denial assertions",
+    "native": "Compiled/noargs passed; actual2/3, firstSetTimedOut, later3NotRun; both owner denials passed",
+    "normalActivated": false
+  },
+  "deviceQueuedResultCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-queued-result-reader.json",
+    "status": "CanonicalInactiveControlled140AndPostgres39Passed",
+    "normalActivated": false,
+    "mandatorySchema": "local-device201-result-namespace@1"
+  },
+  "deviceOriginalFactoryLifetimeCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-original-factory-lifetime.json",
+    "status": "IgnoredCandidateControlled21AndPostgres7Passed",
+    "normalActivated": false,
+    "remaining": "Full cleanup ownership/actor observation actualPG round1 reached six passed checkpoints, then failed lock-delay assertion; corrected-frontier investigation pending. First-cause correction is separately canonical and qualified. Native/IAM/recovery/activation remain open."
+  },
+  "deviceSourceOwnedProfileCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-source-owned-profile.json",
+    "status": "Collected_NodePassed_PerryTimedOut",
+    "normalActivated": false,
+    "next": "Private normalized evidence/journal integration; native performance remains unresolved. Freeze candidate not selected after equal-work benchmark.",
+    "receiverV2Mechanics": "Native no-DB mechanics passed separately; original actual profiles now completed on Node and Perry.",
+    "receiverV2Node": "Collected AND outcomePassedtrue8.497s;941inputs/protected164stable;18balanced windows/9rootlabels.",
+    "receiverV2Perry": "Collected but outcomePassedfalse10.825s;967inputs/protected164stable;firstSetTimedOut,18balanced windows/9rootlabels; no native success inferred.",
+    "nativeSerializerFaithfulHarness": "89AndHelper24Passed_NoTimingOrRpcGainClaim",
+    "guardedSerializerTiming": "NodePassed_PerryFailedMemoryGuard18800Outputs_NoWinOrPromotion",
+    "guardedSerializerSelection": "NotAdvanced; diagnostic62400 completed nearRSS ceiling but original failure and no robust win remain"
+  },
+  "deviceFirstCauseCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-first-cause-candidate.json",
+    "status": "CanonicalInactiveControlled319AndPostgres10Passed",
+    "normalActivated": false,
+    "schemaProposalSha256": "c001da914ac390a087aa6748166d1ef1e1853fa38b469bdbd964f3aa4e66b6b9"
+  },
+  "deviceCleanupOwnershipCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-cleanup-ownership-candidate.json",
+    "status": "CanonicalInactiveControlled45AndActualPostgres14Passed",
+    "normalActivated": false,
+    "completedCheckpoints": 14,
+    "totalCheckpoints": 14,
+    "actualNormalWindowMs": 29960,
+    "diagnosis": "Three earlier fixture frontier/settlement expectation failures preserved; source-derived V3 outcome policy passed all14. No retries or source rebinding of earlier rounds.",
+    "ownedResourcesRemoved": true,
+    "diagnostic": "Separate frontier diagnostic1 Ready passed, Pending rejected with TERMINAL_WORK_REJECTED; fixture requires settlement rather than fulfillment; all resources removed",
+    "diagnostic2": "Three PASS including PendingUncertain and real29961ms window; expired-ownercloseCLEANUP_UNCERTAIN contradicted fixturefulfillmentdefault; source-basedcasepolicy preparation",
+    "canonicalProductFiles": 7,
+    "permanentTest": "Root45controlled+28pathguards passed in2Pythonmethods1.729s; test-onlyclassificationcorrection"
+  },
+  "devicePublicAdmissionContractCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-public-admission-contract.json",
+    "status": "CanonicalUnmountedPure48Passed",
+    "normalActivated": false,
+    "actualAdmissionCoupling": "Actual initializer/assessed admission parses before all V3 original claim births; HTTP/native/current IAM NotRun.",
+    "API": "NotRun",
+    "native": "NotRun"
+  },
+  "verificationAfterFirstCauseAndAdmissionContracts": {
+    "defaultTests": 102,
+    "defaultSeconds": 9.336,
+    "productionTypeScript": "Passed",
+    "publicAdmissionCases": 48,
+    "generatedOperations": 95,
+    "generatedDiscoveryFiles": 6,
+    "docsBeforeAdmissionSection": "227 documents/75 requirements/275 IDs/4 structural checks passed",
+    "normalActivated": false
+  },
+  "deviceDiagnosticBoundaryCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-diagnostic-boundaries.json",
+    "status": "CanonicalInactiveReader45_RuntimeOwnedNodeWS8_SeparateRetainedPG9Passed",
+    "normalActivated": false,
+    "actualPG": "9Passed_8FreshAssessmentBirths",
+    "canonicalProductFiles": 4,
+    "native": "NotRun",
+    "productionTypeScript": "Passed"
+  },
+  "deviceSharedRunnerFullModuleCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-shared-worker-isolation.json",
+    "node": "ActualImportedRunnerSyntheticSQL18Passed",
+    "native": "MaterializedPerryActualImportedRunner18Passed_9.264s",
+    "normalActivated": false,
+    "status": "CanonicalInactivePure25_SeparateNode18_Perry18_CurrentPortablePG18Passed",
+    "canonicalProductFiles": 3,
+    "currentCanonicalPostgres": "18Passed_9.372s",
+    "productionTypeScript": "Passed",
+    "defaultRegressionTests": 102
+  },
+  "verificationAfterCanonicalWorkerAndDiagnostics": {
+    "productionTypeScript": "Passed",
+    "workerControlled": 45,
+    "workerPathGuards": 28,
+    "workerPythonMethods": 2,
+    "workerSeconds": 1.69,
+    "admissionClosedCases": 48,
+    "admissionSeconds": 0.237,
+    "diagnosticReaderCases": 45,
+    "runtimeOwnedNodeSocketCases": 8,
+    "runtimeOwnedNodeSocketSeconds": 2.326,
+    "generatedOperations": 95,
+    "generatedDiscoveryFiles": 6,
+    "documentationDocuments": 227,
+    "requirements": 75,
+    "ids": 275,
+    "structuralChecks": 4,
+    "taskSpecs": 106,
+    "normalActivated": false,
+    "currentCombinedNativeControls": "NotPassed_FirstSetTimeout",
+    "finalDeviceFreshInstall": "NotRun",
+    "defaultRegressionAfterSharedWorker3": {
+      "tests": 102,
+      "seconds": 9.901,
+      "productionTypeScript": "Passed",
+      "sharedPureCases": 25,
+      "sharedCurrentPostgresCases": 18
+    }
+  },
+  "deviceOriginalControllerIntegration": {
+    "status": "Design_InProgress",
+    "spec": ".local/dev046-original-registry-v2/SPEC.md",
+    "actorDenyBarrier": "RequiredBeforeLiveDispatchSeam_CodeReviewFoundFactorySealNotYetReadAtEveryActorContinuation",
+    "limitations": "Existing finite claim/factory/cleanup checks do not qualify automatic live dispatch, all stop/admission races or native supervision. Canonical components remain inactive.",
+    "ownerDecisionPending": false
+  },
+  "deviceNormalizedEvidenceCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-normalized-evidence.json",
+    "status": "CanonicalInactiveControlled28_Service56_ResultRegression281Passed",
+    "productionTypeScript": "Passed",
+    "actualPG": "13Passed_11Admissions_33.164s_ActualPrivateSubsetAndPublicExclusion",
+    "fullTransactionHistory": "ActualFourWorkflowPG10Passed_NativeAndPublicOpen",
+    "publicJournal": "NotActivated",
+    "normalActivated": false
+  },
+  "devicePrivateRetentionCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-device-retention.json",
+    "status": "CanonicalInactiveControlled75AndCensus7Passed",
+    "privateFamilies": 16,
+    "retainedTables": 34,
+    "actualPG": "Combined13Passed_Executed28Rows_Queued4Rows_Metadata34AndLedgerPreserved",
+    "normalActivated": false,
+    "allPrivateFamiliesNonempty": false
+  },
+  "deviceOriginalNewWorkBarrierCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-original-new-work-barrier.json",
+    "status": "ScopedActualOriginalWorker14Passed_11Actors57.929s",
+    "normalActivated": false,
+    "genuineWindowObservedMs": 29960
+  },
+  "deviceTransactionHistoryCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-transaction-history.json",
+    "status": "CanonicalInactiveControlled64AndActualFourWorkflowTenChecksPassed",
+    "normalActivated": false
+  },
+  "deviceJournalPayloadCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-journal-payload.json",
+    "status": "CanonicalInactivePure71Passed",
+    "mounted": false
+  },
+  "currentRegressionVerification": {
+    "productionTypeScript": "Passed",
+    "defaultTests": 102,
+    "defaultSeconds": 9.53,
+    "journalFrames": 84,
+    "normalizedViewAndComposition": 29,
+    "controlledService": 56,
+    "sourceProvenanceScope": "Focused groups remain separate; no combined native release result.",
+    "latestDefaultMethods": 104,
+    "latestDefaultResult": "Passed10.911seconds",
+    "latestTypeScript": "Passed",
+    "latestDocumentation": "228documents75requirements275IDs4structuralChecksPassed",
+    "releaseAcceptance": "StillPending",
+    "latestDefault": {
+      "methods": 104,
+      "seconds": 11.423,
+      "status": "Passed"
+    },
+    "latestGlobalTypeScript": "Passed",
+    "latestDocs": {
+      "status": "Passed",
+      "documents": 228,
+      "requirements": 75,
+      "ids": 275,
+      "structuralChecks": 4,
+      "tasks": 106
+    }
+  },
+  "deviceOriginalAttemptOrderCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-attempt-order.json",
+    "status": "CanonicalInactiveControlled72_RegressionAndActualPG10Passed",
+    "native": "NotRun",
+    "normalActivated": false
+  },
+  "deviceJournalFrameCheckpoint": "docs/planning/evidence/dev046-journal-frames.json",
+  "deviceCurrentAccountPreparedCheckpoint": "docs/planning/evidence/dev046-current-account-prepared.json",
+  "deviceNativeReaderCalibrationCheckpoint": "docs/planning/evidence/dev046-native-reader-calibration.json",
+  "deviceNativeRetainedHistoryCheckpoint": "docs/planning/evidence/dev046-native-retained-history.json",
+  "deviceJournalBrowserCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-journal-ui.json",
+    "status": "FiniteSyntheticBrowserObserved_NoObservedDefect",
+    "normalMounted": false,
+    "actualHTTPAndCurrentIAM": "NotRun",
+    "fullAccessibility": "NotRun"
+  },
+  "deviceOriginalActionReplayCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-original-action-replay.json",
+    "status": "IsolatedV3NodeActualSQLSocketTwentyPassed;CanonicalPromotionPending",
+    "passedCheckpoints": 20,
+    "totalCheckpoints": 20,
+    "actualB03Code": "ORIGINAL_AUTHORITY_MISSING",
+    "normalActivated": false,
+    "actualB04Code": "ORIGINAL_CASE_COMPLETION_MISSING",
+    "firstFailureRetained": true,
+    "exactNegativeDiagnostics": 28,
+    "seconds": 76.146,
+    "canonicalPromoted": false
+  },
+  "deviceAwaitAttachmentCheckpoint": {
+    "evidence": "docs/planning/evidence/dev046-await-attachment.json",
+    "status": "FrozenActualNodeThreeCasesPassed;NativeCompilePassed;ActualNativeFirstControlFailed",
+    "actualNodeCases": 3,
+    "seconds": 29.881,
+    "selectedQueryInvocations": 5798,
+    "normalActivated": false,
+    "nativeCompile": "Passed",
+    "nativeWorkflow": "FirstControlFailed;TwoOwnerDenialsPassed",
+    "nativeSeconds": 20.68,
+    "nativeSelectedQueries": 5802,
+    "nativeDeadlineDomain": "Unavailable"
+  },
+  "offlineTraceFoundationCheckpoint": {
+    "task": "DEV-088",
+    "evidence": "docs/planning/evidence/dev088-envelope-foundation.json",
+    "status": "CanonicalPureNode48AndTypeScriptPassed;APIStorageBrowserNativeNotRun",
+    "normalMounted": false,
+    "sanitizedBundleDecoder": "Passed85PureNodeCases;APIStorageNativeBrowserNotRun",
+    "unmountedViewer": "ControlledDOM22AndFiniteCanonical320BrowserBranchesPassed;FullAccessibilityAndMountNotRun",
+    "nativeLeaf": "CanonicalCompileNoargsAndPermanent17RepresentativeNativeChecksPassed;FullNativeBoundsAPIStorageNotRun",
+    "currentPureCases": 87,
+    "permanentNativeReport": ".local/qualification/offline-trace-native-00e38adfb0f2/report.json",
+    "expandedNative53": {
+      "status": "PassedFinite;ExhaustiveAcceptanceOpen",
+      "report": ".local/qualification/offline-trace-native-2603f282ca55/report.json",
+      "bodySeconds": 0.643,
+      "bodyWatchdogSeconds": 15,
+      "sourceToolProtectedUnchanged": true,
+      "protectedCount": 164,
+      "sharedFixtureNodeCases": 53,
+      "priorExpandedTimeoutsPreserved": 4,
+      "currentBrowserParserRevisionRecheck": "PassedFinite320;FullAccessibilityOpen"
+    }
+  },
+  "deviceOriginalCapacityCheckpoint": {
+    "status": "ActualNodeFullRows61AllThreeCheckpointsAndOriginalClosePassed",
+    "evidence": "docs/planning/evidence/dev046-original-action-capacity.json",
+    "returnedDispatches": 64,
+    "acceptedCheckpoints": 3,
+    "replays": 65,
+    "failure": null,
+    "normalActivated": false,
+    "fixtureCorrection": "QualifiedWithPreservedHistoricalFailures",
+    "seconds": 148.919,
+    "measurementProtocol": "FullRows61@2",
+    "cleaningExactBytes": "NotObserved;DeclaredPaidBirthLowerBound",
+    "nativeIAMDEffects": "NotRun"
+  },
+  "deviceEntryPreparedCandidateCheckpoint": {
+    "status": "ExactArtifactNoargsAnd148ControlledCasesPassed;RealPGNativePerformanceNotRun",
+    "review": ".local/dev046-entry-prepared-body-v5/review.json",
+    "evidenceReport": ".local/dev046-entry-prepared-body-v5/round1/report.json",
+    "cases": 148,
+    "tripwireAttempts": 0,
+    "sourceChangesCanonical": false,
+    "scope": "ThreeProductTargetsTwoExactStatements;NoFreshnessOrGuardRemoval",
+    "sourceCorrectnessNext": "OwnedPGPreparationInProgress",
+    "boundedPGV5": {
+      "status": "Passed20ActualCorrectness;NativePerformanceNotRun",
+      "reviewSha256": "e27c79908ab904e8fb87299f0aadc4838bd3e2d0d192880e6fe58e70a2f0f7be",
+      "inputs": 941,
+      "protectedCount": 164,
+      "originalAllocatorControls": 14,
+      "scopedAllocatorControls": 15,
+      "privatePathControls": {
+        "positive": 1,
+        "negative": 9
+      },
+      "outerSeconds": 540,
+      "roundSeconds": 450,
+      "bodySeconds": 180,
+      "independentCleanupSeconds": 90,
+      "actualCasesPlanned": 20,
+      "nativePerformanceCurrentIAMActor": "NotRun",
+      "workerSeconds": 7.078,
+      "independentCleanupConfirmed": true,
+      "allGroupsGone": true,
+      "sourceToolsProtectedUnchanged": true,
+      "report": ".local/dev046-entry-prepared-pg/round-62533a281f47/outer-report.json"
+    }
+  },
+  "deviceJournalRealIAMCheckpoint": {
+    "status": "FourthAttemptNineOfNineFinitePassed;IndependentCleanupConfirmed",
+    "report": ".local/dev046-journal-iam-real-launch-v2/outer-report.json",
+    "originalCause": "NotCaptured",
+    "secondaryCleanupFailure": "DOCKER_CLEANUP_INSPECT_FAILED",
+    "sourceAuthorAndHelperBody": "NotRun",
+    "ownedPGGroupsFilesListenersCleaned": true,
+    "oldDockerEndpointInventory": "Unverified;ReviewedSocketMissing",
+    "composeUp": "NotAttemptedBySourceAndArtifactWitness",
+    "currentOwnerDockerContext": "kiri",
+    "currentLocalEndpointReadOnlyProof": ".local/dev046-journal-iam-endpoint-review/read-only-report.json",
+    "currentOwnedProjectContainers": 0,
+    "threeCachedImageIdsMatch": true,
+    "next": "SourceOnlyMinimalNormalJournalIntegrationProposal;CombinedNativeActorAndFullLifecycleOpen",
+    "kiriAttempt": {
+      "status": "OwnedSetupFailed;ZeroCheckpoints",
+      "code": "OWN_FREE_PORT_REQUIRED",
+      "sameEndpointCleanupAllZero": true,
+      "sourceAuthorHelperIAM": "NotRun",
+      "rejectedCandidateValues": "NotCaptured",
+      "next": "ExplicitBoundedAllocator1531SourcePins;Controlled14Bind1AndWiringPassed;BodyUnreleased"
+    },
+    "allocatorV4": {
+      "sourcePins": 1531,
+      "actualReviewInputs": 1541,
+      "controlledCases": 14,
+      "bindOnlyCases": 1,
+      "wiringPassed": true,
+      "bodyReleased": true,
+      "bodyReviewSha256": "8827e6c238e56229aff551a9ae6ae4c1d254e8bca58bc3b6f2a7a3c3b9f1efff",
+      "bodyCompleted": true,
+      "passed": false,
+      "checkpointsPassed": 6,
+      "failureStage": "MemberCurrentLoss",
+      "failureCode": "EXACT_PRODUCT_SUCCESS_REQUIRED",
+      "exactPositiveSubCall": "NotCaptured",
+      "independentCleanupConfirmed": true
+    },
+    "memberV5": {
+      "status": "PassedNineOfNineFinite;NotActivated",
+      "reviewSha256": "e2ceccd8c649bf508ebfe6ea2f9606f934cabb88862bd64b9585a58f3c27285c",
+      "inputCount": 1584,
+      "protectedCount": 164,
+      "controlledDiagnostics": 20,
+      "wiring": "Passed",
+      "priorV4ExactPositiveSubcall": "NotCaptured",
+      "fixtureCorrection": "Old credential remains401 after restore; fresh real manual singleton issuance required",
+      "normalActivated": false,
+      "checkpoints": 9,
+      "seconds": 118.446,
+      "independentCleanupConfirmed": true,
+      "inputsUnchanged": 1584,
+      "protectedUnchanged": 164
+    }
+  },
+  "deviceOriginalEffectStopCheckpoint": {
+    "status": "PureProjection32Passed;ActualSixPurposesNotRun",
+    "sourcePinsUnchanged": 7360,
+    "protectedUnchanged": 164,
+    "report": ".local/dev046-original-action-effect-stop-pure-v3/pure-38f8a493335e/report.json",
+    "priorBuildFailurePreserved": true,
+    "priorFloorRefusalPreserved": true
+  },
+  "fixtureScratchMaintenance": {
+    "status": "LosslessArchiveCompleted",
+    "ownedStoppedDev007Clusters": 24,
+    "logicalBytes": 1355547135,
+    "archiveBytes": 209954526,
+    "freeBytesAfter": 2083647488,
+    "allMemberHashesVerified": true,
+    "pgStatusBeforeEachRemoval": 3,
+    "postmasterPidAbsent": true,
+    "normalOrOtherOwnerFilesTouched": false,
+    "report": ".local/qualification-archives/stopped-dev007-archive-report.json",
+    "note": "Only disposable PG data directories removed after independently reading each lossless archive and matching every file hash; source, reports and manifests retained. Initial path-shape assertion stopped before mutation, then corrected parent check."
+  }
+}

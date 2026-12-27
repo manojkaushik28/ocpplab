@@ -1,0 +1,26 @@
+{
+  "task": "DEV-048",
+  "reviewedAt": "2026-12-25T20:35:01.466669+00:00",
+  "status": "Focused actual native browser observations passed; complete task/release acceptance remains open",
+  "observations": [
+    "Administrator first page showed 28 actual sites, including two supplied Bengaluru locations sharing one display cluster and sites without coordinates. Keyboard cluster activation revealed the same two site links and focused the cluster detail.",
+    "Selecting page size 25 and keyboard Next showed page 2 with three rows; Previous returned the first page. Query status received focus.",
+    "Created a coordinate-free site with supplied IN grouping; its list remained navigable with an explicit missing-location value. New-site archive/reload controls were disabled.",
+    "Loaded one explicit unassigned virtual configuration, checked that record and applied assignment. The site showed one active configuration and its actual NeverConnected observation.",
+    "Archiving the assigned site returned the actual guard error, retained the checked archive edit and focused the error. Explicit current-revision unassignment then allowed recoverable archival and restoration without restoring charger assignments.",
+    "Clearing both coordinates removed only that site marker; the row and private grouping remained. Source All retained two actual virtual rows and labelled Managed NotImplemented, Partial and unknown total.",
+    "The owned sites table was temporarily renamed. Applying a different query returned native 503, retained the prior row/source/map as stale and preserved the prior URL. After actual source restoration, keyboard Retry loaded the exact failed query, updated the URL, cleared stale markers and focused success.",
+    "After fixing saved-form focus, a fresh reload and actual site metadata save left focus on the success status. Reopening assignment clears its previous status.",
+    "A second real MFA Viewer account had no create/edit controls and could not see the Administrator favorite. Its own keyboard favorite action succeeded and exposed aria-pressed=true.",
+    "Desktop light and actual 320px dark layout inspected. The document remained 320px wide; the named table region contained its 442px content within 252px, displayed a visible focus outline and scrolled horizontally using ArrowRight."
+  ],
+  "limitations": [
+    "Offline original coordinate grid only; current-page clusters do not measure distance or claim a complete fleet. External provider/geocoder and managed source failure are unactivated/unqualified.",
+    "No exhaustive concurrent-browser/uncertain-response/state/role coverage; full assistive technology, contrast, actual zoom/motion, SCN-26/AC-26 and release/performance acceptance remain open.",
+    "Screenshots emitted inline; no saved screenshot file artifact."
+  ],
+  "cleanup": [
+    "Temporary viewport reset; owned tabs 39,40,41 closed.",
+    "Owned source was restored before cleanup; verified fixture coordinator signalled for finally-based API/database/account teardown."
+  ]
+}

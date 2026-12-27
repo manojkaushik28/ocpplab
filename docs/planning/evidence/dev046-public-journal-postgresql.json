@@ -1,0 +1,947 @@
+{
+  "format": "dev046-public-journal-postgresql@1",
+  "title": "Read current public journals from genuine retained workflows",
+  "description": "The current inactive journal service, shared payload/frame/document projection and canonical public parser read four genuine fixedV2 Node-authored terminal workflows through actual PostgreSQL original-source/current-membership/account/retention locks.",
+  "status": "NodeCurrentPublicReaderTenPassed;NativeAndActivationPending",
+  "normalActivated": false,
+  "report": {
+    "path": ".local/dev046-public-journal-pg/round-dbae6736635a/report.json",
+    "sha256": "3118cb8a96cbf634319e7cb03ac3d58445ebbab9d324b77fa0350c8b0d2102e2"
+  },
+  "review": {
+    "path": ".local/dev046-public-journal-pg/review-v2.json",
+    "sha256": "cf9fb0e468a08e44075645a6eaa0e26a98158f01925e315f89793389272867b0"
+  },
+  "driver": {
+    "path": ".local/dev046-public-journal-pg/qualify-v2.py",
+    "sha256": "7659d0fd930632d0b37efb551addb310c58e47ffa5f6f40e442f343e8b459403"
+  },
+  "seconds": 101.168,
+  "sourceInputs": 1680,
+  "originalCurrentProductSourceFiles": 377,
+  "productDependencyImportSubstitutions": 7,
+  "productLogicChanged": false,
+  "nodeAuthor": {
+    "source": "Previously sealed fixedV2 test author, unchanged",
+    "cases": 5,
+    "genuineWorkflows": 4,
+    "seconds": 82.696,
+    "nativeActor": false,
+    "currentCombinedActorQualified": false,
+    "allOwnedActorsClosedAndReservationsReleased": true
+  },
+  "publicReader": {
+    "runtime": "Node qualification client, not product backend substitution",
+    "cases": 10,
+    "seconds": 11.464,
+    "exactJournalCatalog": "journal-only GET/read descriptor; no chained get/report/export",
+    "actualCurrentServiceParserComposer": true,
+    "actualSelectedValidation": true,
+    "actualMemberAccountAndSourceSQL": true,
+    "opaqueHumanRegistry": "ControlledFixture",
+    "operationCatalog": "ControlledFixture"
+  },
+  "caseWitnesses": [
+    {
+      "name": "Default95ReadDeniedBeforeDB",
+      "passed": true,
+      "witnesses": {
+        "databaseCalls": 0,
+        "exactJournalOperationGuard": true
+      }
+    },
+    {
+      "name": "NormalEnded",
+      "passed": true,
+      "witnesses": {
+        "actualCanonicalComposer": true,
+        "actualCaptureCounts": {
+          "format": "owned-transaction-capture-counts@1",
+          "loadedFrames": 28,
+          "mode": "NormalEnded",
+          "originalWires": 7,
+          "tuples": [
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            },
+            {
+              "action": "StatusNotification",
+              "count": 2,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "StatusNotification",
+              "count": 2,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "StatusNotification",
+              "count": 2,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "StatusNotification",
+              "count": 2,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 3,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 3,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 3,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 3,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            }
+          ],
+          "viewFrames": 28
+        },
+        "actualCommonState": "Passed",
+        "actualGate": "Passed",
+        "actualPublicJournal": true,
+        "actualSameClientCurrentLoader": true,
+        "attempts": 9,
+        "caseFacts": 5,
+        "cores": 3,
+        "exactFullCoreAttemptRoster": true,
+        "frames": 28,
+        "immutableCreationEpochVsDelivery": true,
+        "nodeAuthoredOriginals": true,
+        "nodeReaderOnly": true,
+        "offlineReplay": false,
+        "originalSourceNoBackfill": true,
+        "provenStateCuts": 6,
+        "publicPayloadProjectionQualified": false,
+        "publicWhitelistAndParser": true,
+        "wires": 7
+      }
+    },
+    {
+      "name": "ActiveUnplugEnded",
+      "passed": true,
+      "witnesses": {
+        "actualCanonicalComposer": true,
+        "actualCaptureCounts": {
+          "format": "owned-transaction-capture-counts@1",
+          "loadedFrames": 32,
+          "mode": "ActiveUnplugEnded",
+          "originalWires": 8,
+          "tuples": [
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            },
+            {
+              "action": "StatusNotification",
+              "count": 3,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "StatusNotification",
+              "count": 3,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "StatusNotification",
+              "count": 3,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "StatusNotification",
+              "count": 3,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 3,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 3,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 3,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 3,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            }
+          ],
+          "viewFrames": 32
+        },
+        "actualCommonState": "Passed",
+        "actualGate": "Passed",
+        "actualPublicJournal": true,
+        "actualSameClientCurrentLoader": true,
+        "attempts": 9,
+        "caseFacts": 5,
+        "cores": 3,
+        "exactFullCoreAttemptRoster": true,
+        "frames": 32,
+        "immutableCreationEpochVsDelivery": true,
+        "nodeAuthoredOriginals": true,
+        "nodeReaderOnly": true,
+        "offlineReplay": false,
+        "originalSourceNoBackfill": true,
+        "provenStateCuts": 6,
+        "publicPayloadProjectionQualified": false,
+        "publicWhitelistAndParser": true,
+        "wires": 8
+      }
+    },
+    {
+      "name": "Unended",
+      "passed": true,
+      "witnesses": {
+        "actualCanonicalComposer": true,
+        "actualCaptureCounts": {
+          "format": "owned-transaction-capture-counts@1",
+          "loadedFrames": 24,
+          "mode": "Unended",
+          "originalWires": 6,
+          "tuples": [
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            },
+            {
+              "action": "StatusNotification",
+              "count": 2,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "StatusNotification",
+              "count": 2,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "StatusNotification",
+              "count": 2,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "StatusNotification",
+              "count": 2,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 2,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 2,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 2,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 2,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            }
+          ],
+          "viewFrames": 24
+        },
+        "actualCommonState": "InfrastructureError",
+        "actualGate": "Blocked",
+        "actualPublicJournal": true,
+        "actualSameClientCurrentLoader": true,
+        "attempts": 6,
+        "caseFacts": 4,
+        "cores": 2,
+        "exactFullCoreAttemptRoster": true,
+        "frames": 24,
+        "immutableCreationEpochVsDelivery": true,
+        "nodeAuthoredOriginals": true,
+        "nodeReaderOnly": true,
+        "offlineReplay": false,
+        "originalSourceNoBackfill": true,
+        "provenStateCuts": 5,
+        "publicPayloadProjectionQualified": false,
+        "publicWhitelistAndParser": true,
+        "wires": 6
+      }
+    },
+    {
+      "name": "OfflineReplayEnded",
+      "passed": true,
+      "witnesses": {
+        "actualCanonicalComposer": true,
+        "actualCaptureCounts": {
+          "format": "owned-transaction-capture-counts@1",
+          "loadedFrames": 32,
+          "mode": "OfflineReplayEnded",
+          "originalWires": 8,
+          "tuples": [
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "Authorize",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "BootNotification",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            },
+            {
+              "action": "StatusNotification",
+              "count": 2,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "StatusNotification",
+              "count": 2,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "StatusNotification",
+              "count": 2,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "StatusNotification",
+              "count": 2,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            },
+            {
+              "action": "StatusNotification",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 2,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "StatusNotification",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 2,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "StatusNotification",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 2,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "StatusNotification",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 2,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 1,
+              "direction": "Outbound",
+              "epoch": 1,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 1,
+              "direction": "Inbound",
+              "epoch": 1,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 2,
+              "direction": "Inbound",
+              "epoch": 2,
+              "role": "CSMS",
+              "stage": "Received",
+              "type": 2
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 2,
+              "direction": "Outbound",
+              "epoch": 2,
+              "role": "Station",
+              "stage": "Written",
+              "type": 2
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 2,
+              "direction": "Outbound",
+              "epoch": 2,
+              "role": "CSMS",
+              "stage": "Written",
+              "type": 3
+            },
+            {
+              "action": "TransactionEvent",
+              "count": 2,
+              "direction": "Inbound",
+              "epoch": 2,
+              "role": "Station",
+              "stage": "Received",
+              "type": 3
+            }
+          ],
+          "viewFrames": 32
+        },
+        "actualCommonState": "Passed",
+        "actualGate": "Passed",
+        "actualPublicJournal": true,
+        "actualSameClientCurrentLoader": true,
+        "attempts": 9,
+        "caseFacts": 7,
+        "cores": 3,
+        "exactFullCoreAttemptRoster": true,
+        "frames": 32,
+        "immutableCreationEpochVsDelivery": true,
+        "nodeAuthoredOriginals": true,
+        "nodeReaderOnly": true,
+        "offlineReplay": true,
+        "originalSourceNoBackfill": true,
+        "provenStateCuts": 8,
+        "publicPayloadProjectionQualified": false,
+        "publicWhitelistAndParser": true,
+        "wires": 8
+      }
+    },
+    {
+      "name": "CurrentReadExportDenialAndRecovery",
+      "passed": true,
+      "witnesses": {
+        "actualSameClientCurrentLoader": true,
+        "attempts": 9,
+        "caseFacts": 5,
+        "cores": 3,
+        "currentExportDenialNoAudit": true,
+        "currentReadAndPrivateViewDenial": true,
+        "currentReviewerIndependentFromHistoricalCreator": true,
+        "exactFullCoreAttemptRoster": true,
+        "explicitRecovery": true,
+        "frames": 28,
+        "immutableCreationEpochVsDelivery": true,
+        "offlineReplay": false,
+        "oneActualExportAudit": true,
+        "originalSourceNoBackfill": true,
+        "provenStateCuts": 6,
+        "publicPayloadProjectionQualified": false,
+        "publicReportPrivateFieldExcluded": true,
+        "wires": 7
+      }
+    },
+    {
+      "name": "CurrentHumanExpiryInsideOriginalProducerRead",
+      "passed": true,
+      "witnesses": {
+        "actual403Preserved": true,
+        "actualProducerSQLAwait": true,
+        "controlledOpaqueProofExpiry": true,
+        "noCommittedReportAudit": true,
+        "originalExpiryRestoredWithoutExtension": true
+      }
+    },
+    {
+      "name": "OriginalCorePrivateLossExpiryNoBackfill",
+      "passed": true,
+      "witnesses": {
+        "actualOriginalCoreDeleted": true,
+        "expiredMetadataOnly": true,
+        "ledgerNoRefund": true,
+        "noBodyReconstruction": true,
+        "report503Then410NoAudit": true,
+        "source503": true
+      }
+    },
+    {
+      "name": "ActualCoreReaderShareThenPurge",
+      "passed": true,
+      "witnesses": {
+        "actualCorePayloadShareLock": true,
+        "exactHolderWaiterWitness": true,
+        "laterReadUnavailable": true,
+        "ledgerNoRefund": true,
+        "publicJournalLockIfReached": true,
+        "serializedReadCutAccepted": true
+      }
+    },
+    {
+      "name": "ActualCorePurgeThenReaderShare",
+      "passed": true,
+      "witnesses": {
+        "actualCorePayloadDeleteLock": true,
+        "exactHolderWaiterWitness": true,
+        "ledgerNoRefund": true,
+        "publicJournalLockIfReached": true,
+        "readerFailsClosed": true
+      }
+    }
+  ],
+  "sourceAndProtectedUnchanged": true,
+  "protectedCount": 164,
+  "stderrBytes": 0,
+  "ownedChildGroupsGone": true,
+  "cleanup": {
+    "dataRemoved": true,
+    "listenerAbsent": true,
+    "normalPortsExcluded": true,
+    "ownedPort": 64000,
+    "stopped": true
+  },
+  "inputCleanup": {
+    "filesRemoved": true,
+    "sourceRoundRemoved": true
+  },
+  "independentPostCleanup": {
+    "ownedPortRefused": true,
+    "normalHealthReady": true
+  },
+  "preservedPreparationFailures": [
+    {
+      "path": ".local/dev046-public-journal-pg/preflight-v1-failure.json",
+      "description": "Missing exact owned-group helper stopped before database setup or author/reader body; successor tool review adds it without changing product/bundle."
+    },
+    {
+      "description": "A mistyped V2 review hash was rejected before helper/setup; the independently recorded correct hash then passed generated-path preflight."
+    }
+  ],
+  "notRun": [
+    "Current native journal parser/service execution",
+    "Current combined actor and native control timing",
+    "Public route/catalog/client/UI activation",
+    "Real OIDC/exact product-issued credentials",
+    "New worker supervision or actor adoption",
+    "Wider arbitrary transaction histories or retry2/3 actors",
+    "Full protocol/certification/physical/external effects",
+    "Final combined source-only fresh install"
+  ],
+  "nativePublicReaderSuccessor": "docs/planning/evidence/dev046-public-journal-native.json"
+}

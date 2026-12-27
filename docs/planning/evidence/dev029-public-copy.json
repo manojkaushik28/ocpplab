@@ -1,0 +1,202 @@
+{
+  "recordedAt": "2026-12-26T12:24:39.740479+00:00",
+  "status": "Finite public copy correction qualified; full release/accessibility acceptance remains open",
+  "baseline": {
+    "status": "Read-only source/output/link audit; no live API/browser interaction",
+    "normalSiteManifestSha256": "4ec23c4dea8540a634da3ba123774de4383d25b03194457bdd126e1d098f5cd2",
+    "sources": {
+      "scripts/pages.py": "3d2e83bd005167780a5f6fbef2dcc0789cd8ad8e68cd9db45fed2cf243d1d048",
+      "scripts/website_content.py": "e4da80f17bee4c9569e36729db94340cb22b9f9a2cc6fde30fabe21d6e3deadb",
+      "scripts/developer_reference.py": "2d70193d302bed85828e79f07779ca4ad762e4c19114a4a2d505e60494f8566b",
+      "packages/contracts/catalog.ts": "be5ace7d8b8cffb590a0078f59b085b7287f99163982110c0726714680818490",
+      "apps/cli/input.ts": "744835f948f88871d649bd6030a32ed97b4d989c42afed0c64d3d0bf1d20f58a",
+      "apps/cli/call.ts": "c8b9aadb3c1d8d5d17c81785b0ebcaa0608a0a8bca9dfa87eefc9d177c0896f3",
+      "docs/94_implementation_status.md": "6bbeeb3908bfd958b8cfd0e770ed8c715b712eb770f539fc58ed8b9eb4d144e8",
+      "docs/50_public_product_website_contract.md": "5ab4389b7c3faf38bf770427981a2157b63be8d60fd25daa83b9b04a58e6771a"
+    },
+    "renderedPublicRouteDefinitions": 39,
+    "relativeAnchorLinksChecked": 829,
+    "brokenLinks": [],
+    "sourceVsActiveNormalHtmlDifferent": []
+  },
+  "findings": [
+    {
+      "id": "PUBLIC-COPY-001",
+      "source": "scripts/website_content.py:53",
+      "route": "/product",
+      "finding": "Blanket later protocol versions remain planned contradicted active selected OCPP2.0.1 and same-site coverage.",
+      "change": "First-run1.6 guides retained; separate five-action201/journal/JSON branch linked to exact protocol section, general product badge selected internal subsets."
+    },
+    {
+      "id": "PUBLIC-COPY-002",
+      "source": "scripts/pages.py:48/81/123",
+      "routes": [
+        "all public footers",
+        "/",
+        "/faq"
+      ],
+      "finding": "Global footer and hero scope only named1.6; FAQ later versions pending omitted qualified201.",
+      "change": "Selected-subsets footer, explicit1.6+201 hero, exactfiveactions/journal in FAQ; fullprotocol/physical/external qualifications remain pending."
+    },
+    {
+      "id": "PUBLIC-COPY-003",
+      "source": "scripts/website_content.py:116",
+      "route": "/docs/api#results",
+      "finding": "Version-neutral JSON/JUnit prose could imply201JUnit.",
+      "proof": "catalog runs201.report title JSON; ocpp201_http report filename.json.",
+      "change": "Explicit1.6JSON/JUnit vs201JSONonly. Terminaljournal exactread grant and error-not-empty behavior linked to actual released95operation reference."
+    },
+    {
+      "id": "PUBLIC-COPY-004",
+      "source": "scripts/website_content.py:91",
+      "route": "/developers/cli",
+      "finding": "Generic request prose omitted64KiB201body allowance and headers object.",
+      "proof": "apps/cli/input.ts requestBytes returns65536 for201; apps/cli/call.ts declares bounded headers.If-Match.",
+      "change": "16KiBlegacy/64KiB201/65KiB1.6offline, declaredquotedIfMatch header guidance."
+    },
+    {
+      "id": "PUBLIC-COPY-005",
+      "source": "scripts/website_content.py:65",
+      "route": "/product/automation",
+      "finding": "Unqualified webhooks remain separate work wording could hide implemented local delivery.",
+      "change": "Explicit external activation remains separate; linked approved local delivery."
+    },
+    {
+      "id": "SPEC-DRIFT-REFERENCE",
+      "source": "docs/50_public_product_website_contract.md:23",
+      "finding": "Internal scope paragraph still says37operations and201planned. Not public HTML; Root-owned specification not edited.",
+      "recommendation": "Update current contract scope/counter with historical qualification wording, retain fullprotocol/physical/external gates."
+    }
+  ],
+  "reviewedAccurateBoundaries": [
+    "/protocols already states exactselected201fiveactions/journal and separate future/physical/external limits",
+    "/developers/cli exact-selection/no-default/MFA/storedIDs/uncertain response current",
+    "/developers/sdk explicitbuildbeforeinstall/localpackage/no registrycurrent",
+    "read-only MCP/managedskills do not implywriteauthority",
+    "1.6-specific fleet/session/case/CI/reportguides retain explicit1.6scope",
+    "contact/demo-enquiry/plans explicitly unconfigured and offer usablePlatform/publicdemo alternatives; nofake booking",
+    "dated25Decchangelog remains chronologicalhistory after current26Decentry; not reclassifiedcurrent",
+    "futuredevicefouractions not advertised active"
+  ],
+  "candidate": {
+    "method": "Static HTML rendering only from current pages.py/website_content.py into copied verified sealed site; no compiler, API, migrations, generation or normal activation",
+    "baseManifestSha256": "fa1c6fcb2891004b2c10fb92e3fc1812f4a46e9c3cb311b79b0734df4787cdfa",
+    "candidateManifestSha256": "6ba86f93f8ce1d51c749f814e55b21dc2fb6aeb339638fc733e891111cd2b3c7",
+    "changedFiles": [
+      "404.html",
+      "account/index.html",
+      "auth/callback/index.html",
+      "changelog/index.html",
+      "contact/index.html",
+      "demo/index.html",
+      "dev-login/index.html",
+      "developer/authorize/index.html",
+      "developers/ai-agents/index.html",
+      "developers/cli/index.html",
+      "developers/index.html",
+      "developers/mcp/index.html",
+      "developers/sdk/index.html",
+      "docs/api/index.html",
+      "docs/api/reference/index.html",
+      "docs/cases/index.html",
+      "docs/ci/index.html",
+      "docs/index.html",
+      "docs/local-setup/index.html",
+      "docs/quickstart/index.html",
+      "docs/troubleshooting/index.html",
+      "docs/webhooks/index.html",
+      "faq/index.html",
+      "index.html",
+      "invite/index.html",
+      "login/index.html",
+      "onboarding/index.html",
+      "plans/index.html",
+      "platform/index.html",
+      "product/automation/index.html",
+      "product/evidence/index.html",
+      "product/fleet-tools/index.html",
+      "product/index.html",
+      "product/offline-playground/index.html",
+      "product/test-runs/index.html",
+      "product/virtual-stations/index.html",
+      "protocols/index.html",
+      "protocols/ocpp/1.6j/index.html",
+      "request-demo/index.html",
+      "sample-report/index.html"
+    ],
+    "unchangedAssetsAndPrivateRoutes": true,
+    "assetCount": 53,
+    "checkedStaticImports": 118,
+    "publicationFilesChecked": 146,
+    "sources": {
+      "scripts/pages.py": "977a8627307567cc615d44b1bcd49c15343fb940a72bcbe277699a744a966f5f",
+      "scripts/website_content.py": "3c57ffa8f936173e3ccc8f02b6c8b0255c9fb959e60497ae479a048b6df1ffe8",
+      "tests/test_public_website.py": "10ddef67a35d297325e725d1a4410e9becd8753c7272ba9970a877938b10c2a6",
+      "apps/website/public/site.css": "5f44f5bca72ef9ab2a7a7327b21cb4f16dec255b029adae3610fae1fc97f7ea1"
+    },
+    "normal": {
+      "dist/site-manifest.json": "4ec23c4dea8540a634da3ba123774de4383d25b03194457bdd126e1d098f5cd2",
+      ".local/native/control-api": "8b6c4d96c7b123956f21c45a04232a587c6787a25a44454bc3d2213fcffedbc0",
+      ".local/native/lab": "251bad15440d54bd73c50e157f45ccbbe277da8b2d696f1f12a0a1b047824f15"
+    },
+    "protected": {
+      ".local/identity/app.json": "36a607eee81c819cddf1fa189f23e60576b14a65a16714729bdcb824505c313e",
+      ".local/identity/providers.json": "550f0a9990f3a3fb7e43e9680e9ef30fa4a7a31763c720fc58ebaaae64277c40",
+      ".local/identity/secrets.json": "4a57b9344c95f42a5eea798df4e1ac521061f3aeed4ed7618ef8e83e501d6e91",
+      ".local/identity/smtp.json": "922427346123764b13fa5f9b983c0c85a5787355a710a30db877ca6659c977be",
+      ".local/assistant/config.json": "346aeadf5effd2ef6c6e5de6265b56c0916c3c7e8df0271f3a9feb9edd5c1661",
+      ".local/assistant/native-qualification.json": "bfc61e1bc136ce764609cdcb0aeb03bc1b2ab3b3d7fc06ed49705a0c42effdb3",
+      ".local/identity/compose.env": "2495a73dcebba9f9b05584a7604fdb06d41663966bcca75af3a6cb0a18768ee2"
+    }
+  },
+  "qualification": {
+    "actualHttpTests": 18,
+    "passed": 18,
+    "elapsedSeconds": 2.498,
+    "includes": "11 PublicWebsite methods plus7 existing preview-boundary methods against own candidate, no API proxy; source claim test validates released catalog report/journal and preserves first1.6 guides",
+    "normalMutation": false,
+    "compilerUsed": false,
+    "browser": {
+      "candidateManifestSha256": "6ba86f93f8ce1d51c749f814e55b21dc2fb6aeb339638fc733e891111cd2b3c7",
+      "origin": "http://127.0.0.1:61542/",
+      "groups": [
+        {
+          "id": "COPY-UI-01",
+          "result": "Observed",
+          "description": "Desktop homepage shows1.6J+2.0.1 internal subsets, primaryPlatform/Quickstart and clear syntheticpreview label; no live/fullprotocol claim."
+        },
+        {
+          "id": "COPY-UI-02",
+          "result": "Observed",
+          "description": "Actual Chrome200% zoom verified via nativeZoom200 popup. Enlarged homepage/footer remained readable and contained in viewport; footer explicitly says selected internal subsets/fullreleasepending."
+        },
+        {
+          "id": "COPY-UI-03",
+          "result": "Observed",
+          "description": "NativeChromeResponsive390x672 at100% preview scale: longproduct201boundary paragraph, exactnextsteps and updatedfooter wrap within viewport; darkhomepage dualversion badge also fits."
+        },
+        {
+          "id": "COPY-UI-04",
+          "result": "Observed",
+          "description": "Actual product OCPP2.0.1lab link navigated to protocols#ocpp201-workflow. NaturalTab reached runcontract then journalcontract withvisiblefocus. Enter navigated to actualreference#operation-runs201-journal; Enterexpanded actualGETpath/read/no-body contract."
+        }
+      ],
+      "notRun": [
+        "Everypage/browser/AT/wholeWCAGacceptance",
+        "Full dark/light/200/mobilematrix for every changedHTML",
+        "PrivateAPI/workspace/backend behavior or owner account/data",
+        "Provider/bookings/hostedpublication/futuredeviceactions"
+      ],
+      "screenshots": "Native tool screenshots observed; no local image file exported",
+      "transientTools": "One unsupported native Space key name rejected; Enter expanded disclosure correctly. Native initialAXclick mayscroll/focus beforeactivation; finalnavigation verified."
+    }
+  },
+  "cleanupReceiptSha256": "d31f4821c04a15bd056aa0310207655673fd1e470c309862e26b532e309e6613",
+  "finalPins": {
+    "scripts/pages.py": "977a8627307567cc615d44b1bcd49c15343fb940a72bcbe277699a744a966f5f",
+    "scripts/website_content.py": "3c57ffa8f936173e3ccc8f02b6c8b0255c9fb959e60497ae479a048b6df1ffe8",
+    "tests/test_public_website.py": "10ddef67a35d297325e725d1a4410e9becd8753c7272ba9970a877938b10c2a6",
+    "apps/website/public/site.css": "5f44f5bca72ef9ab2a7a7327b21cb4f16dec255b029adae3610fae1fc97f7ea1"
+  },
+  "normalActivation": "Not performed by agent; Rootcentralprotectedstaticactivation pending"
+}

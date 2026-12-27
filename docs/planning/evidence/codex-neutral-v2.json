@@ -1,0 +1,26 @@
+{
+  "title": "EV Lab shared Codex-inspired component update",
+  "status": "ImplementedSharedStyles;RepresentativeBrowserPassed;FullAccessibilityOpen",
+  "brandAsset": "apps/website/public/brand/ev-lab-icon-v2.png",
+  "changes": [
+    "Approved icon applied as theme-aware alpha mask and favicon",
+    "System sans-serif fields/buttons; explicit code editors stay monospace",
+    "Compact native dialogs with inset mobile layout",
+    "Compact checkbox/radio controls and invalid/disabled states",
+    "Offline trace replay restored to desktop Explore group"
+  ],
+  "browser": {
+    "route": "/sample-report",
+    "modalOpen": true,
+    "dialogRadius": "18px",
+    "checkboxWidth": "16px",
+    "escapeClosed": true,
+    "focusReturned": true,
+    "brandMask": "/assets/brand/ev-lab-icon.png"
+  },
+  "notClaimed": [
+    "Exact proprietary Codex font or unseen modal design",
+    "Every screen/role/assistive technology combination",
+    "Full accessibility acceptance"
+  ]
+}

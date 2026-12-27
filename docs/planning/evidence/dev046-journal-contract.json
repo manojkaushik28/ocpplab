@@ -1,0 +1,43 @@
+{
+  "format": "dev046-journal-contract@1",
+  "title": "Parse and compose a closed device journal document",
+  "description": "One shared browser-safe action payload allowlist, a public closed journal parser and an atomic private-to-public composer preserve retained capture fields, exact core/attempt linkage, case comparisons, explicit omissions and original cleanup meaning.",
+  "status": "CanonicalInactivePureAndTypeScriptPassed",
+  "normalActivated": false,
+  "files": {
+    "packages/contracts/ocpp201_device_journal_payload.ts": "efe11c60cc838387ecc314a17267a25854f165d65adcac0a53982c8994b5af13",
+    "packages/contracts/ocpp201_device_journal.ts": "7e9778c0eae95a8e4650e861210f67dfe43ac57d3c79cf57d750a376d8ff791a",
+    "apps/api/device201/results/journal-compose.ts": "03de34ffa6a95791190e90c8e631c404a9b7c4134220390b77f1306741109815",
+    "apps/api/device201/results/journal-payload.ts": "984c903e4ee83e25a66d0d118393d3e47acee288f7dc2d22b3621b02c0ee607e",
+    "tests/device201_journal_contract_test.py": "f15b3e015cfb49c409b5a556f2ac5b99f4250d68656819cbfd3cd588f68ea6ab",
+    "tests/device201_journal_payload_test.py": "0d0955f10c8ebcf12963fc334c6ff7686370af258408c6c89b5f487ccc826c5f",
+    "tests/device201_journal_frames_test.py": "d340dd9bf6c2982c6c3416a3cbd03af57603bd02c84c42d4c13bb6e6fd035ab2"
+  },
+  "qualifiedPortableReview": {
+    "path": ".local/dev046-device-journal-pure/completion-review.json",
+    "sha256": "96341f486056f4da8c131d9128cfb6213073db9243adf1928a80324b696314e7"
+  },
+  "checks": {
+    "journalContractCases": 129,
+    "originalPayloadTests": 71,
+    "sharedPayloadTests": 71,
+    "differentialPayloadTests": 71,
+    "additionalUTF8Cases": 3,
+    "originalFrameCases": 84,
+    "browserRuntimeModules": 3,
+    "globalTypeScript": "Passed",
+    "permanentCanonicalWrapper": "Passed"
+  },
+  "singlePayloadImplementation": "Stable backend export forwards to the same shared contract leaf used by frame projector, composer and browser parser; frozen old implementation appears only in explicit differential fixtures.",
+  "original71And84TestBodiesUnchanged": true,
+  "sourceProof": "NotSuppliedByParserOrComposer",
+  "currentPermission": "NotSuppliedByParserOrComposer",
+  "actualPG": "Current Node service/public projection10 over4 fixedV2 authored workflows passed; native public projection not yet run",
+  "native": "Current public parser/composer/service10 actual Perry/PostgreSQL checks passed over4 fixedV2 Node-authored workflows; no native actor or activation.",
+  "ui": "SeparateUnMountedWorkInProgress",
+  "routesAndCatalog": "NotMounted",
+  "limits": "4096 projected frames and16MiB complete document; exact complete output or atomic Unavailable, no truncated journal.",
+  "integrationPreflightCorrection": ".local/dev046-journal-service-root/integration-preflight-correction.json",
+  "actualPGSuccessor": "docs/planning/evidence/dev046-public-journal-postgresql.json",
+  "nativePublicReaderSuccessor": "docs/planning/evidence/dev046-public-journal-native.json"
+}

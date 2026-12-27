@@ -1,0 +1,130 @@
+{
+  "format": "local-device201-offline-meter-proposal@1",
+  "status": "PassedVolatileNodeAndPureOnly",
+  "counts": {
+    "offline10-round2.log": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 4496.625375
+    },
+    "offline15.log": {
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 4545.629417
+    },
+    "core67.log": {
+      "tests": 67,
+      "pass": 67,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 110.5
+    },
+    "runtime34.log": {
+      "tests": 34,
+      "pass": 34,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 19154.471625
+    },
+    "connection21.log": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 43989.890416
+    }
+  },
+  "newCases": {
+    "actualOwnedNodeWSVolatilePorts": 10,
+    "pureTransactionModel": 5
+  },
+  "strictTypecheck": "Passed including workflow verifier/metadata adapter/newfixtures",
+  "wireRule": "Exactlyone Updated original core while actual disconnected and active; no Prepared/WireIdentity/capture/send. Same original core delivered on actual reconnect epoch2, offline=true, no freshBoot and no model/runtime/identity reconstruction.",
+  "guardRule": "Private exact active Meter branch+actual original closed Disconnect witness; dedicated BeforeOfflineEffect metadata stage with currentSession+originalMeterStep+priorCore+samecursor/slot/final tails. Ordinary BeforeEffect/openPair/control/capture/allocation unchanged.",
+  "implementation": [
+    {
+      "path": "apps/api/device201/runtime.ts",
+      "baseSha256": "af6df4bf7c1ca93b5f1fbb513147021805ab29c00b5049b023cf75ed3c35902e",
+      "sha256": "9750074818b0eafb295f01e0ada3afe2d1dd4cd6498d3f9a02ded3cdce579d47"
+    },
+    {
+      "path": "apps/api/device201/runtime-ports.ts",
+      "baseSha256": "2e123ae2287d0478c3a06c78244bfb809663760df317e16d7ae1031755392b33",
+      "sha256": "2855ec9188f60735f06cb91f786597ccd7bb94bcda1e1fb6af3dfbaca6674fd8"
+    },
+    {
+      "path": "apps/api/device201/runtime-execution.ts",
+      "baseSha256": "bf27a570171a6da4b4f7ccf04fefff0aaa5bda6405165af41fc9c5bb648b0371",
+      "sha256": "a5abbf2daa23be68db4a616b18e34075f4987e995e411b0606abb8ff03dd9d92"
+    },
+    {
+      "path": "apps/api/device201/transactions.ts",
+      "baseSha256": "669eba654ba800cbbb5fb08f7f85f98628c3db73aa7224d1c642f57f2ae0f653",
+      "sha256": "2217742668f9ec8d4b9e22eaa1c0aad50a6edd3a37a40cfb3d59c2229be4a423"
+    },
+    {
+      "path": "tests/fixtures/device201_offline_meter/build.mjs",
+      "baseSha256": null,
+      "sha256": "f03b92c0542802da9b80f2938d7c106b2ae732d93f5f51ab073bfe6b03a36d5f"
+    },
+    {
+      "path": "tests/fixtures/device201_offline_meter/tests.ts",
+      "baseSha256": null,
+      "sha256": "4e31c45e5ea536768d9a96701fe5afc7901d8bd169b283a6a47790dcc62a6bde"
+    },
+    {
+      "path": "tests/device201_offline_meter_test.py",
+      "baseSha256": null,
+      "sha256": "4c2fb3f5aecebbc373c566aa2af130f1e08c652ba28c0f0d6d322ebfdc8053aa"
+    }
+  ],
+  "patchSha256": "e1cf6aef05a89d0e53918b36f83e005b4463e98bf568fda9455ebc685bbcee39",
+  "workflowHarness": {
+    "path": "workflow.ts",
+    "sha256": "01ee575be6032ed660ca579825f337b633e29ddfcea9de856327ba07d4807b6c",
+    "verifierSha256": "d13a77d843ebad2b10e1925c191e51af7145ef6a892497e2df0219bcb38fdbd6",
+    "nodeBundlePrepared": true,
+    "noArgumentGuard": "Passed OWNED_FIXTURE_REQUIRED beforePG/socket",
+    "positiveTargets": [
+      "Plug Authorize BeginCharging Meter Stop",
+      "ActiveUnplug actual Ended",
+      "Disconnect queue-onlyMeter Reconnect Stop"
+    ],
+    "PG": "Not run; Root/UI timing hold",
+    "Native": "Not run; native4 remains independently preserved",
+    "registry": "ControlledFixture wrapper around actual membership/account SQL only"
+  },
+  "knownQualificationLimits": [
+    "PgRuntimeExecution dedicated metadata stage is typechecked/static-reviewed here, not exercised against actualPG yet",
+    "No fakeRetainedPort or actor snapshot mutation in newvolatiletests",
+    "Original current Session/resource policy in volatilefixture is controlled, not realIAM",
+    "No arbitrary deadline changes or simulated ACK in intended retained workflow harness"
+  ],
+  "history": [
+    "Initial newfixture parse failure fixed before10execution; preserved offline10-round1.log, no product compatibility failure",
+    "Actual initial10WS and later15WS+model passed; core67/runtime34/connection21 passed on overlay"
+  ],
+  "notRun": [
+    "Actual retainedNodePG workflow",
+    "Native/Perry on newworkflow/offlinegraph",
+    "RealIAM/OIDC",
+    "Controls3second latency",
+    "Common final result/gate",
+    "Catalog/API/worker/normal activation"
+  ],
+  "rootCanonicalPromotion": {
+    "canonical": true,
+    "patchSha256": "e1cf6aef05a89d0e53918b36f83e005b4463e98bf568fda9455ebc685bbcee39",
+    "newVolatileOwnedNodeCases": 10,
+    "newPureCases": 5,
+    "wrapperSeconds": 4.849,
+    "runnerFix": "Root placed temporary bundle under .local so pinned external ws resolves; initial outside-root MODULE_NOT_FOUND preserved in tool history, no product/model failure",
+    "actualRetainedOfflinePG": "Not run",
+    "nativeOffline": "Not run",
+    "normalActivated": false
+  }
+}

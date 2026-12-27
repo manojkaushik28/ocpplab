@@ -1,0 +1,75 @@
+{
+  "task": "DEV-045",
+  "recordedAt": "2026-12-26T03:14:15.726433+00:00",
+  "status": "Partial: isolated native PostgreSQL/socket/step/assertion/retention checkpoint qualified; platform integration remains pending",
+  "scope": "The five owner-selected internal actions only; no external or physical interoperability claim",
+  "methodsPassed": 30,
+  "durationSeconds": 34.741,
+  "nativeRuntime": "Perry 0.5.1665",
+  "nativeBinary": ".local/dev045-execution/native-execution-qualified30",
+  "nativeSha256": "dd0966d1bb7278194e6c642672ea455965f532d9b8536d3d8dd69b9eb8aa6709",
+  "privateTestEvidence": {
+    ".local/dev045-execution/combined30-tests.log": "d9809de5ecc2dc198041f68c680b211e20cda822b4dbfdbcb6b966a93c35c0c3",
+    ".local/dev045-execution/combined30-case-results.json": "1ba5ff2c42b11f38d6b77e0df25c06f177035306d1e2ea6f85b0f32d6fea1463",
+    ".local/dev045-execution/combined30-postgres-fixture-receipt.json": "1963999b394d343ffe8218d3d7d4251e82b010301444192da9a9740870c4f107"
+  },
+  "scopedSourceHashes": {
+    "packages/contracts/ocpp201_runtime.ts": "897c9c09c95161348a3ea0ce0aeb40510cc2b1689f1e9d821b9391b2992b2992",
+    "packages/contracts/ocpp201_resources.ts": "7e06a4870ea439709e1f69ce6089a025b01592194915de6eb329809ef29129c0",
+    "apps/api/ocpp201_validation.ts": "06f752f97e5923dfd2bb4162f3718d08f0bd29b0443017f42534f68599ccd7ed",
+    "apps/api/ocpp201_clock.ts": "d7cc1ee96a9a23d554046d29205347916f8a95de9d6ca4dfdb5970c64c2c8005",
+    "apps/api/identity201.ts": "8cfa167214a827a0ac1c923ffab7a3e85254744c04bc296b0c4c5e132b06106a",
+    "apps/api/ocpp201_transport.ts": "ebe53c373a4a890152dc2376b9df9ea6044fecb8220aeecb01578aeec3581d39",
+    "apps/api/reference_csms201.ts": "b030f7006d581ee27fe3663f7f2925f82986984ef10d891605849a02955572f4",
+    "apps/api/runner201.ts": "90d5b3b40ae8408724e2127acfb991f5cc7f03c1bcf2a4f0db6beb564be1dd8e",
+    "apps/api/transaction_events201.ts": "979c171cdb70fd46f59884509cb1dde06729bcc5eadd61a6e80ddddfe63e30d5",
+    "apps/api/ocpp201_resources.ts": "7aef154c6835cf3a2e677b8b4382418c57926e0b12d47dad879695d9cbc118e5",
+    "apps/api/evidence201.ts": "42823cc9e5d2127838a11ebdd0ae5e456e44c4768d143fc317444c46236280f5",
+    "apps/api/evidence_capture201.ts": "688a900f7da1146f4bbbdf9b179a6e3f7ed833b4212b4137290454678282afdf",
+    "apps/api/ocpp201_journal.ts": "c7ff4b6495de9590f2d5a20a6d5ae73794a7607558efdb9e87ee72a18a05a497",
+    "apps/api/ocpp201_execution.ts": "19755c5670f7169ea899f4751616565ba3a9945d92f229e74a0498e5621df9df",
+    "apps/api/ocpp201_assertions.ts": "323ae6491137c419a444140b37d0391a67f81c1026bef2289dd010a86bbf3ad4",
+    "apps/api/ocpp201_assertion_store.ts": "c8f58abe8d191423c48cfdcd7722cbe43381d63d27e73a1c59db837b577ec869",
+    "apps/api/ocpp201_retention.ts": "b574b62db6d76fb8e8efe3dba81d694cef0fdb333de45107b3531aeb2959a3d1",
+    "apps/api/operations.ts": "69b1b0e040715a53aefc92c299a95b63b82645ec2f641668d951829cc9fb5b5a",
+    "apps/api/ocpp201-execution-qualification.ts": "9c5ce0ee60730db2e58551ad9794c4f5b5de6fa87b04ed6371e387322fb2b7e1",
+    "tests/ocpp201_execution_test.py": "9033028decd38eff17cacb8a1bb71b579fbd3e064a36b3a0dc9c060ea482c00a"
+  },
+  "disposableMigrationHashes": {
+    "apps/api/migrations/045_ocpp_event_journals.sql": "44f7d8ac9710a49d037a3eed9037a728e0d7c89ff81039895657d87235647071",
+    "apps/api/migrations/046_ocpp_frame_context.sql": "de14e3ce61268348f3845fc0d8c3bb79ff3ca4005bf6cbf13f0351e4d56b421a",
+    "apps/api/migrations/047_ocpp_execution_checkpoints.sql": "b1b9538b2fe28c076b34695ed456b23831161d7be8086e88e1d7cdaacf5f7f7e",
+    "apps/api/migrations/048_ocpp_assertion_sources.sql": "b333fd444b6a0f9383b7f578dce0ce579408213e9af093da87ef78ee2056d3f4"
+  },
+  "observed": [
+    "Actual independent loopback/socket to scoped redacted PostgreSQL frames and durable logical event/attempt journal",
+    "Once-only execution reservation and ordered committed step checkpoint inventories; response/write timestamps bound to original captured observations",
+    "Positive transaction, negative Boot/Authorize with zero events and offline periodic delivery replay at a fresh epoch",
+    "Current authority, source mutation, private-source deletion, cancellation, expiry, step-order, duplicate-start and killed-worker nonresumption refusals",
+    "Multiple authored assertions on one step and exact immutable replay; mismatch Failed; missing payload Inconclusive; missing prior check payload never regenerated",
+    "Postcheckpoint source mutation and postinsert authority denial refuse or roll back comparisons",
+    "Cleanup failure/expired deadline remain failed on repeat",
+    "Actual retention sweep function purges all new private payload classes and reconstruction secrets while retaining metadata/source counts",
+    "Unexpired terminal and expiry-marked Running sources preserved; tombstone leftovers found on repeat; retention delete failure rolls back"
+  ],
+  "normalApplication": {
+    "checkpoint": "DEV-053 / local-v1.26",
+    "highestAppliedMigration": "044_original_test_tariffs.sql",
+    "artifactHashes": {
+      ".local/native/control-api": "ef3d036fcee15bc5d55880c3aaffa9b5a1818504f972047162ecbe06a82e5a3d",
+      ".local/native/lab": "b90f1b28e7c1d9188f75c49f98654d4308f147f92eab12aa633e8874ab3b72b7",
+      "dist/site-manifest.json": "fe703f0d6ea319074b28493fa17a89dd2eb2be1ea22d76a7457433a8aa468cd7"
+    },
+    "protectedConfigurationFilesVerifiedUnchanged": 6,
+    "newMigrationsApplied": false,
+    "ocpp201CapabilityEnabled": false
+  },
+  "notRun": [
+    "Shared queue worker dispatch/lease renewal/final result gate and read-time proof re-evaluation",
+    "Version-scoped HTTP operations/catalog/generated CLI/SDK/read-only MCP and real-account authority integration",
+    "201 console mounting, browser states and original case/editor/report/client integration",
+    "Maximum native source inventory pressure, complete lifecycle matrix and frozen whole-product/release regression",
+    "Automatic retention scheduler, physical/external endpoints, hosted deployment or later action profiles"
+  ],
+  "receiptRecovery": "Recovered byte-identically from original retained fixture metadata after the rolling receipt path was reused; original recorded SHA256 verified."
+}

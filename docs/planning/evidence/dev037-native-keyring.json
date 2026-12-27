@@ -1,0 +1,74 @@
+{
+  "task": "DEV-037",
+  "kind": "native-owned-keyring@1",
+  "passed": true,
+  "ownedDirectory": ".local/qualification/dev037-keyring-xoxjati2",
+  "ownerKeychainAccessed": false,
+  "nativeBuild": {
+    "compiler": "perry 0.5.1665",
+    "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+    "entrypoint": "tests/cli_keyring_native.ts",
+    "flags": [
+      "--no-codegen",
+      "--module-alias",
+      "ws=./.local/runtime-compat/ws/wrapper.mjs"
+    ],
+    "compatibility": [
+      {
+        "revision": "ws-close-null-buffer@1",
+        "package": "ws",
+        "version": "8.23.4",
+        "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+        "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+        "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+      }
+    ],
+    "binary_sha256": "38e26b3c5277d2a1363bb7072a2ec53e327cfff5c54e20990c23671c91cc5ccf"
+  },
+  "sources": {
+    "apps/cli/private_process.ts": "e898f3f57765d8377f8287aa439f25e2f7a91b8be06ba6ebb9020424473c9fa9",
+    "apps/cli/keyring.ts": "c69a130893e2c8c139d139b24c502137ec5982ba73dfa4156761b35d42a30f3d",
+    "tests/cli_keyring_native.ts": "963e8c36f7b74fda6df3866878eeb8975b00c264e1bbb024854806c960bc96e2",
+    "scripts/qualify_native_keyring.py": "b2d12ae73486e0f3da42b03bcc3b896fe8444c706cfc4104cd1618b24b358403"
+  },
+  "observed": {
+    "passed": true,
+    "results": [
+      {
+        "name": "empty-entry",
+        "passed": true
+      },
+      {
+        "name": "actual-os-store-roundtrip",
+        "passed": true
+      },
+      {
+        "name": "existing-entry-never-overwritten",
+        "passed": true
+      },
+      {
+        "name": "context-isolation",
+        "passed": true
+      },
+      {
+        "name": "misbound-entry-refused",
+        "passed": true
+      },
+      {
+        "name": "selected-logout-only",
+        "passed": true
+      }
+    ],
+    "ownerKeychainAccessed": false
+  },
+  "nativeCases": 6,
+  "cleanupExit": 0,
+  "defaultKeychainUnchanged": true,
+  "searchListUnchangedAfterCleanup": true,
+  "ownedKeychainRemoved": true,
+  "qualifiedAt": "2026-12-25T16:40:43.909259+00:00",
+  "limitations": [
+    "Actual isolated macOS store roundtrip only; real owner keychain, locked interactive prompt, browser consent and complete credential/release acceptance are separate.",
+    "Test creation may register one owned keychain entry; cleanup removes only that keychain and never replaces the search list."
+  ]
+}

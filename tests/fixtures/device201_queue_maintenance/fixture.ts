@@ -1,0 +1,34 @@
+/** SQL-double state only. Actual canonical source/request parsers execute; no PG, actor or current IAM proof. */
+import {SourceFixture} from '../device201_session_source/fixture';
+import {clone} from '../device201_source/fixture';
+import {PgQueuedDeviceMaintenance} from '../../../apps/api/device201/worker/maintenance';
+import {NO_EXECUTION_SQL,NO_EXECUTION_TABLES,QUEUE_HEADER_SQL} from '../../../apps/api/device201/worker/maintenance-source';
+import {QUEUE_TERMINATE_SQL} from '../../../apps/api/device201/worker/maintenance';
+import {SourceFault} from '../../../apps/api/device201/source/types';
+import type {QueueHeader} from '../../../apps/api/device201/worker/maintenance-source';
+export class QueueFixture extends SourceFixture{
+ h:QueueHeader;zero:Record<string,number>=Object.fromEntries(NO_EXECUTION_TABLES.map(n=>[n,0]));audit=0;writes=0;rolledBack=0;commits=0;serverNow:number;cancelChecks=0;tailCalls=0;allowed=true;throwFinalGate=false;asyncTail=false;zeroAllowed=true;clockCurrent=true;failAudit=false;ownCommitUncertain=false;planBindings:any[]=[];
+ afterHeader:(()=>void)|null=null;afterUpdate:(()=>void)|null=null;beforeUpdate:(()=>void)|null=null;afterSource:(()=>void)|null=null;afterFinalClock:(()=>void)|null=null;sourcePresence=true;
+ readonly key={workspaceId:this.ticket.context.workspaceId,environmentId:this.ticket.context.environmentId,runId:this.ticket.context.runId};
+ readonly server={...this.key,principal:'current-canceller',role:'Operator' as const,authority:'cd'.repeat(32),acr:'1',membershipRevision:1};
+ readonly queueCatalog:any={classification:'ControlledFixture',find:(id:string)=>['deviceRuns201.cancel','deviceRuns201.create','deviceTests201.create'].includes(id)?{id,method:'POST',capability:'write',path:'ocpp201-device/controlled-only'}:null};
+ constructor(){super();const r=this.repository.rows;r.fence=null;r.state='Queued';r.sharedPhase=null;r.startedAt=null;r.leaseUntil=null;r.execution=null;r.runtime=null;this.serverNow=Date.parse('2026-12-26T00:02:00.000Z');this.now=this.serverNow;const a=this.original.snapshot;this.h={station_id:this.ticket.context.stationId,state:'Queued',phase:null,fence:null,started:null,lease:null,cleanup:'Pending',cleanup_started:null,cleanup_deadline:null,cleanup_finished:null,finished:null,created:'2026-12-26T00:00:00.000Z',created_by:a.principal,cancel:false,termination_state:null,termination_reason:null,termination_recorded:null,snapshot:{protocol:'OCPP 2.0.1',baseline:'ocpp201-ed4-errata-2026-11-app15',profile:'local-ocpp201-device-controls@1',engineRevision:'local-native-device201@1',transportRevision:'local-device201-transport@1',persistenceRevision:'local-pg-device201@1',device:{...clone(r.metadataBindings),sourceFingerprint:this.ticket.sourceFingerprint},seed:r.runSeed,sourceSuiteUse:'FixtureOnlyNotAuthoredSteps',authority:a.authorityRef,admittedAcr:a.acr,membershipRevision:a.membershipRevision},reservation_state:'Queued',reservation_fence:null,reservation_station:this.ticket.context.stationId,execution_started:null,execution_released:null,reserved:null,connected:null,released:null,quality:'Observed',reconcile:null};
+  const inherited=this.client.query.bind(this.client);let saved:any=null;let auditBefore=0;
+  this.client.query=async(sql:string,args:any[]=[])=>{
+   if(sql==='BEGIN'){saved=clone(this.h);auditBefore=this.audit;}
+   if(sql===QUEUE_HEADER_SQL){this.queries.push('QUEUE_HEADER');const out=clone(this.h);this.afterHeader?.();return{rows:[out]};}
+   if(sql===NO_EXECUTION_SQL){this.queries.push('QUEUE_ZERO_ALL');return{rows:[clone(this.zero)]};}
+   if(sql.startsWith('SELECT (SELECT count(*)::integer FROM evlab.device201_authority_metadata')){this.queries.push('QUEUE_ADMISSION_CARDINALITY');return{rows:[{authorities:this.zeroAllowed?1:2,authority_bodies:1,requests:1,ledgers:1}]};}
+   if(sql==='SELECT * FROM evlab.device201_run_plan_bindings WHERE(workspace_id,environment_id,run_id)=($1,$2,$3) FOR SHARE'){this.queries.push('QUEUE_BINDINGS');return{rows:clone(this.planBindings)};}
+   if(sql===QUEUE_TERMINATE_SQL){this.queries.push('QUEUE_UPDATE');this.beforeUpdate?.();if(!args[3]&&this.serverNow<Date.parse(this.h.created)+120000)return{rows:[]};const cause=this.h.termination_state??(args[3]||this.h.cancel?'Cancelled':'TimedOut'),reason=this.h.termination_reason??(args[3]||this.h.cancel?'RUN_CANCELLED':'QUEUE_WAIT_EXPIRED'),at=new Date(this.serverNow).toISOString();this.h={...this.h,state:cause,phase:'Finished',finished:at,cancel:args[3]||this.h.cancel,termination_state:cause,termination_reason:reason,termination_recorded:this.h.termination_recorded??at,reservation_state:'Released',execution_released:at};this.repository.rows.state=cause;this.repository.rows.sharedPhase='Finished';this.repository.rows.cancelRequested=this.h.cancel;this.writes++;this.afterUpdate?.();return{rows:[{state:cause,finished:at}]};}
+   if(sql.startsWith('INSERT INTO evlab.audit(')){this.queries.push('QUEUE_AUDIT');if(this.failAudit)throw Error('controlled audit unavailable');this.audit++;return{rows:[]};}
+   if(sql.startsWith('SELECT ($4::boolean OR created_at+INTERVAL')){this.queries.push('QUEUE_FINAL_CLOCK');this.afterFinalClock?.();return{rows:[{current:this.clockCurrent&&(args[3]||this.serverNow>=Date.parse(this.h.created)+120000)}]};}
+   if(sql==='ROLLBACK'){this.queries.push(sql);this.rolledBack++;this.h=clone(saved);this.audit=auditBefore;this.repository.rows.state=this.h.state;this.repository.rows.sharedPhase=this.h.phase;this.repository.rows.cancelRequested=this.h.cancel;return{rows:[]};}
+   if(sql==='COMMIT'){this.queries.push(sql);this.commits++;if(this.ownCommitUncertain)throw Error('controlled lost commit receipt');return{rows:[]};}
+   if(sql.includes('SELECT 1 FROM evlab.runs r')&&!this.sourcePresence){this.queries.push('QUEUE_SOURCE_MISSING');return{rows:[]};}
+   const out=await inherited(sql,args);if(sql.startsWith('SELECT r.fence,r.state')){out.rows[0].snapshot_bindings=clone(this.h.snapshot.device);delete out.rows[0].snapshot_bindings.sourceFingerprint;out.rows[0].admitted=this.h.snapshot.device.sourceFingerprint;out.rows[0].run_seed=this.h.snapshot.seed;this.afterSource?.();}return out;
+  };
+ }
+ readonly gate:any={classification:'ControlledFixture',assertCurrent:async(client:any,current:any,key:any,operation:string)=>{this.cancelChecks++;if(client!==this.client||current!==this.server||key.runId!==this.key.runId||operation!=='deviceRuns201.cancel')throw new SourceFault('CONTROLLED_CANCEL_SCOPE_INVALID');if(this.throwFinalGate&&this.cancelChecks===2)throw new SourceFault('CONTROLLED_CANCEL_REVOKED');return{checkFresh:()=>{this.tailCalls++;if(this.asyncTail)return Promise.resolve();if(!this.allowed)throw new SourceFault('CONTROLLED_CANCEL_EXPIRED');}};}};
+ service(){return new PgQueuedDeviceMaintenance({database:this.database,catalog:this.queueCatalog,cancelGate:this.gate});}
+}

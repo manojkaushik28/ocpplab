@@ -1,0 +1,17 @@
+{
+  "scope": "Actual PostgreSQL drain deadline predicate only; synthetic admission and bare metadata, no traffic/cap/authority claim",
+  "passed": 3,
+  "originalStartFractionMicroseconds": 123,
+  "approvedRunLimitMs": 300000,
+  "guard": "Exact conservative floor of earlier original run end; +/-1ms denied",
+  "effectsSchemaSha256": "70f005a5cc72476d5f0e3f9bc144e84c3e300bb7e57ed7cb1c32b72b8ff14014",
+  "protectedUnchanged": 164,
+  "seconds": 3.688,
+  "rootWrapperSeconds": 4.072,
+  "cleanup": {
+    "stopped": true,
+    "dataRemoved": true,
+    "port": 50023
+  },
+  "sourceReportSha256": "b36c2afaf6c9fbbd4068f1ca1e5741fa9169931ca810fcab21f4ade2023d2775"
+}

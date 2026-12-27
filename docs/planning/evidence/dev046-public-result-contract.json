@@ -1,0 +1,34 @@
+{
+  "format": "local-device201-public-result-contract@1",
+  "status": "UnmountedTypedContractAndControlledServiceCouplingPassed",
+  "normalActivated": false,
+  "source": "packages/contracts/ocpp201_device_results.ts",
+  "sourceSha256": "8a3c147497a4f33cb3341c20b31cf0a1fbfda5a6341b9a324e9956378d5a27bc",
+  "pureScenarios": 32,
+  "controlledServiceCouplingScenarios": 45,
+  "controlledServiceCouplingSeconds": 0.298,
+  "strictTypeScript": "Passed",
+  "scope": [
+    "Closed Finished/Pending/Absent/NotExecuted/Expired/Unavailable public states and Finished-only report",
+    "Independent device assessment Failed versus common Blocked",
+    "Exact plan revision punctuation including @; unchanged run ID rule;8192 frame bound",
+    "Private-extra/accessor/prototype/symbol/sparse/cyclic/nonfinite/depth/cardinality/contradictory-gate rejection",
+    "Detached frozen public data; no source helper or authorization imports",
+    "Actual service projection and report plus all5metadata branch parser coupling through explicit controlled private reader"
+  ],
+  "testAuthenticationBoundary": {
+    "exactRegistryEdges": 3,
+    "realAuthModuleRefusedBeforeExecution": true,
+    "actualSourceProof": "Separate current159-module PostgreSQL11 receipt; controlled coupling does not prove retained sources"
+  },
+  "preservedCorrections": [
+    "Initial pure fixtures missed actual plan@1 and used a too-small4096frame ceiling. Root review caught both; current tests cover the original revision pattern and8192/8193 boundaries.",
+    "Earlier controlled service test bundle included real auth.ts through generic imports. Builder now maps only3exact registry edges and refuses real auth.ts before invocation."
+  ],
+  "notRun": [
+    "Mounted device HTTP/client/UI operation or profile capability",
+    "Near16MiB exported result boundary",
+    "Native Perry execution of this public parser",
+    "Whole role/state/accessibility/release acceptance"
+  ]
+}

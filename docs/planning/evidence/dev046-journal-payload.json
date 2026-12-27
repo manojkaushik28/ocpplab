@@ -1,0 +1,26 @@
+{
+  "format": "dev046-journal-payload@1",
+  "title": "Closed public journal payload projection leaf",
+  "description": "Build fresh immutable allowlisted payloads for nine selected actions and RPC errors; reject unknown nested fields, raw identifiers, arbitrary variable values, accessors, unsupported structures and resource overflow atomically.",
+  "status": "CanonicalInactivePure71Passed",
+  "normalActivated": false,
+  "files": {
+    "apps/api/device201/results/journal-payload.ts": "e06bd1bf1067da549bd90ae003da6d587f9464f7ccc132f883409e1f46f0b908",
+    "tests/fixtures/device201_journal_payload/tests.ts": "35b1f1f3fd1627423278f5698fd452914cad6cf5dbdbfaa5eaea4923095515b7",
+    "tests/device201_journal_payload_test.py": "b0536da89cd10c56b32c95fba15ca091785b6909207e5ba45b63209b632f887d"
+  },
+  "specification": "docs/specs/ocpp201_device_results.md",
+  "testCommand": "python3 tests/device201_journal_payload_test.py",
+  "pureCases": 71,
+  "closedSourceModules": 3,
+  "productionTypeScript": "Passed",
+  "sourceUnchangedDuringTests": true,
+  "sourceProvenanceAndCurrentPermission": "IndependentMandatoryCallerRequirements_NotSuppliedByProjection",
+  "existingPrivateCollectorServiceChanged": false,
+  "normalPublicJournalChanged": false,
+  "native": "NotRun",
+  "actualPG": "NotRun",
+  "routeClientUi": "NotMounted",
+  "finalDeviceFreshInstall": "NotRun",
+  "hostileThrownValueBoundary": "Catch compares private sentinel identity only; no instanceof/property/prototype read on arbitrary thrown values. Getter/toJSON/constructor hooks remain uninvoked."
+}

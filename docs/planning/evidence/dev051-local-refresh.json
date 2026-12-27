@@ -1,0 +1,24 @@
+{
+  "task": "DEV-051",
+  "refreshedAt": "2026-12-25T21:56:17.412248+00:00",
+  "runtime": "ready",
+  "health": {
+    "ready": true,
+    "mode": "local"
+  },
+  "previewOrigin": "http://127.0.0.1:8787",
+  "catalogRevision": "local-v1.24",
+  "operations": 50,
+  "apiReferenceHttpStatus": 200,
+  "stationDetailShellHttpStatus": 200,
+  "nativeApiSha256": "f37f57798f8b75212e4a5bf76036e717fd1e28c5e2ecd983e55c8df54dd829bd",
+  "siteManifestSha256": "87394ee5fba7b685b18262980788787067e39a577f521402fcf8e4ee63993bec",
+  "databaseMigration": "042_original_model_catalog.sql (unchanged)",
+  "protectedConfigurationUnchanged": true,
+  "applicationCountsRetained": true,
+  "originalModelRowsRetained": true,
+  "admittedRunSnapshotsRetained": true,
+  "limitations": [
+    "Normal readiness/reference/nested station HTML shell and post-start record preservation verified. Actual investigation reads/runs/authority faults and focused browser review were confined to owned disposable test workspaces; no owner station was operated."
+  ]
+}

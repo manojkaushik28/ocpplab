@@ -1,0 +1,39 @@
+{
+  "format": "local-device201-step-branch@1",
+  "status": "Canonical branch/policy promoted; retained Step SQL still unavailable",
+  "patchSha256": "fbd55aeddbb0da67f42a1b706167123688f2abce2e4285f367a07c6dbe254e30",
+  "cases": {
+    "policyPrivateRegistry": 48,
+    "actualOwnedNode": 11
+  },
+  "rootWrapperSeconds": 10.854,
+  "regression": {
+    "volatileRuntime34": {
+      "passed": true,
+      "seconds": 16.542
+    },
+    "volatileConnection21": {
+      "passed": true,
+      "seconds": 43.603
+    }
+  },
+  "boundaries": [
+    "Checkpoint enter required before any actuation; retained enter currently explicitly unavailable",
+    "One immutable active Step deadline min(runDeadline,start+30000); source/authority/effect waits cannot renew it",
+    "Historical original event age is not a new30second authority lifetime",
+    "Reconnect attempts only the queued prefix up to first Pending; untouched suffix retains original order without invented attempts or coordinator",
+    "Local actuation, protocol delivery and deferred effect are distinct outcomes"
+  ],
+  "notRun": [
+    "Retained Step checkpoint/outcome service",
+    "Actual PostgreSQL/IAM/native/full retained runtime",
+    "Whole inventory terminal evaluation"
+  ],
+  "normalActivated": false,
+  "sourcePins": {
+    "apps/api/device201/runtime.ts": "e69751b9702213dd9017633b84bda3e9ee526970a7094fcee93ea3a892201d95",
+    "apps/api/device201/steps/scopes.ts": "096544545800a0aa12f9e9db2dc7af464e9226d6e4b7a8c0b92a30d92b8dcea4",
+    "apps/api/device201/steps/policy.ts": "dd121ca223adaa3fbec2fb6873cb9a7a9a03718961af8ae3d8705b0b9ccd0f9f",
+    "apps/api/device201/steps/types.ts": "9acf039bfb9cd1fcaf1ce9b66722e48763cf37670b8f807546af3cbada668b66"
+  }
+}

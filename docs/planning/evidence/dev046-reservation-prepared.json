@@ -1,0 +1,87 @@
+{
+  "format": "local-device201-reservation-plan-candidate@1",
+  "status": "CorrectnessAndSqlPlanningQualified_NativeControlsPartial",
+  "scope": "One fixed SELECT transport only; every source/current-owner/final check preserved",
+  "productionTargets": 2,
+  "testTargets": 2,
+  "patchSha256": "b25798d3bbfc660cd331a339f6666de245758c39cf9bab23aaa21c3966928da2",
+  "targetPins": {
+    "apps/api/device201/prepared_select.ts": "030ece149292e4e63d4aae34dfab733a4c8b7f5d5e42c2d8a30d3c99e9bad65b",
+    "apps/api/device201/authority/postgres.ts": "12fe4230d3b17be6e4a6cefe57c096e9e122b34b8eacb74212ffd79057d67481",
+    "tests/fixtures/device201_prepared_select/lifetime_tests.ts": "d18c5e2703391f6803ee62893dd4138acd06624c99349bc7399aba961dcb5121",
+    "tests/device201_prepared_select_test.py": "881316c5f6a46ed375ad9058a8739f0709b96fe92e56b95415c53056bb642276"
+  },
+  "originalSqlRawSha256": "ad0de15be9f9c8977f0dbf3591960961fb2343ef0a4fb3b37c99c8550da6b054",
+  "parameterCount": 3,
+  "noDataOrAuthorityCache": true,
+  "controlled": {
+    "closedShapes": 40,
+    "existingLifetime": 33,
+    "defaultCatalogDenial": 1,
+    "independentOriginalAuthoritySelection": 40,
+    "strictTypeScript": "Passed"
+  },
+  "actualPG": {
+    "cases": 11,
+    "seconds": 4.643,
+    "reportSha256": "1847686022bb2af1b5bd5123be752e8514e2129e1958a6952f1d0a9007b3a041",
+    "joinCollapseDuring": 1,
+    "planCacheMode": "auto",
+    "timings": {
+      "text": {
+        "calls": 120,
+        "totalMs": 28.412380000000084,
+        "medianMs": 0.23045799999999872,
+        "p95Ms": 0.30620799999999804
+      },
+      "named": {
+        "calls": 120,
+        "totalMs": 11.873505999999935,
+        "medianMs": 0.086749999999995,
+        "p95Ms": 0.15791699999999764
+      }
+    },
+    "plans": [
+      {
+        "name": "evlab_d201_run_creator_v1",
+        "generic_plans": 118,
+        "custom_plans": 5
+      }
+    ],
+    "scope": "Actual PG one-query planning/metadata guards with original Established SQL and controlled opaque registry/admission/null-wire epoch port; no actor/wire grant or real IAM"
+  },
+  "native": {
+    "caseCount": 3,
+    "fullyPassed": 2,
+    "seconds": 17.938,
+    "binarySha256": "e8ad9cebe37e4be2e23ba18cc094b34a2ceecf010e1e6a964abdd4ec59a4a862",
+    "reportSha256": "45cb87779521387b90c198181e3cd70e439624a92b32f1d3846847ab53114461",
+    "fullControls": "Failed at first SetVariables TimedOut under original3000ms; later3Notrun",
+    "ownerViewerBeforeWireAndCompleteClose": "Passed",
+    "ownerOpaqueProofRevokedBeforeWireAndCompleteClose": "Passed",
+    "actualEstablishedSql": true,
+    "opaqueRegistryControlled": true,
+    "realIAM": false,
+    "instrumented": false
+  },
+  "protected164Unchanged": true,
+  "ownedCleanupVerified": true,
+  "normalActivated": false,
+  "findingsSha256": "5982984809eb4a94e1074f89e8dad80a89cc99baeddc286b5e6e3e2f491f6670",
+  "remaining": [
+    "Successful native first Set/full4controls",
+    "Separate review/measurement before any other query change",
+    "Real current-account IAM/OIDC",
+    "Active transactions/reconnect/physical/external/finalgate/Worker/API acceptance"
+  ],
+  "candidateReportSha256": "65f8506bb267d6366258639a4c2758f50b2a2ae500122339135a9e6da32f8f3b",
+  "rootCanonicalPromotion": {
+    "canonical": true,
+    "closedConfigurationCases": 40,
+    "rootWrapperSeconds": 0.233,
+    "productionTypeScript": "Passed",
+    "actualPG": "Candidate11 cases; not rerun on canonical",
+    "native": "Candidate full controls failed first Set; both current-owner-denial cases completed; not repeated after promotion",
+    "normalActivated": false
+  }
+}

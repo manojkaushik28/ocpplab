@@ -1,0 +1,15 @@
+{
+  "task": "DEV-013",
+  "scope": "Owned disposable native API/PostgreSQL and static preview; no owner data or settings",
+  "observed": [
+    "Settings loads approved 7-day/90-day policy and actual eligible run/AI/audit counts.",
+    "Admin retention action is named, reachable through Tab/Shift+Tab, and has a visible 3px green outline at desktop and 390x844.",
+    "390px viewport and root scroll width are both 390; stacked cards and project/environment forms stay within the viewport.",
+    "Temporary viewport override reset and temporary review tab closed."
+  ],
+  "notRun": [
+    "Actual 200-percent browser zoom: in-app browser shortcut did not change viewport/DPR from its default.",
+    "Interactive cleanup activation, success/empty/error transition and full contrast audit remain unqualified."
+  ],
+  "backendVerification": "Separate native recovery suite exercises actual purge, authorization, no-op, concurrent batch and interruption behavior."
+}

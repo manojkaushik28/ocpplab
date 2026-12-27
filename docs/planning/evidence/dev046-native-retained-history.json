@@ -1,0 +1,191 @@
+{
+  "format": "dev046-native-retained-history@1",
+  "title": "Native Perry retained-history reads over four authored PostgreSQL workflows",
+  "description": "Actual native same-client retained loader/evaluator and existing result/report parser, independent of Node-authored source and current reviewer. Preserve complete core/attempt rosters, creation-versus-delivery epochs, permission/expiry denials, source-loss behavior and both exact backend lock orders.",
+  "status": "PassedScopedNativeReader10_FixedV2NotCurrentCombinedRelease",
+  "normalActivated": false,
+  "historicalFixedV2": true,
+  "currentCanonicalCombinedSourceProof": "NotRun",
+  "productFilesPerFrozenGraph": 373,
+  "nativeDependencyImportRewrites": 7,
+  "inverseProductRecovery": true,
+  "nodeWholeOriginalProbeRecovery": true,
+  "laterCanonicalCurrentAccountAndJournalLeavesIncluded": false,
+  "preparation": {
+    "sourceReviewSha256": "a342114aeb2c742a956d914f5b59a46d8b77b486d4fd9ee82a6f5214786140e5",
+    "strictNodeAndNativeTypeScript": "Passed",
+    "closedNodeBundleInputs": 229,
+    "closedNativeBundleInputs": 156,
+    "actualEntryPathGuards": 21,
+    "actualBundleNoargsGuards": 2,
+    "compilePreparationGuards": 10
+  },
+  "compile": {
+    "reportSha256": "61cd72881bd5e95149f206b88f6df8ad555b12bf76ceb81c4cff3afc91d4f851",
+    "reviewSha256": "e66e8d283824365216b3790b4e581bde6bd2dea85a6a6f254fd46373ffe44049",
+    "binarySha256": "13c7270d7cfc733262191ca86326ceab494c52e018419cd59783a5db808711ca",
+    "metadataSha256": "8816ea86070b5eb4c5e5a0ddd25f3770cd3ecc82311e8dbf7dcd6c5dfc1b9284",
+    "inputs": 1112,
+    "inputsAndProtected164Unchanged": true,
+    "seconds": 68.146,
+    "sourceNoargsZeroActionDenial": true,
+    "wholeOwnedCompileAndNoargsGroupsGone": true,
+    "rootSupplementalCompilerTreeFiles": 68,
+    "rootClosedEnvironmentAndSixToolIdentitiesVerifiedBeforeAndAfter": true
+  },
+  "actualPostgreSQL": {
+    "reportSha256": "49914713e6eabb768bd43b97cf649264eb6430b75717f8edb979665971a7357b",
+    "reviewSha256": "f366b75fbb3008ef0faf8272eef0bfbe7db199fd28647a55a61265585ee77d5e",
+    "fixedInputCount": 1145,
+    "inputsUnchanged": true,
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "seconds": 107.868,
+    "nodeAuthor": {
+      "checkpoints": 5,
+      "genuineAdmissions": 4,
+      "seconds": 79.09,
+      "stderrBytes": 0,
+      "ownedProcessGroupGone": true,
+      "finishedBeforeNative": true
+    },
+    "nativeReader": {
+      "checks": 10,
+      "seconds": 21.261,
+      "stderrBytes": 0,
+      "ownedProcessGroupGone": true,
+      "orderedCases": [
+        "Default95ReadDeniedBeforeDB",
+        "NormalEnded",
+        "ActiveUnplugEnded",
+        "Unended",
+        "OfflineReplayEnded",
+        "CurrentReadExportDenialAndRecovery",
+        "CurrentHumanExpiryInsideOriginalProducerRead",
+        "OriginalCorePrivateLossExpiryNoBackfill",
+        "ActualCoreReaderShareThenPurge",
+        "ActualCorePurgeThenReaderShare"
+      ]
+    },
+    "workflowFacts": {
+      "NormalEnded": {
+        "actualCommonState": "Passed",
+        "actualGate": "Passed",
+        "cores": 3,
+        "attempts": 9,
+        "frames": 28,
+        "wires": 7,
+        "caseFacts": 5,
+        "provenStateCuts": 6,
+        "exactFullCoreAttemptRoster": true,
+        "immutableCreationEpochVsDelivery": true,
+        "offlineReplay": false,
+        "originalSourceNoBackfill": true,
+        "actualSameClientCurrentLoader": true,
+        "publicWhitelistAndParser": true,
+        "publicPayloadProjectionQualified": false
+      },
+      "ActiveUnplugEnded": {
+        "actualCommonState": "Passed",
+        "actualGate": "Passed",
+        "cores": 3,
+        "attempts": 9,
+        "frames": 32,
+        "wires": 8,
+        "caseFacts": 5,
+        "provenStateCuts": 6,
+        "exactFullCoreAttemptRoster": true,
+        "immutableCreationEpochVsDelivery": true,
+        "offlineReplay": false,
+        "originalSourceNoBackfill": true,
+        "actualSameClientCurrentLoader": true,
+        "publicWhitelistAndParser": true,
+        "publicPayloadProjectionQualified": false
+      },
+      "Unended": {
+        "actualCommonState": "InfrastructureError",
+        "actualGate": "Blocked",
+        "cores": 2,
+        "attempts": 6,
+        "frames": 24,
+        "wires": 6,
+        "caseFacts": 4,
+        "provenStateCuts": 5,
+        "exactFullCoreAttemptRoster": true,
+        "immutableCreationEpochVsDelivery": true,
+        "offlineReplay": false,
+        "originalSourceNoBackfill": true,
+        "actualSameClientCurrentLoader": true,
+        "publicWhitelistAndParser": true,
+        "publicPayloadProjectionQualified": false
+      },
+      "OfflineReplayEnded": {
+        "actualCommonState": "Passed",
+        "actualGate": "Passed",
+        "cores": 3,
+        "attempts": 9,
+        "frames": 32,
+        "wires": 8,
+        "caseFacts": 7,
+        "provenStateCuts": 8,
+        "exactFullCoreAttemptRoster": true,
+        "immutableCreationEpochVsDelivery": true,
+        "offlineReplay": true,
+        "originalSourceNoBackfill": true,
+        "actualSameClientCurrentLoader": true,
+        "publicWhitelistAndParser": true,
+        "publicPayloadProjectionQualified": false
+      }
+    },
+    "cleanup": {
+      "dataRemoved": true,
+      "listenerAbsent": true,
+      "normalPortsExcluded": true,
+      "ownedPort": 58391,
+      "stopped": true
+    },
+    "privateInputCleanup": {
+      "filesRemoved": true,
+      "sourceRoundRemoved": true
+    },
+    "scope": "Exact qualified fixed-historyV2, actual Node factory/owned sockets/four admissions then independent Native retained reader/evaluator/service/parser/SQL/locks. Controlled opaque registry/catalog/plan/historical30s claim/owned cleanup/faults. No native actor/realIAM/newworker/current-canonical CurrentAccount/journal/public activation.",
+    "outerLimitsSeconds": {
+      "nodeAuthor": 180,
+      "nativeReader": 180,
+      "roundSoft": 450
+    },
+    "observedRoundWithin450Seconds": true,
+    "originalProductTimeoutsUnchanged": true
+  },
+  "currentAccessAndLossChecks": [
+    "Default95ExactReadDenialBeforeDB",
+    "CurrentReadAndPrivateViewDenial",
+    "CurrentExportDenialWithoutAudit",
+    "IndependentReviewerNotHistoricalCreator",
+    "OneActualScopedExportAudit",
+    "OpaqueProofExpiryAfterActualProducerSQLAwait403",
+    "OriginalCoreBodyLoss503AndExpiry410NoBackfillOrLedgerRefund",
+    "ExactNativeReaderShareThenPurgeOrder",
+    "ExactNativePurgeThenReaderShareOrder"
+  ],
+  "fixtureLabels": {
+    "originalAccountMemberMFAExportSQL": "Actual",
+    "originalSourceFrameLedgerCutAndPrivateBodySQL": "Actual",
+    "selectedPrivateValidator": "ActualSelectedClassAndArtifacts",
+    "opaqueRegistryCatalogHistoricalClaimAndOwnedCleanupAdapters": "ControlledAsDeclared",
+    "realOIDC": "NotRun",
+    "nativeActorAndControls": "NotRun",
+    "publicPerActionPayloadProjection": "NotImported_NotQualified"
+  },
+  "notRun": [
+    "Native actor/control execution",
+    "Later current-canonical CurrentAccount source integration",
+    "Public per-action journal/frame/payload route and UI activation",
+    "Real OIDC/opaque registry",
+    "New worker supervision or actor adoption",
+    "Wider arbitrary transaction histories or retry2/3 actors",
+    "Full protocol/certification/physical/external effects"
+  ],
+  "finalCombinedFreshInstall": "NotRun",
+  "allTaskCompletion": false
+}

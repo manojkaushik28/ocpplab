@@ -1,0 +1,23 @@
+{
+  "task": "DEV-050",
+  "refreshedAt": "2026-12-25T21:37:54.171296+00:00",
+  "runtime": "ready",
+  "health": {
+    "ready": true,
+    "mode": "local"
+  },
+  "previewOrigin": "http://127.0.0.1:8787",
+  "catalogRevision": "local-v1.23",
+  "operations": 49,
+  "apiReferenceHttpStatus": 200,
+  "nativeApiSha256": "b5079ef746cb1fd6cf56d7ac68cbf57ab4b5adb1961e10d870b3096bd40b6f09",
+  "siteManifestSha256": "00baddf8801ce54958296ce8a79a4466d79e8b8a402d324d34544fee7b194b3e",
+  "databaseMigration": "042_original_model_catalog.sql",
+  "protectedConfigurationUnchanged": true,
+  "applicationCountsRetained": true,
+  "originalModelRowsRetained": true,
+  "admittedRunSnapshotsRetained": true,
+  "limitations": [
+    "Normal readiness/reference and pre/post-migration record preservation verified. Catalog materialization, actual charging, source/authority faults and focused browser review were confined to disposable test workspaces."
+  ]
+}

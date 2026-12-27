@@ -1,0 +1,232 @@
+{
+  "format": "local-device201-retained-native-evidence-proposal@1",
+  "status": "PassedFiniteNativePGOwnedSocketCheckpoint",
+  "counts": {
+    "nativeRuntimeCases": 4,
+    "nativeNoArgumentGuard": 1,
+    "positiveOwnedRuns": 3,
+    "actualCapturedFrames": 24,
+    "actualAllocatedWires": 6,
+    "originalLocalStepOutcomes": 2
+  },
+  "build": {
+    "compiler": "perry 0.5.1665",
+    "llvm": "LLVM version 23.1.8-rust-1.103.0-nightly",
+    "seconds": 91.523,
+    "binarySha256": "be6fcfc3a3f83dd199e62f4689c966e5dd57b36179c737cadebb1877a1aa07fc",
+    "binaryBytes": 53687608,
+    "buildMetadataSha256": "fb727f8c19fcb7a48a8bcab9295b274f4969ebca4dc6d241a13e3a8ed875669a",
+    "canonicalInputs": 131,
+    "copiedInputs": 134,
+    "copiedInventorySha256": "2b5d31ff8b0c52e16a111eca3381784aa96bcdc70eaa64f66e9bd3833aa37061",
+    "transformsSha256": "792e958c4bb2199d482c58d9bbcb2628ec410f0cf32a334c10f9646a332ef27b"
+  },
+  "run": {
+    "seconds": 20.247,
+    "cases": [
+      {
+        "case": "Initial",
+        "seconds": 4.348,
+        "exit": 0,
+        "observed": {
+          "ok": true,
+          "mode": "Initial",
+          "native": true,
+          "actual": {
+            "PostgreSQL": true,
+            "selectedValidator": true,
+            "ownedStationCsmsSockets": true,
+            "retainedAdapters": true,
+            "PgStepOutcomes": false,
+            "commonTerminal": false
+          },
+          "controlled": {
+            "admissionSQL": true,
+            "currentRegistryOnly": true,
+            "membershipAccountPolicySQLActual": true,
+            "commonCleanupIntentSQL": true
+          },
+          "frames": 8,
+          "wires": 2,
+          "outcomes": [],
+          "terminal": null,
+          "databaseScopes": 61,
+          "classification": "ActualNativePGControlledRegistry",
+          "notRun": [
+            "Real IAM",
+            "Physical effects",
+            "Active transaction controls",
+            "Common result gate",
+            "Worker/API activation"
+          ]
+        }
+      },
+      {
+        "case": "LocalSteps",
+        "seconds": 6.908,
+        "exit": 0,
+        "observed": {
+          "ok": true,
+          "mode": "LocalSteps",
+          "native": true,
+          "actual": {
+            "PostgreSQL": true,
+            "selectedValidator": true,
+            "ownedStationCsmsSockets": true,
+            "retainedAdapters": true,
+            "PgStepOutcomes": true,
+            "commonTerminal": false
+          },
+          "controlled": {
+            "admissionSQL": true,
+            "currentRegistryOnly": true,
+            "membershipAccountPolicySQLActual": true,
+            "commonCleanupIntentSQL": true
+          },
+          "frames": 8,
+          "wires": 2,
+          "outcomes": [
+            {
+              "local": "Applied",
+              "completion": "Completed",
+              "inventoryCount": 9
+            },
+            {
+              "local": "Unchanged",
+              "completion": "Completed",
+              "inventoryCount": 9
+            }
+          ],
+          "terminal": null,
+          "databaseScopes": 89,
+          "classification": "ActualNativePGControlledRegistry",
+          "notRun": [
+            "Real IAM",
+            "Physical effects",
+            "Active transaction controls",
+            "Common result gate",
+            "Worker/API activation"
+          ]
+        }
+      },
+      {
+        "case": "CommonTerminal",
+        "seconds": 4.371,
+        "exit": 0,
+        "observed": {
+          "ok": true,
+          "mode": "CommonTerminal",
+          "native": true,
+          "actual": {
+            "PostgreSQL": true,
+            "selectedValidator": true,
+            "ownedStationCsmsSockets": true,
+            "retainedAdapters": true,
+            "PgStepOutcomes": false,
+            "commonTerminal": true
+          },
+          "controlled": {
+            "admissionSQL": true,
+            "currentRegistryOnly": true,
+            "membershipAccountPolicySQLActual": true,
+            "commonCleanupIntentSQL": false
+          },
+          "frames": 8,
+          "wires": 2,
+          "outcomes": [],
+          "terminal": {
+            "source": {
+              "kind": "RuntimeCleanup",
+              "id": "terminal",
+              "fingerprint": "099e1bb4d55a58d6ffca3873a5b22e6ec654428247f8ec0f3846dbb1d1093ff8",
+              "classification": "RetainedPort"
+            },
+            "cleanup": "Complete",
+            "reason": null,
+            "runtimeRevision": 4,
+            "onlineReleased": true,
+            "termination": {
+              "state": "Cancelled",
+              "reason": "OWNER_REQUESTED_CLOSE",
+              "cancelRequested": false
+            }
+          },
+          "databaseScopes": 63,
+          "classification": "ActualNativePGControlledRegistry",
+          "notRun": [
+            "Real IAM",
+            "Physical effects",
+            "Active transaction controls",
+            "Common result gate",
+            "Worker/API activation"
+          ]
+        }
+      },
+      {
+        "case": "ViewerDenied",
+        "seconds": 0.114,
+        "exit": 0,
+        "observed": {
+          "ok": true,
+          "mode": "ViewerDenied",
+          "native": true,
+          "denied": "CURRENT_RUN_SOURCE_UNAVAILABLE",
+          "frames": 0,
+          "wires": 0,
+          "classification": "ActualNativePGControlledRegistry"
+        }
+      }
+    ],
+    "actualRowAndSourceChecks": "Original selected payload validation/redaction, retained metadata/body same-xid and hash, actual owned Boot/Status8frames2wires per positive run, independent local Step exact9member outcomes, actual common deadline/CAS/release without common result/gate finalization"
+  },
+  "authorityScope": {
+    "registry": "ControlledFixture only; original EstablishedAuthority body retains actual same-client scope membership/account-policy SQL, exact registry import redirected to controlled registry then exposed through a ControlledFixture wrapper",
+    "viewerBranch": "Actual bootstrap current member role/revision guard CURRENT_RUN_SOURCE_UNAVAILABLE,0frames0wires. No OIDC/current remote session qualification.",
+    "catalog": "Explicit prospective ControlledFixture catalog; default compiled95 remains unchanged/failclosed"
+  },
+  "invariants": {
+    "originalRpcSeconds": 3,
+    "commonCleanupSeconds": 30,
+    "executionBudgetSeconds": 300,
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "selectedPrivateArtifactsUnchanged": true,
+    "normalProtectedFiles": 164,
+    "normalProtectedUnchanged": true,
+    "normalActivated": false
+  },
+  "cleanup": {
+    "stopped": true,
+    "dataRemoved": true,
+    "port": 65085,
+    "output": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev046-volume-e55e8cb3ca97",
+    "normalExcluded": true
+  },
+  "sourceContinuity": {
+    "buildAndRunCanonicalPinsUnchangedWithinWindow": true,
+    "copiedPinsUnchanged": true,
+    "sourceBeforeAfterEqual": true,
+    "canonicalWindowReleasedAfterCleanup": true,
+    "currentLaterGraphNotInferred": true
+  },
+  "notRun": [
+    "Nine-action/full profile conformance",
+    "Device controls delivery/performance (Set/Get/Availability/Reset)",
+    "Heartbeat/Authorize/TransactionEvent wire execution in this particular checkpoint",
+    "Active transaction/reconnect/reset effects",
+    "Real IAM/OIDC/developer credential",
+    "Physical devices/effects",
+    "Common terminal result/gate finalization",
+    "HTTP/worker/catalog/normal runtime activation"
+  ],
+  "references": {
+    "buildReport": "build-report.json",
+    "nativeRunReport": "round1/report.json",
+    "sourcePinsBefore": "round1/source-pins-before.json",
+    "sourcePinsAfter": "round1/source-pins-after.json",
+    "transforms": "transforms.json",
+    "canonicalPgFixtureReference": "canonical-pg-fixture-provenance.json"
+  },
+  "sourceProposalSha256": "dd8cc25c69b3658749ddef1350a929f4f1ae07990716e6a5609b713d848362a5",
+  "graphBoundary": "Frozen canonical graph before same-pass Session selection; finite native actual-PostgreSQL/owned-socket integration with controlled registry and real same-client membership/account/policy SQL. Full four-control latency and current OIDC are unqualified."
+}

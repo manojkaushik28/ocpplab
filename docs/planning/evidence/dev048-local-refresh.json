@@ -1,0 +1,20 @@
+{
+  "task": "DEV-048",
+  "refreshedAt": "2026-12-25T20:36:45.653981+00:00",
+  "runtime": "ready",
+  "health": {
+    "ready": true,
+    "mode": "local"
+  },
+  "previewOrigin": "http://127.0.0.1:8787",
+  "apiReferenceHttpStatus": 200,
+  "catalogRevision": "local-v1.21",
+  "nativeApiSha256": "2ef9ef688b80f645b78b440a629412a21a243bfed360c897c786c9af2ffed572",
+  "siteManifestSha256": "5e040cf7225c2ab73ba8b25b957d3b91f3eb7cac69536d2704df79466823869c",
+  "databaseMigration": "041_site_lifecycle.sql",
+  "protectedConfigurationUnchanged": true,
+  "applicationCountsRetained": true,
+  "limitations": [
+    "Readiness and current generated reference verified in normal app. Mutations, race/authority/privacy, source faults and rendered checks were exercised in owned disposable workspaces."
+  ]
+}

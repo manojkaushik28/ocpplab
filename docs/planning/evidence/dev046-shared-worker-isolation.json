@@ -1,0 +1,122 @@
+{
+  "format": "dev046-shared-worker-isolation@1",
+  "title": "Exclude original device sessions from legacy worker recovery",
+  "description": "Shared legacy runner exclusion keeps device-control originals outside legacy claim/expiry/recovery/timed release while retaining shared capacity. Extracted SQL15, full imported Node18 and separate materialized Perry18 are scoped historical/current checks, not new device actor or public activation proof.",
+  "status": "CanonicalInactivePure25_NodeImported18_PerryImported18_AndPortableCanonicalPG18Passed",
+  "canonicalPromotion": true,
+  "normalActivated": false,
+  "reportSha256": "366cfbf5916815569e0ea4e43a19b143e694d92685b43395ef8f7c69fa1e841a",
+  "actualPostgres": {
+    "passed": true,
+    "scope": "Actual PostgreSQL exact extracted candidate functions with explicitly synthetic SQL rows; no native daemon or actor",
+    "canonicalPromotion": false,
+    "normalActivated": false,
+    "observed": {
+      "passed": true,
+      "cases": [
+        "ClosedAlias",
+        "IndependentMarker0",
+        "IndependentMarker1",
+        "IndependentMarker2",
+        "IndependentMarker3",
+        "IndependentMarker4",
+        "IndependentMarker5",
+        "ExpiredDeviceOriginalUnchanged",
+        "DeviceQuarantineNotTimerReleased",
+        "LegacyQueueExpiryPreserved",
+        "LegacyRecoveryPreserved",
+        "LegacyQuarantineReconciliationPreserved",
+        "LegacyClaim",
+        "FiveActionClaim",
+        "CapacityCountsDeviceRunning"
+      ],
+      "caseCount": 15,
+      "scope": "Actual PostgreSQL execution of exact extracted candidate claim/reconciliation bodies; synthetic rows, no actor/IAM/native daemon",
+      "normalActivated": false
+    },
+    "stderrBytes": 0,
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "port": 52523,
+      "normalExcluded": true
+    },
+    "sourcePinsUnchanged": true,
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "seconds": 4.079
+  },
+  "limitations": [
+    "The three canonical source changes prevent legacy worker consumption only; normal native/site artifacts are not rebuilt or activated.",
+    "Actual imported Node/Perry/portablePG fixtures use synthetic rows, a controlled old-five-profile dispatch sink and exact deny-only auth import seams; no device actor/protocol/current IAM or full two-runner protocol proof.",
+    "The automatic original device controller, blocked finalization, recovery, retirement, retention, new exact operations, native control timing and integrated final fresh install remain separate gates."
+  ],
+  "fullImportedRunnerNode": {
+    "status": "IgnoredActualImportedRunnerNode18Passed",
+    "report": ".local/dev046-shared-worker-native-v2/round-node-pg-1/report.json",
+    "reportSha256": "52ff5713cb315a152ece83b4b7ab52c0b10a32d5c1a5e0cb02d8e4b870c2027b",
+    "seconds": 9.286,
+    "cases": 18,
+    "scope": "Actual imported startRunner timer/store/fence/reconcile/unavailable executor with explicitly synthetic SQL rows; controlled existing-five dispatch sink; no device actor/protocol",
+    "capturedInputs": 182,
+    "normalSchema49Only": true,
+    "protected164Unchanged": true,
+    "ownedResourcesRemoved": true,
+    "compiledPerry": "Separate materialized native18Passed",
+    "aliasCorrection": "SeparateV2exactfullmatch rejectsfinalnewline; oldSQL15/109/110build-only artifacts preserved"
+  },
+  "fullImportedRunnerNative": {
+    "status": "IgnoredMaterializedPerryActualImportedRunner18Passed",
+    "report": ".local/dev046-shared-worker-perry/round-native-pg-1/report.json",
+    "reportSha256": "bb298177d389ca7590835c5f8767f7a0895c99ed7ead8a275c8138f14d64294a",
+    "seconds": 9.264,
+    "cases": 18,
+    "classification": "ActualImportedRunnerSyntheticSQLRowsControlledFiveProfileDispatchSink",
+    "materializedProjectSources": 49,
+    "capturedReviewInputs": 494,
+    "externalDependencyPins": 241,
+    "preparationReviewSha256": "b83c86a9c69327fd4dc97349db5dbb17bf39d2b7212fee53f2ad8c32e6c982e3",
+    "nativeBinarySha256": "a4c2e1ecd85afe83d381ee837d20aab4dc52378ff1f1f4570c6afbed4ecae3da",
+    "buildAttestationSha256": "0d7310f0040e906d2ff90b6465bb18d0ed54d438c40454561300acf5c8fd12ce",
+    "nativeNoargsReportSha256": "2f632787309efcbaa63e4ee8e83e17901391d07ca610fd2f1f0f5790d0f7001f",
+    "protected164Unchanged": true,
+    "reviewedInputsUnchanged": true,
+    "ownedResourcesRemoved": true,
+    "processGroupGone": true,
+    "stderrBytes": 0,
+    "normalSchema49Only": true,
+    "deviceActor": false,
+    "realIAM": false,
+    "normalActivated": false,
+    "transformBoundary": "Exact candidate3; two AST auth imports replaced with deny-only fixture; four entry-only import/owned-path changes. No extracted runner bodies."
+  },
+  "canonicalProductFiles": {
+    "apps/api/run_dispatch.ts": "e191e381b3a5b31db16a20f51412559b3fce6b576d9692e84bd0e0041219455e",
+    "apps/api/runner.ts": "9efcc64f94039b51dec4f5d64b8778cb68dd184f379e713b97068ea3b7772649",
+    "apps/api/capacity.ts": "0118002b941b301cd4e091b54854ddeb9669bb6c9832779ed7319c39f85b9465"
+  },
+  "canonicalPortableTests": {
+    "pureCases": 25,
+    "defaultPG": "SkippedExplicitGate",
+    "defaultPythonSeconds": 0.269,
+    "actualPGCases": 18,
+    "actualPGReport": ".local/shared-runner-owned-171b77f85521/report.json",
+    "actualPGReportSha256": "22ca228aefa096d7498f070dc820771905fa2a6478dab917eb586b3e4ac977a3",
+    "actualPGSeconds": 9.372,
+    "actualPGPassed": true,
+    "protected164Unchanged": true,
+    "inputsUnchanged": true,
+    "ownedResourcesRemoved": true,
+    "productionTypeScript": "Passed",
+    "defaultRegressionTests": 102,
+    "defaultRegressionSeconds": 9.901,
+    "realIAM": false,
+    "nativeInPortableTest": false
+  },
+  "promotionBoundary": {
+    "productPatchSha256": "fdc21c24b33914c8028d417934626919418edcfd5c54c4d986e5699bf4b43a5a",
+    "testsPatchSha256": "7154ee7b9156826a8a4ea97b94e25b3e2ec090667dd03cee086be3a0109505f6",
+    "archivedOriginalRoot3": ".local/dev046-shared-worker-portable/original-canonical",
+    "history": "Original182/494input maps remain historical/immutable after authorized Root3 delta; no silent source rebinding or restore. Portable canonicalPG18 is separate new graph."
+  }
+}

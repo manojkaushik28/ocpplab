@@ -1,0 +1,8 @@
+/** Permanent canonical-only builder. No ignored source, auth alias or fallback. */
+import {createRequire} from 'node:module';import path from 'node:path';import {writeFileSync} from 'node:fs';
+const args=process.argv.slice(2);if(args.length!==2)throw Error('CANONICAL_ROOT_AND_OUTPUT_REQUIRED');const root=path.resolve(args[0]),out=path.resolve(args[1]);
+if(!out.startsWith(path.join(root,'.local')+path.sep))throw Error('OWNED_TEST_OUTPUT_REQUIRED');
+const require=createRequire(path.join(root,'package.json')),esbuild=require('esbuild');
+function permitted(input){const p=path.relative(root,path.resolve(root,input)).replaceAll('\\','/');if(p==='apps/api/auth.ts'||p.endsWith('/apps/api/auth.ts')||p==='app.json'||p.endsWith('/app.json')||p.startsWith('.local/')||p.includes('/.local/')||p.startsWith('../'))return false;return p.startsWith('apps/')||p.startsWith('packages/')||p.startsWith('tests/fixtures/device201_current_account/');}
+const r=await esbuild.build({absWorkingDir:root,entryPoints:[path.join(root,'tests/fixtures/device201_current_account/controlled.ts')],outfile:out,bundle:true,platform:'node',format:'cjs',metafile:true,plugins:[{name:'CANONICAL_CURRENT_ACCOUNT_CLOSED_INPUTS',setup(build){build.onResolve({filter:/^\./},a=>{const raw=path.resolve(path.dirname(a.importer),a.path),file=raw.endsWith('.ts')?raw:raw+'.ts';if(!permitted(file))throw Error('NONCANONICAL_AUTH_OR_CONFIG_INPUT_REFUSED');return null;});}}]});
+if(Object.keys(r.metafile.inputs).some(p=>!permitted(p))){writeFileSync(out+'.rejected-meta.json',JSON.stringify(r.metafile,null,2)+'\n');throw Error('NONCANONICAL_AUTH_OR_CONFIG_INPUT_REFUSED');}writeFileSync(out+'.meta.json',JSON.stringify(r.metafile,null,2)+'\n');

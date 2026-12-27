@@ -1,0 +1,61 @@
+{
+  "task": "DEV-026",
+  "reviewedAt": "2026-12-25T12:20:11.349921+00:00",
+  "method": "Owner-approved CUA review of guarded disposable native PostgreSQL/API/preview. Actual browser files parsed from registered download events.",
+  "sources": {
+    "apps/console/runs.ts": "74a77473cdde16689a55881c7dc80ea9ec8fe1a312e1d7877f499638f7dc7cee",
+    "apps/console/report_view.ts": "7003538b19c75b02de8da1411dd42cbcf05102fde75421c03b0fb061fda795be",
+    "packages/contracts/artifacts.ts": "632e4fb22bd625db2ba97ce2e29bc31ce42f1d948302dfd198c935f314dd92c0",
+    "apps/api/run_store.ts": "236756a66be329df512a69de7da879ad13ea5c8fed2e14a3db8c9d3fe7d1e17f",
+    "apps/api/artifact_manifest.ts": "31d2ca365072f857592a9ab538d39ba3c8ddbcc0c2b97346bd09ee0091e1f393",
+    "apps/api/reports.ts": "1a726bfe8bec2645101dfffd494408d3f3a74136323db9978661a75f255ae046",
+    "apps/api/assertion_results.ts": "fd43104f21cc033aee461d7c854dcbbf39da587e421ff2d416db327d2abc9a97",
+    "packages/contracts/operation_schemas.ts": "b300cc23f96920c21ca3aaf58c3d099561dc44f352d81b618eb3c590810ecead"
+  },
+  "fixtureOutput": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-or34am6y",
+  "savedReports": {
+    "files": [
+      {
+        "path": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-or34am6y/run-7ee9e25f-3166-4b00-bade-b0b155ecc81a.json",
+        "sha256": "9128ea910d35b96202295efbaff155eb800e130bbf68f1c013ec16f4751c5832",
+        "bytes": 25959
+      },
+      {
+        "path": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-or34am6y/run-7ee9e25f-3166-4b00-bade-b0b155ecc81a.xml",
+        "sha256": "1079575544b6c1d5a4081c055022bf30ddad50cc73810df3ab8f3af174a28411",
+        "bytes": 1982
+      }
+    ],
+    "sourceRunId": "7ee9e25f-3166-4b00-bade-b0b155ecc81a",
+    "jsonPreparationId": "e672e540-6200-43f6-a342-7ec9895542f8",
+    "junitPreparationId": "0fc2e768-d2b2-49ab-abed-d5c1ce80d2ec",
+    "parsedSourceAgreement": true
+  },
+  "explicitRetry": {
+    "path": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-or34am6y/retry-report.json",
+    "sha256": "f7336911a50091a1a422e3442257bf9689fe8ecc766cf4fb43818038042305de",
+    "preparationId": "5fbf89b9-16c2-43d1-9c92-c4feabe7cb4c"
+  },
+  "failedCompleteReport": {
+    "path": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-or34am6y/failed-complete-report.xml",
+    "sha256": "8fa6187cb402db8cec112e9aa7832d0d90519358fe6df229f6e1d137208a8dad",
+    "gate": "Blocked",
+    "complete": true
+  },
+  "observed": [
+    "Actual native Passed run shows complete retained evidence, Passed gate, twenty original frames and six recorded comparisons. Source versions and detailed manifest expand by keyboard.",
+    "Actual browser JSON/JUnit downloads were captured, parsed and source-checked; their distinct preparation identities are preserved. The UI says download requested, without claiming a filesystem save.",
+    "A deliberately wrong-source body from the disposable preview creates no observed download, moves focus to the error status and permits explicit retry. This is a negative frontend fixture, not a product artifact.",
+    "A deliberately interrupted body times out at the fifteen-second body budget without a download, restores its control and focuses the error. Restoring the owned preview permits an explicit successful saved retry.",
+    "A real comparison mismatch after authored stop has complete recorded evidence and a Blocked gate. Its saved parsed JUnit has one failure plus a blocking gate error. Human labels distinguish recording completeness from passing qualification.",
+    "Current export-grant revocation rejects a previously rendered download action, focuses its denial and creates no observed download. Refresh removes download controls while keeping authorized inspection. Restoring the disposable grant enables a fresh authorized export.",
+    "Controlled seven-day expiry in the owned database preserves historical Passed, blocks the current gate, removes frames/download controls and explains unavailability. Loading an expired original frame URL focuses the unavailable-frame notice; no replacement is inferred.",
+    "Desktop 1280 and mobile 390 neutral light/dark layouts reviewed. Mobile document width equals viewport width including the expanded manifest. The new manifest heading is eighteen pixels and its detail disclosure preserves keyboard focus."
+  ],
+  "limitations": [
+    "Focused rendered review only; actual 200-percent browser zoom and complete contrast/reduced-motion/screen-reader/whole SCN-17/AC-17 acceptance remain open.",
+    "The no-download observations use bounded registered event windows plus explicit visible errors; browser anchor success alone is not treated as proof of a save.",
+    "Expiry and grant transitions are controlled mutations in the guarded disposable database. No owner workspace or external provider was modified.",
+    "Same-page hash-only navigation does not reinitialize the run view; saved deep-link behavior was verified by loading/reloading the original frame URL."
+  ]
+}

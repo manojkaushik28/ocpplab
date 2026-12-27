@@ -1,0 +1,26 @@
+{
+  "recordedAt": "2026-12-26T11:12:49.814760+00:00",
+  "status": "Private proof selector controlled/native compatibility qualified; real registry/current-device permission pending",
+  "controlledCases": 6,
+  "pythonDriverMethods": 1,
+  "native": {
+    "format": "human-authority-proof-native@1",
+    "passed": 4,
+    "failed": 0,
+    "scope": "Finite private proof selector compatibility; no real OIDC or device authorization claim"
+  },
+  "sourceSha256": {
+    "apps/api/authority_snapshot.ts": "bdb1ab45f976a7dcf614e010a8670e617e4020ff1ad6d389d63686cdd7b97150",
+    "apps/api/auth.ts": "83ebfd4238316cdce82b844f12d13bac39f98e601ee04795d1cb96aa924ca682",
+    "tests/human_authority_proof_test.py": "9ee5c5e5634b9d2222a5b9a4dd161a21edb5ab21803d0f66e2807406282eaa71",
+    "tests/fixtures/human_authority/tests.ts": "a2bfa2f436d7570c4200520e647edab9b08d3f0023b37e7fd47475fea59a7867",
+    ".local/dev046-human-proof/native": "fc8772f3de6996341b8f6ac82b70db0053e96a904ec395a68c676e666d378188",
+    ".local/dev046-human-proof/native.build.json": "89695da0078a7f9658954c12e678ebfd9ab957d50f7171bc52743812050ea699"
+  },
+  "activeNormalBinaryChanged": false,
+  "newHttpRoute": false,
+  "notRun": [
+    "Actual authenticated registry binding/refresh/logout expiry through native helper",
+    "Current real account/device operation and post-await permission integration"
+  ]
+}

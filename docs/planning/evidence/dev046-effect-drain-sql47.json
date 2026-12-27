@@ -1,0 +1,62 @@
+{
+  "format": "dev046-drain-deadline-qualification@1",
+  "status": "Ignored proposal only; no canonical promotion or activation",
+  "observed": {
+    "pureDrainPolicy": {
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 88.360292,
+      "strictTypeScript": "Passed"
+    },
+    "actualPostgreSQL": {
+      "structuralChecks": 47,
+      "passed": 47,
+      "durationSeconds": 6.951,
+      "port": 51038,
+      "ownClusterStopped": true,
+      "ownPgdataRemoved": true,
+      "protectedFilesUnchanged": 164,
+      "normalDatabaseExcluded": true,
+      "scope": "Real PostgreSQL constraints with synthetic admitted authority/claims; no native/transport/IAM/effect-domain acceptance"
+    }
+  },
+  "changes": [
+    "Reboot/Disconnect exact immutable min(original run end,first creation+30sec)",
+    "Terminal exact original common30sec cleanup unchanged",
+    "Same original cap survivescancel only for observation/finish; no execution/allocation/effect permission",
+    "Complete requires original unexpired source/private payload/private seed and same Observed unreleased reservation",
+    "Explicit uncertainty can record source/slot loss without Complete inside same unexpired cap",
+    "UNIQUEepoch+immutable metadata and pureexactreuse reject refreshedcaps/frontiers",
+    "Original expiredcap never extends for capture or finish"
+  ],
+  "sqlPins": {
+    "apps/api/device201/source/schema.proposal.sql": "a4d5dcf0933bc387173f37a08791a8997eba1a9e079c294966e8ecdbe3ec02a6",
+    ".local/dev046-authority/schema-checkpoint/authority.proposal.sql": "1597d91005a11d0ae38c0b30e9737e9c73856a565b6059be4fa535d305725589",
+    ".local/dev046-retained-effects/schema.proposal.sql": "f44d2a20414aa1f423606b9a1d25a9b2d1bede6ec14d772462f6af6cccf54552",
+    ".local/dev046-retained-effects/qualify_sql.py": "3cb58a213dbe343dbff62814c1c79a204194b19a5d3e6aa0451869aff6a0bb92"
+  },
+  "policyPins": {
+    "drain-policy.ts": "ca72edeb0d1ef1b2be9676ca02a37c62aa78f3e62f2254ed74683e9411b67d54",
+    "drain-tests.ts": "1c7bb8e898d8ac1b64743eeba81b0e9f24c6d651388e164b7b94f4ff7f1a3a3a",
+    "SPEC.md": "2a61aad6d3d5ed94c8de15a4ee900166d78ae7b00b95570dd1f0e7feaad86a1d"
+  },
+  "snapshotManifestSha256": "f9104f7ef1f3db637acd89729821ec12b86f2e25954079640d994a98b7a56b71",
+  "history": {
+    "sqlRound2": "20 Passed, schema2820bf6e... frozen separately, oldfive-minute ordinary drain semantics",
+    "sqlRound3Initial": "34 successful checks then invalid fixture quality Unknown; Failed, preserved with source/receipt/cleanup",
+    "correction": "Fixture enum only Unknown\u2192Uncertain; no schema relaxation; full47 rerun passed"
+  },
+  "notRun": [
+    "Actual retained SQL drain adapter",
+    "Native/Perry effects/drain execution",
+    "Original live actor producer/current IAM/operation grants",
+    "Actual wire capture/close/drain proof",
+    "Combined retained runtime/shared queue",
+    "Full terminal inventory/retention integration",
+    "Production routes or normal migrations"
+  ],
+  "normalAppActions": false,
+  "protectionScope": "Actual before/after window ended before Root-authorized later static-site activation"
+}

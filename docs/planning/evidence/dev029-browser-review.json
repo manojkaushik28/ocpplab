@@ -1,0 +1,19 @@
+{
+  "task": "DEV-029",
+  "reviewedAt": "2026-12-25T13:29:38.845081+00:00",
+  "origin": "http://evlab-public-029.localhost:61619",
+  "isolation": "Disposable named-loopback public asset server, no private API forwarding or account cookies",
+  "siteManifestSha256": "e765ca82051965882d91c0e4aca2c841c68db1f23d2ed8625172156e115b065c",
+  "observed": [
+    "1280px neutral homepage: outcome/primary and secondary actions, synchronized labeled synthetic preview and visible sign-in.",
+    "Keyboard developer navigation \u2192 SDK guide \u2192 successful copy \u2192 result-semantics anchor; actual published examples are separately executed with real credentials in engineering evidence.",
+    "320px initial header overflow discovered and corrected; final page width equals viewport 320. Mobile navigation opens; Escape closes it and returns focus.",
+    "Keyboard code region scrolls horizontally and has a solid visible outline. 390px six-product-guide layout fits without document overflow.",
+    "Light/dark themes, offline-form vs executed-action distinction, actual protocol table region is keyboard focusable and fits 390px.",
+    "A disposable Permissions-Policy denial probe still returned clipboard success in this browser; rejection is not claimed as browser-covered."
+  ],
+  "limitations": [
+    "No full screen-reader/contrast/actual 200-percent zoom or every-page rendered matrix.",
+    "No external form, provider, hosted publication, package distribution or private workspace flow is activated in this public fixture."
+  ]
+}

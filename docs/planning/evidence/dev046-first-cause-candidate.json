@@ -1,0 +1,371 @@
+{
+  "format": "dev046-first-cause-candidate@1",
+  "title": "Keep the first recorded failure when cancellation arrives later",
+  "description": "Four coordinated inactive source/schema projections use the original stored cause before a later cancellation flag; the flag remains independently visible. The original state/reason/time and every authority/source/final-tail guard remain unchanged.",
+  "status": "CanonicalInactiveControlled319AndPostgres10Passed",
+  "canonicalPromotion": true,
+  "normalActivated": false,
+  "patchSha256": "0f3811623161b4901d3e8677a14d9cd52f227fccb61444038e5616e91eb5462a",
+  "newResultSchemaSha256": "c001da914ac390a087aa6748166d1ef1e1853fa38b469bdbd964f3aa4e66b6b9",
+  "historicalResultSchemaSha256": "c171b312696abf8884407f86f3e566cc34b849140be5be7e9f4dc590986d7da0",
+  "controlledReportSha256": "84b7ea28dc77eb3b6f91c67190da5f4111b0daf7a2799cec522ab8809d92b4a8",
+  "controlledReport": {
+    "format": "first-cause-controlled@1",
+    "passed": true,
+    "results": [
+      {
+        "group": "controlled_tests",
+        "exit": 0
+      },
+      {
+        "group": "historical_tests",
+        "exit": 0
+      },
+      {
+        "group": "writer_tests",
+        "exit": 0
+      },
+      {
+        "group": "command_case_tests",
+        "exit": 0
+      },
+      {
+        "group": "model_normalize_tests",
+        "exit": 0
+      },
+      {
+        "group": "state_chain_tests",
+        "exit": 0
+      },
+      {
+        "group": "postgres_inventory_tests",
+        "exit": 0
+      },
+      {
+        "group": "case_order_source_tests",
+        "exit": 0
+      },
+      {
+        "group": "historical_settings_tests",
+        "exit": 0
+      },
+      {
+        "group": "terminal_normalize_tests",
+        "exit": 0
+      },
+      {
+        "group": "postgres_header_tests",
+        "exit": 0
+      },
+      {
+        "group": "command_completion_tests",
+        "exit": 0
+      },
+      {
+        "group": "runtime_completion_tests",
+        "exit": 0
+      },
+      {
+        "group": "state_original_tests",
+        "exit": 0
+      },
+      {
+        "group": "semantic_values_tests",
+        "exit": 0
+      },
+      {
+        "group": "case_admission_tests",
+        "exit": 0
+      },
+      {
+        "group": "final_state_tests",
+        "exit": 0
+      },
+      {
+        "group": "finalizer_writer_tests",
+        "exit": 0
+      },
+      {
+        "group": "cut_header_tests",
+        "exit": 0
+      },
+      {
+        "group": "reader_boundary_tests",
+        "exit": 0
+      },
+      {
+        "group": "default_composition_tests",
+        "exit": 0
+      },
+      {
+        "group": "terminal",
+        "exit": 0
+      },
+      {
+        "strictTSExit": 0
+      }
+    ],
+    "seconds": 13.662,
+    "canonicalPromotion": false,
+    "actualPG": false,
+    "actor": "Controlled fixture only",
+    "auth": "Build gate rejects real auth before execution",
+    "controlledCounts": {
+      "terminal": 38,
+      "command_completion_tests": 9,
+      "case_order_source_tests": 18,
+      "cut_header_tests": 16,
+      "state_chain_tests": 11,
+      "historical_settings_tests": 10,
+      "semantic_values_tests": 16,
+      "writer_tests": 17,
+      "terminal_normalize_tests": 10,
+      "case_admission_tests": 16,
+      "historical_tests": 14,
+      "default_composition_tests": 6,
+      "model_normalize_tests": 15,
+      "command_case_tests": 14,
+      "reader_boundary_tests": 11,
+      "final_state_tests": 15,
+      "postgres_inventory_tests": 9,
+      "runtime_completion_tests": 12,
+      "finalizer_writer_tests": 6,
+      "controlled_tests": 30,
+      "postgres_header_tests": 18,
+      "state_original_tests": 8
+    },
+    "controlledTotal": 319,
+    "schemaQualification": "NotRun"
+  },
+  "notRun": [
+    "Native, real IAM, combined worker and public activation"
+  ],
+  "actualPostgresReportSha256": "8afea0dad942abbeb8b629ea0bedf06c321800888b1542a56b0e9189875522d8",
+  "actualPostgres": {
+    "format": "first-cause-pg-round@1",
+    "passed": true,
+    "stage": "Complete",
+    "normalActivated": false,
+    "scope": "Actual Node/PostgreSQL/retained factory/owned peers/selected validator/current member-account SQL and exact cause/header/cut/result/cleanup composition; controlled opaque registry/catalog/plan/cancel SQL/commit barriers/forgery counterfactual. Original30s atomic claim dependency; no renewal/native/realOIDC/worker handoff/API activation.",
+    "reviewSha256": "80db60ff7d310bfcd64f53965687ae0f5b3001b8701f5ee822b76a7431193b0a",
+    "defaultBeforeImportsDenied": true,
+    "postgresqlVersion": "18.6 (Homebrew)",
+    "fsync": "on",
+    "synchronousCommit": "on",
+    "migrations": 49,
+    "processGroup": {
+      "started": true,
+      "mainExited": true,
+      "gone": true,
+      "termSent": false,
+      "killSent": false
+    },
+    "stderrBytes": 0,
+    "observed": {
+      "format": "first-cause-pg@1",
+      "ok": true,
+      "stage": "Complete",
+      "caseCount": 10,
+      "births": 9,
+      "cases": [
+        {
+          "name": "Default95NoDatabase",
+          "passed": true,
+          "witnesses": {
+            "databaseCalls": 0
+          }
+        },
+        {
+          "name": "StoredFailedThenCancel",
+          "passed": true,
+          "witnesses": {
+            "originalState": "Failed",
+            "originalReason": "FIRST_CAUSE_FAILED",
+            "originalTimestampPreserved": true,
+            "cancelRequested": true,
+            "actualPlugApplied": true,
+            "actualCleanupComplete": true,
+            "onlineReleased": true,
+            "cutHeaderAgrees": true,
+            "recordedCurrentCommonAgree": true,
+            "parsedFinished": true,
+            "commonState": "Failed",
+            "commonGate": "Blocked"
+          }
+        },
+        {
+          "name": "StoredInfrastructureErrorThenCancel",
+          "passed": true,
+          "witnesses": {
+            "originalState": "InfrastructureError",
+            "originalReason": "FIRST_CAUSE_INFRA",
+            "originalTimestampPreserved": true,
+            "cancelRequested": true,
+            "actualPlugApplied": true,
+            "actualCleanupComplete": true,
+            "onlineReleased": true,
+            "cutHeaderAgrees": true,
+            "recordedCurrentCommonAgree": true,
+            "parsedFinished": true,
+            "commonState": "InfrastructureError",
+            "commonGate": "Blocked"
+          }
+        },
+        {
+          "name": "StoredTimedOutThenCancel",
+          "passed": true,
+          "witnesses": {
+            "originalState": "TimedOut",
+            "originalReason": "FIRST_CAUSE_TIMEOUT",
+            "originalTimestampPreserved": true,
+            "cancelRequested": true,
+            "actualPlugApplied": true,
+            "actualCleanupComplete": true,
+            "onlineReleased": true,
+            "cutHeaderAgrees": true,
+            "recordedCurrentCommonAgree": true,
+            "parsedFinished": true,
+            "commonState": "TimedOut",
+            "commonGate": "Blocked"
+          }
+        },
+        {
+          "name": "StoredCancelledThenCancel",
+          "passed": true,
+          "witnesses": {
+            "originalState": "Cancelled",
+            "originalReason": "FIRST_CAUSE_CANCELLED",
+            "originalTimestampPreserved": true,
+            "cancelRequested": true,
+            "actualPlugApplied": true,
+            "actualCleanupComplete": true,
+            "onlineReleased": true,
+            "cutHeaderAgrees": true,
+            "recordedCurrentCommonAgree": true,
+            "parsedFinished": true,
+            "commonState": "Cancelled",
+            "commonGate": "Blocked"
+          }
+        },
+        {
+          "name": "NullThenCancel",
+          "passed": true,
+          "witnesses": {
+            "originalState": "Cancelled",
+            "originalReason": "RUN_CANCELLED",
+            "originalTimestampPreserved": true,
+            "cancelRequested": true,
+            "actualPlugApplied": true,
+            "actualCleanupComplete": true,
+            "onlineReleased": true,
+            "cutHeaderAgrees": true,
+            "recordedCurrentCommonAgree": true,
+            "parsedFinished": true,
+            "commonState": "Cancelled",
+            "commonGate": "Blocked"
+          }
+        },
+        {
+          "name": "NullWithoutCancel",
+          "passed": true,
+          "witnesses": {
+            "originalState": null,
+            "originalReason": null,
+            "originalTimestampPreserved": true,
+            "cancelRequested": false,
+            "actualPlugApplied": true,
+            "actualCleanupComplete": true,
+            "onlineReleased": true,
+            "cutHeaderAgrees": true,
+            "recordedCurrentCommonAgree": true,
+            "parsedFinished": true,
+            "commonState": "Passed",
+            "commonGate": "Passed"
+          }
+        },
+        {
+          "name": "FailureCommitThenCancel",
+          "passed": true,
+          "witnesses": {
+            "originalState": "Failed",
+            "originalReason": "FIRST_CAUSE_FAILED",
+            "originalTimestampPreserved": true,
+            "cancelRequested": true,
+            "actualPlugApplied": true,
+            "actualCleanupComplete": true,
+            "onlineReleased": true,
+            "cutHeaderAgrees": true,
+            "recordedCurrentCommonAgree": true,
+            "parsedFinished": true,
+            "commonState": "Failed",
+            "commonGate": "Blocked",
+            "actualBlockedWriter": true,
+            "order": "FailureThenCancel"
+          }
+        },
+        {
+          "name": "CancelCommitThenFailure",
+          "passed": true,
+          "witnesses": {
+            "originalState": "Cancelled",
+            "originalReason": "RUN_CANCELLED",
+            "originalTimestampPreserved": true,
+            "cancelRequested": true,
+            "actualPlugApplied": true,
+            "actualCleanupComplete": true,
+            "onlineReleased": true,
+            "cutHeaderAgrees": true,
+            "recordedCurrentCommonAgree": true,
+            "parsedFinished": true,
+            "commonState": "Cancelled",
+            "commonGate": "Blocked",
+            "actualBlockedWriter": true,
+            "order": "CancelThenFailure"
+          }
+        },
+        {
+          "name": "ForgedCancelOverrideExactSqlGuard",
+          "passed": true,
+          "witnesses": {
+            "originalInsertAccepted": true,
+            "originalInsertRolledBackToSavepoint": true,
+            "mutatedTargetInserts": 1,
+            "sqlstate": "23514",
+            "guard": "device201_result_cut_context",
+            "message": "ORIGINAL_TERMINAL_SOURCE_CUT_REQUIRED",
+            "fullRollback": true,
+            "stickyAttempt": true
+          }
+        }
+      ]
+    },
+    "orderedCheckpointsMatch": true,
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "ownedPort": 58555,
+      "normalPortsExcluded": true
+    },
+    "seconds": 28.527,
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "inputsUnchanged": true,
+    "notRun": [
+      "Native Perry",
+      "Real OIDC/opaque human registry",
+      "Full worker supervision or cleanup-only ownership",
+      "Public API/catalog activation",
+      "Full device protocol acceptance"
+    ]
+  },
+  "canonicalVerification": {
+    "terminalCases": 38,
+    "terminalSeconds": 2.426,
+    "resultCases": 281,
+    "resultSeconds": 6.708,
+    "globalTypeScript": "Passed",
+    "protected164Unchanged": true,
+    "portableTestPatchSha256": "10a64e7f557cf9e9a38efe7500ca4620288c840fa869b3dd6e7f8186e6f6feaa",
+    "closedImportGates": "Real auth and unintended common database imports rejected before execution."
+  }
+}

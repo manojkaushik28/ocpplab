@@ -1,0 +1,68 @@
+{
+  "task": "DEV053",
+  "track": "Promoted exact arithmetic only",
+  "recordedAt": "2026-12-26T01:03:08.637127+00:00",
+  "status": "Passed",
+  "nativeExitCode": 0,
+  "cases": 1745,
+  "passed": 1745,
+  "failed": 0,
+  "runtimeSeconds": 0.089661,
+  "artifactPinsUnchanged": true,
+  "strictTypecheck": {
+    "status": "Passed",
+    "command": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/node_modules/.bin/tsc --noEmit --strict --target ES2022 --module ES2022 --moduleResolution Bundler --skipLibCheck packages/contracts/test_tariff_math.ts apps/api/test-tariff-math-qualification.ts",
+    "log": ".local/dev053/arithmetic/promoted-typecheck.log"
+  },
+  "oracle": "Independent Python integers and fractions.Fraction; deterministic random seed530064. All six document arithmetic fixtures checked with exact expected totals.",
+  "platform": "darwin",
+  "productIntegration": "Not run",
+  "sourcePins": {
+    "packages/contracts/test_tariff_math.ts": "59aab61e4d2178add550b2ea4a96ec2cb15e06546d68a09e14b72797744d197d",
+    "apps/api/test-tariff-math-qualification.ts": "00e095020a2296644d847e225357b0db2417764a48c67b5262b1045d088240a8",
+    "scripts/qualify_test_tariff_math.py": "6122a6a8b5c2775680b4062164db1e5a7d01857326fbb88c72ff244dbe524d8a",
+    ".local/dev053/arithmetic/native-probe": "a2a549661295947f862dc57739e60d184247f7c5803a6c81421498dc7f03a2dd",
+    ".local/dev053/arithmetic/promoted-cases.json": "3f9067c7016ccd1a49275c44917463847673964068027f6442bda1ad707e7bbe"
+  },
+  "build": {
+    "compiler": "perry 0.5.1665",
+    "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+    "entrypoint": "apps/api/test-tariff-math-qualification.ts",
+    "flags": [
+      "--no-codegen",
+      "--module-alias",
+      "ws=./.local/runtime-compat/ws/wrapper.mjs"
+    ],
+    "compatibility": [
+      {
+        "revision": "ws-close-null-buffer@1",
+        "package": "ws",
+        "version": "8.23.4",
+        "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+        "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+        "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+      }
+    ],
+    "binary_sha256": "a2a549661295947f862dc57739e60d184247f7c5803a6c81421498dc7f03a2dd"
+  },
+  "coverage": [
+    "64-digit add/subtract/compare/multiply/divide/remainder",
+    "Half-up exact/below/tie/above thresholds including64-digit denominators",
+    "Six original document examples",
+    "Rate/Wh/time normalization and canonical precision2 money display",
+    "Independent exact full component/tax breakdowns and line-before-tax rounding",
+    "Zero, maximum safe energy/time, all three currencies, component order",
+    "Malformed decimal/integer/type, missing quantity, duplicate component, unsupported currency/tax, negative-result/division-by-zero and overflow errors"
+  ],
+  "limitations": [
+    "Arithmetic qualification only; captured-session eligibility, current authorization, database persistence, station/association binding, retention, UI and client/API/catalog integration are not implemented or qualified by this probe.",
+    "Fractional Wh examples are authored arithmetic fixtures, not claims of fractional whole-register OCPP start/stop endpoints. Existing energyRegister source eligibility must be checked before passing a captured quantity to the math module.",
+    "The typed helper accepts normalized fields; the future API normalizer must enforce closed input objects, source/quantity eligibility and Unknown states.",
+    "Only the exact arithmetic module, native qualification entrypoint and independent oracle driver were promoted. No API, operation catalog, database migration, console, generated client or normal runtime was changed; product integration is Not run. No owner credential was inspected or used."
+  ],
+  "logs": {
+    "nativeResults": ".local/dev053/arithmetic/promoted-native-stdout.json",
+    "nativeStderr": ".local/dev053/arithmetic/promoted-native-stderr.log",
+    "failures": ".local/dev053/arithmetic/promoted-failures.json"
+  }
+}

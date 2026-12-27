@@ -1,0 +1,35 @@
+{
+  "task": "DEV-096",
+  "checkpoint": "D01 native JavaScript orchestration compatibility only",
+  "qualifiedAt": "2026-12-24T08:13:06.472003+00:00",
+  "sdk": "@google/adk 2.7.0",
+  "bundler": "esbuild 0.28.2, browser ESM, no minification, keep names",
+  "compiler": "perry 0.5.1665",
+  "llvm": "LLVM version 23.1.8-rust-1.103.0-nightly",
+  "sources": {
+    "scripts/qualification/adk-native/package.json": "0554b52b2acc34775a3207db0e445fe80a678f4083a5de71b1ec4d27ecd562fe",
+    "scripts/qualification/adk-native/package-lock.json": "3dcad57c1f8725afafe2e803f4abee64c0e5be231306301142038f5f4de90aae",
+    "scripts/qualification/adk-native/bridge.mjs": "fe4648c6019b6fe385e9fa6fa5bc9ed467b123f3dd6dd5896cc5e809f121fca2",
+    "scripts/qualification/adk-native/bundle-entry.ts": "99ea41afa16aec98b27a830956d4c1a1113fdd9bc86d1537031e46f49598e140"
+  },
+  "bundleSha256": "9efe556d6ae7ba7c07345b896751df6e83cf1d27731d388204fe22702740d190",
+  "binarySha256": "b904a57e1896d94c7874e829182650bc10cf9b0e8994363dfd0ab86893c7532b",
+  "result": {
+    "framework": "Google ADK JavaScript",
+    "answer": "Authorized fixture evidence only.",
+    "networkRequests": 0
+  },
+  "logs": {
+    ".local/adk-js-oracle.log": "b7357f8c103042ac69235fa34b600fbd3c48c17ddbf15978342ce90f3386fd12",
+    ".local/adk-js-bundle-build.log": "c19af614c849eb4ef7d1aa3de79e46104fffb1e8570ca23e08673d205313d293",
+    ".local/adk-js-bundle-native-build.log": "01e142abf3320b37742b56f631b6154942642d758e5bf12a955cc40e828d62de",
+    ".local/adk-js-bundle-native.log": "b7357f8c103042ac69235fa34b600fbd3c48c17ddbf15978342ce90f3386fd12"
+  },
+  "limits": [
+    "Native macOS ARM64 offline agent/session/runner custom-model path only.",
+    "Fetch is prohibited and counted during the fixture run; no provider credentials are used.",
+    "Unbundled SDK module layout failed earlier; use the qualified single-bundle layout.",
+    "No live provider, evidence broker, fleet UI, cancellation or complete task/release acceptance is implied.",
+    "Node runs development bundling/reference checks only; no Python or Node product service."
+  ]
+}

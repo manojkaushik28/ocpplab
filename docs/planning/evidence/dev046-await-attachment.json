@@ -1,0 +1,257 @@
+{
+  "format": "dev046-await-attachment@1",
+  "title": "Measure original device-control waits without changing the result or deadline",
+  "description": "The passive source-marker/query attachment uses one selected first SetVariables job, actual callback boundaries and unchanged original SQL/Promise forwarding. Actual Node/PostgreSQL runs qualify the attachment and original four-control/owner-denial behavior; native attribution remains open.",
+  "status": "FrozenActualNodeThreeCasesPassed;NativeCompilePassed;ActualNativeFirstControlFailed",
+  "normalActivated": false,
+  "canonicalPromoted": false,
+  "baseSourceReview": {
+    "path": ".local/dev046-application-plan-post-journal/review.json",
+    "sha256": "fc1ce673348925a0b6ead40b3a34b910ad971ed1838d4706daf92509e774fc3f"
+  },
+  "bodyReview": {
+    "path": ".local/dev046-application-plan-attachment-implementation/node3/review-v2.json",
+    "sha256": "20e6e3788e78ce2b76305f757fd4e7c356d8d63eb9b8da268de2f23eacf0882b"
+  },
+  "report": {
+    "path": ".local/dev046-application-plan-attachment-implementation/node3/round-59e2c8e53991/report.json",
+    "sha256": "330f7ac2496ef713a6c874b3ca2b45471130c75a7fc3fdede8e63441f7ea567c"
+  },
+  "finiteReceipt": {
+    "path": ".local/dev046-application-plan-attachment-node3-launch/finite-receipt.json",
+    "sha256": "954c3b4ac5216b068365d409e978f1bd56914fb52ccb391c6635792df0dd41cb"
+  },
+  "controlledMechanicsSeparate": 34,
+  "originalSourceMarkers": 53,
+  "linkedWorkflowModules": 151,
+  "actualCases": [
+    {
+      "case": "Controls",
+      "functionalPassed": true,
+      "observerValid": true,
+      "selectionState": "EndedVerified",
+      "selectedQueryInvocations": 5798,
+      "outsideSelectionQueryInvocations": 54619,
+      "balancedWindows": 26,
+      "originalControlOutcomes": [
+        {
+          "disposition": "Applied",
+          "independentGet": false,
+          "kind": "WriteSettings",
+          "response": "PerItem"
+        },
+        {
+          "disposition": null,
+          "independentGet": true,
+          "kind": "ReadSettings",
+          "response": "PerItem"
+        },
+        {
+          "disposition": "Applied",
+          "independentGet": false,
+          "kind": "Availability",
+          "response": "Accepted"
+        },
+        {
+          "disposition": "Applied",
+          "independentGet": false,
+          "kind": "Reset",
+          "response": "Accepted"
+        }
+      ],
+      "frames": 40,
+      "wires": 10,
+      "originalCloseFacts": [
+        {
+          "complete": true,
+          "epoch": 1,
+          "reason": "Reboot"
+        },
+        {
+          "complete": true,
+          "epoch": 2,
+          "reason": "Terminal"
+        }
+      ],
+      "childCleanup": true
+    },
+    {
+      "case": "OwnerViewerDenied",
+      "functionalPassed": true,
+      "observerValid": true,
+      "selectionState": "NeverSelected",
+      "selectedQueryInvocations": 0,
+      "outsideSelectionQueryInvocations": 3899,
+      "balancedWindows": 0,
+      "originalControlOutcomes": [],
+      "frames": 8,
+      "wires": 2,
+      "originalCloseFacts": [
+        {
+          "complete": true,
+          "epoch": 1,
+          "reason": "Terminal"
+        }
+      ],
+      "childCleanup": true
+    },
+    {
+      "case": "OwnerRegistryDenied",
+      "functionalPassed": true,
+      "observerValid": true,
+      "selectionState": "NeverSelected",
+      "selectedQueryInvocations": 0,
+      "outsideSelectionQueryInvocations": 3897,
+      "balancedWindows": 0,
+      "originalControlOutcomes": [],
+      "frames": 8,
+      "wires": 2,
+      "originalCloseFacts": [
+        {
+          "complete": true,
+          "epoch": 1,
+          "reason": "Terminal"
+        }
+      ],
+      "childCleanup": true
+    }
+  ],
+  "seconds": 29.881,
+  "sourceInputs": 1528,
+  "protectedFiles": 164,
+  "inputsUnchanged": true,
+  "protectedUnchanged": true,
+  "originalLimits": {
+    "rpcMs": 3000,
+    "stepMs": 30000,
+    "runMs": 300000,
+    "childWatchdogSeconds": 65,
+    "softRoundSeconds": 450
+  },
+  "fixtureLeaseScope": "Inherited raw test run row +3minutes; does not extend or qualify the original-cap30second ownership policy.",
+  "schemaScope": "49 migrations plus9 independently pinned historical fixedV2 proposals. Executable source remains frozen fc1ce673 instrumented graph, not latest combined release.",
+  "measurementScope": [
+    "Forwarded original Client.query invocations and temporal intersections; not server SQL execution, network round trips or exclusive CPU.",
+    "Only first literal SetVariables job selected; later controls retain functional checks but are outside selected cohort.",
+    "Active/cohort records drain to the actual callback completion or specified original-finish fallback; outside queries are unobserved rather than zero.",
+    "Node actual LiveClock/reference/descriptor and built-in object proof verified; product clock calls are not added. Native clock equivalence remains unqualified.",
+    "Nested windows/intersections overlap; durations and contact counts must not be summed as independent time or SQL.",
+    "Observer overhead is included; no comparison or performance improvement is established."
+  ],
+  "privateState": "Raw wire/core identifiers stay in private weak maps; public diagnostic labels/counts are bounded. No source-hash, permission or result cache.",
+  "cleanup": {
+    "dataRemoved": true,
+    "pgStatus": 3,
+    "port": 60622,
+    "portECONNREFUSED": true,
+    "stopped": true
+  },
+  "privateInputsRemoved": true,
+  "independentCleanup": {
+    "path": ".local/dev046-application-plan-attachment-node3-launch/independent-cleanup.json",
+    "sha256": "f9cef7c7127302b06730935e85f3bad6960c80852a553ee39b165d6059a9e9d6",
+    "scope": "Group/process/data/port/private-file verification. PGstatus3 before data deletion was witnessed by actual driver; no second status3 claim after data deletion."
+  },
+  "preparationHistory": "Original strict failure and driver repository-only tool-path preflight rejection are preserved. V2 permits only exact manifest-pinned absolute tools. Post-run read-only syntax/after-deletion-status verification errors are disclosed in independent receipt; actual run was not repeated.",
+  "actualAttempts": 1,
+  "automaticRetry": false,
+  "notRun": [
+    "Native 3second control recovery",
+    "Native ReadSettings/Availability/Reset after first control failure",
+    "Current real IAM",
+    "Final combined actor/catalog/API/clients/fresh install"
+  ],
+  "nativeCompile": {
+    "report": {
+      "path": ".local/dev046-application-plan-attachment-native/compile-round1/report.json",
+      "sha256": "f68a8ab241f4a9cd3d5eb18858faa44be1ee6135075a7dfd7820cf5b823fe1d5"
+    },
+    "review": {
+      "path": ".local/dev046-application-plan-attachment-native/review.json",
+      "sha256": "d454f76a7b9c5a70e5da2f0463edf0b96f8cc34116cad0c4733ff7cf79aeb8d5"
+    },
+    "artifactPins": {
+      ".local/dev046-application-plan-attachment-native/application-plan-probe": "ea3afcd8a5eed3a65a59ed25946225fd84fac00b0bbf4b6b8d01191dc4188bf6",
+      ".local/dev046-application-plan-attachment-native/application-plan-probe.build.json": "d8b559e579faee4e86cfe53e49da59f9bd082b8c53426acb3b3957213e6c694b"
+    },
+    "seconds": 93.159,
+    "compileSeconds": 89.021,
+    "noargsSeconds": 0.989,
+    "noargsObserved": {
+      "code": "OWNED_FIXTURE_REQUIRED",
+      "ok": false,
+      "protocolActionsDispatched": 0,
+      "runtime": "RecordedByDriver"
+    },
+    "inputCountIncludingReview": 1691,
+    "inputsUnchanged": true,
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "sevenFieldMetadataBeforeAndAfter": true,
+    "nativeBody": "NotRun",
+    "PostgreSQL": "NotRun",
+    "performanceWin": false,
+    "independentVerification": {
+      "path": ".local/dev046-application-plan-attachment-native-launch/independent-verification.json",
+      "sha256": "e1c31b396a6792e0d0f2caa8d1b01f6512f6f8c12a7d0e6d408647229dce2639"
+    }
+  },
+  "nativeActual": {
+    "report": {
+      "path": ".local/dev046-application-plan-attachment-native3-v2/round-native-dcf12a1f49e3/report.json",
+      "sha256": "b6dd506fbf220370e172892ccdcd6468fc80c928dfb3de12f9f5315b43d27af9"
+    },
+    "status": "FirstControlFailed;TwoOwnerDenialsPassed",
+    "seconds": 20.68,
+    "functionalPassed": false,
+    "ownCohortValid": true,
+    "controls": [
+      {
+        "kind": "WriteSettings",
+        "originalCode": "NATIVE_CONTROL_REPLY_NOT_RECEIVED",
+        "originalStage": "ActualNativeControl:WriteSettings",
+        "state": "FailedOrIncomplete"
+      },
+      {
+        "kind": "ReadSettings",
+        "state": "NotRun"
+      },
+      {
+        "kind": "Availability",
+        "state": "NotRun"
+      },
+      {
+        "kind": "Reset",
+        "state": "NotRun"
+      }
+    ],
+    "observerStatus": "Partial",
+    "selectionState": "EndedVerified",
+    "settledSelectedQueries": 5802,
+    "balancedStageWindows": 26,
+    "deadlineDomain": "Unavailable",
+    "wholeRpcAttribution": false,
+    "performanceWin": false,
+    "ownerDenialsPassed": 2,
+    "frozenInputs": 1759,
+    "protectedCount": 164,
+    "inputsUnchanged": true,
+    "protectedUnchanged": true,
+    "cleanup": {
+      "dataRemoved": true,
+      "pgStatus": 3,
+      "port": 58013,
+      "portECONNREFUSED": true,
+      "stopped": true
+    },
+    "allGroupsGone": true,
+    "privateInputsRemoved": true,
+    "retry": false,
+    "limitsChanged": false,
+    "readOnlyAttribution": {
+      "path": ".local/dev046-application-plan-node-native-attribution/REPORT.md",
+      "sha256": "ecfe3e1816b947f28a068a7ca0caa3c9eb3a0df3ffa8a3f9137ba578bc185026"
+    },
+    "next": "Prepare a separately reviewed performance candidate preserving fresh reads, guards, clocks and budgets. No timing or functional recovery is established."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format": "local-device201-owned-transition@1",
+  "description": "Exact private phase-transition intent while actor revision remains old across persisted cursor change.",
+  "classification": "Actual selected validator and owned sockets; VolatileFixture persistence/current-authority/effect/proof ports",
+  "tests": 6,
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "rootWrapperSeconds": 2.965,
+  "strictFixtureTypeScript": "Passed",
+  "boundaries": [
+    "Initial, Reset, Reconnect and Disconnect causes select exact original effect/Step/actual returned connection proof",
+    "Old actor revision/state remain immutable through persistence await; change occurs only after receipt and live checks",
+    "Returned RuntimeTransition source must match classification and revision advances at most once",
+    "Scope expires on success, rejection or actor drift; no public snapshot fields added"
+  ],
+  "regressions": {
+    "opening8": "Passed7.327s on transition graph",
+    "runtime34": "Passed16.201s on transition graph"
+  },
+  "sourcePins": {
+    "apps/api/device201/runtime.ts": "e831b51713251c7d459e729542756be4b6ab7ce5626c036309233e4d88fafeca",
+    "apps/api/device201/runtime-transition-owned.ts": "105fb552a9411f989fd9fbfbc8690f1ef9605d4da100a46565b7045ef97ff26e",
+    "apps/api/device201/owned-runtime.ts": "ff721875371bb31c7c9f007e57e834ac8e716dd7836adf5e626973a93088d721",
+    "tests/fixtures/device201_transition_owned/tests.ts": "34f00fef4885321bfc4c7763048dd8da2989a2d0aa0348212a4f7799a158a574"
+  },
+  "notRun": [
+    "Actual retained CAS/evidence helper composition",
+    "Native Perry on this runtime graph",
+    "Worker/API/console activation"
+  ],
+  "normalActivated": false
+}

@@ -1,0 +1,146 @@
+{
+  "revision": "dev036-central-production-graph-qualification@1",
+  "title": "Exact developer operation selection \u2014 Central native and realaccount checkpoint",
+  "description": "Sixteen actual methods rerun against centrally built production Main and CLI, separate from the historical isolatedcandidate16 and fallback17. Public exact-ID fields preserve frozen ceilings, olddefaults, current authorization and transaction rollback.",
+  "recordedAt": "2026-12-26T08:52:02.232118+00:00",
+  "result": {
+    "passed": 16,
+    "failed": 0,
+    "seconds": 58.223,
+    "directHarnessHttpObserved": 183,
+    "httpStatuses": {
+      "200": 92,
+      "201": 54,
+      "202": 1,
+      "403": 7,
+      "400": 23,
+      "409": 2,
+      "410": 3,
+      "404": 1
+    },
+    "httpCountBoundary": "183 direct harnessrequests; native CLI configuration/login/callback/exchange/logout requests are additional and not included. Extra10successfulrunpolls versus historical173 are observation timing, not extra methods.",
+    "sourceAndRuntimePinsCount": 178,
+    "allSourceRuntimeHashesUnchanged": true,
+    "migrations": 49,
+    "migrationsUnchanged": true,
+    "schemaUpgradePerformed": false,
+    "catalogRevision": "local-v1.28",
+    "environmentOperationCount": 95,
+    "newOperations": 0,
+    "protocolActionsActivated": false
+  },
+  "actualEntrypoints": [
+    "apps/api/main.ts",
+    "apps/cli/main.ts"
+  ],
+  "nativePins": {
+    ".local/dev036-integration/control-api": "8b6c4d96c7b123956f21c45a04232a587c6787a25a44454bc3d2213fcffedbc0",
+    ".local/dev036-integration/lab": "251bad15440d54bd73c50e157f45ccbbe277da8b2d696f1f12a0a1b047824f15"
+  },
+  "observations": [
+    {
+      "kind": "original-cli-compatibility",
+      "exitCode": 0,
+      "errorCode": null
+    },
+    {
+      "kind": "actual-scope-lock-pending-clock-expiry",
+      "status": 410,
+      "lockObserved": true,
+      "originalStoredExpiryCrossedByDatabaseClock": true,
+      "credentialAndAuditDeltas": 0
+    },
+    {
+      "kind": "actual-scope-lock-pending-clock-expiry",
+      "status": 410,
+      "lockObserved": true,
+      "originalStoredExpiryCrossedByDatabaseClock": true,
+      "credentialAndAuditDeltas": 0
+    },
+    {
+      "kind": "actual-scope-lock-credential-clock-expiry",
+      "status": 400,
+      "lockObserved": true,
+      "originalStoredExpiryCrossedByDatabaseClock": true,
+      "credentialAndAuditDeltas": 0
+    },
+    {
+      "kind": "actual-precommit-audit-clock-expiry",
+      "field": "expires_at",
+      "status": 410,
+      "nontransactionalSequenceInvoked": true,
+      "committedAuditDelta": 0,
+      "pendingStatusUnchanged": true
+    },
+    {
+      "kind": "actual-precommit-audit-clock-expiry",
+      "field": "credential_expires_at",
+      "status": 400,
+      "nontransactionalSequenceInvoked": true,
+      "committedAuditDelta": 0,
+      "pendingStatusUnchanged": true
+    },
+    {
+      "kind": "rotation-expiry-fail-closed",
+      "status": 404,
+      "generationUnchanged": true,
+      "committedRotationAudits": 0,
+      "sequenceProvedAuditWait": true
+    }
+  ],
+  "scope": [
+    "Real private cached-image Keycloak PKCE/MFA and actual human-issued public operations field",
+    "Actual nativeAPI/CLI on copied001..049 PG; singleton journal-only readonlyMCP call on actual completed201run",
+    "Old95 defaultmanual/pending/rotation/CLI compatibility, exact OAuth subset and concurrent single-use exchange",
+    "Malformed selection no grant/pending/audit effects; realViewer/export/weakMFA denial",
+    "Three genuine scope-row waits crossing original stored expiry under database clock",
+    "Two sequence-proven actual audit-insert waits crossing pending/credential expiry beforeCOMMIT with rollback",
+    "Inherited rotation expiry404 rollback preserving generation/token/audit; explicit expired revoke allowed",
+    "Actual nativeCLI exactoperations consent/callback/disposableOSstore/logout"
+  ],
+  "cleanup": {
+    "ports": [
+      52976,
+      52977,
+      52978,
+      52979
+    ],
+    "ownApiPgStopped": true,
+    "ownedPgdataRemoved": true,
+    "remainingContainers": 0,
+    "remainingVolumes": 0,
+    "remainingNetworks": 0,
+    "protected7NormalHashesUnchanged": true,
+    "ui61110to61115Excluded": true,
+    "disposableOsKeychainDefaultAndSearchListUnchanged": true,
+    "ownerKeychainEntriesInspected": false,
+    "normalArtifactRefreshPerformedByTrack": false
+  },
+  "historicalEvidencePreserved": {
+    "candidate16": "../native-final16-report.json",
+    "newCliOldServer1": "../native-fallback17-report.json",
+    "controlledProduction25": "../promoted25-report.json",
+    "note": "Separate prior scopes, not added to sixteen as one universal passcount. No need to repeat prior oldserverfallback unless artifacts change behavior."
+  },
+  "notRun": [
+    "Actualbrowser/keyboard/mobile/networkuncertainty/consent/MFAreturn qualification (UI agent owns)",
+    "Central full freshregression/docs/publication qualification and pairednormalrefresh",
+    "Exhaustive95operation/resourceeligibility or allSDK coverage",
+    "Devicefouraction officialschema/nativewire/durablestorage/effect-gate integration",
+    "Physical/external/hosted/provideractivation"
+  ],
+  "evidencePins": {
+    ".local/dev036-operation-selection/central16/start-pins.json": "03dd1a3fd2739d4fcb8718d68933c39f6969d7ff616b5b0870129d061c5e2251",
+    ".local/dev036-operation-selection/central16/real_selection_test.py": "f7c0b379803ac5226cd8de33b67d1172975a70ea3866bd5b4a866f79a09dfea0",
+    ".local/dev036-operation-selection/central16/real-tests.log": "273eb382a3b89c1a918a8fc6eb36f89ac843d5c37442f8a9d977ed3c109aaf8e",
+    ".local/dev036-operation-selection/central16/actual-report.json": "33636794845215055b05f33bd7c2c8e21a947b65c50298b4e9b57fd70ed5a552",
+    ".local/dev036-operation-selection/central16/postgres-receipt.json": "23c14c1b3ed978ea46c41ad4d5e2c53bf2232a79110cb45b35d38bf7bfd4e39a",
+    ".local/dev036-operation-selection/central16/identity-fixture-receipt.json": "c2a271ac77b623dea291700fe6d3edcd89e5a7ea03f5bb958c9389bd7cdd3568",
+    ".local/dev036-operation-selection/central16/normal-protection.json": "e86281ad6f15f3795f8f42045f07fc6b0597492270407a0281ad56eb234f8dcd"
+  },
+  "sourcePinRecord": {
+    "path": ".local/dev036-operation-selection/central16/summary.json",
+    "sha256": "988eb718db627d181f382bc77235e84be13eda579fd66d20d8d910a424773e2c",
+    "scope": "178 currentRoot/API/CLI/contracts/assistant/fixture/harness/runtime hashes and49migration hashes"
+  }
+}

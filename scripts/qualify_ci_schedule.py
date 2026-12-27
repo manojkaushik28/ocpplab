@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Qualify durable CI identity, native schedule faults and existing product boundaries."""
+from pathlib import Path
+from datetime import datetime,timezone
+import argparse,hashlib,json,subprocess,sys
+from build_artifacts import verify_native,verify_site
+from qualification_results import test_count
+ROOT=Path(__file__).resolve().parents[1]
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def main():
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--no-native-build',action='store_true');args=parser.parse_args();output=ROOT/'.local/dev039';output.mkdir(exist_ok=True)
+ if not args.no_native_build:
+  for command in [[sys.executable,'scripts/build_native.py'],[sys.executable,'scripts/build_native.py','--source','apps/cli/main.ts','--output','.local/native/lab'],[sys.executable,'scripts/build_native.py','--source','tests/schedule_tick_native.ts','--output','.local/dev039/schedule-tick']]:subprocess.run(command,cwd=ROOT,check=True)
+ subprocess.run(['node_modules/.bin/tsc','-p','packages/clients/typescript/tsconfig.json','--outDir','.local/clients-js'],cwd=ROOT,check=True)
+ subprocess.run([sys.executable,'scripts/build.py'],cwd=ROOT,check=True)
+ names=['apps/api/main.ts','apps/api/run_store.ts','apps/api/schedules.ts','apps/api/migrations/038_ci_triggers.sql','packages/contracts/runs.ts','packages/contracts/triggers.ts','packages/contracts/catalog.ts','packages/contracts/operation_schemas.ts','apps/console/runs.ts','packages/clients/typescript/src/index.ts','packages/clients/typescript/src/operations.ts','packages/clients/python/evcharginglab/__init__.py','packages/clients/python/evcharginglab/operations.py','packages/clients/operations.json','packages/clients/openapi.json','scripts/ci_run.py','scripts/generate_clients.py','scripts/website_content.py','scripts/qualify_ci_schedule.py','tests/ci_schedule_test.py','tests/schedule_tick_native.ts','tests/control_contracts_test.py']
+ sources={name:sha(ROOT/name) for name in names};native={name:verify_native(ROOT/'.local/native'/name) for name in ('control-api','lab')};probe=verify_native(output/'schedule-tick');verify_site(ROOT/'dist');checks=[]
+ commands=[('types',['node_modules/.bin/tsc','--noEmit'],None),('unit',[sys.executable,'-m','unittest','discover','-s','tests','-p','test_*.py'],70),('ci-schedule',[sys.executable,'tests/ci_schedule_test.py'],16),('native-cli',[sys.executable,'tests/cli_contract_test.py'],12),('developer-login',[sys.executable,'tests/developer_authorization_test.py'],12),('native-api',[sys.executable,'-m','unittest','discover','-s','tests','-p','native_api_test.py'],30),('authority',[sys.executable,'tests/identity_lifecycle_test.py'],13),('identity-clients',[sys.executable,'tests/identity_integration.py'],8),('control',[sys.executable,'tests/control_contracts_test.py'],5),('catalog',[sys.executable,'tests/catalog_discovery_test.py'],3),('workflow',[sys.executable,'tests/console_workflow_test.py'],13),('client-generation',[sys.executable,'scripts/generate_clients.py','--check'],None),('publication',[sys.executable,'scripts/check.py'],None),('docs',['npm','run','docs:build'],None),('viewer',[sys.executable,'-m','unittest','discover','-s','docs/_viewer','-p','test_*.py'],11)]
+ for name,command,minimum in commands:
+  path=output/('qualification-'+name+'.log')
+  with path.open('w') as log:result=subprocess.run(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,timeout=240)
+  if result.returncode:raise RuntimeError('Failed '+str(path.relative_to(ROOT)))
+  checks.append({'name':name,'command':command,'tests':test_count(path.read_text(),minimum),'log':str(path.relative_to(ROOT)),'logSha256':sha(path),'exitCode':result.returncode});print(name+' passed',flush=True)
+ assert sources=={name:sha(ROOT/name) for name in names},'Qualification sources changed.'
+ assert native=={name:verify_native(ROOT/'.local/native'/name) for name in native},'Qualification native builds changed.'
+ report={'task':'DEV-039','qualifiedAt':datetime.now(timezone.utc).isoformat(),'sources':sources,'nativeBuilds':native,'scheduleProbe':probe,'siteManifestSha256':sha(ROOT/'dist/site-manifest.json'),'checks':checks,'totalTests':sum(c['tests'] or 0 for c in checks),'coverage':['Owned PostgreSQL cluster and real temporary verified/MFA Keycloak accounts with scoped service credentials; no application database used for faults.','Concurrent six-way CI identities/keys admit one run/audit/reservation; changed commit/input conflicts, lost-response/restart and expired request keys preserve the original execution. Context/current-operation/revocation checks remain enforced.','Native CLI, actual Python/TypeScript SDKs and provider-neutral CI helper share current local-v1.16 typed trigger input. Commit/provider provenance is explicitly caller supplied.','Actual native competing claims/dispatches, stale fences, killed claimant, interrupted finalization after atomic tick linkage, grant revocation, database link-write failure and observed workspace lock wait preserve admission identity and current lease checks.','Missed intervals admit one retained tick and advance beyond now; prior queued work/disabled/invalid-grant schedules prevent new admission. CI identity limit uses owned primed metadata to prove explicit refusal/no eviction; it does not claim 10,000 executed runs.'],'limitations':['Full rendered CI provenance/schedule recovery accessibility and complete every-client/SCN/AC/release acceptance remain open.','Local-only CI; no hosted runner/tunnel, code-host commit verification, external webhook delivery, package publication or deployment activated.','Owner keychain and protected Google/GitHub/SMTP/model/identity configuration unchanged.']}
+ (ROOT/'docs/planning/evidence/dev039-ci-schedule.json').write_text(json.dumps(report,indent=2)+'\n');print('Recorded DEV-039 local CI/schedule checkpoint.',flush=True)
+if __name__=='__main__':
+ try:main()
+ except (RuntimeError,AssertionError,subprocess.SubprocessError) as error:print(str(error),file=sys.stderr);sys.exit(1)

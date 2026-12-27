@@ -1,0 +1,339 @@
+{
+  "format": "local-device201-result-ui-evidence@1",
+  "title": "Authored device result viewer with scoped private-data clearing",
+  "description": "Unmounted neutral-theme component for six typed result states, expected and actual comparisons, scoped report inspection and clearing after access or source changes.",
+  "status": "CanonicalUnmountedControlled56Passed_FiniteBrowserV4Passed",
+  "canonicalPromotion": true,
+  "normalActivated": false,
+  "reviewSha256": "5f42091a7df791b7c194c0c255101c1025e9eb85820cd0ed53a3a9dd20d070d4",
+  "sourceSha256": "d2ccda909aa17389aa3c9611bd4bdc0423eb95c72e3b35106785662ee584c039",
+  "canonicalVerification": {
+    "wrapper": "tests/ocpp201_device_results_ui_test.py",
+    "controlledCases": 56,
+    "seconds": 0.428,
+    "exactBundleInputs": 3,
+    "globalTypeScript": "Passed"
+  },
+  "publicParser": {
+    "commandExit": 0,
+    "copyByteExact": true,
+    "fixtureSha256": "aab209f7471a01f471db6cf78596675c8965c6997d8aab2d5b8fac0141a93068",
+    "parserSha256": "8a3c147497a4f33cb3341c20b31cf0a1fbfda5a6341b9a324e9956378d5a27bc",
+    "pureCasesPass": 32,
+    "serviceCouplingClaim": false,
+    "wrapper": "tests/ocpp201_device_results_contract_test.py",
+    "wrapperPass": 1
+  },
+  "reviewCorrections": [
+    "Detached-host invalidation now clears private content before reattachment.",
+    "Unknown invalidation reasons clear data as unavailable.",
+    "Focus inspection or movement cannot prevent clearing."
+  ],
+  "preservedV1": {
+    "cases": 36,
+    "reviewSha256": "aab57f08bc46a9b9fcc3a3554003f7f88fdb3e4bfc10a24478daa42dc8bc3eee",
+    "notPromoted": true
+  },
+  "notRun": [
+    "Full assistive-technology, WCAG and rendered contrast qualification",
+    "Combined narrow320px plus native200percent audit",
+    "OS reduced-motion preference and remaining reduced-mode reload/skip/multipage permutations",
+    "API/client/capability/route mounting",
+    "Actual server/parent expiry-signal integration",
+    "Real IAM and result source proof",
+    "Whole DEV-046/release acceptance"
+  ],
+  "limitations": "Controlled DOM and public-shape checks do not grant data access or establish retained-source proof. Explicit parent invalidation is required; no automatic seven-day expiry or continuously current observation is claimed.",
+  "browserRound1": {
+    "status": "PartialWithLoadingFocusDefect",
+    "sourceSha256": "42fff8d3fc8c3e4bf177cc67e6c486fa47fac5c9b4e5fb1374c1658a9456930b",
+    "surface": "Owned native Chrome window and actual AX observations; controlled static DTO callbacks",
+    "observed": [
+      "Natural keyboard Load and completed-result heading focus",
+      "Six typed states with distinct recorded/current/common/cleanup labels",
+      "Failed device assessment separate from common Blocked",
+      "Named report JSON with no file-save claim",
+      "Detached expiry and held-response access invalidation clear private data without late restoration"
+    ],
+    "defect": "Disabling Load for a held response leaves Chrome focus on the page HTML instead of a meaningful loading status. Corrected candidate and new qualification required.",
+    "beforeMobileZoomThemes": "NotRun",
+    "fullScreenReader": "NotRun",
+    "cleanupSha256": "567a7e0fdd8eddb586f317ccde90a1bfaa8a3785d33745684271942eda5dc72e",
+    "protectedFilesUnchanged": 164,
+    "sourceAndAssetToolHashesUnchanged": 12,
+    "ownedServerStopped": true,
+    "ownedChromeWindowClosed": true,
+    "normalActivated": false
+  },
+  "earlierCanonicalV2": {
+    "sourceSha256": "42fff8d3fc8c3e4bf177cc67e6c486fa47fac5c9b4e5fb1374c1658a9456930b",
+    "reviewSha256": "e46f5c2e8c900cd4de014410b5a4bc034e8a46d5618c14aece5098a25b290f3e",
+    "canonicalVerification": {
+      "wrapper": "tests/ocpp201_device_results_ui_test.py",
+      "controlledCases": 46,
+      "seconds": 0.379,
+      "exactBundleInputs": 3,
+      "globalTypeScript": "Passed"
+    }
+  },
+  "loadingFocusCorrection": "Explicit result/report loading focuses the labelled status before the initiating controls are disabled or hidden. Focus remains best-effort and cannot prevent private clearing. Actual browser retest is pending.",
+  "browserRoundV3": {
+    "status": "PartialWithReferencePagingDefect",
+    "sourceSha256": "1fdfc83295e5bad0ebd4a8622f091f7aab6a71d7c90a4e1a8e6d60946cf5edab",
+    "surface": "Actual native Chrome/AX; controlled static callbacks",
+    "observed": [
+      "Pending result and report focus the named loading status with visible outline before disabling controls",
+      "Completed result/report focus moves to the retrieved heading/JSON region",
+      "HTML-like title/description rendered as inert text",
+      "Null expected counts display Unknown",
+      "Local comparison paging shows 1\u201312 then 13\u201324 of25 without new callbacks"
+    ],
+    "defect": "Reference paging advances data but closes its disclosure and focuses the top assessment heading. Corrected open-state/focus candidate required.",
+    "infrastructureInterruption": "A long Tab batch and subsequent tool handle read stalled; documented rebind recovered the same owned page. Interrupted sequence was not counted as passed or product failure.",
+    "mobileActualZoomThemes": "NotRun",
+    "cleanupSha256": "112feb585daeb506a13aefa851da0eb30893126e70932a4c33bfd810e38a9fc6",
+    "ownedWindowAndServerClosed": true,
+    "protectedFilesUnchanged": 164,
+    "sourceAssetToolHashesUnchanged": 12,
+    "normalActivated": false
+  },
+  "earlierCanonicalV3": {
+    "sourceSha256": "1fdfc83295e5bad0ebd4a8622f091f7aab6a71d7c90a4e1a8e6d60946cf5edab",
+    "reviewSha256": "daf024a7f63f922da5fe83a604a8c8f5a6d8f8b5b9c3037195d320df1478a336",
+    "canonicalVerification": {
+      "wrapper": "tests/ocpp201_device_results_ui_test.py",
+      "controlledCases": 46,
+      "seconds": 0.379,
+      "exactBundleInputs": 3,
+      "globalTypeScript": "Passed"
+    }
+  },
+  "pagingCorrection": "Local reference paging preserves explicit disclosure choices and focuses a range marker inside the same comparison. Comparison paging focuses its own range marker. Disposal clears all local view state. Actual browser retest is pending.",
+  "browserRoundV4": {
+    "reportSha256": "62d97c90195b44c5d98192a42608ff4d24dc47a781694ec4835aea356aef4f55",
+    "cleanupSha256": "7b4979c5ddef7f5df6f18a306e115f74f027dd66dd5da151b9750459a095f5f6",
+    "status": "FiniteRenderedChecksPassed",
+    "scope": "Actual native Chrome/AX observations of an unmounted canonical component in an explicitly labelled ControlledUIFixture. Four loopback static assets only; synthetic public DTO callbacks; no API, accounts, database or protocol actions.",
+    "observations": [
+      {
+        "actual": "Natural Tab to Next references, Enter advances 1\u201316 to17\u201332; Tab to Next then Space advances to33\u201348. Disclosure stays open; focus is the named Reference page marker in the same comparison. Further pages reach65\u201370/70 with only Previous available.",
+        "id": "reference-paging",
+        "result": "Passed"
+      },
+      {
+        "actual": "ShiftTab from reference marker to summary, Enter closes. Comparison paging to13\u201324 and back1\u201312 preserves explicit closed state. Reopening retains65\u201370. Local paging does not increase synthetic callback counters.",
+        "id": "explicit-disclosure-choice",
+        "result": "Passed"
+      },
+      {
+        "actual": "Next/Previous comparison paging focuses named Comparison page marker near comparisons, rather than top assessment.",
+        "id": "comparison-paging",
+        "result": "Passed"
+      },
+      {
+        "actual": "Held result and report activated on final snapshot; disabled Load controls leave focus on named Device result status. Result completion focuses latest retrieved assessment; report completion focuses original retained report JSON. Report copy claims inspection, not file save/download completion.",
+        "id": "pending-result-report-focus",
+        "result": "Passed"
+      },
+      {
+        "actual": "Finished, Pending, Absent, NotExecuted, Expired and Unavailable explicitly loaded. Absent/NotExecuted are NotEvaluated. Expired/Unavailable explain private arrays unavailable; missing evidence is not zero.",
+        "id": "six-dto-states",
+        "result": "Passed"
+      },
+      {
+        "actual": "Mismatched Finished displays device Failed separately from common Blocked.",
+        "id": "gate-separation",
+        "result": "Passed"
+      },
+      {
+        "actual": "Loaded Finished\u2192detach\u2192signal source expired\u2192reattach removes old comparisons/report and states private data cleared; callback counts remain8 result/1 report (no automatic request).",
+        "id": "detached-expiry",
+        "result": "Passed"
+      },
+      {
+        "actual": "Hold result\u2192signal access/scope unavailable\u2192release held callback leaves cleared unavailable status and no restored assessment/table; result9/report1/held0.",
+        "id": "obsolete-response",
+        "result": "Passed"
+      },
+      {
+        "actual": "Native Chrome zoom increments110/125/150/175/200%; AX confirms200%. Result labels/counts reflow; focused Previous references and wrapped fingerprints remain visible/operable in inspected region. Native100% restored.",
+        "id": "actual-browser-zoom",
+        "result": "PassedFinite"
+      },
+      {
+        "actual": "Native DevTools Responsive width390 height672, device-preview100%, dark assessment headings/counts reflow. Width320 height672 light component heading/descriptions/buttons/status reflow in inspected region. Attempted740px height was clamped to actual672 after right docking; report uses actual dimensions. Device preview scale is distinct from native browser zoom.",
+        "id": "narrow-themes",
+        "result": "PassedFinite"
+      }
+    ],
+    "limitations": [
+      "No full screen-reader/assistive-technology, whole WCAG, complete rendered contrast or reduced-motion qualification.",
+      "Narrow table horizontal keyboard reach and all data cells were not fully qualified; only finite shown regions and desktop paging/focus were observed.",
+      "Hostile HTML, unknown expected-counts and extra fault-code permutations were not repeated on this final snapshot; prior browser phases and56 controlled canonical cases remain separately scoped.",
+      "No real HTTP, mounted-route, authorization, source-proof, elapsed7-day expiry, automatic expiry signal, download or saved-file qualification. Parent integration is still required.",
+      "Screenshots were displayed by CUA tool only; no local screenshot file export was available.",
+      "Native AX/DevTools infrastructure is not browser-API automation. Earlier long-batch infrastructure failure belongs to historical v3; no product failure inferred."
+    ],
+    "cleanup": {
+      "listenerAbsent": true,
+      "normalServicesUntouched": true,
+      "ownedServerPort": 61524,
+      "ownedServerStopped": true,
+      "ownedWindowClosed": true,
+      "preferences": "Document theme restored light, native zoom100, DevTools bottom docking/400px width/Fit to window/empty full height restored; device toolbar off and DevTools closed before owned window closed. No audio/system theme changes.",
+      "protectedHashesUnchanged": 164,
+      "serverExitCode": 130,
+      "sourceAssetToolHashesUnchanged": 12,
+      "sourceCorrectionsDuringRun": false
+    }
+  },
+  "browserTableFollowup": {
+    "reportSha256": "fbd8e856b2e39933f8ac1268168476cf5e0e6c7845dad6ecff2cc06a42abc9bc",
+    "finiteAudit": {
+      "format": "controlled-device-result-table-browser-audit@1",
+      "createdAt": "2026-12-27T01:34:48.454203+00:00",
+      "classification": "Finite native Chrome/AX and tool-visible screenshot observations; ControlledUIFixture only; canonical component remains unmounted.",
+      "manifestSha256": "4d5b8b0e0d8d5830f89bb0e20e5765f1fe41e8967f0cd300159a2183d2c7537e",
+      "sourcePins": {
+        "apps/console/ocpp201_device_results.ts": "d2ccda909aa17389aa3c9611bd4bdc0423eb95c72e3b35106785662ee584c039",
+        "apps/website/public/site.css": "5f44f5bca72ef9ab2a7a7327b21cb4f16dec255b029adae3610fae1fc97f7ea1",
+        "packages/contracts/ocpp201_device_results.ts": "8a3c147497a4f33cb3341c20b31cf0a1fbfda5a6341b9a324e9956378d5a27bc",
+        "packages/ui/tokens.css": "0a9c21887926c0aacad4155bec4f966262d8a8ed646433fb0110fdedf09e5b4b"
+      },
+      "scope": {
+        "origin": "http://evlab-device-result-table.localhost:61525/",
+        "canonicalEdits": false,
+        "API": false,
+        "accounts": false,
+        "PG": false,
+        "normalRuntimeChanges": false
+      },
+      "checks": [
+        {
+          "id": "controlled-baseline",
+          "state": "Observed",
+          "observations": [
+            "Native Chrome owned one-tab window; ControlledUIFixture label and no API/service calls.",
+            "Initial synthetic result/report callback counts 0/0; viewport1512\u00d7759; document light.",
+            "Baseline reduced-motion=false, html scrollBehavior=smooth, button transitionProperty=all/duration0s/animationName=none."
+          ]
+        },
+        {
+          "id": "desktop-keyboard-table",
+          "state": "Observed",
+          "observations": [
+            "Explicit Mismatched result callback1; completion heading focused. Natural Tab reached named Authored expected and actual device comparisons region.",
+            "Tool-visible screenshot showed visible focus outline, all four headers and values: Expected true, Actual false, Mismatched, original references1.",
+            "Table clientWidth1150/scrollWidth1150/scrollLeft0: fits; no horizontal scrolling claim."
+          ]
+        },
+        {
+          "id": "native-200-table",
+          "state": "Observed",
+          "observations": [
+            "Native Chrome Zoom:200% AX control confirmed, not inferred from viewport.",
+            "Viewport756; table clientWidth706/scrollWidth706/scrollLeft0, fits.",
+            "Natural Tab reached original-reference disclosure with visible outline; screenshot showed title/description, Expected true, Actual false, Mismatched and references. false wrapped within its cell without loss of characters. Enter opened original source references.",
+            "Restored native zoom100 before responsive emulation."
+          ]
+        },
+        {
+          "id": "genuine390-horizontal-keyboard",
+          "state": "Observed",
+          "observations": [
+            "Native DevTools responsive390\u00d7672, preview scale100%, browser zoom100.",
+            "Explicit Load by actual document click focused completion heading; natural Tab reached named table region.",
+            "Right moved scrollLeft0\u219240\u219272; Tab reached rightmost original-reference disclosure; screenshot showed expected/actual/result cells and visible focused disclosure.",
+            "ShiftTab returned table; Left moved72\u219232\u21920. clientWidth348/scrollWidth420."
+          ]
+        },
+        {
+          "id": "genuine320-horizontal-keyboard",
+          "state": "Observed",
+          "observations": [
+            "Native DevTools responsive320\u00d7672, preview100%, browser100.",
+            "Table clientWidth286/scrollWidth420. Right keys moved0\u219240\u2192120\u2192134.",
+            "Tab reached original-reference disclosure at right edge. This is native keyboard region scrolling, not programmatic scroll."
+          ]
+        },
+        {
+          "id": "dark-narrow-rendering",
+          "state": "Observed",
+          "observations": [
+            "Document-only theme toggled dark at320\u00d7672.",
+            "Tool-visible screenshot showed expected true, actual false, mismatch and white visible focus outline on original-reference disclosure; first title column outside view at rightmost scroll as expected.",
+            "No measured contrast or every-cell AT relation inference."
+          ]
+        },
+        {
+          "id": "native-media-reduce",
+          "state": "Observed",
+          "observations": [
+            "Native DevTools Customize\u2192More tools\u2192Rendering; baseline prefers-reduced-motion No emulation.",
+            "Selected prefers-reduced-motion:reduce in native dropdown. Passive readings changed reduced=true, htmlScrollBehavior=auto, buttonTransitionProperty=none/duration0s/animationName=none.",
+            "With reduced mode, table Left key changed scrollLeft134\u219298; Tab and Space opened original reference disclosure, focus remained on disclosure.",
+            "Synthetic result callbacks remained3/report0 during local keyboard/theme/media actions; no extra data IO."
+          ]
+        },
+        {
+          "id": "restore-preferences",
+          "state": "Observed",
+          "observations": [
+            "Rendering restored No emulation; readings reduced=false/html smooth/button transitions all0s/animation none.",
+            "Closed Rendering drawer; restored document light, responsive width400/empty full height, Fit preview, bottom dock, device toolbaroff, DevToolsclosed, native Cmd0 reset.",
+            "Final passive viewport1512\u00d7759; light button label Use dark theme; reduced=false/html smooth. No system audio or OS motion preference changed."
+          ]
+        },
+        {
+          "id": "owned-window-cleanup",
+          "state": "Observed",
+          "observations": [
+            "Closed only owned one-tab Chrome window; subsequent AX checked fixture origin absent without recording owner-page contents.",
+            "CUA completion emitted and ownership released."
+          ]
+        },
+        {
+          "id": "owned-server-and-hash-cleanup",
+          "state": "Verified",
+          "observations": [
+            "Exact server command/UID checked for owned PID22693, SIGINT only that process; exit130 KeyboardInterrupt expected. Port61525 listener absent.",
+            "Protected164 hashes and15 source/fixture/asset hashes exactly unchanged before/after. No PG/account/API resources were started."
+          ]
+        }
+      ],
+      "observedGroups": 10,
+      "defectsObserved": [],
+      "limits": [
+        "No full WCAG, screen-reader/AT or measured contrast qualification.",
+        "Browser media emulation only; no OS reduced-motion setting or exhaustive animation/motion acceptance.",
+        "Reduced-mode explicit reload, skip anchor and multi-page comparisons were Not run; observed local table/disclosure only.",
+        "200% tested full desktop viewport with fitting table; no combined320px+200% or separate zoomed horizontal overflow claim.",
+        "390 light and320 dark inspected; not every viewport\u00d7theme permutation.",
+        "Synthetic DTO/callback only; no mounted product route, actual result HTTP/source/access/expiry/permission/backend/protocol inference.",
+        "Tool-visible screenshots observed but no local screenshot export artifact or screenshot hashes available.",
+        "Pending focus, all six DTO states/races/paging remain separately scoped prior browserV4 and controlled56 evidence, not rerun or recounted here."
+      ],
+      "infrastructureHistory": [
+        "Earlier CUA kernel/session interruption and one screenshot output truncation were recovered; neither counted as product failure nor successful check.",
+        "Native width field CmdA/type initially produced403900; setValue then produced1. Corrected using observed triple-click text selection and typing390/Return, verified actual viewport. No product/source change.",
+        "One offscreen AX click on the dark table was refused; scrolled the owned page, then retried after observing its position."
+      ],
+      "preferencesRestored": true,
+      "CUAReleased": true,
+      "serverExitCode": 130,
+      "hashEvidence": {
+        "inputs-before.json": "a830e9438ce25e2759fcdfeb1fb1e96cb73d60dd8a2d5c7866a7eaf394e0ecde",
+        "inputs-after.json": "a830e9438ce25e2759fcdfeb1fb1e96cb73d60dd8a2d5c7866a7eaf394e0ecde",
+        "protected-before.json": "c6d123bd24887ed7bbdf18ec9a6780432ac124d6a45a1cbb9548cca66f5767fe",
+        "protected-after.json": "c6d123bd24887ed7bbdf18ec9a6780432ac124d6a45a1cbb9548cca66f5767fe",
+        "server-cleanup.json": "e3eb457c81ba5388f52d0ddceb79d09c6177a69609a3625c1a068ff3b3a56480"
+      },
+      "sourceAssetsUnchanged": true,
+      "protectedUnchanged": 164,
+      "inputHashesUnchanged": 15,
+      "priorEvidence": ".local/dev046-device-result-browser-v4/browser-round1/report.json",
+      "priorEvidenceSeparate": true
+    },
+    "scope": "Additional finite table keyboard/data-cell and browser reduced-motion emulation observations on unchanged UI bytes; not cumulative full accessibility acceptance."
+  }
+}

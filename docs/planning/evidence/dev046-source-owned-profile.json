@@ -1,0 +1,1037 @@
+{
+  "format": "dev046-source-owned-profile@1",
+  "title": "Measure the remaining native reply-planning delay",
+  "description": "Passive matched-source timing on the source-owned guard graph. A collected diagnostic does not imply a successful control or result gate.",
+  "status": "Collected_NodePassed_PerryTimedOut",
+  "normalActivated": false,
+  "canonicalChanges": false,
+  "reportSha256": {
+    "node": "a1d39779703258ab6c8529e20d50a250f36189d4482bb3374bd3e315359879f5",
+    "perry": "41c188e9b85fa6f20dba13593d3f397c77d0d37154dfc80c59866ed341fe5bd6",
+    "comparison": "5b0c6afa6cfa11617f78b9c630fd7bd9838c58eda4b63828f0822e57afa4dc33"
+  },
+  "safeComparison": {
+    "applicationPlanAttributionLimit": "Metrics and SQL families are phase-wide or timer/allocation-window aggregates; there is no per-query/method start-end log scoped to only ApplicationPlan. Exact subawait/leaf attribution inside plan cannot be reconstructed.",
+    "engines": {
+      "Node": {
+        "PGStoppedAndRemoved": true,
+        "RPCtimerToFinishMs": 1884.8595000000005,
+        "allocationMs": 238.3145000000004,
+        "applicationWrittenPhaseMs": 393.31224999999995,
+        "collection": "Collected",
+        "cpuMeaning": "Whole client process CPU; not per-method exclusive CPU and excludes PG server process",
+        "events": [
+          {
+            "atMs": 1746.4735,
+            "ordinal": 3,
+            "remainingMs": 2917.558833,
+            "stage": "Rpc.TimerCreated"
+          },
+          {
+            "atMs": 1814.009208,
+            "ordinal": 3,
+            "remainingMs": 2850.025875,
+            "stage": "Rpc.AllocationBegin"
+          },
+          {
+            "atMs": 2052.3237080000004,
+            "ordinal": 3,
+            "remainingMs": 2611.7054169999997,
+            "stage": "Rpc.AllocationEnd"
+          },
+          {
+            "atMs": 2162.3304580000004,
+            "ordinal": 3,
+            "remainingMs": 2501.6973749999997,
+            "stage": "Rpc.RequestCaptureComplete"
+          },
+          {
+            "atMs": 2162.3316670000004,
+            "ordinal": 3,
+            "remainingMs": 2501.692917,
+            "stage": "Rpc.ApplicationWrittenBegin"
+          },
+          {
+            "atMs": 2270.188,
+            "ordinal": 3,
+            "remainingMs": 2393.840167,
+            "stage": "Wire.RequestCaptureComplete"
+          },
+          {
+            "atMs": 2353.8176670000003,
+            "ordinal": 3,
+            "remainingMs": 2310.2102499999996,
+            "stage": "Wire.ReceiveAuthorityBegin"
+          },
+          {
+            "atMs": 2536.2340830000003,
+            "ordinal": 3,
+            "remainingMs": 2127.7950829999995,
+            "stage": "Wire.ReceiveAuthorityEnd"
+          },
+          {
+            "atMs": 2536.235208,
+            "ordinal": 3,
+            "remainingMs": 2127.789417,
+            "stage": "Wire.ApplicationPlanBegin"
+          },
+          {
+            "atMs": 2555.6439170000003,
+            "ordinal": 3,
+            "remainingMs": 2108.384542,
+            "stage": "Rpc.ApplicationWrittenEnd"
+          },
+          {
+            "atMs": 3391.2555420000003,
+            "ordinal": 3,
+            "remainingMs": 1272.7723749999996,
+            "stage": "Wire.ApplicationPlanEnd"
+          },
+          {
+            "atMs": 3411.2475830000003,
+            "ordinal": 3,
+            "remainingMs": 1252.779208,
+            "stage": "Rpc.ReplyIngress"
+          },
+          {
+            "atMs": 3631.314625,
+            "ordinal": 3,
+            "remainingMs": 1032.713417,
+            "stage": "Rpc.ResponseCaptureComplete"
+          },
+          {
+            "atMs": 3631.328667,
+            "ordinal": 3,
+            "remainingMs": 1032.6968749999996,
+            "stage": "Rpc.FinishSuccess"
+          }
+        ],
+        "extraSQL": 0,
+        "groupGone": true,
+        "observerValid": true,
+        "originalDeadlineAtTimerRemainingMs": 2917.558833,
+        "originalFailure": null,
+        "originalOutcomePassed": true,
+        "phaseMetricWarning": "Not application-plan-exclusive; also includes concurrent requester work and other Set phase operations",
+        "phaseWallMs": 2536.5498749999997,
+        "phaseWideMetrics": {
+          "AuthoritySQL.assertResource": {
+            "calls": 256,
+            "failures": 0,
+            "maxMs": 0.992040999999972,
+            "totalMs": 156.6193229999983
+          },
+          "AuthoritySQL.assertRun": {
+            "calls": 764,
+            "failures": 0,
+            "maxMs": 2.111499999999978,
+            "totalMs": 760.4184520000083
+          },
+          "BoundCurrent.assertCurrent": {
+            "calls": 16,
+            "failures": 0,
+            "maxMs": 123.58337500000016,
+            "totalMs": 610.1480000000001
+          },
+          "Crypto.Canonical": {
+            "calls": 83685,
+            "failures": 0,
+            "maxMs": 0.1483330000000933,
+            "totalMs": 402.12303299999326
+          },
+          "Crypto.HashInclusive": {
+            "calls": 51655,
+            "failures": 0,
+            "maxMs": 0.15166699999963384,
+            "totalMs": 357.9884130000112
+          },
+          "Crypto.HashSelf": {
+            "calls": 51655,
+            "failures": 0,
+            "maxMs": 0.05720900000005713,
+            "totalMs": 63.897331000004385
+          },
+          "Established.checkHuman": {
+            "calls": 639,
+            "failures": 0,
+            "maxMs": 0.2052920000000995,
+            "totalMs": 77.23949499999253
+          },
+          "Established.scope": {
+            "calls": 1916,
+            "failures": 0,
+            "maxMs": 0.5307910000001357,
+            "totalMs": 213.234428999996
+          },
+          "Execution.active": {
+            "calls": 45,
+            "failures": 0,
+            "maxMs": 219.90620899999976,
+            "totalMs": 3474.7097129999984
+          },
+          "Execution.current": {
+            "calls": 208,
+            "failures": 0,
+            "maxMs": 6.214500000000044,
+            "totalMs": 937.3737189999965
+          },
+          "Execution.one": {
+            "calls": 360,
+            "failures": 0,
+            "maxMs": 6.20208300000013,
+            "totalMs": 1677.0870470000007
+          },
+          "IdentitySource.read": {
+            "calls": 44,
+            "failures": 0,
+            "maxMs": 1.0924169999998412,
+            "totalMs": 36.2371280000018
+          },
+          "OriginalAuthority.assertCommand": {
+            "calls": 255,
+            "failures": 0,
+            "maxMs": 5.786416999999801,
+            "totalMs": 1236.3151669999966
+          },
+          "OriginalAuthority.assertSession": {
+            "calls": 126,
+            "failures": 0,
+            "maxMs": 4.849583999999595,
+            "totalMs": 391.0834610000022
+          },
+          "OriginalAuthority.checkFreshTail": {
+            "calls": 894,
+            "failures": 0,
+            "maxMs": 0.026374999999916326,
+            "totalMs": 1.9710350000004837
+          },
+          "PreparedSelect.copyFixedPreparedSelect": {
+            "calls": 4659,
+            "failures": 0,
+            "maxMs": 0.02445899999975154,
+            "totalMs": 12.482076999993524
+          },
+          "Runtime.ensure": {
+            "calls": 16,
+            "failures": 0,
+            "maxMs": 123.58875000000035,
+            "totalMs": 610.2671660000003
+          },
+          "SourcePolicy.admissionSealRows": {
+            "calls": 2900,
+            "failures": 0,
+            "maxMs": 0.36958400000003166,
+            "totalMs": 357.16593499999635
+          },
+          "SourcePolicy.safeEntry": {
+            "calls": 6,
+            "failures": 0,
+            "maxMs": 0.06712500000003274,
+            "totalMs": 0.23579200000040146
+          },
+          "SourcePolicy.sealRows": {
+            "calls": 2400,
+            "failures": 0,
+            "maxMs": 0.44316699999990306,
+            "totalMs": 363.2409110000142
+          },
+          "SourceSQL.admissionRow": {
+            "calls": 3027,
+            "failures": 0,
+            "maxMs": 0.009625000000141881,
+            "totalMs": 1.8229130000054283
+          },
+          "SourceSQL.readRunGuardForSource": {
+            "calls": 1528,
+            "failures": 0,
+            "maxMs": 1.0251659999994445,
+            "totalMs": 457.3377039999991
+          }
+        },
+        "processCpuMs": 1561.404,
+        "protected164Unchanged": true,
+        "receiverApplicationPlanMs": 855.0203340000003,
+        "receiverAuthorityMs": 182.41641600000003,
+        "receiverPlanEndRemainingOriginalDeadlineMs": 1272.7723749999996,
+        "reportSha256": "a1d39779703258ab6c8529e20d50a250f36189d4482bb3374bd3e315359879f5",
+        "sourceUnchanged": true,
+        "sqlAwaitUnionMs": 2060.965813000005,
+        "sqlFamilies": {
+          "BEGIN": {
+            "calls": 56,
+            "failures": 0,
+            "maxAwaitMs": 0.18145800000002055,
+            "totalAwaitMs": 5.411039000000983
+          },
+          "BatchSource": {
+            "calls": 89,
+            "failures": 0,
+            "maxAwaitMs": 0.5589999999997417,
+            "totalAwaitMs": 29.661747999999534
+          },
+          "COMMIT": {
+            "calls": 56,
+            "failures": 0,
+            "maxAwaitMs": 0.7279160000002776,
+            "totalAwaitMs": 18.483332999998765
+          },
+          "CurrentAccount": {
+            "calls": 639,
+            "failures": 0,
+            "maxAwaitMs": 0.2022079999997004,
+            "totalAwaitMs": 74.59706399999914
+          },
+          "FixtureDirectory": {
+            "calls": 60,
+            "failures": 0,
+            "maxAwaitMs": 0.2599159999999756,
+            "totalAwaitMs": 6.641297999998869
+          },
+          "InsertSourceMetadata": {
+            "calls": 13,
+            "failures": 0,
+            "maxAwaitMs": 0.3466670000002523,
+            "totalAwaitMs": 3.844417000000476
+          },
+          "InsertSourcePayload": {
+            "calls": 13,
+            "failures": 0,
+            "maxAwaitMs": 0.31854199999997945,
+            "totalAwaitMs": 2.599415000000363
+          },
+          "LocalPlanner": {
+            "calls": 55,
+            "failures": 0,
+            "maxAwaitMs": 0.16520799999989322,
+            "totalAwaitMs": 5.039668000001029
+          },
+          "OnlineReservation": {
+            "calls": 40,
+            "failures": 0,
+            "maxAwaitMs": 0.34149999999999636,
+            "totalAwaitMs": 8.928791999999476
+          },
+          "OriginalEffect": {
+            "calls": 61,
+            "failures": 0,
+            "maxAwaitMs": 1.2248329999997623,
+            "totalAwaitMs": 15.335332999999082
+          },
+          "OriginalEntry": {
+            "calls": 605,
+            "failures": 0,
+            "maxAwaitMs": 1.046542000000045,
+            "totalAwaitMs": 114.64696000000413
+          },
+          "OriginalProducer": {
+            "calls": 122,
+            "failures": 0,
+            "maxAwaitMs": 1.8180409999999938,
+            "totalAwaitMs": 22.97008599999981
+          },
+          "OriginalRequest": {
+            "calls": 1,
+            "failures": 0,
+            "maxAwaitMs": 0.5039170000000013,
+            "totalAwaitMs": 0.5039170000000013
+          },
+          "OriginalResource": {
+            "calls": 630,
+            "failures": 0,
+            "maxAwaitMs": 1.124458999999888,
+            "totalAwaitMs": 147.89381700000672
+          },
+          "OriginalWire": {
+            "calls": 237,
+            "failures": 0,
+            "maxAwaitMs": 1.4013749999999163,
+            "totalAwaitMs": 41.81408099999635
+          },
+          "OtherFixedSQL": {
+            "calls": 2,
+            "failures": 0,
+            "maxAwaitMs": 1.2042919999998958,
+            "totalAwaitMs": 1.7834589999999935
+          },
+          "PreparedAdmission": {
+            "calls": 1499,
+            "failures": 0,
+            "maxAwaitMs": 1.374749999999949,
+            "totalAwaitMs": 334.33580200000415
+          },
+          "PreparedAuthorityRequest": {
+            "calls": 1028,
+            "failures": 0,
+            "maxAwaitMs": 0.4957089999998061,
+            "totalAwaitMs": 151.268981000002
+          },
+          "PreparedMembership": {
+            "calls": 1916,
+            "failures": 0,
+            "maxAwaitMs": 0.5181659999998374,
+            "totalAwaitMs": 197.5374889999946
+          },
+          "PreparedRunGuard": {
+            "calls": 1528,
+            "failures": 0,
+            "maxAwaitMs": 1.015875000000051,
+            "totalAwaitMs": 452.5059680000086
+          },
+          "RunFence": {
+            "calls": 110,
+            "failures": 0,
+            "maxAwaitMs": 0.422874999999749,
+            "totalAwaitMs": 16.505331000000297
+          },
+          "RuntimeCursor": {
+            "calls": 45,
+            "failures": 0,
+            "maxAwaitMs": 0.517917000000125,
+            "totalAwaitMs": 6.788335000000416
+          },
+          "WorkspaceLock": {
+            "calls": 55,
+            "failures": 0,
+            "maxAwaitMs": 111.44429200000013,
+            "totalAwaitMs": 1085.242045
+          }
+        },
+        "sqlQueryCalls": 8860,
+        "sqlQuerySummedAwaitMs": 2744.338378000015,
+        "stderrBytes": 0,
+        "submitMs": 2529.6511250000003,
+        "summedAwaitWarning": "Overlapping per-client awaits; never add to CPU or method totals"
+      },
+      "Perry": {
+        "PGStoppedAndRemoved": true,
+        "RPCtimerToFinishMs": 2825.4415,
+        "allocationMs": 468.87887500000033,
+        "applicationWrittenPhaseMs": 761.7727079999995,
+        "collection": "Collected",
+        "cpuMeaning": "Whole client process CPU; not per-method exclusive CPU and excludes PG server process",
+        "events": [
+          {
+            "atMs": 2923.2793330000004,
+            "ordinal": 3,
+            "remainingMs": 2824.8314589999995,
+            "stage": "Rpc.TimerCreated"
+          },
+          {
+            "atMs": 3070.5669580000003,
+            "ordinal": 3,
+            "remainingMs": 2677.544,
+            "stage": "Rpc.AllocationBegin"
+          },
+          {
+            "atMs": 3539.4458330000007,
+            "ordinal": 3,
+            "remainingMs": 2208.6636249999997,
+            "stage": "Rpc.AllocationEnd"
+          },
+          {
+            "atMs": 3736.828875,
+            "ordinal": 3,
+            "remainingMs": 2011.2809589999997,
+            "stage": "Rpc.RequestCaptureComplete"
+          },
+          {
+            "atMs": 3736.8306250000005,
+            "ordinal": 3,
+            "remainingMs": 2011.2765,
+            "stage": "Rpc.ApplicationWrittenBegin"
+          },
+          {
+            "atMs": 3938.272291,
+            "ordinal": 3,
+            "remainingMs": 1809.8371669999997,
+            "stage": "Wire.RequestCaptureComplete"
+          },
+          {
+            "atMs": 4096.116333000001,
+            "ordinal": 3,
+            "remainingMs": 1651.9932089999993,
+            "stage": "Wire.ReceiveAuthorityBegin"
+          },
+          {
+            "atMs": 4459,
+            "ordinal": 3,
+            "remainingMs": 1289.1094169999997,
+            "stage": "Wire.ReceiveAuthorityEnd"
+          },
+          {
+            "atMs": 4459.001166,
+            "ordinal": 3,
+            "remainingMs": 1289.1057499999988,
+            "stage": "Wire.ApplicationPlanBegin"
+          },
+          {
+            "atMs": 4498.603333,
+            "ordinal": 3,
+            "remainingMs": 1249.5065839999997,
+            "stage": "Rpc.ApplicationWrittenEnd"
+          },
+          {
+            "atMs": 5748.719791,
+            "ordinal": 3,
+            "remainingMs": -0.6102080000000569,
+            "stage": "Rpc.FinishError"
+          },
+          {
+            "atMs": 6309.125916,
+            "ordinal": 3,
+            "remainingMs": -561.0164160000004,
+            "stage": "Wire.ApplicationPlanEnd"
+          }
+        ],
+        "extraSQL": 0,
+        "groupGone": true,
+        "observerValid": true,
+        "originalDeadlineAtTimerRemainingMs": 2824.8314589999995,
+        "originalFailure": {
+          "code": "NATIVE_CONTROL_REPLY_NOT_RECEIVED",
+          "lastControl": {
+            "kind": "WriteSettings",
+            "response": "Unavailable",
+            "submitAwaitMs": 3763.9076249999994,
+            "transport": "TimedOut"
+          },
+          "stage": "ActualNativeControl:WriteSettings"
+        },
+        "originalOutcomePassed": false,
+        "phaseMetricWarning": "Not application-plan-exclusive; also includes concurrent requester work and other Set phase operations",
+        "phaseWallMs": 3772.9609579999997,
+        "phaseWideMetrics": {
+          "AuthoritySQL.assertResource": {
+            "calls": 188,
+            "failures": 0,
+            "maxMs": 2.0826670000005834,
+            "totalMs": 221.58512699999756
+          },
+          "AuthoritySQL.assertRun": {
+            "calls": 580,
+            "failures": 0,
+            "maxMs": 3.7993340000002718,
+            "totalMs": 1244.4746979999973
+          },
+          "BoundCurrent.assertCurrent": {
+            "calls": 16,
+            "failures": 0,
+            "maxMs": 208.93695899999966,
+            "totalMs": 1305.1169580000005
+          },
+          "Crypto.Canonical": {
+            "calls": 63754,
+            "failures": 0,
+            "maxMs": 0.8799169999992955,
+            "totalMs": 510.21605700022974
+          },
+          "Crypto.HashInclusive": {
+            "calls": 39260,
+            "failures": 0,
+            "maxMs": 0.8834169999990991,
+            "totalMs": 423.54737100003376
+          },
+          "Crypto.HashSelf": {
+            "calls": 39260,
+            "failures": 0,
+            "maxMs": 0.05762499999946158,
+            "totalMs": 53.94139999983008
+          },
+          "Established.checkHuman": {
+            "calls": 479,
+            "failures": 0,
+            "maxMs": 0.4917920000007143,
+            "totalMs": 101.33245199999055
+          },
+          "Established.scope": {
+            "calls": 1436,
+            "failures": 0,
+            "maxMs": 1.2048749999999018,
+            "totalMs": 280.5418750000117
+          },
+          "Execution.active": {
+            "calls": 38,
+            "failures": 0,
+            "maxMs": 398.1930830000001,
+            "totalMs": 5094.4933329999985
+          },
+          "Execution.current": {
+            "calls": 169,
+            "failures": 0,
+            "maxMs": 12.439624999999978,
+            "totalMs": 1546.231247000006
+          },
+          "Execution.one": {
+            "calls": 268,
+            "failures": 0,
+            "maxMs": 13.250165999999808,
+            "totalMs": 2525.8527019999974
+          },
+          "IdentitySource.read": {
+            "calls": 42,
+            "failures": 0,
+            "maxMs": 2.7230420000000777,
+            "totalMs": 74.65895899999805
+          },
+          "OriginalAuthority.assertCommand": {
+            "calls": 187,
+            "failures": 0,
+            "maxMs": 12.38687499999969,
+            "totalMs": 1837.3761680000066
+          },
+          "OriginalAuthority.assertSession": {
+            "calls": 102,
+            "failures": 0,
+            "maxMs": 7.542542000000594,
+            "totalMs": 652.598421000007
+          },
+          "OriginalAuthority.checkFreshTail": {
+            "calls": 666,
+            "failures": 0,
+            "maxMs": 0.010833000000275206,
+            "totalMs": 1.9534679999883338
+          },
+          "PreparedSelect.copyFixedPreparedSelect": {
+            "calls": 3429,
+            "failures": 0,
+            "maxMs": 0.7232919999996739,
+            "totalMs": 32.82910999996284
+          },
+          "Runtime.ensure": {
+            "calls": 16,
+            "failures": 0,
+            "maxMs": 208.9509169999992,
+            "totalMs": 1305.3549580000017
+          },
+          "SourcePolicy.admissionSealRows": {
+            "calls": 2203,
+            "failures": 0,
+            "maxMs": 1.2340829999998277,
+            "totalMs": 662.2393969999812
+          },
+          "SourcePolicy.safeEntry": {
+            "calls": 5,
+            "failures": 0,
+            "maxMs": 0.09404099999983373,
+            "totalMs": 0.22316599999840037
+          },
+          "SourcePolicy.sealRows": {
+            "calls": 1815,
+            "failures": 0,
+            "maxMs": 1.2856659999997646,
+            "totalMs": 621.6701900000248
+          },
+          "SourceSQL.admissionRow": {
+            "calls": 2289,
+            "failures": 0,
+            "maxMs": 0.00949999999920692,
+            "totalMs": 2.3988799999979165
+          },
+          "SourceSQL.readRunGuardForSource": {
+            "calls": 1160,
+            "failures": 0,
+            "maxMs": 1.6617919999998776,
+            "totalMs": 729.1581300000021
+          }
+        },
+        "processCpuMs": 2661.81,
+        "protected164Unchanged": true,
+        "receiverApplicationPlanMs": 1850.12475,
+        "receiverAuthorityMs": 362.88366699999915,
+        "receiverPlanEndRemainingOriginalDeadlineMs": -561.0164160000004,
+        "reportSha256": "41c188e9b85fa6f20dba13593d3f397c77d0d37154dfc80c59866ed341fe5bd6",
+        "sourceUnchanged": true,
+        "sqlAwaitUnionMs": 2954.338094000058,
+        "sqlFamilies": {
+          "BEGIN": {
+            "calls": 49,
+            "failures": 0,
+            "maxAwaitMs": 0.4040419999992082,
+            "totalAwaitMs": 7.2092089999969176
+          },
+          "BatchSource": {
+            "calls": 76,
+            "failures": 0,
+            "maxAwaitMs": 0.8354159999994408,
+            "totalAwaitMs": 39.10716600000205
+          },
+          "COMMIT": {
+            "calls": 48,
+            "failures": 0,
+            "maxAwaitMs": 1.2695839999996679,
+            "totalAwaitMs": 23.19583500000408
+          },
+          "CurrentAccount": {
+            "calls": 479,
+            "failures": 0,
+            "maxAwaitMs": 0.47333400000024994,
+            "totalAwaitMs": 96.2600009999851
+          },
+          "FixtureDirectory": {
+            "calls": 49,
+            "failures": 0,
+            "maxAwaitMs": 0.34704199999987395,
+            "totalAwaitMs": 8.389621999996962
+          },
+          "InsertSourceMetadata": {
+            "calls": 10,
+            "failures": 0,
+            "maxAwaitMs": 0.4663749999999709,
+            "totalAwaitMs": 3.940959999998995
+          },
+          "InsertSourcePayload": {
+            "calls": 10,
+            "failures": 0,
+            "maxAwaitMs": 0.3195420000001832,
+            "totalAwaitMs": 2.6752940000023955
+          },
+          "LocalPlanner": {
+            "calls": 48,
+            "failures": 0,
+            "maxAwaitMs": 0.6047920000000886,
+            "totalAwaitMs": 7.360752000003686
+          },
+          "OnlineReservation": {
+            "calls": 38,
+            "failures": 0,
+            "maxAwaitMs": 1.188958000000639,
+            "totalAwaitMs": 14.567418999998154
+          },
+          "OriginalEffect": {
+            "calls": 44,
+            "failures": 0,
+            "maxAwaitMs": 1.5507910000005722,
+            "totalAwaitMs": 16.794082000003073
+          },
+          "OriginalEntry": {
+            "calls": 454,
+            "failures": 0,
+            "maxAwaitMs": 1.3865829999995185,
+            "totalAwaitMs": 142.1351570000088
+          },
+          "OriginalProducer": {
+            "calls": 94,
+            "failures": 0,
+            "maxAwaitMs": 1.2524579999999332,
+            "totalAwaitMs": 32.45466499999611
+          },
+          "OriginalRequest": {
+            "calls": 1,
+            "failures": 0,
+            "maxAwaitMs": 0.483208999999988,
+            "totalAwaitMs": 0.483208999999988
+          },
+          "OriginalResource": {
+            "calls": 457,
+            "failures": 0,
+            "maxAwaitMs": 1.2915830000001733,
+            "totalAwaitMs": 168.5375250000102
+          },
+          "OriginalWire": {
+            "calls": 172,
+            "failures": 0,
+            "maxAwaitMs": 0.45016699999951015,
+            "totalAwaitMs": 43.89966400000367
+          },
+          "OtherFixedSQL": {
+            "calls": 2,
+            "failures": 0,
+            "maxAwaitMs": 1.6429999999995744,
+            "totalAwaitMs": 2.3503329999994094
+          },
+          "PreparedAdmission": {
+            "calls": 1129,
+            "failures": 0,
+            "maxAwaitMs": 5.633957999999893,
+            "totalAwaitMs": 528.8733619999957
+          },
+          "PreparedAuthorityRequest": {
+            "calls": 758,
+            "failures": 0,
+            "maxAwaitMs": 1.2302089999998316,
+            "totalAwaitMs": 220.70379100002674
+          },
+          "PreparedMembership": {
+            "calls": 1436,
+            "failures": 0,
+            "maxAwaitMs": 1.165208000000348,
+            "totalAwaitMs": 243.48383800000556
+          },
+          "PreparedRunGuard": {
+            "calls": 1160,
+            "failures": 0,
+            "maxAwaitMs": 1.6522500000000946,
+            "totalAwaitMs": 721.7971460000008
+          },
+          "RunFence": {
+            "calls": 95,
+            "failures": 0,
+            "maxAwaitMs": 1.8916250000002037,
+            "totalAwaitMs": 27.239833999994516
+          },
+          "RuntimeCursor": {
+            "calls": 44,
+            "failures": 0,
+            "maxAwaitMs": 1.2424169999994774,
+            "totalAwaitMs": 12.603080999998838
+          },
+          "WorkspaceLock": {
+            "calls": 48,
+            "failures": 0,
+            "maxAwaitMs": 200.95970799999986,
+            "totalAwaitMs": 1554.6788739999988
+          }
+        },
+        "sqlQueryCalls": 6701,
+        "sqlQuerySummedAwaitMs": 3918.7408190000306,
+        "stderrBytes": 0,
+        "submitMs": 3763.9075000000003,
+        "summedAwaitWarning": "Overlapping per-client awaits; never add to CPU or method totals"
+      }
+    },
+    "format": "dev046-source-owned-firstset-passive-comparison@1",
+    "meaning": "Actual sequential FirstSet profiles; observer overhead included. Totals and work completion differ. No equivalent-work speedup or native success inference.",
+    "unmeasuredLeaves": [
+      "closed field checks",
+      "freeze/deep snapshot",
+      "effect state parsing/cloning separate from canonical",
+      "exact per-effect subawait spans"
+    ]
+  },
+  "measuredBoundary": {
+    "nodeReceiverPlanMs": 855.02,
+    "perryReceiverPlanMs": 1850.125,
+    "perryPlanEndedAfterOriginalDeadlineMs": 561.016,
+    "perryPreparedCopyInclusiveMs": 32.829,
+    "perryAdmissionDecodeInclusiveMs": 2.399,
+    "overlap": "Requester written callback overlaps first receiver work. Query awaits, method spans, CPU and disjoint temporal occupancy are not additive."
+  },
+  "decision": "No optimization selected. Further callback-scoped measurement is needed; no guard/context/owner/final-tail removal, source/permission cache or timeout increase.",
+  "notRun": [
+    "Successful native FirstSet/four-control completion",
+    "Callback-scoped leaf attribution beyond the sealed measurement",
+    "Current combined worker/result/API/client/UI activation",
+    "Final fresh install"
+  ],
+  "receiverV2NativeMechanics": {
+    "status": "PassedTinyNativeOnly",
+    "historicalPreA": true,
+    "currentCombinedClaim": false,
+    "buildReport": ".local/dev046-source-owned-profile-v2/tiny-native-v2-build-round1/report.json",
+    "buildReportSha256": "e8d5b39e3a84944392762f557b781e72428143910bbf3991ee7abf5c973a2adf",
+    "runReport": ".local/dev046-source-owned-profile-v2/tiny-native-v2-run-round1/report.json",
+    "runReportSha256": "0c0dfc25da47040042adc38c7dfced997eb21830c364cc7bb92dd1d5e0be182f",
+    "buildSeconds": 4.556,
+    "noargsSeconds": 0.647,
+    "capturedBuildInputs": 899,
+    "capturedRunInputs": 900,
+    "protected164Unchanged": true,
+    "ownedGroupsGone": true,
+    "PG": false,
+    "productActions": 0,
+    "workflowNativeSuccess": false,
+    "next": "Separate actualNode profile and native profile compile/run; original3s remains unchanged."
+  },
+  "receiverV2Node": {
+    "status": "Collected",
+    "outcomePassed": true,
+    "report": ".local/dev046-source-owned-profile-v2/receiver-v2-Node-round1/report.json",
+    "reportSha256": "984e0c1102241e5a4c0641c92c44919e4fc98d4756765e41cea4684b4f6df037",
+    "seconds": 8.497,
+    "capturedInputs": 941,
+    "protected164Unchanged": true,
+    "sourceUnchanged": true,
+    "observerValid": true,
+    "receiverWindows": 18,
+    "syncRootLabels": 9,
+    "originalTimerCount": 1,
+    "ownedResourcesRemoved": true,
+    "historicalPreA": true,
+    "currentCombinedClaim": false,
+    "nativeMatchingProfile": "NotRun"
+  },
+  "receiverV2Perry": {
+    "status": "Collected",
+    "outcomePassed": false,
+    "report": ".local/dev046-source-owned-profile-v2/receiver-v2-Perry-round1/report.json",
+    "reportSha256": "547eceacb8d098bf6833bc4c1075e3d17aa9adcb7fc770cbe84dcd5696c49899",
+    "seconds": 10.825,
+    "capturedBaseInputs": 964,
+    "withApprovedArtifacts": 967,
+    "protected164Unchanged": true,
+    "sourceUnchanged": true,
+    "observerValid": true,
+    "receiverWindows": 18,
+    "syncRootLabels": 9,
+    "originalTimerCount": 1,
+    "ownedResourcesRemoved": true,
+    "historicalPreA": true,
+    "currentCombinedClaim": false,
+    "nativeControlStatus": "FirstSetTimesOut; Get/Availability/Reset NotRun",
+    "optimizationSelected": false
+  },
+  "freezeOptimizationExperiment": {
+    "status": "NotSelected_NoUsefulInclusiveWin",
+    "receipt": ".local/dev046-json-freeze-nonselection/receipt.json",
+    "receiptSha256": "1e093eb4497fd7ec05acbc7c43643a62cb9228dbc752f7501618e16e25040b8d",
+    "canonicalPromoted": false,
+    "nodeMedianTraversalMs": {
+      "baseline": 3.170416,
+      "candidate": 3.980708
+    },
+    "nodeMedianInclusiveMs": {
+      "baseline": 8.801708,
+      "candidate": 9.362291
+    },
+    "perryMedianTraversalMs": {
+      "baseline": 14.513833,
+      "candidate": 14.175417
+    },
+    "perryMedianInclusiveMs": {
+      "baseline": 21.963416,
+      "candidate": 30.745417
+    },
+    "boundary": "Equal-work separate pure benchmark; no whole-RPC saving or timing qualification inferred."
+  },
+  "fixedKeyEncodingPreparation": {
+    "status": "ControlledStableIntrinsic72Only_NoBenchmarkOrPromotion",
+    "report": ".local/dev046-canonical-key-candidate/preparation-report-v2.json",
+    "reportSha256": "600b234817d814565c20be7f2b789a15f2403c9c36d9b892a5874c8a229cf69e",
+    "controlledCases": 72,
+    "strictTypeScript": "Passed",
+    "closedInputs": 12,
+    "explicitWiderContractDifferences": 2,
+    "canonicalChanged": false,
+    "hashChanged": false,
+    "genericFreezeChanged": false,
+    "native": "NotRun",
+    "benchmark": "NotRun",
+    "history": "First wrapper failed after successful controlled output because Python splitlines split legal Unicode line separators within a JSON string. Exact failure/output preserved; separate V2 parses the complete JSON document. Original12 authored inputs unchanged.",
+    "limitation": "Pure stable-standard-intrinsic experiment cannot replace the wider generic serializer contract. No native control timing improvement inferred."
+  },
+  "guardedKeyEncodingExperiment": {
+    "status": "NodeControlled89Passed_NativeBuildPassed_NativeFunctionalFailed_NoPromotion",
+    "trustedStandardIntrinsicStartup": true,
+    "canonicalChanged": false,
+    "generalHashAndFreezeChanged": false,
+    "nativeBuild": {
+      "report": ".local/dev046-guarded-key-qualification/functional-native-build-round1/report.json",
+      "reportSha256": "d58d0e08432ff1f6a1f1c3ee471cea41a7bb7e05cba036e62b6caa631e4ea2cd",
+      "passed": true,
+      "buildSeconds": 4.958,
+      "noargsSeconds": 0.932,
+      "capturedInputs": 2000,
+      "sourceUnchanged": true,
+      "protected164Unchanged": true
+    },
+    "nativeFunctional": {
+      "report": ".local/dev046-guarded-key-qualification/functional-Perry-round1/report.json",
+      "reportSha256": "7da304a832b7c61b8b1e52d96d45b1602e99184478afb96afc1f171c0a186c16",
+      "status": "Failed",
+      "seconds": 0.049,
+      "exitCode": 1,
+      "stderrBytes": 191,
+      "safeCaseSummaryEmitted": false,
+      "sourceInputs": 2001,
+      "sourceUnchanged": true,
+      "protected164Unchanged": true,
+      "processGroupGone": true,
+      "cause": "TypeError: Function has non-object prototype undefined in instanceof check; exact case/root cause not yet identified. JSONDecodeError is the wrapper consequence of empty stdout.",
+      "casesPassed": "Unknown_NotInferred"
+    },
+    "nodeTimedBody": "V3PassedFiniteControlledTiming",
+    "nativeTimedBuildAndBody": "V3BuildPassed_BodyFailedMemoryGuard",
+    "wholeRpcSavingClaim": false,
+    "next": "Prepare isolated pinned-runtime native PostgreSQL-binding compatibility investigation; no production dependency/driver change.",
+    "nativeAssertionDiagnostic": {
+      "probeReport": ".local/dev046-guarded-key-native-diagnostic/probe-native-run-round1/report.json",
+      "caseSummary": "Separate native diagnostic completed45 and failed case46 thrown getter identity assertion; native assert.throws arrow predicates invoke zero predicate calls and throw TypeError. Original89 remains Failed.",
+      "provenance": "See immutable diagnostic reports; no original test or product patch.",
+      "probeReportSha256": "4f02da87dfe29e1794dbc0e569a12a9faf17ba70f92fb92adb5e645cea1e3273",
+      "caseTaggedReport": ".local/dev046-guarded-key-native-diagnostic/diagnostic-native-run-round1/report.json",
+      "caseTaggedReportSha256": "ff12598b4655d5522393e6473cd5f42c70826c57bc452bbe786968e538bafad6"
+    },
+    "faithfulTestHarnessSuccessor": {
+      "review": ".local/dev046-guarded-key-faithful-harness/native-review-v2.json",
+      "reviewSha256": "2cadf20735990db74fe00ce6b66e4d8adbbd888c8537d8d9a5fc528e089ef7f8",
+      "exactTestChanges": "Two unsupported assert.throws arrow identity predicates replaced with local didThrow plus exact actualThrown===expected assertions; AST recovery preserves every other byte and all89 cases.",
+      "nodeHelper24AndEquivalence20": "Passed",
+      "nativeHelper24": {
+        "report": ".local/dev046-guarded-key-faithful-harness/helper-controls-native-run-round1/report.json",
+        "reportSha256": "e1b9b042df2437038167386e7c56b9be791b686018d7c3c98e45a75507729d76",
+        "passed": true
+      },
+      "nativeFunctional89": {
+        "report": ".local/dev046-guarded-key-faithful-harness/functional-native-run-round1/report.json",
+        "reportSha256": "785b08df7b9868b54dc21df7a840960464a8c43442f54853f8069a2b448547f4",
+        "passed": true
+      },
+      "capturedInputsEachNativeBody": 2471,
+      "sourceAndProtected164Unchanged": true,
+      "ownedGroupsGone": true,
+      "currentProductSerializerChanged": false,
+      "originalFailedGraphUnchanged": true,
+      "benchmark": "NotRun",
+      "rpcImprovement": "NotEstablished"
+    },
+    "timingSuccessor": {
+      "review": ".local/dev046-guarded-key-timing-v3/driver-review.json",
+      "reviewSha256": "7d30d3a71b55bbfdda742ce07ce90bbbc78ddd21b12c30b3ec1e917be1cb24a4",
+      "node": {
+        "status": "PassedFiniteControlledTiming",
+        "report": ".local/dev046-guarded-key-timing-v3/Node-round1/report.json",
+        "reportSha256": "1f88fb1894b30a93896cd72f88fb33aae2ecf77705262cffc8aba26cd997f6c9",
+        "callsEachAlgorithm": 31200,
+        "checkedOutputs": 62400,
+        "rssSamples": 137,
+        "sampledRssMaxBytes": 190824448,
+        "wholeChildCpuSeconds": 1.63417,
+        "capturedInputsUnchanged": 2891,
+        "protected164Unchanged": true
+      },
+      "perry": {
+        "status": "Failed",
+        "report": ".local/dev046-guarded-key-timing-v3/Perry-round1/report.json",
+        "reportSha256": "02796f1ce54813dddbdc14724c9b184304fd45db391ef5f385b6889585790b38",
+        "seconds": 1.375,
+        "code": "RSS_BOUND_OR_API_UNAVAILABLE",
+        "baselineCallsBeforeFailure": 9400,
+        "guardedCallsBeforeFailure": 9400,
+        "checkedOutputsBeforeFailure": 18800,
+        "failureRssValue": "NotEmitted",
+        "wholeChildCpuSeconds": 1.356694,
+        "capturedInputsUnchanged": 2894,
+        "protected164Unchanged": true,
+        "ownedGroupGone": true,
+        "stderrBytes": 0,
+        "interpretation": "A native benchmark guard failed; no full timing result or performance win inferred. A numeric memory diagnostic is required to distinguish observed limit/API failure and assess harness lifetime. No changed threshold or product/runtime failure attribution."
+      },
+      "canonicalChanged": false,
+      "nativePerformanceWin": "NotAssessed",
+      "rpcSaving": "NotEstablished",
+      "originalTimedGraph": "UnrunImmutable",
+      "earlierV2Preparation": "Preserved closed-vector input-count rejection before execution; V3 independently declares timing12/vector11."
+    },
+    "rssDiagnostic": {
+      "report": ".local/dev046-guarded-key-rss-diagnostic/Perry-round1/report.json",
+      "reportSha256": "6f79859f1d36e2d398969ac881853136fad787694c3dd1ae4e02f0f9da0ff524",
+      "status": "CollectedCompleteDiagnostic",
+      "originalMemoryGuardFailureReproduced": false,
+      "seconds": 2.875,
+      "checkedOutputs": 62400,
+      "callsEachAlgorithm": 31200,
+      "sampledRssMaxBytes": 268107776,
+      "unchangedRssLimitBytes": 268435456,
+      "sampledMarginBytes": 327680,
+      "rssSamples": 137,
+      "wholeChildCpuSeconds": 2.868079,
+      "capturedInputsUnchanged": 3128,
+      "protected164Unchanged": true,
+      "ownedGroupGone": true,
+      "stderrBytes": 0,
+      "performanceQualification": false,
+      "interpretation": "Instrumented successor completed without reproducing V3 memory/API failure. Close-to-limit sampled memory and mixed raw timings do not resolve cause, establish kernel regression or qualify a robust performance win. Original V3 failure remains preserved."
+    },
+    "selection": "NotAdvanced_InsufficientQualifiedNativeWin"
+  }
+}

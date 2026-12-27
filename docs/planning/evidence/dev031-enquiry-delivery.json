@@ -1,0 +1,251 @@
+{
+  "task": "DEV-031",
+  "qualifiedAt": "2026-12-25T13:53:07.129140+00:00",
+  "sources": {
+    "scripts/qualify_enquiries.py": "b12c21e04b92ad1d17d836447d1e2ea7af1679f778b0250f177e4521f33c0203",
+    "scripts/pages.py": "d2a11de8fd2698192a0bd98f120b0e69e873e16cd7ec0b26ae21762a950cc844",
+    "scripts/website_content.py": "3a5221a7c8d35988fdad1e2e34e99111aaeec923b1ede7daf4a6e518b3c06ccd",
+    "scripts/build.py": "394d46ff520e5b343416a93992f442a97f7fee8381d5449b6ebe491bbd12e460",
+    "scripts/dev.py": "69b79076bbe75a36864dee63d4de7af846892b5716b8b7b471f2c46368695d22",
+    "apps/website/src/bridge.ts": "480dd5a6114902ef5ea958acc772f49ee77cdaeb0afdf07d4604e8b0e076f5c4",
+    "apps/website/src/demo.ts": "c00fc0606248adcf74b5856555a122edd7dcec06c3d6e7fa6bb5e63303cdb9a2",
+    "apps/website/public/site.css": "f717fcdcb30bacf2f1255ce519dd58f82d1098b4a41e0e89e65a17775cfe48fa",
+    "packages/ui/tokens.css": "86518e86b7a142a9cce9c10f67a92e180a175212949b9bfa0369768a119fc515",
+    "packages/contracts/catalog.ts": "f4d7e1fc5e19bca1f80b4fdba9aa674d1100f6b999c509ef993d4696ee7a80fe",
+    "tests/test_public_website.py": "a6abb7a1506da1ff71870df8625b652d0ce50c3e5ed9c1548d33e37bd5669e26",
+    "tests/website_examples_test.py": "952eb7a7d86d8ed1afa7a220d93c98144e68758ce7fc7eaa126b88cd144f082a",
+    "tests/workflow.mjs": "3ff105db00c7a3095e969c86f683012091bf3e9cd306cfae9b227679e5c0873b",
+    "tests/preview_bridge.mjs": "266e62387e488fde426cd5ef7110cb6326826494cae107ba0472f621c5275e38",
+    "tests/test_preview_bridge.py": "18c2bf56ac46257fa86326c52cbc5d7c236d1760bbc2f548403d2632db4d0767",
+    "packages/clients/python/evcharginglab/__init__.py": "75a04e75d8e180ffad6ea93215fe89397abbc0cfdee269fab9a38077852cbf95",
+    "packages/clients/typescript/src/index.ts": "e62f28e22e8bdf72ff3d91c29e0eba50c1d819516021982413a951e6bdc34710",
+    "apps/api/main.ts": "c1839012d6332fe242cc62f8b534c28c04c3fe55bd76f8a749cf23b83ae529fe",
+    "apps/api/enquiries.ts": "61d59952acda1ca399c341afeb6ccfaf30a929ba332f248e3d06f6d72da82f67",
+    "apps/api/migrations/036_public_enquiries.sql": "df2db9114dcf760f68afe4db992309546be5a9bedeeea194dc823c642b37b7bb",
+    "apps/website/src/enquiries.ts": "c2807a55fb0dde3316b20c12f7a01f50bb697e49d4825457be930bfd7218347f",
+    "scripts/workspace_lab.py": "9b17c5b2f6d0d2930cbcd63e31eb4f9c80c53b6ae654b88c56207bddab503dd9",
+    "scripts/configure_enquiries.py": "18c562aa0e30b7ba0ddff1c03f030ea7d56cc8c0244c3438e86c035f2df43c66",
+    "tests/enquiry_delivery_test.py": "f4bb019e3ac196b0438808f37699f52f1875cdf9eed0e5da8e8deedc9c62bb06"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "5cfc57b9cb46b56bd32c630c0070b266271b7da33e3d34c5fef2c15a41c6214a"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "ab96b0972fa6d6920510df11905bcc8d709971ff9149e5f5f3af58806c3daba7"
+    }
+  },
+  "siteManifestSha256": "4ccd4d364acf065bdf2b5e3fa700356ff7df117d394c8a657a26c6a7babf50e7",
+  "catalogRevision": "local-v1.15",
+  "publicAccountRoutes": 33,
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev031-qualification-types.log",
+      "logSha256": "7ebd5c38c0c805cb3fbb636946889d3bd15a2ce7f16e0fa0d783c400b2498f53"
+    },
+    {
+      "name": "public-links",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/check.py"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev031-qualification-public-links.log",
+      "logSha256": "d324129ed940d59b524ae96b2e3cca3db0715d058b34978a26d2bc3cb5d14e6b"
+    },
+    {
+      "name": "unit",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 63,
+      "exitCode": 0,
+      "log": ".local/dev031-qualification-unit.log",
+      "logSha256": "0f632b31955df741141f9fa602d8900c68139a69f3da365e3f2f949466e639cd"
+    },
+    {
+      "name": "enquiries",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/enquiry_delivery_test.py"
+      ],
+      "tests": 18,
+      "exitCode": 0,
+      "log": ".local/dev031-qualification-enquiries.log",
+      "logSha256": "5473ebab45c8bf7793669226ef520defbcc4de1821e4ad700c7278cc2c46f374"
+    },
+    {
+      "name": "identity",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/identity_integration.py"
+      ],
+      "tests": 8,
+      "exitCode": 0,
+      "log": ".local/dev031-qualification-identity.log",
+      "logSha256": "34756a3c320b6f1f6c84b076582c46cc3c61b6147830b8da280932a43513d926"
+    },
+    {
+      "name": "authority",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/identity_lifecycle_test.py"
+      ],
+      "tests": 13,
+      "exitCode": 0,
+      "log": ".local/dev031-qualification-authority.log",
+      "logSha256": "c455c5b0a3329df6c63ae926bc06a05ee40ff762acbb25a3187aecc1bf08f9bb"
+    },
+    {
+      "name": "native-api",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "native_api_test.py",
+        "-v"
+      ],
+      "tests": 30,
+      "exitCode": 0,
+      "log": ".local/dev031-qualification-native-api.log",
+      "logSha256": "38950352d30fa05921a46faca3c2ba55a5e5ef08bf298a8157874ad1e36e7bf0"
+    },
+    {
+      "name": "origins",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/local_identity_origin_test.py"
+      ],
+      "tests": 4,
+      "exitCode": 0,
+      "log": ".local/dev031-qualification-origins.log",
+      "logSha256": "8b242af2e21965968c54092e2fdb886b5f94d554f76d0fa0ce8345387cd483c7"
+    },
+    {
+      "name": "workflow",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/console_workflow_test.py"
+      ],
+      "tests": 13,
+      "exitCode": 0,
+      "log": ".local/dev031-qualification-workflow.log",
+      "logSha256": "59e77f42aff2c5d8278998deb2fa9a0684634d8107a204f69b7181959a372ae1"
+    },
+    {
+      "name": "published-examples",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/website_examples_test.py"
+      ],
+      "tests": 1,
+      "exitCode": 0,
+      "log": ".local/dev031-qualification-published-examples.log",
+      "logSha256": "e1d0b0471dc52c327c12906c9aa683e0101e0112db45453b72705235aacfa345"
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "log": ".local/dev031-qualification-docs.log",
+      "logSha256": "6a0b970e0f99256bbd6590e48167cc9eea8a1b9da2ec8b19e601c6a167c0a1cc"
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "exitCode": 0,
+      "log": ".local/dev031-qualification-viewer.log",
+      "logSha256": "c764353e84430e7aec2b9a908ae2df0595ac468da86a7864f2bcb27fe8151474"
+    }
+  ],
+  "totalTests": 161,
+  "historicalCheckpoint": {
+    "path": "docs/planning/evidence/dev030-public-preview.json",
+    "sha256": "6b2bde64b72eb89715fd2370a12508812ec7887ac33648e30c4cb80d551e3b2b",
+    "sameSources": false
+  },
+  "coverage": [
+    "Actual native Perry/API and owned PostgreSQL/callback receiver: unconfigured/disabled/unsafe file and external destination refusal; input validation causes no dispatch or contact persistence.",
+    "Real callback receipts, exact-key duplicate and concurrent suppression, dropped acknowledgement and API-restart recovery, active lease Pending, cooldown/three-attempt and global admission bounds.",
+    "Rejected/wrong-key/wrong-ID/oversized/redirected/timed-out responses never become success. Database failure before dispatch sends nothing; failure after receiver acceptance stays unconfirmed and recovers the same receipt without a second logical message.",
+    "Seven-day minimal metadata expiry and error/log/record privacy; no name/email/organization/message is stored in the application enquiry table.",
+    "Actual identity/authority/native charging/workflow/origin, published SDK and public link/publication/preview regressions pass. The environment operation catalog remains 1.15/37 and the CLI is unchanged."
+  ],
+  "limitations": [
+    "161 affected-boundary tests form a separate checkpoint, not a rerun of the complete historical transport/release matrix. Browser observations are separate.",
+    "The only delivery adapter is a protected explicit local callback. It is disabled by default; no external destination, SMTP, hosted booking or commercial service is activated. D11 external routing/credentials remain deferred.",
+    "A callback receipt means acceptance by that receiver, not email inbox delivery, human receipt or a booked meeting. Receiver-side durable exact-key deduplication is a required adapter contract.",
+    "Actual browser zoom, full assistive-technology/contrast and whole release/publication acceptance remain open."
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "task": "DEV-050",
+  "qualifiedAt": "2026-12-25T21:36:56.343591+00:00",
+  "host": {
+    "os": "Darwin",
+    "architecture": "arm64"
+  },
+  "sources": {
+    "scripts/qualify_model_catalog.py": "b5eba84b809f77afcae8bd9afb8d827a59a1726d4ef576c8f699960cfb1bc7bc",
+    "scripts/workspace_lab.py": "83feb2763f9c2ffe267edfc7e25a6221a5043b1d08471191dbc80f8b0d09638e",
+    "packages/contracts/model_catalog.ts": "c1d60503e2aca2b9b3789eed68007b2ec8947df7af682dce9fa035a1277abe44",
+    "apps/api/model_catalog.ts": "676a6581af30bdbb0ae30223cbac02d730bcbe0a9d52a54e1072c1d482c8f091",
+    "apps/api/model_catalog_policy.ts": "5e3709d3a9e919f81703f90dc7f522e55d944d9c77f9628e97761857a0c51c26",
+    "apps/api/model_policy.ts": "2d5e4931f0f2fcdad51344426239259983a40037df18610d49ad94a8ad03a93a",
+    "apps/api/migrations/042_original_model_catalog.sql": "6651bc9a82e032416bd3a2094d8e0137451af7d13ac478bc70618c6c23a62300",
+    "apps/api/operation_authority.ts": "6945b07924e2bdd708b9bbff7ce378412ceb41fd3f5ea133ffcea81bd03c5867",
+    "apps/api/main.ts": "f1d7763501016fffd493f9cdc46f8af4ebcd655431637ce861085330c2758a94",
+    "apps/api/catalog_resources.ts": "b7d9dccea7b83fc7daa6209f9d6473b69e5b3c9a29d2028b095963f330042285",
+    "packages/contracts/catalog.ts": "a0d2543e348799e5891cae0eb2d9af14396020d4f730ac0aa5c02980d4ce4036",
+    "packages/contracts/operation_schemas.ts": "f65aaddf30ab64dafeaa403ff25a576cf1113aff1b49c895fd8def8cf7399d46",
+    "packages/contracts/client_dispositions.json": "0133e3215f9275842ac0c3ad8c5243ee39b8c76ec5e5b46337c6b4818ce286fc",
+    "apps/console/model_catalog.ts": "5a949c861caca128c16a1f826e70d57a6cf48c3240f931f53f58776983e29dc0",
+    "apps/console/catalog.ts": "a119b3333d205698b98001e55b595635d01dfef876bb3338a9a13f985d312ef7",
+    "apps/console/client.ts": "ae34e2de7d9a7076db06ee7935db5e06cac100fd65ec0ce8cc8bd49546264ecb",
+    "apps/website/public/site.css": "9693a9d07682bd9e0a22dc6b88de63c7dd04119e780df22aacc32b1f38aceb71",
+    "scripts/build.py": "3c5da27975059d6cac1734a2b4202be790eeb448b43621a8a53a99f98944ff6e",
+    "scripts/developer_reference.py": "2f42f7b12094ea66545f9c732abc772b8b3bf76aae03bfca5e097bf819ef31bc",
+    "scripts/generate_clients.py": "9cb85973d11b606abc51eb3f25f2daf5f632166d9531bfa3714e338552afdf0a",
+    "packages/clients/catalog-provenance.json": "61ee3c7eb75da6c21087d91baeb3ba99777287b6c35f897ef7ce3b91ca5ad199",
+    "tests/model_catalog_test.py": "65f5c7a3c5f1f74a064b840eda788bc081a93f4e540ec3acefbdeec7cbf77959",
+    "tests/model_catalog_authority_test.py": "c0f3115bb0d48254a8857d6336a628e65b1027375949079e5f6d958dca8bc8df",
+    "tests/model_revisions_test.py": "f2f98b80bcfe1d8e098150f9c45688131ed3d064178c1ec36db1c51ec2fce77e",
+    "tests/result_consistency_test.py": "38c165dc415d138b3a8a704d2a04f6cb573499f4ab8b1137777ff494070df5f0",
+    "tests/control_contracts_test.py": "36457cdedf1c7e7d3a9bbc9862863e156835d3d966b1d492bd9114118912cdfc",
+    "tests/website_examples_test.py": "70b3b6cd22326cc661084ec56175c1fb6103783632674e307a414e3d3b89b065"
+  },
+  "nativeBuilds": {
+    "control-api": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/api/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "b5079ef746cb1fd6cf56d7ac68cbf57ab4b5adb1961e10d870b3096bd40b6f09"
+    },
+    "lab": {
+      "compiler": "perry 0.5.1665",
+      "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+      "entrypoint": "apps/cli/main.ts",
+      "flags": [
+        "--no-codegen",
+        "--module-alias",
+        "ws=./.local/runtime-compat/ws/wrapper.mjs"
+      ],
+      "compatibility": [
+        {
+          "revision": "ws-close-null-buffer@1",
+          "package": "ws",
+          "version": "8.23.4",
+          "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+          "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+          "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+        }
+      ],
+      "binary_sha256": "54c583d10d555621cfbdd0a106a9e261d73922ceb04f55ea86687a128f656713"
+    }
+  },
+  "siteManifestSha256": "00baddf8801ce54958296ce8a79a4466d79e8b8a402d324d34544fee7b194b3e",
+  "catalogRevision": "local-v1.23",
+  "databaseMigration": "042_original_model_catalog.sql (owned disposable clusters only until guarded refresh)",
+  "modelCatalogRevision": "evlab-original-models@1",
+  "checks": [
+    {
+      "name": "types",
+      "command": [
+        "node_modules/.bin/tsc",
+        "--noEmit"
+      ],
+      "tests": null,
+      "log": ".local/dev050/qualification-types.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "name": "unit",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 79,
+      "log": ".local/dev050/qualification-unit.log",
+      "logSha256": "b37d1f59a27b20dfebdb9a8c44f5850670c064ee89ee0215dd9a176f56bfad33",
+      "exitCode": 0
+    },
+    {
+      "name": "original-models",
+      "command": [
+        "python3",
+        "tests/model_catalog_test.py"
+      ],
+      "tests": 8,
+      "log": ".local/dev050/qualification-original-models.log",
+      "logSha256": "903c20ff74c9b3460c0cee793f25864f4cbe8637b77d6067ceb0866bbf998232",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog-authority",
+      "command": [
+        "python3",
+        "tests/model_catalog_authority_test.py"
+      ],
+      "tests": 4,
+      "log": ".local/dev050/qualification-catalog-authority.log",
+      "logSha256": "3e48a1f79eb175cf80ff67ca3148881ce66c1fb7730951aea756f26b2df4531f",
+      "exitCode": 0
+    },
+    {
+      "name": "model-revisions",
+      "command": [
+        "python3",
+        "tests/model_revisions_test.py"
+      ],
+      "tests": 10,
+      "log": ".local/dev050/qualification-model-revisions.log",
+      "logSha256": "c68feef5084b9c8afa342b09351545ad117c5268270d9c4b4c4b88926dd851ab",
+      "exitCode": 0
+    },
+    {
+      "name": "native-api",
+      "command": [
+        "python3",
+        "tests/native_api_test.py"
+      ],
+      "tests": 30,
+      "log": ".local/dev050/qualification-native-api.log",
+      "logSha256": "1dd6b51ec440912fadc2b483a2e37ded068cc5470998d0a3d820529a16ff39da",
+      "exitCode": 0
+    },
+    {
+      "name": "results",
+      "command": [
+        "python3",
+        "tests/result_consistency_test.py"
+      ],
+      "tests": 20,
+      "log": ".local/dev050/qualification-results.log",
+      "logSha256": "d4d44218585d964365b68f47c61470fc20430c4e2b2e09c126addb877242a296",
+      "exitCode": 0
+    },
+    {
+      "name": "charging",
+      "command": [
+        "python3",
+        "tests/charging_lifecycle_test.py"
+      ],
+      "tests": 16,
+      "log": ".local/dev050/qualification-charging.log",
+      "logSha256": "b490fad45c6b765b97aa0c0be98cb1c3e6e8659e12c562ed4941cabd9aa33e83",
+      "exitCode": 0
+    },
+    {
+      "name": "inventory",
+      "command": [
+        "python3",
+        "tests/fleet_inventory_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev050/qualification-inventory.log",
+      "logSha256": "c6b21ad0eac0c7e967a1fc9aaf0e995d9702f0f9325baa5bc712927f65119463",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog",
+      "command": [
+        "python3",
+        "tests/catalog_discovery_test.py"
+      ],
+      "tests": 3,
+      "log": ".local/dev050/qualification-catalog.log",
+      "logSha256": "4ddb3a25912aa9322acee768afe2980386d714fb9a4410157f5e21ea88d698b7",
+      "exitCode": 0
+    },
+    {
+      "name": "control",
+      "command": [
+        "python3",
+        "tests/control_contracts_test.py"
+      ],
+      "tests": 5,
+      "log": ".local/dev050/qualification-control.log",
+      "logSha256": "c3c99d015091a887e6de0be1a4cbfcc29d09b86f2ddd98c2a2bf9a1a3a3f317b",
+      "exitCode": 0
+    },
+    {
+      "name": "cli",
+      "command": [
+        "python3",
+        "tests/cli_contract_test.py"
+      ],
+      "tests": 12,
+      "log": ".local/dev050/qualification-cli.log",
+      "logSha256": "d6bda3ef29bf62d583ddd2eb13c0179506529dba2b278c17555c4f16aa59ab14",
+      "exitCode": 0
+    },
+    {
+      "name": "identity",
+      "command": [
+        "python3",
+        "tests/identity_lifecycle_test.py"
+      ],
+      "tests": 13,
+      "log": ".local/dev050/qualification-identity.log",
+      "logSha256": "71a9e78089bd7094a7579eec543d62da3f69819a1d6defdeadfe76c2933df304",
+      "exitCode": 0
+    },
+    {
+      "name": "published-examples",
+      "command": [
+        "python3",
+        "tests/website_examples_test.py"
+      ],
+      "tests": 1,
+      "log": ".local/dev050/qualification-published-examples.log",
+      "logSha256": "33cf87b936ec926482c202a581254a69c2f2709ae1ae964574b6cf5653d97884",
+      "exitCode": 0
+    },
+    {
+      "name": "publication-artifacts",
+      "command": [
+        "python3",
+        "tests/ocpp201_candidate_test.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev050/qualification-publication-artifacts.log",
+      "logSha256": "2e2120e8f9fd357f9158bd0a0b0f027488012f94691948dd191f75fdba1581f6",
+      "exitCode": 0
+    },
+    {
+      "name": "client-generation",
+      "command": [
+        "python3",
+        "scripts/generate_clients.py",
+        "--check"
+      ],
+      "tests": null,
+      "log": ".local/dev050/qualification-client-generation.log",
+      "logSha256": "c2c177f6a3200ccad0d9555827b9e7419198e0404bb87c1f24db2adb17e8ed48",
+      "exitCode": 0
+    },
+    {
+      "name": "publication",
+      "command": [
+        "python3",
+        "scripts/check.py",
+        "--http"
+      ],
+      "tests": null,
+      "log": ".local/dev050/qualification-publication.log",
+      "logSha256": "ef3c84474406118cb8fdbc84376e8a7a81cc3b243e3c1a18b40b507f3d23bc92",
+      "exitCode": 0
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "exec",
+        "--ignore-scripts",
+        "--yes",
+        "--package=npm@10.8.2",
+        "--",
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "log": ".local/dev050/qualification-docs.log",
+      "logSha256": "c97d65c159592e78a9da1a1a1d731ed8dc5564110a2df3b92ced4bcac7e0244a",
+      "exitCode": 0
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev050/qualification-viewer.log",
+      "logSha256": "3a4c921246c281be9596a01eab38aff05b3ece7a9475fa679cfa2f3ab84490b1",
+      "exitCode": 0
+    }
+  ],
+  "totalTests": 236,
+  "coverage": [
+    "Three finite project-original AC/DC/custom simulator templates expose bounded search/kind/connector/publisher/approved-protocol filters, exact detail/definition fingerprints, source attribution and an original virtual EVSE/connector schematic. Physical capability remains Unverified and OEM endorsement is not claimed.",
+    "An explicit unchanged-template materialization binds exact catalog/item revisions and immutable provenance. Repeated concurrent keys create one model; original replay remains exact after a later authored revision, and changed selection/revision/extra fields fail without mutation.",
+    "Adding nullable model provenance preserves older model response shapes, original fingerprints and admitted run snapshots. Catalog models run the approved internal OCPP 1.6J charge; later authored revisions do not rewrite existing station or run references and do not inherit catalog provenance.",
+    "The existing database immutable-model trigger blocks provenance changes. A deliberately damaged binding injected only in an owned disposable fixture fails current model validation and blocks queued execution before any protocol capture. The guard is restored transactionally around the fixture mutation.",
+    "Actual MFA/service identities, Python/TypeScript discovery and native CLI discovery/create/replay agree. Read-only write denial, foreign scope and human logout/service-operation removal during observed workspace waits prevent model creation and its audit.",
+    "Console review, unchanged creation, explicit authored prefill and exact saved-model station handoff are connected to native APIs. Selecting/reviewing a template has no model/station/run side effects; focused actual browser role/filter/key/prefill/creation/recovery/mobile/theme checks are recorded separately.",
+    "Affected model/run/result/charging/fleet/native/catalog/CLI/identity/generated-client/publication/private-artifact/viewer boundaries pass."
+  ],
+  "limitations": [
+    "Only the already approved local OCPP 1.6 station/internal-reference role and the current single-EVSE/connector simulator policy are supported. Additional baselines/roles remain gated by D02 and their independent protocol work.",
+    "The finite catalog is project-original, not a licensed external OEM hardware/media inventory or a physical interoperability/endorsement claim. Additional model families and original catalog-version upgrade/retained-revision rollout remain separate qualification.",
+    "Current saved model lists retain their existing 200-row bound; an explicit station prefill can fetch its authorized exact revision independently. Full large-catalog paging/search/performance and every client/state/role are not established.",
+    "Complete SCN-26/AC-26, assistive technology, full contrast/actual browser zoom/motion, all pointer/pending/error combinations and final release/performance acceptance remain open.",
+    "No external target/provider/model activation, hosted deployment, package publication or owner credential access occurred."
+  ]
+}

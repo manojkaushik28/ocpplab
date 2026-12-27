@@ -1,0 +1,45 @@
+{
+  "format": "local-device201-owned-source-binding@1",
+  "description": "Actual source execution binding policy with controlled owned-actor observations and execution scope; not integrated runtime permission proof.",
+  "status": "Canonical private component; inactive in normal application",
+  "classification": "ControlledFixture",
+  "qualification": {
+    "controlledCases": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "rootWrapperSeconds": 0.336,
+    "strictFixtureTypeScript": "Passed",
+    "fullProjectTypeScript": "Passed after implementation fix"
+  },
+  "boundaries": [
+    "One exact original retained ticket and immutable live owned connection observation per scope",
+    "Real pair roles/protocol/context/epochs/open requirements; Ready also requires accepted Boot/current Status and identity source facts",
+    "Confirmed original Disconnect closure/drain permits bounded offline intent/read subjects only; no capture/allocation/control traffic",
+    "Retained runtime cursor revision/phase/fence must match actual actor after waits and final observer hook",
+    "Original command epoch remains separate from actual current wire epoch; original authority is independently required by shared execution scope",
+    "Synchronous owned actor tail after last asynchronous source/authority/fence wait"
+  ],
+  "notRun": [
+    "Actual bound runtime and source repository together",
+    "Real PostgreSQL and current IAM for this binding",
+    "Native Perry for this new component",
+    "Queue/worker/API/catalog/client/browser integration"
+  ],
+  "initialDevelopmentRun": {
+    "controlledPass": 17,
+    "controlledFail": 1,
+    "reason": "Changed-owner fixture expected a SourceFault from its own strict assertion; corrected to invoke initial(originalTicket) and test implementation rejection. No guard relaxation. Initial strict TypeScript also found missing explicit callback types and nullable command epoch; implementation now explicitly checks and types these."
+  },
+  "sourcePins": {
+    "apps/api/device201/source/owned.ts": "ff18c1600809363e59f074fd06ecfc03d80e86147d706f1691b62cac70ef4278",
+    "tests/fixtures/device201_source_owned/tests.ts": "43747c8452d9a510bba6b2d924e508c9349028ce210938a3cacc242058a3710c",
+    "tests/device201_source_owned_test.py": "de4e58d3e8f8c184fe6dc356ff690c54ad95efe2fa90576269790abb7651c159"
+  },
+  "normalApplicationActivated": false,
+  "countsNotCumulative": true,
+  "laterStatusPointerCheck": {
+    "same20Cases": "Passed0.379s",
+    "requiresActualPrivateStatusResponsePointerForReady": true
+  }
+}

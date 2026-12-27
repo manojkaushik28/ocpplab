@@ -1,0 +1,58 @@
+{
+  "format": "dev046-journal-frames@1",
+  "title": "Compose closed journal capture metadata and action payloads",
+  "description": "Fresh immutable allowlist projection of original capture references, stages, separate clocks, selected payload and validation summary. Whole-array failure on partial source, metadata/payload privacy violations, duplicate captures, conflicting wire bindings and limits.",
+  "status": "CanonicalInactivePure84AndOriginalCompositionPassed",
+  "normalActivated": false,
+  "files": {
+    "apps/api/device201/results/journal-frames.ts": "a293d027afcb364758810438a668867efd07dc98a314c8f46628bcbf37d41b12",
+    "tests/fixtures/device201_journal_frames/tests.ts": "893b33bf9d49726155b13040aac88b2cf068a3a727848f7b5376c2315114f945",
+    "tests/device201_journal_frames_test.py": "36f3b7103e4a1d72d95a72bbde0daddd43ca969e48585b332e491b91302c0198",
+    "tests/fixtures/device201_normalized_evidence/tests.ts": "9a92aa553f27709b56195b4b803e559c7570d9d0e38db4ada0f37ba2adc49885",
+    "tests/device201_normalized_evidence_test.py": "0e814b31b86696000b8fbd68c0281c3c3f7dd0b937979d06828f307796bc1a3c"
+  },
+  "specification": "docs/specs/ocpp201_device_results.md",
+  "pureCases": 84,
+  "closedRuntimeSourceModules": 5,
+  "semanticOriginalComposition": {
+    "suiteCases": 29,
+    "newCompositionCases": 1,
+    "actualSelectedSemanticNormalizer": true,
+    "frames": 4,
+    "sourceSqlAndHistoricalPorts": "ControlledFixture",
+    "actorOrSocket": false,
+    "postgres": false,
+    "currentPermission": "NotSuppliedByProjector"
+  },
+  "unchangedControlledServiceCases": 56,
+  "tests": [
+    "python3 tests/device201_journal_frames_test.py",
+    "python3 tests/device201_normalized_evidence_test.py"
+  ],
+  "sourceUnchangedDuringChecks": true,
+  "captureMeaning": "Original enumeration, separate clocks and capture stages; never cross-clock chronology or acknowledgement inferred from capture alone",
+  "omitted": [
+    "schemaId",
+    "schemaPath",
+    "schemaSha256",
+    "receiptSha256",
+    "rpcAlias",
+    "rawRPCIdentity",
+    "classification",
+    "executionFence"
+  ],
+  "sourceAndAccessRequirement": "Same locked independently verified retained loader and exact current operation plus final source/expiry/authority tails remain mandatory. Pure output is neither source proof nor a grant.",
+  "priorFixtureFailure": {
+    "case": "payload limit becomes whole-frame-array limit",
+    "observed": "Duplicate frame source was correctly rejected before oversized payload was visited.",
+    "correction": "Second fixture uses a distinct original frame reference; expected limit assertion unchanged.",
+    "productionChangedForCorrection": false
+  },
+  "native": "NotRun",
+  "actualPGProjection": "NotRun",
+  "serviceAndPublicDto": "NotIntegrated",
+  "routeCatalogClientUi": "NotMounted",
+  "finalCombinedFreshInstall": "NotRun",
+  "incrementalOutputByteAccounting": "Exact serialized empty-document bytes plus each actual frame and required comma, then an independent final UTF8 bound; no estimated headroom or truncation.",
+  "nestedPrivacyFixtureReview": "Each valid prefix and rejected payload has a distinct frame reference, so duplicate-pointer rejection cannot mask nested payload checks."
+}

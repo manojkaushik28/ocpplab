@@ -1,0 +1,11 @@
+/** Controlled positive ports; default catalog and actual default classes remain unchanged. */
+import {createRequire}from'node:module';import path from'node:path';import{writeFileSync}from'node:fs';
+const[root,out,entry='tests.ts',privateRoot=root]=process.argv.slice(2),require=createRequire(path.join(root,'package.json'));
+if(!['tests.ts','runtime_tests.ts','default_tests.ts'].includes(entry))throw Error('CONTROLLED_ENTRY_REQUIRED');
+const result=await require('esbuild').build({entryPoints:[path.join(root,'tests/fixtures/device201_bound_current',entry)],bundle:true,platform:'node',format:'cjs',outfile:out,metafile:true,external:['ws','pg'],alias:{'@evlab/ocpp201-private-validator':path.join(privateRoot,'.local/ocpp201-runtime/runtime/private-validations.js'),'@evlab/ocpp201-private-build':path.join(privateRoot,'.local/ocpp201-runtime/runtime/pinned_build.js')},plugins:[{name:'CONTROLLED_BOUND_CURRENT_AUTH_BOUNDARY',setup(build){
+ if(entry!=='default_tests.ts')build.onResolve({filter:/^\.\/established_ports$/},args=>['postgres.ts','execution.ts','resources.ts','bootstrap.ts'].some(n=>args.importer.endsWith('/apps/api/device201/authority/'+n))?{path:path.join(root,'tests/fixtures/device201_bound_current/auth.ts')}:null);
+ build.onResolve({filter:/^\.\/auth$/},args=>['/apps/api/operation_authority.ts','/apps/api/run_store.ts'].some(p=>args.importer.endsWith(p))?{path:path.join(root,entry==='default_tests.ts'?'tests/fixtures/device201_session_source/denied_registry.ts':'tests/fixtures/device201_cleanup_factory/registry_fixture.ts')}:null);
+ build.onResolve({filter:/^\.\.\/\.\.\/auth$/},args=>['/apps/api/device201/authority/established_ports.ts','/apps/api/device201/authority/capture.ts'].some(p=>args.importer.endsWith(p))?{path:path.join(root,'tests/fixtures/device201_session_source/denied_registry.ts')}:null);
+}}]});
+const inputs=Object.keys(result.metafile.inputs).map(p=>p.replaceAll('\\','/'));if(inputs.some(p=>p==='apps/api/auth.ts'||p.endsWith('/apps/api/auth.ts')||p.includes('/.local/identity/'))){writeFileSync(out+'.rejected-meta.json',JSON.stringify(result.metafile,null,2)+'\n');throw Error('REAL_AUTH_OR_CONFIG_IMPORT_REFUSED');}
+writeFileSync(out+'.meta.json',JSON.stringify(result.metafile,null,2)+'\n');

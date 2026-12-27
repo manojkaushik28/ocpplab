@@ -1,0 +1,84 @@
+{
+  "format": "device201-plan-resource-qualification@1",
+  "status": "FiniteControlledAndActualPGQualified_NotActivated",
+  "scope": "Immutable literal-plan CRUD and exact current operation/account/credential/role checks; no actor/test result/native/realOIDC/public API grant",
+  "patchSha256": "812724c0083cba54579fb76d43ae1b5206dc4a8c816d591dad18e46399dc6a23",
+  "targetPins": {
+    "tests/device201_plan_resources_test.py": "2ecc2605904ab27817ed1226df429cdce2f03147fd757a828ad5e56b5dc190b4",
+    "tests/fixtures/device201_plan_resources/minimum-plan.json": "829ef5a32a39c05d9fa2b385ae2c11aa45c069fbea58bb5115e371fd496b911d",
+    "tests/fixtures/device201_plan_resources/access.ts": "88460ca2ca8b1280843c9602c3f1d30eacbb48adbd5c7d75d05d3c342622c803",
+    "tests/fixtures/device201_plan_resources/build.mjs": "a6d0fef32686eef25f099336d817109ca1aa2c8387246e97668de2696bbd3a33",
+    "tests/fixtures/device201_plan_resources/registry.ts": "43fe1662825ba5ed06c63b10524e069a71c217e834513897ba27b7c64eb619e1",
+    "tests/fixtures/device201_plan_resources/pg.ts": "c5928a2dd68cb7beff52602fcfab92d13fc224fcd53bd35ccc11f65dc3d7842c",
+    "apps/api/device201/results/plan-service.ts": "fe3f2540ddfc573a707cfe39c50a88f8b65527086e7dc8126c3ebb632d646cb4",
+    "apps/api/device201/results/plan-access.ts": "9c6272b130598993f9b9da6d17f5a916ff90a382bd875ff3182d2f617ce66ea4"
+  },
+  "controlled": {
+    "cases": 19,
+    "milliseconds": 96.541917,
+    "strictTypeScript": "Passed",
+    "catalog": "ControlledFixture",
+    "registry": "ControlledFixture",
+    "sharedVerifyScope": "Original production function"
+  },
+  "actualPG": {
+    "cases": 9,
+    "seconds": 4.205,
+    "existingAuthorizedForeignScope": true,
+    "privatePayloadShareLock55P03": true,
+    "immutableMetadataAndPayload23514": true,
+    "exactReplay": true,
+    "bodyLossGetAndReplay410NoBackfill": true,
+    "viewerReadAndWriteDenial": true,
+    "protocolDispatch": 0,
+    "resultRows": 0,
+    "actualMembershipAccountPolicySQL": true,
+    "opaqueRegistry": "ControlledFixture",
+    "catalog": "ControlledFixture",
+    "realIAM": false,
+    "fullProposedDDLAllGuards": true,
+    "sourcePinsUnchanged": true,
+    "protectedFiles": 164,
+    "protectedUnchanged": true,
+    "cleanupVerified": true,
+    "reportSha256": "a0da81862f1de49e4be6d3148fa105b08a4810a36f3a2c1b800bec69a9bc394a"
+  },
+  "checkpoint": {
+    "path": ".local/dev046-plan-resources/checkpoint-pg9",
+    "manifestSha256": "5e2661fe03b603e4d8e12a883452137b44f6c7f2108fb5c5ada829c7385c4f9a",
+    "privateInputExcluded": true
+  },
+  "normalActivated": false,
+  "history": [
+    "First PG9 passed4.565s with absent-environment denial; second round refines it to existing authorized environment, list0/get404. No product changes between PG rounds.",
+    "First portable controlled wrapper could not resolve external pg from OS temp directory. It now uses the owned project .local temp directory and creates it when absent; no NODE_PATH fallback or product change.19 cases pass."
+  ],
+  "notRun": [
+    "Canonical portable PG driver",
+    "Native Perry plan resource methods",
+    "Real current-account/OIDC and machine owner integration",
+    "All resource capacity/concurrency/role/account states",
+    "Public catalog/routes/worker/CLI/SDK/read-only MCP/console",
+    "Complete assessed execution/result and final fresh Main"
+  ],
+  "rootPromotion": {
+    "canonical": true,
+    "sourceTargetsIdenticalToCandidate": true,
+    "portableControlledCases": 19,
+    "portableControlledWrapperSeconds": 0.411,
+    "productionTypeScript": "Passed",
+    "normalActivated": false,
+    "canonicalPG": {
+      "cases": 9,
+      "seconds": 4.136,
+      "reportSha256": "d0377487818cbe10ce41670e62a0ceed2d528e9bb1c7e0350e1aa6cd26178ae1",
+      "sourceInventorySha256": "9abcddbf4dc6ab2f4f456ac5484a080ff9e323e3c14a9f2be2f4261e6592627c",
+      "protectedFiles": 164,
+      "cleanup": {
+        "stopped": true,
+        "dataRemoved": true,
+        "port": 57147
+      }
+    }
+  }
+}

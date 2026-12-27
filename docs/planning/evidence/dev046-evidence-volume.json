@@ -1,0 +1,98 @@
+{
+  "format": "device201-volume-portable@1",
+  "recordedAt": "2026-12-26T16:31:01.400842+00:00",
+  "status": "Inactive accounting SQL qualified structurally in actual PostgreSQL; retained runtime composition Not run",
+  "patch": "volume-portable.patch",
+  "patchSha256": "fabb06b2d5fb69cbb6f5c65ca3ce299a428f4d84c63d7974e1d69499061713cc",
+  "sourcePins": {
+    "apps/api/device201/volume/schema.proposal.sql": "e64742a62f303b6e00be922fe88387dc7de4bb4fddaa65316fef0bbccbf97679",
+    "tests/device201_evidence_volume_sql_test.py": "887860378c03d5f4c64f66b225bd576b34b4ee6af93b895b181948873bbc853d",
+    "tests/fixtures/device201_volume/fixture.py": "8e53e9360124d1df16d657a77e03d4123427633abc65d1c0d5da1b65f80850a4"
+  },
+  "specSha256": "ef6f872513224823a8678894ec62150657b72826662445f795443a0efa256b6d",
+  "gitApplyCheck": "Passed without applying; three new canonical-relative targets",
+  "actualPrototype": {
+    "tests": 18,
+    "pass": 18,
+    "fail": 0,
+    "seconds": 8.857,
+    "postgresql": "18.6",
+    "log": "actual-sql.log",
+    "logSha256": "8653d6e7b157a37388cf1416ba106cf62c558c18f428c4feee8be5dbe252f97f",
+    "report": "sql-report.json",
+    "reportSha256": "a005445ff98e17909d8df5da1a16d57ea9c4aa1e6d2f189101cf4b430b68172b",
+    "cleanup": "cleanup.json"
+  },
+  "actualPortable": {
+    "tests": 18,
+    "pass": 18,
+    "fail": 0,
+    "seconds": 8.953,
+    "postgresql": "18.6 (Homebrew)",
+    "log": "portable-sql.log",
+    "logSha256": "9450bc1ad66fb9bc2b051b72cbd86b02bcdc00bfe15705834447c6b139937949",
+    "report": "portable-pg-report.json",
+    "reportSha256": "87cfc518f6f2c4e7579254be977e254ab561b4e4d9293e4441e0b95852dba86f",
+    "cleanup": "portable-pg-cleanup.json",
+    "cleanupSha256": "bc698d6ce8d0ec21ee2c2fd01832bbc444e82aba19ca1a0556bbe2c26fb00c20",
+    "root": "Ignored canonical-relative copied schema/fixture closure; no ignored helper imports or source fallback"
+  },
+  "staticCoverage": {
+    "tests": 6,
+    "pass": 6,
+    "log": "static-tests.log",
+    "logSha256": "485605bf34a06aa44e6b60460b50aee35d213d116bf38d3dbf84a79696509f79",
+    "scope": "DDL text coverage only"
+  },
+  "historical16of17": {
+    "path": "checkpoint16of17",
+    "meaning": "Fixture assumed PG17; existing selected tool18.6;16 accounting cases passed and SQL unchanged"
+  },
+  "portableSetupHistory": [
+    "portable-import-initial.log",
+    "portable-fixture-initial.log",
+    "portable-dependency-initial.log"
+  ],
+  "schemaInputs": {
+    "apps/api/device201/source/schema.proposal.sql": "a4d5dcf0933bc387173f37a08791a8997eba1a9e079c294966e8ecdbe3ec02a6",
+    "apps/api/device201/authority/schema.proposal.sql": "1597d91005a11d0ae38c0b30e9737e9c73856a565b6059be4fa535d305725589",
+    "apps/api/device201/effects/schema.proposal.sql": "680347f6c28df401afd697e86ff62b1701cbf308915f4133739d69027916f4b6",
+    "apps/api/device201/provenance.schema.proposal.sql": "c4dd2edf2db5d66eb72d097c1e6c51da9a15fe7c3a9f987afef6093667e6389b",
+    "apps/api/device201/connection/schema.proposal.sql": "55fd8c9a1fddffc3eef9fa3f7d78301699da9eef93adadbacd7489fbd3615bc1",
+    ".local/dev046-step-outcome/overlay/apps/api/device201/steps/schema.proposal.sql": "4199b3c11568ca390814e01605ee3b332e109b052985ca60d1a3e60ca4f8898d"
+  },
+  "requiredStepPromotion": {
+    "canonicalPath": "apps/api/device201/steps/schema.proposal.sql",
+    "qualifiedPendingSha256": "4199b3c11568ca390814e01605ee3b332e109b052985ca60d1a3e60ca4f8898d",
+    "meaning": "Not included in this patch; portable test skips if missing; Root coordinates separate Step promotion"
+  },
+  "measure": "UTF8 bytes of DB whole-row JSON text + fixed table label +128 envelope, entry byte_length lower bound; selected extension and ledger birth counted once; conservative logical evidence, not physical disk",
+  "normal3Protected7Unchanged": true,
+  "services": "Both own SQL clusters stopped/PGDATA removed; no API/IdP/native/compiler",
+  "notRun": [
+    "Actual retained Source/Effect/Cleanup/Connection/Step service composition",
+    "Actual original owned actor and live account/current IAM",
+    "Native/API/catalog/worker activation",
+    "Compact drain@2 implementation/integration"
+  ],
+  "rootCanonicalQualification": {
+    "tests": 18,
+    "passed": 18,
+    "wrapperSeconds": 9.39,
+    "sqlReportSha256": "da9f54cffa2844f3bb8fbe427dbdeea724896b1507a4e54853cd493a0ee582a5",
+    "cleanupSha256": "8aece212371b7f202e817f8003c667b250c297f12b9a066813a3bd69c2b15551",
+    "dataRemoved": true,
+    "stopped": true,
+    "port": 55271,
+    "normalActivated": false,
+    "scope": "Actual canonical static triggers/transactions/DB privilege checks with synthetic original SQL rows; no retained service/runtime/IAM/native proof"
+  },
+  "rootCanonicalAfterTerminalMillisecondFix": {
+    "tests": 18,
+    "pass": 18,
+    "wrapperSeconds": 8.854,
+    "effectsSchemaSha256": "ec8254d2074607a350596e842bc66cbc82ba3585ed4f3d4fc142a597aa264038",
+    "logSha256": "650010ae38269fd475c5ac9fe04d8b4492a5e93215daab72c0d0609590bd067c",
+    "scope": "Same finite actual PostgreSQL structural accounting tests, not runtime/IAM proof"
+  }
+}

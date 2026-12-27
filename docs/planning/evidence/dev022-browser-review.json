@@ -1,0 +1,29 @@
+{
+  "task": "DEV-022",
+  "reviewedAt": "2026-12-25T06:38:34.201127+00:00",
+  "method": "Approved CUA review with actual native owned first-error/cleanup run on a disposable WorkspaceLab cluster.",
+  "sources": {
+    "apps/console/runs.ts": "6f216cf9bde3f5389310b30ad0afb0d7032963eb6adef705ae36806490866d35",
+    "apps/api/assertion_results.ts": "8c962507887fab3c0174103d91bcc3911db2b1b7d648c00958778d84965fd979",
+    "apps/api/run_store.ts": "99ee2655e2db9d13100c1b84e4765a34451b455afe08beab9d683dfc601f8606",
+    "packages/ui/tokens.css": "86518e86b7a142a9cce9c10f67a92e180a175212949b9bfa0369768a119fc515"
+  },
+  "runId": "42fa6d4b-9d29-4db3-b5b1-4aeed7c7f375",
+  "fixtureOutput": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev007-h6qrudvr",
+  "observed": [
+    "UI admission selected the saved owned suite and reached actual native protocol execution. Unexpected original Stop error entered Cleanup with InfrastructureError/InternalError and a durable thirty-second deadline.",
+    "During cleanup the missing required stop comparison is now NotRun/InternalError, while final qualification remains pending. No comparison or timestamp is invented.",
+    "Return on Cancel run preserves the first cause/time, disables repeated cancellation, explains the earlier cause and focuses run-status with a visible focus ring.",
+    "After actual 15-second cleanup acknowledgment, Refresh shows InfrastructureError/Complete/Blocked and the original cause time remains 2026-12-25T06:37:18.198Z; cleanup finished independently at 06:37:33.260Z.",
+    "Corrected padded card and key/value rows reviewed at 1280 px and 390 px. At 390 px document width is exactly 390; panel left 16 px and paragraph left 37 px. Light and dark renderings reviewed; dark panel background rgb(33,33,33), text rgb(240,240,240).",
+    "An on-screen mobile breadcrumb pointer click navigates to actual Run history and its final state. The earlier off-screen pointer limitation was not reproduced after scrolling the breadcrumb into view."
+  ],
+  "limitations": [
+    "Focused review only; actual 200-percent browser zoom and complete rendered reduced-motion/contrast/screen-reader acceptance remain pending.",
+    "No external endpoint, provider activation or deployment was used."
+  ],
+  "fixes": [
+    "Planned-only result projection switches to NotRun at Cleanup with the first termination reason.",
+    "Termination panel uses established padded card and key/value components."
+  ]
+}

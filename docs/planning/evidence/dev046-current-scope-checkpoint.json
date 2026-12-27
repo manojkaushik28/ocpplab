@@ -1,0 +1,414 @@
+{
+  "format": "local-device201-current-scope-checkpoint@1",
+  "status": "CanonicalInactiveFiniteNodePassedNativeFirstSetTimingFailed",
+  "components": [
+    {
+      "name": "Fresh authority/request fusion and exact membership prepared query",
+      "patchSha256": "98a75cc38afff8b21e75dd1d67d08afa5e216bd3be5de62cce39933f99476d9c",
+      "sourceReportSha256": "2cfd5e4689560d3ae98e9f226629ee65da8dc15d579e3c74f929c22c05978ec0",
+      "controlledCases": 11,
+      "actualPostgresCases": 11,
+      "actualPostgresSeconds": 4.647,
+      "scope": "Fresh same-client SQL, independent locks and typed readers; composite parsed-plan plus fusion benefit, no cached decisions"
+    },
+    {
+      "name": "Factory-owned explicit assessed Session operation",
+      "patchSha256": "1918ab92549771fa2602b42b0d34d4b8cd9ba07cf16fb8863510648948c4a7ce",
+      "controlledCases": 8,
+      "scope": "Default original Session operation preserved; new assessed operation requires exact original source binding"
+    },
+    {
+      "name": "Same-current-scope bounded protocol Step pass",
+      "patchSha256": "eb5a2a10e8b82075cf281fe52f4a0d1f282578568a2da53fa3d53cf782f993bd",
+      "sourceReportSha256": "6539628d221ce37bccea139c7a19c0d1ca7f55d5924110dd1ac3f246fbb116ce",
+      "distinctNodeCases": 227,
+      "newControlledCases": 34,
+      "newOwnedWebSocketVolatileCases": 4,
+      "scope": "Mandatory one-client execution/identity/independent authority checks, final hooks, exact admitted object identity; no zero-Step control optimization in this candidate"
+    },
+    {
+      "name": "Mandatory bound-current execution and identity scope",
+      "patchSha256": "10b9f5743106672dee8feb6e670cc4de4df61eb6f71281f35039ef5b82859b2a",
+      "sourceReportSha256": "2bcc22eff770081d1a1712e2cac3fc11c4eac9d71c6c117b11b24e01904d37e5",
+      "newChecks": 50,
+      "priorRegressions": 227,
+      "rootWrapperGroups": 3,
+      "rootWrapperSeconds": 1.335,
+      "rootStrictTypeScript": "Passed",
+      "scope": "One original current execution scope and same-client full original identity source checks, independent Session/Command owners, final hooks; no decisions cached",
+      "actualPostgres": "Pending new combined workflow",
+      "nativePerry": "Not run"
+    }
+  ],
+  "testOnlyCompatibility": {
+    "sourceReportSha256": "9f749902541c7d0661ebd3d1156c7941de02dc244c476b3ddba5ace4e376bb24",
+    "focusedCases": 379,
+    "additionalSessionModeCases": 8,
+    "strictTypeScript": "Passed",
+    "priorFixtureDriftFailuresPreserved": true
+  },
+  "combinedNode": {
+    "format": "local-device201-current-combined-node-controls@1",
+    "status": "FiniteNode3PassedNativeHOLD",
+    "currentGraph": [
+      "CURRENTcanonicalfusion98a75c",
+      "factorysessionmode1918ab",
+      "currentpass eb5a2a"
+    ],
+    "originalSourceCount": 136,
+    "copiedSourceCount": 139,
+    "originalInventorySha256": "2661a132122127320918b710cc95e451254bf059ff6a3b1115bc6571c58587ae",
+    "copyInventorySha256": "9999fe4e7f7eb6411a5182db288ae29e13e76a42bc33c4d23d8e34ed22093537",
+    "registryTransforms": [
+      {
+        "canonical": "apps/api/device201/authority/established_ports.ts",
+        "canonicalSha256": "5d70621454d104fc5002ce7f417cfe5020d4549372b76d816e9e78c5806378af",
+        "copiedActual": "apps/api/device201/authority/established_actual.ts",
+        "copiedActualSha256": "28d9f4ef3caf0287e98f38aefe7d5bdf29087a3c4e76367b1fe81ec7a033897d",
+        "transform": "ONLY opaque registry import replaced; actual CURRENT scope/membership/account/MFA/credential SQL remains"
+      },
+      {
+        "copiedPath": "apps/api/device201/authority/established_ports.ts",
+        "sha256": "7f6791134b905113e48860bfe5ac05428ee6f8553db67b6aadfce508219179d5",
+        "transform": "Explicit ControlledFixture wrapper delegates actual SQL; not wholeLivePort replacement or realIAM"
+      }
+    ],
+    "preflight": {
+      "status": "Passed",
+      "currentOriginalAuthorityConsumers": [
+        "apps/api/device201/steps/effects.ts",
+        "apps/api/device201/authority/resources.ts",
+        "apps/api/device201/authority/postgres.ts",
+        "apps/api/device201/authority/capture.ts",
+        "apps/api/device201/authority/execution.ts",
+        "apps/api/device201/authority/bootstrap.ts",
+        "apps/api/device201/effects/cleanup-transactions.ts"
+      ],
+      "consumerCount": 7,
+      "sameActualEstablishedWrapper": true,
+      "wholeLivePortFake": false,
+      "namespaceGuard": true,
+      "PerItemExactStatusTupleAndFullInventoryChecks": true,
+      "copiedFileCount": 139
+    },
+    "Node": {
+      "reportSha256": "81a5a4c64bda38e6fa6d2674ac263d6e181701914b8fc514831c9f2686d24df7",
+      "seconds": 27.279,
+      "cases": 3,
+      "passed": 3,
+      "controlSeconds": 18.96,
+      "controls": [
+        {
+          "kind": "WriteSettings",
+          "response": "PerItem",
+          "disposition": "Applied",
+          "independentGet": false
+        },
+        {
+          "kind": "ReadSettings",
+          "response": "PerItem",
+          "disposition": null,
+          "independentGet": true
+        },
+        {
+          "kind": "Availability",
+          "response": "Accepted",
+          "disposition": "Applied",
+          "independentGet": false
+        },
+        {
+          "kind": "Reset",
+          "response": "Accepted",
+          "disposition": "Applied",
+          "independentGet": false
+        }
+      ],
+      "epoch2Counts": [
+        {
+          "action": "BootNotification",
+          "n": 4
+        },
+        {
+          "action": "StatusNotification",
+          "n": 8
+        }
+      ],
+      "fullRoleDirectionStageTypeGroups": 8,
+      "frames": 40,
+      "wires": 10,
+      "cleanup": "Complete",
+      "onlineReleased": true,
+      "runtimeRevision": 6,
+      "oldNewCloses": [
+        {
+          "epoch": 1,
+          "reason": "Reboot",
+          "complete": true
+        },
+        {
+          "epoch": 2,
+          "reason": "Terminal",
+          "complete": true
+        }
+      ],
+      "ownerNegatives": [
+        {
+          "case": "OwnerViewerDenied",
+          "denial": "ORIGINAL_MEMBERSHIP_REVOKED",
+          "creatorCurrent": true,
+          "frames": 8,
+          "wires": 2,
+          "cleanup": "Complete"
+        },
+        {
+          "case": "OwnerRegistryDenied",
+          "denial": "ORIGINAL_HUMAN_AUTHORITY_REVOKED",
+          "creatorCurrent": true,
+          "frames": 8,
+          "wires": 2,
+          "cleanup": "Complete"
+        }
+      ]
+    },
+    "actual": [
+      "Node",
+      "PostgreSQL",
+      "SelectedValidator",
+      "OwnedStationCSMSPeers",
+      "Allretainedadapters",
+      "EstablishedmembershipaccountMFApolicySQL",
+      "Commonterminal"
+    ],
+    "controlled": [
+      "OriginalSQLadmission",
+      "OpaqueHumanRegistryOnly",
+      "ProspectiveCatalog"
+    ],
+    "original3sAndActualClockUnchanged": true,
+    "unInstrumented": true,
+    "Perry": "Notrun/HOLDuntilRootnextgraphcompilercoordination",
+    "sourcePinsUnchanged": true,
+    "protectedUnchanged": 164,
+    "ownedCleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "port": 53834,
+      "output": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev046-volume-0c14624306fa",
+      "normalExcluded": true
+    },
+    "normalActivated": false,
+    "notRun": [
+      "NativeCURRENTgraph",
+      "Assessedwholeplanruntime",
+      "RealIAM/OIDC/servicecredential",
+      "Physical/external/WorkerAPIactivation",
+      "WholeDEV046acceptance"
+    ]
+  },
+  "combinedNodeSourceReportSha256": "3e9a0fd4a6a2b92e43d8c8bdcda1cf4e8a70142ebca37174f1461fb5d2ec207f",
+  "interpretation": "The exact137-source current graph passes finite Node controls and owner denials. Native Perry passes both owner denials but first SetVariables times out; later controls are Not run. This does not close native performance or the whole task.",
+  "invariants": [
+    "Original 3000ms RPC/30s Step/deadlines unchanged",
+    "Original current principals/source/identity/clock/fence and final checks retained",
+    "No authority or source decision cache",
+    "Normal API/CLI/site/configuration and private standards preserved",
+    "No new normal routes/catalog/migrator activation"
+  ],
+  "notRun": [
+    "Successful native four-control workflow; first SetVariables timed out and later controls Not run",
+    "Full assessed actor-to-result PostgreSQL flow",
+    "Real IAM/installed client/API/worker/console integration",
+    "Final source-only integrated fresh installation",
+    "Whole DEV-046 or project acceptance"
+  ],
+  "normalActivated": false,
+  "rootVerification": {
+    "currentStepPassGroups": 2,
+    "currentStepPassSeconds": 3.456,
+    "authorityFusionGroups": 1,
+    "authorityFusionSeconds": 0.188,
+    "strictTypeScript": "Passed",
+    "commandCorrection": "Python tests directory is not a package; direct script wrappers passed after module-style invocation failed before running tests."
+  },
+  "boundCurrentCombinedNode": {
+    "format": "local-device201-bound-current-node-checkpoint@1",
+    "recordedAt": "2026-12-26T21:05:24.425530+00:00",
+    "status": "Passed",
+    "description": "Fresh uninstrumented current fusion/session-mode/current-pass/bound-current graph; separate from preceding combined139-copy historical checkpoint and all native timeout histories.",
+    "canonicalInputCount": 137,
+    "copiedInputCount": 140,
+    "originalInventorySha256": "5f9801936ef82591433f11a791c0d3e0b22d9ad87834fe0396b6dbcc8831aa81",
+    "copyInventorySha256": "c13916ab9615b44789c6e0d10b55140baa54b4bb8fb1cb474881f1b5e130e64c",
+    "schemaInventorySha256": "9f3cc2963ec3679837adfa2a6e1673088972bb90d536b69fceb69d87dc15cb7e",
+    "actualReport": ".local/dev046-bound-controls/node-round1/report.json",
+    "actualReportSha256": "f6c51e5d6c2c25ec8b0316654037add5f35060a8cdd15ff8f0c713eb9784945a",
+    "passedCases": 3,
+    "caseCount": 3,
+    "seconds": 27.702,
+    "cases": [
+      {
+        "case": "Controls",
+        "seconds": 19.465,
+        "passed": true,
+        "frames": 40,
+        "wires": 10,
+        "cleanup": "Complete",
+        "onlineReleased": true,
+        "runtimeRevision": 6,
+        "denial": null
+      },
+      {
+        "case": "OwnerViewerDenied",
+        "seconds": 1.877,
+        "passed": true,
+        "frames": 8,
+        "wires": 2,
+        "cleanup": "Complete",
+        "onlineReleased": true,
+        "runtimeRevision": 4,
+        "denial": "ORIGINAL_MEMBERSHIP_REVOKED"
+      },
+      {
+        "case": "OwnerRegistryDenied",
+        "seconds": 1.89,
+        "passed": true,
+        "frames": 8,
+        "wires": 2,
+        "cleanup": "Complete",
+        "onlineReleased": true,
+        "runtimeRevision": 4,
+        "denial": "ORIGINAL_HUMAN_AUTHORITY_REVOKED"
+      }
+    ],
+    "scope": "Actual Node CURRENT combinedfusion/sessionmode/currentpass/boundcurrent/PostgreSQL/selected validator/owned Station-CSMS peers/retained adapters/common terminal; synthetic original SQL admission and opaque registry ONLY controlled. Original Established membership/account/policy SQL actual. Not real IAM/OIDC.",
+    "rpcBudgetMs": 3000,
+    "freshActualClock": true,
+    "instrumented": false,
+    "sourcePinsUnchanged": true,
+    "protectedUnchanged": true,
+    "protectedFiles": 164,
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "port": 57389,
+      "output": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev046-volume-f40c89668655",
+      "normalExcluded": true
+    },
+    "notRun": [
+      "Current combined native Perry controls",
+      "Real IAM/OIDC or service credential issuance",
+      "Public HTTP/worker/UI activation of device actions",
+      "Active transaction and reconnect workflow qualification",
+      "Full protocol or physical/external targets",
+      "Final fresh-source installation on this graph"
+    ],
+    "nativeCompiler": "Held pending Root coordination",
+    "normalActivated": false
+  },
+  "boundCurrentCombinedNodeSourceReportSha256": "cb6e49bffba13c47d57611f0f8c0bd116be9ecc5492600387ccf1d45a276ad4f",
+  "rootRetainedResultReadChecks": {
+    "classification": "ControlledSqlAndPrivateReaderFixture;NotActualRetainedSourceProof",
+    "cases": 42,
+    "seconds": 0.15757,
+    "strictTypeScriptDependencyClosure": "Passed",
+    "scope": [
+      "Exact scoped current result read/export operation",
+      "Independent active scoped evidence export entitlement FOR SHARE for humans and credentials",
+      "Metadata pending/no plan/never executed/expired/source fault",
+      "Explicit public projection with title/description",
+      "Final reader logout/expiry/export revocation audit rollback"
+    ],
+    "actualRetainedPostgres": "Not run",
+    "normalActivated": false,
+    "preservedSetupFailure": "Overbroad ignored-overlay TypeScript glob included uncopied assistant and stale case-admission modules; explicit service/access dependency closure passes."
+  },
+  "boundCurrentNativeComparison": {
+    "format": "local-device201-bound-current-node-native-comparison@1",
+    "recordedAt": "2026-12-26T21:10:14.951003+00:00",
+    "status": "Partial; current Node controls pass, native first Set times out",
+    "sameFrozenApplicationGraph": true,
+    "canonicalInputs": 137,
+    "copiedInputs": 140,
+    "originalInventorySha256": "5f9801936ef82591433f11a791c0d3e0b22d9ad87834fe0396b6dbcc8831aa81",
+    "copiedInventorySha256": "c13916ab9615b44789c6e0d10b55140baa54b4bb8fb1cb474881f1b5e130e64c",
+    "schemaInventorySha256": "9f3cc2963ec3679837adfa2a6e1673088972bb90d536b69fceb69d87dc15cb7e",
+    "nativeBinarySha256": "7df70dbb18667f175baf4e91bdb4ab4740119f66c64c0064aaaafd05b7d57a14",
+    "nativeBuildSha256": "813f5e39f8d0d4ce65c05a72d538df99eb570687857567ce8b0da30123ce6f8e",
+    "node": {
+      "status": "Passed",
+      "passed": 3,
+      "cases": 3,
+      "seconds": 27.702,
+      "reportSha256": "f6c51e5d6c2c25ec8b0316654037add5f35060a8cdd15ff8f0c713eb9784945a",
+      "controlsFullInventory": {
+        "frames": 40,
+        "wires": 10,
+        "epoch2BootFrames": 4,
+        "epoch2StatusFrames": 8,
+        "cleanup": "Complete"
+      }
+    },
+    "native": {
+      "status": "Failed",
+      "passed": 2,
+      "cases": 3,
+      "seconds": 16.534,
+      "reportSha256": "4fd4958f61f8aded31b3196ac16e5db3bb216047a821ddace23a7d98aea7eaa7",
+      "firstControl": {
+        "kind": "WriteSettings",
+        "transport": "TimedOut",
+        "response": "Unavailable",
+        "submitAwaitMs": 3562.253958
+      },
+      "firstControlFailureCode": "NATIVE_CONTROL_REPLY_NOT_RECEIVED",
+      "laterControls": "Not run after first request failure",
+      "ownerNegatives": [
+        {
+          "case": "OwnerViewerDenied",
+          "passed": true,
+          "denial": "ORIGINAL_MEMBERSHIP_REVOKED",
+          "creatorRemainedCurrent": true,
+          "frames": 8,
+          "wires": 2,
+          "cleanup": "Complete",
+          "onlineReleased": true
+        },
+        {
+          "case": "OwnerRegistryDenied",
+          "passed": true,
+          "denial": "ORIGINAL_HUMAN_AUTHORITY_REVOKED",
+          "creatorRemainedCurrent": true,
+          "frames": 8,
+          "wires": 2,
+          "cleanup": "Complete",
+          "onlineReleased": true
+        }
+      ],
+      "controlsFailureCleanupSourceClaim": "Not asserted by failed Controls output; process and owned PG cleanup separately verified"
+    },
+    "actualScope": "Actual PostgreSQL, owned Station/CSMS sockets, selected validator, retained adapters and Established membership/account/policy SQL. Original SQL admission, prospective catalog and opaque registry controlled.",
+    "rpcBudgetMs": 3000,
+    "actualClock": true,
+    "instrumented": false,
+    "retry": false,
+    "sourcePinsUnchanged": true,
+    "protectedUnchanged": true,
+    "protectedFiles": 164,
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "port": 60272,
+      "output": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev046-volume-6fc7aa196327",
+      "normalExcluded": true
+    },
+    "normalActivated": false,
+    "notRun": [
+      "Successful native four controls on current graph",
+      "Real IAM/OIDC/service credentials",
+      "Device worker/HTTP/UI/normal activation",
+      "Active transaction/reconnect workflow",
+      "Full protocol/physical/external targets"
+    ]
+  },
+  "boundCurrentNativeComparisonSha256": "aac7286959d61ba433154be43f22113fabb6651e696fb2923538905cb9746e93"
+}

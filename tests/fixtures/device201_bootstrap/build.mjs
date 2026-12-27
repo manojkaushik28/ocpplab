@@ -1,0 +1,5 @@
+/** Explicit ControlledFixture auth substitution for controlled positive bootstrap only. */
+import {createRequire} from 'node:module';import path from 'node:path';
+const [root,entry,out,controlled]=process.argv.slice(2),require=createRequire(path.join(root,'package.json')),esbuild=require('esbuild');
+const result=await esbuild.build({entryPoints:[path.join(root,'tests/fixtures/device201_bootstrap',entry)],bundle:true,platform:'node',format:'cjs',outfile:out,external:['@evlab/ocpp201-private-validator','@evlab/ocpp201-private-build'],metafile:true,plugins:controlled==='yes'?[{name:'EXPLICIT_CONTROLLED_AUTH_FIXTURE',setup(build){build.onResolve({filter:/^\.\/established_ports$/},args=>args.importer.endsWith('/apps/api/device201/authority/postgres.ts')||args.importer.endsWith('/apps/api/device201/authority/bootstrap.ts')?{path:path.join(root,'tests/fixtures/device201_session_source/auth_fixture.ts')}:null);}}]:[]});
+const fs=await import('node:fs/promises');await fs.writeFile(out+'.meta.json',JSON.stringify(result.metafile,null,2)+'\n');

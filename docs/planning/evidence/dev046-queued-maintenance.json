@@ -1,0 +1,143 @@
+{
+  "format": "local-device201-queued-maintenance-evidence@1",
+  "title": "Never-executed device queue cancellation and expiry",
+  "description": "Original queued admission can become terminal without creating an actor, execution fence, comparison result or fabricated cleanup receipt.",
+  "status": "CanonicalInactiveActualPostgres18Passed",
+  "canonicalPromotion": true,
+  "normalActivated": false,
+  "receiptSha256": "c498c62803c88879f741917d9d4abd8f88cadb0fe43ccbf5837898cc729603d2",
+  "qualification": {
+    "format": "device201-queue-maintenance-postgresql@1",
+    "status": "Passed finite ignored queue-only candidate",
+    "report": ".local/dev046-worker-lifetime/pg/round-59be50289b96/report.json",
+    "reportSha256": "d20ec3634087b47b0eed685205135eae974cca676a0bf3e4226633f9fdb32352",
+    "actualCases": 18,
+    "passedCases": 18,
+    "seconds": 9.056,
+    "stderrBytes": 0,
+    "orderedCheckpointsExact": true,
+    "postgresqlVersion": "18.6 (Homebrew)",
+    "actualMigrations": 49,
+    "sourceInputCount": 291,
+    "sourcePinsUnchanged": true,
+    "canonicalProductModules": 66,
+    "candidateProductModules": 3,
+    "bundleSha256": "9a71cb3622ec81c32d227b0840d5888777988e4aa730b06d5a76d013bd0e9776",
+    "metadataSha256": "1b30440de39e153b546cbac8f51cd093293ef6d6fe17d98a7cda3a6fc4ebba12",
+    "driverSha256": "3b4f1a027143c4439419db68c6cb0fa20146222f53e5e71385af075385a12e78",
+    "attestationSha256": "d3a9717fc96223901db261165dea5afbc0e41969811d691eda4be97535edf93a",
+    "expectedNamesSha256": "4be4e75a7f7181b9b176f6576abcf4f2363455698609d4031062df3581248184",
+    "queuePatchSha256": "e97fe023b3a864b8c57c4904dc45120a26a36da4a131b608c0ad18d165d5c7cf",
+    "protectedCount": 164,
+    "protectedUnchanged": true,
+    "actual": [
+      "Canonical queued profile initialization/assessed admission",
+      "Same-client original source/Session/request/plan/seed readers",
+      "47-family inventory and41 actual forbidden counters",
+      "Queued terminal Pending/Blocked/NotExecuted with no actor or comparison",
+      "Current different canceller via actual membership/account-policy SQL",
+      "Two actual PostgreSQL lock waits; expiry before-cutoff witness",
+      "Original Failed and InfrastructureError cause preservation",
+      "Missing authority/request/seed/plan bodies denied without reconstruction",
+      "Canonical first execution before actor cannot be hidden by malformed common envelope",
+      "Late membership/provider-clock/audit failure rollback with actual UPDATE/audit witnesses",
+      "Actual COMMIT forwarded once with lost acknowledgement; no retry/receipt"
+    ],
+    "controlled": {
+      "catalog": true,
+      "opaqueRegistry": true,
+      "cancelGate": true,
+      "originalPlanSQL": true,
+      "birthClockSQL": true,
+      "commitAcknowledgementFault": true,
+      "malformedGenericEnvelope": true
+    },
+    "birthClockQualification": "Synthetic original ages at INSERT; real short lock wait crosses unchanged SQL120s rule, not120s wall-time soak",
+    "lockWitnesses": [
+      {
+        "kind": "ExpiryRunRow",
+        "observed": true,
+        "beforeCutoff": true
+      },
+      {
+        "kind": "ClaimWorkspace",
+        "observed": true
+      }
+    ],
+    "lateWitnesses": [
+      {
+        "kind": "Membership",
+        "gateCalls": 2,
+        "updates": 1,
+        "auditCalls": 1
+      },
+      {
+        "kind": "OriginalRegistryTail",
+        "gateCalls": 1,
+        "updates": 1,
+        "auditCalls": 1
+      },
+      {
+        "kind": "AuditStorage",
+        "gateCalls": 1,
+        "updates": 1,
+        "auditCalls": 1
+      }
+    ],
+    "safeCodes": [
+      {
+        "case": "MissingOriginalAuthorityPrivateBody",
+        "code": "QUEUE_ORIGINAL_SESSION_MISSING"
+      },
+      {
+        "case": "MissingOriginalSessionRequest",
+        "code": "VALIDATION_FAILED"
+      },
+      {
+        "case": "MissingOriginalSeed",
+        "code": "QUEUE_ORIGINAL_SOURCE_MISSING"
+      },
+      {
+        "case": "MissingOriginalPlanBody",
+        "code": "ORIGINAL_PLAN_SOURCE_MISSING"
+      },
+      {
+        "case": "ExistingExecutionCannotBecomeNoExecution",
+        "code": "QUEUE_ORIGINAL_SOURCE_CHANGED"
+      }
+    ],
+    "separateControlledCases": 79,
+    "controlledReportSha256": "e0f6b8fcd8bb958273028273d729bf08a6a6d5f7bea65a564ea6c8d24380f32e",
+    "historicalControlledFailure": "Initial75/76 fixture hook expectation preserved; corrected test-only mutation timing, no product relaxation",
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "ownedPort": 64000,
+      "normalPortsExcluded": true,
+      "ownedOutput": ".local/qualification/dev046-volume-3608f248b290"
+    },
+    "normalActivated": false,
+    "prior475RegistryGraphChanged": false,
+    "notRun": [
+      "Native Perry queued worker path",
+      "Real OIDC/production exact cancel grants",
+      "Actor/protocol/physical or external station dispatch",
+      "120s wall-clock soak",
+      "Lease renewal/deadline/heartbeat supervisor",
+      "Interrupted recovery and claimed-noexecution recovery",
+      "Creator-loss blocked finalizer",
+      "Public idle Finish",
+      "Shared runner/catalog/migrator/retention activation"
+    ]
+  },
+  "canonicalVerification": {
+    "exactThreeQualifiedProductFiles": true,
+    "controlledWrapper": "tests/device201_queue_maintenance_test.py",
+    "controlledCases": 79,
+    "seconds": 0.453,
+    "globalTypeScript": "Passed",
+    "portablePatchSha256": "c6afb665694ac3d5e43972845f76efb108495bc9127524bf9e368d8eee2af109"
+  },
+  "integrationGap": "The separately qualified inactive canonical queued reader now covers all four original terminal causes with mandatory namespace and ledger proof (dev046-queued-result-reader.json). Native, claimed-before-first-execution recovery and public activation remain open.",
+  "historicalIntegrationGap": "The result service currently projects NotExecuted for queued Cancelled/TimedOut. Preserved queued Failed/InfrastructureError causes still require an explicitly qualified no-execution read projection; source-unavailable is returned currently."
+}

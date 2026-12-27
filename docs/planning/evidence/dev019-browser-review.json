@@ -1,0 +1,33 @@
+{
+  "task": "DEV-019",
+  "reviewedAt": "2026-12-25T05:32:38.031763+00:00",
+  "method": "Approved CUA review of disposable WorkspaceLab API/PostgreSQL/preview plus a separately guarded native runner on that same disposable cluster.",
+  "sources": {
+    "apps/console/runs.ts": "700499777f84e4d91dbbba592859379a2bbb8d72c8409e36a397289be88d8b28",
+    "apps/console/suite_builder.ts": "4110519f30a707cf626fc96ec476caad8a6b173302d4cbfe96a662f92ab6c13b",
+    "apps/console/client.ts": "043ca98ed899503bc0abbb7b19f489f0d5fd62f1ecf6a8dfc3ea9bb3e785c5bf",
+    "packages/ui/tokens.css": "86518e86b7a142a9cce9c10f67a92e180a175212949b9bfa0369768a119fc515"
+  },
+  "observed": [
+    "Incomplete JSON is retained verbatim; the last valid structured view is disabled; validation refuses stale JSON and focuses the error.",
+    "Repairing JSON restores structured controls, parameter-reference disclosures and typed assertion definitions without losing the explicit case.",
+    "Non-persisting validation reports one parameter and one explicit case and explicitly confirms no save/dispatch.",
+    "Actual draft JSON download and file-chooser import preserve the original parameter reference and named 42 Wh case. Imported draft saves as a new immutable revision.",
+    "Selected case short admits one durable run, initially Queued without fake progress. The owned native runner completes it with 42 Wh, passing typed state proof, complete cleanup and a passing current gate.",
+    "Run detail displays case short and its admitted integer input object; input disclosure opens with Return. Typed assertion links to its exact MeterValues response.",
+    "Conflicting case and input overrides retain the draft, return safe structural field feedback and focus run-status. Unsupported action feedback names steps[1].kind.",
+    "Create revision loads the actual saved typed definition and retains its parent revision. The 390 px mobile document remains exactly 390 px; light/dark renderings and visible keyboard focus were reviewed.",
+    "A separate Viewer browser session has no authoring/save controls. Actual owned API pause makes metadata export fail with a visible, focused suite-status alert rather than silent failure."
+  ],
+  "downloadArtifact": ".local/qualification/dev007-lc08a86x/browser-exported-suite.json",
+  "limitations": [
+    "Focused UI review, not a full screen-reader or whole-release audit.",
+    "Actual 200-percent browser zoom and complete rendered reduced-motion/contrast acceptance remain pending.",
+    "No external connection, identity credential setup, model provider or deployment was activated."
+  ],
+  "supplementalChecks": {
+    "unitLog": ".local/dev019-ui-final-unit.log",
+    "buildLog": ".local/dev019-ui-final-build.log",
+    "linkLog": ".local/dev019-ui-final-links.log"
+  }
+}

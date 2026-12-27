@@ -1,0 +1,163 @@
+{
+  "task": "DEV-044",
+  "status": "Read-only candidate preparation; baseline selection and complete task acceptance pending",
+  "qualifiedAt": "2026-12-25T19:23:56.826688+00:00",
+  "sources": {
+    "scripts/qualify_ocpp201_candidate.py": "1cfb000afd23ec6887c23b2461bece55c51d965759b5bea2509f48441194fe52",
+    "scripts/ocpp201_candidate.py": "85d38308b901109da66f99a4fa1554de4a761a8dc3c38c54c50a793045c7f024",
+    "scripts/standards_guard.py": "4acc751cc367e6a17920a1c964e6310b1b4a44f7412a35ae6038a19431243913",
+    "docs/standards/ocpp201-baseline-candidate.json": "d990a144dfc340b3cea0426b9a71d416afd2aa39d0e1abe585286fbf0afd9c94",
+    "tests/ocpp201_candidate_test.py": "5646c49f45caf2ae2f58ea5560fc36d43169dcefea343096968fe4cfd9979f6a"
+  },
+  "candidate": {
+    "candidateSha256": "d990a144dfc340b3cea0426b9a71d416afd2aa39d0e1abe585286fbf0afd9c94",
+    "archives": 3,
+    "topLevelArtifacts": 16,
+    "nestedArtifacts": 142,
+    "schemas": 128,
+    "actionPairs": 64,
+    "runtimeEnabled": false,
+    "baselineSelected": false
+  },
+  "unchangedNativeApi": {
+    "compiler": "perry 0.5.1665",
+    "llvm_object_tools": "LLVM version 23.1.8-rust-1.103.0-nightly",
+    "entrypoint": "apps/api/main.ts",
+    "flags": [
+      "--no-codegen",
+      "--module-alias",
+      "ws=./.local/runtime-compat/ws/wrapper.mjs"
+    ],
+    "compatibility": [
+      {
+        "revision": "ws-close-null-buffer@1",
+        "package": "ws",
+        "version": "8.23.4",
+        "originalSha256": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+        "patchedSha256": "84760586ba5fd243355c40091035342cb994d0936dccb27ad3cb8b8fee4b1b21",
+        "purpose": "Skip an empty buffered read during forced-close receiver drain; nonempty chunks retain original handling."
+      }
+    ],
+    "binary_sha256": "f4698e0e3212578d264f59930a538d4e500988801f50cc844724ed9971a8c181"
+  },
+  "siteManifestSha256": "b0ab47bea0bc51c931efb4bd8d289af95b3ff46b7b79b262fad1a4a41a06ad49",
+  "checks": [
+    {
+      "name": "unit",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 79,
+      "log": ".local/dev044/qualification-unit.log",
+      "logSha256": "05683d8e88daff322bac8595fbf5d12ba66188184cfa147b152e4ccf3eeff955",
+      "exitCode": 0
+    },
+    {
+      "name": "candidate",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "tests/ocpp201_candidate_test.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev044/qualification-candidate.log",
+      "logSha256": "6c41fba203f09109700a20d16a029e2004e491159bfb0b163d6245d25f4280b8",
+      "exitCode": 0
+    },
+    {
+      "name": "clients",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/generate_clients.py",
+        "--check"
+      ],
+      "tests": null,
+      "log": ".local/dev044/qualification-clients.log",
+      "logSha256": "ea0d815764ddcb6c6c8a333798099c91761ab71bcf8b0eb76d79e1666693bb1c",
+      "exitCode": 0
+    },
+    {
+      "name": "publication",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "scripts/check.py",
+        "--http"
+      ],
+      "tests": null,
+      "log": ".local/dev044/qualification-publication.log",
+      "logSha256": "89e4195ce093383557e5761bc5452162ae5e06f8095815974c5827390fc5449d",
+      "exitCode": 0
+    },
+    {
+      "name": "docs",
+      "command": [
+        "npm",
+        "exec",
+        "--ignore-scripts",
+        "--yes",
+        "--package=npm@10.8.2",
+        "--",
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "tests": null,
+      "log": ".local/dev044/qualification-docs.log",
+      "logSha256": "f611e893d980e14f5c80d5d0e0689c3ec2e87102c2d2b3ff0d9224f2bea84ef0",
+      "exitCode": 0
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/_viewer",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 11,
+      "log": ".local/dev044/qualification-viewer.log",
+      "logSha256": "ababd7ac0332eeb89aa6f652f737e053358f556bb5c383580615a11d60844b23",
+      "exitCode": 0
+    }
+  ],
+  "totalTests": 101,
+  "coverage": [
+    "Exact three official archives and sixteen top-level / 142 nested artifact identities, 128 unique draft-06 schemas and sixty-four request/response pairs verified without selecting or loading runtime schemas.",
+    "Owned fault tests reject changed archive bytes, changed schema identity, omitted members, unsafe/duplicate/symlink paths, size overflow, changed standalone comparisons and broadened usage.",
+    "Renamed, reformatted, embedded or repacked candidate schema/PDF originals are rejected from publication; original product examples and hash/identity metadata remain allowed.",
+    "Current 1.6 publication/artifact/source/unit/HTTP/viewer boundaries still pass; native API is unchanged from qualified DEV-043."
+  ],
+  "limitations": [
+    "No OCPP 2.0.1 baseline selected, validator loaded, adapter executed or supported capability advertised.",
+    "Complete per-action behavior/errata clause-to-fixture mapping and owner exact-baseline decision under D02 remain required before DEV-045.",
+    "Only five initial action pairs are proposed. Inventorying sixty-four schema pairs is not implementation or normative/certification coverage.",
+    "The publication guard checks known originals, names, schema markers and bounded archives; arbitrary transformed derivatives still require code review.",
+    "Local notice inspection is not redistribution permission; official schemas/documents and derived normative assets remain excluded."
+  ],
+  "freshOfficialDownloadDrill": {
+    "summary": {
+      "candidateSha256": "d990a144dfc340b3cea0426b9a71d416afd2aa39d0e1abe585286fbf0afd9c94",
+      "archives": 3,
+      "topLevelArtifacts": 16,
+      "nestedArtifacts": 142,
+      "schemas": 128,
+      "actionPairs": 64,
+      "runtimeEnabled": false,
+      "baselineSelected": false,
+      "freshOfficialDownload": true,
+      "disposableCacheRemovedAfterVerification": true
+    },
+    "log": ".local/dev044/fresh-fetch.log",
+    "logSha256": "c50b478616300e19af502698a6a41049951bb41c2d113ffa5caa5a4f27319fc1"
+  }
+}

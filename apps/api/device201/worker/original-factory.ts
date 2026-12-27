@@ -1,0 +1,2 @@
+export {createOriginalFactoryLifetime,assertOriginalFactory,originalFactoryView,originalCleanupMetadata,stopOriginalFactory,emergencyCloseOriginalFactory,OriginalFactorySupervisor}from'./ownership';
+export type{OriginalFactoryLifetime}from'./ownership';

@@ -1,6 +1,8 @@
-# Capability and protocol coverage
+# Protocol and capability coverage
 
-Status: Draft. Owner: Protocol lead. **Verified support: none.** This table is the canonical claim source. Public views must be generated from accepted rows; missing evidence is never verified. Revision 0, 2026-12-22.
+**Description:** This document identifies the OCPP and OCPI versions, roles, actions and modules proposed for testing. It distinguishes planned, partial, verified and excluded coverage and states the evidence required before a support claim may be published.
+
+Status: Draft. Owner: Protocol lead. **Verified support: none.** This table is the canonical claim source. Public views must be generated from accepted rows; missing evidence is never verified. Revision 1, 2026-12-22.
 
 ## Row contract and status
 
@@ -8,7 +10,7 @@ A coverage row records protocol version, standard pin, platform role, direction,
 
 ## OCPP action coverage
 
-S = station; C = reference/test CSMS. “S→C; C→S reply” refers to the initiating request and paired response. Simulator and reference roles are exercised together; external CSMS use is not enabled in R0. All R0/R1/R2 entries remain Planned until accepted.
+S = station; C = reference/test CSMS. “S→C; C→S reply” refers to the initiating request and paired response. Simulator and reference roles are exercised together; external CSMS use is not enabled in R0. All R0/R1/R2 entries remain Planned until accepted. “Core subset” below is a selected product action subset, not the complete OCA Core certification profile. Split every asynchronous initiating action and report into separate direction-specific rows before claiming either.
 
 | Version / pin | Platform roles | Direction | Action / profile | Status | Release | Required evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +26,8 @@ S = station; C = reference/test CSMS. “S→C; C→S reply” refers to the ini
 | 2.0.1 / STD-02 | S simulator + C reference | S→C; C→S reply | StatusNotification; core subset | Planned | R1 | SCN-01 or SCN-19; exact frame/schema and charge lifecycle required |
 | 2.0.1 / STD-02 | S simulator + C reference | S→C; C→S reply | Authorize; core subset | Planned | R1 | SCN-01 or SCN-19; exact frame/schema and charge lifecycle required |
 | 2.0.1 / STD-02 | S simulator + C reference | S→C; C→S reply | TransactionEvent (Started/Updated/Ended); core subset | Planned | R1 | SCN-01 or SCN-19; exact frame/schema and charge lifecycle required |
-| 2.0.1 / STD-02 | S simulator + C reference | C→S request; S→C notification/reply | GetBaseReport / NotifyReport (bounded device subset); core subset | Planned | R1 | SCN-01 or SCN-19; exact frame/schema and charge lifecycle required |
+| 2.0.1 / STD-02 | S simulator + C reference | C→S; S→C reply | GetBaseReport; selected device-report subset | Planned | R1 | SCN-19; immediate response distinct from completed report |
+| 2.0.1 / STD-02 | S simulator + C reference | S→C; C→S reply | NotifyReport; selected device-report subset | Planned | R1 | SCN-19; requestId, report sequence and completion evidence |
 | 2.1 / STD-03 | S simulator + C reference | S→C; C→S reply | BootNotification; core subset | Planned | R2 | SCN-01 or SCN-19; exact frame/schema and charge lifecycle required |
 | 2.1 / STD-03 | S simulator + C reference | S→C; C→S reply | Heartbeat; core subset | Planned | R2 | SCN-01 or SCN-19; exact frame/schema and charge lifecycle required |
 | 2.1 / STD-03 | S simulator + C reference | S→C; C→S reply | StatusNotification; core subset | Planned | R2 | SCN-01 or SCN-19; exact frame/schema and charge lifecycle required |
@@ -82,6 +85,16 @@ CPO and eMSP sandbox peers can each expose sender/receiver interfaces allowed by
 | 2.3.0 | Bookings separately packaged module | Excluded from initial releases | Optional module, not baseline core coverage; DEC-08 |
 | 2.3.0 | Payments separately packaged module | Excluded | Outside initial product scope |
 | 2.3.0 edition 2 | Invoice Reconciliation | Planned assessment only | Do not claim while edition approval/pin is unresolved |
-| All | Proprietary booking/extensions | Excluded unless separately approved | Distinct from standard optional modules and core claims |
+| All | Proprietary booking/extensions | Proposed optional R2 extension; not enabled | FR-EXT-001 and SCN-40; separate schema/namespace and approval, never inherited as standard OCPI coverage |
 
 Module inventory and edition packaging must follow the [official OCPI repository](https://github.com/ocpi/ocpi/); a moving branch is not an implementation pin. [Official download descriptions](https://ocpi-protocol.com/downloads/) distinguish optional modules. See DEC-03 for revision uncertainty. No claim of formal certification, production roaming interoperability or partner endorsement follows from these proposed rows.
+
+## Version and role qualifications
+
+OCPI 2.1.1 uses its own legacy discovery/credential representation; do not require the 2.2+ endpoint `role` field in its wire payload. Sender/receiver labels in this planning matrix describe semantic ownership, not a promise of that field in every version. The version-specific adapter must prove the distinction in SCN-07. See the [official version endpoint specification](https://github.com/ocpi/ocpi/blob/2.3.0/release/core/version_information_endpoint.asciidoc).
+
+Coverage approval records a row key (version + role + direction + action/module + profile), normative clause, schema/validator revision, supported subset, positive/negative fixture and actual AC artifact/reviewer. Grouped optional profiles remain assessment backlog and cannot become a broad “supported” label. Later editions require their own action/role review rather than inheriting R1 results.
+
+## Reference discovery versus qualified coverage
+
+[Reference page inventory](12_reference_page_inventory.md) indexes individual action/type/schema and API reference pages discovered during the crawl. [Feature audit](95_reference_feature_audit.md) records source contradictions and exclusions. None of these URLs is a normative artifact pin, accepted test pack, new supported action or certification claim. Add action rows only after the selected official edition, role, direction, schema and fixture review. Model catalog metadata, agent tool discovery, energy-control requests and booking transitions do not bypass this requirement. EEBUS, Modbus, OICP, driver payments and production charging remain outside this review's target implementation.

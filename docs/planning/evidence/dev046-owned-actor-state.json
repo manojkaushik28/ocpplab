@@ -1,0 +1,34 @@
+{
+  "format": "dev046-owned-actor-state@1",
+  "status": "Inactive portable owned-runtime observation qualified with volatile adapters",
+  "scope": "Actual owned local WebSocket and selected private validator with volatile persistence/authority/effect/drain fixtures. No retained/current IAM/native composition claim.",
+  "checks": {
+    "ownedWebsocketRuntimeCases": 34,
+    "failed": 0,
+    "skipped": 0,
+    "pythonDriverMethods": 1,
+    "pythonDriverSeconds": 16.466,
+    "fullRootTypeScript": "Passed"
+  },
+  "sourceSha256": {
+    "apps/api/device201/runtime.ts": "cf74958d6b87df4b28cf69aad7d1a00768a469435b29a99e13d0ad1fb548b401",
+    "apps/api/device201/effects/owned.ts": "e0a7289e2e19cd24b86d5f16c8de61ca36d711f73346a66e20b369bded3003a9",
+    "tests/fixtures/device201_runtime/tests.ts": "9682a76fd9a1c0fc2d09d0f3e14c7d33468f88c2b383fda8454968a6f74e1575",
+    "tests/device201_runtime_test.py": "050fafd175645eb66f249ec5d2483ca5324046d4d5376cc59b01943089e22919"
+  },
+  "observed": [
+    "Exact original RuntimeTicket object is required; serialized/foreign copies cannot select an actor",
+    "One-use producer reads actual complete model changes and configured/effective StartupMode divergence",
+    "Disposing pair reference exists before cleanup issue; actual close and capture-drain completion observed before finish",
+    "Underlying close settlement tracked separately from bounded qualified drain completion; late settlement cannot relabel a retained uncertainty"
+  ],
+  "normalApplicationChanged": false,
+  "newApiOrCatalogActive": false,
+  "historical": "Earlier31 and33 groups overlap. Initial private-snapshot strictTS failures were optional disposal/old lastClosedPair type declarations; corrected before this34-case graph.",
+  "notRun": [
+    "Native/Perry runtime observation composition",
+    "Retained SQL effect adapter bound to this producer",
+    "Current real account/exact-operation source guards",
+    "Full cleanup/cancellation/terminal inventory/restart integration"
+  ]
+}

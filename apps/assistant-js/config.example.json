@@ -1,0 +1,10 @@
+{
+  "enabled": false,
+  "allowRemoteEvidence": false,
+  "provider": "openai-compatible",
+  "model": "",
+  "apiKey": "",
+  "apiBase": "",
+  "timeoutSeconds": 45,
+  "maxOutputTokens": 1500
+}

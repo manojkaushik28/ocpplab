@@ -1,0 +1,195 @@
+{
+  "format": "local-device201-offline-source-proof-review@1",
+  "state": "Isolated candidate; whole offline replay remains incomplete",
+  "canonicalEdited": false,
+  "patch": {
+    "path": ".local/dev046-offline-proof/portable.patch",
+    "sha256": "50a2e9d27ab72bee51b79679b45ff316580840300328cdb0a68fd9a2027cd6f8",
+    "files": {
+      "apps/api/device201/runtime-execution.ts": {
+        "base": "a5abbf2daa23be68db4a616b18e34075f4987e995e411b0606abb8ff03dd9d92",
+        "proposed": "0ac99b2f5f88b33d620c6ce341323bf4b07268999c3ee75a030a2db85f3619f1"
+      },
+      "apps/api/device201/runtime-evidence.ts": {
+        "base": "88be677ec987a20a3239cdb39d2e73d7014e618bdfd1492f8de6eb4af8da5ed3",
+        "proposed": "8394e34c1d85025f7d803fca0af283aaba1d0b39ce908f2686ec1afeda3b2b9c"
+      },
+      "tests/fixtures/device201_execution_port/fixture.ts": {
+        "base": "443fae046e729befcd37f20cbac28852725232b87e1046a7f414406cfc7e847f",
+        "proposed": "db81f2341123cdb72426045237d91803d5b34b45be210fbc50458bed0ef50a44"
+      },
+      "tests/fixtures/device201_execution_port/tests.ts": {
+        "base": "a8e503e5d0ba5ee55e090fc2e2b61423e3fbd281cad5006eb4c1a3862c940238",
+        "proposed": "0f052b31fbad9285bc3d955605e8bc6ac36cb9eb675e4151e4425e3915aca8f6"
+      },
+      "tests/fixtures/device201_runtime_evidence/fixture.ts": {
+        "base": "5d765e980c73f309d87bff464f2cd2c41b554344f7e1b17fab46e6a326e3289d",
+        "proposed": "17baee3c3c28cc40aa17adf74f683bfc24a98df973f383bb8f68ada222795fa0"
+      },
+      "tests/fixtures/device201_connection_sql/fixture.ts": {
+        "base": "735a290cb9a8b0843928e03ed32aa670e2a36becb4beb2ad7302ed620bbd114d",
+        "proposed": "750265efa134d2ab946d4d575bb2138c1a036b170d0751efc338545e9f51ec33"
+      },
+      "tests/fixtures/device201_offline_evidence/tests.ts": {
+        "base": null,
+        "proposed": "5b65f5dffd54a07e687c174c3ce762d1e000723e7eb5225c4920f379ea92a3de"
+      },
+      "tests/fixtures/device201_offline_evidence/build.mjs": {
+        "base": null,
+        "proposed": "9498f37e841f6a6dbd5ffd13df1ec82580938ba634329c87849f03ff4c237aeb"
+      },
+      "tests/device201_offline_evidence_test.py": {
+        "base": null,
+        "proposed": "b8beaeb0fe30bc63639ee1917bfce16504d2a639aab15501421341239b8e11e3"
+      },
+      "tests/device201_execution_port_test.py": {
+        "base": "08aacde1d6ca4e9d4d5970312405027b227efc781230b4686d35f29168128944",
+        "proposed": "67fce50f8532df01e49e50cebec699ce059d0007b91ddc2cf329c36e134b27d0"
+      }
+    },
+    "gitApplyCheck": "Passed",
+    "fixtureOnlyReview": {
+      "path": ".local/dev046-offline-proof/fixture-only-review.patch",
+      "sha256": "ed516958df542087ceaf8ca79bb88d3c0cf35c35188b115db57ea110aae151aa",
+      "applySeparately": false
+    }
+  },
+  "measuredPrecondition": {
+    "checkpoint": ".local/dev046-retained-workflow-v3/checkpoint-node9",
+    "manifestSha256": "0764e9d7e0a5134866da0795a6ed4615d93549a4dd411e6dafa724df69918253",
+    "sourceLossGaps": [
+      "Prior BeginCharging request body",
+      "Original Detached private payload"
+    ],
+    "guardReturned": true,
+    "noNewWorkAfterMeasurement": true
+  },
+  "policy": {
+    "currentAuthority": [
+      "Current Session",
+      "Original acting Meter"
+    ],
+    "historicalIntegrity": [
+      "Bounded prior transaction chain and exact original producer request/authority/claim/birth fingerprint",
+      "Original Detached proof and Complete close private payload",
+      "Original closed pair token, online reservation, Accepted Boot and private identity"
+    ],
+    "historicalFreshGrantRequired": false,
+    "sourceRechecks": "Independent final-fence rereads and exact immutable source tuple; all original actor/cursor/slot/deadline tails retained",
+    "newWireOrEffectPermission": false
+  },
+  "controlled": {
+    "newCases": 13,
+    "passed": 13,
+    "milliseconds": 283.905792,
+    "actualSelectedValidator": true,
+    "rowsAuthorityAndActor": "Explicit controlled doubles",
+    "regressions": {
+      "helper": 38,
+      "initialClaimSlot": 21,
+      "cas": 20,
+      "connection": 46,
+      "allPassed": true
+    },
+    "strictFixtureTypeScript": "Passed",
+    "failedSetupHistory": [
+      "Initial13 all fail before helper because legacy synthetic drain@1 cap incompatible with canonical compact@2; corrected exact fixture shape/digest only",
+      "Second13 has12pass/1positive historical-grant assertion included legitimate earlier birth calls; narrowed assertion to actual reader interval, no product change",
+      "Initial20 generic bundler omitted declared controlled auth alias:8pass12fail; preserved, corrected exact builder",
+      "Initial20 with correct auth alias12pass8fail because synthetic final-seen query adapter treated JSON roster as kind; exact bounded roster selection fixture corrected, then20 andnew21passed"
+    ]
+  },
+  "actualNodePostgres": {
+    "checkpoint": ".local/dev046-offline-proof/checkpoint-pg7",
+    "manifestSha256": "ee3612d24f6691487b4d746d1664e8973d0ded084c8cbb1ad28a8481f16b48bf",
+    "actualSevenCaseRun": {
+      "passed": 6,
+      "failed": 1,
+      "seconds": 79.802
+    },
+    "sourceDenials": [
+      {
+        "case": "MetaPriorCorePayload",
+        "seconds": 10.475,
+        "denied": "ORIGINAL_PAYLOAD_MISSING",
+        "ok": true,
+        "noNewFramesWiresAttempts": true
+      },
+      {
+        "case": "MetaPriorProducerRequest",
+        "seconds": 11.097,
+        "denied": "STORAGE_UNAVAILABLE",
+        "ok": true,
+        "noNewFramesWiresAttempts": true
+      },
+      {
+        "case": "MetaDisconnectPayload",
+        "seconds": 10.729,
+        "denied": "ORIGINAL_CONNECTION_PROOF_MISSING",
+        "ok": true,
+        "noNewFramesWiresAttempts": true
+      },
+      {
+        "case": "MetaOwnerExpiry",
+        "seconds": 9.974,
+        "denied": "ORIGINAL_HUMAN_AUTHORITY_REVOKED",
+        "ok": true,
+        "noNewFramesWiresAttempts": true
+      },
+      {
+        "case": "MetaCursor",
+        "seconds": 10.623,
+        "denied": "ORIGINAL_RUNTIME_CURSOR_MISMATCH",
+        "ok": true,
+        "noNewFramesWiresAttempts": true
+      },
+      {
+        "case": "MetaFinalOwner",
+        "seconds": 11.383,
+        "denied": "ORIGINAL_HUMAN_AUTHORITY_REVOKED",
+        "ok": true,
+        "noNewFramesWiresAttempts": true
+      }
+    ],
+    "offlineLocalPositive": "Reached Reconnect after durable original Meter Applied+Pending outcome and unchanged frame/wire/attempt counts; complete replay not qualified",
+    "remainingReplayFailure": {
+      "code": "ORIGINAL_STEP_ATTEMPT_COORDINATOR_MISSING",
+      "phase": "Entering",
+      "beforeEpoch": 1,
+      "afterEpoch": 1,
+      "cause": "Historical Started Prepared/Written/Acknowledged epoch1 are incorrectly required in empty current Reconnect branch; no replay action has started",
+      "safeDiagnostic": ".local/dev046-offline-proof/qualification-pg-round1/OfflineReplay.stderr"
+    },
+    "originalMembershipAccountPolicy": "Actual same-client SQL",
+    "opaqueRegistry": "ControlledFixture",
+    "admission": "Controlled original SQL fixture",
+    "cleanup": {
+      "stopped": true,
+      "dataRemoved": true,
+      "port": 54728,
+      "output": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/qualification/dev046-volume-4d4b189d1e78",
+      "normalExcluded": true
+    },
+    "sourcePinsUnchanged": true,
+    "protectedFiles": 164,
+    "protectedUnchanged": true
+  },
+  "notRun": [
+    "Successful full patched offline/reconnect workflow",
+    "Native/Perry on this graph",
+    "Real IAM/OIDC",
+    "Physical effects",
+    "Common final result/gate",
+    "HTTP/worker/normal activation"
+  ],
+  "candidateReportSha256": "8812d48c827e1f7834bab092386f14a581578fe1a15d54b7a2e91696a9745378",
+  "rootPromotion": {
+    "canonical": true,
+    "newControlledCases": 13,
+    "newWrapperSeconds": 0.697,
+    "executionInitialAndCasCases": 41,
+    "executionWrapperSeconds": 2.682,
+    "productionTypeScript": "Passed",
+    "normalActivated": false
+  }
+}

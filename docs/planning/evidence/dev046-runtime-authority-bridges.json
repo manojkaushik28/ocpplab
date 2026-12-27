@@ -1,0 +1,80 @@
+{
+  "covered": [
+    "command original one-use reserve",
+    "Reset origin1 owner1 remains independent after Get2/currentwire2",
+    "original request/source/resource projection comparisons",
+    "step exact original one-use claim and five authority stages",
+    "same-client source/authority code and sync current actor tails exercised through controlled rows",
+    "no current95 device operation permission before actor/SQL",
+    "quota32, copied ticket, wrong epoch, missing/async proof, foreign pair protocol",
+    "closed/drained Disconnect cannot reserve a fresh command",
+    "Step.finish rejects Applied/Rejected/Unconfirmed without writing invented outcome"
+  ],
+  "durationMs": 242.039,
+  "files": {
+    "fixture": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-authority-bridges/fixture.ts",
+    "log": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-authority-bridges/frozen-final23.log",
+    "module": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-authority-bridges/bridges.ts",
+    "patch": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-authority-bridges/portable.patch",
+    "pins": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-authority-bridges/input-pins.json",
+    "plan": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-authority-bridges/PLAN.md",
+    "portablePython": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-authority-bridges/portable-driver-final.log",
+    "portableStrictTS": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-authority-bridges/portable-typecheck.log",
+    "tests": "/Users/manojkaushik/Downloads/TekMindZ/ocpplab/.local/dev046-authority-bridges/tests.ts"
+  },
+  "format": "device201-runtime-authority-bridges-review@1",
+  "gitApplyCheck": "Passed",
+  "patchNewFiles": 5,
+  "patchSha256": "153d5af2033a3155285b351642cb79b2a22a7b6e267469edfd226f1941f2afa7",
+  "portableDriverSeconds": 0.355,
+  "portablePythonMethods": 1,
+  "portableSameCases": 23,
+  "preservedFailures": {
+    "round1": "3/16; controlled SQL wrapper accidentally intercepted literal Session request queries; fixture only corrected",
+    "round2": "15/16; stale actor fixture exception safely normalized to CURRENT_AUTHORITY_UNAVAILABLE; expected code corrected",
+    "round3": "16/16 Node before expanded negative cases; initial strictTS readonly test-mutation diagnostics fixed with explicit test-only casts"
+  },
+  "proposedCanonicalSha256": "5ab9fc07de833b16088fee8c153b5a1814b3359869e1e9d38f208c8cb0bd051f",
+  "scope": {
+    "activation": false,
+    "actor": "Explicit controlled OwnedRuntimeBinding-shaped observations; no real actor/handshake proof",
+    "canonicalRepository": "Actual PgAuthorityRepository with OriginalAuthority and SQL readers",
+    "canonicalResources": "Actual DeviceAuthorityResources.reserveCommand/claimStep",
+    "identity": "Explicit ControlledFixture auth adapter; no real identity/account claim",
+    "native": "Not run",
+    "normalOrCanonicalChanges": false,
+    "services": "Not run",
+    "sql": "Explicit controlled SQL rows; no PostgreSQL semantics claim"
+  },
+  "sourceInputCount": 134,
+  "sourceInputsUnchanged": true,
+  "sourceSha256": "3684f1239cd4625cccc69283736a714e374523249ee047ef62de7d17f8a5a5c2",
+  "status": "PassedControlledOnly",
+  "strictTypeScript": "Passed candidate and portable paths",
+  "testCases": 23,
+  "unresolved": [
+    "No retained per-step cause/outcome metadata/payload store; finish intentionally always denies",
+    "Real OwnedRuntimeBinding actor and lifecycle pair/disposal integration not executed",
+    "Actual PG transaction locks/rollback/current account/grant proof not executed",
+    "Future public catalog/API/profile activation requires separate qualification",
+    "No readiness, device application, protocol capture, physical or external endpoint claim"
+  ],
+  "canonicalPromotion": {
+    "promoted": true,
+    "rootControlledCases": 23,
+    "rootWrapperSeconds": 0.476,
+    "fullProjectTypeScript": "Passed",
+    "publicOperationActivated": false
+  },
+  "laterCursorAndResolverDelta": {
+    "canonicalControlledCases": 27,
+    "rootWrapperSeconds": 0.447,
+    "sourceSha256": "4ecdbb1887e461c9fcd0c07ba8e86e6db306c279b70ec785b2781e5ae4c93824",
+    "changes": [
+      "Retained runtime revision/phase/fence read on same client and actual frozen owned observation tails",
+      "Trusted exact server-claimed Step object resolver for copied station references; cache hit grants no execution right"
+    ],
+    "historical23Preserved": true,
+    "realActorPGIAMNative": "Not run"
+  }
+}

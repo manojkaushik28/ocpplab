@@ -1,0 +1,41 @@
+{
+  "task": "DEV-046",
+  "recordedAt": "2026-12-26T09:59:20.702693+00:00",
+  "description": "Separate original session/command/manual-step request contracts. Explicit fixture source and exact device profile; no raw protocol/source/authority fields.",
+  "status": "Partial contract component; device API/catalog inactive",
+  "controlledNodeCases": 16,
+  "passed": 16,
+  "pythonDriverMethods": 1,
+  "sourceSha256": {
+    "packages/contracts/ocpp201_device.ts": "64a45456f10918f9f6e05ef87b9b69ee10e69dbc71287355fc71608569edbf98",
+    "tests/fixtures/device201_requests/tests.ts": "2f0b8075c4d54fdb2b34fe7af0ff66cf84b3bc397beeebca35e6e93fd5a0768e",
+    "tests/ocpp201_device_requests_test.py": "8d1e26d61888ef1c02380b8a89fe5a8b2cf169bacc1c046f0bde551944a27d2a",
+    "apps/api/device201/reference.ts": "8fc2661cfdcb915a0001d7ad1bebc898c37880c77a726db57de76e854be5502f"
+  },
+  "testLogSha256": "7136d029f749ab4266f7d106c143c53a85bbb8f8465cac35ec97161375d6a755",
+  "scope": [
+    "Closed complete session input; no default source/profile/seed",
+    "Four typed command forms and existing core wire-shape compatibility",
+    "Original setting aliases, typed writable values and exact targets",
+    "Sparse/duplicate/foreign/control/unknown fields fail closed",
+    "Immutable copies across awaits; deliberate source alias membership remains runtime responsibility"
+  ],
+  "nativeApiOrPgRun": false,
+  "newCatalogOperationReleased": false,
+  "oldGrantsExpanded": false,
+  "remaining": [
+    "Actual current-auth queue admission and full HTTP/schema/client qualification",
+    "Durable source, firstexecution, active runtime and effect gates",
+    "HTTP/client/console activation and complete release acceptance"
+  ],
+  "nativeCompatibility": {
+    "format": "device201-request-native@1",
+    "passed": 10,
+    "failed": 0,
+    "scope": "Finite request parser native compatibility; no API, PG or protocol activation",
+    "binarySha256": "243e9d1dac3eff6813f0da8c34d232c9bfa6a962b92d03c19d7db8dac48c6af7",
+    "buildMetadataSha256": "8d4812294d7e9f0d777f6aaeeee1f807b425feb254d53bbd269ac45b801e1785",
+    "buildLogSha256": "0fa814d9588d865d7be9347fc88f62451aeda73ced48086729bb1ed6b849b02d",
+    "entrySha256": "450861495298833e1ef13981d63ced83b363157abcd327f7e688c813c7301145"
+  }
+}

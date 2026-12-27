@@ -1,0 +1,184 @@
+{
+  "format": "local-device201-performance-preparation@1",
+  "status": "PassedScopedSQLAndControlledNodeOnly",
+  "productionEdited": false,
+  "batch": {
+    "controlledNewTests": 26,
+    "existingExecutionScopeTests": 34,
+    "strictTypecheck": "Passed",
+    "actualPgCases": 8,
+    "actualPgSeconds": 5.731,
+    "actualQueries": 90,
+    "sourceScopeSha256": "70b851c7abbe8f0062e8164653bff44f23331993dec44b3a991287642db47491",
+    "portablePatchSha256": "86b8219a6ba11bd9a7085f2dc23746e2a9cdfe3138a7f0a6be5d05a1eaea4743",
+    "pgSourceInventorySha256": "548328783391102d62746cacb48433fcea4a05c29ca1c3ee51120ddaa640e973",
+    "report": "qualification/report.json",
+    "cleanup": "qualification/cleanup.json"
+  },
+  "planner": {
+    "postgresql": "18.6 (Homebrew)",
+    "scope": "Unchanged exact SQL, controlled synthetic admission, actual PgRepository and row locks",
+    "measuredExplainSamples": 54,
+    "samplesPerQueryPerMode": 9,
+    "queries": {
+      "JoinAndFrom1:Presence": {
+        "planningMs": {
+          "count": 9,
+          "median": 0.12,
+          "mean": 0.12411111111111112,
+          "min": 0.111,
+          "max": 0.15
+        },
+        "executionMs": {
+          "count": 9,
+          "median": 0.033,
+          "mean": 0.03244444444444444,
+          "min": 0.029,
+          "max": 0.036
+        }
+      },
+      "JoinAndFrom1:Admission": {
+        "planningMs": {
+          "count": 9,
+          "median": 0.295,
+          "mean": 0.29733333333333334,
+          "min": 0.267,
+          "max": 0.356
+        },
+        "executionMs": {
+          "count": 9,
+          "median": 0.061,
+          "mean": 0.06677777777777778,
+          "min": 0.057,
+          "max": 0.106
+        }
+      },
+      "Default:Presence": {
+        "planningMs": {
+          "count": 9,
+          "median": 3.903,
+          "mean": 3.943888888888889,
+          "min": 3.832,
+          "max": 4.168
+        },
+        "executionMs": {
+          "count": 9,
+          "median": 0.047,
+          "mean": 0.04622222222222222,
+          "min": 0.039,
+          "max": 0.054
+        }
+      },
+      "Default:Admission": {
+        "planningMs": {
+          "count": 9,
+          "median": 1.001,
+          "mean": 1.0075555555555555,
+          "min": 0.98,
+          "max": 1.057
+        },
+        "executionMs": {
+          "count": 9,
+          "median": 0.064,
+          "mean": 0.066,
+          "min": 0.061,
+          "max": 0.076
+        }
+      },
+      "Join1:Presence": {
+        "planningMs": {
+          "count": 9,
+          "median": 0.119,
+          "mean": 0.12033333333333333,
+          "min": 0.116,
+          "max": 0.126
+        },
+        "executionMs": {
+          "count": 9,
+          "median": 0.03,
+          "mean": 0.030666666666666665,
+          "min": 0.029,
+          "max": 0.033
+        }
+      },
+      "Join1:Admission": {
+        "planningMs": {
+          "count": 9,
+          "median": 0.289,
+          "mean": 0.2892222222222222,
+          "min": 0.281,
+          "max": 0.303
+        },
+        "executionMs": {
+          "count": 9,
+          "median": 0.061,
+          "mean": 0.06177777777777778,
+          "min": 0.058,
+          "max": 0.068
+        }
+      }
+    },
+    "shareContentionModes": [
+      "Default:55P03",
+      "Join1:55P03",
+      "JoinAndFrom1:55P03"
+    ],
+    "negativeGuards": 9,
+    "settingsResets": 48,
+    "sourceInventorySha256": "fe613737327cfe8a47e27d054faff62ec7afaed0ba6524de7d4c4fbed40b5435",
+    "report": "planner/qualification/summary.json",
+    "cleanup": "planner/qualification/cleanup.json"
+  },
+  "recommendation": {
+    "nextCandidate": "Transaction-local SET LOCAL join_collapse_limit=1 immediately after actual BEGIN in the owned device repository; retain all exact SQL predicates, SHARE locks, fence/current-original-authority/source/cancel/lease/deadline/final tails. Qualify whole-factory outcomes and native separately before promotion.",
+    "doNotAdd": "from_collapse_limit=1: no measured advantage over join-only in this sample",
+    "noAuthorityCache": true,
+    "batchPromotion": "Review sealed source26 patch; independent original.list snapshot plus fresh scoped batch and exact final-seen recheck. Large-roster capacity26 and actual SHARE/purge/rollback8 passed."
+  },
+  "knownLimitations": {
+    "near64KiBRowEnvelope": "Preexisting original get and proposed get/list hash whole StoredRow through per-entry canonical bound; valid payload65408/65536bytes plus row envelope may exceed64KiB. Characterized independently, unchanged by this patch.",
+    "largeDatasetPlans": "Synthetic small retained fixture only; setting constrains join order and could worsen other data distributions, so whole-factory and future volume tests required.",
+    "explainNotLatency": "EXPLAIN planning/execution medians are not full3sec command wall-clock qualification."
+  },
+  "history": {
+    "rosterFirst": "Before correction24/26 passed, two large-roster tests failed due per-entry canonical roster serialization; preserved roster-before.log and checkpoint-batch24. Corrected independently bounded2MiB internal key roster26/26.",
+    "fixtureTypecheck": "Preliminary PG fixture typecheck failed; corrected fixture typing only; preserved typecheck-pg-fixture.log.",
+    "actualPgPlanner": "Both first actual runs passed; interim planner cleanup without summary reflected the running coordinator, not a failed query."
+  },
+  "normalProtection": {
+    "batchUnchanged": true,
+    "plannerUnchanged": true,
+    "files": 164,
+    "noServerwideSetting": true,
+    "noServicesRemain": true
+  },
+  "notRun": [
+    "Native/Perry on new batching/planner graph",
+    "Current real IAM",
+    "Whole retained control deadline improvement",
+    "Canonical planner optimization",
+    "Any authority decision cache",
+    "Public runtime/API activation"
+  ],
+  "references": {
+    "postgresqlPrimary": "https://www.postgresql.org/docs/18/explicit-joins.html",
+    "batchPins": "batch-source26-pins.json",
+    "exactSqlPrivate": "planner/exact-sql.json",
+    "characterization": "characterization.json"
+  },
+  "rootCanonicalPromotion": {
+    "sourceBatchCanonical": true,
+    "controlledBatchCases": 26,
+    "rootBatchWrapperSeconds": 0.483,
+    "executionRegressionCases": 34,
+    "rootExecutionWrapperSeconds": 0.418,
+    "identityRegressionCases": 43,
+    "rootIdentityWrapperSeconds": 0.423,
+    "ownedEpochRegression": "Passed",
+    "sessionSourceRegression": "Passed",
+    "stepWriterReaderRecorderRegression": "Passed8.027s",
+    "plannerChange": "SET LOCAL join_collapse_limit=1 only inside original owned PostgreSQL transaction after BEGIN; no session/server setting, no query/predicate/lock/tail changes",
+    "wholeRetainedControls": "Not yet passed; independent frozen join1 graph still hits3s SetVariables timeout",
+    "normalActivated": false
+  }
+}

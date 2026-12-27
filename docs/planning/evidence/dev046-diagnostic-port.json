@@ -1,0 +1,24 @@
+{
+  "format": "local-device201-diagnostic-port@1",
+  "description": "Bounded immutable static negative transport metadata; never positive frame/effect/dispatch evidence.",
+  "classification": "Actual canonical transaction/readers with controlled SQL/auth/owned observations",
+  "tests": 13,
+  "passed": 13,
+  "failed": 0,
+  "skipped": 0,
+  "rootWrapperSeconds": 0.876,
+  "strictFixtureTypeScript": "Passed",
+  "sourcePins": {
+    "apps/api/device201/diagnostics.ts": "a3ab57020270281a5ef91fdbf504b8d10ec9c12b6bd2696423630ce147bc95a2",
+    "tests/fixtures/device201_diagnostics/tests.ts": "163275f5749e3bf1a3e47877875365489916f752785f5e5d2e3ad64bfdc8dc68"
+  },
+  "developmentHistory": {
+    "initial": "11/13; expected closed-field and unknown-error denial codes corrected to actual SOURCE_FIELDS_INVALID and STORAGE_UNAVAILABLE. No guard relaxation."
+  },
+  "notRun": [
+    "Actual PostgreSQL and real IAM/actor composition",
+    "Native Perry for this adapter",
+    "Main worker/API activation"
+  ],
+  "normalActivated": false
+}

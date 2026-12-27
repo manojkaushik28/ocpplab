@@ -1,0 +1,76 @@
+{
+  "format": "local-device201-retained-initial-integration@1",
+  "status": "PassedScopedControlledAdmissionRegistry",
+  "seconds": 11.1,
+  "observed": {
+    "format": "local-device201-retained-initial-pg@1",
+    "ok": true,
+    "stage": "ReadyAndOwnedClose",
+    "mode": "CommonTerminal",
+    "actual": {
+      "PostgreSQL": true,
+      "ownedStationCsmsSockets": true,
+      "selectedValidator": true,
+      "retainedAdapters": true,
+      "commonTerminalBridge": true
+    },
+    "controlled": {
+      "admissionSQL": true,
+      "currentIdentityRegistry": true,
+      "commonCleanupIntentSQL": false
+    },
+    "frames": 8,
+    "wires": 2,
+    "controls": [],
+    "terminalReceipt": {
+      "source": {
+        "kind": "RuntimeCleanup",
+        "id": "terminal",
+        "fingerprint": "8a28b77da697139fd6b43fd052e65506244f72b6eb165cd7c05d5ee286ea90c8",
+        "classification": "RetainedPort"
+      },
+      "cleanup": "Complete",
+      "reason": null,
+      "runtimeRevision": 4,
+      "onlineReleased": true,
+      "termination": {
+        "state": "Cancelled",
+        "reason": "OWNER_REQUESTED_CLOSE",
+        "cancelRequested": false
+      }
+    },
+    "classification": "RetainedPort",
+    "databaseScopes": 62,
+    "commonDeadlineFractionMicroseconds": null,
+    "deadlineDenials": [],
+    "normalActivated": false,
+    "notRun": [
+      "Real IAM",
+      "Manual Steps and active transaction controls",
+      "Common run result finalization and device gate",
+      "Native integrated runtime"
+    ]
+  },
+  "schemaPins": {
+    "apps/api/device201/source/schema.proposal.sql": "a4d5dcf0933bc387173f37a08791a8997eba1a9e079c294966e8ecdbe3ec02a6",
+    "apps/api/device201/authority/schema.proposal.sql": "1597d91005a11d0ae38c0b30e9737e9c73856a565b6059be4fa535d305725589",
+    "apps/api/device201/effects/schema.proposal.sql": "ec8254d2074607a350596e842bc66cbc82ba3585ed4f3d4fc142a597aa264038",
+    "apps/api/device201/provenance.schema.proposal.sql": "c4dd2edf2db5d66eb72d097c1e6c51da9a15fe7c3a9f987afef6093667e6389b",
+    "apps/api/device201/connection/schema.proposal.sql": "55fd8c9a1fddffc3eef9fa3f7d78301699da9eef93adadbacd7489fbd3615bc1",
+    "apps/api/device201/steps/schema.proposal.sql": "4199b3c11568ca390814e01605ee3b332e109b052985ca60d1a3e60ca4f8898d"
+  },
+  "sourceFiles": 126,
+  "sourceInventorySha256": "2ef3c6041ae81c7821a5461bf20573de5fb2d8ae27606c96182bd565c5835378",
+  "normalProtectedUnchanged": true,
+  "protectedFiles": 164,
+  "normalActivated": false,
+  "rootWrapperSeconds": 11.479,
+  "cleanup": {
+    "stopped": true,
+    "dataRemoved": true,
+    "port": 54381
+  },
+  "strictFixtureTypeScript": "Passed",
+  "sourceReportSha256": "120a9b176a8b45b35efc6f92974738bc3262a5f399796b498c9affa555355b97",
+  "resultBoundary": "Actual common cleanup + retained device lifecycle and online release only. Common runs.state remains Running and gate Pending; no Passed result or Finished finalization."
+}

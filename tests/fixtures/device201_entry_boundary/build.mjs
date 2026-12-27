@@ -1,0 +1,1 @@
+import {createRequire} from 'node:module';import path from 'node:path';const [root,out]=process.argv.slice(2),require=createRequire(path.join(root,'package.json'));await require('esbuild').build({entryPoints:[path.join(root,'tests/fixtures/device201_entry_boundary/tests.ts')],bundle:true,platform:'node',format:'cjs',outfile:out});

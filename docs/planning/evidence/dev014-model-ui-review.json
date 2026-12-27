@@ -1,0 +1,24 @@
+{
+  "task": "DEV-014",
+  "scope": "Owned disposable PostgreSQL/native API/static preview; existing Engineer and Viewer fixtures; no owner data/provider configuration.",
+  "observed": [
+    "Invalid DC/Type2 submission shows an actionable error and focuses the status; correcting CCS2 saves the model.",
+    "Actual UI save records revision 1, then revision 2 with 55 kW while revision 1 remains at 22 kW. Success feedback names the persisted revision.",
+    "Definition disclosure shows recorded parent, Simulated source, explicit EVSE/connector mapping and original vendor/model/firmware fields.",
+    "Start new family clears the revision draft, restores defaults and returns focus to model name.",
+    "Empty environment shows No station models; its station form refuses creation without an approved model/target.",
+    "Station chooser displays actual saved revisions and checks both details before enabling creation. After the loading fix, Create configuration was observed disabled during both checks, then enabled only with verified details.",
+    "UI-DC-STATION was created against revision 2; rebuilt station details show that exact model ID and saved target revision, with Never connected rather than a fabricated connection.",
+    "Viewer sees retained definitions with zero Create revision and Save immutable revision buttons.",
+    "At 390x844, viewport/root widths both equal 390; model forms reflow and keyboard Tab/Shift+Tab reaches Save with a visible 3px green outline.",
+    "Loading, empty, validation-error, success, revision-selection and readonly states were observed; temporary viewport reset and review tab closed."
+  ],
+  "notRun": [
+    "Actual 200-percent browser zoom; prior in-app shortcut did not change zoom.",
+    "Full light/dark contrast and reduced-motion audit; backend-unavailable interactive recovery."
+  ],
+  "limitations": [
+    "UI used an owned native local-v1.5 fixture. The later model-seal hardening is qualified separately by native regression; UI contracts are unchanged.",
+    "No permanent-delete UI control was activated; expiry/purge behavior is covered by separate native backend tests."
+  ]
+}

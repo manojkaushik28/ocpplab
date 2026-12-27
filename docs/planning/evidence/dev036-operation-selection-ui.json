@@ -1,0 +1,164 @@
+{
+  "format": "evlab-operation-selection-ui-evidence@1",
+  "recordedAt": "2026-12-26T09:27:32.263760+00:00",
+  "status": "Partial",
+  "scope": "Finite actual native Chrome real-account UI qualification of exact-operation credential selection and consent on the frozen corrected candidate. No whole-product, complete accessibility, protocol or release acceptance claim.",
+  "method": "One owned Incognito Chrome window through documented native CUA; disposable PostgreSQL/API/preview and fresh Keycloak PKCE account with pre-provisioned MFA. Original API requests and matched local callback/exchange. No owner account, keychain, provider configuration or normal data used.",
+  "origin": "http://127.0.0.1:61212",
+  "ownedServicePorts": {
+    "database": 61210,
+    "api": 61211,
+    "preview": 61212,
+    "identity": 61213,
+    "mail": 61214,
+    "callback": 61215
+  },
+  "pins": {
+    "apiSha256": "3f34ef341a8e2364ed9f930ebbc60ce84e9abc56e1fa1d3aa0c72dc36b1960ad",
+    "siteManifestSha256": "4be0b420062b0521a7301a89ccd77f62fc655a8dd7b047b384b1032a443f1f57",
+    "proxySha256": "7d44dfdc94a552223b6493e31deae5e2c7eb3ddd0a38ba512e143af155755908",
+    "qualificationReportSha256": "4fe5e1dbbda19136ccca0641fe6ced4b01b87f82995896470f4312c387e7fc0f",
+    "apps/console/developers.ts": "c05acb36deb798d6d408bcf7b90ec5540f713b7e8f4a49c030d5364e6cdec5a5",
+    "apps/console/operation_selection_ui.ts": "f0bd54c99973ecd45b109f48db266f63d1604715d9093601a59555b9d11b85ca",
+    "apps/console/developer_consent.ts": "e78b3bb00ec391aeb026f7033a2ba1641d336a9bb9205c77ac644edbfa88bd3e",
+    "tests/operation_selection_ui_test.py": "83ece6e83ede4845ec8d1fe8dcf9c9633a106467bfcc74adc46393324c96e924"
+  },
+  "controlledPrerequisite": {
+    "groupsPassed": 20,
+    "elapsedSeconds": 0.791,
+    "method": "Portable esbuild/Node rendered-tree harness with explicit mock auth/context ports; not browser or native identity proof.",
+    "report": ".local/dev036-operation-selection/ui-review/report.json",
+    "reportSha256": "54175da533e87e30c9c959f5218f514c651984857e7a4267eec3cdc228ebcebe"
+  },
+  "observations": [
+    {
+      "id": "real-mfa-exact-default",
+      "result": "Observed",
+      "detail": "Real own PKCE and pre-provisioned MFA reached Developer access. Exact mode started checked with 0 selected and Create disabled. No development-auth endpoint or owner identity was used."
+    },
+    {
+      "id": "scope-invalid-selection-preserved",
+      "result": "Observed",
+      "detail": "Selected models.create with write scope, then removed write scope. It stayed checked and visibly invalid, with Create disabled; explicit removal was required."
+    },
+    {
+      "id": "search-keeps-complete-selection",
+      "result": "Observed",
+      "detail": "A query showing zero operations retained one selected operation and the complete selection count. No hidden choice was silently removed."
+    },
+    {
+      "id": "manual-exact-singleton",
+      "result": "Observed",
+      "detail": "Actual manual issuance of runs201.journal succeeded; show-once response was redacted. Metadata refresh showed one frozen operation and its exact original ID."
+    },
+    {
+      "id": "intentional-all-read",
+      "result": "Observed",
+      "detail": "Deliberate all mode displayed 59 eligible read operations. After a fresh MFA return, a deliberate new request succeeded. Refreshed metadata showed 59 frozen operations, separate from the singleton ceiling; no old request was automatically retried."
+    },
+    {
+      "id": "actual-commit-response-loss",
+      "result": "Observed",
+      "detail": "Own proxy dropped exactly one native credential creation response after actual 201 commit, returning 503 to the browser. UI cleared secret presentation and locked the original name, selection and Create control. Metadata review alone retained the lock. A separate owned tab revoked that credential through actual UI; original tab retained its draft. Reviewed metadata then showed Revoked, and separate acknowledgment unlocked without replay. No second Create was clicked."
+    },
+    {
+      "id": "stored-consent-list-and-mfa",
+      "result": "Observed",
+      "detail": "Actual anonymous pending request for runs201.journal led through own real MFA to Review local CLI access. The stored disclosure was open by default and showed the one exact original operation, workspace/environment/read scope and callback; no operation catalog recomputation was used to broaden it."
+    },
+    {
+      "id": "consent-natural-keyboard",
+      "result": "Observed",
+      "detail": "After confirming the default-open stored list, keyboard Return reopened its disclosure, Tab reached Authorize local CLI, Shift+Tab returned to the disclosure and Tab/Return approved. The matched own loopback callback received code and original state without displaying them. A one-time actual exchange returned credential metadata containing only runs201.journal; the token was not persisted or logged by the helper."
+    },
+    {
+      "id": "current-issued-consent-metadata",
+      "result": "Observed",
+      "detail": "Returning to Developer access showed Owned browser consent with one frozen operation. Fresh issuance controls again started exact zero, with Create disabled."
+    },
+    {
+      "id": "actual-browser200-focus",
+      "result": "Observed",
+      "detail": "Native Chrome reported Zoom: 200% after five zoom increments from 100%. Exact/all labels and wrapped descriptions remained readable. Natural Tab reached search; entering runs201.journal and Tab/Space selected its named checkbox. Shift+Tab returned to a visibly outlined search field, while count 1 selected / 1 of 95 shown remained readable. Restored actual browser zoom to 100%."
+    },
+    {
+      "id": "genuine390-light-dark",
+      "result": "Observed",
+      "detail": "Native DevTools Responsive mode showed width 390, height 672 and preview magnification 100%. Light and dark screenshots showed the exact/all controls, search, complete-selected versus shown counts, runs201.journal checkbox and wrapped description fitting the inspected viewport. No apparent page horizontal overflow was observed in those sections. This is a desktop Chrome responsive viewport, not a physical-device claim."
+    },
+    {
+      "id": "restoration-and-cleanup",
+      "result": "Observed",
+      "detail": "Restored light theme, browser default zoom, responsive width 400/automatic height/Fit to window/device mode off, DevTools bottom/Network/drawer closed then DevTools closed. Closed only the owned Incognito window and released CUA. Own service, identity and private-file cleanup receipt passed; normal artifacts/configurations and frozen inputs remained unchanged."
+    }
+  ],
+  "phaseHistory": [
+    {
+      "phase": "missing-static-module",
+      "siteManifestSha256": "4dfb95aa0ba3115d306598d87044e3b60a90b1806d21150e230fa9d954cf3c93",
+      "result": "Blocked; no feature acceptance",
+      "detail": "Real login reached a loading timeout. Native DevTools observed 404 for operation_selection_ui.js. Root repaired asset inventory/import-closure verification before the corrected candidate.",
+      "observation": ".local/dev036-operation-selection/ui-browser/before-missing-module-fix/observation.json",
+      "sha256": "a48111658d278b7f67b66ab8cb288b2ee042ddb7e997fc9bbcea1cf2c3aff2ee"
+    },
+    {
+      "phase": "issuance-on-corrected-site",
+      "result": "Finite issuance observations preserved",
+      "detail": "Includes actual exact/all creation and genuine 201-to-503 receipt loss. Subsequent consent setup failed 400 because ignored helper used URL-safe43 state instead of required64hex; fail-safe cleanup passed. Helper changed to token_hex32, with no product change.",
+      "observation": ".local/dev036-operation-selection/ui-browser/issuance-4be0b4/observation.json",
+      "sha256": "71e82d3a8f118fc02c4d60045acb11808006f13e960fcbbeefff4acc1c0099ef"
+    },
+    {
+      "phase": "fresh-corrected-helper-consent-layout",
+      "result": "Finite consent, exchange, keyboard and layout observations",
+      "metadataDirectory": ".local/dev036-operation-selection/ui-browser/consent-layout-4be0b4"
+    }
+  ],
+  "automationLimitations": [
+    "An over-batched native CUA call hit input_required did not complete within 10 MRTR rounds. A later state call stalled and runtime binding reset. The tool did not request manual takeover, user approval or bypass. Rebinding and small documented calls recovered. This is an orchestration limit observation, not a proven product or rate-limit defect.",
+    "Screenshots were observed inline. No documented screenshot-to-local-file export was available, so no local screenshot artifact or screenshot hash is claimed."
+  ],
+  "notRunOrSeparateEvidence": [
+    "Actual browser feature-absent or malformed old-server metadata mode: controlled fail-closed tests only; native old-server fallback qualification is separate.",
+    "Actual browser uncertain consent network decision: controlled regression coverage only. Genuine response-loss browser coverage here applies to manual credential creation.",
+    "Full assistive-technology audit, measured contrast ratios, multiple browser engines, physical devices, browser storage inspection and whole-product keyboard review were not run.",
+    "Reduced-motion preference was not changed or separately tested in this static feature phase.",
+    "Real CLI/keychain/MCP and complete machine exact-grant qualification are separate backend/client receipts; helper callback/exchange is not CLI product acceptance.",
+    "Complete response-race, malformed response, pagination, storage and limit permutations were not repeated in the actual browser."
+  ],
+  "cleanup": {
+    "ports": {
+      "database": 61210,
+      "api": 61211,
+      "preview": 61212,
+      "identity": 61213,
+      "mail": 61214,
+      "callback": 61215
+    },
+    "apiStopped": true,
+    "postgresStopped": true,
+    "ownedPgdataRemoved": true,
+    "identityContainersVolumesNetworksRemoved": true,
+    "ownedUsersDeleted": 1,
+    "privateBrowserCredentialFilesRemoved": true,
+    "normalArtifactsUnchanged": true,
+    "protectedConfigurationsUnchanged": true,
+    "frozenInputsStable": true
+  },
+  "browserClosed": true,
+  "cuaReleased": true,
+  "sourceEditsDuringQualification": false,
+  "privateMetadataArtifacts": {
+    ".local/dev036-operation-selection/ui-browser/consent-layout-4be0b4/runtime.json": "783e6987c30372e562c7d05e33e8ffacc5035c79c62bbfba4584d85df57f3609",
+    ".local/dev036-operation-selection/ui-browser/consent-layout-4be0b4/cleanup.json": "e5edd6cb8934fe529f17e8b0270cd0f32691541a29f6d145a686261e50d27093",
+    ".local/dev036-operation-selection/ui-browser/consent-layout-4be0b4/identity-fixture-receipt.json": "b61aa38e54ec68517e9b7741e538497fad88f385a1cbb80378421a3599767e65",
+    ".local/dev036-operation-selection/ui-browser/consent-layout-4be0b4/pending-metadata.json": "e3e1cd92b1395540c831944a9374716484a8a4cf990bbf21002cf97cf271ec94",
+    ".local/dev036-operation-selection/ui-browser/consent-layout-4be0b4/consent-exchange-metadata.json": "32502e8391de5305cd739bdebbf968648a19e0d2ef89257ab5f4006f3667f523"
+  },
+  "normalArtifactHashesBeforeAndAtCleanup": {
+    "dist/site-manifest.json": "8d00648d88efaa948a32d580b3c097c65e7a888de6df92003bbff636dd75f49d",
+    ".local/native/control-api": "7274f6c9244021b1334b8efbcdfd7c3597329498f56c872de6fc9cc74c2ee697",
+    ".local/native/lab": "8df7632b5ac85021a3db6edae1d9278b34700dba17b1edefb919691945eda650"
+  },
+  "normalProtectedConfigurationCount": 7
+}

@@ -1,0 +1,21 @@
+{
+  "task": "DEV-040",
+  "observations": [
+    "Actual owned real-account/native run results and signed callback observations display distinct Acknowledged, Rejected, Pending and Uncertain states without changing Passed run gates.",
+    "1280px desktop and 320px mobile surrounding document widths fit in light/dark themes. New section headings corrected to 18px with standard panel spacing and customer-facing binding copy.",
+    "Keyboard Enter reaches exact event inspection; disclosed binding review exposes named credential input without automatically submitting. Event/code/table regions are named and keyboard reachable; observed table focus is solid 3px.",
+    "Removing only owned fixture configuration shows explicit unconfigured guidance and disables new-subscription controls; restoring it recovers current approved choices.",
+    "Public local setup guide fits 320px and provides a named keyboard code region."
+  ],
+  "limitations": [
+    "Interactive notification enable/disable/replacement was inspected but not submitted through the browser; actual native/backend tests exercise these effects.",
+    "First narrow table-link pointer activation focused its scroll region; keyboard navigation succeeded. Complete pointer/AT/actual 200-percent zoom/motion and every role/state acceptance remain open.",
+    "The first owned fixture session expired during follow-up; its unapproved fixture OAuth callback could not sign in interactively. A fresh actual fixture session verified the final heading/layout correction. No normal identity callback policy was changed.",
+    "The expired tab entered a browser error data page; Browser Use URL policy blocked explicit close/navigation of that temporary tab. It remained unmarked for automatic cleanup. The refreshed tab was closed and viewport reset."
+  ],
+  "cleanup": {
+    "finalTabClosed": true,
+    "viewportReset": true,
+    "firstExpiredFixtureCleaned": true
+  }
+}
