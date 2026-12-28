@@ -11,6 +11,7 @@ export interface RequestOptions { id?:string;body?:unknown;query?:Record<string,
 export class LabError extends Error {
  constructor(public code:string,message:string,public status=0,public fieldErrors:Record<string,string>={},public requestId='',public retryable=false){super(message);}
 }
+function checkRequestSignal(signal?:AbortSignal):void {if(signal?.aborted)throw new LabError('ABORTED','Client request stopped; no server cancellation was requested. A mutation may have committed.');}
 export function requireCompletePass(run:Run):void {
  if(run.state!=='Passed' || run.gate!=='Passed' || !['Complete','NotNeeded'].includes(run.cleanup) || run.evidenceState!=='Available' || !run.checks?.length || run.checks.some(c=>!c.passed || !c.frameSequence)) throw new LabError('RUN_GATE_BLOCKED','Run did not satisfy execution, evidence and cleanup gates.');
 }
@@ -41,6 +42,7 @@ export class Client {
   }
   if((op.headers?.required || []).some((name:string)=>!Object.prototype.hasOwnProperty.call(extra,name)))throw new LabError('VALIDATION_FAILED','Required operation headers are missing.');
   const version201=op.path==='ocpp201' || op.path.startsWith('ocpp201/');
+  checkRequestSignal(options.signal);
   const payload=options.body===undefined?undefined:JSON.stringify(options.body);
   if(payload!==undefined&&(version201||op.path.startsWith('ocpp201-device/')||op.id==='traceImports.create'||op.id==='traceImports.validateCreate')&&new TextEncoder().encode(payload).length>operationRequestBytes(op.id,version201?65536:16384))throw new LabError('VALIDATION_FAILED',version201?'Request exceeds 64 KiB.':'Request exceeds this operation’s byte limit.');
   const query=new URLSearchParams();
@@ -48,6 +50,7 @@ export class Client {
   const path=op.path.replace('{id}',options.id || '');
   const url=this.baseUrl+`/v1/workspaces/${this.config.workspaceId}/environments/${this.config.environmentId}`+(path?'/'+path:'')+(query.size?'?'+query:'');
   const token=typeof this.config.token==='function'?await this.config.token():this.config.token;
+  checkRequestSignal(options.signal);
   if(!token || /[\r\n]/.test(token))throw new LabError('CLIENT_CONFIG','A valid explicit credential is required.');
   const headers:Record<string,string>={Authorization:'Bearer '+token,Accept:'application/json',Origin:new URL(this.baseUrl).origin};
   if(options.body!==undefined)headers['Content-Type']='application/json';
@@ -55,7 +58,12 @@ export class Client {
   Object.assign(headers,extra);
   const response=await fetch(url,{method:op.method,headers,body:payload,signal:options.signal,redirect:'error',credentials:'omit'});
   const reader=response.body?.getReader();const chunks:Uint8Array[]=[];let length=0;
-  if(reader)while(true){const next=await reader.read();if(next.done)break;length+=next.value.length;if(length>operationResponseBytes(op.id,version201?16777216:5242880)){await reader.cancel();throw new LabError('RESULT_TOO_LARGE','Narrow the requested evidence.');}chunks.push(next.value);}
+  const cancelReader=()=>{try{reader?.cancel().catch(()=>{});}catch{/* Cleanup must preserve the request outcome. */}};
+  options.signal?.addEventListener('abort',cancelReader,{once:true});
+  try{
+   if(options.signal?.aborted)cancelReader();checkRequestSignal(options.signal);
+   if(reader)while(true){const next=await reader.read();checkRequestSignal(options.signal);if(next.done)break;length+=next.value.length;if(length>operationResponseBytes(op.id,version201?16777216:5242880)){await reader.cancel();throw new LabError('RESULT_TOO_LARGE','Narrow the requested evidence.');}chunks.push(next.value);}
+  }finally{options.signal?.removeEventListener('abort',cancelReader);reader?.releaseLock();}
   const all=new Uint8Array(length);let offset=0;for(const chunk of chunks){all.set(chunk,offset);offset+=chunk.length;}
   const text=new TextDecoder().decode(all);
   let value:any;try{value=JSON.parse(text);}catch{if(response.ok && op.id==='runs.report' && options.query?.format==='junit')return text as T;throw new LabError('INVALID_RESPONSE','Server returned an unreadable response.',response.status);}
@@ -70,10 +78,19 @@ export class Client {
  }
  async waitRun(id:string,{timeoutMs=120000,signal}:{timeoutMs?:number;signal?:AbortSignal}={}):Promise<Run>{
   if(!Number.isFinite(timeoutMs)||timeoutMs<=0||timeoutMs>3600000)throw new LabError('VALIDATION_FAILED','Use a bounded positive wait timeout.');
-  const deadline=Date.now()+timeoutMs;
-  while(Date.now()<deadline){const run=await this.call<Run>('runs.get',{id,signal});if(!['Queued','Running'].includes(run.state))return run;
-   await new Promise<void>((resolve,reject)=>{const done=()=>{signal?.removeEventListener('abort',abort);resolve();};const timer=setTimeout(done,Math.min(250,Math.max(1,deadline-Date.now())));const abort=()=>{clearTimeout(timer);signal?.removeEventListener('abort',abort);reject(new LabError('ABORTED','Client wait stopped; the server run was not cancelled.'));};signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();});}
-  throw new LabError('WATCH_TIMEOUT','Client wait expired; the server run was not cancelled.');
+  const started=performance.now();if(!Number.isFinite(started))throw new LabError('WATCH_TIMEOUT','Client wait expired; the server run was not cancelled.');
+  const deadline=started+timeoutMs;let last=started;
+  const stopped=()=>new LabError(signal?.aborted?'ABORTED':'WATCH_TIMEOUT',signal?.aborted?'Client wait stopped; the server run was not cancelled.':'Client wait expired; the server run was not cancelled.');
+  const remaining=()=>{const now=performance.now();if(signal?.aborted||!Number.isFinite(now)||now<last||now>=deadline)throw stopped();last=now;return deadline-now;};
+  while(true){
+   const budget=remaining(),observation=new AbortController();let timer:ReturnType<typeof setTimeout>|undefined,abort:()=>void=()=>{};
+   const stop=new Promise<never>((_,reject)=>{abort=()=>{reject(stopped());observation.abort();};signal?.addEventListener('abort',abort,{once:true});timer=setTimeout(abort,budget);if(signal?.aborted)abort();});
+   try{const run=await Promise.race([this.call<Run>('runs.get',{id,signal:observation.signal}),stop]);remaining();if(!['Queued','Running'].includes(run.state))return run;}
+   catch(error){remaining();throw error;}
+   finally{if(timer!==undefined)clearTimeout(timer);signal?.removeEventListener('abort',abort);}
+   const pause=Math.min(250,remaining());
+   await new Promise<void>((resolve,reject)=>{const done=()=>{signal?.removeEventListener('abort',abort);resolve();};const timer=setTimeout(done,pause);const abort=()=>{clearTimeout(timer);signal?.removeEventListener('abort',abort);reject(stopped());};signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();});
+  }
  }
  readonly stations={list:(query:Record<string,string|number>={},signal?:AbortSignal)=>this.call<Page<Station>>('stations.list',{query,signal}),get:(id:string)=>this.call<Station>('stations.get',{id}),create:(body:{identity:string;modelRevisionId:string;targetRevisionId:string},idempotencyKey:string)=>this.call<Station>('stations.create',{body,idempotencyKey})};
  readonly suites={list:()=>this.call<Page>('suites.list'),create:(body:JsonRecord,idempotencyKey:string)=>this.call('suites.create',{body,idempotencyKey})};

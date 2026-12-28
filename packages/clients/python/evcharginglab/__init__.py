@@ -1,6 +1,8 @@
 """EV Lab local SDK: explicit scoped credentials; no automatic mutation retries."""
 import json
 import time
+import math
+import threading
 from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
@@ -21,7 +23,7 @@ class Resource:
     def list(self,**query):return self.client.call(self.name+'.list',query=query)
     def get(self,id):return self.client.call(self.name+'.get',id=id)
     def create(self,body,*,idempotency_key):return self.client.call(self.name+'.create',body=body,idempotency_key=idempotency_key)
-    def wait(self,id,*,timeout_seconds=120):return self.client.wait_run(id,timeout_seconds=timeout_seconds)
+    def wait(self,id,*,timeout_seconds=120,cancel_event=None):return self.client.wait_run(id,timeout_seconds=timeout_seconds,cancel_event=cancel_event)
     def cancel(self,id):return self.client.call(self.name+'.cancel',id=id,body={})
     def frames(self,id):return self.client.call(self.name+'.frames',id=id)
     def report(self,id,*,format='json'):return self.client.call(self.name+'.report',id=id,query={'format':format})
@@ -36,6 +38,9 @@ class Client:
         self.opener=build_opener(ProxyHandler({}),NoRedirect())
         self.stations=Resource(self,'stations');self.suites=Resource(self,'suites');self.runs=Resource(self,'runs')
     def call(self,operation_id,*,id=None,body=None,query=None,idempotency_key=None,headers=None):
+        return self._call(operation_id,id=id,body=body,query=query,idempotency_key=idempotency_key,headers=headers)
+    def _call(self,operation_id,*,id=None,body=None,query=None,idempotency_key=None,headers=None,_watch_deadline=None,_cancel_event=None):
+        _watch_check(_watch_deadline,_cancel_event)
         op=next((o for o in OPERATIONS if o['id']==operation_id),None)
         if not op:raise LabError('UNKNOWN_OPERATION','Operation is absent from the released catalog.')
         if operation_id=='traceImports.validateCreate':
@@ -55,7 +60,9 @@ class Client:
         if any(key not in op.get('query',[]) for key in query):raise LabError('VALIDATION_FAILED','Unknown query parameter.')
         path=op['path'].replace('{id}',id or '')
         url=self.base_url+f'/v1/workspaces/{self.workspace_id}/environments/{self.environment_id}'+('/'+path if path else '')+('?' + urlencode(query) if query else '')
+        _watch_check(_watch_deadline,_cancel_event)
         token=self.token() if callable(self.token) else self.token
+        _watch_check(_watch_deadline,_cancel_event)
         if not isinstance(token,str) or not token or '\r' in token or '\n' in token:raise LabError('CLIENT_CONFIG','An explicit credential is required.')
         headers={'Authorization':'Bearer '+token,'Accept':'application/json','Origin':self.origin}
         raw=None
@@ -64,11 +71,15 @@ class Client:
             if len(raw)>(33554944 if operation_id=='traceImports.validateCreate' else 33554496 if operation_id=='traceImports.create' else 65536 if version201 or operation_id=='devicePlans201.create' else 16384):raise LabError('VALIDATION_FAILED','Request exceeds this operation byte limit.')
         if idempotency_key:headers['Idempotency-Key']=idempotency_key
         headers.update(extra)
-        try:response=self.opener.open(Request(url,data=raw,headers=headers,method=op['method']),timeout=self.request_timeout)
+        _watch_check(_watch_deadline,_cancel_event)
+        timeout=self.request_timeout if _watch_deadline is None else min(self.request_timeout,10,_watch_deadline-time.monotonic())
+        _watch_check(_watch_deadline,_cancel_event)
+        try:response=self.opener.open(Request(url,data=raw,headers=headers,method=op['method']),timeout=timeout)
         except HTTPError as error:response=error
         with response:
             limit=33587200 if operation_id in ('traceImports.validateCreate','traceImports.projection','traceImports.reviewProjection','traceImports.exportProjection') else 33570880 if operation_id=='traceImports.get' else 16777216 if operation_id in ('deviceResults201.journal','traceImports.export') or version201 else 5242880
             text=response.read(limit+1)
+            _watch_check(_watch_deadline,_cancel_event)
             if len(text)>limit:raise LabError('RESULT_TOO_LARGE','Narrow the requested evidence.')
             try:value=json.loads(text)
             except (ValueError,UnicodeError):
@@ -87,14 +98,30 @@ class Client:
             if not cursor:return
             if cursor in seen:raise LabError('CURSOR_LOOP','Server repeated a cursor.')
             seen.add(cursor);query['cursor']=cursor
-    def wait_run(self,id,*,timeout_seconds=120):
-        if not isinstance(timeout_seconds,(float,int)) or timeout_seconds<=0 or timeout_seconds>3600:raise LabError('VALIDATION_FAILED','Use a bounded positive wait timeout.')
+    def wait_run(self,id,*,timeout_seconds=120,cancel_event=None):
+        if isinstance(timeout_seconds,bool) or not isinstance(timeout_seconds,(float,int)) or timeout_seconds<=0 or timeout_seconds>3600 or not math.isfinite(timeout_seconds):raise LabError('VALIDATION_FAILED','Use a bounded positive wait timeout.')
+        if cancel_event is not None and not isinstance(cancel_event,threading.Event):raise LabError('VALIDATION_FAILED','Use a threading.Event for cooperative client wait cancellation.')
+        if isinstance(self.request_timeout,bool) or not isinstance(self.request_timeout,(float,int)) or self.request_timeout<=0 or isinstance(self.request_timeout,float) and not math.isfinite(self.request_timeout):raise LabError('CLIENT_CONFIG','Use a finite positive request timeout.')
         deadline=time.monotonic()+timeout_seconds
-        while time.monotonic()<deadline:
-            run=self.runs.get(id)
+        while True:
+            _watch_check(deadline,cancel_event)
+            try:run=self._call('runs.get',id=id,_watch_deadline=deadline,_cancel_event=cancel_event)
+            except Exception:
+                # An API/transport error before the watch frontier keeps its
+                # original identity. A late result/error cannot revive a watch.
+                _watch_check(deadline,cancel_event)
+                raise
+            _watch_check(deadline,cancel_event)
             if run['state'] not in ('Queued','Running'):return run
-            time.sleep(min(.25,max(0,deadline-time.monotonic())))
-        raise LabError('WATCH_TIMEOUT','Client wait expired; the server run was not cancelled.')
+            pause=min(.25,max(0,deadline-time.monotonic()))
+            if cancel_event is None:time.sleep(pause)
+            else:cancel_event.wait(pause)
+
+def _watch_check(deadline,cancel_event):
+    if cancel_event is not None and cancel_event.is_set():raise LabError('ABORTED','Client wait stopped; the server run was not cancelled.')
+    if deadline is not None:
+        now=time.monotonic()
+        if not math.isfinite(now) or now>=deadline:raise LabError('WATCH_TIMEOUT','Client wait expired; the server run was not cancelled.')
 
 def require_complete_pass(run):
     if run.get('state')!='Passed' or run.get('gate')!='Passed' or run.get('cleanup') not in ('Complete','NotNeeded') or run.get('evidenceState')!='Available' or not run.get('checks') or any(not c.get('passed') or not c.get('frameSequence') for c in run['checks']):raise LabError('RUN_GATE_BLOCKED','Run did not satisfy execution, evidence and cleanup gates.')
