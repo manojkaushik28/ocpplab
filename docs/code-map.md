@@ -31,6 +31,23 @@ compared byte-for-byte with the official registry wheel; the wheel digest and
 registry source are recorded in [the tool provenance](../scripts/code_map_tool.json).
 The lock file includes registry SHA-256 hashes for every pinned base dependency.
 
+## Local Graphify queries
+
+The optional local Graphify MCP server expects `graphify-out/graph.json`.
+Generate that ignored query copy with the same offline command, using the
+isolated Python environment above:
+
+```sh
+/tmp/ev-lab-code-map-venv/bin/python scripts/code_map.py --output graphify-out
+```
+
+Pass the repository's absolute directory as `project_path` to `graph_stats`,
+`query_graph`, `get_node` or `get_neighbors`. Check that output's `manifest.json`
+for its indexed commit and source-dirty/coverage limitations before interpreting
+an answer. Queries navigate the stored AST graph; they do not grant runtime
+knowledge, execute project code or call a model. Regenerate this local copy after
+source changes; CI artifacts do not overwrite a developer's local query cache.
+
 ## Scope and reproducibility
 
 `scripts/code_map.py` enumerates **only `git ls-files`**, then selects `.ts`,
