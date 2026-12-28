@@ -160,3 +160,6 @@ vite.config.ts.timestamp-*
 .local/
 __pycache__/
 *.pyc
+
+# Optional local Graphify MCP query output (regenerate; never upload source)
+/graphify-out/

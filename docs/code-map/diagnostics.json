@@ -1,0 +1,529 @@
+{
+  "nodes": 10276,
+  "edges": 39808,
+  "duplicateNodeIds": 30,
+  "mappedSourceFiles": 978,
+  "unresolvedEndpoints": 126,
+  "edgesWithUnresolvedEndpoints": 3724,
+  "unresolvedReferences": [
+    {
+      "id": "apps_api_device201_source_types_action",
+      "edgeEndpointOccurrences": 5
+    },
+    {
+      "id": "apps_api_device201_source_types_command",
+      "edgeEndpointOccurrences": 4
+    },
+    {
+      "id": "apps_api_device201_source_types_context",
+      "edgeEndpointOccurrences": 9
+    },
+    {
+      "id": "apps_api_device201_source_types_sourceref",
+      "edgeEndpointOccurrences": 5
+    },
+    {
+      "id": "apps_api_operations_healthsnapshot",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "apps_console_operations_disposetracescreen",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "argparse",
+      "edgeEndpointOccurrences": 89
+    },
+    {
+      "id": "artifact_retention",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "ast",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "asyncio",
+      "edgeEndpointOccurrences": 5
+    },
+    {
+      "id": "base64",
+      "edgeEndpointOccurrences": 10
+    },
+    {
+      "id": "build_artifacts",
+      "edgeEndpointOccurrences": 5
+    },
+    {
+      "id": "build_ocpp201_validator",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "collections",
+      "edgeEndpointOccurrences": 7
+    },
+    {
+      "id": "concurrent_futures",
+      "edgeEndpointOccurrences": 41
+    },
+    {
+      "id": "contextlib",
+      "edgeEndpointOccurrences": 21
+    },
+    {
+      "id": "contextvars",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "copy",
+      "edgeEndpointOccurrences": 29
+    },
+    {
+      "id": "dataclasses",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "datetime",
+      "edgeEndpointOccurrences": 69
+    },
+    {
+      "id": "dev",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "developer_reference",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "errno",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "fcntl",
+      "edgeEndpointOccurrences": 8
+    },
+    {
+      "id": "fixture",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "fractions",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "functools",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "generate_clients",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "google_adk_models_base_llm",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "google_adk_models_llm_response",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "google_genai",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "gzip",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "hashlib",
+      "edgeEndpointOccurrences": 178
+    },
+    {
+      "id": "hmac",
+      "edgeEndpointOccurrences": 3
+    },
+    {
+      "id": "html",
+      "edgeEndpointOccurrences": 5
+    },
+    {
+      "id": "html_parser",
+      "edgeEndpointOccurrences": 3
+    },
+    {
+      "id": "http_client",
+      "edgeEndpointOccurrences": 21
+    },
+    {
+      "id": "http_cookiejar",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "http_server",
+      "edgeEndpointOccurrences": 12
+    },
+    {
+      "id": "identity",
+      "edgeEndpointOccurrences": 3
+    },
+    {
+      "id": "importlib_metadata",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "importlib_util",
+      "edgeEndpointOccurrences": 26
+    },
+    {
+      "id": "io",
+      "edgeEndpointOccurrences": 13
+    },
+    {
+      "id": "json",
+      "edgeEndpointOccurrences": 377
+    },
+    {
+      "id": "jsonschema",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "local_config",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "local_db",
+      "edgeEndpointOccurrences": 3
+    },
+    {
+      "id": "local_runtime",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "logging",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "math",
+      "edgeEndpointOccurrences": 4
+    },
+    {
+      "id": "ocpp201_candidate",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ocpp201_schema_guard",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "os",
+      "edgeEndpointOccurrences": 179
+    },
+    {
+      "id": "owned_keychain",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "pages",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "pathlib",
+      "edgeEndpointOccurrences": 305
+    },
+    {
+      "id": "platform",
+      "edgeEndpointOccurrences": 23
+    },
+    {
+      "id": "random",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "re",
+      "edgeEndpointOccurrences": 88
+    },
+    {
+      "id": "ref_ajv",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_ajv_formats",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_controlled_original_authority_reader",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_esbuild",
+      "edgeEndpointOccurrences": 23
+    },
+    {
+      "id": "ref_ev_lab_client",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_evlab_ocpp201_private_build",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_evlab_ocpp201_private_validator",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_google_adk",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "ref_inventory_json",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_jsonschema",
+      "edgeEndpointOccurrences": 6
+    },
+    {
+      "id": "ref_keycloak_js",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_local_assistant_agent_bundle_mjs",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_local_bridge_bundle_mjs",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_node_assert",
+      "edgeEndpointOccurrences": 147
+    },
+    {
+      "id": "ref_node_async_hooks",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_node_child_process",
+      "edgeEndpointOccurrences": 8
+    },
+    {
+      "id": "ref_node_crypto",
+      "edgeEndpointOccurrences": 106
+    },
+    {
+      "id": "ref_node_events",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "ref_node_fs",
+      "edgeEndpointOccurrences": 84
+    },
+    {
+      "id": "ref_node_http",
+      "edgeEndpointOccurrences": 14
+    },
+    {
+      "id": "ref_node_module",
+      "edgeEndpointOccurrences": 49
+    },
+    {
+      "id": "ref_node_modules_google_adk_dist_web_index_web_js",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_node_net",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "ref_node_path",
+      "edgeEndpointOccurrences": 58
+    },
+    {
+      "id": "ref_node_perf_hooks",
+      "edgeEndpointOccurrences": 5
+    },
+    {
+      "id": "ref_node_readline",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "ref_node_test",
+      "edgeEndpointOccurrences": 121
+    },
+    {
+      "id": "ref_node_tls",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_node_url",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_node_vm",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "ref_packages_clients_typescript_dist_index_js",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "ref_pg",
+      "edgeEndpointOccurrences": 125
+    },
+    {
+      "id": "ref_ws",
+      "edgeEndpointOccurrences": 19
+    },
+    {
+      "id": "secrets",
+      "edgeEndpointOccurrences": 15
+    },
+    {
+      "id": "select",
+      "edgeEndpointOccurrences": 19
+    },
+    {
+      "id": "shlex",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "shutil",
+      "edgeEndpointOccurrences": 69
+    },
+    {
+      "id": "signal",
+      "edgeEndpointOccurrences": 12
+    },
+    {
+      "id": "socket",
+      "edgeEndpointOccurrences": 30
+    },
+    {
+      "id": "sqlite3",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "standards_guard",
+      "edgeEndpointOccurrences": 5
+    },
+    {
+      "id": "stat",
+      "edgeEndpointOccurrences": 19
+    },
+    {
+      "id": "struct",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "subprocess",
+      "edgeEndpointOccurrences": 348
+    },
+    {
+      "id": "sys",
+      "edgeEndpointOccurrences": 163
+    },
+    {
+      "id": "tarfile",
+      "edgeEndpointOccurrences": 3
+    },
+    {
+      "id": "tempfile",
+      "edgeEndpointOccurrences": 148
+    },
+    {
+      "id": "tests_fixtures_device201_bound_current_fixture_authfixture",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "tests_fixtures_device201_current_pass_fixture_authfixture",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "tests_fixtures_device201_normalized_evidence_fixtures_canonical",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "tests_fixtures_device201_normalized_evidence_fixtures_context",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "tests_fixtures_device201_normalized_evidence_fixtures_hash",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "tests_fixtures_device201_normalized_evidence_fixtures_inspectinventory",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "tests_fixtures_device201_normalized_evidence_fixtures_selected",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "tests_fixtures_device201_queued_results_fixture_queuedresultfixture",
+      "edgeEndpointOccurrences": 2
+    },
+    {
+      "id": "threading",
+      "edgeEndpointOccurrences": 18
+    },
+    {
+      "id": "time",
+      "edgeEndpointOccurrences": 91
+    },
+    {
+      "id": "types",
+      "edgeEndpointOccurrences": 1
+    },
+    {
+      "id": "unittest",
+      "edgeEndpointOccurrences": 213
+    },
+    {
+      "id": "unittest_mock",
+      "edgeEndpointOccurrences": 7
+    },
+    {
+      "id": "urllib_error",
+      "edgeEndpointOccurrences": 4
+    },
+    {
+      "id": "urllib_parse",
+      "edgeEndpointOccurrences": 14
+    },
+    {
+      "id": "urllib_request",
+      "edgeEndpointOccurrences": 8
+    },
+    {
+      "id": "uuid",
+      "edgeEndpointOccurrences": 81
+    },
+    {
+      "id": "workspace_lab",
+      "edgeEndpointOccurrences": 42
+    },
+    {
+      "id": "xml_etree_elementtree",
+      "edgeEndpointOccurrences": 7
+    },
+    {
+      "id": "zipfile",
+      "edgeEndpointOccurrences": 12
+    }
+  ],
+  "relations": {
+    "calls": 15804,
+    "cites": 1,
+    "contains": 5224,
+    "dynamic_import": 11,
+    "implements": 60,
+    "imports": 8108,
+    "imports_from": 4390,
+    "indirect_call": 193,
+    "inherits": 55,
+    "method": 4082,
+    "re_exports": 64,
+    "references": 1750,
+    "uses": 66
+  }
+}

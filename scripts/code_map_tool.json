@@ -1,0 +1,10 @@
+{
+  "package": "graphifyy",
+  "version": "0.9.88",
+  "registry": "https://pypi.org/pypi/graphifyy/0.9.88/json",
+  "wheel": "graphifyy-0.9.88-py3-none-any.whl",
+  "wheelSha256": "04e5a44c0ff94554315e03d39d8eccfddb2850b77837ede23d75f0f63dc4e66d",
+  "installedPythonModulesMatchedOfficialWheel": 95,
+  "mode": "explicit-file local AST only",
+  "semanticExtras": false
+}
