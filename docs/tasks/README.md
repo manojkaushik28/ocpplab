@@ -100,7 +100,7 @@ The selected AI framework is the official Google ADK JavaScript SDK. Perry runti
 | DEV-090 | [Add reviewed multi-backend investigation](DEV-090.md) | R2 | Not started | D04 |
 | DEV-091 | [Deploy bounded fleets as durable asynchronous jobs](DEV-091.md) | R2 | Partial | None identified |
 | DEV-092 | [Generate deterministic synthetic roaming datasets](DEV-092.md) | R2 | Not started | None identified |
-| DEV-093 | [Simulate EV arrivals and bounded site power sharing](DEV-093.md) | R2 | Not started | None identified |
+| DEV-093 | [Simulate EV arrivals and bounded site power sharing](DEV-093.md) | R2 | Partial | None identified |
 | DEV-094 | [Qualify scoped energy-limit experiments](DEV-094.md) | R2 | Not started | D03, D10 |
 | DEV-095 | [Build the optional sandbox booking extension](DEV-095.md) | R2 | Not started | D10 |
 | DEV-096 | [Explain failed assertions from cited evidence](DEV-096.md) | R2 | Partial | D01, C03 |

@@ -386,7 +386,7 @@ async function boot(focusResult=false): Promise<void> {
       targetChoice.addEventListener('change',()=>void describeTarget());await Promise.all([describeModel(),describeTarget()]);
     }
     bind();
-    if(!preview && path==='stations' && state.supportsFleetInventory)bindFleet(request);
+    if(!preview && path==='stations' && state.supportsFleetInventory)bindFleet(request,state.principal || '');
     if(!preview && path==='playground' && state.supportsOfflineForms)bindOffline(request,boot);
     if(!preview){if(path==='test-tariffs' && state.supportsTestTariffs)bindTestTariffs(request,isViewer(),state.principal || state.identity);if(path==='test-authorizations' && state.supportsAuthorizationCatalog)bindAuthorizationCatalog(request,isViewer(),state.principal || state.identity);if(state.supportsStationInvestigation)bindInvestigation(request);bindCatalog(boot);bindInsights(boot);bindSchedules(boot);if(path==='models' && state.supportsModelCatalog)bindModelCatalog(isViewer(),boot);if(path==='sites')bindSiteManagement(isViewer());if(path==='sessions' && state.supportsSessionHistory)bindSessionHistory();if(path.startsWith('sessions/') && state.supportsSessionHistory)bindSessionDetail(state.supportsTestTariffs===true,isViewer(),state.principal || state.identity);}
     if (!preview && path === 'team') bindTeam(boot);
