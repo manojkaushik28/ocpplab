@@ -21,7 +21,7 @@ python -m pip wheel --no-deps --wheel-dir /absolute/path/to/artifacts ./packages
 Install the resulting artifact in a clean application environment:
 
 ```sh
-python -m pip install /absolute/path/to/artifacts/ev_charging_lab_client-0.1.0-py3-none-any.whl
+python -m pip install /absolute/path/to/artifacts/ev_lab_client-0.1.0-py3-none-any.whl
 ```
 
 The build uses the declared setuptools backend. The installed client uses the Python standard library; it does not need an editable install, `PYTHONPATH`, the repository source tree, normative protocol schemas or private validators.

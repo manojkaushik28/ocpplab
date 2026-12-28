@@ -1,0 +1,115 @@
+{
+  "scope": "Local checkout packages, controlled station service, real MCP message handler and native CLI. No provider, hosted or registry calls.",
+  "catalog": "local-v1.32",
+  "operationCount": 133,
+  "sdk": {
+    "report": {
+      "path": ".local/sdk-artifact-1b6v2dqe/report.json",
+      "sha256": "16797ee572442672ab21cae617e1af3718baa11f7f2d37d543d5b63d04c750d1"
+    },
+    "suite": {
+      "path": ".local/sdk-2.log",
+      "sha256": "9f9a717c5b6374fc406af0b379a27641c01603e49c9f76411744f61e5f92928c"
+    },
+    "methodsPassed": 5,
+    "artifacts": [
+      {
+        "name": "ev-lab-client-0.1.0.tgz",
+        "bytes": 257668,
+        "sha256": "34bb24a1576f4690319f8aa7cf9cd575c6a5f19bd33a1046af94a8911ca4b772",
+        "members": [
+          "package/dist/index.js",
+          "package/dist/operation_limits.js",
+          "package/dist/operations.js",
+          "package/package.json",
+          "package/README.md",
+          "package/dist/index.d.ts",
+          "package/dist/operation_limits.d.ts",
+          "package/dist/operations.d.ts"
+        ]
+      },
+      {
+        "name": "ev_lab_client-0.1.0-py3-none-any.whl",
+        "bytes": 45310,
+        "sha256": "d5329775b556fa3daca104629ecf59087c7bd222ae4f3b97df145204abcacd8c",
+        "members": [
+          "evcharginglab/__init__.py",
+          "evcharginglab/operations.py",
+          "ev_lab_client-0.1.0.dist-info/METADATA",
+          "ev_lab_client-0.1.0.dist-info/WHEEL",
+          "ev_lab_client-0.1.0.dist-info/top_level.txt",
+          "ev_lab_client-0.1.0.dist-info/RECORD"
+        ]
+      },
+      {
+        "name": "ev_lab_client-0.1.0.tar.gz",
+        "bytes": 44396,
+        "sha256": "66a242d92559d2b5962bfb4f7d8abcceee7216cb9e05c33c9cdcf25f05c8f53b",
+        "members": [
+          "ev_lab_client-0.1.0",
+          "ev_lab_client-0.1.0/PKG-INFO",
+          "ev_lab_client-0.1.0/README.md",
+          "ev_lab_client-0.1.0/ev_lab_client.egg-info",
+          "ev_lab_client-0.1.0/ev_lab_client.egg-info/PKG-INFO",
+          "ev_lab_client-0.1.0/ev_lab_client.egg-info/SOURCES.txt",
+          "ev_lab_client-0.1.0/ev_lab_client.egg-info/dependency_links.txt",
+          "ev_lab_client-0.1.0/ev_lab_client.egg-info/top_level.txt",
+          "ev_lab_client-0.1.0/evcharginglab",
+          "ev_lab_client-0.1.0/evcharginglab/__init__.py",
+          "ev_lab_client-0.1.0/evcharginglab/operations.py",
+          "ev_lab_client-0.1.0/pyproject.toml",
+          "ev_lab_client-0.1.0/setup.cfg"
+        ]
+      }
+    ],
+    "python": "3.11.6",
+    "node": "22.23.2",
+    "npm": "10.8.2",
+    "accountBoundary": "Controlled local responses for 401 and 404. No native identity claim."
+  },
+  "mcp": {
+    "testsPassed": 4,
+    "fixture": {
+      "path": "tests/fixtures/local_quickstarts/mcp.mjs",
+      "sha256": "a3e31f78826ef7140cd4d3d92560fb3cadd506c366d9dcef9112a157514afd21"
+    },
+    "example": {
+      "path": "packages/clients/examples/mcp_readonly.py",
+      "sha256": "4434911ab8223d1c056b5b214d1bc6489230fd04556710f7424c3c75e757bf13"
+    },
+    "scope": "Controlled request account and station endpoint with actual mcpMessage and loopback transport. Success, missing permission, simulated revocation, refused tool."
+  },
+  "skills": {
+    "testsPassed": 3,
+    "guideCommandsPassed": 4,
+    "receipt": {
+      "path": ".local/dev081-skill-run.json",
+      "sha256": "09c06b45640aba04b403782e9323c6bb3bad6e4d250e34836db42cbef3bb5e25"
+    },
+    "binary": {
+      "path": ".local/native/lab",
+      "sha256": "7699360a29e97f50d498a4477084ed0ebb86144ac3f594b1ff98f49d476d773c"
+    },
+    "scope": "Native CLI preview, generate, update and remove. Edited/unowned/symlink refusal and unrelated notes preserved."
+  },
+  "guides": [
+    {
+      "path": "docs/quickstarts/local-mcp.md",
+      "sha256": "33cf7126f0958aff5f2df3451c8e1454c9469472369726f13ecf83c5da438bce"
+    },
+    {
+      "path": "docs/quickstarts/local-sdk.md",
+      "sha256": "88e369098bb7ab9903a6aadc2deff6efe4b067df75cd00e99a5651c407a8a4c7"
+    },
+    {
+      "path": "docs/quickstarts/local-skills.md",
+      "sha256": "17c0a31f440d90961934c2818dc2c8243c1bf8368bf5224cbf461c28c8e12308"
+    }
+  ],
+  "notRun": [
+    "Complete native real-account quickstart qualification at catalog133",
+    "Additional OS/runtime coverage",
+    "All operations and release acceptance",
+    "Distribution"
+  ]
+}
