@@ -3,7 +3,7 @@ import hashlib,json,re
 from html import escape as e
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-SOURCES={*('packages/contracts/'+name+'.ts' for name in ['catalog','operation_schemas','reference','local','triggers','test_price_schemas','ocpp201_schemas','ocpp201_runtime','ocpp201_capability','ocpp201_device','ocpp201_device_journal_capability','ocpp201_device_journal_schema','ocpp201_device_workflow_schema','trace_import_records','trace_payload_records','trace_payload_projection','imported_trace','operation_limits']),'scripts/generate_clients.py','packages/contracts/client_dispositions.json'}
+SOURCES={*('packages/contracts/'+name+'.ts' for name in ['fleet_deployment_schemas','catalog','operation_schemas','reference','local','triggers','test_price_schemas','ocpp201_schemas','ocpp201_runtime','ocpp201_capability','ocpp201_device','ocpp201_device_journal_capability','ocpp201_device_journal_schema','ocpp201_device_workflow_schema','trace_import_records','trace_payload_records','trace_payload_projection','imported_trace','operation_limits']),'scripts/generate_clients.py','packages/contracts/client_dispositions.json'}
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def load_catalog(root=ROOT):
  path=root/'packages/clients/operations.json';record=json.loads((root/'packages/clients/catalog-provenance.json').read_text())

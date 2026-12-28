@@ -1,8 +1,9 @@
 {
   "version": 1,
-  "catalogSha256": "6ac62a3b4998608ec7aaaca29a4179ebd0468d11fbf275599b2e1189ee010690",
+  "catalogSha256": "1d2f746524f5f37c165eb1636f988db9a2eb8ca19b76f7e3523edf14b933c0f2",
   "sources": {
-    "packages/contracts/catalog.ts": "7a5d525f1aac8c80908445823e5b6106c22ab25bb50dc8990229eb7ef28732dd",
+    "packages/contracts/catalog.ts": "d65cc07e412382330ff61b283e7eeeab8851b6044c51e9743b84b9413b666650",
+    "packages/contracts/fleet_deployment_schemas.ts": "ed7db6ed5bbfd5aac01dd8aea9ef0658b42ebb364cb42fde868bee6af7ffe5be",
     "packages/contracts/imported_trace.ts": "54ac5245cd067b51c83e87321f09cf48975e91707b3022e067c69852ed479142",
     "packages/contracts/local.ts": "f645bdf4740ceb8526af04b6cb15568ec3fcd761d041477a67a27f1fe660a762",
     "packages/contracts/ocpp201_capability.ts": "98ebba9cddd4c3f68e51c2f876a96f18dbae0699490a44451e95b35935cff37b",
@@ -12,15 +13,15 @@
     "packages/contracts/ocpp201_device_workflow_schema.ts": "66386023193d25aafed81e0e97a99ddc009120553269c0f21c71f06f37ddc2ef",
     "packages/contracts/ocpp201_runtime.ts": "897c9c09c95161348a3ea0ce0aeb40510cc2b1689f1e9d821b9391b2992b2992",
     "packages/contracts/ocpp201_schemas.ts": "ec383ee3fceb7ed67efa9ce4b0b39d15f1e52ffca29f9191a43778b74e7532d4",
-    "packages/contracts/operation_schemas.ts": "efa3d8b58e0925e6204f2b159ec453530c79d48d554953bf7db1c9c1b3fba62e",
+    "packages/contracts/operation_schemas.ts": "78856cc508624b0c09a62a42b182497c4a1731229181147a9f8062c74182a2af",
     "packages/contracts/reference.ts": "8640772d172bc6166c4f3c82782f24baabffb8a7e486b036a105f69d40698148",
     "packages/contracts/test_price_schemas.ts": "892a9b13c64a2d51aea6a6b3d19fe646c10a08154af2862c8ba016ab2bf4811c",
     "packages/contracts/trace_import_records.ts": "65c15dab3d5616c8d428865ecd2564f781495c534656ffb2e1f6f329445db756",
     "packages/contracts/trace_payload_projection.ts": "74f49350b8f6e57c1a718bfa420b449346edc001b73e9199438ac3e25dcc1be7",
     "packages/contracts/trace_payload_records.ts": "53ea92a23d9a7afb43aa22855dd852bd6090a8d829596a3f835c705039b0da17",
     "packages/contracts/triggers.ts": "6b242a77da26c65491b8582b8c68f04ff077f5ba14fff83a0fd2afdd68895c07",
-    "scripts/generate_clients.py": "24516ea0237e3cb2993b88048d81f99255ae61fafca90ff6cb2c0aa2fc4ab665",
-    "packages/contracts/client_dispositions.json": "66ed7022c07c14035220a238fa881ad22b9554ff6555ab10e4261886f0edc8e3",
+    "scripts/generate_clients.py": "dccc43fe169e2b16f80fe7a5975902c09221ba6610b4c2936f84f956b19a5ade",
+    "packages/contracts/client_dispositions.json": "746f0aa96343f3e4ef7cd917e436331cbd8309baba5b3701bd8a42f97eb40f90",
     "packages/contracts/operation_limits.ts": "56e1bad9abfa420aa35895a6d72aff63ffc2ccc1a7aa2afc9829c2365a3659cc"
   }
 }

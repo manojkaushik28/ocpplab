@@ -11,7 +11,7 @@ function allowed(account:Account):Operation[] {
  // The local transient-processing approval excludes automatic payload-report
  // exposure to agents, even when an API credential names these exact reads.
  const privatePayload=['traceImports.validateCreate','traceImports.projection','traceImports.reviewProjection','traceImports.exportProjection'];
- return OPERATIONS.filter(op=>!privatePayload.includes(op.id) && op.capability!=='write' && scopes.includes(op.capability) && account.credential!.operations.includes(op.id));
+ return OPERATIONS.filter(op=>!op.id.startsWith('fleetDeployments.') && !privatePayload.includes(op.id) && op.capability!=='write' && scopes.includes(op.capability) && account.credential!.operations.includes(op.id));
 }
 function inputSchema(op:Operation):unknown {
  const properties:Record<string,unknown>={};

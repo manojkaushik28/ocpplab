@@ -1,3 +1,4 @@
+import {admitDeployment, changeDeployment, deploymentDetail, previewDeployment, startDeploymentWorker} from './fleet_deployment';
 import {dispatchTraceImports,readTraceImportBody,traceImportOperation} from './offline_trace/routes';
 import {dispatchTracePayloads,tracePayloadOperation} from './offline_trace/validated_routes';
 import {readValidatedTraceBody} from './offline_trace/validated_reader';
@@ -90,6 +91,7 @@ const deviceCommands=deviceJournalValidation?new OriginalDeviceCommandHost({data
  ...(process.env.EVLAB_LOCAL_START_DIAGNOSTICS==='1'?{onStartupDenied:fixedStartupDiagnosticEmitter(line=>{console.error(line);})}:{})}):undefined;
 const workerId = randomUUID();
 if (process.env.LAB_RUNNER !== 'off') startRunner(schemas, workerId,validation201?job=>executeRun201(job,validation201!,assertCurrentOperation201):undefined);
+if (process.env.LAB_RUNNER !== 'off') startDeploymentWorker();
 if (process.env.LAB_RETENTION !== 'off') startRetention();
 if (!developmentAuth && process.env.LAB_SCHEDULER !== 'off') startScheduler(schemas);
 if(!developmentAuth&&process.env.LAB_WEBHOOK_WORKER!=='off')startWebhookWorker();
@@ -103,7 +105,8 @@ function send(response: ServerResponse, status: number, value: unknown, requestI
   if(contractResponse.labOperation)responseContract(contractResponse.labOperation,status,JSON.parse(content));
   if([201,202].includes(status) && contractResponse.labOperation && contractResponse.labScopeBase){
     const resource=value as {id?:string;revisionId?:string;record?:{id?:string}};const id=resource.id || resource.revisionId || (contractResponse.labOperation.id==='traceImports.validateCreate'?resource.record?.id:undefined);
-    if(id&&contractResponse.labOperation.id==='deviceTests201.create')response.setHeader('Location',contractResponse.labScopeBase+'/ocpp201-device/runs/'+encodeURIComponent(id));
+    if(id&&contractResponse.labOperation.id==='fleetDeployments.create')response.setHeader('Location',contractResponse.labScopeBase+'/fleet/deployments/'+encodeURIComponent(id));
+    else if(id&&contractResponse.labOperation.id==='deviceTests201.create')response.setHeader('Location',contractResponse.labScopeBase+'/ocpp201-device/runs/'+encodeURIComponent(id));
     else if(id&&contractResponse.labOperation.id.startsWith('deviceControls201.'))response.setHeader('Location',contractResponse.labScopeBase+'/ocpp201-device/runs/'+encodeURIComponent(String((value as {runId:string}).runId)));
     else if(id&&contractResponse.labOperation.id==='devicePlans201.create')response.setHeader('Location',contractResponse.labScopeBase+'/ocpp201-device/plans/'+encodeURIComponent(id));
     else if(id)response.setHeader('Location',contractResponse.labScopeBase+'/'+(contractResponse.labOperation.path.startsWith('ocpp201/')?contractResponse.labOperation.path.split('/').slice(0,2).join('/'):contractResponse.labOperation.id==='modelcatalog.create'?'models':contractResponse.labOperation.id==='sessioncost.create'?'session-cost-estimates':contractResponse.labOperation.path.split('/')[0])+'/'+encodeURIComponent(id));
@@ -197,7 +200,7 @@ async function handle(request: IncomingMessage, response: ServerResponse, reques
     const ready = await withDatabase(async client =>
       (await client.query(`SELECT to_regclass('evlab.workspaces') IS NOT NULL
         AND to_regclass('evlab.runs') IS NOT NULL AND to_regclass('evlab.frames') IS NOT NULL
-        AND (SELECT count(*) FROM evlab.schema_migrations WHERE name IN ('003_runs.sql','004_local_suite.sql','005_local_exports.sql','006_operations.sql','007_identity.sql','008_membership.sql','009_account_security.sql','010_developer_credentials.sql','011_catalog_and_sites.sql','012_run_events.sql','013_run_schedules.sql','014_credential_operations.sql','015_run_integrity.sql','016_event_replay.sql','017_event_metadata_ownership.sql','018_typed_run_events.sql','019_workspace_lifecycle.sql','020_assistant_jobs.sql','021_schedule_scope.sql','022_authority_lifecycle.sql','023_internal_targets.sql','024_workload_reservations.sql','025_fenced_run_mutations.sql','026_evidence_redaction.sql','027_retention_artifacts.sql','028_model_revisions.sql','029_wire_provenance.sql','030_reference_fixtures.sql','031_station_connections.sql','032_cancelled_connection_readiness.sql','033_assertion_classification.sql','034_run_termination.sql','035_trace_snapshots.sql','036_public_enquiries.sql','037_developer_authorizations.sql','038_ci_triggers.sql','039_result_webhooks.sql','040_original_case_reviews.sql','041_site_lifecycle.sql','042_original_model_catalog.sql','043_synthetic_authorization_catalog.sql','044_original_test_tariffs.sql','045_ocpp_event_journals.sql','046_ocpp_frame_context.sql','047_ocpp_execution_checkpoints.sql','048_ocpp_assertion_sources.sql','049_ocpp_terminal_inventory.sql','050_device_journal_read.sql','051_offline_trace_imports.sql','052_offline_trace_payloads.sql'))=50 AS ready`)).rows[0].ready);
+        AND (SELECT count(*) FROM evlab.schema_migrations WHERE name IN ('003_runs.sql','004_local_suite.sql','005_local_exports.sql','006_operations.sql','007_identity.sql','008_membership.sql','009_account_security.sql','010_developer_credentials.sql','011_catalog_and_sites.sql','012_run_events.sql','013_run_schedules.sql','014_credential_operations.sql','015_run_integrity.sql','016_event_replay.sql','017_event_metadata_ownership.sql','018_typed_run_events.sql','019_workspace_lifecycle.sql','020_assistant_jobs.sql','021_schedule_scope.sql','022_authority_lifecycle.sql','023_internal_targets.sql','024_workload_reservations.sql','025_fenced_run_mutations.sql','026_evidence_redaction.sql','027_retention_artifacts.sql','028_model_revisions.sql','029_wire_provenance.sql','030_reference_fixtures.sql','031_station_connections.sql','032_cancelled_connection_readiness.sql','033_assertion_classification.sql','034_run_termination.sql','035_trace_snapshots.sql','036_public_enquiries.sql','037_developer_authorizations.sql','038_ci_triggers.sql','039_result_webhooks.sql','040_original_case_reviews.sql','041_site_lifecycle.sql','042_original_model_catalog.sql','043_synthetic_authorization_catalog.sql','044_original_test_tariffs.sql','045_ocpp_event_journals.sql','046_ocpp_frame_context.sql','047_ocpp_execution_checkpoints.sql','048_ocpp_assertion_sources.sql','049_ocpp_terminal_inventory.sql','050_device_journal_read.sql','051_offline_trace_imports.sql','052_offline_trace_payloads.sql','054_fleet_deployment.sql'))=51 AS ready`)).rows[0].ready);
     send(response, ready ? 200 : 503, { ready, mode: 'local' }, requestId); return;
   }
   if (url.pathname==='/api/public/enquiries/config' && request.method==='GET') {
@@ -332,6 +335,23 @@ async function handle(request: IncomingMessage, response: ServerResponse, reques
       (request as IncomingMessage & {labOperation?:Operation}).labOperation=operation;
       const context=response as ServerResponse & {labOperation?:Operation;labScopeBase?:string};
       context.labOperation=operation;context.labScopeBase=`/v1/workspaces/${scope.workspaceId}/environments/${scope.environmentId}`;
+    }
+    if(operation?.id.startsWith('fleetDeployments.')){
+      if(url.searchParams.size)throw new ControlError(400,'VALIDATION_FAILED','Fleet deployment does not accept query parameters.');
+      const input=operation.body?await body(request):undefined;
+      if(operation.body)bodyContract(operation,input);
+      const id=suffix.split('/')[2];
+      const action=operation.id.split('.')[1];
+      let value: unknown;
+      if(action==='preview')value=await previewDeployment(client,scope,input);
+      else if(action==='create'){
+        const data=input as {plan:unknown;fingerprint:string};
+        value=await admitDeployment(client,scope,data.plan,data.fingerprint,idempotencyKey(request.headers['idempotency-key'] as string),requestId);
+      }else if(action==='get')value=await deploymentDetail(client,scope,id);
+      else if(action==='pause'||action==='resume'||action==='stop'||action==='retry'){
+        value=await changeDeployment(client,scope,id,(input as {revision:number}).revision,action,requestId);
+      }else throw new ControlError(404,'NOT_FOUND','Deployment operation not found.');
+      send(response,operation.successStatus,value,requestId);return;
     }
     const payloadOperation=tracePayloadOperation(String(request.method),suffix);
     if(payloadOperation){

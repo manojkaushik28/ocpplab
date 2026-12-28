@@ -1,5 +1,110 @@
 [
   {
+    "operation": "fleetDeployments.preview",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments/preview",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Preview a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleetDeployments.preview\", ...)",
+    "python": "client.call(\"fleetDeployments.preview\", ...)",
+    "cli": "lab call --operation fleetDeployments.preview",
+    "mcp": "excluded: human fleet deployment",
+    "docs": "/docs/api/reference#operation-fleetDeployments-preview"
+  },
+  {
+    "operation": "fleetDeployments.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Create a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleetDeployments.create\", ...)",
+    "python": "client.call(\"fleetDeployments.create\", ...)",
+    "cli": "lab call --operation fleetDeployments.create",
+    "mcp": "excluded: human fleet deployment",
+    "docs": "/docs/api/reference#operation-fleetDeployments-create"
+  },
+  {
+    "operation": "fleetDeployments.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Get a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleetDeployments.get\", ...)",
+    "python": "client.call(\"fleetDeployments.get\", ...)",
+    "cli": "lab call --operation fleetDeployments.get",
+    "mcp": "excluded: human fleet deployment",
+    "docs": "/docs/api/reference#operation-fleetDeployments-get"
+  },
+  {
+    "operation": "fleetDeployments.pause",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments/{id}/pause",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Pause a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleetDeployments.pause\", ...)",
+    "python": "client.call(\"fleetDeployments.pause\", ...)",
+    "cli": "lab call --operation fleetDeployments.pause",
+    "mcp": "excluded: human fleet deployment",
+    "docs": "/docs/api/reference#operation-fleetDeployments-pause"
+  },
+  {
+    "operation": "fleetDeployments.resume",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments/{id}/resume",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Resume a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleetDeployments.resume\", ...)",
+    "python": "client.call(\"fleetDeployments.resume\", ...)",
+    "cli": "lab call --operation fleetDeployments.resume",
+    "mcp": "excluded: human fleet deployment",
+    "docs": "/docs/api/reference#operation-fleetDeployments-resume"
+  },
+  {
+    "operation": "fleetDeployments.stop",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments/{id}/stop",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Stop a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleetDeployments.stop\", ...)",
+    "python": "client.call(\"fleetDeployments.stop\", ...)",
+    "cli": "lab call --operation fleetDeployments.stop",
+    "mcp": "excluded: human fleet deployment",
+    "docs": "/docs/api/reference#operation-fleetDeployments-stop"
+  },
+  {
+    "operation": "fleetDeployments.retry",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments/{id}/retry",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Retry a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleetDeployments.retry\", ...)",
+    "python": "client.call(\"fleetDeployments.retry\", ...)",
+    "cli": "lab call --operation fleetDeployments.retry",
+    "mcp": "excluded: human fleet deployment",
+    "docs": "/docs/api/reference#operation-fleetDeployments-retry"
+  },
+  {
     "operation": "traceImports.validateCreate",
     "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports/validated",
     "ui": {

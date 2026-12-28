@@ -1,8 +1,905 @@
 {
-  "revision": "local-v1.30",
+  "revision": "local-v1.31",
   "apiVersion": "v1",
   "scope": "workspace/environment",
   "operations": [
+    {
+      "id": "fleetDeployments.preview",
+      "method": "POST",
+      "path": "fleet/deployments/preview",
+      "capability": "read",
+      "title": "Preview a local fleet deployment",
+      "body": {
+        "type": "object",
+        "properties": {
+          "prefix": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,60}$"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "siteId": {
+            "type": "string"
+          },
+          "siteRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483646
+          },
+          "modelRevisionId": {
+            "type": "string"
+          },
+          "targetRevisionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "prefix",
+          "count",
+          "siteId",
+          "siteRevision",
+          "modelRevisionId",
+          "targetRevisionId"
+        ],
+        "additionalProperties": false
+      },
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "object",
+            "properties": {
+              "prefix": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,60}$"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10
+              },
+              "siteId": {
+                "type": "string"
+              },
+              "siteRevision": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483646
+              },
+              "modelRevisionId": {
+                "type": "string"
+              },
+              "targetRevisionId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "prefix",
+              "count",
+              "siteId",
+              "siteRevision",
+              "modelRevisionId",
+              "targetRevisionId"
+            ],
+            "additionalProperties": false
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "ready": {
+            "type": "boolean"
+          },
+          "createsConnections": {
+            "const": false
+          },
+          "onlineSlotsAvailable": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "properties": {
+                "ordinal": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "identity": {
+                  "type": "string"
+                },
+                "modelRevisionId": {
+                  "type": "string"
+                },
+                "targetRevisionId": {
+                  "type": "string"
+                },
+                "available": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "ordinal",
+                "identity",
+                "modelRevisionId",
+                "targetRevisionId",
+                "available"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "plan",
+          "fingerprint",
+          "ready",
+          "createsConnections",
+          "onlineSlotsAvailable",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "fleetDeployments.create",
+      "method": "POST",
+      "path": "fleet/deployments",
+      "capability": "write",
+      "title": "Create a local fleet deployment",
+      "body": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "object",
+            "properties": {
+              "prefix": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,60}$"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10
+              },
+              "siteId": {
+                "type": "string"
+              },
+              "siteRevision": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483646
+              },
+              "modelRevisionId": {
+                "type": "string"
+              },
+              "targetRevisionId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "prefix",
+              "count",
+              "siteId",
+              "siteRevision",
+              "modelRevisionId",
+              "targetRevisionId"
+            ],
+            "additionalProperties": false
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "plan",
+          "fingerprint"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": true,
+      "successStatus": 202,
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "Queued",
+              "Running",
+              "Paused",
+              "Stopped",
+              "Complete",
+              "Partial"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483646
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "revision",
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": true
+    },
+    {
+      "id": "fleetDeployments.get",
+      "method": "GET",
+      "path": "fleet/deployments/{id}",
+      "capability": "read",
+      "title": "Get a local fleet deployment",
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "Queued",
+              "Running",
+              "Paused",
+              "Stopped",
+              "Complete",
+              "Partial"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483646
+          },
+          "plan": {
+            "type": "object",
+            "properties": {
+              "prefix": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,60}$"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10
+              },
+              "siteId": {
+                "type": "string"
+              },
+              "siteRevision": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483646
+              },
+              "modelRevisionId": {
+                "type": "string"
+              },
+              "targetRevisionId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "prefix",
+              "count",
+              "siteId",
+              "siteRevision",
+              "modelRevisionId",
+              "targetRevisionId"
+            ],
+            "additionalProperties": false
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "properties": {
+                "ordinal": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "identity": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "Queued",
+                    "Created",
+                    "Failed",
+                    "Stopped"
+                  ]
+                },
+                "stationId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "errorCode": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "ordinal",
+                "identity",
+                "state",
+                "stationId",
+                "errorCode"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "revision",
+          "plan",
+          "createdAt",
+          "updatedAt",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "fleetDeployments.pause",
+      "method": "POST",
+      "path": "fleet/deployments/{id}/pause",
+      "capability": "write",
+      "title": "Pause a local fleet deployment",
+      "body": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483646
+          }
+        },
+        "required": [
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "Queued",
+              "Running",
+              "Paused",
+              "Stopped",
+              "Complete",
+              "Partial"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483646
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "fleetDeployments.resume",
+      "method": "POST",
+      "path": "fleet/deployments/{id}/resume",
+      "capability": "write",
+      "title": "Resume a local fleet deployment",
+      "body": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483646
+          }
+        },
+        "required": [
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "Queued",
+              "Running",
+              "Paused",
+              "Stopped",
+              "Complete",
+              "Partial"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483646
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "fleetDeployments.stop",
+      "method": "POST",
+      "path": "fleet/deployments/{id}/stop",
+      "capability": "write",
+      "title": "Stop a local fleet deployment",
+      "body": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483646
+          }
+        },
+        "required": [
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "Queued",
+              "Running",
+              "Paused",
+              "Stopped",
+              "Complete",
+              "Partial"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483646
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "fleetDeployments.retry",
+      "method": "POST",
+      "path": "fleet/deployments/{id}/retry",
+      "capability": "write",
+      "title": "Retry a local fleet deployment",
+      "body": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483646
+          }
+        },
+        "required": [
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "Queued",
+              "Running",
+              "Paused",
+              "Stopped",
+              "Complete",
+              "Partial"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483646
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
     {
       "id": "traceImports.validateCreate",
       "method": "POST",
@@ -65168,7 +66065,8 @@
     "local-v1.27",
     "local-v1.28",
     "local-v1.29",
-    "local-v1.30"
+    "local-v1.30",
+    "local-v1.31"
   ],
   "eventResume": "Use opaque nextAfter/nextCursor; after=0 starts retained history; after=now establishes a cursor before refreshing the snapshot.",
   "exclusions": {
