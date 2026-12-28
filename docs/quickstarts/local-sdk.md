@@ -12,6 +12,11 @@ Use a separate application environment. For Python 3.11, install the wheel from 
 
 Run either station-list example from **Developers → Local SDKs** at `/developers/sdk`. An empty list is a valid result. The example reads a single page. Use the returned cursor to request another page.
 
+For an authorized run reader, the [SDK watch guide](../implementation/DEV-078-local-recovery.md)
+shows how to stop waiting with a Python event or a TypeScript abort signal.
+An observation timeout leaves the server run active. Cancelling a run requires
+an explicit authorized cancellation request.
+
 ## Verify access removal
 
 Use **Developer access** to revoke the dedicated test grant. Repeat the read once with that grant. A rejected credential produces HTTP 401 and `UNAUTHENTICATED`. Stop using that credential and remove it from the process configuration. If a current grant lacks a required operation, review its exact selection and the current role. A missing resource or an inaccessible scope can return 404. Use the request ID when investigating. Keep tokens and response bodies out of logs.

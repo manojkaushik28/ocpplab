@@ -37,4 +37,29 @@ The focused closed bundle uses the actual `schedules.ts` handlers and byte-ident
 
 The permanent wrapper uses the existing owned-group helper, 15-second stage bounds and sustained 1 GiB floor, retaining fresh source hashes, build metadata and child logs under `.local/qualification/dev039-recovery-*`. No service, database, actual credential, scheduler, browser or native build runs in these checks.
 
-Central integration should exercise the existing current human/service-grant/API boundaries and actual unavailable-backend browser workflow, including zoom/focus and create→read→disable recovery. Existing scheduler/CI native fault receipts remain historical; this UI proof neither reruns them nor closes full DEV-039/SCN-10/AC-10/release or hosted integration acceptance.
+## Use the schedule recovery controls
+
+Open **Scheduled runs** at `/w/{workspaceId}/e/{environmentId}/schedules`.
+Select an active station, a saved suite and your own unexpired Operator credential
+with the `write` scope and the `runs.create` operation. If authoring choices fail
+to load, use **Refresh authoring choices**. A failed station read no longer
+prevents the console from opening the schedule list.
+
+For an uncertain create, keep the tab open and choose **Resolve original schedule
+request**. The form stays locked until the original receipt is confirmed. After
+an uncertain enable or disable, use **Refresh schedules and choices** to read
+the current revision before deciding whether to make another change.
+
+The [integration check](../planning/evidence/dev039-schedule-recovery.json)
+used the actual local-v1.33 API under Node test tooling, PostgreSQL, Chrome and
+a disposable Keycloak administrator with MFA. A failed station read left the
+empty schedule list available. Retrying preserved the draft and offered one
+eligible credential. The test interrupted the first create response after the
+server committed. The same body and key returned one receipt for one schedule.
+
+At 375 px, Tab reached the disable action and Enter submitted one PATCH. After
+the test interrupted that response, a fresh read showed revision 2 disabled.
+The database held one schedule, zero ticks and zero runs. Both test grants
+were revoked. Native scheduler and CI faults have separate historical evidence.
+All roles, 200% zoom, assistive technology, hosted CI and full release acceptance
+remain open.

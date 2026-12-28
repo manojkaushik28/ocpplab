@@ -6,6 +6,18 @@ Status: Local charging execution slice implemented 2026-12-23 UTC. Full R0 accep
 
 ## Current source delivery — 2026-12-28
 
+[Schedule recovery](planning/evidence/dev039-schedule-recovery.json) passed
+29 controlled cases and a real-MFA browser workflow on local-v1.33 under Node
+test tooling. A station outage left the list readable. After two interrupted
+responses, the operator recovered one schedule and confirmed it disabled at
+revision 2. The scheduler was off and no run was admitted.
+
+[SDK observation recovery](planning/evidence/dev078-observation-recovery.json)
+passed 18 Python and 20 TypeScript controls, plus five clean package checks.
+Both clients reject late watch results. Python can stop cooperatively with
+`cancel_event` and TypeScript accepts an abort signal. Server cancellation
+requires a separate request.
+
 The local-v1.30 release candidate with 117 operations and schema 52 introduced the opt-in local trace
 validation workflow. Browser-only envelope review remains the default; raw NDJSON
 is processed only after explicit local consent and baseline selection. Persistence
