@@ -3132,8 +3132,8 @@
         "docs/quickstarts/local-mcp.md",
         "docs/quickstarts/local-skills.md"
       ],
-      "implemented": "Separate SDK, read-only MCP and managed skill guides now cover local installation, operation scopes, failure recovery and revocation. Clean Python and TypeScript installs passed five tests including current catalog parity and 401/404 responses. Four controlled MCP checks exercised the actual message handler. Native skill generation passed three lifecycle checks and all four guide commands.",
-      "remaining": "Verify complete original examples on the current native real-account stack, remaining client and OS matrix, accessibility and SCN-39/AC-39 release acceptance. Keep registry distribution separate.",
+      "implemented": "Separate SDK, read-only MCP and managed skill guides now cover local installation, operation scopes, failure recovery and revocation. Clean Python and TypeScript installs passed five tests including current catalog parity and 401/404 responses. Four controlled MCP checks exercised the actual message handler. Native skill generation passed three lifecycle checks and all four guide commands. The installed Python and TypeScript examples and the read-only MCP example passed native Perry with real MFA on catalog 133. All stopped after revocation and the API returned 401.",
+      "remaining": "Qualify remaining operation examples, client and OS matrix, accessibility and SCN-39/AC-39 release acceptance. Keep registry distribution separate.",
       "completion": "Every offered quickstart succeeds on a clean supported environment and unsupported installs are absent.",
       "gates": [],
       "wave": "W3",

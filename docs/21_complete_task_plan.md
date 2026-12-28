@@ -933,8 +933,8 @@ State: **Partial**. Original release: R2. Package: PC-12. Responsible discipline
 
 State: **Partial**. Original release: R2. Package: PC-17. Responsible discipline: Developer experience. Relative size: M.
 
-- Current subset: Separate SDK, read-only MCP and managed skill guides now cover local installation, operation scopes, failure recovery and revocation. Clean Python and TypeScript installs passed five tests including current catalog parity and 401/404 responses. Four controlled MCP checks exercised the actual message handler. Native skill generation passed three lifecycle checks and all four guide commands.
-- Remaining work: Verify complete original examples on the current native real-account stack, remaining client and OS matrix, accessibility and SCN-39/AC-39 release acceptance. Keep registry distribution separate.
+- Current subset: Separate SDK, read-only MCP and managed skill guides now cover local installation, operation scopes, failure recovery and revocation. Clean Python and TypeScript installs passed five tests including current catalog parity and 401/404 responses. Four controlled MCP checks exercised the actual message handler. Native skill generation passed three lifecycle checks and all four guide commands. The installed Python and TypeScript examples and the read-only MCP example passed native Perry with real MFA on catalog 133. All stopped after revocation and the API returned 401.
+- Remaining work: Qualify remaining operation examples, client and OS matrix, accessibility and SCN-39/AC-39 release acceptance. Keep registry distribution separate.
 - Complete only when: Every offered quickstart succeeds on a clean supported environment and unsupported installs are absent.
 - Prerequisites: [DEV-078](#dev-078), [DEV-079](#dev-079), [DEV-080](#dev-080), [DEV-041](#dev-041).
 - Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..

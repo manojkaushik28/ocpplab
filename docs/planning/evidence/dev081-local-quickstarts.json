@@ -107,9 +107,74 @@
     }
   ],
   "notRun": [
-    "Complete native real-account quickstart qualification at catalog133",
+    "All offered mutation workflows on the current native real-account stack",
     "Additional OS/runtime coverage",
     "All operations and release acceptance",
     "Distribution"
-  ]
+  ],
+  "nativeInstalled": {
+    "report": {
+      "path": ".local/dev081-native-installed/round-9f1de32784b8/report.json",
+      "sha256": "a3ad9a6d435cb7570119812a91711ca9a0bf984e4a845b8e5bfb23cdf06ff5ee"
+    },
+    "inputPins": {
+      "path": ".local/dev081-native-installed/quickstart-pins.json",
+      "sha256": "4ccb7c083d4ed951ef4d6662d6edee018c6b57631a79ad14770cd0721c019ca5"
+    },
+    "binarySha256": "d1a900d45af0b0b0e5b11774765cd7f9a16c8cae63b6d55a0318eaa9fc3afe7f",
+    "buildSource": "f0e85897ab8e6aa2f7c9f08418c9d9e4050f1280",
+    "catalog": "local-v1.32",
+    "schema": 54,
+    "operations": 133,
+    "elapsedSeconds": 31.511,
+    "checks": [
+      "ExactKiriEndpointAndCachedImagesReadOnly",
+      "OwnedDurablePG54AndClonedIdentity",
+      "ActualNativeMainMFAAnd133Catalog",
+      "HumanMFAOrganization",
+      "ExactReadOnlyViewerGrant",
+      "PythonFirstPageRead",
+      "TypeScriptFirstPageRead",
+      "MCPFirstPageRead",
+      "ActualRevocation",
+      "PythonRevoked401",
+      "TypeScriptRevoked401",
+      "MCPRevoked401"
+    ],
+    "scope": "Original installed SDK station-list examples, changing only the API origin to the disposable local port. The unmodified MCP example used the same read grant. A real MFA owner revoked the grant. Each example then exited unsuccessfully, and the API independently returned 401 UNAUTHENTICATED. The fresh workspace contained zero virtual stations. No activation on the normal installation.",
+    "cleanup": {
+      "main": {
+        "groupGone": true,
+        "listenerAbsent": true
+      },
+      "identity": {
+        "containersRemoved": true,
+        "volumesRemoved": true,
+        "networksRemoved": true,
+        "listenersAbsent": true,
+        "privateIdentitySettingsRemoved": true,
+        "ownDockerConfigRemoved": true
+      },
+      "pgStatusBeforeDelete": 3,
+      "database": {
+        "stopped": true,
+        "dataRemoved": true,
+        "socketRemoved": true,
+        "listenerAbsent": true
+      }
+    },
+    "independentCleanup": {
+      "portsAbsent": true,
+      "identityLabelCounts": {
+        "containers": 0,
+        "volumes": 0,
+        "networks": 0
+      },
+      "mainGroupGone": true,
+      "databaseDataAbsent": true,
+      "socketAbsent": true
+    },
+    "protected164Unchanged": true,
+    "sourceInputsUnchanged": true
+  }
 }
