@@ -1,0 +1,79 @@
+{
+  "scope": "One actual internal virtual charging run, fresh schema 054 under Node test tooling, development Operator, PostgreSQL and Chrome.",
+  "catalog": "local-v1.33",
+  "operationCount": 133,
+  "query": "sessionhistory.list: optional runState only",
+  "legacyQueryShapePreserved": true,
+  "controlled": {
+    "path": "../ocpplab-dev049/.local/qualification/dev049-filters-e2a8137f4108/report.json",
+    "sha256": "351285795dde8b514f3092f5f347a04e45dd68761d8e875516e05e1b7d2c0175"
+  },
+  "controlledCases": 20,
+  "legacyFixtureIssue": "Early controlled DOM lacked support for unquoted attribute selectors. Corrected fixture passed all 20.",
+  "catalogChecks": 6,
+  "generatedFiles": 7,
+  "nativeCli": {
+    "path": ".local/native/lab",
+    "sha256": "f7047aea15de9ffa6762a88a7ab9500e8627362006abd34b598b2d482e041032"
+  },
+  "nativeCliSchema": "local-v1.33 lists runState for sessionhistory.list. No authenticated CLI call in this check.",
+  "siteManifest": {
+    "path": "dist/site-manifest.json",
+    "sha256": "0094e85a8d24d314bb905ea69b1337201c52bcdae58c7cb66e70e606f0ff18a1"
+  },
+  "actualHttp": {
+    "path": ".local/qualification/dev091-http-03f532f557fa/report.json",
+    "sha256": "5314841525865696cd54b923ca4a2c54390df78a45609947944bf9de1e6eff89"
+  },
+  "browser": {
+    "path": ".local/qualification/dev091-http-03f532f557fa/browser-report.json",
+    "sha256": "38f93cb871a8878f2184b4b3db07960fd9e7946a6fdaf8e43b0877c1d80b6945"
+  },
+  "browserChecks": [
+    "available #local-login-form button[type=submit]",
+    "operator session",
+    "available #deployment-panel summary",
+    "loaded fleet options",
+    "available #deployment-form [name=prefix]",
+    "available #deployment-form button[type=submit]",
+    "preview available",
+    "available #deployment-start",
+    "created station link",
+    "fleet mobile",
+    "retained session loaded",
+    "available #history-query button[type=submit]",
+    "zero failed runs",
+    "available #history-query button[type=submit]",
+    "one passed owning run",
+    "session detail",
+    "available a[href*=\"runState=Passed\"]",
+    "restored run-state filter",
+    "session mobile"
+  ],
+  "earlierBrowser": {
+    "path": ".local/qualification/dev091-http-9fce3f4c0511/browser-report.json",
+    "sha256": "b61601080ca31615380b40c8fec4045f9796c8e66f78b426907e7704856098aa"
+  },
+  "earlierBrowserScope": "The first pointer attempt did not establish navigation. A direct navigation then verified the returned URL. The final check activated the real link with Enter and verified detail and return.",
+  "observations": [
+    "Passed owning run returned one attempt and 10 Wh, Failed returned zero.",
+    "Invalid runState and detail filter rejected with HTTP 400. Omitted filter preserved legacy echo.",
+    "Keyboard navigation to detail and return restored the selected state, with a 375 px layout check."
+  ],
+  "default": {
+    "run": 118,
+    "passed": 117,
+    "skipped": 1,
+    "receipt": {
+      "path": ".local/session-default.log",
+      "sha256": "cb90c303ef6db20b3a4280463436aa64232e1b4a9eda65c0adf47eb4af59c804"
+    },
+    "skip": "Optional private OCPP 2.0.1 cache check"
+  },
+  "normalProtected164Unchanged": true,
+  "notRun": [
+    "Native backend and real-account execution of this new query",
+    "Full filters and cursor-capacity acceptance",
+    "Whole accessibility and release matrix"
+  ]
+}

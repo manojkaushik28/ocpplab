@@ -31,3 +31,9 @@ Twenty controlled cases exercise the actual parser, history handler, cursor map,
 The existing bounded child helper enforces 15 seconds per build/body stage, a sustained 1 GiB floor and owned-group cleanup. Fresh `.local/qualification/dev049-filters-*/report.json` receipts retain source hashes and logs. The first fixture attempt failed four UI cases because its controlled selector matcher omitted unquoted attribute selectors (`button[type=submit]`); the original failed artifacts remain retained. Correcting that fixture boundary, without changing product semantics or acceptance, yielded all twenty passes. Global and fixture strict TypeScript checks also passed.
 
 Actual PostgreSQL predicate execution, real retained charging-session fixtures, current-IAM and browser navigation/assistive/zoom checks are integration followups owned centrally. This delivery does not close all DEV-049/SCN-27/AC-27 release acceptance or qualify physical/proxy adapters.
+
+## Actual local verification
+
+The [combined local check](../planning/evidence/dev049-session-run-filter.json) used a real virtual charging run with a 1,000 Wh start register and a 1,010 Wh acknowledged reading. Passed returned one attempt with 10 Wh. Failed returned zero. Chrome opened the retained detail with Enter and restored the filter on return. PostgreSQL and HTTP confirmed invalid list and detail inputs were refused. The first pointer attempt did not establish navigation.
+
+The generated Python, TypeScript, OpenAPI, operation and parity files reflect local-v1.33. The compiled native CLI schema exposed the filter. This check used a development account and Node API tooling. Native API execution of the new filter and broader release acceptance remain open.

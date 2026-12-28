@@ -18,7 +18,7 @@ Use **Developer access** to revoke the dedicated test grant. Repeat the read onc
 
 ## Compatibility and changes
 
-Both local packages are version 0.1.0. The source catalog is local-v1.32 with 133 operations. The preserved local installation may have a smaller catalog. Inspect `GET /v1/catalog` for the active server and request only supported operations. The current source adds explicit local trace validation, private conversation history and virtual fleet deployment. History and deployment require a human account. A generated operation descriptor does not grant access.
+Both local packages are version 0.1.0. The installed examples were checked against local-v1.32 with 133 operations. The source catalog local-v1.33 keeps those operations and adds the optional runState query to sessionhistory.list. The preserved local installation may have a smaller catalog. Inspect `GET /v1/catalog` for the active server and request only supported operations. The current source adds explicit local trace validation, private conversation history and virtual fleet deployment. History and deployment require a human account. A generated operation descriptor does not grant access.
 
 The [installation checks](../planning/evidence/dev081-local-quickstarts.json) exercised Python 3.11.6, Node 22.23.2 and npm 10.8.2 on macOS ARM64, including clean installs, declarations, the public station examples and controlled 401 and 404 responses. The packages are distributed from the repository. Registry publication and the wider operating system matrix remain open.
 

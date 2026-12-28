@@ -2211,15 +2211,18 @@
         "scripts/qualify_session_history.py",
         "docs/planning/evidence/dev049-session-history.json",
         "docs/planning/evidence/dev049-sessions-browser.json",
-        "docs/planning/evidence/dev049-local-refresh.json"
+        "docs/planning/evidence/dev049-local-refresh.json",
+        "docs/implementation/DEV-049-local-session-filters.md",
+        "docs/planning/evidence/dev049-session-run-filter.json"
       ],
-      "implemented": "Scoped retained-attempt paging/detail, original correlated decimal energy/measured-power projection, explicit unknown/gap/price semantics, capture versus payload clocks, shared scatter/table/JSON, source/frame links and entitled audited export. 238 affected tests and focused real-account native/browser checks passed; normal app refreshed to local-v1.22 / 46 operations / unchanged migration 041 with records/configuration retained.",
-      "remaining": "Broader operational-state/source filters, physical/proxy adapters, production power authoring beyond the current energy-only suite editor, actual cursor aging/capacity pressure, every client/role/state, full SCN-27/AC-27/AT/contrast/actual zoom/motion and final release/performance acceptance.",
+      "implemented": "Scoped retained-attempt paging/detail, original correlated decimal energy/measured-power projection, explicit unknown/gap/price semantics, capture versus payload clocks, shared scatter/table/JSON, source/frame links and entitled audited export. 238 affected tests and focused real-account native/browser checks passed; normal app refreshed to local-v1.22 / 46 operations / unchanged migration 041 with records/configuration retained. Catalog local-v1.33 adds an optional owning run state to the retained-attempt list. Twenty controlled checks, six discovery tests and a real local charging run passed. Chrome verified one Passed attempt with 10 Wh, zero Failed attempts and filter restoration after detail navigation.",
+      "remaining": "Broader source and transaction-state filters, physical/proxy adapters, production power authoring beyond the current energy-only suite editor, actual cursor aging/capacity pressure, every client/role/state, full SCN-27/AC-27/AT/contrast/actual zoom/motion and final release/performance acceptance.",
       "completion": "Chart/table/JSON agree on units, source, gaps and time range; absent measurements are not zero.",
       "gates": [],
       "wave": "W4",
       "acceptanceStatus": "Full task acceptance pending",
-      "specification": "docs/tasks/DEV-049.md"
+      "specification": "docs/tasks/DEV-049.md",
+      "evidenceUpdatedOn": "2026-12-28"
     },
     {
       "id": "DEV-050",

@@ -42,6 +42,10 @@ async function wait(label, expression) {
     const state=await evaluate("(()=>{const text=document.querySelector('#energy-source-status')?.textContent||'';return ['saved virtual model','site changed','complete virtual inventory','Assign virtual stations','Operator access','saved configuration','Checking site access'].find(t=>text.includes(t))||'unclassified';})()");
     checks.push('snapshot state '+state);
   }
+  if(label==='session detail') {
+    const proof=await evaluate("({detail:!!document.querySelector('#session-detail'),correctURL:location.pathname.includes('/sessions/'),returnQuery:new URLSearchParams(location.search).has('sessionReturn'),returnLink:!!document.querySelector('a[href*=runState]'),heading:document.querySelector('h1')?.textContent?.slice(0,48)})");
+    checks.push(proof);
+  }
   throw Error('WAIT_FAILED');
 }
 async function click(selector) {
@@ -230,7 +234,12 @@ async function sessionWorkflow() {
   await wait('zero failed runs',"location.search.includes('runState=Failed')&&document.querySelector('#history-denominator').textContent.includes('0 matching')");
   await select('Passed');
   await wait('one passed owning run',"location.search.includes('runState=Passed')&&document.querySelector('#history-denominator').textContent.includes('1 matching')&&document.querySelector('#history-results').textContent.includes('10 Wh')");
-  await click('#history-results a[href*="sessionReturn"]');
+  const detailPath=await evaluate("document.querySelector('#history-results a[href*=sessionReturn]').getAttribute('href')");
+  const detailURL=new URL(detailPath,origin);
+  assert.equal(detailURL.origin,origin);
+  assert.equal(new URL(detailURL.searchParams.get('sessionReturn'),origin).searchParams.get('runState'),'Passed');
+  await evaluate("document.querySelector('#history-results a[href*=sessionReturn]').focus()");
+  for (const type of ['rawKeyDown','keyUp']) await send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
   await wait('session detail',"document.querySelector('#session-detail')&&document.querySelector('a[href*=\"runState=Passed\"]')");
   await click('a[href*="runState=Passed"]');
   await wait('restored run-state filter',"document.querySelector('#history-runState')?.value==='Passed'&&document.querySelector('#history-denominator')?.textContent.includes('1 matching')");
