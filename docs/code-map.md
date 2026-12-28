@@ -4,7 +4,7 @@ Open [the committed offline map](code-map/index.html) in a browser after cloning
 or download `code-map-<commit>` from the **Local AST code map** GitHub Actions run
 and open its `index.html`. Search a file or symbol, select a node, then follow
 incoming/outgoing relationships or the link to its recorded source revision.
-The viewer includes its JSON and assets and makes no network requests. Clicking
+The viewer includes its JSON and assets, uses the shared Codex-inspired neutral light/dark palette with system fonts and visible keyboard focus, and makes no network requests. Clicking
 an explicit source link opens GitHub. No hosted graph service is used.
 
 ## Rebuild

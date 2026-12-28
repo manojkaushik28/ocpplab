@@ -1,10 +1,10 @@
 # EV Lab static code map
 
-- Source commit: `254acbbd3a5b6e9f6f3f67ba1f0e6e16045aa630`
+- Source commit: `54808719143d652b91e15fe9f091deae615075c0`
 - Source inputs dirty at extraction: **False** (generated outputs excluded).
 - Source content digest: `ca2405d0284370d1733a2adca38ac7a7512a05113cd10e31f4dd156139ea872f`
 - Tool: official `graphifyy==0.9.88`; local AST extraction only.
-- Tracked source files selected: **978** of 1612 tracked files.
+- Tracked source files selected: **978** of 1618 tracked files.
 - Files represented by source-owned nodes: **978**.
 - Structural nodes: **10276**; directed edges (parallel relations retained): **39808**.
 - Unresolved endpoint identifiers: **126** across **3724** edges.

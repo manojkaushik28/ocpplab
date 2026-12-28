@@ -1,6 +1,6 @@
 {
   "format": "ev-lab-code-map-manifest@1",
-  "sourceCommit": "254acbbd3a5b6e9f6f3f67ba1f0e6e16045aa630",
+  "sourceCommit": "54808719143d652b91e15fe9f091deae615075c0",
   "sourceContentSha256": "ca2405d0284370d1733a2adca38ac7a7512a05113cd10e31f4dd156139ea872f",
   "sourceDirty": false,
   "extractionWarnings": [
@@ -10,10 +10,10 @@
   "omittedCommentOrDocumentNodes": 334,
   "toolPackage": "graphifyy",
   "toolVersion": "0.9.88",
-  "trackedFiles": 1612,
+  "trackedFiles": 1618,
   "selectedSourceFiles": 978,
   "exclusions": {
-    "outside-source-allowlist": 530,
+    "outside-source-allowlist": 536,
     "private-standard-artifact": 1,
     "secret-or-configuration": 3,
     "unsupported-or-non-code": 100
