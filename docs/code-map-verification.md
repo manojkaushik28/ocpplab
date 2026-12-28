@@ -1,6 +1,6 @@
 # Code-map integration verification
 
-The initial snapshot indexes source commit `254acbbd3a5b6e9f6f3f67ba1f0e6e16045aa630`
+The current committed snapshot indexes source commit `54808719143d652b91e15fe9f091deae615075c0`
 with `sourceDirty: false`. Its exact source content digest is in
 [manifest.json](code-map/manifest.json).
 
@@ -44,3 +44,5 @@ entries / 10,246 unique IDs and 126 missing endpoint IDs. The MCP loader reports
 10,372 nodes because it merges duplicate IDs and implicitly materializes those
 missing endpoints. That consumer count does not improve extraction coverage.
 This check made no model calls and did not regenerate or modify the snapshot.
+
+The standalone viewer now inlines the shared neutral light/dark palette, system font stack,42-pixel controls and visible focus. This theme-only change adds no network asset or provider dependency. The ten existing artifact/policy checks and current artifact check pass; no additional runtime/accessibility acceptance is inferred.
