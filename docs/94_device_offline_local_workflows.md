@@ -86,6 +86,12 @@ From the environment API root, use `POST ocpp201-device/tests` with the original
 
 The earlier SetVariables attempt exceeded the three-second RPC limit at 3,716.143 ms. The separate GetVariables attempt stopped at Boot after admission and before command dispatch. All four command paths still need native execution and effect checks. [GetVariables attempt](planning/evidence/dev046-native-read-attempt.json). The [idle workflow evidence](planning/evidence/dev046-native-idle-workflow.json) records the exact runs.
 
+The [combined native checkpoint](planning/evidence/dev046-integrated-native-read.json)
+used catalog 133 and schema 054. With real MFA, the session was admitted with
+HTTP 202. BootNotification then timed out before Ready. The command, Finish and
+journal were never reached. The timeout classification identifies the failing
+stage. The elapsed time within individual RPC exchanges remains unmeasured.
+
 ## Repeat the finite native checks
 
 Use the approved local standards setup and pinned development dependencies
