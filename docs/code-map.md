@@ -46,13 +46,14 @@ implementing credentials or private identity are code, not secret data files.
 
 The map exports identifiers, file paths, line positions, structural edges and
 confidence tags, never source bodies, rationale comments or literal payloads.
+Rationale/comment and document-reference nodes are omitted from the structural export.
 It preserves parallel edges and reports unresolved endpoints instead of inventing
 nodes. This is a static navigation aid, not a complete runtime/control-flow,
 security, authorization or test-coverage claim. Dynamic dispatch and excluded
 external dependencies can remain unresolved.
 
 `manifest.json` records the source commit, exact selected file hashes, aggregate
-content digest, exclusion counts, missing coverage and zero model costs. A
+content digest, exclusion counts, parser warnings, missing coverage, a source-input dirty flag and zero model costs. A
 committed snapshot can refer to the preceding source commit: the content digest
 and `--check` establish whether its source bytes still match. No timestamps,
 absolute checkout paths or random clustering are exported. Two generations of

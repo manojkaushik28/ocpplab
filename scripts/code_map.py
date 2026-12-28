@@ -8,6 +8,9 @@ from __future__ import annotations
 
 import argparse
 import collections
+import contextlib
+import io
+import re
 import hashlib
 import importlib.metadata
 import json
@@ -57,6 +60,7 @@ def selection_reason(name):
 
 
 def tracked_sources(root):
+    root = root.resolve()
     raw = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root)
     names = sorted(raw.decode().rstrip('\0').split('\0'))
     selected, excluded, contents = [], collections.Counter(), {}
@@ -83,19 +87,26 @@ def deny_external_activity(event, args):
 def project_graph(raw, allowed):
     """Export structural identifiers only: never source bodies, comments or literals."""
     nodes = []
+    omitted = {n['id'] for n in raw['nodes'] if n.get('file_type') in {'rationale', 'document', 'paper', 'image'}}
     for n in raw['nodes']:
+        if n['id'] in omitted:
+            continue
         sf = n.get('source_file', '')
         if sf not in allowed:
             # Keep external reference nodes, but never export unexpected paths.
             sf = ''
         node = {k: n[k] for k in ('id', 'label', 'type', 'line', 'line_end') if k in n}
+        node['type'] = n.get('type') or ('function' if n.get('_callable') else n.get('file_type', 'symbol'))
+        location = re.fullmatch(r'L(\d+)(?:[-:]L?(\d+))?', str(n.get('source_location', '')))
+        if location:
+            node['line'] = int(location[1])
         node['source_file'] = sf
         node['_origin'] = 'ast'
         nodes.append(node)
     # Duplicate identifiers are reported, not silently rewritten.
     nodes.sort(key=encode)
     edges = [{k: e[k] for k in ('source', 'target', 'relation', 'type', 'confidence') if k in e}
-             for e in raw['edges']]
+             for e in raw['edges'] if e['source'] not in omitted and e['target'] not in omitted]
     for e in edges:
         e['_origin'] = 'ast'
     edges.sort(key=encode)
@@ -131,6 +142,7 @@ def report(manifest, stats):
     return f'''# EV Lab static code map
 
 - Source commit: `{manifest['sourceCommit']}`
+- Source inputs dirty at extraction: **{manifest['sourceDirty']}** (generated outputs excluded).
 - Source content digest: `{manifest['sourceContentSha256']}`
 - Tool: official `graphifyy=={VERSION}`; local AST extraction only.
 - Tracked source files selected: **{manifest['selectedSourceFiles']}** of {manifest['trackedFiles']} tracked files.
@@ -146,6 +158,10 @@ no server, CDN, model, API key, provider account or upload is needed. JSON is in
 [graph.json](graph.json); exact source hashes, exclusions and coverage are in
 [manifest.json](manifest.json); every unresolved identifier is in
 [diagnostics.json](diagnostics.json).
+
+Parser warnings (including partial syntax recovery) are retained verbatim with
+portable source paths in `manifest.json`. Large maps are searched/paged in the
+viewer; its diagram shows only the selected node's first 12 neighbors.
 
 This is a static structural map, not a complete runtime model. Dynamic dispatch,
 reflective calls, package aliases and dependencies outside the selected corpus
@@ -189,10 +205,11 @@ def main():
     if importlib.metadata.version('graphifyy') != VERSION:
         raise RuntimeError('Use the exact Graphify version in scripts/code_map_requirements.txt')
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+    source_dirty = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', *contents], cwd=root).returncode != 0
     # Only selected tracked bytes are materialized. Resolver walks cannot discover
     # .local, config, private standards, node_modules or untracked files.
     with tempfile.TemporaryDirectory(prefix='ev-lab-code-map-') as tmp:
-        scan = Path(tmp) / 'source'
+        scan = Path(tmp).resolve() / 'source'
         scan.mkdir()
         for name, data in contents.items():
             p = scan / name
@@ -202,8 +219,10 @@ def main():
         previous = Path.cwd()
         os.chdir(scan)
         sys.addaudithook(deny_external_activity)
+        warnings = io.StringIO()
         try:
-            raw = extract([scan / s['path'] for s in selected], cache_root=Path(tmp) / 'cache', root=scan, parallel=False)
+            with contextlib.redirect_stderr(warnings):
+                raw = extract([scan / s['path'] for s in selected], cache_root=Path(tmp).resolve() / 'cache', root=scan, parallel=False)
         finally:
             os.chdir(previous)
         if raw.get('input_tokens') or raw.get('output_tokens'):
@@ -220,6 +239,9 @@ def main():
     covered = {n['source_file'] for n in graph['nodes']}
     manifest = {'format': 'ev-lab-code-map-manifest@1', 'sourceCommit': commit,
                 'sourceContentSha256': sha(encode(selected).encode()),
+                'sourceDirty': source_dirty,
+                'extractionWarnings': warnings.getvalue().replace(str(scan)+'/', '').strip().splitlines(),
+                'omittedCommentOrDocumentNodes': sum(n.get('file_type') in {'rationale', 'document', 'paper', 'image'} for n in raw['nodes']),
                 'toolPackage': 'graphifyy', 'toolVersion': VERSION,
                 'trackedFiles': len(names), 'selectedSourceFiles': len(selected),
                 'exclusions': excluded, 'sources': selected,
