@@ -53,9 +53,11 @@ All paths below are relative to
 Technical limits remain 16 MiB sanitized input, 8,192 records, 64 KiB frames,
 depth24 and two million parsed nodes. The outer JSON upload has a separate byte
 bound to allow string escaping. These are safety bounds, not a commercial quota.
-Safe payload projections, selected-schema validation, full OS egress capture,
-every-client/current-IAM and complete accessibility/release acceptance remain
-outstanding. An all-bodies-omitted bundle is not a runnable differential test.
+Safe payload projections and selected-schema validation are approved for an
+opt-in local-only extension, specified in
+[the transient validation design](specs/local_trace_payload_validation.md). They
+are not mounted operations yet. Full OS egress capture, every-client coverage
+and complete accessibility/release acceptance remain outstanding. An all-bodies-omitted bundle is not a runnable differential test.
 
 ## Device commands and journals
 
@@ -109,3 +111,28 @@ For an already configured qualified local API, inspect the dedicated CLI's
 envelope carries `id`, `body`, original `idempotencyKey` and declared `headers`,
 including a quoted `If-Match`. Credentials remain in protected configuration or
 the OS store; `--as` is only for explicitly enabled local development fixtures.
+
+## Additional actual client and role checks
+
+The frozen 113-operation native build also passed a separate real Keycloak MFA
+workflow with an owned onboarded organization and three manually scoped
+credentials. Python exercised all six trace operations, original-key resolution,
+revision checks and deletion. TypeScript exercised its actual five-second abort
+boundary. Read-only MCP exercised exact tool discovery, list/get response parity,
+quarantine and role restrictions, narrower operation grants and current
+revocation. All three credentials were revoked and the private temporary
+configuration and disposable services removed. This is finite consumer evidence,
+not an assertion that every client or release condition has passed.
+
+A separate five-case actual Chrome workflow checked Viewer restrictions, export
+entitlement revocation, membership revocation/recovery, actual database-clock
+expiry and refreshed expired tombstones with content removal. It used
+development identities; it does not establish full assistive technology support.
+Reports and source hashes are recorded in the
+[integration evidence](planning/evidence/device-offline-integration.json).
+
+The native device writer remains unqualified. A real-IAM reader attempt against
+an older controlled source returned `503 DEVICE_RESULT_SOURCE_UNAVAILABLE`;
+that result is retained rather than represented as a successful journal. A
+separate genuine HTTP admission/idle-Finish investigation does not dispatch any
+control action and cannot establish the four-command timing requirement.

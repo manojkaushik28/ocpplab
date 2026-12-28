@@ -172,5 +172,46 @@
     ],
     "priorWholeSuiteRetainedAtV3": true
   },
-  "workflowGuide": "docs/94_device_offline_local_workflows.md"
+  "workflowGuide": "docs/94_device_offline_local_workflows.md",
+  "realIAMSDKAndMCP": {
+    "status": "PassedFinite",
+    "ownerReport": ".local/dev046-journal-iam-qualification/round-ce5fd6139144/report.json",
+    "ownerReportSha256": "6e86981dcbf64b86bfa393afc4f1cc32849fa3a0c4d239f8827a2dc258d1830c",
+    "consumerReport": ".local/qualification/offline-sdk-mcp-cq2v18kt/report.json",
+    "consumerReportSha256": "acb1708ab241ee2023a4cd8b72350b0b82650bb0d61098a067bdb2b3fc1a0c19",
+    "scope": "Actual MFA Keycloak human, owned onboarded organization, three current manual credentials, frozen native Main and PostgreSQL51",
+    "observed": [
+      "Six Python SDK operations, original key, If-Match, delete and tombstone",
+      "TypeScript client actual five-second AbortSignal boundary",
+      "Read-only MCP exact roster and list/get text and structured parity",
+      "Quarantine and role ceilings, narrower operations and current revocation"
+    ],
+    "cleanup": "Three credentials revoked; private0600 descriptors removed; all owned services stopped",
+    "fullReleaseAcceptance": false
+  },
+  "browserRoleAndExpiry": {
+    "status": "PassedFinite",
+    "report": ".local/qualification/dev007-rusalr6p/roles-report.json",
+    "reportSha256": "f50122d9c73beaa25fa9948bd07049a2f9e2e60a0294d8cc3a93dcf9b252f9d5",
+    "cleanupReportSha256": "21aec0fe2156614f89c9fef8cceabdf3891cee50547d46e7ba4ce8ece5069994",
+    "seconds": 43.462,
+    "cases": 5,
+    "scope": "Actual Chrome, frozen native Main and own PostgreSQL; development identities",
+    "observed": [
+      "Viewer quarantine and write ceilings",
+      "Current export entitlement revocation",
+      "Current membership revocation and recovery",
+      "Actual DB-clock expiry clears content",
+      "Refresh reveals Expired tombstone and zero payload rows"
+    ],
+    "fullAssistiveTechnologyAcceptance": false
+  },
+  "localPayloadValidation": {
+    "ownerApproval": "2026-12-28 opt-in transient local-server raw trace validation; sanitized-only persistence; no model or third-party transport",
+    "spec": "docs/specs/local_trace_payload_validation.md",
+    "mountedOperations": 0,
+    "status": "PureLayersInProgress_NotMounted_NotQualified",
+    "default": "Existing browser-only envelope review",
+    "hostedEnabled": false
+  }
 }
