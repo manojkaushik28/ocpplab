@@ -1,0 +1,22 @@
+{
+  "format": "integrated-native-preparation-package@1",
+  "status": "SourceOnly_NotExecuted",
+  "expectedFinalFrontier": {
+    "catalogRevision": "local-v1.32",
+    "operations": 133,
+    "migrationCount": 54
+  },
+  "files": {
+    "tests/fixtures/native_device_integrated_checkpoint/HANDOFF.md": "07378cd80c51666d13a2e2e834a1e7a0faf4886392995f04cda8681fe2fcf599",
+    "tests/fixtures/native_device_integrated_checkpoint/bind.py": "e9a57842fd450a1090abab66d2d1f2c2c69664ea925c95b01adbf443f6f38b82",
+    "tests/fixtures/native_device_integrated_checkpoint/bounded-child-v2.py": "ff1ef8be8d974e6959659d5d2b6e817cbad449f342155c571ac70ff3e5b0d086",
+    "tests/fixtures/native_device_integrated_checkpoint/build-closure.mjs": "cc47c3781b5f6a7a8a9f3ddeb544f9cde724fdfb3924d30ec8cdede5c4382a88",
+    "tests/fixtures/native_device_integrated_checkpoint/common.py": "18e7db689e6160d407c21b3f8ebf57a3959605c51d0d46546414fde036d486d9",
+    "tests/fixtures/native_device_integrated_checkpoint/compile.py": "9a93dc63f1708675abb8e3880d5e092e3b6bd2646c5bc2b7938f8c34aebf471c",
+    "tests/fixtures/native_device_integrated_checkpoint/owned-group-v2.py": "a8b6bd5d5bfb2ca26a393eed6b381419c5a39aa2933322b1cbb4b13cd698d62d",
+    "tests/fixtures/native_device_integrated_checkpoint/prepare_read.py": "8a78827e0ee07432c5e7a80eaaef565e4540dd9f87bd504aa78feb53a6affe26",
+    "tests/fixtures/native_device_integrated_checkpoint/seed.json": "34e2083aaef44c968f0e9fd1ad71ddfeb4881628028a549a556326e0fec024f2"
+  },
+  "existingSourcesEdited": false,
+  "bindNativeServicesRun": false
+}
