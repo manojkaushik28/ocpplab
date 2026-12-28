@@ -1,6 +1,6 @@
 /** Unmounted local envelope reviewer. No HTTP, storage, target or transport ports. */
-import {importTraceEnvelopes,decodeTraceEnvelopes,replayTraceEnvelopes,TraceImportFault,type SanitizedTrace} from '../../packages/contracts/imported_trace.js';
-export type OfflineTraceView=Readonly<{importText(input:unknown):void;reopenText(input:unknown):void;clear():void;dispose():void}>;
+import {importTraceEnvelopes,decodeTraceEnvelopes,canonicalTraceEnvelopes,replayTraceEnvelopes,TraceImportFault,type SanitizedTrace} from '../../packages/contracts/imported_trace.js';
+export type OfflineTraceView=Readonly<{importText(input:unknown):void;reopenText(input:unknown):void;sanitizedText():string|null;clear():void;dispose():void}>;
 const owners=new WeakMap<HTMLElement,()=>void>();
 /** A client current-access check is not server authorization or source authenticity. */
 export function mountOfflineTrace(host:HTMLElement,assertCurrent:()=>void):OfflineTraceView{
@@ -30,5 +30,5 @@ export function mountOfflineTrace(host:HTMLElement,assertCurrent:()=>void):Offli
  clearButton.addEventListener('click',()=>{if(active()){erase('Trace cleared.');focusStatus();}},{signal:events.signal});previous.addEventListener('click',()=>move(-1),{signal:events.signal});next.addEventListener('click',()=>move(1),{signal:events.signal});reset.addEventListener('click',()=>move(-cursor),{signal:events.signal});
  function dispose(){if(disposed||owners.get(host)!==dispose)return;erase('Trace view closed. Local input cleared.');events.abort();load.disabled=true;clearButton.disabled=true;input.disabled=true;kind.disabled=true;disposed=true;owners.delete(host);}
  owners.set(host,dispose);erase('No trace loaded.');doc.defaultView?.addEventListener('pagehide',dispose,{signal:events.signal});
- return Object.freeze({importText(input:unknown){review(input,false);},reopenText(input:unknown){review(input,true);},clear(){if(active()){erase('Trace cleared.');focusStatus();}},dispose});
+ return Object.freeze({importText(input:unknown){review(input,false);},reopenText(input:unknown){review(input,true);},sanitizedText(){if(!active()||!trace)return null;const epoch=generation;try{current(epoch);const text=canonicalTraceEnvelopes(trace);current(epoch);return text;}catch(error){if(active()&&epoch===generation)fail(error);return null;}},clear(){if(active()){erase('Trace cleared.');focusStatus();}},dispose});
 }

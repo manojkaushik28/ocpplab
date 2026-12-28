@@ -17,7 +17,7 @@ export class Device201Peer implements DevicePeerPort {
  readonly context:Ocpp201OwnedContext;
  private readonly newWorkSeal:RuntimeNewWorkSeal|undefined;
  private hooks:DevicePeerHooks;private queue:Job[]=[];private active:Job|null=null;
- private closed=false;private inboundBusy=false;private inboundUntil=0;private incomingOrdinal=0;private receipts=0;private receiptBytes=0;
+ private closed=false;private inboundBusy=false;private inboundUntil=0;private incomingOrdinal=0;private receipts=0;private receiptBytes=0;private recordings=0;
  private receiving:Promise<void>=Promise.resolve();private recording:Promise<void>=Promise.resolve();
  private seen=new Set<string>();private ids:Set<string>;private closing:Promise<void>|null=null;
  private delays=new Set<()=>void>();
@@ -45,6 +45,8 @@ export class Device201Peer implements DevicePeerPort {
  }
  get isOpen():boolean{return !this.closed && this.socket.readyState===WebSocket.OPEN;}
  get negotiatedCompression():boolean{return this.socket.extensions.split(',').some(value=>value.trim()==='permessage-deflate');}
+ /** Actual peer frontier only: a successful check neither closes the socket nor grants traffic. */
+ assertIdleForFinish():void{if(!this.isOpen||this.closing||this.queue.length||this.active||this.inboundBusy||this.receipts||this.receiptBytes||this.recordings||this.orphanedSends.size||this.pendingWrites.size||this.delays.size)throw new Ocpp201TransportFault('RUNTIME_FINISH_BUSY');}
  private now():number{return this.config.clock.monotonicNowMs();}
  private observe(direction:'Outbound'|'Inbound',stage:Ocpp201WireObservation['stage'],frame:Ocpp201Frame|null,action:string|null,validation:Ocpp201PayloadVerdict|null,reason:string|null,eventTimestamp?:string):Promise<string|null>{
   const observation:Ocpp201WireObservation={format:'local-ocpp201-wire-observation@1',role:this.role,epoch:this.epoch,context:{...this.context},direction,stage,
@@ -54,12 +56,13 @@ export class Device201Peer implements DevicePeerPort {
   // positive observation to manufacture eligibility for a diagnostic receipt.
   const diagnosticAllowed=stage==='Rejected'||stage==='Ignored'||reason==='ACTION_NOT_SELECTED_FOR_ROLE'&&(direction==='Inbound'&&stage==='Received'&&frame?.[0]===2||direction==='Outbound'&&stage==='Written'&&frame?.[0]===4)||reason==='SCHEMA_REJECTED'&&direction==='Outbound'&&stage==='Written'&&frame?.[0]===4;
   let sequence:string|null=null;
+  this.recordings++;
   this.recording=this.recording.then(async()=>{
    const receipt=this.hooks.observe?await this.hooks.observe(observation):undefined;
    if(receipt&&'diagnostic' in receipt){if(!diagnosticAllowed||Object.keys(receipt).length!==1||!validSource(receipt.diagnostic))throw new Ocpp201TransportFault('CAPTURE_RECEIPT_INVALID');return;}
    if(!receipt || Object.keys(receipt).sort().join(',')!=='frameSequence,source' || typeof receipt.frameSequence!=='string' || !/^[1-9][0-9]{0,18}$/.test(receipt.frameSequence) || !validSource(receipt.source) || this.sources.has(receipt.frameSequence) || this.sources.size>=MAX_HISTORY)throw new Ocpp201TransportFault('CAPTURE_RECEIPT_INVALID');sequence=receipt.frameSequence;this.sources.set(sequence,receipt.source);this.stamps.set(sequence,observation.wallTimestamp);
   });
-  return this.recording.then(()=>sequence);
+  return this.recording.then(()=>{this.recordings--;return sequence;},error=>{this.recordings--;throw error;});
  }
  private source(sequence:string|null):SourceRef{const value=sequence===null?undefined:this.sources.get(sequence);if(!value)throw new Ocpp201TransportFault('CAPTURE_SOURCE_MISSING');return value;}
  private delay(milliseconds:number):Promise<void>{return new Promise<void>(resolve=>{const done=()=>{clearTimeout(timer);this.delays.delete(done);resolve();};const timer=setTimeout(done,Math.max(0,milliseconds));this.delays.add(done);});}

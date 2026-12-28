@@ -1,7 +1,7 @@
 // Original browser workflow policy. Route context never confers authorization.
 const id=/^[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}$/;
 const cases=/^[A-Za-z][A-Za-z0-9_-]{0,31}$/;
-const screens=new Set(['overview','stations','suites','runs','traces','playground','health','settings','team','developer-access','models','test-authorizations','test-tariffs','sites','sessions','analytics','schedules','webhooks','assistant','ocpp201']);
+const screens=new Set(['overview','stations','suites','runs','traces','playground','health','settings','team','developer-access','models','test-authorizations','test-tariffs','sites','sessions','analytics','schedules','webhooks','assistant','ocpp201','device-journal','device-commands','trace-replay']);
 const traceKeys=new Set(['action','runId','stationId','messageId','epoch','direction','from','to','schemaValid','limit','cursor','live']);
 function queryAllowed(search:URLSearchParams,allowed:Set<string>):boolean{
  const seen=new Set<string>();for(const [key,value]of search){if(!allowed.has(key) || seen.has(key) || value.length>4096 || /[\x00-\x1f\x7f]/.test(value))return false;seen.add(key);}return true;

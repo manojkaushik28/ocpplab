@@ -571,6 +571,114 @@
       "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
       "renderer": "/w/pilot/e/local/ocpp201",
       "description": "Explicit retained terminal journal with original cores, attempts, authored expected/actual comparisons and source references; separate exact grant."
+    },
+    "deviceResults201.journal": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-journal",
+      "renderer": "/w/pilot/e/local/device-journal",
+      "description": "Candidate scoped human journal entry. Explicit exact GET with current access refresh and original source lifetime; no history creation."
+    },
+    "deviceProfile201.initialize": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "devicePlans201.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "devicePlans201.list": {
+      "state": "not-exposed",
+      "description": "Scoped plan read is available to exact API/client grants; the initial console creates a plan explicitly and does not provide a plan browser.",
+      "route": null,
+      "renderer": null
+    },
+    "devicePlans201.get": {
+      "state": "not-exposed",
+      "description": "Scoped plan read is available to exact API/client grants; the initial console creates a plan explicitly and does not provide a plan browser.",
+      "route": null,
+      "renderer": null
+    },
+    "deviceTests201.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "deviceRuns201.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "deviceRuns201.finish": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "deviceControls201.reset": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "deviceControls201.availability": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "deviceControls201.getVariables": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "deviceControls201.setVariables": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "traceImports.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope create; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "traceImports.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope list; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "traceImports.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope get; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "traceImports.review": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope review; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "traceImports.delete": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope delete; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "traceImports.export": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope export; no wire-schema, device-effect or test-acceptance claim"
     }
   }
 }

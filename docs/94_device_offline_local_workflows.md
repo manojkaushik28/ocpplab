@@ -1,0 +1,111 @@
+# Local device commands and saved offline trace review
+
+**Description:** Entry routes, repeatable local checks, permission boundaries and
+current delivery limits for the device-command and sanitized trace workflows.
+
+The source build exposes `local-v1.29`, 113 environment operations and migrations
+001–051. The existing normal installation remains `local-v1.28`, 95 operations
+and schema049. The new build has been exercised in isolated installations; it
+has not replaced that normal installation. Both DEV-046 and DEV-088 remain
+**Partial**. [Current evidence](planning/evidence/device-offline-integration.json)
+separates actual native HTTP/CLI checks, controlled tests and unrun acceptance.
+
+## Saved offline traces
+
+Open `/w/{workspaceId}/e/{environmentId}/trace-replay` in a configured new source
+build. The page appears under **Explore → Offline trace replay**.
+
+1. Paste your trace into the local reviewer and choose **Review locally**.
+   The original text is cleared. All message bodies and error descriptions are
+   omitted; connection/RPC identifiers become aliases. Recorded ordering,
+   correlations, missing times and timestamp regressions remain explicit.
+2. Choose **Save sanitized review** to save only the sanitized envelope bundle
+   in the current workspace/environment. It starts in quarantine. An uncertain
+   upload can be retried explicitly with its original key and exact bundle.
+3. Open the saved import and acknowledge the envelope-only omissions to review
+   its current revision. Review does not establish protocol validity, source
+   authenticity, device effects or a passing test.
+4. Reopen the reviewed import and advance its recorded events locally. Playback
+   has no charger connection or protocol dispatch adapter.
+5. Export requires current export entitlement. Delete requires the current
+   revision and removes saved content while retaining content-free lifecycle
+   metadata. A replayed original upload key cannot recreate deleted content.
+
+Viewer cannot create/review/delete or see quarantined content. A reviewed read
+does not imply export permission. The server rechecks current membership and
+exact credential operations; old credentials do not inherit new operations.
+Saved evidence expires after seven days. Display timers only clear client
+content; they do not establish server expiry or confer permission. Hidden-page,
+scope, access, disposal, error and delayed-response checks prevent stale refill.
+
+All paths below are relative to
+`/v1/workspaces/{workspaceId}/environments/{environmentId}`:
+
+| Operation | Method and path | Input |
+| --- | --- | --- |
+| `traceImports.create` | `POST trace-imports` | `{ "bundle": "<sanitized envelope JSON text>" }`, original `Idempotency-Key` |
+| `traceImports.list` | `GET trace-imports` | No body/query; newest 200 metadata records, explicit truncation |
+| `traceImports.get` | `GET trace-imports/{id}` | Returns metadata and sanitized bundle text |
+| `traceImports.review` | `POST trace-imports/{id}/review` | `{ "acknowledge": "EnvelopeAndCorrelationOnly" }`, quoted `If-Match` revision |
+| `traceImports.export` | `GET trace-imports/{id}/export` | Reviewed content and current export entitlement |
+| `traceImports.delete` | `DELETE trace-imports/{id}` | No body; quoted `If-Match` revision |
+
+Technical limits remain 16 MiB sanitized input, 8,192 records, 64 KiB frames,
+depth24 and two million parsed nodes. The outer JSON upload has a separate byte
+bound to allow string escaping. These are safety bounds, not a commercial quota.
+Safe payload projections, selected-schema validation, full OS egress capture,
+every-client/current-IAM and complete accessibility/release acceptance remain
+outstanding. An all-bodies-omitted bundle is not a runnable differential test.
+
+## Device commands and journals
+
+The source routes under **Workspace** are:
+
+- `/w/{workspaceId}/e/{environmentId}/device-commands` — initialize the approved
+  local profile, author an immutable command-only comparison plan, supply genuine
+  station/source-suite revisions, admit an assessed session and explicitly
+  confirm a selected case. Original admission, command acceptance and observed
+  device effect remain separate. GetVariables is a write operation because it
+  sends protocol traffic. There are no physical/external targets or fake actors.
+- `/w/{workspaceId}/e/{environmentId}/device-journal` — explicitly load a run's
+  retained journal under fresh current access. This does not create a history.
+  A failed/unavailable owner can be inspected without automatic restart. Missing,
+  expired or incomplete source does not become a cached successful result.
+
+The original same-process owner, explicit idle Finish and retained result wiring
+are mounted in source. **Native device execution is not qualified:** the latest
+bounded run reached Ready, then SetVariables submitted at 3,716.143 ms and timed
+out under the unchanged three-second RPC limit. The other three controls were
+not reached. Controlled host/UI checks do not close that failure. Do not treat
+these writer routes as a reliable released device feature until the actual
+Main/host/IAM/four-control/Finish workflow passes. Development-only sessions are
+explicitly refused device evidence authority with
+`403 DEVICE_RESULT_AUTHORITY_REQUIRED`.
+
+## Repeat the finite native checks
+
+Use the approved local standards setup and pinned development dependencies
+described in [local execution](17_local_execution_delivery.md). No OAuth, SMTP,
+model credentials or normal installation replacement are needed for these
+development-identity fixtures:
+
+```sh
+python3 scripts/build_native.py --output .local/device-offline-main/control-api
+python3 scripts/build_native.py --source apps/cli/main.ts --output .local/device-offline-main/lab
+EVLAB_MOUNTED_DEVICE_OFFLINE=root-slot-approved python3 tests/mounted_device_offline_test.py
+EVLAB_NATIVE_DEVICE_OFFLINE_CLI=root-slot-approved python3 tests/native_device_offline_cli_test.py
+EVLAB_DEVICE_MIGRATION_UPGRADE_PG=root-slot-approved python3 tests/device_offline_migration_upgrade_test.py
+```
+
+These explicit test markers release owned disposable fixtures. They are not
+identity credentials or authorization bypasses. Each fixture uses separate
+ports/data and stops/removes its owned resources. The CLI test exercises actual
+`--schema`, help and 17 generic calls; the upgrade test verifies 49→51 legacy
+preservation and atomic rollback of a deliberately failing copied migration.
+Real IAM, normal activation and full release acceptance are separate.
+
+For an already configured qualified local API, inspect the dedicated CLI's
+`--schema` and `--help` before using `call --operation ID --file PATH`. The input
+envelope carries `id`, `body`, original `idempotencyKey` and declared `headers`,
+including a quoted `If-Match`. Credentials remain in protected configuration or
+the OS store; `--as` is only for explicitly enabled local development fixtures.

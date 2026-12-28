@@ -56,6 +56,17 @@ export class AsyncDeviceRuntime{
  /** Monotonic denial only. It grants no cleanup, source or traffic authority. */
  private readonly newWork=new RuntimeNewWorkSeal();
  sealNewWork():void{this.newWork.seal();}
+ /** Exact same-process idle cut, not a current grant, effect, closure or result proof.
+  * All observations and denial seals occur synchronously, with no awaited gap.
+  * The original close path still drains real callbacks and proves terminal closure. */
+ sealIdleForFactoryFinish():void{
+  this.ready();const transaction=this.tx?.snapshot(),station=this.station?.snapshot();
+  if(this.ports.clock.monotonicNowMs()>=this.t().runDeadlineMonotonicMs||this.state!=='Ready'||this.blocked!==null||this.closingRequested||this.closed||this.terminalClose||!transaction||!station||transaction.active||transaction.queuedCores.length||station.pending||this.commandBusy||this.commandCases.active()||this.pending.size||this.work.size||this.activeEffect||this.liveBirthSteps.size||this.preparedBirths.size||this.liveReplayBirths.size||this.offlineMeter||this.disposingPair||this.opening||this.transitionScope||this.heartbeat.snapshot().inFlight||[...this.received.values()].some(value=>value.release!==null))throw new DeviceFault('RUNTIME_FINISH_BUSY');
+  this.lane.assertIdleForFinish();this.p().station.assertIdleForFinish();this.p().csms.assertIdleForFinish();
+  // No callback can interleave between the successful private frontier checks
+  // and these monotonic denials. A queued heartbeat observes stop's generation.
+  this.heartbeat.stop();this.newWork.seal();this.closingRequested=true;this.lane.close();
+ }
  /** Private factory composition check; never supplies an authority grant. */
  assertNewWorkForFactory():void{this.requireNewWork();}
  private requireNewWork():void{this.newWork.assertOpen();}

@@ -1,3 +1,7 @@
+import {TRACE_IMPORT_RESPONSE_SCHEMAS} from './trace_import_records';
+import {DEVICE_WORKFLOW_RESPONSE_SCHEMAS} from './ocpp201_device_workflow_schema';
+import {DEVICE_JOURNAL_RESPONSE_SCHEMA} from './ocpp201_device_journal_schema';
+import {DEVICE_JOURNAL_CAPABILITY_SCHEMA} from './ocpp201_device_journal_capability';
 import {TEST_PRICE_RESPONSE_SCHEMAS} from './test_price_schemas';
 import {OCPP201_RESPONSE_SCHEMAS} from './ocpp201_schemas';
 import {OCPP201_CAPABILITY_SCHEMA} from './ocpp201_capability';
@@ -117,6 +121,9 @@ const stationInvestigationSchema=obj({revision:{const:'local-station-investigati
  sessions:obj({href:str,meaning:str},undefined,false),unavailable:{type:'array',minItems:5,maxItems:5,items:obj({id:str,title:str,meaning:str},undefined,false)},commands:obj({state:{const:'NotImplemented'},actionIds:{type:'array',maxItems:0},runAdmissionHref:nullableString,meaning:str},undefined,false)},undefined,false);
 export const OPERATION_RESPONSE_SCHEMAS:Record<string,JsonSchema>={
  ...TEST_PRICE_RESPONSE_SCHEMAS,
+ ...DEVICE_WORKFLOW_RESPONSE_SCHEMAS,
+ ...TRACE_IMPORT_RESPONSE_SCHEMAS,
+ 'deviceResults201.journal':DEVICE_JOURNAL_RESPONSE_SCHEMA,
  'authorizationcatalog.list':obj({revision:{const:'local-authorization-catalog@1'},query:obj({store:{enum:['StationTest','ProxyTest','RoamingTest']},q:str},undefined,false),source:obj({store:str,status:{enum:['Available','NotImplemented']},meaning:str},undefined,false),items:{type:'array',maxItems:200,items:authorizationResourceSchema},matchedCount:{type:['integer','null'],minimum:0},returnedCount:{type:'integer',minimum:0,maximum:200},limit:{const:200},truncated:boolean},undefined,false),
  'authorizationcatalog.get':authorizationResourceSchema,'authorizationcatalog.create':authorizationResourceSchema,'authorizationcatalog.revise':authorizationResourceSchema,
  'authorizationcatalog.validate':obj({valid:{const:true},definition:authorizationBody,persisted:{const:false},dispatched:{const:false}},undefined,false),
@@ -125,7 +132,7 @@ export const OPERATION_RESPONSE_SCHEMAS:Record<string,JsonSchema>={
  'fleet.stations':fleetInventorySchema,
  'cases.list':caseCatalogSchema,
  'cases.results':obj({catalogRevision:{const:'evlab-original-regressions@1'},caseId:str,latestRun:{anyOf:[runSummary,{type:'null'}]},historicalRuns:{type:'array',maxItems:19,items:runSummary},truncated:boolean,historyLimit:{const:20},meaning:str},undefined,false),
- 'environment.get':obj({workspaceName:str,environmentName:str,authMode:{enum:['development','keycloak']},workspaceId:str,environmentId:str,role:str,mode:{const:'local'},protocolExecution:str,runnerEnabled:boolean,supportsEmptySelection:boolean,supportsTraceSnapshots:boolean,supportsHealthObservations:boolean,supportsReportManifests:boolean,supportsOfflineForms:boolean,canExport:boolean,ocpp201:OCPP201_CAPABILITY_SCHEMA},['workspaceName','environmentName','authMode','workspaceId','environmentId','role','mode','protocolExecution','runnerEnabled','supportsEmptySelection','supportsTraceSnapshots','supportsHealthObservations','supportsReportManifests','supportsOfflineForms','canExport']),
+ 'environment.get':obj({workspaceName:str,environmentName:str,authMode:{enum:['development','keycloak']},workspaceId:str,environmentId:str,role:str,mode:{const:'local'},protocolExecution:str,runnerEnabled:boolean,supportsEmptySelection:boolean,supportsTraceSnapshots:boolean,supportsHealthObservations:boolean,supportsReportManifests:boolean,supportsOfflineForms:boolean,canExport:boolean,ocpp201:OCPP201_CAPABILITY_SCHEMA,deviceJournal:DEVICE_JOURNAL_CAPABILITY_SCHEMA},['workspaceName','environmentName','authMode','workspaceId','environmentId','role','mode','protocolExecution','runnerEnabled','supportsEmptySelection','supportsTraceSnapshots','supportsHealthObservations','supportsReportManifests','supportsOfflineForms','canExport']),
  'stations.list':page(stationSchema),'stations.get':stationSchema,'stations.create':stationSchema,
  'stations.update':obj({id:str,revision:integer,siteId:nullableString,tags:arr(str),archivedAt:nullableString}),
  'modelcatalog.list':obj({revision:{const:'evlab-original-models@1'},source:modelCatalogSource,query:obj({q:str,kind:str,connectorType:str,publisher:str,protocol:str},undefined,false),items:{type:'array',maxItems:3,items:modelCatalogItem},total:{type:'integer',minimum:0,maximum:3},inventoryMeaning:str},undefined,false),

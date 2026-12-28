@@ -61,7 +61,7 @@ class PublicWebsite(unittest.TestCase):
   self.assertNotIn('Book a Demo',home);self.assertNotIn('<form',home);self.assertNotIn('first-release target',home)
  def test_current_claims_match_generated_catalog_and_private_boundary(self):
   catalog=json.loads((ROOT/'packages/clients/operations.json').read_text());api=self.pages['/docs/api'][0]
-  self.assertEqual(len(catalog['operations']),95);self.assertIn(catalog['revision'],api);self.assertIn('95 environment operations',api)
+  self.assertEqual(len(catalog['operations']),113);self.assertIn(catalog['revision'],api);self.assertIn('113 environment operations',api)
   self.assertIn('28 request forms',self.pages['/protocols/ocpp/1.6j'][0]);self.assertIn('seven actions',self.pages['/protocols/ocpp/1.6j'][0]);self.assertIn('No charger deployment',self.pages['/developers/mcp'][0])
   self.assertIn('28 request actions',self.pages['/product/offline-playground'][0]);self.assertIn('planned',self.pages['/protocols'][0].lower())
   coverage=self.pages['/protocols'][0];self.assertIn('Local five-action subset',coverage);self.assertIn('TransactionEvent',coverage);self.assertIn('Retained event/attempt journals',coverage);self.assertIn('/docs/api/reference#operation-runs201-create',coverage)

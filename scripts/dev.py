@@ -78,9 +78,12 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             except ValueError:
                 length = -1
             path = unquote(urlsplit(self.path).path)
+            device_journal = self.command == 'GET' and re.fullmatch(r'/v1/workspaces/[A-Za-z0-9_.-]{1,64}/environments/[A-Za-z0-9_.-]{1,64}/ocpp201-device/runs/[A-Za-z0-9_.-]{1,128}/journal', path) is not None
             version201 = re.fullmatch(r'/v1/workspaces/[^/]+/environments/[^/]+/ocpp201(?:/.*)?', path) is not None
             mcp = path == '/mcp'
-            maximum = 66560 if mcp else 65536 if version201 else 16384
+            device_plan = self.command == 'POST' and re.fullmatch(r'/v1/workspaces/[A-Za-z0-9_.-]{1,64}/environments/[A-Za-z0-9_.-]{1,64}/ocpp201-device/plans', path) is not None
+            trace_import = re.fullmatch(r'/v1/workspaces/[A-Za-z0-9_.-]{1,64}/environments/[A-Za-z0-9_.-]{1,64}/trace-imports(?:/[a-f0-9-]{36}(?:/(?:review|export))?)?', path) is not None
+            maximum = 33554496 if trace_import and self.command == 'POST' and path.endswith('/trace-imports') else 65536 if device_plan else 66560 if mcp else 65536 if version201 else 16384
             if length < 0 or length > maximum:
                 self.json_response(413, {'message': 'Request body too large.'}, head)
                 return
@@ -101,10 +104,14 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             # The destination is fixed loopback configuration; never accept a target URL from the caller.
             connection.request(self.command, self.path, body=data, headers=headers)
             upstream = connection.getresponse()
-            body = upstream.read()
+            response_limit = 16777216 if device_journal else 33570880 if trace_import else None
+            body = upstream.read(response_limit+1) if response_limit else upstream.read()
+            if response_limit and len(body) > response_limit:
+                self.json_response(503, {'error': {'code': 'DEVICE_JOURNAL_LIMIT', 'message': 'The complete response is unavailable.', 'fieldErrors': {}, 'retryable': False, 'requestId': upstream.getheader('X-Request-Id', '')}}, head)
+                return
             self.send_response(upstream.status)
             for key, value in upstream.getheaders():
-                if key.lower() in ('content-type', 'content-disposition', 'x-content-type-options', 'set-cookie', 'x-request-id', 'location', 'x-evlab-api-revision', 'retry-after'):
+                if key.lower() in ('content-type', 'content-disposition', 'x-content-type-options', 'set-cookie', 'x-request-id', 'location', 'x-evlab-api-revision', 'retry-after') or device_journal and key.lower() in ('x-evlab-journal-observed-at', 'x-evlab-journal-expires-at'):
                     self.send_header(key, value)
             self.send_header('Content-Length', str(len(body)))
             self.end_headers()

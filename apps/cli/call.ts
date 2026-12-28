@@ -1,3 +1,4 @@
+import {operationResponseBytes} from '../../packages/contracts/operation_limits';
 import {Validator} from 'jsonschema';
 import {OPERATIONS,type Operation} from '../../packages/contracts/catalog';
 import {idempotencyKey} from '../../packages/contracts/local';
@@ -6,7 +7,7 @@ export type PreparedCall={operation:Operation;path:string;body:unknown;key?:stri
 export async function prepareCall(operationId:string,file?:string):Promise<PreparedCall>{
  const operation=OPERATIONS.find(op=>op.id===operationId);
  if(!operation)throw new InputError('INPUT_OPERATION','Choose an operation from --schema.');
- const params=file?await jsonInput(file,operation.path.startsWith('ocpp201/')?66560:requestBytes(operation.id)+2048,operation.path.startsWith('ocpp201/')):{};
+ const params=file?await jsonInput(file,operation.path.startsWith('ocpp201/')?66560:requestBytes(operation.id)+2048,operation.path.startsWith('ocpp201/'),operation.id):{};
  if(!params||typeof params!=='object'||Array.isArray(params))throw new InputError('INPUT_CONTRACT','Use an object containing id, query, body and idempotencyKey.');
  const input=params as Record<string,unknown>;
  if(Object.keys(input).some(key=>!['id','query','body','idempotencyKey','headers'].includes(key)))throw new InputError('INPUT_CONTRACT','Unknown operation input fields.');
@@ -40,5 +41,5 @@ export async function prepareCall(operationId:string,file?:string):Promise<Prepa
  const maxBodyBytes=requestBytes(operation.id);
  if(input.body!==undefined&&Buffer.byteLength(JSON.stringify(input.body),'utf8')>maxBodyBytes)throw new InputError('INPUT_LIMIT','Request JSON exceeds this operation’s byte limit.');
  const path=operation.path.replace('{id}',typeof input.id==='string'?input.id:'');
- return {operation,path:(path?'/'+path:'')+(query.size?'?'+query.toString():''),body:input.body,key,xml:operation.id==='runs.report'&&query.get('format')==='junit',maxBodyBytes,headers,maxResponseBytes:operation.path.startsWith('ocpp201/')?16777216:5242880};
+ return {operation,path:(path?'/'+path:'')+(query.size?'?'+query.toString():''),body:input.body,key,xml:operation.id==='runs.report'&&query.get('format')==='junit',maxBodyBytes,headers,maxResponseBytes:operationResponseBytes(operation.id,operation.path.startsWith('ocpp201/')?16777216:5242880)};
 }

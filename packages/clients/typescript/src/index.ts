@@ -1,3 +1,4 @@
+import {operationResponseBytes,operationRequestBytes} from './operation_limits.js';
 import { OPERATIONS } from './operations.js';
 export type OperationId = typeof OPERATIONS[number]['id'];
 export type JsonRecord = Record<string,any>;
@@ -37,7 +38,7 @@ export class Client {
   if((op.headers?.required || []).some((name:string)=>!Object.prototype.hasOwnProperty.call(extra,name)))throw new LabError('VALIDATION_FAILED','Required operation headers are missing.');
   const version201=op.path==='ocpp201' || op.path.startsWith('ocpp201/');
   const payload=options.body===undefined?undefined:JSON.stringify(options.body);
-  if(version201 && payload!==undefined && new TextEncoder().encode(payload).length>65536)throw new LabError('VALIDATION_FAILED','Request exceeds 64 KiB.');
+  if(payload!==undefined&&(version201||op.path.startsWith('ocpp201-device/')||op.id==='traceImports.create')&&new TextEncoder().encode(payload).length>operationRequestBytes(op.id,version201?65536:16384))throw new LabError('VALIDATION_FAILED',version201?'Request exceeds 64 KiB.':'Request exceeds this operation’s byte limit.');
   const query=new URLSearchParams();
   for(const [key,value]of Object.entries(options.query || {})){if(!(op.query || []).includes(key))throw new LabError('VALIDATION_FAILED','Unknown query parameter: '+key);query.set(key,String(value));}
   const path=op.path.replace('{id}',options.id || '');
@@ -50,7 +51,7 @@ export class Client {
   Object.assign(headers,extra);
   const response=await fetch(url,{method:op.method,headers,body:payload,signal:options.signal,redirect:'error',credentials:'omit'});
   const reader=response.body?.getReader();const chunks:Uint8Array[]=[];let length=0;
-  if(reader)while(true){const next=await reader.read();if(next.done)break;length+=next.value.length;if(length>(version201?16777216:5242880)){await reader.cancel();throw new LabError('RESULT_TOO_LARGE','Narrow the requested evidence.');}chunks.push(next.value);}
+  if(reader)while(true){const next=await reader.read();if(next.done)break;length+=next.value.length;if(length>operationResponseBytes(op.id,version201?16777216:5242880)){await reader.cancel();throw new LabError('RESULT_TOO_LARGE','Narrow the requested evidence.');}chunks.push(next.value);}
   const all=new Uint8Array(length);let offset=0;for(const chunk of chunks){all.set(chunk,offset);offset+=chunk.length;}
   const text=new TextDecoder().decode(all);
   let value:any;try{value=JSON.parse(text);}catch{if(response.ok && op.id==='runs.report' && options.query?.format==='junit')return text as T;throw new LabError('INVALID_RESPONSE','Server returned an unreadable response.',response.status);}

@@ -1,4 +1,4 @@
-/** INACTIVE device-only candidate. No normal049 operations/Main import. */
+/** Device-only private retention leaf. The scoped caller owns locks/transaction. */
 import type{Client}from'pg';
 export class DeviceRetentionFault extends Error{constructor(public readonly code:string){super(code);this.name='DeviceRetentionFault';}}
 /** Closed source identifiers only; not caller-selected tables. */

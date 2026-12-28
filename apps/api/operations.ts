@@ -1,3 +1,5 @@
+import {purgeExpiredTraceImports} from './offline_trace/service';
+import {purgeDevicePrivate} from './device201/retention';
 import { capacitySnapshot } from './capacity';
 import {OCPP201_PRIVATE_RETENTION_SQL,purgePrivate201} from './ocpp201_retention';
 import { randomUUID } from 'node:crypto';
@@ -48,7 +50,7 @@ export async function sweepRetention(client: Client, scope: Scope, requestId: st
       if (current.role !== 'Administrator') throw new ControlError(403, 'ACCESS_DENIED', 'Administrator access is required for a retention sweep.');
     }
     // Delete only this environment's evidence. Running work is never selected.
-    const expired = (await client.query(`SELECT id FROM evlab.runs WHERE workspace_id=$1 AND environment_id=$2
+    const expired = (await client.query(`SELECT id,snapshot->>'profile' AS profile FROM evlab.runs WHERE workspace_id=$1 AND environment_id=$2
       AND state NOT IN ('Queued','Running') AND (finished_at<=now()-INTERVAL '7 days' OR evidence_expired_at IS NOT NULL)
       AND (evidence_expired_at IS NULL OR reference_state IS NOT NULL OR EXISTS(SELECT 1 FROM evlab.frames f WHERE (f.workspace_id,f.environment_id,f.run_id)=(runs.workspace_id,runs.environment_id,runs.id))
        OR EXISTS(SELECT 1 FROM evlab.run_checks c WHERE (c.workspace_id,c.environment_id,c.run_id)=(runs.workspace_id,runs.environment_id,runs.id) AND (c.expected<>'null'::jsonb OR c.actual<>'null'::jsonb OR c.frame_sequence IS NOT NULL))
@@ -62,7 +64,8 @@ export async function sweepRetention(client: Client, scope: Scope, requestId: st
     let framesRemoved = 0;
     for (const run of expired) {
       const args = [scope.workspaceId, scope.environmentId, run.id];
-      await client.query(`UPDATE evlab.run_checks SET expected='null'::jsonb,actual='null'::jsonb,frame_sequence=NULL
+      if(run.profile==='local-ocpp201-device-controls@1'){await purgeDevicePrivate(client,[scope.workspaceId,scope.environmentId,run.id]);}
+      else await client.query(`UPDATE evlab.run_checks SET expected='null'::jsonb,actual='null'::jsonb,frame_sequence=NULL
         WHERE workspace_id=$1 AND environment_id=$2 AND run_id=$3`, args);
       await client.query('DELETE FROM evlab.authorization_fixture_operations WHERE workspace_id=$1 AND environment_id=$2 AND run_id=$3',args);
       await purgePrivate201(client,[scope.workspaceId,scope.environmentId,run.id]);
@@ -76,6 +79,7 @@ export async function sweepRetention(client: Client, scope: Scope, requestId: st
        SELECT workspace_id,environment_id,id,evidence_expired_at FROM evlab.runs WHERE workspace_id=$1 AND environment_id=$2 AND id=$3
        ON CONFLICT(workspace_id,environment_id,run_id) DO NOTHING`,args);
     }
+    const traceImportsPurged=await purgeExpiredTraceImports(client,{workspaceId:scope.workspaceId,environmentId:scope.environmentId});
     const derived=await client.query(`UPDATE evlab.assistant_jobs SET question='',authority='',answer=NULL,evidence='[]'::jsonb,presentation='{}'::jsonb,
      evidence_purged_at=clock_timestamp(),state=CASE WHEN state IN ('Queued','Running') THEN 'Failed' ELSE state END,
      reason='EVIDENCE_EXPIRED',finished_at=coalesce(finished_at,clock_timestamp()),lease_until=NULL
@@ -114,7 +118,7 @@ export async function sweepRetention(client: Client, scope: Scope, requestId: st
       (workspace_id,environment_id,principal,action,resource_id,request_id)
       VALUES ($1,$2,$3,'retention.swept',$4,$5)`, [scope.workspaceId, scope.environmentId,
       automatic ? 'local-retention-service' : scope.principal, scope.environmentId, requestId]);
-    await client.query('COMMIT'); return {...result,derivedRemoved:derived.rowCount || 0,eventsRemoved:events.rowCount || 0,caseReviewPayloadsPurged:reviews.rowCount || 0,...(testCosts.rowCount?{testCostPayloadsPurged:testCosts.rowCount}:{})};
+    await client.query('COMMIT'); return {...result,traceImportsPurged,derivedRemoved:derived.rowCount || 0,eventsRemoved:events.rowCount || 0,caseReviewPayloadsPurged:reviews.rowCount || 0,...(testCosts.rowCount?{testCostPayloadsPurged:testCosts.rowCount}:{})};
   } catch (error) { await client.query('ROLLBACK'); throw error; }
 }
 

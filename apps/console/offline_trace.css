@@ -9,3 +9,8 @@
 [data-offline-trace] table{min-width:38rem}
 [data-offline-trace] .table-scroll{max-width:100%;overflow-x:auto}
 [data-offline-trace] tr[aria-current=step]{background:var(--soft)}
+[data-trace-workspace]{display:grid;gap:20px;min-width:0}
+[data-trace-workspace] p{overflow-wrap:anywhere}
+[data-trace-workspace]>section{min-width:0}
+[data-trace-workspace] .trace-import-row{margin:8px 0}
+[data-trace-workspace] .trace-import-row button{text-align:left;white-space:normal;overflow-wrap:anywhere;max-width:100%}

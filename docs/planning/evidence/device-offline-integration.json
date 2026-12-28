@@ -1,0 +1,176 @@
+{
+  "format": "ev-lab-device-offline-integration@1",
+  "recordedOn": "2026-12-28",
+  "status": "OfflineEnvelopeWorkflowQualifiedInIsolatedBuild_DeviceWriterNotQualified_NormalNotActivated",
+  "catalog": {
+    "revision": "local-v1.29",
+    "operations": 113,
+    "schemaMigrations": 51
+  },
+  "normalInstallation": {
+    "revision": "local-v1.28",
+    "operations": 95,
+    "schemaMigrations": 49,
+    "activatedNewBuild": false
+  },
+  "nativeMain": {
+    "compileSeconds": 160.878,
+    "compileReport": ".local/device-offline-main/compile-report.json",
+    "compileReportSha256": "593ab92f519b5438c62568c18844b0b061f2837dbb2d477ffc0b5140ebc66d40",
+    "sourceInputsAtCompile": 403,
+    "runtimeProductInputsUnchangedAfterHTTP": 402,
+    "fixtureOnlyCorrections": 2,
+    "normalProtectedFilesUnchanged": 164,
+    "binarySha256": "a34f3d17c1a2cd9fdccbfd9b2077b531ea7aa9d365539bec5956bf02d5d0c5aa",
+    "metadataSha256": "92973d1ef33046505c1040c5f368423e1ef09255ee9814ba6064901d267a793a"
+  },
+  "mountedHTTP": {
+    "status": "Passed",
+    "test": "tests/mounted_device_offline_test.py",
+    "testSha256": "d5793a3476e3ca2763f40b135b441c92a61663470accdd6a149dc9d5da7bcb4e",
+    "testSeconds": 5.527,
+    "assertedObservations": 23,
+    "report": ".local/qualification/dev007-eqpzn_u5/mounted-device-offline-report.json",
+    "reportSha256": "7dd3a7a7b7b7fccfa292d0a131c1f985ad57ffe92c2c274e0dba0239f9058fc3",
+    "scope": "Actual native Main HTTP and fresh PostgreSQL, development human identities",
+    "observed": [
+      "Fresh001..051 installation and113-operation discovery",
+      "Sanitized-only import and original-key resolution",
+      "Quarantine hidden from Viewer and Viewer writes refused",
+      "Revision-bound review and reviewed Viewer read",
+      "Export entitlement and Viewer export denial",
+      "Invalid UTF8 and malformed outer requests rejected without excerpts",
+      "Actual API restart retains sanitized content",
+      "Revision conflict, delete, content removal and original-key tombstone",
+      "Device journal rejects development-only authority with exact403 DEVICE_RESULT_AUTHORITY_REQUIRED"
+    ],
+    "earlierFixtureFailuresPreserved": [
+      "Matched result action inheritance corrected",
+      "Development-only journal403 expected rather than real-IAM404"
+    ],
+    "ownedPostgresStoppedBeforeDataRemoval": true
+  },
+  "deviceWriter": {
+    "status": "NotQualified",
+    "controlledHostCases": 18,
+    "boundedNativeHypotheses": 2,
+    "investigationSeconds": 410.28,
+    "firstSetVariablesSubmittedMs": 3716.143,
+    "rpcBudgetMs": 3000,
+    "firstControl": "TimedOut/Unavailable",
+    "remainingThreeControls": "NotRun",
+    "mainHTTPHostActualFourControlWorkflow": "NotRun",
+    "receipt": ".local/dev046-original-host-current-delivery/qualification-receipt.json",
+    "receiptSha256": "776d8fcf988fc00cf21042edb965c43e6833ddc38b7cb14c180e28fc6afd2650"
+  },
+  "browser": {
+    "status": "PassedFinite",
+    "report": ".local/qualification/dev007-gg00os96/browser-workflow-v3-report.json",
+    "reportSha256": "8a601fbe518682983ae18fe21d5427e5e6f48936e502c70ec2bd9b3cf67088a7",
+    "resourceReportSha256": "6a75e1f2f4535ee9b0fd51a26a0a632736556d0d3c48845560cc32f247defbe0",
+    "seconds": 6.582,
+    "siteManifestSha256": "f7270f602af2cb029df40cca9d3a22cd6025a77513fbc9494db88d0db6ee5739",
+    "scope": "Actual installed headless Chrome, frozen Perry Main and fresh PostgreSQL; development identity fixture",
+    "observed": [
+      "Actual scoped empty list",
+      "Local sanitization and original-text clearing",
+      "Actual sanitized upload into quarantine",
+      "Open, revision-bound review and reopen after page reload",
+      "Keyboard playback and final-event boundary",
+      "375px viewport and375px document width",
+      "Actual sanitized JSON download",
+      "Reopen after export, actual DELETE, refreshed metadata-only tombstone and no trace table"
+    ],
+    "remoteRequestsObserved": 0,
+    "observedPostBodies": 3,
+    "unavailablePostBodies": 0,
+    "rawSentinelOnObservedWire": false,
+    "runtimeErrors": 0,
+    "ownedBrowserProfileProcessesPortsAndDataCleaned": true,
+    "normalProtectedFilesUnchanged": 164,
+    "normalReadinessBeforeAndAfter": 200,
+    "earlierFailuresPreserved": [
+      "Driver pointer clicked during smooth-scroll movement",
+      "Real product stale-row epoch made list reopen inert; fixed with current-container membership while retaining async epoch guards",
+      "Driver DOM replacement race corrected by busy/stable current-row hit testing"
+    ],
+    "fullIAMAccessibilityAndOSNetworkCapture": "NotRun"
+  },
+  "migrationUpgradeRollback": {
+    "status": "Passed",
+    "test": "tests/device_offline_migration_upgrade_test.py",
+    "checkpoints": 10,
+    "seconds": 9.443,
+    "report": ".local/qualification/dev046-upgrade-3515b5c91145/report.json",
+    "reportSha256": "713e9101a46762b19a9124f90cf79d27786e2cec3bc5a8d5db9a7bfcbe398dbe",
+    "cleanupSha256": "f3357cc188b449e202821a1b828508270eb79717b70c38e25a546e5852fec39d",
+    "scope": "Actual49\u219251 upgrade preserves full legacy rows and49 receipts; idempotent rerun; deliberately failing copied052 transaction leaves no table/row/receipt; no API or normal database",
+    "normalActivated": false
+  },
+  "taskAcceptance": {
+    "DEV-046": "Partial",
+    "DEV-088": "Partial"
+  },
+  "notClaimed": [
+    "Full real-IAM Main/host workflow",
+    "Four native device controls under original budgets",
+    "Every client and credential lifecycle",
+    "OS egress capture",
+    "Full accessibility and release acceptance",
+    "Normal installation activation"
+  ],
+  "entryRoutes": [
+    "/w/{workspaceId}/e/{environmentId}/trace-replay",
+    "/w/{workspaceId}/e/{environmentId}/device-commands",
+    "/w/{workspaceId}/e/{environmentId}/device-journal"
+  ],
+  "nativeCLI": {
+    "status": "PassedFinite",
+    "test": "tests/native_device_offline_cli_test.py",
+    "compileSeconds": 8.52,
+    "workflowSeconds": 6.215,
+    "invocations": 19,
+    "genericCalls": 17,
+    "discovery": 2,
+    "report": ".local/qualification/dev007-dobqwuow/native-offline-cli-report.json",
+    "reportSha256": "784aea0917b0d0385ce2b4dc51ee89f111df2400aa21ccbf00bf4d35bee3f6d4",
+    "receiptSha256": "581458ce9aa2748e3862d71dc9d183b9f9b67bf90a2edd214e2ba2841872c5f8",
+    "cleanupSha256": "1011af3c653a332ab048e5db7d38213920cebf295e8a57e367c8074564f924b2",
+    "binarySha256": "ffb9b132b897f9aa417d6eef4d976fd29fbf9ad8cd7b3a255b2b5ee0b3e29761",
+    "scope": "Actual dedicated Perry CLI to actual dedicated Main/fresh51 with explicit development identities; no token/keyring or real-IAM grant claim",
+    "normalCLIReplaced": false
+  },
+  "defaultRegression": {
+    "status": "PassedWithOneExplicitSkip",
+    "methods": 107,
+    "passed": 106,
+    "skipped": 1,
+    "skip": "Optional read-only owner-qualified OCPP2.0.1 cache inspection absent from isolated source snapshot",
+    "seconds": 13.045,
+    "report": ".local/device-offline-regression/result.json",
+    "reportSha256": "777abef96df4273147784cf4cabdc4da48d54140f0431401fdf6f5271d99f8cd",
+    "siteManifestSha256": "98c08d3a253a379f3e7206069045ab70538a524aa78a8cf80cf374eedb85396e",
+    "scope": "Copied source and isolated site-v3; locked existing local dependencies; exact approved private1.6 fixture and dedicated CLI copied locally, no normal site replacement or fresh OS/dependency installation claim"
+  },
+  "discoveryMetadataCorrection": {
+    "scope": "Two not-exposed plan rows now explicitly declare null route/renderer; derived parity/provenance/OpenAPI regenerated",
+    "executableAPIAndDTOCodeChanged": false,
+    "nativeRecompileRequiredForThisMetadataOnlyChange": false,
+    "verificationReportSha256": "ef11d2242381048d523c388d0219882566dc98bada323eede143fb84a73ed6ad"
+  },
+  "affectedV4Regression": {
+    "status": "Passed",
+    "methods": 4,
+    "seconds": 3.406,
+    "report": ".local/device-offline-regression/v4-affected-result.json",
+    "reportSha256": "0fd4fd03da86ef4889a6b46a8d6dac6a9da5b84412abeb4120f2a45fae02facb",
+    "workspaceConditions": 30,
+    "localViewerConditions": 24,
+    "bodyReaderConditions": 7,
+    "siteChangedAssetsVsV3": [
+      "apps/console/offline_trace_workspace.js"
+    ],
+    "priorWholeSuiteRetainedAtV3": true
+  },
+  "workflowGuide": "docs/94_device_offline_local_workflows.md"
+}

@@ -1,5 +1,6 @@
 import {verifyResult} from '../../packages/contracts/results';
-import { catalog } from '../../packages/contracts/catalog';
+import { catalog,CATALOG_REVISION } from '../../packages/contracts/catalog';
+import {operationRequestBytes,operationResponseBytes} from '../../packages/contracts/operation_limits';
 import {jsonInput,InputError,REQUEST_BYTES} from './input';
 import {prepareCall,type PreparedCall} from './call';
 import {writeResult,type OutputMode} from './output';
@@ -98,12 +99,12 @@ async function main(): Promise<void> {
     if(flags.help&&flags.schema)throw new CliError('Choose --help or --schema.');
     if(Object.keys(flags).some(key=>!['help','schema','output'].includes(key))||command&&!commands.includes(command)||flags.schema&&command)throw new CliError('Discovery accepts only --help, --schema and --output.');
     if(flags.schema){if(outputMode!=='json')throw new CliError('--schema requires JSON output.');console.log(JSON.stringify(catalog()));return;}
-    writeResult({mode:'local-only',...(command?{command}:{}),commands:command?[command]:commands,
+    writeResult({mode:'local-only',catalogRevision:CATALOG_REVISION,...(command?{command}:{}),commands:command?[command]:commands,
       globalOptions:['--output json|human','--port','--workspace','--environment','--as','EVLAB_TOKEN','EVLAB_KEYCHAIN_PATH'],
-      inputs:{file:'--file PATH: regular UTF-8 JSON file; --file -: JSON stdin, EOF within 5 seconds',byteLimits:{ordinaryRequest:16384,offlineValidation:66560},genericCall:'--operation ID --file PATH; envelope: id, query (strings), body, original idempotencyKey'},
+      inputs:{file:'--file PATH: regular UTF-8 JSON file; --file -: JSON stdin, EOF within 5 seconds',byteLimits:{ordinaryRequest:REQUEST_BYTES,offlineValidation:66560,selectedRequests:{'devicePlans201.create':operationRequestBytes('devicePlans201.create',REQUEST_BYTES),'traceImports.create':operationRequestBytes('traceImports.create',REQUEST_BYTES)},selectedResponses:{'deviceResults201.journal':operationResponseBytes('deviceResults201.journal',5242880),'traceImports.get':operationResponseBytes('traceImports.get',5242880),'traceImports.export':operationResponseBytes('traceImports.export',5242880)}},genericCall:'--operation ID --file PATH; envelope: id, query (strings), body, original idempotencyKey, declared headers including quoted If-Match'},
       loginOptions:['--scopes','--operations','--expires-at','--name','--timeout','--callback-port','--no-open'],
       exits:{'0':'Successful command or verified complete passing watch','1':'Obtained terminal nonpassing/incomplete watch','2':'Client, validation, authentication, retrieval or watch-deadline failure'},
-      note:'Explicit EVLAB_TOKEN bypasses OS storage. Browser login requires explicit context/scopes/expiry on macOS. Fixture access requires --as. No automatic mutation retry or watch-timeout cancellation. Credentials are never command flags.'},outputMode);return;
+      note:'Explicit EVLAB_TOKEN bypasses OS storage. Browser login requires explicit context/scopes/expiry on macOS. Fixture access requires --as. No automatic mutation retry or watch-timeout cancellation. Credentials are never command flags. Selected operations have larger byte limits; inspect this help and the released --schema catalog rather than assuming every request is limited to 16 KiB.'},outputMode);return;
   }
   if(!commands.includes(command)) throw new CliError('Unknown command. Use --help.');
   const required=(name:string)=>{if(!flags[name]) throw new CliError('Missing --'+name);return flags[name];};

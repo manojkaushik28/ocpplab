@@ -1,7 +1,7 @@
 {
   "mode": "Automatic continuation authorized by the owner",
   "currentTask": "DEV-046",
-  "stage": "Normal local-v1.28 / 95 operations / schema049 preserved and ready. DEV-046 remains Partial: the original action replay/body-loss matrix passes20cases/28exactdiagnostics; actual Node FullRows61 capacity passes3checkpoints/64originals/65replays and verified originalclose, while D-effect and native/current-IAM combined acceptance remain open. The first nativefullcontrol SetVariables stilltimesout; otherthreecontrols areNotRun. The separate prepared-entry candidate passes148controlled and20actualNode/PostgreSQLcorrectness cases withindependentcleanup; nativecompatibility/full4-control3s/performance remainNotRun. Two earlier journal IAM attempts failed during owned setup. The explicit-port v4 real-IAM run passed6/9 checkpoints, then membership loss/restoration failed EXACT_PRODUCT_SUCCESS_REQUIRED; exact positive sub-call was not captured. All owned resources cleaned and1541/164 pins unchanged. A distinct corrected-membership/closed-diagnostics V5 passed20 controlled and wiring checks; its one actual IAM attempt passes9/9 in118.446s underunchangedbudgets, withindependentcleanup/1584+164unchanged. NormalHTTP/client/console andfullconsent/nativeactor integration remainopen. DEV-088 remainsPartial withcanonicalNode87/sharednativefixture53/DOM22/Perry53 andfinitecurrentbrowser320 checks; nativebody0.643s underunchanged15s watchdog, noAPI/storage/mount/fullacceptance. Effect-stop observer32purecontrols pass, actualsixpurposesNotRun. PendingownerD05 firstconfirmedlocalagentwritescope; independentengineeringcontinuesautomatically.",
+  "stage": "Graphify local AST map and localquery smoke complete in openPR3(head250d012), currentCI passed. Parallel device/offline source is mounted at local-v1.29/113/schema051; normalv1.28/95/schema049 remains unchanged and ready200. Offline envelope workflow is usable in the isolated build: actual nativeMainHTTP, nativeCLI(schema/help+17calls),49\u219251 upgrade/rollback and installedChrome save/review/reload/playback/download/delete/tombstone pass. Whole107default methods pass withone optionalcache skip onv3; finalv4 one-asset row callback fix passes4affected methods plusactualbrowser. Device writer remainsPartial: controlledhost18 pass, boundednative firstSetVariables timeout at unchanged3s(3716.143ms submit), otherthreeNotRun. No runtime/budget substitution. Full payload projections/schema validation/currentIAM/every-client/AT/OSegress/release/normalactivation remainopen. D05 awaitsowner; continue all independent unblocked work automatically.",
   "lastQualifiedTask": "DEV-044 independent pinned native OCPP 2.0.1 validator",
   "lastQualificationTests": 167,
   "lastEvidence": "docs/planning/evidence/dev044-native-validator.json",
@@ -1241,5 +1241,26 @@
     "normalOrOtherOwnerFilesTouched": false,
     "report": ".local/qualification-archives/stopped-dev007-archive-report.json",
     "note": "Only disposable PG data directories removed after independently reading each lossless archive and matching every file hash; source, reports and manifests retained. Initial path-shape assertion stopped before mutation, then corrected parent check."
+  },
+  "deviceOfflineIntegration": "docs/planning/evidence/device-offline-integration.json",
+  "graphify": {
+    "status": "PushedOpenPR_CIPassed",
+    "pullRequest": "https://github.com/manojkaushik28/ocpplab/pull/3",
+    "codeMap": "docs/code-map/index.html",
+    "selectedFiles": 978,
+    "nodes": 10276,
+    "edges": 39808,
+    "method": "OfficialLocalAST_NoModelCalls",
+    "refresh": "Read-only CI artifacts after main pushes; no recursive commits",
+    "head": "250d012",
+    "CI": "Passed",
+    "CIURL": "https://github.com/manojkaushik28/ocpplab/actions/runs/52230822943",
+    "localMCPQuerySmoke": "PassedAgainstExplicitCommittedSnapshot;LoaderImplicitNodesAndDuplicatesDocumented"
+  },
+  "automaticContinuation": {
+    "automationId": "684adf4a-3c72-4dd2-96b6-d85416d0f58d",
+    "status": "ACTIVE",
+    "cadence": "Hourly heartbeat; meaningful milestones only",
+    "stop": "All authorized unblocked work complete, cancelled, or genuinely blocked; preserve durable checkpoint"
   }
 }

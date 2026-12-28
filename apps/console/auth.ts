@@ -1,8 +1,13 @@
+import {operationResponseBytes} from '../../packages/contracts/operation_limits.js';
 import {safeConsoleReturn} from '../../packages/contracts/console_workflow.js';
 import Keycloak from 'keycloak-js';
 export type AuthConfig = { mode: string; url: string; realm: string; clientId: string; providers: string[] };
 let adapter: Keycloak | undefined;
 let ready: Promise<AuthConfig> | undefined;
+// UI disposal notification only; never a current authority or grant oracle.
+const unavailableListeners=new Set<()=>void>();
+export function onCurrentAuthUnavailable(listener:()=>void):()=>void{unavailableListeners.add(listener);return ()=>{unavailableListeners.delete(listener);};}
+function notifyCurrentAuthUnavailable():void{for(const listener of unavailableListeners){try{listener();}catch{/* Clearing failure must not block account transitions. */}}}
 // UI request budgets are separate from the approved protocol execution budgets.
 export async function bounded<T>(work:Promise<T>,label:string):Promise<T>{
  let timer:ReturnType<typeof setTimeout>|undefined;
@@ -27,6 +32,8 @@ export async function auth(): Promise<AuthConfig> {
     const config: AuthConfig = await bounded(response.json(),'Reading the service response');
     if (config.mode === 'development') return config;
     adapter = new Keycloak({ url: config.url, realm: config.realm, clientId: config.clientId });
+    adapter.onAuthLogout=notifyCurrentAuthUnavailable;adapter.onAuthError=notifyCurrentAuthUnavailable;
+    adapter.onAuthRefreshError=notifyCurrentAuthUnavailable;adapter.onTokenExpired=notifyCurrentAuthUnavailable;
     await bounded(adapter.init({ pkceMethod: 'S256', checkLoginIframe: false, responseMode: 'fragment' }),'Identity initialization');
     return config;
   })();
@@ -55,6 +62,7 @@ async function automaticSignIn(mfa=false):Promise<void>{
  await signIn({mfa});
 }
 export async function secureAdministrator(): Promise<void> {
+  notifyCurrentAuthUnavailable();
   if(location.pathname!=='/auth/callback')sessionStorage.setItem('evlab-next', currentReturn());
   await automaticSignIn(true);
 }
@@ -63,7 +71,7 @@ export async function authorizedFetch(path: string, options: RequestInit = {}): 
   const headers = new Headers(options.headers);
   if (config.mode !== 'development') {
     if(adapter?.authenticated){
-      try { await bounded(adapter.updateToken(30),'Session refresh'); } catch { sessionStorage.setItem('evlab-next',currentReturn());await signIn();throw new Error('Sign in again.'); }
+      try { await bounded(adapter.updateToken(30),'Session refresh'); } catch { notifyCurrentAuthUnavailable();sessionStorage.setItem('evlab-next',currentReturn());await signIn();throw new Error('Sign in again.'); }
       headers.set('Authorization','Bearer '+adapter.token);
     }
   }
@@ -74,7 +82,7 @@ export async function authRequest(path:string,options:RequestInit={}):Promise<an
   let data: any;
   try { data = await bounded(response.json(),'Reading the service response'); } catch { throw new Error('The service returned an unreadable response.'); }
   if (!response.ok) {
-    if (response.status === 401) { sessionStorage.setItem('evlab-next',currentReturn()); await automaticSignIn(); }
+    if (response.status === 401) { notifyCurrentAuthUnavailable();sessionStorage.setItem('evlab-next',currentReturn()); await automaticSignIn(); }
     if (data.error?.code === 'MFA_REQUIRED') { await secureAdministrator(); }
     const error = new Error(data.error?.message || data.message || 'The request could not be completed.');
     Object.assign(error, { status:response.status, code: data.error?.code, fieldErrors: data.error?.fieldErrors || {} });
@@ -83,6 +91,7 @@ export async function authRequest(path:string,options:RequestInit={}):Promise<an
   return data;
 }
 export async function signOut(): Promise<void> {
+  notifyCurrentAuthUnavailable();
   await auth();
   sessionStorage.removeItem('evlab-next');
   sessionStorage.removeItem('evlab-onboarding-draft');
@@ -107,4 +116,33 @@ export async function finishSignIn(): Promise<void> {
 export async function accountSecurity(): Promise<void> {
   await auth();
   if (adapter) location.assign(adapter.createAccountUrl({ redirectUri: location.origin + '/platform' }));
+}
+
+/** Exact bounded journal port. Entity bytes, including any wrapper/newline, are
+ * charged before decoding. Same auth/15s fetch+body budgets, no retry or IO grant. */
+export async function requestDeviceJournal(path:string,signal:AbortSignal):Promise<Readonly<{document:unknown;observedAt:number;expiresAt:number}>>{
+ if(/^\/v1\/workspaces\/[A-Za-z0-9_.-]{1,64}\/environments\/[A-Za-z0-9_.-]{1,64}\/ocpp201-device\/runs\/[A-Za-z0-9_.-]{1,128}\/journal$/.exec(path)?.[0]!==path)throw Object.assign(new Error('The exact journal path is unavailable.'),{status:404,code:'NOT_FOUND'});
+ const response=await authorizedFetch(path,{method:'GET',signal,headers:{'Accept':'application/json','X-EVLab-API-Revision':'candidate-device-journal-read@1'},cache:'no-store'});
+ if([401,403,404].includes(response.status))notifyCurrentAuthUnavailable();
+ const reader=response.body?.getReader();let total=0,oversize=false;const chunks:Uint8Array[]=[];
+ const abort=()=>{void reader?.cancel().catch(()=>{});};signal.addEventListener('abort',abort,{once:true});
+ let value:unknown;
+ try{
+  value=await bounded((async()=>{
+   if(!reader)throw new Error('missing body');
+   for(;;){if(signal.aborted)throw new Error('aborted');const next=await reader.read();if(next.done)break;total+=next.value.byteLength;if(total>operationResponseBytes('deviceResults201.journal',0)){oversize=true;throw new Error('oversize');}chunks.push(next.value);}
+   if(signal.aborted)throw new Error('aborted');const all=new Uint8Array(total);let offset=0;for(const chunk of chunks){all.set(chunk,offset);offset+=chunk.byteLength;}
+   return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(all));
+  })(),'Reading the journal response');
+ }catch{abort();throw Object.assign(new Error('The complete journal response is unavailable.'),{status:503,code:oversize?'DEVICE_JOURNAL_LIMIT':'DEVICE_JOURNAL_UNAVAILABLE'});}
+ finally{signal.removeEventListener('abort',abort);chunks.length=0;}
+ if(!response.ok){
+  const raw=(value as any)?.error?.code,code=typeof raw==='string'&&/^[A-Z][A-Z0-9_]{0,95}$/.exec(raw)?.[0]===raw?raw:'DEVICE_JOURNAL_UNAVAILABLE';
+  if(response.status===401){notifyCurrentAuthUnavailable();sessionStorage.setItem('evlab-next',currentReturn());await automaticSignIn();}
+  if(code==='MFA_REQUIRED')await secureAdministrator();
+  throw Object.assign(new Error('The exact journal read was rejected.'),{status:response.status,code});
+ }
+ function time(name:string){const text=response.headers.get(name);if(!text||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.exec(text)||new Date(text).toISOString()!==text)throw new Error('invalid lifetime');return Date.parse(text);}
+ try{const observedAt=time('X-EVLab-Journal-Observed-At'),expiresAt=time('X-EVLab-Journal-Expires-At'),remaining=expiresAt-observedAt;if(!Number.isFinite(remaining)||remaining<=0||remaining>7*86400000)throw new Error('invalid lifetime');return Object.freeze({document:value,observedAt,expiresAt});}
+ catch{throw Object.assign(new Error('The original source lifetime is unavailable.'),{status:503,code:'DEVICE_JOURNAL_UNAVAILABLE'});}
 }

@@ -1,3 +1,5 @@
+import {operationResponseBytes} from '../../packages/contracts/operation_limits';
+import {parseDevice201Journal} from '../../packages/contracts/ocpp201_device_journal';
 import { request as httpRequest, type IncomingMessage } from 'node:http';
 import { ControlError, requireObject } from '../../packages/contracts/local';
 import { OPERATIONS, CATALOG_REVISION, type Operation } from '../../packages/contracts/catalog';
@@ -29,18 +31,18 @@ async function callLocal(request:IncomingMessage, port:number, account:Account, 
  const suffix=operation.path.replace('{id}',String(args.id || ''));
  const path=`/v1/workspaces/${grant.workspaceId}/environments/${grant.environmentId}`+(suffix?'/'+suffix:'')+(query.size?'?'+query.toString():'');
  const payload=operation.body?JSON.stringify(requireObject(args.body)):'';
- const maximum=operation.path.startsWith('ocpp201/')?16777216:1048576;
+ const maximum=operationResponseBytes(operation.id,operation.path.startsWith('ocpp201/')?16777216:1048576);
  return new Promise((resolve,reject)=>{
   const req=httpRequest({hostname:'127.0.0.1',port,path,method:operation.method,headers:{
    Authorization:String(request.headers.authorization),'Content-Type':'application/json',Origin:`http://127.0.0.1:${port}`,
    ...(payload?{'Content-Length':Buffer.byteLength(payload)}:{})}},res=>{
    const chunks:Buffer[]=[];let length=0;
-   res.on('data',chunk=>{length+=chunk.length;if(length>maximum){req.destroy();reject(new ControlError(413,'RESULT_TOO_LARGE','Narrow the evidence query before requesting this tool result.'));}else chunks.push(chunk);});
+   res.on('data',chunk=>{length+=chunk.length;if(length>maximum){req.destroy();reject(operation.id==='deviceResults201.journal'?new ControlError(503,'DEVICE_JOURNAL_LIMIT','The complete journal exceeds the bounded MCP transport size.'):new ControlError(413,'RESULT_TOO_LARGE','Narrow the evidence query before requesting this tool result.'));}else chunks.push(chunk);});
    res.on('error',()=>reject(new ControlError(503,'DEPENDENCY_UNAVAILABLE','Tool response unavailable.')));
    res.on('end',()=>{
     const text=Buffer.concat(chunks).toString('utf8');
     if((res.statusCode || 0)<400 && operation.id==='runs.report' && args.format==='junit') {resolve({format:'junit',xml:text});return;}
-    try{const data=JSON.parse(text);if((res.statusCode || 0)>=400)reject(new ControlError(res.statusCode || 503,data.error?.code || 'TOOL_ERROR',data.error?.message || 'Tool unavailable.'));else resolve(data);}
+    try{const data=JSON.parse(text);if((res.statusCode || 0)>=400)reject(new ControlError(res.statusCode || 503,data.error?.code || 'TOOL_ERROR',data.error?.message || 'Tool unavailable.'));else{if(operation.id==='deviceResults201.journal')parseDevice201Journal(data);resolve(data);}}
     catch{reject(new ControlError(503,'DEPENDENCY_UNAVAILABLE','Tool response unavailable.'));}
    });
   });
@@ -73,7 +75,11 @@ export async function mcpMessage(request:IncomingMessage,port:number,account:Acc
   if(Object.keys(params).some(k=>!['name','arguments'].includes(k)))return error(-32602,'Unknown tool call fields.');
   const operation=allowed(account).find(op=>toolName(op)===params.name);
   if(!operation)return error(-32602,'Tool is unavailable in this read-only grant.');
-  try{const value=await callLocal(request,port,account,operation,params.arguments);return result({content:[{type:'text',text:JSON.stringify(value)}],structuredContent:value,isError:false});}
+  try{const value=await callLocal(request,port,account,operation,params.arguments);const complete=result({content:[{type:'text',text:JSON.stringify(value)}],structuredContent:value,isError:false});
+   // The complete actual JSON-RPC entity counts id, wrapper, JSON escaping and
+   // both historical content representations, not only the upstream document.
+   if(['deviceResults201.journal','traceImports.get','traceImports.export'].includes(operation.id)&&Buffer.byteLength(JSON.stringify(complete.value),'utf8')>operationResponseBytes(operation.id,0))throw new ControlError(503,'DEVICE_JOURNAL_LIMIT','The complete document is too large for this MCP response. Use the API or CLI.');
+   return complete;}
   catch(error){const known=error instanceof ControlError?error:new ControlError(503,'TOOL_ERROR','Tool unavailable.');return result({content:[{type:'text',text:JSON.stringify({error:{code:known.code,message:known.message}})}],isError:true});}
  }
  return error(-32601,'Method not found');

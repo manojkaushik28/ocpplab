@@ -1,10 +1,11 @@
+import {operationRequestBytes} from '../../packages/contracts/operation_limits';
 // Native, bounded JSON input. Inputs are never echoed in diagnostics.
 import {openSync,closeSync,fstatSync,readSync,constants} from 'node:fs';
 import {spawn} from 'node:child_process';
 export class InputError extends Error{constructor(public code:string,message:string){super(message);}}
 export const REQUEST_BYTES=16384;
 export const OFFLINE_REQUEST_BYTES=66560;
-export function requestBytes(operation?:string):number{return operation?.startsWith('protocol201.')||/^(models|suites|targets|stations|runs)201\./.test(operation||'')?65536:operation==='protocol.validate'?OFFLINE_REQUEST_BYTES:REQUEST_BYTES;}
+export function requestBytes(operation?:string):number{return operationRequestBytes(operation||'',operation?.startsWith('protocol201.')||/^(models|suites|targets|stations|runs)201\./.test(operation||'')?65536:operation==='protocol.validate'?OFFLINE_REQUEST_BYTES:REQUEST_BYTES);}
 function decode(bytes:Buffer,unique=false):unknown{
  const text=bytes.toString('utf8');
  if(!Buffer.from(text,'utf8').equals(bytes))throw new InputError('INPUT_ENCODING','JSON input must use valid UTF-8.');
@@ -57,7 +58,7 @@ function stdinBytes(limit:number):Promise<Buffer>{
   child.on('error',()=>{failure='INPUT_STDIN';finish(-1);});child.on('close',code=>finish(typeof code==='number'?code:-1));
  });
 }
-export async function jsonInput(path:string,limit=REQUEST_BYTES,unique=false):Promise<unknown>{
- if(!path || !Number.isInteger(limit)||limit<1||limit>OFFLINE_REQUEST_BYTES+2048)throw new InputError('INPUT_CONFIG','Use a valid JSON input source.');
+export async function jsonInput(path:string,limit=REQUEST_BYTES,unique=false,operationId=''):Promise<unknown>{
+ if(!path || !Number.isInteger(limit)||limit<1||limit>(operationId==='traceImports.create'?operationRequestBytes(operationId,0)+2048:OFFLINE_REQUEST_BYTES+2048))throw new InputError('INPUT_CONFIG','Use a valid JSON input source.');
  return decode(path==='-'?await stdinBytes(limit):fileBytes(path,limit),unique);
 }

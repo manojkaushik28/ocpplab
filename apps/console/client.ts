@@ -1,4 +1,6 @@
-import {mountOfflineTrace,type OfflineTraceView} from './offline_trace.js';
+import {mountTraceWorkspace,type TraceWorkspaceView} from './offline_trace_workspace.js';
+import {deviceWorkflowScreen,bindDeviceWorkflow} from './device_workflow.js';
+import {deviceJournalParentScreen,bindDeviceJournalParent,type DeviceJournalParent} from './device_journal_parent.js';
 import {testTariffsScreen,bindTestTariffs} from './test_tariffs.js';
 import {authorizationScreen,bindAuthorizationCatalog} from './authorization_catalog.js';
 import {investigationShell,bindInvestigation} from './station_investigation.js';
@@ -33,8 +35,11 @@ const main = document.querySelector<HTMLElement>('[data-console-screen]');
 const preview = location.pathname.startsWith('/demo/workspace/');
 let state: Environment;
 let mounted201:{dispose():void}|undefined;
-let mountedOffline:OfflineTraceView|undefined;
-window.addEventListener('pagehide',()=>{mountedOffline?.dispose();mountedOffline=undefined;mounted201?.dispose();mounted201=undefined;});
+let mountedOffline:TraceWorkspaceView|undefined;
+let mountedDeviceJournal:DeviceJournalParent|undefined;
+let deviceMountGeneration=0;
+let mountedDeviceWorkflow:{dispose():void}|undefined;
+window.addEventListener('pagehide',()=>{mountedOffline?.dispose();mountedOffline=undefined;mountedDeviceWorkflow?.dispose();mountedDeviceWorkflow=undefined;mountedDeviceJournal?.dispose();mountedDeviceJournal=undefined;mounted201?.dispose();mounted201=undefined;});
 let stationDraft='';
 document.addEventListener('input',event=>{const input=event.target;if(input instanceof HTMLInputElement && input.id==='station-name')stationDraft=input.value.slice(0,64);});
 const sampleStations: Station[] = [{ id: 'LAB-AC-001', name: 'LAB-AC-001', protocol: 'OCPP 1.6J', state: 'Configuration only' }];
@@ -45,7 +50,7 @@ const empty = (title: string, description: string, action = '') => `<div class="
 const panel = (title: string, content: string, action = '') => `<section class="card console-panel"><div class="panel-heading split"><h2>${title}</h2>${action}</div>${content}</section>`;
 const isViewer = () => state.role === 'Viewer';
 
-const request:typeof authRequest=(path,options={})=>{const headers=new Headers(options.headers);if(path.startsWith('/v1/'))headers.set('X-EVLab-API-Revision','local-v1.28');return authRequest(path,{...options,headers});};
+const request:typeof authRequest=(path,options={})=>{const headers=new Headers(options.headers);if(path.startsWith('/v1/'))headers.set('X-EVLab-API-Revision','local-v1.29');return authRequest(path,{...options,headers});};
 
 function stationRecord(value: any): Station {
   return { id: value.id, name: value.identity, protocol: 'OCPP 1.6J',
@@ -233,10 +238,13 @@ function bind(): void {
 async function boot(focusResult=false): Promise<void> {
   if(!main)return;
   mountedOffline?.dispose();mountedOffline=undefined;
+  mountedDeviceWorkflow?.dispose();mountedDeviceWorkflow=undefined;
+  const deviceBoot=++deviceMountGeneration;mountedDeviceJournal?.dispose();mountedDeviceJournal=undefined;
   mounted201?.dispose();mounted201=undefined;
   let authoring201:Ocpp201AuthoringContext|undefined,selected201:Ocpp201Capability|undefined;
   const screen201=location.pathname.slice(base.length+1).replace(/\/$/,'');
   const is201=screen201==='ocpp201'||screen201.startsWith('ocpp201/');
+  const isDeviceJournal=screen201==='device-journal',isDeviceWorkflow=screen201==='device-commands';
   const trigger=document.activeElement;main.setAttribute('aria-busy','true');
   disposeTraceScreen();
   try {
@@ -249,7 +257,7 @@ async function boot(focusResult=false): Promise<void> {
       const environment = await request(api);
       // Version-specific screens resolve their own inventory. Never pass a
       // 201 resource through the historical 1.6 station mapper or list request.
-      const page = is201?{items:[],nextCursor:null}:await request(api + '/stations');
+      const page = is201||isDeviceJournal||isDeviceWorkflow||screen201==='trace-replay'?{items:[],nextCursor:null}:await request(api + '/stations');
       state = { principal:session.identity, identity: session.name || session.identity, role: environment.role, workspace: environment.workspaceName || environment.workspaceId,
         environment: environment.environmentName || environment.environmentId, stations: page.items.map(stationRecord), nextCursor: page.nextCursor, canExport: environment.canExport === true,supportsCaseCatalog:environment.supportsCaseCatalog===true,supportsFleetInventory:environment.supportsFleetInventory===true,supportsSessionHistory:environment.supportsSessionHistory===true,supportsModelCatalog:environment.supportsModelCatalog===true,supportsStationInvestigation:environment.supportsStationInvestigation===true,supportsAuthorizationCatalog:environment.supportsAuthorizationCatalog===true,supportsTestTariffs:environment.supportsTestTariffs===true,supportsEmptySelection:environment.supportsEmptySelection===true,supportsTraceSnapshots:environment.supportsTraceSnapshots===true,supportsHealthObservations:environment.supportsHealthObservations===true,supportsReportManifests:environment.supportsReportManifests===true,supportsOfflineForms:environment.supportsOfflineForms===true };
       if(is201){
@@ -264,7 +272,7 @@ async function boot(focusResult=false): Promise<void> {
     document.querySelectorAll('[data-workspace-name]').forEach(el => el.textContent = state.workspace);
     document.querySelectorAll('[data-environment-name]').forEach(el => el.textContent = state.environment);
     if(!preview)await environmentSwitcher(request);
-    const createShortcut=document.querySelector<HTMLAnchorElement>('.sidebar-new');if(createShortcut)createShortcut.hidden=isViewer()||is201;
+    const createShortcut=document.querySelector<HTMLAnchorElement>('.sidebar-new');if(createShortcut)createShortcut.hidden=isViewer()||is201||isDeviceJournal||isDeviceWorkflow;
     document.querySelector('#current-identity')!.textContent=`${state.identity} · ${state.role}`;
     document.querySelectorAll('[data-account-avatar]').forEach(el=>el.textContent=state.identity.trim().slice(0,1).toLocaleUpperCase() || 'E');
     const path=location.pathname.slice(base.length+1).replace(/\/$/,'');
@@ -277,6 +285,8 @@ async function boot(focusResult=false): Promise<void> {
       else content=heading('Page not found','This version-specific screen is unavailable.');
       if(!preview)content=`<nav class="actions" aria-label="OCPP 2.0.1 lab sections">${link('ocpp201','Stations and runs',false,path==='ocpp201')}${link('ocpp201/models','Models',false,path==='ocpp201/models')}${link('ocpp201/suites','Test suites',false,path==='ocpp201/suites')}</nav>`+content;
     }
+    else if(path==='device-commands')content=preview?heading('Local device commands','Sign in to use the original local device workflow. No preview command is dispatched.'):deviceWorkflowScreen();
+    else if(path==='device-journal')content=preview?heading('Retained device journal','Sign in to inspect genuinely retained device evidence. No preview journal is substituted.'):deviceJournalParentScreen();
     else if(path==='overview'||!path)content=overview();
     else if(path==='stations')content=!preview && state.supportsFleetInventory?fleetScreen(isViewer()):stations();
     else if(path==='stations/new')content=createStation();
@@ -286,7 +296,7 @@ async function boot(focusResult=false): Promise<void> {
     else if(preview && path==='runs/sample-41')content=runDetail();
     else if(!preview && path.startsWith('runs/'))content=await runScreen(request, decodeURIComponent(path.slice(5)), state.principal || state.identity, state.role, state.canExport === true,state.supportsReportManifests===true);
     else if(path==='traces')content=preview ? traces() : await traceScreen(request,state.supportsTraceSnapshots===true);
-    else if(path==='trace-replay')content=preview?heading('Offline trace replay','Open your signed-in workspace to review your own trace.'):heading('Offline trace replay','Review your recorded exchanges locally. Raw input stays in this browser; server quarantine and saved imports are being integrated.')+'<section class="card" data-offline-review></section>';
+    else if(path==='trace-replay')content=preview?heading('Offline trace replay','Open your signed-in workspace to review your own trace.'):heading('Offline trace replay','Review locally, save sanitized envelopes in quarantine, and reopen reviewed imports for deterministic offline playback.')+'<section class="card" data-offline-review></section>';
     else if(path==='playground')content=!preview && state.supportsOfflineForms?await offlineScreen(request):playground();
     else if(path==='health')content=preview ? health() : await healthScreen(request,state.supportsHealthObservations===true);
     else if(path==='webhooks')content=preview?heading('Result delivery','Approved destinations and actual delivery history are available after sign-in.'):state.role==='Administrator'?await webhooksScreen():heading('Result delivery administration','Use an Administrator account with MFA to manage approved result notifications.');
@@ -308,8 +318,11 @@ async function boot(focusResult=false): Promise<void> {
       const value=new URLSearchParams(location.search).get('inventoryReturn');
       if(value){try{const target=new URL(value,location.origin);if(target.origin===location.origin && target.pathname===base+'/stations' && !target.hash)content=`<p><a class="button" href="${e(target.pathname+target.search)}">Return to inventory query</a></p>`+content;}catch{}}
     }
+    if((isDeviceJournal||isDeviceWorkflow)&&deviceBoot!==deviceMountGeneration)return;
     main.innerHTML=content;main.dataset.loadState='ready';
-    if(!preview&&path==='trace-replay'){const captured=state,host=main.querySelector<HTMLElement>('[data-offline-review]')!;mountedOffline=mountOfflineTrace(host,()=>{if(state!==captured||!main.isConnected||location.pathname!==base+'/trace-replay')throw Error('Unavailable');});}
+    if(!preview&&isDeviceWorkflow){const principal=state.principal;if(!principal)throw new Error('Current account is unavailable.');mountedDeviceWorkflow=bindDeviceWorkflow(main,{apiBase:api,principal,role:state.role,currentPrincipal:()=>state.principal||''},request);}
+    if(!preview&&isDeviceJournal){const principal=state.principal;if(!principal)throw new Error('Current account is unavailable.');mountedDeviceJournal=bindDeviceJournalParent(main,{apiBase:api,principal,currentPrincipal:()=>state.principal||''},request);}
+    if(!preview&&path==='trace-replay'){const captured=state,host=main.querySelector<HTMLElement>('[data-offline-review]')!;const parts=/^\/v1\/workspaces\/([^/]+)\/environments\/([^/]+)$/.exec(api);if(!parts)throw Error('Trace workspace unavailable.');mountedOffline=mountTraceWorkspace(host,{apiBase:api,workspaceId:decodeURIComponent(parts[1]),environmentId:decodeURIComponent(parts[2]),role:captured.role,canExport:captured.canExport===true},request,()=>{if(state!==captured||!main.isConnected||location.pathname!==base+'/trace-replay')throw Error('Unavailable');});}
     if(!preview&&is201){
       if(path==='ocpp201/models')mounted201=bindOcpp201Models(main,authoring201!,request);
       else if(path==='ocpp201/suites')mounted201=bindOcpp201Suites(main,authoring201!,request);
@@ -322,7 +335,7 @@ async function boot(focusResult=false): Promise<void> {
     main.querySelectorAll<HTMLElement>('pre').forEach((region,index)=>{region.tabIndex=0;region.classList.add('code-region');if(!region.hasAttribute('role'))region.setAttribute('role','region');if(!region.hasAttribute('aria-label'))region.setAttribute('aria-label',(main.querySelector('h1')?.textContent || 'Workspace')+' · Code '+(index+1));});
     if (!preview && path === 'playground' && !state.supportsOfflineForms) document.querySelector('#json-hint')!.textContent = 'Validates the CALL envelope and pinned official OCPP 1.6 action schema on the local API. No protocol message is sent.';
     document.title = `${main.querySelector('h1')?.textContent || 'Workspace'} · EV Lab`;
-    if(is201)return;
+    if(is201||isDeviceJournal||isDeviceWorkflow)return;
     if (!preview && path === 'stations/new' && document.querySelector('#station-form')) {
       document.querySelector('label[for="station-name"]')!.textContent = 'Station identity';
       document.querySelector('#station-name-hint')!.textContent = '1–64 letters, digits, underscores, dots or hyphens. Example: LAB-AC-001.';
@@ -382,15 +395,20 @@ async function boot(focusResult=false): Promise<void> {
     if (!preview) bindOperations(request, boot);
     if (!preview && path==='settings')bindWorkspaceSettings(request,boot);
     if (!preview && path==='assistant')bindAssistant(request);
-  }catch(err){main.dataset.loadState='error';main.innerHTML=heading('Workspace unavailable','The local control service could not load this environment.')+`<div class="alert bad" role="alert">${e(err instanceof Error?err.message:'Unable to connect.')}</div><div class="actions" style="margin-top:20px"><button class="button" id="retry-workspace">Try again</button><a class="button" href="/platform">Choose another workspace</a></div>`;document.querySelector<HTMLButtonElement>('#retry-workspace')?.addEventListener('click',event=>{(event.currentTarget as HTMLButtonElement).disabled=true;void boot(true);});}
+  }catch(err){mountedDeviceWorkflow?.dispose();mountedDeviceWorkflow=undefined;mountedDeviceJournal?.dispose();mountedDeviceJournal=undefined;main.dataset.loadState='error';main.innerHTML=heading('Workspace unavailable','The local control service could not load this environment.')+`<div class="alert bad" role="alert">${e(err instanceof Error?err.message:'Unable to connect.')}</div><div class="actions" style="margin-top:20px"><button class="button" id="retry-workspace">Try again</button><a class="button" href="/platform">Choose another workspace</a></div>`;document.querySelector<HTMLButtonElement>('#retry-workspace')?.addEventListener('click',event=>{(event.currentTarget as HTMLButtonElement).disabled=true;void boot(true);});}
   finally{main.setAttribute('aria-busy','false');if(focusResult && (document.activeElement===document.body || document.activeElement===trigger)){const title=main.querySelector<HTMLElement>('h1');if(title){title.tabIndex=-1;title.focus();}}}
 }
 
 document.querySelector('#account-security')?.addEventListener('click', () => location.assign('/account'));
+// Clear device observations before a requested environment/navigation change,
+// even if the subsequent navigation is delayed or fails to unload this page.
+document.addEventListener('change',event=>{const target=event.target;if(!(target instanceof HTMLSelectElement)||!['environment-switch','console-nav-select'].includes(target.id))return;mountedOffline?.dispose();mountedOffline=undefined;deviceMountGeneration++;mountedDeviceWorkflow?.dispose();mountedDeviceWorkflow=undefined;mountedDeviceJournal?.dispose();mountedDeviceJournal=undefined;},true);
 document.querySelector<HTMLSelectElement>('#console-nav-select')?.addEventListener('change',event=>location.assign((event.target as HTMLSelectElement).value));
 if (preview) document.querySelector('#sign-out')!.textContent = 'Leave preview';
 document.querySelector('#sign-out')?.addEventListener('click',async()=>{
   mountedOffline?.dispose();mountedOffline=undefined;
+  mountedDeviceWorkflow?.dispose();mountedDeviceWorkflow=undefined;
+  mountedDeviceJournal?.dispose();mountedDeviceJournal=undefined;
   if(preview){location.assign('/');return;}
   try{await signOut();}catch{main!.insertAdjacentHTML('afterbegin','<div class="alert bad" role="alert">Sign-out could not be confirmed. Try again.</div>');}
 });

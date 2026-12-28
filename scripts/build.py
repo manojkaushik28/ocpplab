@@ -42,7 +42,7 @@ def build_site():
     assets.mkdir(exist_ok=True)
     # Publish only browser modules. tsc also checks/emits the native API sources;
     # those modules and database/auth contracts must never enter public assets.
-    for module in ('apps/website/src/bridge.js', 'apps/website/src/enquiries.js', 'packages/ui/form_submission.js', 'apps/console/client.js', 'apps/console/offline_trace.js', 'packages/contracts/imported_trace.js',
+    for module in ('apps/website/src/bridge.js', 'apps/website/src/enquiries.js', 'packages/ui/form_submission.js', 'apps/console/client.js', 'apps/console/offline_trace.js', 'apps/console/offline_trace_workspace.js', 'apps/console/offline_trace_client.js', 'apps/console/offline_trace_expiry.js', 'apps/console/device_workflow.js', 'apps/console/device_journal_parent.js', 'packages/contracts/operation_limits.js', 'packages/contracts/imported_trace.js',
                    'apps/console/auth.js', 'apps/console/developer_consent.js', 'apps/console/context.js', 'apps/console/team.js', 'apps/console/developers.js', 'apps/console/operation_selection_ui.js', 'apps/console/catalog.js', 'apps/console/insights.js', 'apps/console/suite_builder.js', 'apps/console/workflow_draft.js', 'apps/console/case_catalog.js', 'apps/console/fleet_inventory.js', 'apps/console/site_management.js', 'apps/console/session_history.js', 'apps/console/model_catalog.js', 'apps/console/station_investigation.js', 'apps/console/authorization_catalog.js', 'apps/console/test_tariffs.js', 'packages/ui/session_chart.js', 'packages/ui/site_map.js', 'packages/contracts/workflow.js', 'apps/console/schedules.js','apps/console/webhooks.js', 'apps/console/onboarding.js', 'apps/console/development_login.js', 'apps/console/login.js', 'apps/console/runs.js', 'apps/console/operations.js', 'apps/console/trace_view.js', 'apps/console/health_view.js', 'apps/console/report_view.js', 'apps/console/playground.js', 'packages/contracts/artifacts.js', 'packages/contracts/console_workflow.js', 'apps/console/loading_watchdog.js', 'apps/console/evidence_view.js', 'apps/console/workspaces.js', 'apps/console/assistant.js', 'packages/test-fixtures/charging.js'):
         target=assets/module
         target.parent.mkdir(parents=True,exist_ok=True)
@@ -55,6 +55,13 @@ def build_site():
     for name in ['ocpp201_models','ocpp201_suites','ocpp201_workspace']:
         target=assets/'apps/console'/(name+'.js')
         run(['node_modules/.bin/esbuild','apps/console/'+name+'.ts','--bundle','--platform=browser','--format=esm','--outfile='+str(target)])
+    # Device parents share the actual auth event bus. Bundle only their pure
+    # contract/renderer graph; keep auth and the shared journal parent as modules.
+    for name in ['device_workflow','device_journal_parent']:
+        target=assets/'apps/console'/(name+'.js')
+        command=['node_modules/.bin/esbuild','apps/console/'+name+'.ts','--bundle','--platform=browser','--format=esm','--external:./auth.js','--outfile='+str(target)]
+        if name=='device_workflow':command.append('--external:./device_journal_parent.js')
+        run(command)
     (assets/'vendor').mkdir(exist_ok=True)
     shutil.copy(ROOT/'node_modules/keycloak-js/lib/keycloak.js',assets/'vendor/keycloak.js')
     shutil.copy(ROOT/'node_modules/keycloak-js/lib/deprecations.js',assets/'vendor/deprecations.js')
