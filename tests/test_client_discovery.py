@@ -32,6 +32,23 @@ class ClientDiscovery(unittest.TestCase):
    elif op['id'].startswith('assistantHistory.'):self.assertEqual(row['mcp'],'excluded: private human conversation')
    elif op['id'].startswith('fleetDeployments.'):self.assertEqual(row['mcp'],'excluded: human fleet deployment')
    else:self.assertEqual(row['mcp']=='excluded: read-only MCP',op['capability']=='write')
+ def test_session_run_filter_is_optional_and_list_only(self):
+  entries={op['id']:op for op in self.catalog['operations']}
+  listing=entries['sessionhistory.list']
+  states=listing['querySchema']['properties']['runState']['enum']
+  self.assertEqual(states,['Queued','Running','Passed','Failed','TimedOut','Cancelled','InfrastructureError','Skipped'])
+  echoed=listing['response']['properties']['query']
+  self.assertEqual(echoed['properties']['runState']['enum'],states)
+  self.assertNotIn('runState',echoed['required'])
+  self.assertEqual(set(echoed['required']),{'stationId','runId','from','to','limit'})
+  for key in ['sessionhistory.get','sessionhistory.export']:
+   self.assertNotIn('runState',entries[key]['query'])
+  openapi=json.loads((ROOT/'packages/clients/openapi.json').read_text())
+  operation=openapi['paths']['/v1/workspaces/{workspaceId}/environments/{environmentId}/session-history']['get']
+  param=next(value for value in operation['parameters'] if value['name']=='runState')
+  self.assertEqual(param['schema'],listing['querySchema']['properties']['runState'])
+  self.assertIn('local-v1.32',self.catalog['supportedClientRevisions'])
+
  def test_composed_tombstone_response_requires_closed_complete_variants(self):
   response=copy.deepcopy(next(op for op in self.catalog['operations']if op['id']=='traceImports.validateCreate')['response'])
   self.assertTrue(generator.complete_response(response))

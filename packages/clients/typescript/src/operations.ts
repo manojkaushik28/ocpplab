@@ -53645,6 +53645,7 @@ export const OPERATIONS = [
     "query": [
       "stationId",
       "runId",
+      "runState",
       "from",
       "to",
       "limit",
@@ -53699,6 +53700,18 @@ export const OPERATIONS = [
             },
             "limit": {
               "type": "integer"
+            },
+            "runState": {
+              "enum": [
+                "Queued",
+                "Running",
+                "Passed",
+                "Failed",
+                "TimedOut",
+                "Cancelled",
+                "InfrastructureError",
+                "Skipped"
+              ]
             }
           },
           "required": [
@@ -53998,6 +54011,19 @@ export const OPERATIONS = [
           "type": "string",
           "maxLength": 64,
           "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+        },
+        "runState": {
+          "type": "string",
+          "enum": [
+            "Queued",
+            "Running",
+            "Passed",
+            "Failed",
+            "TimedOut",
+            "Cancelled",
+            "InfrastructureError",
+            "Skipped"
+          ]
         },
         "from": {
           "type": "string",

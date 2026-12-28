@@ -1566,7 +1566,7 @@
       "state": "implemented",
       "route": "/w/{workspaceId}/e/{environmentId}/sessions",
       "renderer": "/w/pilot/e/local/sessions",
-      "description": "Current retained-attempt query and original measurement detail, accessible chart/table/JSON and entitled audited export; whole release acceptance remains open."
+      "description": "Filter retained virtual session attempts by owning run state, station, run and original start-capture range. Detail and export remain separately scoped."
     },
     "typescript": "client.call(\"sessionhistory.list\", ...)",
     "python": "client.call(\"sessionhistory.list\", ...)",

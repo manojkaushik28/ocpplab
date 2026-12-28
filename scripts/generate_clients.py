@@ -86,7 +86,9 @@ def main():
         route='/v1/workspaces/{workspaceId}/environments/{environmentId}'+('/'+op['path'] if op['path'] else '')
         parameters=[{'in':'path','name':name,'required':True,'schema':{'type':'string'}} for name in ('workspaceId','environmentId')]
         if '{id}' in op['path']:parameters.append({'in':'path','name':'id','required':True,'schema':{'type':'string','pattern':'^[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}$'}})
-        parameters += [{'in':'query','name':name,'schema':{'type':'string'}} for name in op.get('query',[])]
+        for name in op.get('query',[]):
+            field=op['querySchema']['properties'][name]
+            parameters.append({'in':'query','name':name,'schema':field if 'enum' in field and op['id']=='sessionhistory.list' else {'type':'string'}})
         if op.get('idempotency'):parameters.append({'in':'header','name':'Idempotency-Key','required':True,'schema':{'type':'string','minLength':1,'maxLength':128}})
         parameters += header_parameters(op)
         success=str(op['successStatus'])

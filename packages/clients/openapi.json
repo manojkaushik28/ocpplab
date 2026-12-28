@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "EV Lab local developer API",
-    "version": "local-v1.32"
+    "version": "local-v1.33"
   },
   "paths": {
     "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/status": {
@@ -127425,6 +127425,23 @@
           },
           {
             "in": "query",
+            "name": "runState",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Queued",
+                "Running",
+                "Passed",
+                "Failed",
+                "TimedOut",
+                "Cancelled",
+                "InfrastructureError",
+                "Skipped"
+              ]
+            }
+          },
+          {
+            "in": "query",
             "name": "from",
             "schema": {
               "type": "string"
@@ -127463,7 +127480,7 @@
           "state": "implemented",
           "route": "/w/{workspaceId}/e/{environmentId}/sessions",
           "renderer": "/w/pilot/e/local/sessions",
-          "description": "Current retained-attempt query and original measurement detail, accessible chart/table/JSON and entitled audited export; whole release acceptance remains open."
+          "description": "Filter retained virtual session attempts by owning run state, station, run and original start-capture range. Detail and export remain separately scoped."
         },
         "x-mcp-disposition": "sessionhistory_list",
         "responses": {
@@ -127533,6 +127550,18 @@
                         },
                         "limit": {
                           "type": "integer"
+                        },
+                        "runState": {
+                          "enum": [
+                            "Queued",
+                            "Running",
+                            "Passed",
+                            "Failed",
+                            "TimedOut",
+                            "Cancelled",
+                            "InfrastructureError",
+                            "Skipped"
+                          ]
                         }
                       },
                       "required": [
