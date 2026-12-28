@@ -113,3 +113,139 @@ export function bindCatalog(refresh:()=>Promise<void>):void{
  });
  void base;
 }
+
+/** Verify the selected revisions independently. A failed lookup never authorizes a fallback. */
+export function bindStationChoices(form: HTMLFormElement, request: (path: string) => Promise<any>) {
+  const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const status = form.querySelector<HTMLElement>('#station-form-status')!;
+  const model = form.querySelector<HTMLSelectElement>('#station-model')!;
+  const target = form.querySelector<HTMLSelectElement>('#station-target')!;
+  const modelHint = form.querySelector<HTMLElement>('#model-revision-hint')!;
+  const targetHint = form.querySelector<HTMLElement>('#target-revision-hint')!;
+  const retry = form.querySelector<HTMLButtonElement>('#retry-station-revisions')!;
+  const prefill = new URLSearchParams(location.search).getAll('modelRevisionId');
+  let modelVersion = 0, targetVersion = 0, listVersion = 0;
+  let modelReady = false, targetReady = false, loading = false, loaded = false;
+  let requested = prefill[0] || '';
+  let invalid = prefill.length > 1 || (prefill.length === 1 && !/^[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}$/.test(requested));
+  const active = () => form.isConnected;
+  const sync = () => {
+    if (!active()) return;
+    submit.disabled = loading || !modelReady || !targetReady;
+    retry.disabled = loading;
+    retry.hidden = loading || (modelReady && targetReady);
+  };
+  const checkModel = async () => {
+    const version = ++modelVersion;
+    const id = model.value || requested;
+    modelReady = false;
+    sync();
+    if (invalid || !id) {
+      modelHint.textContent = invalid ? 'Choose an authorized model revision explicitly.' : 'Create a compatible revision in Station models.';
+      return;
+    }
+    modelHint.textContent = 'Checking immutable model revision…';
+    try {
+      const value = await request(api + '/models/' + encodeURIComponent(id));
+      if (!active() || version !== modelVersion) return;
+      if (value.revisionId !== id || value.runtimeCompatible !== true) {
+        modelHint.textContent = 'Choose a compatible saved model revision.';
+        return;
+      }
+      if (!model.value) {
+        model.add(new Option(value.name + ' · Revision ' + value.revision, id));
+        model.value = id;
+      }
+      modelHint.textContent = value.name + ' · ' + id + '. Simulated EVSE 1 / connector 1, ' + value.configuration.maxPowerKw + ' kW. Existing stations keep this revision.';
+      modelReady = true;
+    } catch {
+      if (active() && version === modelVersion) modelHint.textContent = 'Model revision unavailable. Retry this selection or choose another revision.';
+    } finally {
+      if (version === modelVersion) sync();
+    }
+  };
+  const checkTarget = async () => {
+    const version = ++targetVersion;
+    const id = target.value;
+    targetReady = false;
+    sync();
+    if (!id) {
+      targetHint.textContent = 'No approved internal target is available in this environment.';
+      return;
+    }
+    targetHint.textContent = 'Checking saved target revision…';
+    try {
+      const value = await request(api + '/targets/' + encodeURIComponent(id));
+      if (!active() || version !== targetVersion) return;
+      if (value.revisionId !== id || value.kind !== 'internal') {
+        targetHint.textContent = 'Choose an approved internal target.';
+        return;
+      }
+      targetHint.textContent = value.name + ' · ' + id + '. OCPP 1.6J internal reference only. This revision is preserved with each admitted run.';
+      targetReady = true;
+    } catch {
+      if (active() && version === targetVersion) targetHint.textContent = 'Target revision unavailable. Retry this selection or choose another target.';
+    } finally {
+      if (version === targetVersion) sync();
+    }
+  };
+  const load = async () => {
+    const version = ++listVersion;
+    loading = true;
+    modelReady = targetReady = false;
+    model.disabled = target.disabled = true;
+    sync();
+    status.textContent = 'Loading saved revisions…';
+    try {
+      const [models, targets] = await Promise.all([request(api + '/models'), request(api + '/targets')]);
+      if (!active() || version !== listVersion) return;
+      const options = models.items.filter((m: any) => m.runtimeCompatible === true)
+        .map((m: any) => new Option(m.name + ' · Revision ' + (m.revision || 1), m.revisionId));
+      model.replaceChildren(...options);
+      target.replaceChildren(...targets.items.map((t: any) => new Option(t.name, t.revisionId)));
+      if (invalid || (requested && !options.some((option: HTMLOptionElement) => option.value === requested))) {
+        model.add(new Option('Choose a saved model revision', ''));
+        model.value = '';
+      } else if (requested) model.value = requested;
+      loaded = true;
+      model.disabled = target.disabled = false;
+      status.textContent = '';
+      await Promise.all([checkModel(), checkTarget()]);
+    } catch {
+      if (active() && version === listVersion) status.textContent = 'Saved revisions unavailable. Retry to keep the current station draft.';
+    } finally {
+      if (version === listVersion) {
+        loading = false;
+        sync();
+      }
+    }
+  };
+  model.addEventListener('change', () => {
+    requested = model.value;
+    invalid = false;
+    void checkModel();
+  });
+  target.addEventListener('change', () => void checkTarget());
+  retry.addEventListener('click', () => {
+    if (!loaded) void load();
+    else {
+      if (!modelReady) void checkModel();
+      if (!targetReady) void checkTarget();
+    }
+  });
+  const unsubscribe = onCurrentAuthUnavailable(() => {
+    listVersion++;
+    modelVersion++;
+    targetVersion++;
+    loading = true;
+    modelReady = targetReady = false;
+    model.disabled = target.disabled = true;
+    model.replaceChildren();
+    target.replaceChildren();
+    modelHint.textContent = targetHint.textContent = '';
+    status.textContent = 'Sign in again to check saved revisions.';
+    sync();
+  });
+  window.addEventListener('pagehide', unsubscribe, {once:true});
+  void load();
+}

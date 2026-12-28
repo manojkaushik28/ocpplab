@@ -11,6 +11,9 @@ assert(/^\d+$/.test(debug));
 const checks = [];
 const pending = new Map();
 const failures=[];
+const testModel=process.env.EVLAB_MODEL_RECOVERY_BROWSER==='root-slot-approved';
+let failedRead='',interruptedReads=0;
+const modelThemes=[];
 const testEnergy=process.env.EVLAB_LOCAL_ENERGY_BROWSER==='root-slot-approved';
 let simulating=false, simulationRequests=0;
 let ws, session, sequence = 0, stage='connect', error = false, outside = 0, exceptions = 0;
@@ -68,6 +71,12 @@ try {
     if(data.method==='Fetch.requestPaused') {
       const request=data.params.request;
       if(simulating) simulationRequests++;
+      if(testModel && failedRead && request.method==='GET' && request.url===origin+failedRead) {
+        failedRead='';
+        interruptedReads++;
+        send('Fetch.failRequest',{requestId:data.params.requestId,errorReason:'Failed'}).catch(()=>{error=true;});
+        return;
+      }
       const allow=request.url.startsWith(origin+'/')||request.url==='about:blank'||request.url.startsWith('data:');
       if(!allow) outside++;
       send(allow?'Fetch.continueRequest':'Fetch.failRequest',{requestId:data.params.requestId,...allow?{}:{errorReason:'BlockedByClient'}}).catch(()=>{error=true;});
@@ -84,6 +93,7 @@ try {
   await visit('/dev-login');
   await click('#local-login-form button[type=submit]');
   await wait('operator session',"location.pathname.endsWith('/overview')&&document.querySelector('#current-identity')?.textContent.includes('Operator')");
+  if(testModel) await modelWorkflow();
   await visit('/w/pilot/e/local/stations');
   await click('#deployment-panel summary');
   await wait('loaded fleet options',"[...document.querySelectorAll('#deployment-form select')].length===3&&[...document.querySelectorAll('#deployment-form select')].every(s=>s.options.length>1)");
@@ -115,7 +125,7 @@ try {
 } catch {error=true;}
 finally {
   ws?.close();
-  const report={stage,checks,failures,...testEnergy?{simulationRequests}: {},passed:!error&&stage==='Complete',outside,exceptions};
+  const report={stage,checks,failures,...testEnergy?{simulationRequests}: {},...testModel?{interruptedReads,modelThemes}: {},passed:!error&&stage==='Complete',outside,exceptions};
   fs.writeFileSync(path.join(output,'browser-report.json'),JSON.stringify(report,null,2)+'\n',{mode:0o600});
   process.exit(report.passed?0:1);
 }
@@ -149,4 +159,56 @@ async function energyWorkflow() {
   assert.equal(simulationRequests,0);
   await click('#fleet-energy summary');
   await wait('closing removes the plan',"!document.querySelector('#energy-workspace form')");
+}
+
+async function modelWorkflow() {
+  const api='/v1/workspaces/pilot/environments/local';
+  failedRead=api+'/models';
+  await visit('/w/pilot/e/local/models');
+  await wait('unavailable saved models', "document.querySelector('#model-retry')?.hidden===false");
+  await checkWidth('model mobile');
+  await input('#model-name','Recovered browser model');
+  await send('Input.dispatchKeyEvent',{type:'rawKeyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+  await wait('visible keyboard focus', "document.activeElement?.id==='model-kind'&&document.activeElement.matches(':focus-visible')&&getComputedStyle(document.activeElement).outlineStyle!=='none'");
+  for(const theme of ['light','dark']) {
+    await evaluate("document.documentElement.dataset.theme="+JSON.stringify(theme));
+    const contrast = await evaluate(`(()=>{
+      const luminance=color=>{
+        const rgb=color.match(/[0-9.]+/g).slice(0,3).map(v=>Number(v)/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4);
+        return rgb[0]*0.2126+rgb[1]*0.7152+rgb[2]*0.0722;
+      };
+      return ['#model-name','#model-save','#model-inventory-status','label[for=model-name]'].map(selector=>{
+        const target=document.querySelector(selector);
+        const fg=luminance(getComputedStyle(target).color);
+        let current=target,bg='rgba(0, 0, 0, 0)';
+        while(current&&bg==='rgba(0, 0, 0, 0)'){ bg=getComputedStyle(current).backgroundColor;current=current.parentElement; }
+        const value=luminance(bg);
+        return Math.round((Math.max(fg,value)+0.05)/(Math.min(fg,value)+0.05)*100)/100;
+      });
+    })()`);
+    modelThemes.push({theme,contrast});
+    assert(contrast.every(ratio=>ratio>=4.5));
+  }
+  await evaluate("document.documentElement.dataset.theme='light'");
+  await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+  await click('#model-retry');
+  await wait('retried inventory retains draft', "document.querySelector('#model-retry')?.hidden===true&&document.querySelector('#model-name')?.value==='Recovered browser model'");
+  await click('#model-save');
+  await wait('immutable model receipt',"!!document.querySelector('#model-receipt a')");
+  const link=await evaluate("document.querySelector('#model-receipt a').getAttribute('href')");
+  assert(link.startsWith('/w/pilot/e/local/stations/new?modelRevisionId='));
+  const revision=new URL(origin+link).searchParams.get('modelRevisionId');
+  failedRead=api+'/models';
+  await visit(link);
+  await wait('station revision retry', "document.querySelector('#retry-station-revisions')?.hidden===false&&document.querySelector('#station-form button[type=submit]')?.disabled");
+  await input('#station-name','RecoveredStation');
+  failedRead=api+'/models/'+encodeURIComponent(revision);
+  await click('#retry-station-revisions');
+  await wait('exact prefill lookup failed', "document.querySelector('#model-revision-hint')?.textContent.includes('Model revision unavailable')&&document.querySelector('#retry-station-revisions')?.hidden===false");
+  await click('#retry-station-revisions');
+  await wait('same revision and station draft', "document.querySelector('#station-name')?.value==='RecoveredStation'&&document.querySelector('#station-model')?.value==="+JSON.stringify(revision)+"&&!document.querySelector('#station-form button[type=submit]').disabled");
+  await click('#station-form button[type=submit]');
+  await wait('created station for confirmed revision',"location.pathname.includes('/stations/')&&!location.pathname.endsWith('/new')&&document.body.textContent.includes('RecoveredStation')");
+  assert.equal(interruptedReads,3);
 }

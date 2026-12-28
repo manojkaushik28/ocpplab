@@ -33,6 +33,8 @@ The Python wrapper selects the installed Node 22.23.2 path and uses the existing
 
 All **27 controls passed**, including delayed completion/denial races, original path/body/key equality, no automatic POST retry, unchanged drafts/parents, unknown-versus-empty inventory, explicit detail retry, wrong receipt parent, current-auth loss, Viewer read-only behavior and the template interactions. Global and fixture strict TypeScript checks passed. A first controlled attempt passed 24 cases and failed three template cases because the controlled DOM omitted `form.elements.namedItem`; that first artifact is retained and the fixture-only correction is explicit.
 
-## Shared integration boundary
+## Station creation and retry
 
-The station-creation model selector is implemented separately in `apps/console/client.ts` (the existing exact-model read and `modelRequest` continuation guard). This isolated delivery does not edit that shared file. It retains the exact station-selection links from saved and newly confirmed revisions. A same-selection explicit retry control and actual station-create outage workflow must be integrated/qualified by the shared client owner. No catalog, build, task-register, API or permission changes are required by this editor slice.
+From **Station models**, use **Retry saved revisions** if the inventory is unavailable. The editor keeps your draft. After saving, open **Use this exact model**. If a list or detail request fails during station creation, enter the station identity and use **Retry saved revisions**. The form waits for the original model revision and internal target to be verified before enabling **Create configuration**. An unavailable prefilled model requires an explicit selection.
+
+The [combined local test](../planning/evidence/dev014-local-recovery.json) interrupted three GET requests. Chrome recovered the model draft and station identity, and PostgreSQL confirmed exactly one station against the saved model revision. Keyboard focus, reduced motion, 375-pixel reflow and four sampled text/background pairs in light and dark themes passed. Full accessibility, 200-percent zoom and real-account acceptance remain open.

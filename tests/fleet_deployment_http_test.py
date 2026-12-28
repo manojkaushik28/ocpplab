@@ -22,6 +22,11 @@ class FleetDeploymentHTTP(unittest.TestCase):
   (out/'build.json').write_text(json.dumps(build,indent=2)+'\n');self.assertEqual(build['returncode'],0,'CLOSED_MAIN_BUILD_FAILED');self.assertTrue(build['ownedProcessGroupGone'])
   pins=json.loads(Path(str(binary)+'.review.json').read_text())['sourcePins'];pins.update({str(p):sha(p)for p in [Path(__file__),ROOT/'scripts/workspace_lab.py',ROOT/'scripts/local_db.py',ROOT/'tests/fixtures/fleet_deployment/http-build.mjs',*sorted((ROOT/'apps/api/migrations').glob('*.sql'))]})
   browser_enabled = os.environ.get("EVLAB_FLEET_BROWSER") == "root-slot-approved"
+  model_enabled = os.environ.get('EVLAB_MODEL_RECOVERY_BROWSER')=='root-slot-approved'
+  if model_enabled:
+   self.assertTrue(browser_enabled)
+   env['EVLAB_MODEL_RECOVERY_BROWSER']='root-slot-approved'
+   pins.update({str(p):sha(p) for p in [ROOT/'apps/console/catalog.ts',ROOT/'apps/console/client.ts',ROOT/'apps/console/model_catalog.ts']})
   energy_enabled = os.environ.get('EVLAB_LOCAL_ENERGY_BROWSER') == 'root-slot-approved'
   if energy_enabled:
    self.assertTrue(browser_enabled)
@@ -128,6 +133,10 @@ class FleetDeploymentHTTP(unittest.TestCase):
     if energy_enabled:
      call('POST','/models',{'name':'Browser energy AC','kind':'AC','maxPowerKw':7.4,'connectorType':'Type2'},201,key='energy-model')
     browser()
+    if model_enabled:
+     self.assertEqual(lab.sql("SELECT count(*) FROM evlab.models WHERE name='Recovered browser model';"),'1')
+     self.assertEqual(lab.sql("SELECT count(*) FROM evlab.stations s JOIN evlab.models m USING(workspace_id,environment_id) WHERE s.identity='RecoveredStation' AND s.connection_state='NeverConnected' AND s.model_revision_id=m.revision_id AND m.name='Recovered browser model';"),'1')
+     mark('ModelRecoveryAndExactStationRevision')
     self.assertEqual(lab.sql("SELECT count(*) FROM evlab.stations WHERE identity='BrowserFleet-01';"),'1')
     self.assertEqual(lab.sql("SELECT spent::text || '/' || call_limit::text FROM evlab.assistant_call_budgets WHERE workspace_id='pilot' AND environment_id='local' AND owner_id='engineer';"),'1/50')
     mark('OneStationAndOneAdmittedJobAfterConversationDeletion')

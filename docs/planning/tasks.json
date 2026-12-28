@@ -798,15 +798,18 @@
         "scripts/qualify_models.py",
         "docs/36_model_revisions_and_compatibility.md",
         "docs/planning/evidence/dev014-model-revisions.json",
-        "docs/planning/evidence/dev014-model-ui-review.json"
+        "docs/planning/evidence/dev014-model-ui-review.json",
+        "docs/implementation/DEV-014-local-recovery.md",
+        "docs/planning/evidence/dev014-local-recovery.json"
       ],
-      "implemented": "Implemented local-single-model@2 with explicit EVSE/connector/OCPP mapping, kW limits, local AC/DC/Custom compatibility and bounded protocol metadata used by native BootNotification. Model revisions are database-immutable with recorded parent lineage; legacy definitions and prior snapshots stay unchanged. Snapshot v5 seals full model content/fingerprint and dispatch rejects substituted, missing or altered definitions while retaining owned cleanup. Legacy flat request keys resolve original results; new create/revise bindings are separate. Fresh-source local-v1.5 client generation, native CLI and actual create/revise/detail/empty/readonly/station-selection/mobile UI checks are recorded. Full qualification passed 183 engineering tests.",
-      "remaining": "Complete backend-unavailable interactive recovery, full light/dark contrast/reduced-motion audit and actual 200-percent browser zoom for model create/revise/detail/select screens. Electrical dynamics, fleet topology, physical interoperability and other profiles remain separate tasks.",
+      "implemented": "Implemented local-single-model@2 with explicit EVSE/connector/OCPP mapping, kW limits, local AC/DC/Custom compatibility and bounded protocol metadata used by native BootNotification. Model revisions are database-immutable with recorded parent lineage; legacy definitions and prior snapshots stay unchanged. Snapshot v5 seals full model content/fingerprint and dispatch rejects substituted, missing or altered definitions while retaining owned cleanup. Legacy flat request keys resolve original results; new create/revise bindings are separate. Fresh-source local-v1.5 client generation, native CLI and actual create/revise/detail/empty/readonly/station-selection/mobile UI checks are recorded. Full qualification passed 183 engineering tests. Explicit retries now preserve the model draft, exact revision selection and station identity. The editor retains the original save body, parent and idempotency key while the outcome is uncertain. Twenty-seven controlled checks passed. Chrome recovered from three interrupted reads and PostgreSQL confirmed one station linked to the exact model revision. Focus, 375 px and sampled contrast checks passed.",
+      "remaining": "Complete light and dark contrast and motion review beyond the tested samples, assistive technology, real-account paths and actual 200-percent zoom for model create/revise/detail/select screens. Electrical dynamics, fleet topology, physical interoperability and other profiles remain separate tasks.",
       "completion": "Changing a model never changes an existing station revision or prior run; invalid combinations are rejected.",
       "gates": [],
       "wave": "W1",
       "acceptanceStatus": "183 engineering tests passed; actual core UI workflows, empty/error/success/readonly states, focus and 390px reflow observed; remaining accessibility/recovery checks keep the task Partial.",
-      "specification": "docs/tasks/DEV-014.md"
+      "specification": "docs/tasks/DEV-014.md",
+      "evidenceUpdatedOn": "2026-12-28"
     },
     {
       "id": "DEV-015",

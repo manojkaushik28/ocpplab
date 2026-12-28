@@ -13,7 +13,7 @@ import {formSubmission} from '../../packages/ui/form_submission.js';
 import {offlineScreen,bindOffline} from './playground.js';
 import {schedulesScreen,bindSchedules} from './schedules.js';
 import {analyticsScreen,sessionsScreen,bindInsights} from './insights.js';
-import { modelScreen, siteScreen, metadataForm, bindCatalog } from './catalog.js';
+import { modelScreen, siteScreen, metadataForm, bindCatalog, bindStationChoices } from './catalog.js';
 import { developerScreen, bindDevelopers } from './developers.js';
 import { teamScreen, bindTeam } from './team.js';
 import { authRequest, signOut, accountSecurity } from './auth.js';
@@ -77,7 +77,7 @@ function stations(): string {
 
 function createStation(): string {
   if (isViewer()) return heading('Create virtual station','Viewer access is read-only.')+`<div class="alert">Ask an Administrator or Operator to create a station. ${link('stations','Return to stations')}</div>`;
-  return heading('Create a virtual station','Create a local configuration. This action does not open a protocol connection.')+warning+`<form class="card form-card" id="station-form" novalidate><div class="field"><label for="station-name">Station name</label><input id="station-name" name="name" required maxlength="64" placeholder="e.g. Lab AC station 01" aria-describedby="station-name-hint station-name-error"><div class="hint" id="station-name-hint">1–64 letters, numbers, dots, underscores or hyphens. Use the station protocol identity.</div><div class="field-error" id="station-name-error"></div></div><div class="field"><label for="station-model">Station model</label><select id="station-model" aria-describedby="model-revision-hint">${preview?'<option>Generic AC · One connector</option>':'<option value="">Loading model revisions…</option>'}</select><p class="hint" role="status" id="model-revision-hint">${preview?'':'Loading saved model revisions…'}</p></div><div class="grid2"><div class="field"><label for="station-protocol">Protocol target</label><select id="station-protocol"><option>${preview?'OCPP 1.6J · Qualification pending':'OCPP 1.6J · Internal subset'}</option></select></div><div class="field"><label for="station-target">Test target</label><select id="station-target" aria-describedby="target-revision-hint">${preview?'<option>Internal reference CSMS</option>':'<option value="">Loading target revisions…</option>'}</select><p class="hint" role="status" id="target-revision-hint">${preview?'':'Loading saved target revisions…'}</p></div></div><div class="alert" style="margin-bottom:20px">No external target or physical charger will be connected.${preview ? ' This preview stores the example only in this browser session.' : ''}</div><div role="status" aria-live="polite" id="station-form-status"></div><div class="actions"><button class="button primary" type="submit" ${preview?'':'disabled'}>Create configuration</button>${link('stations','Cancel')}</div></form>`;
+  return heading('Create a virtual station','Create a local configuration. This action does not open a protocol connection.')+warning+`<form class="card form-card" id="station-form" novalidate><div class="field"><label for="station-name">Station name</label><input id="station-name" name="name" required maxlength="64" placeholder="e.g. Lab AC station 01" aria-describedby="station-name-hint station-name-error"><div class="hint" id="station-name-hint">1–64 letters, numbers, dots, underscores or hyphens. Use the station protocol identity.</div><div class="field-error" id="station-name-error"></div></div><div class="field"><label for="station-model">Station model</label><select id="station-model" aria-describedby="model-revision-hint">${preview?'<option>Generic AC · One connector</option>':'<option value="">Loading model revisions…</option>'}</select><p class="hint" role="status" id="model-revision-hint">${preview?'':'Loading saved model revisions…'}</p></div><div class="grid2"><div class="field"><label for="station-protocol">Protocol target</label><select id="station-protocol"><option>${preview?'OCPP 1.6J · Qualification pending':'OCPP 1.6J · Internal subset'}</option></select></div><div class="field"><label for="station-target">Test target</label><select id="station-target" aria-describedby="target-revision-hint">${preview?'<option>Internal reference CSMS</option>':'<option value="">Loading target revisions…</option>'}</select><p class="hint" role="status" id="target-revision-hint">${preview?'':'Loading saved target revisions…'}</p></div></div><div class="alert" style="margin-bottom:20px">No external target or physical charger will be connected.${preview ? ' This preview stores the example only in this browser session.' : ''}</div><div role="status" aria-live="polite" id="station-form-status"></div>${preview ? "" : '<button type="button" class="button" id="retry-station-revisions" hidden>Retry saved revisions</button>'}<div class="actions"><button class="button primary" type="submit" ${preview?'':'disabled'}>Create configuration</button>${link('stations','Cancel')}</div></form>`;
 }
 
 function detail(id: string): string {
@@ -344,46 +344,7 @@ async function boot(focusResult=false): Promise<void> {
     }
     if(!preview && path==='stations/new' && !isViewer() && document.querySelector('#station-form')){
       document.querySelector<HTMLInputElement>('#station-name')!.value=stationDraft;
-      const models=await request(api+'/models');const targets=await request(api+'/targets');
-      document.querySelector('#station-model')!.innerHTML=models.items.filter((m:any)=>m.runtimeCompatible===true).map((m:any)=>`<option value="${e(m.revisionId)}">${e(m.name)} · Revision ${m.revision || 1}</option>`).join('');
-      document.querySelector('#station-target')!.innerHTML=targets.items.map((t:any)=>`<option value="${e(t.revisionId)}">${e(t.name)}</option>`).join('');
-      const targetChoice=document.querySelector<HTMLSelectElement>('#station-target')!;
-      const targetHint=document.querySelector<HTMLElement>('#target-revision-hint')!;
-      const modelChoice=document.querySelector<HTMLSelectElement>('#station-model')!;
-      const modelHint=document.querySelector<HTMLElement>('#model-revision-hint')!;
-      const prefill=new URLSearchParams(location.search).getAll('modelRevisionId');
-      let prefillError='';
-      if(prefill.length){
-        if(prefill.length!==1 || !/^[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}$/.test(prefill[0]))prefillError='The requested model prefill is invalid. Select an authorized saved revision explicitly.';
-        else if(![...modelChoice.options].some(option=>option.value===prefill[0])){try{const exact=await request(api+'/models/'+encodeURIComponent(prefill[0]));if(!exact.runtimeCompatible)throw new Error('Requested model revision is unavailable for local execution.');modelChoice.add(new Option(exact.name+' · Revision '+exact.revision,exact.revisionId));}catch(error){prefillError=error instanceof Error?error.message:'Requested model prefill unavailable.';}}
-        if(prefillError){modelChoice.add(new Option('Requested model unavailable · Choose explicitly',''));modelChoice.value='';}else modelChoice.value=prefill[0];
-      }
-      let targetRequest=0,modelRequest=0,modelReady=false,targetReady=false;
-      const syncSubmit=()=>{document.querySelector<HTMLButtonElement>('#station-form button[type=submit]')!.disabled=!(modelReady && targetReady);};
-      const describeModel=async()=>{
-        const requestId=++modelRequest;modelReady=false;syncSubmit();
-        if(!modelChoice.value){modelHint.textContent=prefillError || 'No compatible model is available. Create an original revision in Station models.';return;}
-        modelHint.textContent='Checking immutable model revision…';
-        try{const model=await request(api+'/models/'+encodeURIComponent(modelChoice.value));
-          if(requestId!==modelRequest)return;
-          if(!model.runtimeCompatible)throw new Error('This model revision is unavailable for local execution. Choose a compatible revision.');
-          modelHint.textContent=`${model.name} · ${model.revisionId}. Simulated EVSE 1 / connector 1, ${model.configuration.maxPowerKw} kW. Existing stations keep this revision.`;
-          modelReady=true;syncSubmit();
-        }catch(error){if(requestId===modelRequest)modelHint.textContent=error instanceof Error?error.message:'Model revision is unavailable. Retry or choose another revision.';}
-      };
-      const describeTarget=async()=>{
-        const requestId=++targetRequest;
-        targetReady=false;syncSubmit();
-        if(!targetChoice.value){targetHint.textContent='No approved internal target is available in this environment.';return;}
-        targetHint.textContent='Checking saved target revision…';
-        try{const target=await request(api+'/targets/'+encodeURIComponent(targetChoice.value));
-          if(requestId!==targetRequest)return;
-          targetHint.textContent=`${target.name} · ${target.revisionId}. OCPP 1.6J internal reference only. This revision is preserved with each admitted run.`;
-          targetReady=true;syncSubmit();
-        }catch(error){if(requestId===targetRequest)targetHint.textContent=error instanceof Error?error.message:'Target revision is unavailable. Choose another target or reload.';}
-      };
-      modelChoice.addEventListener('change',()=>void describeModel());
-      targetChoice.addEventListener('change',()=>void describeTarget());await Promise.all([describeModel(),describeTarget()]);
+      bindStationChoices(document.querySelector<HTMLFormElement>('#station-form')!, request);
     }
     bind();
     if(!preview && path==='stations' && state.supportsFleetInventory)bindFleet(request,state.principal || '');
