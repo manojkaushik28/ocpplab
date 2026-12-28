@@ -47,6 +47,10 @@ for its indexed commit and source-dirty/coverage limitations before interpreting
 an answer. Queries navigate the stored AST graph; they do not grant runtime
 knowledge, execute project code or call a model. Regenerate this local copy after
 source changes; CI artifacts do not overwrite a developer's local query cache.
+The MCP loader can collapse duplicate identifiers and materialize dangling edge
+endpoints as implicit nodes. Its node total is therefore not the number of
+explicit extracted source symbols. Use the manifest/diagnostics for source
+coverage, and treat implicit nodes as unresolved rather than discovered code.
 
 ## Scope and reproducibility
 

@@ -35,3 +35,12 @@ it does not commit generated files. The GitHub execution result is independent
 of these local checks and can be read from the branch's Actions/PR checks.
 There were no model calls, provider invocations, application imports, private
 standard reads, uploads, normal application rebuilds or service changes.
+
+Local MCP query smoke check also completed against an ignored copy of this exact
+committed snapshot: `graph_stats` and one depth-one `query_graph` succeeded.
+The optional MCP output location must be generated explicitly as documented;
+it is not required by the offline HTML viewer. The stored graph has 10,276 node
+entries / 10,246 unique IDs and 126 missing endpoint IDs. The MCP loader reports
+10,372 nodes because it merges duplicate IDs and implicitly materializes those
+missing endpoints. That consumer count does not improve extraction coverage.
+This check made no model calls and did not regenerate or modify the snapshot.
