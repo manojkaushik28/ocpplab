@@ -213,5 +213,55 @@
     "status": "PureLayersInProgress_NotMounted_NotQualified",
     "default": "Existing browser-only envelope review",
     "hostedEnabled": false
-  }
+  },
+  "genuineHTTPDeviceIdleAttempt": {
+    "status": "FailedClosed",
+    "report": ".local/dev046-journal-iam-qualification/round-9aa5aa351824/report.json",
+    "reportSha256": "fd29425149354c5cfdfe04aed8047b32b37b06811c411ab23a8ad06aaa305614",
+    "cleanupReportSha256": "24a6b16f7d0d05617b1a9e17a91a05f952db96c3764a44e0510d26259d6e0a5f",
+    "seconds": 30.124,
+    "lastStage": "OriginalOwnerReady",
+    "code": "ORIGINAL_OWNER_FAILED_CLOSED",
+    "observed": [
+      "Real MFA and owned organization onboarding",
+      "Genuine HTTP model suite and station creation",
+      "Approved profile and immutable command-only plan",
+      "Assessed admission202 and three metadata reads200"
+    ],
+    "notRun": [
+      "Ready confirmation",
+      "Idle Finish",
+      "Journal read",
+      "Any control dispatch"
+    ],
+    "innerCause": "NotRetained_NoInference",
+    "normalProtectedFilesUnchanged": 164,
+    "sourceInputsUnchanged": 73
+  },
+  "instrumentedGenuineDeviceIdleAttempt": {
+    "status": "FailedClosed",
+    "report": ".local/dev046-journal-iam-qualification/round-7d6568221eb3/report.json",
+    "reportSha256": "d746016ae145b85136d8dfa7dc5a1bfbc510e5484025dbe8dee85d9f681f015b",
+    "cleanupReportSha256": "e1209a3dcbe677ca16abbb9fdfc2840659dcfc3013072d20d9e3dada852e4cdf",
+    "seconds": 30.39,
+    "safeMarker": {
+      "phase": "OriginalSupervisorStartup",
+      "fault": "Unavailable"
+    },
+    "invalidMarkers": 0,
+    "binarySha256": "83e7ac7fe0f485906dfd6bf7ae173ab7189141c9abb4802c0225e72b15d23bb6",
+    "compileSeconds": 116.712,
+    "actualImportClosure": 341,
+    "fixtureInputsUnchanged": 76,
+    "normalProtectedFilesUnchanged": 164,
+    "notRun": [
+      "Ready",
+      "IdleFinish",
+      "JournalRead",
+      "AnyControl"
+    ],
+    "innerCode": "NotClassified_NoInference"
+  },
+  "historicalScopeNotice": "Preserved original preparation/113 artifact scopes; current117/schema52 integration is recorded separately without relabelling these observations.",
+  "currentSuccessorEvidence": "docs/planning/evidence/local-trace-validation-integration.json"
 }

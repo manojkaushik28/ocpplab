@@ -1,8 +1,1350 @@
 {
-  "revision": "local-v1.29",
+  "revision": "local-v1.30",
   "apiVersion": "v1",
   "scope": "workspace/environment",
   "operations": [
+    {
+      "id": "traceImports.validateCreate",
+      "method": "POST",
+      "path": "trace-imports/validated",
+      "capability": "write",
+      "title": "Validate a transient local trace and quarantine sanitized fields",
+      "idempotency": true,
+      "body": {
+        "type": "object",
+        "properties": {
+          "rawNDJSON": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16777216
+          },
+          "consent": {
+            "const": "TransientLocalProcessing"
+          },
+          "baselineId": {
+            "enum": [
+              "ocpp16-ed2-errata-2025-04",
+              "ocpp201-ed4-errata-2026-11-app15"
+            ]
+          }
+        },
+        "required": [
+          "rawNDJSON",
+          "consent",
+          "baselineId"
+        ],
+        "additionalProperties": false
+      },
+      "successStatus": 201,
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "record": {
+                "type": "object",
+                "properties": {
+                  "format": {
+                    "const": "local-offline-trace-record@1"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "workspaceId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "environmentId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "state": {
+                    "enum": [
+                      "Quarantined",
+                      "Reviewed"
+                    ]
+                  },
+                  "evidenceState": {
+                    "const": "Available"
+                  },
+                  "protocol": {
+                    "enum": [
+                      "OCPP1.6J",
+                      "OCPP2.0.1"
+                    ]
+                  },
+                  "createdBy": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 32
+                  },
+                  "expiresAt": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 32
+                  },
+                  "reviewedBy": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 128
+                  },
+                  "reviewedAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 32
+                  },
+                  "deletedAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 32
+                  },
+                  "expiredAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 32
+                  },
+                  "digest": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "byteLength": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16777216
+                  },
+                  "eventCount": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8192
+                  },
+                  "connections": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8192
+                  },
+                  "rpcAliases": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8192
+                  },
+                  "timestampRegressions": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 8191
+                  },
+                  "coverage": {
+                    "const": "EnvelopeAndCorrelationOnly"
+                  },
+                  "payloadPolicy": {
+                    "const": "AllBodiesOmitted"
+                  },
+                  "validation": {
+                    "const": "WireSchemaNotValidated"
+                  },
+                  "clock": {
+                    "const": "DeclaredUnverifiedUTC"
+                  },
+                  "deviceEffect": {
+                    "const": "NotEvaluated"
+                  },
+                  "testAcceptance": {
+                    "const": "NotEvaluated"
+                  }
+                },
+                "required": [
+                  "format",
+                  "id",
+                  "workspaceId",
+                  "environmentId",
+                  "revision",
+                  "state",
+                  "evidenceState",
+                  "protocol",
+                  "createdBy",
+                  "createdAt",
+                  "expiresAt",
+                  "reviewedBy",
+                  "reviewedAt",
+                  "deletedAt",
+                  "expiredAt",
+                  "digest",
+                  "byteLength",
+                  "eventCount",
+                  "connections",
+                  "rpcAliases",
+                  "timestampRegressions",
+                  "coverage",
+                  "payloadPolicy",
+                  "validation",
+                  "clock",
+                  "deviceEffect",
+                  "testAcceptance"
+                ],
+                "additionalProperties": false
+              },
+              "projectionReview": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "Quarantined",
+                      "Reviewed"
+                    ]
+                  },
+                  "reviewedBy": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "reviewedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 20,
+                        "maxLength": 32
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "reviewedBy",
+                  "reviewedAt"
+                ],
+                "additionalProperties": false
+              },
+              "projection": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16777216
+              },
+              "report": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16777216
+              }
+            },
+            "required": [
+              "record",
+              "projectionReview",
+              "projection",
+              "report"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "record": {
+                "type": "object",
+                "properties": {
+                  "format": {
+                    "const": "local-offline-trace-record@1"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "workspaceId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "environmentId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "state": {
+                    "enum": [
+                      "Quarantined",
+                      "Reviewed"
+                    ]
+                  },
+                  "evidenceState": {
+                    "enum": [
+                      "Deleted",
+                      "Expired"
+                    ]
+                  },
+                  "protocol": {
+                    "enum": [
+                      "OCPP1.6J",
+                      "OCPP2.0.1"
+                    ]
+                  },
+                  "createdBy": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 32
+                  },
+                  "expiresAt": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 32
+                  },
+                  "reviewedBy": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 128
+                  },
+                  "reviewedAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 32
+                  },
+                  "deletedAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 32
+                  },
+                  "expiredAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 32
+                  },
+                  "digest": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "byteLength": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16777216
+                  },
+                  "eventCount": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8192
+                  },
+                  "connections": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8192
+                  },
+                  "rpcAliases": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8192
+                  },
+                  "timestampRegressions": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 8191
+                  },
+                  "coverage": {
+                    "const": "EnvelopeAndCorrelationOnly"
+                  },
+                  "payloadPolicy": {
+                    "const": "AllBodiesOmitted"
+                  },
+                  "validation": {
+                    "const": "WireSchemaNotValidated"
+                  },
+                  "clock": {
+                    "const": "DeclaredUnverifiedUTC"
+                  },
+                  "deviceEffect": {
+                    "const": "NotEvaluated"
+                  },
+                  "testAcceptance": {
+                    "const": "NotEvaluated"
+                  }
+                },
+                "required": [
+                  "format",
+                  "id",
+                  "workspaceId",
+                  "environmentId",
+                  "revision",
+                  "state",
+                  "evidenceState",
+                  "protocol",
+                  "createdBy",
+                  "createdAt",
+                  "expiresAt",
+                  "reviewedBy",
+                  "reviewedAt",
+                  "deletedAt",
+                  "expiredAt",
+                  "digest",
+                  "byteLength",
+                  "eventCount",
+                  "connections",
+                  "rpcAliases",
+                  "timestampRegressions",
+                  "coverage",
+                  "payloadPolicy",
+                  "validation",
+                  "clock",
+                  "deviceEffect",
+                  "testAcceptance"
+                ],
+                "additionalProperties": false
+              },
+              "projectionReview": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "Quarantined",
+                      "Reviewed"
+                    ]
+                  },
+                  "reviewedBy": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "reviewedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 20,
+                        "maxLength": 32
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "reviewedBy",
+                  "reviewedAt"
+                ],
+                "additionalProperties": false
+              },
+              "projection": {
+                "type": "null"
+              },
+              "report": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "record",
+              "projectionReview",
+              "projection",
+              "report"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "traceImports.projection",
+      "method": "GET",
+      "path": "trace-imports/{id}/projection",
+      "capability": "read",
+      "title": "Read selected sanitized fields and local payload checks",
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "const": "local-offline-trace-record@1"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+              },
+              "workspaceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "environmentId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "state": {
+                "enum": [
+                  "Quarantined",
+                  "Reviewed"
+                ]
+              },
+              "evidenceState": {
+                "const": "Available"
+              },
+              "protocol": {
+                "enum": [
+                  "OCPP1.6J",
+                  "OCPP2.0.1"
+                ]
+              },
+              "createdBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "createdAt": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 32
+              },
+              "expiresAt": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 32
+              },
+              "reviewedBy": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "reviewedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 32
+              },
+              "deletedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 32
+              },
+              "expiredAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 32
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "byteLength": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16777216
+              },
+              "eventCount": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8192
+              },
+              "connections": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8192
+              },
+              "rpcAliases": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8192
+              },
+              "timestampRegressions": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8191
+              },
+              "coverage": {
+                "const": "EnvelopeAndCorrelationOnly"
+              },
+              "payloadPolicy": {
+                "const": "AllBodiesOmitted"
+              },
+              "validation": {
+                "const": "WireSchemaNotValidated"
+              },
+              "clock": {
+                "const": "DeclaredUnverifiedUTC"
+              },
+              "deviceEffect": {
+                "const": "NotEvaluated"
+              },
+              "testAcceptance": {
+                "const": "NotEvaluated"
+              }
+            },
+            "required": [
+              "format",
+              "id",
+              "workspaceId",
+              "environmentId",
+              "revision",
+              "state",
+              "evidenceState",
+              "protocol",
+              "createdBy",
+              "createdAt",
+              "expiresAt",
+              "reviewedBy",
+              "reviewedAt",
+              "deletedAt",
+              "expiredAt",
+              "digest",
+              "byteLength",
+              "eventCount",
+              "connections",
+              "rpcAliases",
+              "timestampRegressions",
+              "coverage",
+              "payloadPolicy",
+              "validation",
+              "clock",
+              "deviceEffect",
+              "testAcceptance"
+            ],
+            "additionalProperties": false
+          },
+          "projectionReview": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "enum": [
+                  "Quarantined",
+                  "Reviewed"
+                ]
+              },
+              "reviewedBy": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reviewedAt": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 32
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "state",
+              "reviewedBy",
+              "reviewedAt"
+            ],
+            "additionalProperties": false
+          },
+          "projection": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16777216
+          },
+          "report": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16777216
+          }
+        },
+        "required": [
+          "record",
+          "projectionReview",
+          "projection",
+          "report"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "traceImports.reviewProjection",
+      "method": "POST",
+      "path": "trace-imports/{id}/projection/review",
+      "capability": "write",
+      "title": "Acknowledge selected fields and limited local payload checks",
+      "body": {
+        "type": "object",
+        "properties": {
+          "acknowledge": {
+            "const": "SelectedAllowlistedFieldsAndLocalPayloadSchemaOnly"
+          }
+        },
+        "required": [
+          "acknowledge"
+        ],
+        "additionalProperties": false
+      },
+      "headers": {
+        "type": "object",
+        "properties": {
+          "If-Match": {
+            "type": "string",
+            "pattern": "^\"[1-9][0-9]{0,9}\"$"
+          }
+        },
+        "required": [
+          "If-Match"
+        ],
+        "additionalProperties": false
+      },
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "const": "local-offline-trace-record@1"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+              },
+              "workspaceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "environmentId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "state": {
+                "const": "Reviewed"
+              },
+              "evidenceState": {
+                "const": "Available"
+              },
+              "protocol": {
+                "enum": [
+                  "OCPP1.6J",
+                  "OCPP2.0.1"
+                ]
+              },
+              "createdBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "createdAt": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 32
+              },
+              "expiresAt": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 32
+              },
+              "reviewedBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "reviewedAt": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 32
+              },
+              "deletedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 32
+              },
+              "expiredAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 32
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "byteLength": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16777216
+              },
+              "eventCount": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8192
+              },
+              "connections": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8192
+              },
+              "rpcAliases": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8192
+              },
+              "timestampRegressions": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8191
+              },
+              "coverage": {
+                "const": "EnvelopeAndCorrelationOnly"
+              },
+              "payloadPolicy": {
+                "const": "AllBodiesOmitted"
+              },
+              "validation": {
+                "const": "WireSchemaNotValidated"
+              },
+              "clock": {
+                "const": "DeclaredUnverifiedUTC"
+              },
+              "deviceEffect": {
+                "const": "NotEvaluated"
+              },
+              "testAcceptance": {
+                "const": "NotEvaluated"
+              }
+            },
+            "required": [
+              "format",
+              "id",
+              "workspaceId",
+              "environmentId",
+              "revision",
+              "state",
+              "evidenceState",
+              "protocol",
+              "createdBy",
+              "createdAt",
+              "expiresAt",
+              "reviewedBy",
+              "reviewedAt",
+              "deletedAt",
+              "expiredAt",
+              "digest",
+              "byteLength",
+              "eventCount",
+              "connections",
+              "rpcAliases",
+              "timestampRegressions",
+              "coverage",
+              "payloadPolicy",
+              "validation",
+              "clock",
+              "deviceEffect",
+              "testAcceptance"
+            ],
+            "additionalProperties": false
+          },
+          "projectionReview": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "Reviewed"
+              },
+              "reviewedBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "reviewedAt": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 32
+              }
+            },
+            "required": [
+              "state",
+              "reviewedBy",
+              "reviewedAt"
+            ],
+            "additionalProperties": false
+          },
+          "projection": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16777216
+          },
+          "report": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16777216
+          }
+        },
+        "required": [
+          "record",
+          "projectionReview",
+          "projection",
+          "report"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "traceImports.exportProjection",
+      "method": "GET",
+      "path": "trace-imports/{id}/projection/export",
+      "capability": "export",
+      "title": "Export reviewed sanitized fields and local payload checks",
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "const": "local-offline-trace-record@1"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+              },
+              "workspaceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "environmentId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "state": {
+                "const": "Reviewed"
+              },
+              "evidenceState": {
+                "const": "Available"
+              },
+              "protocol": {
+                "enum": [
+                  "OCPP1.6J",
+                  "OCPP2.0.1"
+                ]
+              },
+              "createdBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "createdAt": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 32
+              },
+              "expiresAt": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 32
+              },
+              "reviewedBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "reviewedAt": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 32
+              },
+              "deletedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 32
+              },
+              "expiredAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 32
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "byteLength": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16777216
+              },
+              "eventCount": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8192
+              },
+              "connections": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8192
+              },
+              "rpcAliases": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8192
+              },
+              "timestampRegressions": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8191
+              },
+              "coverage": {
+                "const": "EnvelopeAndCorrelationOnly"
+              },
+              "payloadPolicy": {
+                "const": "AllBodiesOmitted"
+              },
+              "validation": {
+                "const": "WireSchemaNotValidated"
+              },
+              "clock": {
+                "const": "DeclaredUnverifiedUTC"
+              },
+              "deviceEffect": {
+                "const": "NotEvaluated"
+              },
+              "testAcceptance": {
+                "const": "NotEvaluated"
+              }
+            },
+            "required": [
+              "format",
+              "id",
+              "workspaceId",
+              "environmentId",
+              "revision",
+              "state",
+              "evidenceState",
+              "protocol",
+              "createdBy",
+              "createdAt",
+              "expiresAt",
+              "reviewedBy",
+              "reviewedAt",
+              "deletedAt",
+              "expiredAt",
+              "digest",
+              "byteLength",
+              "eventCount",
+              "connections",
+              "rpcAliases",
+              "timestampRegressions",
+              "coverage",
+              "payloadPolicy",
+              "validation",
+              "clock",
+              "deviceEffect",
+              "testAcceptance"
+            ],
+            "additionalProperties": false
+          },
+          "projectionReview": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "Reviewed"
+              },
+              "reviewedBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "reviewedAt": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 32
+              }
+            },
+            "required": [
+              "state",
+              "reviewedBy",
+              "reviewedAt"
+            ],
+            "additionalProperties": false
+          },
+          "projection": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16777216
+          },
+          "report": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16777216
+          }
+        },
+        "required": [
+          "record",
+          "projectionReview",
+          "projection",
+          "report"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
     {
       "id": "traceImports.create",
       "method": "POST",
@@ -14638,6 +15980,9 @@
             "type": "boolean"
           },
           "supportsOfflineForms": {
+            "type": "boolean"
+          },
+          "supportsTracePayloadValidation": {
             "type": "boolean"
           },
           "canExport": {
@@ -63822,7 +65167,8 @@
     "local-v1.26",
     "local-v1.27",
     "local-v1.28",
-    "local-v1.29"
+    "local-v1.29",
+    "local-v1.30"
   ],
   "eventResume": "Use opaque nextAfter/nextCursor; after=0 starts retained history; after=now establishes a cursor before refreshing the snapshot.",
   "exclusions": {

@@ -86,3 +86,26 @@ The user approved PostgreSQL for R0 on 2026-12-22. It owns durable application r
 | Optional booking/energy request | Explicit extension/profile and sandbox/assigned target | Versioned reservation transitions or input limits, conflict/expiry and observed session/power evidence separate from acknowledgment |
 
 These are migration design inputs for the affected packages, not tables already created or implied normative schemas. Preserve existing workspace → project → environment verification and immutable run snapshots. Account deletion cannot silently remove another member's shared resources. Billing or consent revocation does not erase required evidence without the selected retention/deletion policy.
+
+## Opt-in local trace payload lifecycle
+
+The owner-approved extension uses migration052 after the existing envelope
+migration051. A validated import atomically creates the original envelope,
+immutable allowlisted fields and a bounded selected-schema report. Its separate
+principal/workspace/environment/operation/key family binds the canonical safe
+product and pinned provenance; no raw body, raw fingerprint or second raw copy
+is retained. Metadata and original keys resolve content-free tombstones after
+delete/expiry and cannot recreate removed content.
+
+Envelope review and payload review remain separate. Payload review acknowledges
+both layers and advances the shared parent revision; an earlier envelope-only
+review does not promote projected fields. Existing parent deletion and seven-day
+evidence cleanup cascade to projection/report content. Current authority and
+DB-clock content availability are checked through commit and return; audit
+retention remains90 days. Declared clocks, source authenticity, device effects
+and test acceptance never become proven merely through payload-schema validity.
+
+See [the scoped workflow](95_local_trace_validation_workflow.md) and
+[the detailed contract](specs/local_trace_payload_validation.md). Actual fresh52,
+49→52 and51→52 migrations preserve legacy rows/receipts and copied053 failure
+rolls back completely; this is disposable-database evidence, not normal activation.

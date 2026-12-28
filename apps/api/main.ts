@@ -1,6 +1,10 @@
 import {dispatchTraceImports,readTraceImportBody,traceImportOperation} from './offline_trace/routes';
+import {dispatchTracePayloads,tracePayloadOperation} from './offline_trace/validated_routes';
+import {readValidatedTraceBody} from './offline_trace/validated_reader';
+import {tracePayloadAuthority} from './offline_trace/authority';
 import {dispatchDeviceWorkflow} from './device201/device-http';
 import {OriginalDeviceCommandHost} from './device201/command-http';
+import {fixedStartupDiagnosticEmitter} from './device201/original-start-diagnostics';
 import {authorizationCatalog,validateAuthorization,saveAuthorization,authorizationState} from './authorization_catalog';
 import {testPrices,validateTestPrice,saveTestPrice,retireTestPrice} from './test_tariffs';
 import {sessionCostPreview,saveSessionCost,sessionCostList,sessionCostDetail} from './test_session_cost';
@@ -82,7 +86,8 @@ try{if(validation201)deviceJournalValidation=new Device201Validation(validation2
 catch{console.error('Selected retained device journal validation unavailable; its read fails closed.');}
 // One in-process attachment to the existing original lease/factory/supervisor.
 // No separate worker, actor recovery or SourceFixture fallback.
-const deviceCommands=deviceJournalValidation?new OriginalDeviceCommandHost({database:withDatabase,validation:deviceJournalValidation}):undefined;
+const deviceCommands=deviceJournalValidation?new OriginalDeviceCommandHost({database:withDatabase,validation:deviceJournalValidation,
+ ...(process.env.EVLAB_LOCAL_START_DIAGNOSTICS==='1'?{onStartupDenied:fixedStartupDiagnosticEmitter(line=>{console.error(line);})}:{})}):undefined;
 const workerId = randomUUID();
 if (process.env.LAB_RUNNER !== 'off') startRunner(schemas, workerId,validation201?job=>executeRun201(job,validation201!,assertCurrentOperation201):undefined);
 if (process.env.LAB_RETENTION !== 'off') startRetention();
@@ -94,10 +99,10 @@ function send(response: ServerResponse, status: number, value: unknown, requestI
   const contractResponse=response as ServerResponse & {labOperation?:Operation;labScopeBase?:string};
   const content=JSON.stringify(value);
   // Actual entity bytes emitted below: no wrapper, newline, compression or partial send.
-  if(contractResponse.labOperation&&['deviceResults201.journal','traceImports.get','traceImports.export'].includes(contractResponse.labOperation.id)&&Buffer.byteLength(content,'utf8')>operationResponseBytes(contractResponse.labOperation.id,0))throw new ControlError(503,'DEVICE_JOURNAL_LIMIT','The complete journal is unavailable.');
+  if(contractResponse.labOperation&&['deviceResults201.journal','traceImports.get','traceImports.export','traceImports.validateCreate','traceImports.projection','traceImports.reviewProjection','traceImports.exportProjection'].includes(contractResponse.labOperation.id)&&Buffer.byteLength(content,'utf8')>operationResponseBytes(contractResponse.labOperation.id,0))throw new ControlError(503,'DEVICE_JOURNAL_LIMIT','The complete document is unavailable.');
   if(contractResponse.labOperation)responseContract(contractResponse.labOperation,status,JSON.parse(content));
   if([201,202].includes(status) && contractResponse.labOperation && contractResponse.labScopeBase){
-    const resource=value as {id?:string;revisionId?:string};const id=resource.id || resource.revisionId;
+    const resource=value as {id?:string;revisionId?:string;record?:{id?:string}};const id=resource.id || resource.revisionId || (contractResponse.labOperation.id==='traceImports.validateCreate'?resource.record?.id:undefined);
     if(id&&contractResponse.labOperation.id==='deviceTests201.create')response.setHeader('Location',contractResponse.labScopeBase+'/ocpp201-device/runs/'+encodeURIComponent(id));
     else if(id&&contractResponse.labOperation.id.startsWith('deviceControls201.'))response.setHeader('Location',contractResponse.labScopeBase+'/ocpp201-device/runs/'+encodeURIComponent(String((value as {runId:string}).runId)));
     else if(id&&contractResponse.labOperation.id==='devicePlans201.create')response.setHeader('Location',contractResponse.labScopeBase+'/ocpp201-device/plans/'+encodeURIComponent(id));
@@ -192,7 +197,7 @@ async function handle(request: IncomingMessage, response: ServerResponse, reques
     const ready = await withDatabase(async client =>
       (await client.query(`SELECT to_regclass('evlab.workspaces') IS NOT NULL
         AND to_regclass('evlab.runs') IS NOT NULL AND to_regclass('evlab.frames') IS NOT NULL
-        AND (SELECT count(*) FROM evlab.schema_migrations WHERE name IN ('003_runs.sql','004_local_suite.sql','005_local_exports.sql','006_operations.sql','007_identity.sql','008_membership.sql','009_account_security.sql','010_developer_credentials.sql','011_catalog_and_sites.sql','012_run_events.sql','013_run_schedules.sql','014_credential_operations.sql','015_run_integrity.sql','016_event_replay.sql','017_event_metadata_ownership.sql','018_typed_run_events.sql','019_workspace_lifecycle.sql','020_assistant_jobs.sql','021_schedule_scope.sql','022_authority_lifecycle.sql','023_internal_targets.sql','024_workload_reservations.sql','025_fenced_run_mutations.sql','026_evidence_redaction.sql','027_retention_artifacts.sql','028_model_revisions.sql','029_wire_provenance.sql','030_reference_fixtures.sql','031_station_connections.sql','032_cancelled_connection_readiness.sql','033_assertion_classification.sql','034_run_termination.sql','035_trace_snapshots.sql','036_public_enquiries.sql','037_developer_authorizations.sql','038_ci_triggers.sql','039_result_webhooks.sql','040_original_case_reviews.sql','041_site_lifecycle.sql','042_original_model_catalog.sql','043_synthetic_authorization_catalog.sql','044_original_test_tariffs.sql','045_ocpp_event_journals.sql','046_ocpp_frame_context.sql','047_ocpp_execution_checkpoints.sql','048_ocpp_assertion_sources.sql','049_ocpp_terminal_inventory.sql','050_device_journal_read.sql','051_offline_trace_imports.sql'))=49 AS ready`)).rows[0].ready);
+        AND (SELECT count(*) FROM evlab.schema_migrations WHERE name IN ('003_runs.sql','004_local_suite.sql','005_local_exports.sql','006_operations.sql','007_identity.sql','008_membership.sql','009_account_security.sql','010_developer_credentials.sql','011_catalog_and_sites.sql','012_run_events.sql','013_run_schedules.sql','014_credential_operations.sql','015_run_integrity.sql','016_event_replay.sql','017_event_metadata_ownership.sql','018_typed_run_events.sql','019_workspace_lifecycle.sql','020_assistant_jobs.sql','021_schedule_scope.sql','022_authority_lifecycle.sql','023_internal_targets.sql','024_workload_reservations.sql','025_fenced_run_mutations.sql','026_evidence_redaction.sql','027_retention_artifacts.sql','028_model_revisions.sql','029_wire_provenance.sql','030_reference_fixtures.sql','031_station_connections.sql','032_cancelled_connection_readiness.sql','033_assertion_classification.sql','034_run_termination.sql','035_trace_snapshots.sql','036_public_enquiries.sql','037_developer_authorizations.sql','038_ci_triggers.sql','039_result_webhooks.sql','040_original_case_reviews.sql','041_site_lifecycle.sql','042_original_model_catalog.sql','043_synthetic_authorization_catalog.sql','044_original_test_tariffs.sql','045_ocpp_event_journals.sql','046_ocpp_frame_context.sql','047_ocpp_execution_checkpoints.sql','048_ocpp_assertion_sources.sql','049_ocpp_terminal_inventory.sql','050_device_journal_read.sql','051_offline_trace_imports.sql','052_offline_trace_payloads.sql'))=50 AS ready`)).rows[0].ready);
     send(response, ready ? 200 : 503, { ready, mode: 'local' }, requestId); return;
   }
   if (url.pathname==='/api/public/enquiries/config' && request.method==='GET') {
@@ -327,6 +332,24 @@ async function handle(request: IncomingMessage, response: ServerResponse, reques
       (request as IncomingMessage & {labOperation?:Operation}).labOperation=operation;
       const context=response as ServerResponse & {labOperation?:Operation;labScopeBase?:string};
       context.labOperation=operation;context.labScopeBase=`/v1/workspaces/${scope.workspaceId}/environments/${scope.environmentId}`;
+    }
+    const payloadOperation=tracePayloadOperation(String(request.method),suffix);
+    if(payloadOperation){
+      if(!operation||operation.id!==payloadOperation)throw new ControlError(404,'NOT_FOUND','Trace payload route not found.');
+      // Current admission precedes reading raw bytes. The storage transaction
+      // independently rechecks exact authority before any product commit.
+      await tracePayloadAuthority(client,scope,payloadOperation);
+      let input:unknown;
+      try{
+        input=operation.body?(payloadOperation==='traceImports.validateCreate'?await readValidatedTraceBody(request,process.env.LAB_MODE==='local'):await body(request)):undefined;
+        if(operation.body)bodyContract(operation,input);
+        else if(request.headers['transfer-encoding']!==undefined||request.headers['content-length']!==undefined&&request.headers['content-length']!=='0')throw new ControlError(400,'VALIDATION_FAILED','This trace operation accepts no body.');
+        const match=String(request.headers['if-match']||''),revision=operation.headers?Number(match.slice(1,-1)):undefined;
+        const pending=dispatchTracePayloads(client,scope,String(request.method),suffix,url,input,operation.idempotency?idempotencyKey(request.headers['idempotency-key'] as string):'',requestId,process.env.LAB_MODE==='local',revision);input=undefined;
+        const result=await pending;
+        if(result.filename)response.setHeader('Content-Disposition','attachment; filename="'+result.filename+'"');
+        send(response,result.status,result.value,requestId);return;
+      }finally{input=undefined;}
     }
     if(suffix==='trace-imports'||suffix.startsWith('trace-imports/')){
       const exact=traceImportOperation(String(request.method),suffix);
@@ -506,7 +529,7 @@ async function handle(request: IncomingMessage, response: ServerResponse, reques
       const deviceJournal=await deviceJournalCapability(client,scope,deviceJournalValidation);
       send(response, 200, { workspaceName: names.workspace, environmentName: names.environment, authMode: developmentAuth ? 'development' : 'keycloak', workspaceId: scope.workspaceId, environmentId: scope.environmentId,
         projectId:names.projectId,revision:names.revision,createdAt:names.createdAt,role: scope.role, mode: 'local', protocolExecution: 'Internal OCPP 1.6J subset',
-        runnerEnabled: process.env.LAB_RUNNER !== 'off',ocpp201:selected201,deviceJournal,supportsCaseCatalog:true,supportsFleetInventory:true,supportsSessionHistory:true,supportsModelCatalog:true,supportsStationInvestigation:true,supportsAuthorizationCatalog:true,supportsTestTariffs:true,supportsEmptySelection:true,supportsTraceSnapshots:true,supportsHealthObservations:true,supportsReportManifests:true,supportsOfflineForms:true, canExport: (!account?.credential || account.credential.scopes.includes('export') && account.credential.operations.includes('runs.report')) && await mayExport(client, scope) }, requestId); return;
+        runnerEnabled: process.env.LAB_RUNNER !== 'off',ocpp201:selected201,deviceJournal,supportsCaseCatalog:true,supportsFleetInventory:true,supportsSessionHistory:true,supportsModelCatalog:true,supportsStationInvestigation:true,supportsAuthorizationCatalog:true,supportsTestTariffs:true,supportsEmptySelection:true,supportsTraceSnapshots:true,supportsHealthObservations:true,supportsReportManifests:true,supportsOfflineForms:true,supportsTracePayloadValidation:true, canExport: (!account?.credential || account.credential.scopes.includes('export') && account.credential.operations.includes('runs.report')) && await mayExport(client, scope) }, requestId); return;
     }
     if(request.method==='GET' && suffix==='protocol/actions'){
       send(response,200,{revision:OFFLINE_FORM_REVISION,exampleRevision:OFFLINE_EXAMPLE_REVISION,baseline:BASELINE,offline:true,behavioralQualification:false,

@@ -3,7 +3,7 @@ import hashlib,json,re
 from html import escape as e
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-SOURCES={*('packages/contracts/'+name+'.ts' for name in ['catalog','operation_schemas','reference','local','triggers','test_price_schemas','ocpp201_schemas','ocpp201_runtime','ocpp201_capability','ocpp201_device','ocpp201_device_journal_capability','ocpp201_device_journal_schema','ocpp201_device_workflow_schema','trace_import_records','operation_limits']),'scripts/generate_clients.py','packages/contracts/client_dispositions.json'}
+SOURCES={*('packages/contracts/'+name+'.ts' for name in ['catalog','operation_schemas','reference','local','triggers','test_price_schemas','ocpp201_schemas','ocpp201_runtime','ocpp201_capability','ocpp201_device','ocpp201_device_journal_capability','ocpp201_device_journal_schema','ocpp201_device_workflow_schema','trace_import_records','trace_payload_records','trace_payload_projection','imported_trace','operation_limits']),'scripts/generate_clients.py','packages/contracts/client_dispositions.json'}
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def load_catalog(root=ROOT):
  path=root/'packages/clients/operations.json';record=json.loads((root/'packages/clients/catalog-provenance.json').read_text())
@@ -29,6 +29,7 @@ def reference_body(root=ROOT):
    search=' '.join([op['id'],op['title'],op['method'],path,op['capability']]).lower()
    parts.append('<details class="api-reference-operation" id="'+e(anchor)+'" data-api-operation data-search="'+e(search,quote=True)+'"><summary><code>'+e(op['id'])+'</code> · '+e(op['title'])+'</summary><p><strong>'+e(op['method'])+'</strong> <code class="api-path">'+e(path)+'</code></p><p>Required capability: <strong>'+e(op['capability'])+'</strong> · Success: <strong>'+str(op['successStatus'])+'</strong>'+(' · Accepted asynchronous work; poll its authorized run/operation.' if op['asynchronous'] else '')+'</p>')
    if op.get('idempotency'):parts.append('<p>Requires your original <code>Idempotency-Key</code>. No automatic mutation retry; identical retries resolve original work and conflicting input is rejected.</p>')
+   if op['id'] in {'traceImports.validateCreate','traceImports.projection','traceImports.reviewProjection','traceImports.exportProjection'}:parts.append('<p>Opt-in local trace processing and sanitized fields only. These operations are excluded from MCP and automatic model retrieval. Payload-schema checks do not prove source identity, complete protocol behavior or device effects; raw input is never retained.</p>')
    if op.get('paginated'):parts.append('<p>Preserve filters and the returned opaque cursor. A null next cursor ends the page sequence.</p>')
    if op.get('query'):parts.append(schema(op['querySchema'],op['id']+' query contract',anchor+'-query'))
    if op.get('headers'):parts.append(schema(op['headers'],op['id']+' request header contract',anchor+'-headers'))

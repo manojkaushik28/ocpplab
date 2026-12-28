@@ -24,5 +24,5 @@ class OriginalHostTests(unittest.TestCase):
    env.pop('EVLAB_ORIGINAL_HOST_PURE_BUILD')
    result=bounded.run([node,'--test','--test-concurrency=1',str(output)],ROOT,env,15)
    self.assertTrue(result['ownedProcessGroupGone']);self.assertEqual(result['returncode'],0,result['stdout']+result['stderr']);self.assertEqual(result['stderrBytes'],0)
-   for name,count in [('tests',18),('pass',18),('fail',0),('skipped',0)]:self.assertRegex(result['stdout'],rf'(?m)^# {name} {count}$')
+   for name,count in [('tests',20),('pass',20),('fail',0),('skipped',0)]:self.assertRegex(result['stdout'],rf'(?m)^# {name} {count}$')
 if __name__=='__main__':unittest.main(verbosity=2)

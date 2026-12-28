@@ -6,6 +6,14 @@ This specification implements [DEV-088](../tasks/DEV-088.md) and [FR-RTR-003](ro
 
 ## Input and privacy boundary
 
+The browser-only envelope reviewer remains the default. The separately approved
+[local payload-validation extension](local_trace_payload_validation.md) adds an
+explicit opt-in route for transient raw processing on the local EV Lab server.
+It retains only allowlisted fields and bounded schema-check metadata, with a
+separate review. The existing envelope format and six operations keep their
+all-bodies-omitted meaning. No automatic model/MCP ingestion or live dispatch is
+added. See the [operator workflow](../95_local_trace_validation_workflow.md).
+
 The first local format is `evlab-ocpp-trace@1` NDJSON. Its first line declares the selected protocol and an unverified single-source UTC clock. Each subsequent line contains one connection identity, sender direction, optional recorded UTC time and OCPP JSON envelope. Only the already selected OCPP 1.6J lifecycle and OCPP 2.0.1 lifecycle/device-action names are recognized. Other actions require a later explicitly versioned importer.
 
 Raw input remains in transient memory. Invalid input produces static rejection metadata with a line number; parser messages, input excerpts, filenames, endpoints and raw identities are not retained. The first implementation discards **every payload body and CALLERROR description**. Connection and RPC identities receive deterministic local aliases. Its coverage is therefore **EnvelopeAndCorrelationOnly / PayloadsOmitted / WireSchemaNotValidated**. It cannot reconstruct charger behavior or supply a runnable payload fixture for differential CSMS testing.
@@ -28,7 +36,7 @@ The sanitized-bundle decoder accepts bounded JSON text, verifies the exact envel
 
 ## Full task integration still required
 
-The envelope workflow is not full DEV-088 acceptance. Scoped quarantine/review, digest-bound idempotency, sanitized persistence/expiry/deletion, read/export, API/client bindings and the neutral viewer are now mounted in source and finitely qualified as described below. Reviewed version-specific safe payload projections, real selected-schema checks, every-client/current-IAM and full release acceptance remain outstanding. Raw request bodies must not enter generic request snapshots or error logs.
+The envelope workflow is not full DEV-088 acceptance. Scoped quarantine/review, digest-bound idempotency, sanitized persistence/expiry/deletion, read/export, API/client bindings and the neutral viewer are now mounted in source and finitely qualified as described below. The separately approved optional projection/schema workflow is now implemented and finitely qualified under local-v1.30; complete every-client/current-IAM, accessibility, OS-egress and release acceptance remain outstanding. Raw request bodies must not enter generic request snapshots or error logs.
 
 The UI must show omitted coverage, unknown timing, correlation gaps and separate loading/empty/error/denied/expired states. It must support keyboard use, mobile layouts, actual 200-percent zoom, reduced motion and assistive technology. Live replay remains unavailable: offline bundles carry no target enrollment, current actor capability or transport permission.
 
@@ -67,7 +75,7 @@ Run `python3 tests/offline_trace_native_test.py` separately for the installed ma
 The expanded native suite covers input, line, UTF8 frame, record, depth and two-million-node limits as well as malformed decoder, correlation and clock inputs. Earlier 15-second watchdog failures remain preserved. The current parser adds a UTF16 length lower-bound rejection, an exact ASCII byte fast path and reverse-order container-frame traversal, preserving the technical ceilings and recorded walk order. The actual native body passes in 0.643 seconds under the unchanged 15-second watchdog; no online RPC or run budget changes. A current-source browser recheck passes finite 320-pixel review, recorded regression, keyboard playback and client-denial/rejection clearing. Full accessibility, server authorization and the full browser matrix remain open.
 
 
-## Current end-to-end delivery checkpoint
+## Historical envelope-only delivery checkpoint (113 operations)
 
 The isolated source build compiles with Perry and installs migrations001–051.
 Actual HTTP exercises quarantine, review, Viewer read/write/export restrictions,
@@ -87,3 +95,13 @@ actual final browser workflow pass. Earlier driver/product failures are retained
 Normal artifacts/configuration remain unchanged; DEV-088 remains Partial.
 See [the workflow guide](../94_device_offline_local_workflows.md) for exact entry
 routes, reproducible isolated commands and the remaining payload/schema scope.
+
+## Local payload extension checkpoint (117 operations)
+
+The opt-in extension installs schema52 and adds four exact API operations without
+changing the old six DTOs. Native HTTP13, PostgreSQL23, migration21, real-MFA
+client12 (including TypeScript12/nativeCLI9) and the scoped Chrome workflow have
+separate evidence. Browser200%, full AT/OS-egress and release acceptance remain
+unqualified. Current-source transport hardening and final browser checks are
+tracked in [the workflow guide](../95_local_trace_validation_workflow.md); these
+checks never convert an import into native execution or a Passed test.

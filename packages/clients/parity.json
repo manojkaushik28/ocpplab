@@ -1,5 +1,65 @@
 [
   {
+    "operation": "traceImports.validateCreate",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports/validated",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Explicit opt-in raw processing on the local server only; sanitized fields/schema checks saved in quarantine, no device or test verdict"
+    },
+    "typescript": "client.call(\"traceImports.validateCreate\", ...)",
+    "python": "client.call(\"traceImports.validateCreate\", ...)",
+    "cli": "lab call --operation traceImports.validateCreate",
+    "mcp": "excluded: local payload privacy",
+    "docs": "/docs/api/reference#operation-traceImports-validateCreate"
+  },
+  {
+    "operation": "traceImports.projection",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports/{id}/projection",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Manually inspect selected sanitized fields and pinned local payload checks; no automatic agent/model exposure"
+    },
+    "typescript": "client.call(\"traceImports.projection\", ...)",
+    "python": "client.call(\"traceImports.projection\", ...)",
+    "cli": "lab call --operation traceImports.projection",
+    "mcp": "excluded: local payload privacy",
+    "docs": "/docs/api/reference#operation-traceImports-projection"
+  },
+  {
+    "operation": "traceImports.reviewProjection",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports/{id}/projection/review",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Explicit acknowledgement of BOTH envelope and payload limitations using the current parent revision"
+    },
+    "typescript": "client.call(\"traceImports.reviewProjection\", ...)",
+    "python": "client.call(\"traceImports.reviewProjection\", ...)",
+    "cli": "lab call --operation traceImports.reviewProjection",
+    "mcp": "excluded: local payload privacy",
+    "docs": "/docs/api/reference#operation-traceImports-reviewProjection"
+  },
+  {
+    "operation": "traceImports.exportProjection",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports/{id}/projection/export",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Explicit current export of BOTH reviewed sanitized layers; no raw trace or original identities"
+    },
+    "typescript": "client.call(\"traceImports.exportProjection\", ...)",
+    "python": "client.call(\"traceImports.exportProjection\", ...)",
+    "cli": "lab call --operation traceImports.exportProjection",
+    "mcp": "excluded: local payload privacy",
+    "docs": "/docs/api/reference#operation-traceImports-exportProjection"
+  },
+  {
     "operation": "traceImports.create",
     "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports",
     "ui": {

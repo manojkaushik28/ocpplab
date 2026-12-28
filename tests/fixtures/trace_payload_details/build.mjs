@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {build} from 'esbuild';
+const out=path.resolve(process.argv[2]??'');if(!out.startsWith(path.resolve('.local/qualification/trace-payload-details-')))throw Error('OWNED_OUTPUT_REQUIRED');
+const inputs=['apps/console/trace_payload_details.ts','apps/console/trace_payload_client.ts','packages/contracts/trace_payload_records.ts','packages/contracts/trace_payload_projection.ts','packages/contracts/imported_trace.ts','packages/contracts/trace_import_records.ts'];
+const browser=await build({entryPoints:[inputs[0]],outfile:out+'/browser.js',platform:'browser',format:'esm',bundle:true,metafile:true,logLevel:'silent'});
+if(JSON.stringify(Object.keys(browser.metafile.inputs).sort())!==JSON.stringify([...inputs].sort()))throw Error('CLOSED_BROWSER_DETAILS_REQUIRED');
+const runtime=await build({entryPoints:['tests/fixtures/trace_payload_details/runtime.ts'],outfile:out+'/runtime.cjs',platform:'node',format:'cjs',bundle:true,metafile:true,logLevel:'silent'});
+if(JSON.stringify(Object.keys(runtime.metafile.inputs).sort())!==JSON.stringify([...inputs,'tests/fixtures/trace_payload_details/runtime.ts','tests/fixtures/ocpp201_device_journal_ui/dom.ts'].sort()))throw Error('CLOSED_CONTROLLED_DOM_REQUIRED');
+fs.writeFileSync(out+'/metafiles.json',JSON.stringify({browser:browser.metafile,runtime:runtime.metafile},null,2)+'\n');

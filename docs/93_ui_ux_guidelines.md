@@ -6,7 +6,8 @@ Status: Approved for implementation by the user in this conversation on 2026-12-
 
 ## Visual system
 
-The user's Codex screenshot direction on 2026-12-24 supersedes the earlier green primary palette. Apply **codex-neutral@1** across the public website, signed-in platform and offline documentation viewer. This is an original EV Lab interface using the supplied screenshot as a visual reference; keep our product name, routes, capabilities and terminology.
+The user's Codex screenshot direction on 2026-12-24 supersedes the earlier green primary palette. Apply the current **codex-neutral@2** component baseline below, retaining the
+original neutral palette from codex-neutral@1, across the public website, signed-in platform and offline documentation viewer. This is an original EV Lab interface using the supplied screenshot as a visual reference; keep our product name, routes, capabilities and terminology.
 
 | Token | Light | Dark | Purpose |
 | --- | --- | --- | --- |

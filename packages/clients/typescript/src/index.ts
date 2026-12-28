@@ -38,7 +38,7 @@ export class Client {
   if((op.headers?.required || []).some((name:string)=>!Object.prototype.hasOwnProperty.call(extra,name)))throw new LabError('VALIDATION_FAILED','Required operation headers are missing.');
   const version201=op.path==='ocpp201' || op.path.startsWith('ocpp201/');
   const payload=options.body===undefined?undefined:JSON.stringify(options.body);
-  if(payload!==undefined&&(version201||op.path.startsWith('ocpp201-device/')||op.id==='traceImports.create')&&new TextEncoder().encode(payload).length>operationRequestBytes(op.id,version201?65536:16384))throw new LabError('VALIDATION_FAILED',version201?'Request exceeds 64 KiB.':'Request exceeds this operation’s byte limit.');
+  if(payload!==undefined&&(version201||op.path.startsWith('ocpp201-device/')||op.id==='traceImports.create'||op.id==='traceImports.validateCreate')&&new TextEncoder().encode(payload).length>operationRequestBytes(op.id,version201?65536:16384))throw new LabError('VALIDATION_FAILED',version201?'Request exceeds 64 KiB.':'Request exceeds this operation’s byte limit.');
   const query=new URLSearchParams();
   for(const [key,value]of Object.entries(options.query || {})){if(!(op.query || []).includes(key))throw new LabError('VALIDATION_FAILED','Unknown query parameter: '+key);query.set(key,String(value));}
   const path=op.path.replace('{id}',options.id || '');

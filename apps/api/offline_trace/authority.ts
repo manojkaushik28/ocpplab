@@ -7,9 +7,23 @@ const capabilities:Record<TraceImportOperation,'read'|'write'|'export'>={
  'traceImports.create':'write','traceImports.list':'read','traceImports.get':'read',
  'traceImports.review':'write','traceImports.delete':'write','traceImports.export':'export'
 };
+export type TracePayloadAuthorityOperation='traceImports.validateCreate'|'traceImports.projection'|'traceImports.reviewProjection'|'traceImports.exportProjection';
+const payloadCapabilities:Record<TracePayloadAuthorityOperation,'read'|'write'|'export'>={
+ 'traceImports.validateCreate':'write','traceImports.projection':'read',
+ 'traceImports.reviewProjection':'write','traceImports.exportProjection':'export'
+};
 /** Actual current scoped authority. A decoder brand or supplied role is no grant. */
 export async function traceAuthority(client:Client,scope:Scope,operation:TraceImportOperation):Promise<{scope:Scope;checkFresh:()=>void}>{
  if(!Object.keys(capabilities).includes(operation))throw new ControlError(403,'ACCESS_DENIED','Trace import operation unavailable.');const capability=capabilities[operation];
+ return authorize(client,scope,operation,capability);
+}
+/** Separate exact operations: an existing envelope credential cannot inherit
+ * projected content or transient raw processing authority. Not a route grant. */
+export async function tracePayloadAuthority(client:Client,scope:Scope,operation:TracePayloadAuthorityOperation):Promise<{scope:Scope;checkFresh:()=>void}>{
+ if(!Object.keys(payloadCapabilities).includes(operation))throw new ControlError(403,'ACCESS_DENIED','Trace payload operation unavailable.');
+ return authorize(client,scope,operation,payloadCapabilities[operation]);
+}
+async function authorize(client:Client,scope:Scope,operation:string,capability:'read'|'write'|'export'):Promise<{scope:Scope;checkFresh:()=>void}>{
  const current=await verifyScope(client,scope.principal,scope.workspaceId,scope.environmentId,scope.acr,scope.authority);
  if(capability==='write'&&!mayWrite(current.role))throw new ControlError(403,'ACCESS_DENIED','Operator access is required.');
  let checkFresh=()=>{};

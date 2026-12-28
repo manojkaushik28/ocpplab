@@ -86,3 +86,28 @@ The approved hosted policy requires MFA for administrators and permits voluntary
 Queued/active work captures membership and account assurance at admission. Monotonic revisions prevent removal/restoration or an MFA preference toggle from reviving that authorization. Membership transitions revoke existing developer grants in the workspace; MFA-policy transitions revoke that account’s grants across workspaces. Fresh grants require a human MFA session. Exact generation, expiry, operation, role ceiling and workspace/environment are checked before new machine dispatch.
 
 A dedicated Keycloak client with realm `view-users` read permission checks only the exact service-credential owner on each request/dispatch. It cannot write users and holds no master/bootstrap credentials. Observed disabled/deleted/unverified owners cause durable credential revocation; transient status failures fail closed without revoking valid grants. There is no positive owner-status cache. Commands already sent cannot be recalled. See [the detailed lifecycle and limitations](30_authority_lifecycle_qualification.md).
+
+## Explicit local trace-processing permission
+
+Raw trace processing requires a separate per-submission consent and selected
+approved baseline. Its dedicated authenticated reader accepts only the local
+deployment and an actual loopback socket, never a claimed Host/Forwarded header.
+The current operation is checked before raw admission and again in the scoped
+transaction; raw text is excluded from request/idempotency snapshots, logs,
+audit bodies and persisted content. Only the server constructs validation results.
+
+| Exact operation | Current permission | Content boundary |
+| --- | --- | --- |
+| `traceImports.validateCreate` | Operator/Administrator plus explicit consent | Transient local input; sanitized product committed atomically |
+| `traceImports.projection` | Scoped read; Viewer needs both reviews | Selected fields and original bounded payload-check report |
+| `traceImports.reviewProjection` | Operator/Administrator, explicit acknowledgement and current quoted revision | Both review layers; no validation/effect acceptance implied |
+| `traceImports.exportProjection` | Exact export scope and current export entitlement; both reviews | Safe fields/report only |
+
+Credentials with old-only operation ceilings do not inherit these operations.
+The current-MFA SDK evidence uses genuinely issued exact ceilings; actual
+pre-upgrade credential birth continuity remains separately tracked. All four new
+operations are excluded from MCP discovery/calls even when an API credential
+names them. Fleet-chat evidence selection does not ingest these tables. The
+confirmed MCP-write decision remains independent and unselected. Client redirects
+must be denied for this sensitive path; no raw input may follow a redirect to a
+third-party destination.

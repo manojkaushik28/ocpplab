@@ -59,6 +59,6 @@ function stdinBytes(limit:number):Promise<Buffer>{
  });
 }
 export async function jsonInput(path:string,limit=REQUEST_BYTES,unique=false,operationId=''):Promise<unknown>{
- if(!path || !Number.isInteger(limit)||limit<1||limit>(operationId==='traceImports.create'?operationRequestBytes(operationId,0)+2048:OFFLINE_REQUEST_BYTES+2048))throw new InputError('INPUT_CONFIG','Use a valid JSON input source.');
+ if(!path || !Number.isInteger(limit)||limit<1||limit>((operationId==='traceImports.create'||operationId==='traceImports.validateCreate')?operationRequestBytes(operationId,0)+2048:OFFLINE_REQUEST_BYTES+2048))throw new InputError('INPUT_CONFIG','Use a valid JSON input source.');
  return decode(path==='-'?await stdinBytes(limit):fileBytes(path,limit),unique);
 }

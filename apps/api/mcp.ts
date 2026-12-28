@@ -8,7 +8,10 @@ export const MCP_VERSION='2025-11-25';
 const toolName=(op:Operation)=>op.id.replace(/\./g,'_');
 function allowed(account:Account):Operation[] {
  const scopes=account.credential?.scopes || [];
- return OPERATIONS.filter(op=>op.capability!=='write' && scopes.includes(op.capability) && account.credential!.operations.includes(op.id));
+ // The local transient-processing approval excludes automatic payload-report
+ // exposure to agents, even when an API credential names these exact reads.
+ const privatePayload=['traceImports.validateCreate','traceImports.projection','traceImports.reviewProjection','traceImports.exportProjection'];
+ return OPERATIONS.filter(op=>!privatePayload.includes(op.id) && op.capability!=='write' && scopes.includes(op.capability) && account.credential!.operations.includes(op.id));
 }
 function inputSchema(op:Operation):unknown {
  const properties:Record<string,unknown>={};

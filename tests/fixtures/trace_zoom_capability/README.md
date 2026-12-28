@@ -1,0 +1,13 @@
+# Genuine browser zoom capability — NotRun
+
+The one installed-Chrome attempt completed in12.122 seconds with clean teardown. Chrome159.0.8154.113 exposed no target for the owned MV3 worker; consequently neither `chrome.tabs.setZoom`/`getZoom` nor page DPR/layout measurements were reached. The report remains **NotRun**, not a failed product-layout result and not evidence that the Tabs API itself is broken.
+
+Chrome's [June2025 extension update](https://developer.chrome.com/blog/extension-news-june-2025) and [Chromium announcement](https://groups.google.com/a/chromium.org/g/chromium-extensions/c/1-g8EFx2BBY) document removal of `--load-extension` in official branded builds beginning with Chrome137. The owned log did not emit a literal blocked-flag warning; that absence is recorded rather than invented. After this bounded mechanism failed, no flag-policy bypass, replacement browser, GUI extension installation, dependency, CSS zoom, device-scale or page-scale substitute was attempted.
+
+The probe source is `tests/trace_zoom_capability.py/.mjs` plus `worker.js`. It uses a fresh owned profile and a static loopback page only. The manifest declares just the exact owned loopback origin/port; it has no `tabs`, storage, scripting or all-URLs permission, no content scripts, remote code or tab enumeration. Its worker creates its own tab, verifies the exact URL and uses automatic/per-tab browser zoom. The controller requires official `getZoom===2`, doubled DPR, halved layout width, unchanged outer width and visual scale1 before any genuine200% claim.
+
+The [Tabs API](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-setZoom) is available to service workers and extension pages. Automatic mode delegates scaling to the browser; manual mode would require extension-provided page scaling and is intentionally not used. [Unified headless Chrome](https://developer.chrome.com/docs/automation-and-testing/headless) does not establish this installed branded build's unpacked-extension loading capability by itself.
+
+The retained report is `.local/qualification/trace-zoom-capability-gkh7tohz/report.json`, SHA256 `947448c1c6e3b7fb486bfdb88f6bd7a3a55fb61bb122170d498fa8361ea5b256`. Both child groups and the static thread exited, both ports closed, the fresh profile/private descriptor were removed, and protected164/source/Chrome hashes were unchanged. No product API, PostgreSQL, raw trace, normal profile, product source or site was used or edited.
+
+The earlier nine mandatory actual payload-browser checks remain separately Passed. Genuine200% product testing remains unqualified; no product retry is justified by this unsupported probe mechanism.

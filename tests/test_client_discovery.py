@@ -28,7 +28,15 @@ class ClientDiscovery(unittest.TestCase):
     self.assertIn(row['ui']['renderer'],routes);self.assertTrue(row['ui']['route'].startswith('/w/{workspaceId}/e/{environmentId}/'))
     if row['ui']['renderer'].endswith(('/station-detail','/run-detail','/session-detail')):self.assertTrue(row['ui']['route'].endswith('/{sessionId}' if op['id'].startswith('sessioncost.') else '/{id}'))
    else:self.assertIsNone(row['ui']['route']);self.assertIsNone(row['ui']['renderer']);self.assertTrue(row['ui']['description'])
-   self.assertEqual(row['mcp']=='excluded: read-only MCP',op['capability']=='write')
+   if op['id'] in {'traceImports.validateCreate','traceImports.projection','traceImports.reviewProjection','traceImports.exportProjection'}:self.assertEqual(row['mcp'],'excluded: local payload privacy')
+   else:self.assertEqual(row['mcp']=='excluded: read-only MCP',op['capability']=='write')
+ def test_composed_tombstone_response_requires_closed_complete_variants(self):
+  response=copy.deepcopy(next(op for op in self.catalog['operations']if op['id']=='traceImports.validateCreate')['response'])
+  self.assertTrue(generator.complete_response(response))
+  missing=copy.deepcopy(response);missing['oneOf'][1].pop('required');self.assertFalse(generator.complete_response(missing))
+  opened=copy.deepcopy(response);opened['oneOf'][1]['additionalProperties']=True;self.assertFalse(generator.complete_response(opened))
+  inconsistent=copy.deepcopy(response);inconsistent['oneOf'][1]['required'].pop();self.assertFalse(generator.complete_response(inconsistent))
+  self.assertFalse(generator.complete_response({'required':'record','properties':{'record':{}}}))
  def test_actual_generation_detects_drift_without_rewriting_artifacts(self):
   with tempfile.TemporaryDirectory(prefix='evlab-discovery-') as name:
    root=Path(name);shutil.copytree(ROOT/'packages/contracts',root/'packages/contracts');(root/'node_modules').symlink_to(ROOT/'node_modules',target_is_directory=True)

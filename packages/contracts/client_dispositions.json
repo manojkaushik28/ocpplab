@@ -679,6 +679,30 @@
       "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
       "renderer": "/w/pilot/e/local/trace-replay",
       "description": "Scoped sanitized-envelope export; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "traceImports.validateCreate": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Explicit opt-in raw processing on the local server only; sanitized fields/schema checks saved in quarantine, no device or test verdict"
+    },
+    "traceImports.projection": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Manually inspect selected sanitized fields and pinned local payload checks; no automatic agent/model exposure"
+    },
+    "traceImports.reviewProjection": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Explicit acknowledgement of BOTH envelope and payload limitations using the current parent revision"
+    },
+    "traceImports.exportProjection": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Explicit current export of BOTH reviewed sanitized layers; no raw trace or original identities"
     }
   }
 }

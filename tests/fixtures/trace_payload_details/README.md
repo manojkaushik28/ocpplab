@@ -1,0 +1,13 @@
+# Retained safe-field details panel
+
+`python3 tests/trace_payload_details_test.py -v` checks strict TypeScript, the six-module browser graph and eight-module controlled DOM graph, then 30 lifecycle/rendering/port cases under network/timer tripwires. This is controlled DOM evidence rather than actual-browser, layout, accessibility, current-IAM or private-schema qualification.
+
+The unmounted API is `mountTracePayloadDetails(host, context, selection, request, ports)`. Selection is either null or `{record, envelope}` with an actual branded sanitized envelope. Ports are `assertCurrent()`, `onReviewed(updatedRecord)` and `download(json, filename)`. The binding exposes `load()`, `clear()`, `invalidate()` and `dispose()`.
+
+Mount makes no request. Loading and paging are explicit; each window contains at most 16 events and each safe-field JSON preview at most 4,096 characters. Truncated previews are labelled, without pretending the displayed snippet is the full event. Text-only rendering distinguishes local payload-schema checks from source authenticity, full wire/protocol behavior, device effects and test acceptance. Declared clocks, units, multipliers, missing units and omissions remain explicit rather than normalized or invented.
+
+Review starts with an unchecked acknowledgement, uses metadata from the latest successful load and the standalone client's original quoted revision, and is unavailable to Viewer. The panel clears its rendered payload and review-response reference before awaiting the parent's metadata refresh. A callback that disposes/replaces the panel cannot cause stale repainting. Export is explicit, requires both reviews and the export hint, fetches/decodes a fresh server detail, rechecks current selection immediately before the downloader and never creates a Blob/file itself.
+
+Scope/access/display-budget guards, signals, generation and host ownership prevent late responses from repopulating cleared content. Visibility loss, invalidation, replacement and disposal abort pending requests and clear the content. Denied/expired responses discard prior success; other failures retain no displayed success and require explicit reload. A clear/cancellation cannot promise that a previously submitted review did not complete.
+
+The parent owns the expiry timer and must invalidate on display-budget/current-selection/access changes. This panel samples no clock and starts no timers, storage, automatic loads/retries, model calls, fetch or API routes. Dropping references and DOM content is not physical RAM-erasure evidence. The existing workspace, client mount, build, catalog and API remain unchanged.

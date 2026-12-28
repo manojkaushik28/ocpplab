@@ -7,6 +7,20 @@ import re
 from pathlib import Path
 import subprocess
 ROOT=Path(__file__).resolve().parents[1]
+PRIVATE_PAYLOAD_OPERATIONS={'traceImports.validateCreate','traceImports.projection','traceImports.reviewProjection','traceImports.exportProjection'}
+
+def complete_response(schema):
+    if not isinstance(schema,dict):return False
+    def required_fields(value):
+        required=value.get('required');properties=value.get('properties')
+        return isinstance(required,list) and bool(required) and isinstance(properties,dict) and all(isinstance(key,str) and key in properties for key in required) and len(required)==len(set(required))
+    if required_fields(schema):return True
+    branches=schema.get('oneOf')
+    return isinstance(branches,list) and len(branches)>1 and all(isinstance(branch,dict) and branch.get('type')=='object' and branch.get('additionalProperties') is False and required_fields(branch) for branch in branches) and len({tuple(sorted(branch['required'])) for branch in branches})==1
+
+def mcp_disposition(op):
+    if op['id'] in PRIVATE_PAYLOAD_OPERATIONS:return 'excluded: local payload privacy'
+    return 'excluded: read-only MCP' if op['capability']=='write' else op['id'].replace('.','_')
 
 def validate_catalog(catalog,dispositions):
     ops=catalog.get('operations',[])
@@ -17,7 +31,7 @@ def validate_catalog(catalog,dispositions):
     for op in ops:
         if op['capability'] not in ('read','write','export') or op['method'] not in ('GET','POST','PATCH','DELETE'):raise RuntimeError('Unknown operation classification.')
         if op['method']=='DELETE' and (op['id']!='traceImports.delete' or op['path']!='trace-imports/{id}' or op['capability']!='write' or op.get('body') or not op.get('headers')):raise RuntimeError('Unreviewed DELETE operation contract.')
-        if not op.get('response',{}).get('required') or not op.get('errors',{}).get('required'):raise RuntimeError('Released operation lacks a complete response/error contract.')
+        if not complete_response(op.get('response')) or not complete_response(op.get('errors')):raise RuntimeError('Released operation lacks a complete response/error contract.')
         if (op['successStatus']==202)!=op['asynchronous']:raise RuntimeError('Accepted operation lifecycle disagrees with status.')
         if op.get('idempotency') and (op['capability']!='write' or not op.get('body')):raise RuntimeError('Invalid idempotent mutation contract.')
         header_parameters(op)
@@ -44,7 +58,7 @@ def main():
     compiled=cache/'compiled/packages/contracts'
     # This is a closed contract-only module graph. Reject unexpected imports
     # rather than evaluating arbitrary product/service modules in the generator.
-    allowed={'catalog','operation_schemas','reference','local','triggers','test_price_schemas','ocpp201_schemas','ocpp201_runtime','ocpp201_capability','ocpp201_device_journal_schema','ocpp201_device_journal_capability','ocpp201_device_workflow_schema','ocpp201_device','trace_import_records'}
+    allowed={'catalog','operation_schemas','reference','local','triggers','test_price_schemas','ocpp201_schemas','ocpp201_runtime','ocpp201_capability','ocpp201_device_journal_schema','ocpp201_device_journal_capability','ocpp201_device_workflow_schema','ocpp201_device','trace_import_records','trace_payload_records','trace_payload_projection','imported_trace'}
     for name in sorted(allowed):
         source=(compiled/(name+'.js')).read_text()
         def rewrite(match):
@@ -52,7 +66,7 @@ def main():
             if target not in allowed:raise RuntimeError('Unexpected client contract import; review the closed generator graph.')
             return "from './"+target+".mjs'"
         source=re.sub(r"from ['\"]\./([A-Za-z_][A-Za-z0-9_]*)['\"]",rewrite,source)
-        if re.search(r"(?:from\s+|import\s*\()['\"](?!\./(?:catalog|operation_schemas|reference|local|triggers|test_price_schemas|ocpp201_schemas|ocpp201_runtime|ocpp201_capability|ocpp201_device_journal_schema|ocpp201_device_journal_capability|ocpp201_device_workflow_schema|ocpp201_device|trace_import_records)\.mjs['\"])",source):raise RuntimeError('Unreviewed client module import.')
+        if re.search(r"(?:from\s+|import\s*\()['\"](?!\./(?:catalog|operation_schemas|reference|local|triggers|test_price_schemas|ocpp201_schemas|ocpp201_runtime|ocpp201_capability|ocpp201_device_journal_schema|ocpp201_device_journal_capability|ocpp201_device_workflow_schema|ocpp201_device|trace_import_records|trace_payload_records|trace_payload_projection|imported_trace)\.mjs['\"])",source):raise RuntimeError('Unreviewed client module import.')
         (cache/(name+'.mjs')).write_text(source)
     result=subprocess.run(['node','--input-type=module','-e',
       "const m=await import('./.local/catalog-runtime/catalog.mjs');process.stdout.write(JSON.stringify(m.catalog()));"],cwd=ROOT,capture_output=True,text=True,check=True)
@@ -83,10 +97,10 @@ def main():
         for code,label in [('400','Invalid request/cursor'),('401','Expired/revoked/missing credential'),('403','Insufficient capability or role'),('404','Unavailable resource in verified scope'),('406','Unsupported contract revision'),('409','Input/revision/idempotency conflict'),('410','Expired evidence or unsafe legacy event cursor'),('413','Bounded request size exceeded'),('415','Use application/json'),('429','Admission capacity exceeded'),('503','Dependency unavailable; do not assume an action succeeded')]:
             responses[code]={'description':label,'headers':headers,'content':{'application/json':{'schema':op['errors']}}}
         entry={'operationId':op['id'],'summary':op['title'],'parameters':parameters,'security':[{'bearer':[]}],
-          'x-required-capability':op['capability'],'x-asynchronous':op['asynchronous'],'x-ui-disposition':dispositions[op['id']],'x-mcp-disposition':'excluded: read-only MCP' if op['capability']=='write' else op['id'].replace('.','_'),'responses':responses}
+          'x-required-capability':op['capability'],'x-asynchronous':op['asynchronous'],'x-ui-disposition':dispositions[op['id']],'x-mcp-disposition':mcp_disposition(op),'responses':responses}
         if op.get('body'):entry['requestBody']={'required':True,'content':{'application/json':{'schema':op['body']}}}
         paths.setdefault(route,{})[op['method'].lower()]=entry
-        parity.append({'operation':op['id'],'api':route,'ui':dispositions[op['id']],'typescript':'client.call("'+op['id']+'", ...)', 'python':'client.call("'+op['id']+'", ...)', 'cli':'lab call --operation '+op['id'], 'mcp':op['id'].replace('.','_') if op['capability']!='write' else 'excluded: read-only MCP', 'docs':'/docs/api/reference#operation-'+op['id'].replace('.','-')})
+        parity.append({'operation':op['id'],'api':route,'ui':dispositions[op['id']],'typescript':'client.call("'+op['id']+'", ...)', 'python':'client.call("'+op['id']+'", ...)', 'cli':'lab call --operation '+op['id'], 'mcp':mcp_disposition(op), 'docs':'/docs/api/reference#operation-'+op['id'].replace('.','-')})
     outputs[target/'openapi.json']=json.dumps({'openapi':'3.1.0','info':{'title':'EV Lab local developer API','version':catalog['revision']},'paths':paths,'components':{'securitySchemes':{'bearer':{'type':'http','scheme':'bearer'}}}},indent=2)+'\n'
     outputs[target/'parity.json']=json.dumps(parity,indent=2)+'\n'
     provenance_names=[*('packages/contracts/'+name+'.ts' for name in sorted(allowed)),'scripts/generate_clients.py','packages/contracts/client_dispositions.json','packages/contracts/operation_limits.ts']

@@ -4,6 +4,7 @@ import {schemaField} from './evidence';
 import { readFileSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { Validator } from 'jsonschema';
+import {assertOcpp16ContextSchema,validateOcpp16Context} from './ocpp16-schema-context';
 import WebSocket from 'ws';
 
 export const OCPP_LIMITS = { frameBytes: 65536, outstanding: 8, timeoutMs: 30000, history: 4096,
@@ -102,6 +103,7 @@ export class Schemas {
         throw new Error('Local OCPP schema differs from the approved artifact. Run standards:fetch.');
       }
       const name=artifact.path.slice('schemas/json/'.length,-5),schema=JSON.parse(bytes.toString('utf8'));
+      assertOcpp16ContextSchema(schema);
       this.schemas.set(name,schema);this.references.set(name,{schemaId:schema.id,schemaPath:artifact.path,schemaSha256:artifact.sha256});
     }
     if (this.schemas.size !== manifest.json_schema_count) throw new Error('Incomplete approved schema bundle.');
@@ -120,7 +122,7 @@ export class Schemas {
     const schema=this.schemas.get(action+(response?'Response':''));
     if(!schema)throw new ProtocolFault('NotImplemented','Action has no pinned schema.');
     bounded(payload);
-    const errors=this.validator.validate(payload,schema).errors;
+    const errors=validateOcpp16Context(this.validator,payload,schema).errors;
     const items=errors.slice(0,32).map(error=>{
       const path=error.name==='required' && typeof error.argument==='string'?error.property+'.'+error.argument:error.property;
       const rule=/^[A-Za-z]{1,32}$/.test(error.name)?error.name:'schema';
@@ -140,7 +142,7 @@ export class Schemas {
     if (!schema) throw new ProtocolFault('NotImplemented', 'Action has no pinned schema.');
     bounded(payload);
     // No remote schema retrieval, generated code or caller-supplied schema is used.
-    return this.validator.validate(payload,schema).errors.map(error=>({field:schemaField(error.property,schema),rule:error.name}));
+    return validateOcpp16Context(this.validator,payload,schema).errors.map(error=>({field:schemaField(error.property,schema),rule:error.name}));
   }
   validate(action: string, payload: unknown, response = false): string[] {
     return this.issues(action,payload,response).map(error=>`${error.field}: ${error.rule}`);

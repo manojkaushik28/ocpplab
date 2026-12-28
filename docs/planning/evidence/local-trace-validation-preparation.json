@@ -1,0 +1,68 @@
+{
+  "format": "local-trace-validation-preparation@1",
+  "ownerApprovedOn": "2026-12-28",
+  "state": "UnmountedPreparation_NotFeatureAcceptance",
+  "mountedOperations": 0,
+  "rawPersistence": "NotImplementedAndNotAuthorized",
+  "intendedPersistence": "SanitizedProjectionsOnly",
+  "hostedEnabled": false,
+  "automaticModelTransport": false,
+  "native": "NotRun",
+  "currentIAM": "NotRun",
+  "persistence": "NotRun",
+  "actualBrowser": "NotRun",
+  "checks": {
+    "projection": {
+      "status": "PassedFiniteControlled",
+      "assertedConditions": 69,
+      "receipt": ".local/dev046-trace-payload-projection/review.json",
+      "receiptSha256": "d3466cda1af1ee75d6eba85585982809c87efaf29af9db80e28484d42b392bb9"
+    },
+    "consentUI": {
+      "status": "PassedFiniteControlled",
+      "assertedConditions": 45,
+      "receipt": ".local/dev046-trace-payload-validation-ui/review-shared-v2.json",
+      "receiptSha256": "785d58ec0f285aaa2c3311b4efc7e275631ee6c5e5cf2918b7b33c67ff85bf0c"
+    },
+    "transientReader": {
+      "status": "PassedFiniteControlled",
+      "assertedConditions": 59,
+      "receipt": ".local/dev046-trace-validated-reader/review.json",
+      "receiptSha256": "9362f2e35dac5f11700552a96fe9f097dd2a309be326d7ea193eaf8b08ac168f"
+    },
+    "aggregate201": {
+      "status": "PassedFiniteControlled",
+      "assertedConditions": 20,
+      "receipt": ".local/qualification/trace-payload-validation-aggregate-201-receipt.json",
+      "receiptSha256": "e905893e404ed274067c331b194210f642bd7079666d30894d4ca2a951594781"
+    },
+    "privateSchemaAndAggregate": {
+      "status": "PassedFiniteNode",
+      "selectedSchemas": 32,
+      "adapterConditions": 20,
+      "aggregateConditions": 20,
+      "seconds": 3.203,
+      "receipt": ".local/qualification/trace-payload-validation-complete-node-receipt.json",
+      "receiptSha256": "f2c3848e47cfb7e180e159d8eb7eddd5baab0214a7b7bdb4afd248e190e88563",
+      "mounted": false,
+      "native": false
+    }
+  },
+  "private16Compatibility": {
+    "state": "PassedFiniteNodeAndNativeLeaf",
+    "scope": "Per-call context for verified reference-free56schema bundle only; original schema bytes IDs hashes options and paths unchanged; no globals/dependencies modified",
+    "nativeBodyReport": ".local/ocpp16-context-compatibility/import-v2/body-report.json",
+    "nativeBodyReportSha256": "72cb93a3df4ab635fb49224708cce08f98e1013e795156b0a4c2999a9b3a6811",
+    "nativeSeconds": 0.031,
+    "generalReferenceResolver": "NotImplementedOrClaimed",
+    "historicalRequireLeaf": {
+      "report": ".local/ocpp16-context-compatibility/native-body-report.json",
+      "sha256": "6ff20a1e0dd510fc060938a067bf7272d52850978e4ab23a918c64002aaedfc7",
+      "scope": "Passed narrow leaf; later fullMain refused CommonJS require syntax, not a fullMain pass"
+    },
+    "currentImport": "Static namespace; no schema or global semantics changed",
+    "fullMain": "ReplacementCompileInProgress_NotQualified"
+  },
+  "historicalScopeNotice": "Preserved original preparation/113 artifact scopes; current117/schema52 integration is recorded separately without relabelling these observations.",
+  "currentSuccessorEvidence": "docs/planning/evidence/local-trace-validation-integration.json"
+}

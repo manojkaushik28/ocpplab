@@ -58,13 +58,13 @@ class Client:
         raw=None
         if body is not None:
             raw=json.dumps(body,ensure_ascii=False,separators=(',',':')).encode('utf8');headers['Content-Type']='application/json'
-            if len(raw)>(33554496 if operation_id=='traceImports.create' else 65536 if version201 or operation_id=='devicePlans201.create' else 16384):raise LabError('VALIDATION_FAILED','Request exceeds this operation byte limit.')
+            if len(raw)>(33554944 if operation_id=='traceImports.validateCreate' else 33554496 if operation_id=='traceImports.create' else 65536 if version201 or operation_id=='devicePlans201.create' else 16384):raise LabError('VALIDATION_FAILED','Request exceeds this operation byte limit.')
         if idempotency_key:headers['Idempotency-Key']=idempotency_key
         headers.update(extra)
         try:response=self.opener.open(Request(url,data=raw,headers=headers,method=op['method']),timeout=self.request_timeout)
         except HTTPError as error:response=error
         with response:
-            limit=33570880 if operation_id=='traceImports.get' else 16777216 if operation_id in ('deviceResults201.journal','traceImports.export') or version201 else 5242880
+            limit=33587200 if operation_id in ('traceImports.validateCreate','traceImports.projection','traceImports.reviewProjection','traceImports.exportProjection') else 33570880 if operation_id=='traceImports.get' else 16777216 if operation_id in ('deviceResults201.journal','traceImports.export') or version201 else 5242880
             text=response.read(limit+1)
             if len(text)>limit:raise LabError('RESULT_TOO_LARGE','Narrow the requested evidence.')
             try:value=json.loads(text)

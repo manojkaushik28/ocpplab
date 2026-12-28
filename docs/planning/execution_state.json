@@ -1,7 +1,7 @@
 {
   "mode": "Automatic continuation authorized by the owner",
   "currentTask": "DEV-046",
-  "stage": "Graphify local AST map and localquery smoke complete in openPR3(head250d012), currentCI passed. Parallel device/offline source is mounted at local-v1.29/113/schema051; normalv1.28/95/schema049 remains unchanged and ready200. Offline envelope workflow is usable in the isolated build: actual nativeMainHTTP, nativeCLI(schema/help+17calls),49\u219251 upgrade/rollback and installedChrome save/review/reload/playback/download/delete/tombstone pass. Whole107default methods pass withone optionalcache skip onv3; finalv4 one-asset row callback fix passes4affected methods plusactualbrowser. Device writer remainsPartial: controlledhost18 pass, boundednative firstSetVariables timeout at unchanged3s(3716.143ms submit), otherthreeNotRun. No runtime/budget substitution. Full payload projections/schema validation/currentIAM/every-client/AT/OSegress/release/normalactivation remainopen. D05 awaitsowner; continue all independent unblocked work automatically.",
+  "stage": "Current source local-v1.30/117/schema52 mounts opt-in local trace payload validation alongside default browser-only envelope review. Finite nativeHTTP13, retainedPG23, migration21, real-MFA clients12, actual113-born credential continuity10 and final V5 browser10 mandatory checks pass; their differing scopes are not summed into release acceptance. Same-token113-to117 continuity does not qualify preserved normal95-born credentials. Normal local-v1.28/95/schema049 remains unmodified and unactivated. Device workflow stays blocked beforeReady at OriginalSupervisorStartup/Unavailable; inner cause unproven, native four-control3s timing unresolved, no successful command/Finish/journal claim. Current source UI baseline is codex-neutral@2; historical@1 UI receipts retain their original scope. Actual200percent zoom for the mounted validation workflow, full AT/contrast, OS-egress/storage, every-client/lifecycle and normal activation remain open. D05 remains parked; no routine owner permission is needed for unblocked engineering.",
   "lastQualifiedTask": "DEV-044 independent pinned native OCPP 2.0.1 validator",
   "lastQualificationTests": 167,
   "lastEvidence": "docs/planning/evidence/dev044-native-validator.json",
@@ -24,7 +24,7 @@
   },
   "carryForward": {
     "DEV-007": "Complete screen-reader/whole contrast and every applicable role/state/account/invitation transition and release-qualified acceptance. Actual200-percent Settings zoom and finite keyboard/mobile lifecycle observations are now recorded; they do not qualify the entire task or a newer authentication source build.",
-    "DEV-008": "Complete credential/accessibility and every account/invitation/role/state transition, including browser invitation acceptance, full screen-reader/contrast/motion and release acceptance. Recorded finite Team keyboard/focus/error/mobile/actual200-percent checks do not close those broader branches or qualify newer authentication source.",
+    "DEV-008": "Complete credential/accessibility and every account/invitation/role/state transition, including browser invitation acceptance, full screen-reader/contrast/motion and release acceptance. Recorded finite Team keyboard/focus/error/mobile/actual200-percent checks do not close those broader branches or qualify newer authentication source. Actual113-born credential continuity10 is qualified; normal95-born continuity remainsNotRun.",
     "DEV-009": "Complete every applicable target/role/state and assistive-technology/contrast/release-qualified acceptance beyond the recorded finite target-choice keyboard/focus/error/mobile/actual200-percent observations. External enrollment remains its later gated task.",
     "DEV-010": "Complete every applicable health/capacity role/state, full assistive-technology/contrast and release acceptance beyond the finite recorded Health panel observations. One internal run is not ten-online/two-concurrent capacity-exhaustion or commercial billing proof.",
     "DEV-013": "Interactive success/empty/error transitions, full contrast review and actual 200-percent zoom pending",
@@ -66,10 +66,11 @@
     "DEV-052": "ProxyTest/RoamingTest and additional approved-version adapters; broader cache/local-list/device-command policies; complete FR-FLT-007/SCN-27/AC-27/every-client/role/state/private-mobile/AT/contrast/actual-zoom/motion and release/performance acceptance. No physical ClearCache or offline cache-hit charging claim.",
     "DEV-053": "ProxyTest/RoamingTest, live OCPI party/imported tariffs and physical/additional protocol adapters; tiers/parking/demand/proration/multiple taxes/additional currency precision and billing/payment behavior; broader capture/role/state/client/AT/contrast/motion/performance and full FR-FLT-008/SCN-27/AC-27/release acceptance.",
     "DEV-045": "Finish the remaining lifecycle/high-water/profile/recovery, every client/role/state, full rendered accessibility and SCN/AC/release matrix. Live-prefix journal, additional device actions, later protocols and physical/external/provider/hosted work retain their own scopes and gates.",
-    "DEV-046": "Resolve and qualify native controls within the approved3second RPC budget, using equivalent actual-SQL Node comparison and measured critical paths. Complete owned-pair reconnect/offline replay and active/deferred controls, original-owner loss, cancellation, retention, restart and uncertainty on native/PostgreSQL/current-IAM builds. Finish and integrate separately authored immutable comparison plans, whole semantic original readers, complete terminal inventory and independent result evaluation. Then integrate exact API/catalog grants, worker lifecycle, CLI/SDK/read-only MCP/console and final source-only fresh Main/release acceptance. Physical/external, later baseline/profile selections, hosted/provider and publication gates remain explicit."
+    "DEV-046": "Resolve and qualify native controls within the approved3second RPC budget, using equivalent actual-SQL Node comparison and measured critical paths. Complete owned-pair reconnect/offline replay and active/deferred controls, original-owner loss, cancellation, retention, restart and uncertainty on native/PostgreSQL/current-IAM builds. Finish and integrate separately authored immutable comparison plans, whole semantic original readers, complete terminal inventory and independent result evaluation. Then integrate exact API/catalog grants, worker lifecycle, CLI/SDK/read-only MCP/console and final source-only fresh Main/release acceptance. Physical/external, later baseline/profile selections, hosted/provider and publication gates remain explicit.",
+    "DEV-088": "Complete remaining every-client/current-IAM/role/state coverage, actual200percent zoom for the mounted validation workflow, full assistive-technology/contrast/accessibility, OS-wide egress/storage observation and SCN-11/AC-11/release acceptance before normal activation. Normal95-born credential continuity remainsNotRun. The reviewed payload projection is a closed selected subset, not runnable raw replay or differential-CSMS evidence; all protocol variants, physical effects, source authenticity and certification stay unqualified. Preserve local-only opt-in processing, the no-model/no-third-party boundary, original limits and no-dispatch envelope playback."
   },
   "continuation": "Continue through unblocked tasks in dependency order; retain incomplete checks and existing activation/deployment gates.",
-  "activeUIChange": "codex-neutral@1. Retrospective cost total/breakdown first, technical inspectors collapsed, readable Unknown reasons, scoped mobile fingerprint wrapping and compact summary separation. Focused final-build 390px and actual 200% evidence is separate; full AT/contrast/motion/roles/states acceptance remains open.",
+  "activeUIChange": "codex-neutral@2 current source, retaining the original neutral palette and current shared component conventions. Final isolated V5 local-validation browser workflow passes ten mandatory checks including375px/reduced-motion and keyboard review; its actual200percent zoom remainsNotRun. Historical codex-neutral@1 Team/result/journal zoom/AX observations stay scoped to those older components and do not qualify this mounted workflow. Full AT/contrast/OS-egress and every role/state remain open.",
   "browserPermission": "Owner explicitly approved browser testing of local disposable workspaces, desktop/mobile/forms/keyboard/themes.",
   "modelSelection": {
     "provider": "anthropic",
@@ -1262,5 +1263,36 @@
     "status": "ACTIVE",
     "cadence": "Hourly heartbeat; meaningful milestones only",
     "stop": "All authorized unblocked work complete, cancelled, or genuinely blocked; preserve durable checkpoint"
+  },
+  "approvedLocalTraceValidation": {
+    "approvedOn": "2026-12-28",
+    "scope": "Opt-in transient raw processing only on local EV Lab server; save sanitized projections only; browser-only default; no model or third-party transport",
+    "spec": "docs/specs/local_trace_payload_validation.md",
+    "implementation": "MountedInSource117Schema52_PassedFinite_WholeFeaturePartial_Normal95NotActivated",
+    "evidence": "docs/planning/evidence/local-trace-validation-integration.json",
+    "workflowGuide": "docs/95_local_trace_validation_workflow.md",
+    "actualCheckpoints": {
+      "nativeHTTP": 13,
+      "retainedPG": 23,
+      "migration": 21,
+      "realMFAClients": 12,
+      "preUpgrade113BirthContinuity": 10,
+      "browserV5Mandatory": 10
+    },
+    "notRun": [
+      "Normal95CredentialBirthContinuity",
+      "Actual200PercentMountedValidationZoom",
+      "FullATOrWCAG",
+      "OSWideEgressOrStorageCapture",
+      "FullTaskOrReleaseAcceptance"
+    ]
+  },
+  "latestIntegratedSourceCheckpoint": {
+    "recordedOn": "2026-12-28",
+    "evidence": "docs/planning/evidence/local-trace-validation-integration.json",
+    "source": "local-v1.30/117/schema52",
+    "normal": "local-v1.28/95/schema49 unchanged",
+    "scope": "Finite current local validation API/client/browser plus actual113-to117 credential continuity; no device execution or release acceptance",
+    "taskCountsUnchanged": true
   }
 }

@@ -125,3 +125,15 @@ FR-API-001/003 remain the shared control/integration umbrellas. [Developer tools
 Concrete proposed API-to-client mappings, CLI discovery/output/exit behavior, SDK examples and credential/consent tests are in the [developer delivery contracts](../16_developer_delivery_contracts.md). That document also records current non-implementation and the 24-case DX verification matrix; it does not replace the canonical /v1 resource and error contracts above.
 
 Local implemented paths are scoped under `/v1/workspaces/{workspaceId}/environments/{environmentId}`. `GET protocol/actions` returns private form metadata and original examples; `POST protocol/validate` performs bounded offline validation. See [the offline form contract](../48_offline_playground_contract.md). No send path is released in local R0.
+
+## Local trace payload automation boundary
+
+The opt-in [local trace workflow](../95_local_trace_validation_workflow.md) adds
+four exact operations to source catalog local-v1.30 (117 total). API/SDK/CLI
+credentials must name their operation ceilings explicitly. Existing envelope
+operations keep their original DTOs and MCP read behavior. The new validation,
+projection, payload-review and payload-export operations are excluded from MCP
+discovery and calls, including with an otherwise valid exact API grant. No
+agent/model retrieval or confirmed-write selection follows from this extension.
+The source/native/identity/browser evidence is scoped in the feature guide;
+package distribution, every-client and release acceptance stay separate.

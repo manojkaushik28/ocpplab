@@ -4,7 +4,37 @@
 
 Status: Local charging execution slice implemented 2026-12-23 UTC. Full R0 acceptance remains pending. No cloud deployment, external charger connection, package publication or new Git push is included.
 
-## Current local checkpoint — 2026-12-27
+## Current source delivery — 2026-12-28
+
+Source **local-v1.30 /117 operations /schema52** now mounts the opt-in local trace
+validation workflow. Browser-only envelope review remains the default; raw NDJSON
+is processed only after explicit local consent and baseline selection. Persistence
+contains only the sanitized envelope, allowlisted fields and limited schema report.
+All four new operations are excluded from MCP even with API grants; no model,
+third-party validator, live effect or certification is introduced.
+
+[Integrated evidence](planning/evidence/local-trace-validation-integration.json)
+records separate nativeHTTP13, retainedPG23, migration21, real-MFA clients12,
+actual113-born credential continuity10 and final V5 browser10 mandatory checkpoints.
+The old credential keeps original access through the same owned issuer/DB/API port
+upgrade51→52 but cannot inherit new operations. The browser covers keyboard review,
+375px/reduced-motion, explicit raw submission, synthetic307 denial/recovery,
+current export denial, sanitized export and deletion/tombstone privacy boundaries.
+Actual200percent zoom for this mounted validation workflow remainsNotRun; historical
+component zoom checks do not replace it. Full AT/contrast, OS-egress/storage,
+every-client/lifecycle and release acceptance remain open.
+
+Current source UI uses **codex-neutral@2**. The normal real-account installation
+remains **local-v1.28 /95 operations /schema49**, with its configuration and data
+preserved; source qualification is not normal activation. Normal95-born credential
+continuity remainsNotRun. The latest actual device startup remains blocked beforeReady
+at OriginalSupervisorStartup/Unavailable; its inner cause is unproven and no
+command/Finish/journal success is claimed. Current task counts stay **10 Done,
+55 Partial,39 Not started and2 Deferred**. Follow the
+[local validation user guide](95_local_trace_validation_workflow.md) for exact
+operations, grants, limits, review and recovery.
+
+## Historical component checkpoint — 2026-12-27
 
 The [device journal contract](planning/evidence/dev046-journal-contract.json) and [read service](planning/evidence/dev046-journal-service.json) are integrated in source but are not mounted in the running application. The journal has its own read permission. Missing, expired or unverifiable evidence returns an error rather than an empty successful document. The contract passes 129 focused checks; the service passes 33 controlled checks and TypeScript.
 
