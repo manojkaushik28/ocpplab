@@ -1,3 +1,4 @@
+import {historyOperation,dispatchHistory} from './assistant_history/routes';
 import {admitDeployment, changeDeployment, deploymentDetail, previewDeployment, startDeploymentWorker} from './fleet_deployment';
 import {dispatchTraceImports,readTraceImportBody,traceImportOperation} from './offline_trace/routes';
 import {dispatchTracePayloads,tracePayloadOperation} from './offline_trace/validated_routes';
@@ -200,7 +201,7 @@ async function handle(request: IncomingMessage, response: ServerResponse, reques
     const ready = await withDatabase(async client =>
       (await client.query(`SELECT to_regclass('evlab.workspaces') IS NOT NULL
         AND to_regclass('evlab.runs') IS NOT NULL AND to_regclass('evlab.frames') IS NOT NULL
-        AND (SELECT count(*) FROM evlab.schema_migrations WHERE name IN ('003_runs.sql','004_local_suite.sql','005_local_exports.sql','006_operations.sql','007_identity.sql','008_membership.sql','009_account_security.sql','010_developer_credentials.sql','011_catalog_and_sites.sql','012_run_events.sql','013_run_schedules.sql','014_credential_operations.sql','015_run_integrity.sql','016_event_replay.sql','017_event_metadata_ownership.sql','018_typed_run_events.sql','019_workspace_lifecycle.sql','020_assistant_jobs.sql','021_schedule_scope.sql','022_authority_lifecycle.sql','023_internal_targets.sql','024_workload_reservations.sql','025_fenced_run_mutations.sql','026_evidence_redaction.sql','027_retention_artifacts.sql','028_model_revisions.sql','029_wire_provenance.sql','030_reference_fixtures.sql','031_station_connections.sql','032_cancelled_connection_readiness.sql','033_assertion_classification.sql','034_run_termination.sql','035_trace_snapshots.sql','036_public_enquiries.sql','037_developer_authorizations.sql','038_ci_triggers.sql','039_result_webhooks.sql','040_original_case_reviews.sql','041_site_lifecycle.sql','042_original_model_catalog.sql','043_synthetic_authorization_catalog.sql','044_original_test_tariffs.sql','045_ocpp_event_journals.sql','046_ocpp_frame_context.sql','047_ocpp_execution_checkpoints.sql','048_ocpp_assertion_sources.sql','049_ocpp_terminal_inventory.sql','050_device_journal_read.sql','051_offline_trace_imports.sql','052_offline_trace_payloads.sql','054_fleet_deployment.sql'))=51 AS ready`)).rows[0].ready);
+        AND (SELECT count(*) FROM evlab.schema_migrations WHERE name IN ('003_runs.sql','004_local_suite.sql','005_local_exports.sql','006_operations.sql','007_identity.sql','008_membership.sql','009_account_security.sql','010_developer_credentials.sql','011_catalog_and_sites.sql','012_run_events.sql','013_run_schedules.sql','014_credential_operations.sql','015_run_integrity.sql','016_event_replay.sql','017_event_metadata_ownership.sql','018_typed_run_events.sql','019_workspace_lifecycle.sql','020_assistant_jobs.sql','021_schedule_scope.sql','022_authority_lifecycle.sql','023_internal_targets.sql','024_workload_reservations.sql','025_fenced_run_mutations.sql','026_evidence_redaction.sql','027_retention_artifacts.sql','028_model_revisions.sql','029_wire_provenance.sql','030_reference_fixtures.sql','031_station_connections.sql','032_cancelled_connection_readiness.sql','033_assertion_classification.sql','034_run_termination.sql','035_trace_snapshots.sql','036_public_enquiries.sql','037_developer_authorizations.sql','038_ci_triggers.sql','039_result_webhooks.sql','040_original_case_reviews.sql','041_site_lifecycle.sql','042_original_model_catalog.sql','043_synthetic_authorization_catalog.sql','044_original_test_tariffs.sql','045_ocpp_event_journals.sql','046_ocpp_frame_context.sql','047_ocpp_execution_checkpoints.sql','048_ocpp_assertion_sources.sql','049_ocpp_terminal_inventory.sql','050_device_journal_read.sql','051_offline_trace_imports.sql','052_offline_trace_payloads.sql','053_assistant_history.sql','054_fleet_deployment.sql'))=52 AS ready`)).rows[0].ready);
     send(response, ready ? 200 : 503, { ready, mode: 'local' }, requestId); return;
   }
   if (url.pathname==='/api/public/enquiries/config' && request.method==='GET') {
@@ -352,6 +353,14 @@ async function handle(request: IncomingMessage, response: ServerResponse, reques
         value=await changeDeployment(client,scope,id,(input as {revision:number}).revision,action,requestId);
       }else throw new ControlError(404,'NOT_FOUND','Deployment operation not found.');
       send(response,operation.successStatus,value,requestId);return;
+    }
+    const history=historyOperation(String(request.method),suffix);
+    if(history){
+      if(!operation||operation.id!==history||url.searchParams.size)throw new ControlError(400,'VALIDATION_FAILED','Use the exact private conversation operation without query parameters.');
+      if(account?.credential)throw new ControlError(403,'ACCESS_DENIED','Use a current human account for private conversations.');
+      const input=operation.body?await body(request):undefined;if(operation.body)bodyContract(operation,input);
+      else if(request.headers['transfer-encoding']!==undefined||request.headers['content-length']!==undefined&&request.headers['content-length']!=='0')throw new ControlError(400,'VALIDATION_FAILED','This conversation read accepts no body.');
+      const result=await dispatchHistory(client,scope,String(request.method),suffix,input,operation.idempotency?idempotencyKey(request.headers['idempotency-key'] as string):'',requestId,operation.id);send(response,result.status,result.value,requestId);return;
     }
     const payloadOperation=tracePayloadOperation(String(request.method),suffix);
     if(payloadOperation){

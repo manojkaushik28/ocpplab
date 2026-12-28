@@ -157,3 +157,6 @@ Read [original model catalog and immutable prefill](70_original_model_catalog_an
 
 - [Validate a recorded trace on your local EVLab server](95_local_trace_validation_workflow.md): source117/schema52 opt-in API/client/console workflow, exact consent and two-layer review, finite qualification and remaining release limits.
 - [Integrated local trace-validation evidence](planning/evidence/local-trace-validation-integration.json): nativeHTTP13/PG23/migration21/MFA12/pre-upgrade113→11710/finalV5browser10 scopes, preserved normal95 and explicit NotRun gates.
+
+- [Private conversation history and job quotas](63_conversation_history.md)
+- [Local fleet deployment](implementation-dev091-local-fleet.md)

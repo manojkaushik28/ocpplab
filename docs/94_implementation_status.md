@@ -6,7 +6,7 @@ Status: Local charging execution slice implemented 2026-12-23 UTC. Full R0 accep
 
 ## Current source delivery — 2026-12-28
 
-Source **local-v1.30 /117 operations /schema52** now mounts the opt-in local trace
+The local-v1.30 release candidate with 117 operations and schema 52 introduced the opt-in local trace
 validation workflow. Browser-only envelope review remains the default; raw NDJSON
 is processed only after explicit local consent and baseline selection. Persistence
 contains only the sanitized envelope, allowlisted fields and limited schema report.
@@ -27,12 +27,16 @@ every-client/lifecycle and release acceptance remain open.
 Current source UI uses **codex-neutral@2**. The normal real-account installation
 remains **local-v1.28 /95 operations /schema49**, with its configuration and data
 preserved; source qualification is not normal activation. Normal95-born credential
-continuity remainsNotRun. The latest actual device startup remains blocked beforeReady
-at OriginalSupervisorStartup/Unavailable; its inner cause is unproven and no
-command/Finish/journal success is claimed. Current task counts stay **10 Done,
-55 Partial,39 Not started and2 Deferred**. Follow the
+continuity remainsNotRun. The native v6 idle session reached Ready and passed Finish and journal retrieval. The separate GetVariables attempt stopped at Boot before dispatch. Current task counts are **10 Done, 57 Partial, 37 Not started and 2 Deferred**. Follow the
 [local validation user guide](95_local_trace_validation_workflow.md) for exact
 operations, grants, limits, review and recovery.
+
+The combined source build has **133 operations in local-v1.32 and schema 54**.
+The [private history and fleet deployment checks](planning/evidence/local-history-fleet-integration.json)
+passed in disposable PostgreSQL and development-session fixtures. The new policy
+setup uses the approved 30-day retention and 50 jobs per person per environment
+per 30-day window. Fleet creation reserves identities and creates virtual
+configurations. Actual charger connections have their own run lifecycle.
 
 ## Historical component checkpoint — 2026-12-27
 

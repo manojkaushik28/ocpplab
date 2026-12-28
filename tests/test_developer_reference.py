@@ -10,7 +10,7 @@ class DeveloperReference(unittest.TestCase):
  def setUpClass(cls):
   cls.catalog=json.loads((ROOT/'packages/clients/operations.json').read_text());cls.source=(ROOT/'dist/docs/api/reference/index.html').read_text();cls.page=Page(cls.source)
  def test_all_operations_have_exact_current_contracts_and_unique_anchors(self):
-  self.assertEqual(len(self.catalog['operations']),117);self.assertIn(self.catalog['revision'],self.source)
+  self.assertEqual(len(self.catalog['operations']),133);self.assertIn(self.catalog['revision'],self.source)
   for operation in self.catalog['operations']:
    anchor='operation-'+operation['id'].replace('.','-');self.assertIn(anchor,self.page.ids);self.assertIn(operation['title'],''.join(self.page.text));self.assertEqual(json.loads(self.page.codes[anchor+'-response']),operation['response'])
    if operation.get('body'):self.assertEqual(json.loads(self.page.codes[anchor+'-body']),operation['body'])

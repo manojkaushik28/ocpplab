@@ -98,14 +98,14 @@ The selected AI framework is the official Google ADK JavaScript SDK. Perry runti
 | DEV-088 | [Import sanitized traces for deterministic offline replay](DEV-088.md) | R2 | Partial | None identified |
 | DEV-089 | [Compare two approved CSMS builds](DEV-089.md) | R2 | Not started | D04 |
 | DEV-090 | [Add reviewed multi-backend investigation](DEV-090.md) | R2 | Not started | D04 |
-| DEV-091 | [Deploy bounded fleets as durable asynchronous jobs](DEV-091.md) | R2 | Not started | None identified |
+| DEV-091 | [Deploy bounded fleets as durable asynchronous jobs](DEV-091.md) | R2 | Partial | None identified |
 | DEV-092 | [Generate deterministic synthetic roaming datasets](DEV-092.md) | R2 | Not started | None identified |
 | DEV-093 | [Simulate EV arrivals and bounded site power sharing](DEV-093.md) | R2 | Not started | None identified |
 | DEV-094 | [Qualify scoped energy-limit experiments](DEV-094.md) | R2 | Not started | D03, D10 |
 | DEV-095 | [Build the optional sandbox booking extension](DEV-095.md) | R2 | Not started | D10 |
 | DEV-096 | [Explain failed assertions from cited evidence](DEV-096.md) | R2 | Partial | D01, C03 |
 | DEV-097 | [Answer read-only fleet questions with tables and charts](DEV-097.md) | R2 | Partial | D01, C03 |
-| DEV-098 | [Persist scoped conversation history and AI budgets](DEV-098.md) | R2 | Not started | D01, C03 |
+| DEV-098 | [Persist scoped conversation history and AI budgets](DEV-098.md) | R2 | Partial | D01, C03 |
 | DEV-099 | [Add individually confirmed operator proposals](DEV-099.md) | R2 | Not started | D05 |
 | DEV-100 | [Implement explainable service usage and estimates](DEV-100.md) | R2 | Not started | D06 |
 | DEV-101 | [Integrate approved subscriptions and entitlements](DEV-101.md) | R2 | Not started | D06 |

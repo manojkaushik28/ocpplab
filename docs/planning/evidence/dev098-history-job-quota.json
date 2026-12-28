@@ -1,0 +1,100 @@
+{
+  "format": "dev098-scoped-history-admitted-job-quota@1",
+  "status": "IsolatedCandidatePartial;NoNormalActivation",
+  "baseCommit": "a2e071c7f855fec642d7bf6addd9367ea5c013f0",
+  "branch": "codex/dev098-conversation-history",
+  "catalogRevision": "local-v1.31",
+  "operations": 126,
+  "newHumanOnlyOperations": 9,
+  "migration": 53,
+  "ownerApprovedPolicy": {
+    "conversationRetentionDays": 30,
+    "admittedJobs": 50,
+    "scope": "HumanOwnerWorkspaceEnvironment",
+    "periodDays": 30,
+    "initialUTCStart": "ExplicitInstallationInput",
+    "automaticProviderActivation": false,
+    "tokenAndCurrencyUsage": "Unavailable"
+  },
+  "controls": {
+    "actualContractUIStateExpiry": 25,
+    "controlledLegacyQuotaReplayCompatibility": 6,
+    "disposableApprovedPolicySetup": 8,
+    "staticPublicReference": 15,
+    "globalStrict": "Passed"
+  },
+  "preparation": {
+    "path": ".local/qualification/dev098-release-f866d05c7b45/report.json",
+    "sha256": "c4a1b04ec42f812bbff92ee138e4258a335253d941592f721b01f33de080e2ba"
+  },
+  "staticReference": {
+    "path": ".local/qualification/dev098-release-f866d05c7b45/reference-controls.json",
+    "sha256": "a7be4a34e3b2839c12a2293e45095f9ade5c8eb32fc59e9ecf17e7708f7d762e"
+  },
+  "sitePublication": {
+    "path": ".local/history-site-report.json",
+    "sha256": "bcc1e6c3702f58d6237a329bf453c78b9c52cf36555c8b44ff69d93b3f209760"
+  },
+  "actualOwnedHTTP": {
+    "classification": "WholeCandidateMainNodeTestTooling_ActualPG_DevelopmentHumanSessions_ProviderAndWorkerDisabled",
+    "checks": 15,
+    "seconds": 5.668,
+    "report": {
+      "path": ".local/qualification/dev098-http-869f79aced0f/report.json",
+      "sha256": "e0d07932e17ec0f549af8506fe6c30d6cf873a0b2c0b86ba99ac882e46300db5"
+    },
+    "independentCleanup": {
+      "path": ".local/qualification/dev098-http-869f79aced0f/independent-cleanup.json",
+      "sha256": "6f9f0de3e8636ee63f058591a46e93e7724b045fed168cbfc44597fbb2a89548"
+    },
+    "providerEnabled": false,
+    "workerEnabled": false,
+    "nativeMain": "NotRun",
+    "realIAM": "NotRun",
+    "noProductTransforms": true,
+    "normal164Unchanged": "OwnerVerifiedAtStartAndEnd",
+    "scope": "ActualFresh53_WholeCandidateMainNodeTooling_DevelopmentHumanSessions_NoDataOnly"
+  },
+  "postHTTPAdditiveDTO": {
+    "change": "CurrentAuthorizedCitationLinksAndOriginalPresentationRetainedInHistoryView",
+    "strictControlsGenerationAndPublishedAssets": "Passed",
+    "actualHTTPRecheck": "NotRun;Prior15RunNotRebound"
+  },
+  "privacyAndLifecycle": [
+    "CurrentOwnerWorkspaceEnvironmentBeforeAndAfterDelivery",
+    "RedactQuestionBeforePersistence",
+    "NoHistoricalGeneratedAnswerOrSourceCache",
+    "PerTurnCurrentCitationAndRetentionProof",
+    "NoCredentialOrMCPHistoryExposure",
+    "NoDataIsGeneratedFalseWithoutModelCall",
+    "OriginalKeysNeverRedispatchOrRecreateTombstones",
+    "AtomicAdmittedJobQuotaSharedWithConfiguredLegacyEndpoint",
+    "AbsentPolicyLegacyCompatibilityPreserved",
+    "MalformedPolicyCannotOptOut",
+    "UniqueAndNonoverlappingQuotaWindows",
+    "NoTerminalRewriteOrQuotaRefundOnCancel",
+    "LateScopeSelectionCannotPopulateCurrentDetail"
+  ],
+  "setupCommand": "python3 scripts/configure_assistant_history.py --start <explicit-UTC-millisecond-start>",
+  "successorCommand": "python3 scripts/configure_assistant_history.py --successor",
+  "permanentReproduction": [
+    "python3 tests/assistant_history_test.py",
+    "python3 tests/test_assistant_history_policy_setup.py",
+    "EVLAB_ASSISTANT_HISTORY_HTTP=root-slot-approved python3 tests/assistant_history_http_test.py",
+    "python3 tests/fixtures/assistant_history/site-build.py"
+  ],
+  "priorFailuresRetained": [
+    ".local/qualification/dev098-pure-8edc5926b787/report.json",
+    ".local/dev098-generation-attempt1.json"
+  ],
+  "remaining": [
+    "NativePerryMainCompatibility",
+    "RealIAMHistoryWorkflowAndExactGrantBoundaries",
+    "ConfiguredADKProviderAndDispatchRaceQualification",
+    "LiveStreaming",
+    "TrustworthyTokenOrCurrencyAccounting",
+    "InteractiveAccessibility",
+    "FullDEV098Acceptance"
+  ],
+  "normalRootChanged": false
+}

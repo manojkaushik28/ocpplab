@@ -29,6 +29,8 @@ class ClientDiscovery(unittest.TestCase):
     if row['ui']['renderer'].endswith(('/station-detail','/run-detail','/session-detail')):self.assertTrue(row['ui']['route'].endswith('/{sessionId}' if op['id'].startswith('sessioncost.') else '/{id}'))
    else:self.assertIsNone(row['ui']['route']);self.assertIsNone(row['ui']['renderer']);self.assertTrue(row['ui']['description'])
    if op['id'] in {'traceImports.validateCreate','traceImports.projection','traceImports.reviewProjection','traceImports.exportProjection'}:self.assertEqual(row['mcp'],'excluded: local payload privacy')
+   elif op['id'].startswith('assistantHistory.'):self.assertEqual(row['mcp'],'excluded: private human conversation')
+   elif op['id'].startswith('fleetDeployments.'):self.assertEqual(row['mcp'],'excluded: human fleet deployment')
    else:self.assertEqual(row['mcp']=='excluded: read-only MCP',op['capability']=='write')
  def test_composed_tombstone_response_requires_closed_complete_variants(self):
   response=copy.deepcopy(next(op for op in self.catalog['operations']if op['id']=='traceImports.validateCreate')['response'])

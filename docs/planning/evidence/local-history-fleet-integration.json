@@ -1,0 +1,200 @@
+{
+  "scope": "Combined 133-operation candidate with schema 054. Node test tooling and disposable development accounts.",
+  "source": "local-v1.32",
+  "operations": 133,
+  "schema": 54,
+  "normalActivated": false,
+  "providerActivated": false,
+  "cases": {
+    "DEV-091": {
+      "report": ".local/qualification/dev091-http-da98e65c5f55/report.json",
+      "sha256": "561ef09854724e05872b95cfd723e0a481ae186799e0e38c5b8b51a30f102f89",
+      "seconds": 13.635,
+      "checks": [
+        "FreshDatabase",
+        "PreviewAndRoleValidation",
+        "ReplayAndCollision",
+        "DurableCreationNoNetworkEffects",
+        "CompletedJobCannotBeStopped",
+        "PauseRestartAndResume",
+        "ReservationAndStop",
+        "RecoveredOriginalProgress",
+        "StopAfterPartialProgress",
+        "MembershipLossPreventsResumptionAndAdminCanReleaseReservations"
+      ],
+      "cleanup": {
+        "main": {
+          "started": true,
+          "mainExited": true,
+          "gone": true,
+          "termSent": true,
+          "killSent": false
+        },
+        "pgStatusBeforeDelete": 3,
+        "dataAbsent": true,
+        "socketAbsent": true,
+        "portsAbsent": true,
+        "privateInputsRemoved": []
+      }
+    },
+    "DEV-098": {
+      "report": ".local/qualification/dev098-http-b6122f5cf5bb/report.json",
+      "sha256": "056b8fec01b0184f0c6670428b92cd5eb55597b215191f5ec35d1f6050c1c698",
+      "seconds": 5.739,
+      "checks": [
+        "Fresh54ActualMainHTTPDevelopmentSessions",
+        "MissingExplicitPolicyDeniesPersistence",
+        "ApprovedPolicyToolAppliedOnlyToOwnedFixture",
+        "ExplicitFixturePolicyNoProviderDispatch",
+        "OwnerCreateOriginalKeyReplayAndViewerWriteDenied",
+        "RedactionBeforePersistenceAndOwnerIsolation",
+        "AtomicAdmittedJobQuotaAndNoRedispatchReplay",
+        "LateCancelCannotRewriteCompletedNoDataOrRefundQuota",
+        "ExhaustionPreservesDraftAndAdmittedCount",
+        "SameWindowRevisionCannotResetQuota",
+        "OverlappingWindowCannotCreateQuota",
+        "RevisionDeleteTombstoneAndNoRecreation",
+        "DraftCancellationBeforeDispatch",
+        "ActualExpiryAndScopedRetentionPurge",
+        "CurrentMembershipRevocationDeniesHistory"
+      ],
+      "cleanup": {
+        "main": {
+          "started": true,
+          "mainExited": true,
+          "gone": true,
+          "termSent": true,
+          "killSent": false
+        },
+        "pgStatusBeforeDelete": 3,
+        "dataAbsent": true,
+        "socketAbsent": true,
+        "portsAbsent": true,
+        "privateInputsRemoved": [
+          {
+            "name": "history-policy.json",
+            "sha256": "67c1f1c995a4f6ba8d5aa90dc7aeb9949953e554ef2a4da9fdda35648d057ba1",
+            "mode": "0600"
+          }
+        ]
+      }
+    }
+  },
+  "browserPublication": {
+    "staticImports": 151,
+    "assets": 170,
+    "routes": 65,
+    "actualInteractiveBrowser": "Passed focused Chromium workflow",
+    "browserReport": ".local/qualification/dev091-http-54261e7c9cdc/browser-report.json",
+    "sha256": "d3ca9199dc3ae9979e464dd0e12432586cf172ef99924ffc6c9739583cb69717",
+    "siteManifestSha256": "94ff9c5142a9ca6d80c700da2b039f1e9bd0a92f30ab4783df0ca019ebe2b2bd",
+    "checks": [
+      "available #local-login-form button[type=submit]",
+      "operator session",
+      "available #deployment-panel summary",
+      "loaded fleet options",
+      "available #deployment-form [name=prefix]",
+      "available #deployment-form button[type=submit]",
+      "preview available",
+      "available #deployment-start",
+      "created station link",
+      "fleet mobile",
+      "available #history-new",
+      "private conversation",
+      "available #history-question",
+      "available #history-draft button[type=submit]",
+      "draft persisted",
+      "available #history-submit",
+      "admitted quota",
+      "history mobile",
+      "available #history-delete",
+      "history removed"
+    ],
+    "workflow": {
+      "report": ".local/qualification/dev091-http-54261e7c9cdc/report.json",
+      "sha256": "d0355b487482c06e762db9829c54c60aa461b79aeadf6670972466cf72e67b69",
+      "seconds": 9.247,
+      "checks": [
+        "FreshDatabase",
+        "ChromeFleetAndHistory",
+        "OneStationAndOneAdmittedJobAfterConversationDeletion"
+      ],
+      "cleanup": {
+        "browserChildrenGone": true,
+        "browserPortsAbsent": true,
+        "main": {
+          "started": true,
+          "mainExited": true,
+          "gone": true,
+          "termSent": true,
+          "killSent": false
+        },
+        "pgStatusBeforeDelete": 3,
+        "dataAbsent": true,
+        "socketAbsent": true,
+        "portsAbsent": true,
+        "privateInputsRemoved": [
+          {
+            "name": "history-policy.json",
+            "sha256": "ff9601af74c0fbbe2e8b7e0836f759d5895dcd9aecb0466f831af64de9024a5d",
+            "mode": "0600"
+          }
+        ]
+      }
+    },
+    "viewportWidths": [
+      1280,
+      375
+    ],
+    "reducedMotion": true,
+    "providerCalls": 0,
+    "scope": "Development Operator. Preview and create one virtual station, open its link in the result, create a conversation, save and submit a draft, verify no-data and delete. Database verifies one station and one admitted job out of 50 after deletion. Full accessibility acceptance remains open.",
+    "earlierAttempts": [
+      {
+        "report": ".local/qualification/dev091-http-edb21772dc90/report.json",
+        "sha256": "572d95d765d2ad1444700160f1176908ac769b1c7d32811ec087239f883eb966",
+        "failure": "Preview attempted a redundant build and exceeded startup bound."
+      },
+      {
+        "report": ".local/qualification/dev091-http-c374f32b1e5b/report.json",
+        "sha256": "e313fb2f5b2cd790c39b86859c9f90dd8a659d6aca9c1d1392dd620338e80b35",
+        "failure": "Fixture requested an unsupported watchdog duration."
+      },
+      {
+        "report": ".local/qualification/dev091-http-4eb1959e00ec/report.json",
+        "sha256": "62a38f0da3c416d8373e5329d2bc6ec002c3038f53146b3a5e103623fc04996c",
+        "failure": "Disposable API lacked the exact preview origin for sign-in."
+      }
+    ]
+  },
+  "defaultChecks": {
+    "methods": 117,
+    "passed": 116,
+    "skipped": 1,
+    "scope": "Isolated source, current site and native CLI, private 1.6 fixtures. Optional 2.0.1 cache check skipped. Rechecked after history corrections and browser fixture.",
+    "reportSha256": "8980656adcbdb2715c1ee8ae757e2249248a09b0d94be311d008d2b509df7684",
+    "priorReportSha256": "26976bdeb8e1ac6ef5fb8fda6a170f58549b9929839ce2f367b7c4ebe73c8ac1"
+  },
+  "nativeCLI": {
+    "binarySha256": "7699360a29e97f50d498a4477084ed0ebb86144ac3f594b1ff98f49d476d773c",
+    "scope": "Compiled CLI and managed skills tests"
+  },
+  "focusedHistory": {
+    "controlledCases": 44,
+    "corrections": 13,
+    "receipt": ".local/qualification/dev098-corrections-110b2ae6663f/report.json",
+    "sha256": "7ff4d630c2f0be292dba51a22590283f36b4bb23004ac19dbddcca77b768c683",
+    "scope": "Controlled SQL, clock and DOM for source deadlines, lock order, approved window succession and asynchronous UI races. Strict TypeScript passed."
+  },
+  "finalSources": {
+    "apps/api/assistant_history/service.ts": "151ab244ea1c57239a673c6bda266d910e7bd75a8ecfe24328e7c451c1afcc50",
+    "apps/api/assistant_history/config.ts": "eee1d6c07bde247147ce3e34afe0e011181187e64f700f7f46bba57050fc7f59",
+    "apps/console/assistant_history.ts": "5e9134f45baa24fe61af86f426f479cf451a6c3a164dc6324c9f0ecf15f0e1cf",
+    "apps/api/fleet_deployment.ts": "a099b0c3541dabf115da6cf7f61c1b7779d2977ba39549b005e76d7bdae6f173",
+    "apps/console/fleet_deployment.ts": "4cf393c7df2c8048378109793806692fdb00c7d4744ea5c6ba751f41c270f658",
+    "apps/console/client.ts": "e800821c7dcd89cad276b38f866eabbb7d9621bd60e89c47775e42bfa7503166",
+    "tests/fleet_deployment_http_test.py": "36a77bc3328ea682bad491544fc2bc23f7a8fed3e44241c96ffe295cfda646ce",
+    "tests/fixtures/fleet_deployment/history_fleet_browser.mjs": "be2b7b125e6083e0be036e4b7af7da5551a32fb3f80843fd1c03a4be0aaa8ca0",
+    "tests/assistant_history_http_test.py": "54aee2da8e88bbccb916f14a018d7df6dad309a7da450ee31d18e5fbb03afa19"
+  }
+}

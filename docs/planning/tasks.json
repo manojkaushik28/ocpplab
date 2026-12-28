@@ -3413,18 +3413,22 @@
       "requirements": "[FR-FLT-005](specs/fleet_management.md#fr-flt-005--bounded-asynchronous-fleet-deployment) [FR-SIM-001](specs/simulation.md#fr-sim-001--station-models-connectors-and-fleet-templates) [FR-FLT-004](specs/fleet_management.md#fr-flt-004--reviewed-station-model-catalog); BR-02, BR-24; SCN-01, SCN-26; AC-01, AC-26",
       "owner": "Simulation/platform",
       "size": "L",
-      "status": "Not started",
+      "status": "Partial",
       "evidence": [
         "docs/specs/fleet_management.md",
-        "apps/api/run_store.ts"
+        "apps/api/run_store.ts",
+        "docs/planning/evidence/local-history-fleet-integration.json",
+        "docs/implementation-dev091-local-fleet.md",
+        "docs/planning/evidence/dev091-local-deployment.json"
       ],
-      "implemented": "Stations are created individually; no durable bulk deployment engine exists.",
-      "remaining": "Build bounded deployment plans, identity reservations, per-item progress, resume/retry/cancel and actual capacity accounting.",
+      "implemented": "The Fleet inventory panel previews station identities, model, site and target revisions and available online slots. Durable configuration jobs reserve identities and support pause, resume, stop and retry of failed items. A fresh PostgreSQL test with development sessions verified ten cases including restart, competing submissions, partial stop, and removal of access. Station creation leaves each configuration NeverConnected. A Chrome operator created one station through the mounted panel and saw its detail link. The database confirmed exactly one station.",
+      "remaining": "Complete real-MFA, native Perry and full accessibility and rendered failure-path qualification, failed-item retries and online connection and boot observations under the original quota. Complete the remaining lifecycle and release checks.",
       "completion": "Concurrent/restarted bulk jobs never duplicate identities or exceed limits; partial success lists actual created/connected items.",
       "gates": [],
       "wave": "W4",
       "acceptanceStatus": "Full task acceptance pending",
-      "specification": "docs/tasks/DEV-091.md"
+      "specification": "docs/tasks/DEV-091.md",
+      "evidenceUpdatedOn": "2026-12-28"
     },
     {
       "id": "DEV-092",
@@ -3623,12 +3627,15 @@
       "requirements": "[FR-AI-002](specs/ai_tools.md#fr-ai-002--scoped-conversation-history-and-ai-budgets); BR-27; SCN-32; AC-32; NFR-18",
       "owner": "AI/platform",
       "size": "L",
-      "status": "Not started",
+      "status": "Partial",
       "evidence": [
-        "docs/specs/ai_tools.md"
+        "docs/specs/ai_tools.md",
+        "docs/planning/evidence/local-history-fleet-integration.json",
+        "docs/63_conversation_history.md",
+        "docs/planning/evidence/dev098-history-job-quota.json"
       ],
-      "implemented": "No persisted fleet-chat history, stream/cancel UI or AI budget ledger exists.",
-      "remaining": "Build user-owned conversations, per-turn reauthorization, deletion/retention, usage budgets and partial-output handling.",
+      "implemented": "Fleet insight supports private conversations with redacted drafts, current evidence checks, cancellation, deletion and expiry. The approved local policy is 30 days of retention and 50 admitted jobs per person per workspace environment per 30-day window. A protected setup command applies this policy. Fifteen actual development-session PostgreSQL and HTTP checks passed including overlap refusal, redaction, owner isolation, deletion and no-data completion with the worker disabled. Chrome verified draft submission without a model and the retained 1/50 quota after deletion. Controlled checks cover source expiry during delayed reads, workspace lock order, approved successor windows and stale UI responses.",
+      "remaining": "Qualify native Perry, real accounts, live provider streaming and trustworthy token or cost receipts, late cancellation and expiry, accessibility and full release acceptance.",
       "completion": "Scope switch/revocation prevents context reuse; budget/model failure preserves drafts and incomplete output cannot appear final.",
       "gates": [
         "D01",
@@ -3636,7 +3643,8 @@
       ],
       "wave": "W5",
       "acceptanceStatus": "Full task acceptance pending",
-      "specification": "docs/tasks/DEV-098.md"
+      "specification": "docs/tasks/DEV-098.md",
+      "evidenceUpdatedOn": "2026-12-28"
     },
     {
       "id": "DEV-099",

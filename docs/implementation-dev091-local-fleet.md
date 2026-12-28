@@ -26,7 +26,7 @@ station creation. Reject a conflicting batch before any item is created.
 The server processes one item in a transaction. It locks the job, rechecks the
 owner's current authority and immutable revisions, creates the station and
 stores its receipt together. A restarted worker resumes committed progress.
-Pause and stop apply between transactions. Stop preserves completed stations
+Pause and stop apply between transactions. An administrator can stop a job after the original operator loses access. Stop preserves completed stations
 and releases pending reservations. Retry only failed items, preserving their
 original identities and model, target and site references. An unknown outcome
 requires reading the original job before taking any further action.
@@ -56,3 +56,12 @@ station creation race, stopping after partial progress, resuming across server
 restart, and changed membership. See [the recorded tests](planning/evidence/dev091-local-deployment.json).
 The run used development accounts and Node test tooling. Real MFA, native Perry,
 rendered console acceptance and online station execution remain open.
+
+## Combined local operator workflow
+
+On local-v1.32 with schema 054, Chrome signed in as a development Operator,
+previewed a virtual station, submitted the job and displayed its detail link.
+PostgreSQL confirmed exactly one identity. The same workspace verified draft
+submission, deletion and quota retention in Fleet insight. Both screens fit at
+375 pixels with reduced motion. See the [combined checks](planning/evidence/local-history-fleet-integration.json).
+The full accessibility, real account, native and online connection checks remain open.

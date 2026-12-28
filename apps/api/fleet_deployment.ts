@@ -126,13 +126,14 @@ export async function changeDeployment(client: Client, scope: Scope, id: string,
     await checkAuthority(current.authority || '', current.principal, current.role === 'Administrator', current);
     const keys = [current.workspaceId, current.environmentId, id];
     const job = (await client.query(
-      `SELECT state, revision, created_by, membership_revision, plan, fingerprint
+      `SELECT state, revision, created_by, membership_revision, authority, plan, fingerprint
        FROM evlab.fleet_deployments WHERE workspace_id=$1 AND environment_id=$2 AND id=$3 FOR UPDATE`, keys
     )).rows[0];
-    if (!job || job.created_by !== current.principal) {
+    const canStop = action === 'stop' && current.role === 'Administrator';
+    if (!job || (!canStop && job.created_by !== current.principal)) {
       throw new ControlError(404, 'NOT_FOUND', 'Deployment not found.');
     }
-    if (job.membership_revision !== current.membershipRevision || job.revision !== revision) {
+    if (job.revision !== revision || (action !== 'stop' && job.membership_revision !== current.membershipRevision)) {
       throw new ControlError(409, 'STATE_CONFLICT', 'Reload the deployment before changing it.');
     }
     const pending = ['Queued', 'Running'].includes(job.state);
@@ -143,6 +144,11 @@ export async function changeDeployment(client: Client, scope: Scope, id: string,
       await client.query(
         `UPDATE evlab.fleet_deployment_items SET state='Stopped'
          WHERE workspace_id=$1 AND environment_id=$2 AND deployment_id=$3 AND state='Queued'`, keys);
+    }
+    if (action === 'resume' || action === 'retry') {
+      if (job.authority !== current.authority && job.authority) {
+        throw new ControlError(409, 'STATE_CONFLICT', 'The original session has changed. Stop this job and review the remaining stations.');
+      }
     }
     if (action === 'retry') {
       const preview = await previewDeployment(client, current, job.plan);

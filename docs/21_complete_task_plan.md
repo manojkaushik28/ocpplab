@@ -13,8 +13,8 @@ Generated from [the machine-readable task register](planning/tasks.json) by `pyt
 | State | Tasks | Meaning |
 | --- | --- | --- |
 | Done | 10 | The bounded original task has recorded completion evidence; this does not accept a whole release. |
-| Partial | 55 | Some working code or qualification exists; the full original task and its closure checks remain unfinished. |
-| Not started | 39 | No delivered implementation of this task; specifications and related source references are preparation only. |
+| Partial | 57 | Some working code or qualification exists; the full original task and its closure checks remain unfinished. |
+| Not started | 37 | No delivered implementation of this task; specifications and related source references are preparation only. |
 | Deferred | 2 | Hosting work explicitly postponed by the user; it remains part of the full completion target. |
 | Total | 106 | 35 R0 + 42 R1 + 29 R2 tasks, preserving all original IDs. |
 
@@ -1106,14 +1106,14 @@ State: **Partial**. Original release: R1. Package: PC-07. Responsible discipline
 
 **Description:** Preview unique identities/capacity, persist per-item stages, pause/resume/admission stop and retry-only-failed work; browser closure/restart cannot duplicate identities.
 
-State: **Not started**. Original release: R2. Package: PC-14. Responsible discipline: Simulation/platform. Relative size: L.
+State: **Partial**. Original release: R2. Package: PC-14. Responsible discipline: Simulation/platform. Relative size: L.
 
-- Current subset: Stations are created individually; no durable bulk deployment engine exists.
-- Remaining work: Build bounded deployment plans, identity reservations, per-item progress, resume/retry/cancel and actual capacity accounting.
+- Current subset: The Fleet inventory panel previews station identities, model, site and target revisions and available online slots. Durable configuration jobs reserve identities and support pause, resume, stop and retry of failed items. A fresh PostgreSQL test with development sessions verified ten cases including restart, competing submissions, partial stop, and removal of access. Station creation leaves each configuration NeverConnected. A Chrome operator created one station through the mounted panel and saw its detail link. The database confirmed exactly one station.
+- Remaining work: Complete real-MFA, native Perry and full accessibility and rendered failure-path qualification, failed-item retries and online connection and boot observations under the original quota. Complete the remaining lifecycle and release checks.
 - Complete only when: Concurrent/restarted bulk jobs never duplicate identities or exceed limits; partial success lists actual created/connected items.
 - Prerequisites: [DEV-050](#dev-050), [DEV-011](#dev-011), [DEV-010](#dev-010).
 - Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
-- Inspected source or existing evidence: [docs/specs/fleet_management.md](../docs/specs/fleet_management.md), [apps/api/run_store.ts](../apps/api/run_store.ts).
+- Inspected source or existing evidence: [docs/specs/fleet_management.md](../docs/specs/fleet_management.md), [apps/api/run_store.ts](../apps/api/run_store.ts), [docs/planning/evidence/local-history-fleet-integration.json](../docs/planning/evidence/local-history-fleet-integration.json), [docs/implementation-dev091-local-fleet.md](../docs/implementation-dev091-local-fleet.md), [docs/planning/evidence/dev091-local-deployment.json](../docs/planning/evidence/dev091-local-deployment.json).
 
 - Implementation brief: [Deploy bounded fleets as durable asynchronous jobs](tasks/DEV-091.md).
 
@@ -1162,14 +1162,14 @@ State: **Partial**. Original release: R2. Package: PC-15. Responsible discipline
 
 **Description:** Support suggested/new/recent conversations, streaming/cancel/delete, per-turn citation authorization and redaction before model delivery/storage; qualify provider/privacy policies first.
 
-State: **Not started**. Original release: R2. Package: PC-15. Responsible discipline: AI/platform. Relative size: L.
+State: **Partial**. Original release: R2. Package: PC-15. Responsible discipline: AI/platform. Relative size: L.
 
-- Current subset: No persisted fleet-chat history, stream/cancel UI or AI budget ledger exists.
-- Remaining work: Build user-owned conversations, per-turn reauthorization, deletion/retention, usage budgets and partial-output handling.
+- Current subset: Fleet insight supports private conversations with redacted drafts, current evidence checks, cancellation, deletion and expiry. The approved local policy is 30 days of retention and 50 admitted jobs per person per workspace environment per 30-day window. A protected setup command applies this policy. Fifteen actual development-session PostgreSQL and HTTP checks passed including overlap refusal, redaction, owner isolation, deletion and no-data completion with the worker disabled. Chrome verified draft submission without a model and the retained 1/50 quota after deletion. Controlled checks cover source expiry during delayed reads, workspace lock order, approved successor windows and stale UI responses.
+- Remaining work: Qualify native Perry, real accounts, live provider streaming and trustworthy token or cost receipts, late cancellation and expiry, accessibility and full release acceptance.
 - Complete only when: Scope switch/revocation prevents context reuse; budget/model failure preserves drafts and incomplete output cannot appear final.
 - Prerequisites: [DEV-097](#dev-097).
 - Owner decision/configuration: D01, C03.
-- Inspected source or existing evidence: [docs/specs/ai_tools.md](../docs/specs/ai_tools.md).
+- Inspected source or existing evidence: [docs/specs/ai_tools.md](../docs/specs/ai_tools.md), [docs/planning/evidence/local-history-fleet-integration.json](../docs/planning/evidence/local-history-fleet-integration.json), [docs/63_conversation_history.md](../docs/63_conversation_history.md), [docs/planning/evidence/dev098-history-job-quota.json](../docs/planning/evidence/dev098-history-job-quota.json).
 
 - Implementation brief: [Persist scoped conversation history and AI budgets](tasks/DEV-098.md).
 

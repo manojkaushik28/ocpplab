@@ -23,7 +23,7 @@ import { sampleFrames } from '../../packages/test-fixtures/charging.js';
 import { suiteScreen, runsScreen, runScreen, bindRuns } from './runs.js';
 import { traceScreen, healthScreen, settingsScreen, bindOperations, disposeTraceScreen } from './operations.js';
 import {environmentSwitcher,workspaceSettings,bindWorkspaceSettings} from './workspaces.js';
-import {assistantScreen,bindAssistant} from './assistant.js';
+import {assistantScreen,bindAssistant,disposeAssistant} from './assistant.js';
 import {ocpp201ModelsScreen,bindOcpp201Models,availableCapability201,type Ocpp201AuthoringContext} from './ocpp201_models.js';
 import {ocpp201SuitesScreen,bindOcpp201Suites} from './ocpp201_suites.js';
 import {ocpp201WorkspaceScreen,bindOcpp201Workspace} from './ocpp201_workspace.js';
@@ -50,7 +50,7 @@ const empty = (title: string, description: string, action = '') => `<div class="
 const panel = (title: string, content: string, action = '') => `<section class="card console-panel"><div class="panel-heading split"><h2>${title}</h2>${action}</div>${content}</section>`;
 const isViewer = () => state.role === 'Viewer';
 
-const request:typeof authRequest=(path,options={})=>{const headers=new Headers(options.headers);if(path.startsWith('/v1/'))headers.set('X-EVLab-API-Revision','local-v1.31');return authRequest(path,{...options,headers});};
+const request:typeof authRequest=(path,options={})=>{const headers=new Headers(options.headers);if(path.startsWith('/v1/'))headers.set('X-EVLab-API-Revision','local-v1.32');return authRequest(path,{...options,headers});};
 
 function stationRecord(value: any): Station {
   return { id: value.id, name: value.identity, protocol: 'OCPP 1.6J',
@@ -236,6 +236,7 @@ function bind(): void {
 }
 
 async function boot(focusResult=false): Promise<void> {
+  disposeAssistant();
   if(!main)return;
   mountedOffline?.dispose();mountedOffline=undefined;
   mountedDeviceWorkflow?.dispose();mountedDeviceWorkflow=undefined;

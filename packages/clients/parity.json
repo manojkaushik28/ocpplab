@@ -1,5 +1,140 @@
 [
   {
+    "operation": "assistantHistory.status",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/status",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.status\", ...)",
+    "python": "client.call(\"assistantHistory.status\", ...)",
+    "cli": "lab call --operation assistantHistory.status",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-status"
+  },
+  {
+    "operation": "assistantHistory.budget",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/budget",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.budget\", ...)",
+    "python": "client.call(\"assistantHistory.budget\", ...)",
+    "cli": "lab call --operation assistantHistory.budget",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-budget"
+  },
+  {
+    "operation": "assistantHistory.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.list\", ...)",
+    "python": "client.call(\"assistantHistory.list\", ...)",
+    "cli": "lab call --operation assistantHistory.list",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-list"
+  },
+  {
+    "operation": "assistantHistory.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.create\", ...)",
+    "python": "client.call(\"assistantHistory.create\", ...)",
+    "cli": "lab call --operation assistantHistory.create",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-create"
+  },
+  {
+    "operation": "assistantHistory.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.get\", ...)",
+    "python": "client.call(\"assistantHistory.get\", ...)",
+    "cli": "lab call --operation assistantHistory.get",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-get"
+  },
+  {
+    "operation": "assistantHistory.draft",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/{id}/draft",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.draft\", ...)",
+    "python": "client.call(\"assistantHistory.draft\", ...)",
+    "cli": "lab call --operation assistantHistory.draft",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-draft"
+  },
+  {
+    "operation": "assistantHistory.submit",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/{id}/submit",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.submit\", ...)",
+    "python": "client.call(\"assistantHistory.submit\", ...)",
+    "cli": "lab call --operation assistantHistory.submit",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-submit"
+  },
+  {
+    "operation": "assistantHistory.cancel",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/{id}/cancel",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.cancel\", ...)",
+    "python": "client.call(\"assistantHistory.cancel\", ...)",
+    "cli": "lab call --operation assistantHistory.cancel",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-cancel"
+  },
+  {
+    "operation": "assistantHistory.delete",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/{id}/delete",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.delete\", ...)",
+    "python": "client.call(\"assistantHistory.delete\", ...)",
+    "cli": "lab call --operation assistantHistory.delete",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-delete"
+  },
+  {
     "operation": "fleetDeployments.preview",
     "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments/preview",
     "ui": {

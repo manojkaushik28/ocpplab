@@ -3,13 +3,13 @@
 **Description:** Entry routes, repeatable local checks, permission boundaries and
 current delivery limits for the device-command and sanitized trace workflows.
 
-Current source has advanced to117/schema52 with a separately qualified opt-in
+The local-v1.30 build introduced a separately qualified opt-in
 local payload-validation workflow. This guide's113/schema51 checkpoint is
 historical; see [the current validation guide](95_local_trace_validation_workflow.md)
 and [integrated evidence](planning/evidence/local-trace-validation-integration.json).
 The normal95/schema49 installation is still preserved.
 
-The source build exposes `local-v1.29`, 113 environment operations and migrations
+The historical build exposes `local-v1.29`, 113 environment operations and migrations
 001–051. The existing normal installation remains `local-v1.28`, 95 operations
 and schema049. The new build has been exercised in isolated installations; it
 has not replaced that normal installation. Both DEV-046 and DEV-088 remain
