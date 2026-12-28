@@ -84,7 +84,7 @@ On the new source build, an operator can open an assessed local session, wait fo
 
 From the environment API root, use `POST ocpp201-device/tests` with the original plan and key, wait for the original owner to reach Ready, then use `POST ocpp201-device/runs/{id}/finish` with `{}` and `GET ocpp201-device/runs/{id}/journal`. The idle journal records the unattempted case as `NotReached` and the assessment as `Blocked`. Development-only identities receive `403 DEVICE_RESULT_AUTHORITY_REQUIRED`.
 
-The earlier SetVariables attempt exceeded the three-second RPC limit at 3,716.143 ms. All four command paths still need native execution and effect checks. The [idle workflow evidence](planning/evidence/dev046-native-idle-workflow.json) records the exact runs.
+The earlier SetVariables attempt exceeded the three-second RPC limit at 3,716.143 ms. The separate GetVariables attempt stopped at Boot after admission and before command dispatch. All four command paths still need native execution and effect checks. [GetVariables attempt](planning/evidence/dev046-native-read-attempt.json). The [idle workflow evidence](planning/evidence/dev046-native-idle-workflow.json) records the exact runs.
 
 ## Repeat the finite native checks
 
