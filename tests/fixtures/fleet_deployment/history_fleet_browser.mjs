@@ -11,6 +11,7 @@ assert(/^\d+$/.test(debug));
 const checks = [];
 const pending = new Map();
 const failures=[];
+const testSessions=process.env.EVLAB_SESSION_FILTER_BROWSER==='root-slot-approved';
 const testModel=process.env.EVLAB_MODEL_RECOVERY_BROWSER==='root-slot-approved';
 let failedRead='',interruptedReads=0;
 const modelThemes=[];
@@ -109,17 +110,8 @@ try {
   await wait('created station link',"document.querySelector('#deployment-status')?.textContent.endsWith('Complete')&&!!document.querySelector('#deployment-result a')");
   if(testEnergy) await energyWorkflow();
   await checkWidth('fleet mobile');
-  await visit('/w/pilot/e/local/assistant');
-  await click('#history-new');
-  await wait('private conversation',"document.querySelectorAll('#history-recent button').length===1&&!document.querySelector('#history-delete').disabled");
-  await input('#history-question','Summarize this empty fleet');
-  await click('#history-draft button[type=submit]');
-  await wait('draft persisted',"document.querySelector('#history-turns')?.textContent.includes('Summarize this empty fleet')");
-  await click('#history-submit');
-  await wait('admitted quota',"document.querySelector('#history-budget')?.textContent.startsWith('1 / 50 admitted jobs')&&document.querySelector('#history-turns')?.textContent.includes('No model was called')");
-  await checkWidth('history mobile');
-  await click('#history-delete');
-  await wait('history removed',"!document.querySelector('#history-recent button')&&!document.querySelector('#history-turns')?.textContent.includes('Summarize this empty fleet')");
+  if(testSessions) await sessionWorkflow();
+  if(!testSessions) await historyWorkflow();
   assert.equal(outside,0);assert.equal(exceptions,0);assert.equal(error,false);assert.deepEqual(failures,[]);
   stage='Complete';
 } catch {error=true;}
@@ -211,4 +203,36 @@ async function modelWorkflow() {
   await click('#station-form button[type=submit]');
   await wait('created station for confirmed revision',"location.pathname.includes('/stations/')&&!location.pathname.endsWith('/new')&&document.body.textContent.includes('RecoveredStation')");
   assert.equal(interruptedReads,3);
+}
+
+async function historyWorkflow() {
+  await visit('/w/pilot/e/local/assistant');
+  await click('#history-new');
+  await wait('private conversation',"document.querySelectorAll('#history-recent button').length===1&&!document.querySelector('#history-delete').disabled");
+  await input('#history-question','Summarize this empty fleet');
+  await click('#history-draft button[type=submit]');
+  await wait('draft persisted',"document.querySelector('#history-turns')?.textContent.includes('Summarize this empty fleet')");
+  await click('#history-submit');
+  await wait('admitted quota',"document.querySelector('#history-budget')?.textContent.startsWith('1 / 50 admitted jobs')&&document.querySelector('#history-turns')?.textContent.includes('No model was called')");
+  await checkWidth('history mobile');
+  await click('#history-delete');
+  await wait('history removed',"!document.querySelector('#history-recent button')&&!document.querySelector('#history-turns')?.textContent.includes('Summarize this empty fleet')");
+}
+
+async function sessionWorkflow() {
+  await visit('/w/pilot/e/local/sessions');
+  await wait('retained session loaded',"document.querySelector('#history-results a[href*=\"sessionReturn\"]') && document.querySelector('#history-runState')");
+  async function select(state) {
+    await evaluate("(()=>{const input=document.querySelector('#history-runState');input.value="+JSON.stringify(state)+";input.dispatchEvent(new Event('change',{bubbles:true}));return true;})()");
+    await click('#history-query button[type=submit]');
+  }
+  await select('Failed');
+  await wait('zero failed runs',"location.search.includes('runState=Failed')&&document.querySelector('#history-denominator').textContent.includes('0 matching')");
+  await select('Passed');
+  await wait('one passed owning run',"location.search.includes('runState=Passed')&&document.querySelector('#history-denominator').textContent.includes('1 matching')&&document.querySelector('#history-results').textContent.includes('10 Wh')");
+  await click('#history-results a[href*="sessionReturn"]');
+  await wait('session detail',"document.querySelector('#session-detail')&&document.querySelector('a[href*=\"runState=Passed\"]')");
+  await click('a[href*="runState=Passed"]');
+  await wait('restored run-state filter',"document.querySelector('#history-runState')?.value==='Passed'&&document.querySelector('#history-denominator')?.textContent.includes('1 matching')");
+  await checkWidth('session mobile');
 }

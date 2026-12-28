@@ -22,6 +22,11 @@ class FleetDeploymentHTTP(unittest.TestCase):
   (out/'build.json').write_text(json.dumps(build,indent=2)+'\n');self.assertEqual(build['returncode'],0,'CLOSED_MAIN_BUILD_FAILED');self.assertTrue(build['ownedProcessGroupGone'])
   pins=json.loads(Path(str(binary)+'.review.json').read_text())['sourcePins'];pins.update({str(p):sha(p)for p in [Path(__file__),ROOT/'scripts/workspace_lab.py',ROOT/'scripts/local_db.py',ROOT/'tests/fixtures/fleet_deployment/http-build.mjs',*sorted((ROOT/'apps/api/migrations').glob('*.sql'))]})
   browser_enabled = os.environ.get("EVLAB_FLEET_BROWSER") == "root-slot-approved"
+  session_enabled = os.environ.get('EVLAB_SESSION_FILTER_BROWSER')=='root-slot-approved'
+  if session_enabled:
+   self.assertTrue(browser_enabled)
+   env['EVLAB_SESSION_FILTER_BROWSER']='root-slot-approved'
+   pins.update({str(p):sha(p) for p in [ROOT/'apps/console/session_history.ts',ROOT/'apps/api/session_history.ts',ROOT/'apps/console/client.ts']})
   model_enabled = os.environ.get('EVLAB_MODEL_RECOVERY_BROWSER')=='root-slot-approved'
   if model_enabled:
    self.assertTrue(browser_enabled)
@@ -105,7 +110,7 @@ class FleetDeploymentHTTP(unittest.TestCase):
     self.assertEqual(result['returncode'],0,'BROWSER_WORKFLOW_FAILED')
     self.assertTrue(json.loads((out/'browser-report.json').read_text())['passed'])
     observed.append({'browserReportSha256':sha(out/'browser-report.json'),'siteManifestSha256':sha(ROOT/'dist/site-manifest.json')})
-    mark('ChromeFleetAndHistory')
+    mark('ChromeFleetAndSessionFilter' if session_enabled else 'ChromeFleetAndHistory')
    finally:
     closed=[groups.finish_owned_group(child)['gone'] for child in reversed(children)]
     cleanup['browserChildrenGone']=len(closed)==2 and all(closed)
@@ -132,14 +137,33 @@ class FleetDeploymentHTTP(unittest.TestCase):
     call('POST','/sites',{'name':'Browser fleet site'},201,key='browser-site')
     if energy_enabled:
      call('POST','/models',{'name':'Browser energy AC','kind':'AC','maxPowerKw':7.4,'connectorType':'Type2'},201,key='energy-model')
+    if session_enabled:
+     from charging_lifecycle_test import ChargingLifecycle
+     body=ChargingLifecycle.body(self,base=1000,register=1010)
+     suite=call('POST','/suites',body,201,key='session-suite')
+     station=call('POST','/stations',{'identity':'SessionFilterStation','modelRevisionId':'generic-ac@1','targetRevisionId':'internal-reference@1'},201,key='session-station')
+     run=call('POST','/runs',{'stationId':station['id'],'suiteRevisionId':suite['revisionId'],'seed':17},202,key='session-run')
+     for _ in range(200):
+      detail=call('GET','/runs/'+run['id'])
+      if detail['state'] not in ['Queued','Running']:break
+      time.sleep(.05)
+     self.assertEqual(detail['state'],'Passed')
+     selected=call('GET','/session-history?runState=Passed')
+     self.assertEqual((selected['matchedCount'],selected['query']['runState'],selected['items'][0]['runId']),(1,'Passed',run['id']))
+     self.assertEqual(call('GET','/session-history?runState=Failed')['matchedCount'],0)
+     self.assertNotIn('runState',call('GET','/session-history')['query'])
+     call('GET','/session-history?runState=Unknown',status=400)
+     call('GET','/session-history/'+selected['items'][0]['id']+'?runState=Passed',status=400)
+     mark('ActualPassedSessionAndClosedRunStateQuery')
     browser()
     if model_enabled:
      self.assertEqual(lab.sql("SELECT count(*) FROM evlab.models WHERE name='Recovered browser model';"),'1')
      self.assertEqual(lab.sql("SELECT count(*) FROM evlab.stations s JOIN evlab.models m USING(workspace_id,environment_id) WHERE s.identity='RecoveredStation' AND s.connection_state='NeverConnected' AND s.model_revision_id=m.revision_id AND m.name='Recovered browser model';"),'1')
      mark('ModelRecoveryAndExactStationRevision')
     self.assertEqual(lab.sql("SELECT count(*) FROM evlab.stations WHERE identity='BrowserFleet-01';"),'1')
-    self.assertEqual(lab.sql("SELECT spent::text || '/' || call_limit::text FROM evlab.assistant_call_budgets WHERE workspace_id='pilot' AND environment_id='local' AND owner_id='engineer';"),'1/50')
-    mark('OneStationAndOneAdmittedJobAfterConversationDeletion')
+    if not session_enabled:
+     self.assertEqual(lab.sql("SELECT spent::text || '/' || call_limit::text FROM evlab.assistant_call_budgets WHERE workspace_id='pilot' AND environment_id='local' AND owner_id='engineer';"),'1/50')
+     mark('OneStationAndOneAdmittedJobAfterConversationDeletion')
     if energy_enabled:
      self.assertEqual(lab.sql("SELECT count(*) FROM evlab.stations WHERE identity LIKE 'BrowserFleet-%' AND connection_state='NeverConnected';"),'2')
      self.assertEqual(lab.sql("SELECT count(*) FROM evlab.runs;"),'0')
