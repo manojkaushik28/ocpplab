@@ -26,12 +26,20 @@ every-client/lifecycle and release acceptance remain open.
 
 Current source UI uses **codex-neutral@2**. The normal real-account installation
 remains **local-v1.28 /95 operations /schema49**, with its configuration and data
-preserved; source qualification is not normal activation. Normal95-born credential
-continuity remainsNotRun. The native v6 idle session reached Ready and passed Finish and journal retrieval. The separate GetVariables attempt stopped at Boot before dispatch. Current task counts are **10 Done, 57 Partial, 37 Not started and 2 Deferred**. Follow the
+preserved. The [disposable upgrade](planning/evidence/dev088-normal-credential-continuity.json)
+passed ten checkpoints for a station reader issued by that executable. It retained
+its original permission through schema 049→054 and native catalog 95→133. Trace
+access required a separate grant. Both credentials were revoked. The native v6
+idle session reached Ready and passed Finish and journal retrieval. The separate
+GetVariables attempt stopped at Boot before dispatch. Current task counts are
+**10 Done, 58 Partial, 36 Not started and 2 Deferred**. Follow the
 [local validation user guide](95_local_trace_validation_workflow.md) for exact
 operations, grants, limits, review and recovery.
 
-The combined source build has **133 operations in local-v1.32 and schema 54**.
+The combined source build has **133 operations in local-v1.33 and schema 54**.
+The [session history filter](planning/evidence/dev049-session-run-filter.json)
+was verified in development with an actual virtual charging run, PostgreSQL and
+Chrome. The native upgrade proof used the preceding local-v1.32 build.
 The [private history and fleet deployment checks](planning/evidence/local-history-fleet-integration.json)
 passed in disposable PostgreSQL and development-session fixtures. The new policy
 setup uses the approved 30-day retention and 50 jobs per person per environment

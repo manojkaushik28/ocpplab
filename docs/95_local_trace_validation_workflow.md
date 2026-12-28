@@ -3,8 +3,8 @@
 **Description:** Explicitly submit raw NDJSON for transient local schema checks,
 then inspect, review and export only the saved sanitized fields and report.
 
-The source API now supports this workflow in `local-v1.30` / **117 operations**
-with migrations **001–052**. A dedicated native build passed the finite HTTP
+The workflow first shipped in the source candidate `local-v1.30` with **117 operations**
+and migrations **001–052**. A dedicated native build passed the finite HTTP
 workflow below. The preserved normal installation remains `local-v1.28` /
 95 operations / schema049; it has not been replaced. Use an explicitly configured
 new source installation and matching clients. Whole-feature and release
@@ -210,7 +210,28 @@ issuer/database/API endpoint. The same token retains original get/list/key
 behavior but receives403 for new operations. A newly issued projection-only token
 reads the new report. Actual disposable IdP-management disable durably revokes
 owner credentials; re-enabling does not revive the old token. This is not product
-self-disable UX or continuity of credentials born on the preserved normal95.
+self-disable UX.
+
+### Keep an existing station reader through a local upgrade
+
+The [disposable native upgrade check](planning/evidence/dev088-normal-credential-continuity.json)
+used the preserved `local-v1.28` executable with 95 operations and schema 049.
+An administrator signed in with MFA, created a workspace and issued a credential
+limited to `stations.list`. The test stopped that API, applied migrations 050–054
+and started the `local-v1.32` native build with 133 operations against the same
+issuer, database and API port. The original token returned the same empty fleet.
+
+The original token received HTTP 403 on trace listing, validation and projection
+reads. The denied validation left zero projections. After the administrator
+explicitly submitted and reviewed a synthetic heartbeat trace, a separate
+`traceImports.projection` credential could read the saved projection. The test
+revoked that credential and disabled the original owner in the disposable identity
+provider. The original token received 403, then 401 after the owner was re-enabled.
+
+All ten checkpoints passed. The test verified cleanup and 164 protected file
+hashes. The normal installation still runs schema 049. This evidence covers one
+legacy permission and the native `local-v1.32` target. The subsequent
+`local-v1.33` session filter has separate development evidence.
 
 The final V5 actual Chrome workflow passes ten mandatory checkpoints in9.257s on
 the qualified isolated site: default no-raw review, explicit opt-in,

@@ -158,7 +158,11 @@ Final V5 browser10 mandatory checks include request-stage synthetic307 denial
 before native storage, same-original-key manual recovery and observed browser
 storage privacy. Actual113-born credential continuity passes10 checks through
 51→52 using the same issuer/database/API port and original token; new operations
-remain denied without explicit issuance. Normal95-born credentials remainNotRun.
+remain denied without explicit issuance. A [separate native migration check](../planning/evidence/dev088-normal-credential-continuity.json)
+passed ten checkpoints for a `stations.list` token issued on catalog 95 and
+schema 049. The same token retained station access and received 403 for trace
+operations on catalog 133, schema 054, local-v1.32. A separate projection grant
+was required. Both credentials were revoked in the disposable fixture.
 Actual200percent zoom, full AT/contrast and OS-egress remain open. Normal95/schema49
 is not replaced, and device startup remains blocked beforeReady. See
 [the workflow guide](../95_local_trace_validation_workflow.md) and
