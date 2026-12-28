@@ -13,8 +13,8 @@ Generated from [the machine-readable task register](planning/tasks.json) by `pyt
 | State | Tasks | Meaning |
 | --- | --- | --- |
 | Done | 10 | The bounded original task has recorded completion evidence; this does not accept a whole release. |
-| Partial | 57 | Some working code or qualification exists; the full original task and its closure checks remain unfinished. |
-| Not started | 37 | No delivered implementation of this task; specifications and related source references are preparation only. |
+| Partial | 58 | Some working code or qualification exists; the full original task and its closure checks remain unfinished. |
+| Not started | 36 | No delivered implementation of this task; specifications and related source references are preparation only. |
 | Deferred | 2 | Hosting work explicitly postponed by the user; it remains part of the full completion target. |
 | Total | 106 | 35 R0 + 42 R1 + 29 R2 tasks, preserving all original IDs. |
 
@@ -1709,14 +1709,14 @@ State: **Not started**. Original release: R2. Package: PC-13. Responsible discip
 
 **Description:** Model logical-time state of charge, connector/site demand and energy integration with unit invariants; qualify any version-specific smart-charging commands separately.
 
-State: **Not started**. Original release: R2. Package: PC-14. Responsible discipline: Simulation. Relative size: L.
+State: **Partial**. Original release: R2. Package: PC-14. Responsible discipline: Simulation. Relative size: L.
 
-- Current subset: No fleet arrival/power-sharing simulation exists.
-- Remaining work: Implement seeded EV arrivals, demand, site limits and observable simulated power/session series.
+- Current subset: Fleet inventory now includes a page-only EV arrival and power-sharing planner for active virtual sites with saved internal connector topology. The seeded logical timeline separates requested and allocated power, integrates watt-seconds and shows per-EV state of charge. Thirty-five focused cases and a Chrome workflow with two simultaneous arrivals passed. PostgreSQL verified both stations remained NeverConnected and no run was started.
+- Remaining work: Qualify real-account access, broader failed and stale inventory paths, accessibility and full SCN-14/AC-14 acceptance. Version-specific control and observed power require separate approved profiles.
 - Complete only when: Bounded simulations are reproducible, preserve units/limits and separate requested allocation from observed power.
 - Prerequisites: [DEV-091](#dev-091), [DEV-018](#dev-018), [DEV-048](#dev-048).
 - Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
-- Inspected source or existing evidence: [docs/specs/energy_and_extensions.md](../docs/specs/energy_and_extensions.md).
+- Inspected source or existing evidence: [docs/specs/simulation.md](../docs/specs/simulation.md), [docs/implementation/DEV-093-local-energy.md](../docs/implementation/DEV-093-local-energy.md), [docs/planning/evidence/dev093-local-energy.json](../docs/planning/evidence/dev093-local-energy.json).
 
 - Implementation brief: [Simulate EV arrivals and bounded site power sharing](tasks/DEV-093.md).
 

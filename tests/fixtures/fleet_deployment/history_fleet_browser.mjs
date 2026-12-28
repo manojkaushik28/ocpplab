@@ -34,6 +34,10 @@ async function wait(label, expression) {
     if (await evaluate(expression)) { checks.push(label); return; }
     await new Promise(resolve=>setTimeout(resolve,100));
   }
+  if(label==='saved virtual connectors') {
+    const state=await evaluate("(()=>{const text=document.querySelector('#energy-source-status')?.textContent||'';return ['saved virtual model','site changed','complete virtual inventory','Assign virtual stations','Operator access','saved configuration','Checking site access'].find(t=>text.includes(t))||'unclassified';})()");
+    checks.push('snapshot state '+state);
+  }
   throw Error('WAIT_FAILED');
 }
 async function click(selector) {
@@ -84,6 +88,9 @@ try {
   await click('#deployment-panel summary');
   await wait('loaded fleet options',"[...document.querySelectorAll('#deployment-form select')].length===3&&[...document.querySelectorAll('#deployment-form select')].every(s=>s.options.length>1)");
   await evaluate("(()=>{for(const s of document.querySelectorAll('#deployment-form select')){s.selectedIndex=1;s.dispatchEvent(new Event('input',{bubbles:true}));}return true})()");
+  if(testEnergy) {
+    await evaluate("(()=>{const model=document.querySelector('#deployment-form [name=model]');model.selectedIndex=[...model.options].findIndex(o=>o.textContent.startsWith('Browser energy AC'));model.dispatchEvent(new Event('input',{bubbles:true}));return true;})()");
+  }
   await input('#deployment-form [name=prefix]','BrowserFleet');
   if(testEnergy) await evaluate("(()=>{const count=document.querySelector('#deployment-form [name=count]');count.value='2';count.dispatchEvent(new Event('input',{bubbles:true}));return true;})()");
   await click('#deployment-form button[type=submit]');

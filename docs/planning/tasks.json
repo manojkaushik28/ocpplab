@@ -3470,17 +3470,20 @@
       "requirements": "[FR-SIM-007](specs/simulation.md#fr-sim-007--ev-arrival-state-of-charge-and-site-power-sharing); BR-16; SCN-14; AC-14",
       "owner": "Simulation",
       "size": "L",
-      "status": "Not started",
+      "status": "Partial",
       "evidence": [
-        "docs/specs/energy_and_extensions.md"
+        "docs/specs/simulation.md",
+        "docs/implementation/DEV-093-local-energy.md",
+        "docs/planning/evidence/dev093-local-energy.json"
       ],
-      "implemented": "No fleet arrival/power-sharing simulation exists.",
-      "remaining": "Implement seeded EV arrivals, demand, site limits and observable simulated power/session series.",
+      "implemented": "Fleet inventory now includes a page-only EV arrival and power-sharing planner for active virtual sites with saved internal connector topology. The seeded logical timeline separates requested and allocated power, integrates watt-seconds and shows per-EV state of charge. Thirty-five focused cases and a Chrome workflow with two simultaneous arrivals passed. PostgreSQL verified both stations remained NeverConnected and no run was started.",
+      "remaining": "Qualify real-account access, broader failed and stale inventory paths, accessibility and full SCN-14/AC-14 acceptance. Version-specific control and observed power require separate approved profiles.",
       "completion": "Bounded simulations are reproducible, preserve units/limits and separate requested allocation from observed power.",
       "gates": [],
       "wave": "W9",
       "acceptanceStatus": "Full task acceptance pending",
-      "specification": "docs/tasks/DEV-093.md"
+      "specification": "docs/tasks/DEV-093.md",
+      "evidenceUpdatedOn": "2026-12-28"
     },
     {
       "id": "DEV-094",

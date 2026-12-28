@@ -1,0 +1,69 @@
+{
+  "scope": "Local offline EV planner on the current virtual fleet screen. Node tooling, disposable development Operator, PostgreSQL and Chrome.",
+  "source": "local-v1.32",
+  "schema": 54,
+  "catalogOperations": 133,
+  "controlledCases": 35,
+  "controlled": {
+    "path": ".local/qualification/dev093-pure-dbdddac52b9c/report.json",
+    "sha256": "27fdc197c920ba82803543d72e1e01776353ae4aada62aa38876f48e493b6502"
+  },
+  "strictTypeScript": true,
+  "browser": {
+    "path": ".local/qualification/dev091-http-63ad6065c069/browser-report.json",
+    "sha256": "bc76773e4f863160fed198c1065c7ba925a739052f59d7dfb3587155f6382b04"
+  },
+  "httpAndDatabase": {
+    "path": ".local/qualification/dev091-http-63ad6065c069/report.json",
+    "sha256": "b721df23e9f10e5cdba14aa1a8ee54a2c79f3eae9b3e458493daff9629e846d8"
+  },
+  "siteManifest": {
+    "path": "dist/site-manifest.json",
+    "sha256": "f5ec19c60a8c437f25c74552b06d5bea3a0cacbeb6abecec314780783c886f1c"
+  },
+  "browserCheckCount": 54,
+  "observations": [
+    "Two stations using an explicit 7.4 kW AC model. Both remained NeverConnected.",
+    "Two simultaneous arrivals requested 2000 W. The site limit was 1000 W. The first 60 seconds delivered 60000 simulated watt-seconds.",
+    "The next interval was [60,120). Editing a field cleared the timeline, closing cleared the plan.",
+    "No request during local simulation and no run created. 375 px and reduced-motion checks passed."
+  ],
+  "simulationNetworkRequests": 0,
+  "normalProtected164Unchanged": true,
+  "earlierBrowser": {
+    "report": {
+      "path": ".local/qualification/dev091-http-66899079e7a5/browser-report.json",
+      "sha256": "aca44b4949145fbf93f3af3a958f3a0de2f5035b2dcf2326d76914e9b62d1988"
+    },
+    "outcome": "The seed model has legacy metadata without a saved topology. The initial browser test failed to obtain connectors. The successful fixture created a current site and explicitly selected a saved AC model."
+  },
+  "earlierBuild": "Browser import verification exposed a missing .js extension. The corrected build has 156 imports, 173 assets and 65 routes.",
+  "notRun": [
+    "Full real-IAM lifecycle",
+    "All accessibility and release checks",
+    "Physical/DER or protocol smart-charging commands",
+    "Measured energy or real charger behavior"
+  ],
+  "files": [
+    {
+      "path": "apps/console/fleet_energy.ts",
+      "sha256": "5945c54696de484e86c4f791c44051abd93897a341b45ed3119af8fcc54f0f87"
+    },
+    {
+      "path": "apps/console/energy_simulation.ts",
+      "sha256": "b240dc019e29587b75f6f25b31f60d2f421229687d16016de8688cb25d660666"
+    },
+    {
+      "path": "packages/contracts/energy_simulation.ts",
+      "sha256": "2478a3de4e8679fab836b2de9a75ea4e20c3a27d708188bf853faec585ed8982"
+    },
+    {
+      "path": "tests/fixtures/fleet_deployment/history_fleet_browser.mjs",
+      "sha256": "755b346ea2d735a13c0d1938c0d4ca354705df460cc605160e66aa93528cccfb"
+    },
+    {
+      "path": "tests/fleet_deployment_http_test.py",
+      "sha256": "04584799a762682adfb8f919adf341eaf9656b08490c1ab5cdec9a3933076b60"
+    }
+  ]
+}

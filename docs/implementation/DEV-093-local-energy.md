@@ -1,11 +1,21 @@
 # DEV-093 — Local EV arrival and energy-sharing candidate
 
-Base: `3a64611`, isolated branch `codex/dev093-local-energy`. This slice implements the bounded offline plan/timeline in FR-SIM-007. It does not mount routes, persist a plan, connect a station, issue an OCPP command or measure power. Shared discovery, current authority, scoped snapshot selection and later integration remain Root-owned.
+The local EV planner implements the offline plan and timeline in FR-SIM-007. It uses a saved virtual topology snapshot and a page-only plan.
+
+## Run a local simulation
+
+Open **Fleet inventory** at `/w/{workspaceId}/e/{environmentId}/stations` as an Operator or Administrator. Create an active site and assign up to ten simulated stations with saved connector mappings and internal targets. For a legacy model without saved topology, create a current virtual model and use that revision for the station configurations.
+
+Expand **Simulate EV arrivals and site power**, choose the site and confirm the snapshot. Enter a site limit in watts, a seed, a duration and a step in seconds. Add a vehicle for each connector. Specify arrival, spread, departure, battery capacity, initial and target energy, maximum power and a charging curve. A single segment such as `0:1000` means a 1,000 W demand from zero state of charge.
+
+For two simultaneous arrivals, use a 1,000 W site limit and a 120-second horizon with 60-second steps. Give both vehicles a 50,000 Wh battery, zero initial energy, 40,000 Wh target, zero arrival and spread, departure at 120 seconds and a 1,000 W limit. On two connectors rated for at least 1,000 W each, **Simulate locally** shows 2,000 W requested and 1,000 W allocated. The first interval delivers 60,000 simulated watt-seconds. Use the slider or next and previous buttons to inspect each interval.
+
+Changing inputs clears the result. Refreshing the site or closing the panel clears the plan. The [browser and database checks](../planning/evidence/dev093-local-energy.json) verified this flow with development accounts, including no simulation requests and zero runs.
 
 ## Mount API
 
 ```ts
-import {mountEnergySimulation} from './energy_simulation';
+import {mountEnergySimulation} from './energy_simulation.js';
 const controller = mountEnergySimulation(container, {
   scopeKey, // current workspace/environment identity supplied by the outer panel
   access: 'Planner', // Planner | ReadOnly | Denied | Unavailable | Stale

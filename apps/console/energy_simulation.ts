@@ -1,4 +1,4 @@
-import {ENERGY_BOUNDS,ENERGY_PLAN_REVISION,EnergyPlanError,parseEnergyPlan,simulateEnergyPlan,type EnergyPlan,type EnergySimulationResult} from '../../packages/contracts/energy_simulation';
+import {ENERGY_BOUNDS,ENERGY_PLAN_REVISION,EnergyPlanError,parseEnergyPlan,simulateEnergyPlan,type EnergyPlan,type EnergySimulationResult} from '../../packages/contracts/energy_simulation.js';
 export type EnergyPlanningAccess='Planner'|'ReadOnly'|'Denied'|'Unavailable'|'Stale';
 export type EnergySimulationContext=Readonly<{scopeKey:string;access:EnergyPlanningAccess;snapshotAt:string;site:Readonly<{id:string;revision:number;label:string}>|null;connectors:readonly Readonly<{id:string;label:string;limitW:number}>[];initialPlan?:unknown}>;
 export type EnergySimulationController={readPlan():EnergyPlan;simulate():EnergySimulationResult;setContext(context:EnergySimulationContext):void;dispose():void};

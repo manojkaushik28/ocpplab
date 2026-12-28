@@ -125,6 +125,8 @@ class FleetDeploymentHTTP(unittest.TestCase):
    mark('FreshDatabase')
    if browser_enabled:
     call('POST','/sites',{'name':'Browser fleet site'},201,key='browser-site')
+    if energy_enabled:
+     call('POST','/models',{'name':'Browser energy AC','kind':'AC','maxPowerKw':7.4,'connectorType':'Type2'},201,key='energy-model')
     browser()
     self.assertEqual(lab.sql("SELECT count(*) FROM evlab.stations WHERE identity='BrowserFleet-01';"),'1')
     self.assertEqual(lab.sql("SELECT spent::text || '/' || call_limit::text FROM evlab.assistant_call_budgets WHERE workspace_id='pilot' AND environment_id='local' AND owner_id='engineer';"),'1/50')
