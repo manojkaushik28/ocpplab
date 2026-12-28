@@ -7,4 +7,16 @@ test('missing original replay binding denies without reconstruction',async()=>{c
 for(const mode of ['source','plan','kind','request','resource','authority','payload','title','count','scope'])test('case original mismatch '+mode+' denies',async()=>{const f=setup();if(mode==='source')f.run.source_fingerprint=hash('foreign');if(mode==='plan')f.run.plan_fingerprint=hash('foreign');if(mode==='kind')f.resource.kind='ManualStep';if(mode==='request')f.resource.requestFingerprint=hash('foreign');if(mode==='payload')f.setBody(null);if(mode==='title')f.meta.title='self-consistent foreign title';if(mode==='count')f.meta.comparison_count=2;if(mode==='scope')f.meta.workspace_id='foreign';if(['resource','authority'].includes(mode)){await f.hook.created(f.client,f.ticket,f.resource);if(mode==='resource')f.bindings[0].resource_id='replacement';else f.bindings[0].authority_fingerprint=hash('other');await assert.rejects(()=>f.hook.requireOriginal(f.client,f.ticket,f.resource));}else await assert.rejects(()=>f.hook.created(f.client,f.ticket,f.resource));});
 test('exact ticket object required, equal serialized ticket is not original scope',async()=>{const f=setup();await assert.rejects(()=>f.hook.created(f.client,{...f.ticket},f.resource),{code:'CASE_ORIGINAL_ADMISSION_SCOPE_REQUIRED'});assert.equal(f.queries.length,0);});
 test('last awaited plan read cannot outlive original admission scope',async()=>{const f=setup();f.onRead(f.expire);await assert.rejects(()=>f.hook.created(f.client,f.ticket,f.resource),{code:'CASE_SCOPE_EXPIRED'});assert.equal(f.bindings.length,0);});
-test('current compiled95 still denies both resource paths before optional birth logic or DB',async()=>{let calls=0;const repo:any={active:async()=>{calls++;throw Error('DB unexpectedly called');}},service=new DeviceAuthorityResources(repo),f=new AuthorityFixture(),scope:any={principal:'controlled',workspaceId:'owned',environmentId:'local'};await assert.rejects(()=>service.admitCommand(f.ticket,scope,{title:'Read',description:'Original',command:{kind:'ReadSettings',items:[{setting:'OutputLimit'}]}},'key','request',1),{code:'DEVICE_OPERATION_NOT_RELEASED'});await assert.rejects(()=>service.admitStep(f.ticket,scope,{title:'Plug',description:'Original',step:{kind:'Plug'}},'key','request',1),{code:'DEVICE_OPERATION_NOT_RELEASED'});assert.equal(calls,0);});
+test('released command still requires its original repository and manual Step remains unavailable',async()=>{
+ const calls:string[]=[];
+ const repo:any={active:async(_ticket:unknown,kind:string)=>{
+  calls.push(kind);
+  throw new Error('ORIGINAL_REPOSITORY_UNAVAILABLE');
+ }};
+ const service=new DeviceAuthorityResources(repo),f=new AuthorityFixture();
+ const scope:any={principal:'controlled',workspaceId:'owned',environmentId:'local'};
+ const request={title:'Read',description:'Original',command:{kind:'ReadSettings',items:[{setting:'OutputLimit'}]}};
+ await assert.rejects(()=>service.admitCommand(f.ticket,scope,request,'key','request',1),{message:'ORIGINAL_REPOSITORY_UNAVAILABLE'});
+ await assert.rejects(()=>service.admitStep(f.ticket,scope,{title:'Plug',description:'Original',step:{kind:'Plug'}},'key','request',1),{code:'DEVICE_OPERATION_NOT_RELEASED'});
+ assert.deepEqual(calls,['Session']);
+});
