@@ -1,3 +1,4 @@
+import {HISTORY_RESPONSE_SCHEMAS} from './assistant_history_schema';
 import {TRACE_IMPORT_RESPONSE_SCHEMAS} from './trace_import_records';
 import {TRACE_PAYLOAD_RESPONSE_SCHEMAS} from './trace_payload_records';
 import {DEVICE_WORKFLOW_RESPONSE_SCHEMAS} from './ocpp201_device_workflow_schema';
@@ -121,6 +122,7 @@ const stationInvestigationSchema=obj({revision:{const:'local-station-investigati
  history:obj({matchedCount:integer,returnedCount:{type:'integer',minimum:0,maximum:10},limit:{const:10},truncated:boolean,items:{type:'array',maxItems:10,items:obj({id:str,state:{enum:runStates},cleanup:str,gate:str,recordedGate:str,captureIntegrity:str,evidenceState:str,createdAt:str,finishedAt:nullableString,runHref:str,logsHref:nullableString},undefined,false)},meaning:str},undefined,false),
  sessions:obj({href:str,meaning:str},undefined,false),unavailable:{type:'array',minItems:5,maxItems:5,items:obj({id:str,title:str,meaning:str},undefined,false)},commands:obj({state:{const:'NotImplemented'},actionIds:{type:'array',maxItems:0},runAdmissionHref:nullableString,meaning:str},undefined,false)},undefined,false);
 export const OPERATION_RESPONSE_SCHEMAS:Record<string,JsonSchema>={
+ ...HISTORY_RESPONSE_SCHEMAS,
  ...TEST_PRICE_RESPONSE_SCHEMAS,
  ...DEVICE_WORKFLOW_RESPONSE_SCHEMAS,
  ...TRACE_IMPORT_RESPONSE_SCHEMAS,

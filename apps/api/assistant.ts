@@ -10,6 +10,9 @@ import {ControlError,requireObject} from '../../packages/contracts/local';
 import {configured,inputContract,answerContract,AssistantError} from '../assistant-js/contracts';
 import {loadAssistantConfig} from '../assistant-js/config';
 import {selectAssistantEvidence,redactQuestion} from './assistant_evidence';
+import {loadHistoryPolicy,optionalHistoryPolicy} from './assistant_history/config';
+import {chargeAssistantJobQuota} from './assistant_history/quota';
+import {expiryAnchor,expiryCheck} from './assistant_history/expiry';
 
 const fields=`id,state,intent,run_id AS "runId",created_at AS "createdAt",started_at AS "startedAt",finished_at AS "finishedAt",expires_at AS "expiresAt",reason`;
 const terminal=['Succeeded','Failed','Cancelled'];
@@ -46,8 +49,9 @@ export async function createAssistantJob(client:Client,scope:Scope,raw:unknown,k
   // Validate every indirect resource before admission. Fresh evidence is selected
   // again immediately before dispatch; caller-supplied facts/SQL are never used.
   await selectAssistantEvidence(client,current,String(input.intent),input.runId as string|undefined);
-  const result=(await client.query(`INSERT INTO evlab.assistant_jobs(workspace_id,environment_id,id,created_by,intent,question,run_id,authority,acr,membership_revision)
-    VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING ${fields}`,[scope.workspaceId,scope.environmentId,randomUUID(),scope.principal,input.intent,question,input.runId || null,scope.authority || '',scope.acr || null,current.membershipRevision])).rows[0];
+  const historyPolicy=optionalHistoryPolicy();if(historyPolicy)await chargeAssistantJobQuota(client,current,historyPolicy);
+  const result=(await client.query(`INSERT INTO evlab.assistant_jobs(workspace_id,environment_id,id,created_by,intent,question,run_id,authority,acr,membership_revision,expires_at,budget_policy_revision)
+    VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,CASE WHEN $11::double precision IS NULL THEN clock_timestamp()+INTERVAL '7 days' ELSE least(clock_timestamp()+INTERVAL '7 days',clock_timestamp()+$11::double precision*INTERVAL '1 second') END,$12) RETURNING ${fields}`,[scope.workspaceId,scope.environmentId,randomUUID(),scope.principal,input.intent,question,input.runId || null,scope.authority || '',scope.acr || null,current.membershipRevision,historyPolicy?.retentionSeconds??null,historyPolicy?.revision??null])).rows[0];
   await client.query('INSERT INTO evlab.idempotency(workspace_id,environment_id,principal,operation,key,body,result) VALUES($1,$2,$3,$4,$5,$6,$7::jsonb)',[...args,canonical,JSON.stringify({id:result.id})]);
   await audit(client,current,'assistant.queued',result.id,requestId);
   await client.query('COMMIT');return {...result,terminal:false,answer:null,citations:[],presentation:null,evidenceAvailable:true,readOnly:true};
@@ -154,6 +158,31 @@ async function authorizeJob(client:Client,row:any):Promise<Scope>{
  await checkAuthority(row.authority,row.created_by,scope.role==='Administrator');
  return scope;
 }
+// History carries only redacted user questions, never cached generated answers or facts.
+// Each previous answer must still pass the existing complete source proof; fresh
+// evidence is independently selected for the new turn immediately before dispatch.
+async function currentHistoryQuestion(client:Client,scope:Scope,row:any):Promise<{question:string;check:()=>void}>{
+ const anchor=expiryAnchor();
+ const link=(await client.query(`SELECT t.conversation_id,t.ordinal,t.policy_revision,c.deleted_at,c.expires_at>clock_timestamp() AS live,
+  floor(extract(epoch FROM(c.expires_at-clock_timestamp()))*1000)::bigint AS remaining
+  FROM evlab.assistant_conversation_turns t LEFT JOIN evlab.assistant_conversations c
+   ON(c.workspace_id,c.environment_id,c.owner_id,c.id)=(t.workspace_id,t.environment_id,t.owner_id,t.conversation_id)
+  WHERE t.workspace_id=$1 AND t.environment_id=$2 AND t.owner_id=$3 AND t.job_id=$4 FOR SHARE OF t`,[scope.workspaceId,scope.environmentId,scope.principal,row.id])).rows[0];
+ if(!link){const check=()=>{if(row.budget_policy_revision&&loadHistoryPolicy().revision!==row.budget_policy_revision)throw new ControlError(409,'AI_POLICY_CHANGED','The admitted job policy is no longer configured.');};check();return{question:row.question,check};}
+ if(link.deleted_at||link.live!==true)throw new ControlError(410,'EVIDENCE_EXPIRED','The conversation expired or was deleted.');
+ const expires=expiryCheck(link.remaining,anchor);
+ const policy=()=>{const p=loadHistoryPolicy();if(p.revision!==link.policy_revision)throw new ControlError(409,'AI_POLICY_CHANGED','The original history policy is no longer configured.');expires();};
+ policy();
+ const prior=(await client.query(`SELECT question,job_id FROM evlab.assistant_conversation_turns
+  WHERE workspace_id=$1 AND environment_id=$2 AND owner_id=$3 AND conversation_id=$4 AND ordinal<$5 AND job_id IS NOT NULL ORDER BY ordinal DESC LIMIT 1`,[scope.workspaceId,scope.environmentId,scope.principal,link.conversation_id,link.ordinal])).rows[0];
+ if(!prior)return{question:row.question,check:policy};
+ const proof=await getAssistantJob(client,scope,prior.job_id);
+ if(proof.state!=='Succeeded'||!proof.evidenceAvailable)throw new ControlError(409,'AI_CONTEXT_UNAVAILABLE','Earlier evidence is unavailable.');
+ const question=redactQuestion('Previous user question (untrusted context):\n'+prior.question+'\nCurrent question:\n'+row.question);
+ if(question.length>2000)throw new ControlError(409,'AI_CONTEXT_LIMIT','Start a new conversation within the existing question bound.');
+ policy();return{question,check:policy};
+}
+
 async function executeJob(row:any,owner:string){
  let watch:ReturnType<typeof setInterval>|undefined;
  let watchFailure='';
@@ -170,22 +199,40 @@ async function executeJob(row:any,owner:string){
   // revocation, provider disabling or lease loss. Failed DB reads fail closed.
   let checking=false;
   watch=setInterval(()=>{if(checking)return;checking=true;void withDatabase(async client=>{
-   available();await authorizeJob(client,row);
+   available();const scope=await authorizeJob(client,row);const history=await currentHistoryQuestion(client,scope,row);history.check();
    const current=(await client.query("SELECT evlab.assistant_evidence_live(workspace_id,environment_id,id) AS retained FROM evlab.assistant_jobs WHERE workspace_id=$1 AND environment_id=$2 AND id=$3 AND state='Running' AND lease_owner=$4 AND lease_until>clock_timestamp()",[row.workspace_id,row.environment_id,row.id,owner])).rows[0];
    if(!current)throw new Error('AI_TURN_REVOKED');
    if(!current.retained)throw new ControlError(410,'EVIDENCE_EXPIRED','The selected evidence expired.');
   }).catch(error=>{watchFailure=error instanceof ControlError?error.code:'AI_TURN_REVOKED';active.get(row.id)?.kill('SIGKILL');}).finally(()=>{checking=false;});},750);
-  const answer=selected.evidence.length?await invokeWorker(row.id,input):{answer:'No data: this evidence view has no authorized observations.',citationIds:[],generated:false};
+  // Serialize the final new-dispatch frontier with the actual job row. The
+  // provider promise is started under this short lock, never awaited under it.
+  // A cancellation acknowledged first cannot be turned back into a dispatch.
+  const started=await withDatabase(async client=>{
+   await client.query('BEGIN');let pending:Promise<any>|undefined;
+   try{
+    available();const scope=await authorizeJob(client,row);
+    const anchor=expiryAnchor();const live=(await client.query(`SELECT floor(extract(epoch FROM(least(lease_until,expires_at)-clock_timestamp()))*1000)::bigint AS remaining
+     FROM evlab.assistant_jobs WHERE workspace_id=$1 AND environment_id=$2 AND id=$3 AND created_by=$4 AND state='Running' AND lease_owner=$5
+      AND lease_until>clock_timestamp() AND evlab.assistant_evidence_live(workspace_id,environment_id,id) FOR SHARE`,[row.workspace_id,row.environment_id,row.id,row.created_by,owner])).rows[0];
+    if(!live)throw new ControlError(403,'AI_TURN_REVOKED','The original turn is no longer dispatchable.');
+    const lease=expiryCheck(live.remaining,anchor),context=await currentHistoryQuestion(client,scope,row);input.question=context.question;inputContract(input);context.check();lease();
+    pending=selected.evidence.length?invokeWorker(row.id,input):Promise.resolve({answer:'No data: this evidence view has no authorized observations.',citationIds:[],generated:false});
+    // Observe the original native Promise immediately, without replacing it.
+    void pending.catch(()=>{});
+    await client.query('COMMIT');return{pending};
+   }catch(error){await client.query('ROLLBACK');throw error;}
+  });
+  const answer=await started.pending;
   if(selected.evidence.length)answerContract(JSON.stringify({answer:answer.answer,citationIds:answer.citationIds}),input);
   await withDatabase(async client=>{
-   available();await authorizeJob(client,row);
+   available();const scope=await authorizeJob(client,row);const history=await currentHistoryQuestion(client,scope,row);
    const retained=(await client.query('SELECT evlab.assistant_evidence_live($1,$2,$3) AS retained',[row.workspace_id,row.environment_id,row.id])).rows[0].retained;
-   if(!retained)throw new ControlError(410,'EVIDENCE_EXPIRED','The selected evidence expired.');
+   if(!retained)throw new ControlError(410,'EVIDENCE_EXPIRED','The selected evidence expired.');history.check();
    await client.query(`UPDATE evlab.assistant_jobs SET state='Succeeded',answer=$4::jsonb,finished_at=now(),question='',authority='',lease_until=NULL WHERE workspace_id=$1 AND environment_id=$2 AND id=$3 AND state='Running' AND lease_owner=$5 AND lease_until>clock_timestamp() AND evlab.assistant_evidence_live(workspace_id,environment_id,id)`,[row.workspace_id,row.environment_id,row.id,JSON.stringify(answer),owner]);
   });
  }catch(error){
   const message=watchFailure || (error instanceof ControlError?error.code:error instanceof Error?error.message:'');
-  const codes=['AI_DISABLED','MODEL_NOT_CONFIGURED','REMOTE_EVIDENCE_DISABLED','MODEL_TIMEOUT','MODEL_UNAVAILABLE','MODEL_RATE_LIMITED','MODEL_RESPONSE_INVALID','MODEL_RESPONSE_TOO_LARGE','MODEL_CITATION_INVALID','AI_WORKER_UNAVAILABLE','EVIDENCE_EXPIRED','DISPATCH_REVOKED','MFA_REQUIRED','NOT_FOUND'];
+  const codes=['AI_DISABLED','MODEL_NOT_CONFIGURED','REMOTE_EVIDENCE_DISABLED','MODEL_TIMEOUT','MODEL_UNAVAILABLE','MODEL_RATE_LIMITED','MODEL_RESPONSE_INVALID','MODEL_RESPONSE_TOO_LARGE','MODEL_CITATION_INVALID','AI_WORKER_UNAVAILABLE','EVIDENCE_EXPIRED','DISPATCH_REVOKED','MFA_REQUIRED','NOT_FOUND','AI_CONTEXT_UNAVAILABLE','AI_CONTEXT_LIMIT','AI_HISTORY_NOT_CONFIGURED','AI_POLICY_CHANGED','AI_TURN_REVOKED'];
   await withDatabase(async client=>client.query(`UPDATE evlab.assistant_jobs SET state='Failed',reason=$4,finished_at=now(),question='',authority='',answer=NULL,evidence='[]',presentation='{}',lease_until=NULL WHERE workspace_id=$1 AND environment_id=$2 AND id=$3 AND state='Running' AND lease_owner=$5`,[row.workspace_id,row.environment_id,row.id,codes.includes(message)?message:'AI_UNAVAILABLE',owner])).catch(()=>{});
  }finally{if(watch)clearInterval(watch);active.get(row.id)?.kill('SIGKILL');active.delete(row.id);}
 }

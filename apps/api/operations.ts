@@ -1,3 +1,4 @@
+import {purgeConversationHistory} from './assistant_history/retention';
 import {purgeExpiredTraceImports} from './offline_trace/service';
 import {purgeDevicePrivate} from './device201/retention';
 import { capacitySnapshot } from './capacity';
@@ -79,6 +80,7 @@ export async function sweepRetention(client: Client, scope: Scope, requestId: st
        SELECT workspace_id,environment_id,id,evidence_expired_at FROM evlab.runs WHERE workspace_id=$1 AND environment_id=$2 AND id=$3
        ON CONFLICT(workspace_id,environment_id,run_id) DO NOTHING`,args);
     }
+    await purgeConversationHistory(client,scope.workspaceId,scope.environmentId);
     const traceImportsPurged=await purgeExpiredTraceImports(client,{workspaceId:scope.workspaceId,environmentId:scope.environmentId});
     const derived=await client.query(`UPDATE evlab.assistant_jobs SET question='',authority='',answer=NULL,evidence='[]'::jsonb,presentation='{}'::jsonb,
      evidence_purged_at=clock_timestamp(),state=CASE WHEN state IN ('Queued','Running') THEN 'Failed' ELSE state END,

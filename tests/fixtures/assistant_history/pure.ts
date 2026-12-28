@@ -1,0 +1,34 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {historyPolicy,draftInput,historyId,historyRevision} from '../../../packages/contracts/assistant_history';
+import {initialHistory,switchHistoryScope,selectHistory,acceptHistory,historyMarkup} from '../../../apps/console/assistant_history';
+import {expiryAnchor,expiryCheck} from '../../../apps/api/assistant_history/expiry';
+import {clocks} from './clock';
+const policy={revision:'fixture1',retentionSeconds:3600,periodStart:'2026-12-01T00:00:00.000Z',periodEnd:'2027-01-01T00:00:00.000Z',callLimit:2,unit:'admittedAssistantJobs'};
+const draft={question:'Why did the current fixture fail?',intent:'fleet-summary',revision:1};
+test('explicit fixture policy immutable; no selected production defaults',()=>{const p=historyPolicy(policy);assert.equal(p.callLimit,2);assert.ok(Object.isFrozen(p));});
+test('every policy field required',()=>{for(const k of Object.keys(policy)){const p:any={...policy};delete p[k];assert.throws(()=>historyPolicy(p));}});
+test('token cost and provider-invocation policies unsupported',()=>{for(const unit of ['tokens','USD','modelCalls',null])assert.throws(()=>historyPolicy({...policy,unit}));});
+test('invalid and nonfinite allowances refused',()=>{for(const callLimit of [0,-1,Infinity,NaN,2.5,Number.MAX_SAFE_INTEGER+1,'2'])assert.throws(()=>historyPolicy({...policy,callLimit}));});
+test('no invalid reversed normalized date or perpetual retention',()=>{for(const p of [{periodStart:policy.periodEnd},{periodEnd:'2027-02-30T00:00:00.000Z'},{retentionSeconds:0},{retentionSeconds:Infinity}])assert.throws(()=>historyPolicy({...policy,...p}));});
+test('policy unknown fields and credentials not retained',()=>{assert.throws(()=>historyPolicy({...policy,apiKey:'DO_NOT_PERSIST'}));});
+test('accessor inputs denied without invoking getter',()=>{let calls=0;const p={...policy};Object.defineProperty(p,'callLimit',{enumerable:true,get(){calls++;throw Error();}});assert.throws(()=>historyPolicy(p));assert.equal(calls,0);});
+test('draft binds bounded intent and revision',()=>{assert.deepEqual(draftInput(draft),{...draft,runId:null});});
+test('large or empty question fails before persistence',()=>{for(const question of ['',' ','x'.repeat(2001)])assert.throws(()=>draftInput({...draft,question}));});
+test('unknown selectors and arbitrary SQL fields refused',()=>{assert.throws(()=>draftInput({...draft,sql:'SELECT private'}));assert.throws(()=>draftInput({...draft,intent:'operator-reset'}));});
+test('run explanation requires original bounded run reference',()=>{assert.throws(()=>draftInput({...draft,intent:'run-explanation'}));assert.throws(()=>draftInput({...draft,runId:'foreign'}));});
+test('string fractional zero revisions refused',()=>{for(const v of ['1',0,-1,NaN,1.5])assert.throws(()=>historyRevision(v));});
+test('identifier terminal newline foreign separators refused',()=>{for(const v of ['x\n','../x','x:y','x/y',''])assert.throws(()=>historyId(v));});
+test('scope switch clears all context and page draft',()=>{const a={...initialHistory('a'),draft:'PRIVATE',detail:{answer:'PRIVATE'},conversationId:'old'};const b=switchHistoryScope(a,'b');assert.equal(b.draft,'');assert.equal(b.detail,null);assert.equal(b.conversationId,'');});
+test('late old scope response cannot populate new scope',()=>{const s=switchHistoryScope(initialHistory('a'),'b');assert.equal(acceptHistory(s,'a',0,{private:true}),s);});
+test('late same scope previous generation denied',()=>{const s=switchHistoryScope(initialHistory('a'),'a');assert.equal(acceptHistory(s,'a',0,{private:true}),s);});
+test('current generation receives only current detail',()=>{const s=initialHistory('a'),d={turns:[]};assert.equal(acceptHistory(s,'a',0,d).detail,d);});
+test('partial or revoked output is never rendered as completed answer',()=>{for(const state of ['Running','Cancelled','Incomplete','Failed']){const html=historyMarkup({turns:[{id:'x',ordinal:1,state,question:'q',answer:{answer:'PRIVATE_OUTPUT'},evidenceAvailable:true}]});assert.ok(!html.includes('PRIVATE_OUTPUT'));}assert.ok(!historyMarkup({turns:[{id:'x',ordinal:1,state:'Complete',question:'q',answer:{answer:'PRIVATE_OUTPUT'},evidenceAvailable:false}]}).includes('PRIVATE_OUTPUT'));});
+test('complete independently authorized answer escapes HTML',()=>{const html=historyMarkup({turns:[{id:'x',ordinal:1,state:'Complete',question:'<script>',answer:{answer:'<img onerror="alert(1)">'},evidenceAvailable:true}]});assert.ok(!html.includes('<script>'));assert.ok(!html.includes('<img'));assert.ok(html.includes('&lt;img'));});
+test('expiry receipt anchored before held await and cannot revive',async()=>{clocks(1000,1000);const start=expiryAnchor();await Promise.resolve();clocks(1011,1011);const check=expiryCheck('10',start);assert.throws(check);clocks(1001,1001);assert.throws(check);});
+test('exact expiry boundary and regression fail sticky',()=>{clocks(1000,1000);let check=expiryCheck('10',expiryAnchor());clocks(1010,1009);assert.throws(check);clocks(1000,1000);check=expiryCheck('10',expiryAnchor());clocks(999,1001);assert.throws(check);clocks(1001,1001);assert.throws(check);});
+test('missing invalid duration and nonfinite clocks deny',()=>{for(const raw of [undefined,null,'',0,-1,NaN,Infinity,'1.5',{},'01x']){clocks(1000,1000);assert.throws(expiryCheck(raw,expiryAnchor()));}clocks(NaN,1000);assert.throws(expiryCheck('10',expiryAnchor()));});
+
+test('selection drops old detail before any new response',()=>{const a={...initialHistory('a'),conversationId:'old',detail:{id:'old',revision:77,turns:[]}};const b=selectHistory(a,'new');assert.equal(b.conversationId,'new');assert.equal(b.detail,null);assert.ok(b.pending);});
+test('old selection response remains denied after switching IDs',()=>{const a=selectHistory(initialHistory('a'),'old'),b=selectHistory(a,'new');assert.equal(acceptHistory(b,'a',a.generation,{id:'old',revision:1}),b);});
+
+test('authorized history keeps inspectable evidence tables without HTML execution',()=>{const html=historyMarkup({turns:[{id:'x',ordinal:1,state:'Complete',question:'q',answer:{answer:'answer',generated:true},evidenceAvailable:true,citations:[{id:'run:a',path:'runs/a',label:'Source'}],presentation:{asOf:'now',source:'Local fixture',period:'Selected',tables:[{title:'Checks',columns:['Observed'],rows:[['<script>']]}],charts:[]}}]},'/w/a/e/local');assert.ok(html.includes('/w/a/e/local/runs/a'));assert.ok(html.includes('<caption>Checks</caption>'));assert.ok(html.includes('&lt;script&gt;'));});

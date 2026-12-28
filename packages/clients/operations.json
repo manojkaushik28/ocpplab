@@ -1,8 +1,1183 @@
 {
-  "revision": "local-v1.30",
+  "revision": "local-v1.31",
   "apiVersion": "v1",
   "scope": "workspace/environment",
   "operations": [
+    {
+      "id": "assistantHistory.status",
+      "method": "GET",
+      "path": "assistant/conversations/status",
+      "capability": "read",
+      "title": "Read private history configuration availability",
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "const": "AI_HISTORY_NOT_CONFIGURED"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "volatileDraft": {
+            "type": "boolean"
+          },
+          "revision": {
+            "const": "assistant-history@1"
+          },
+          "unit": {
+            "const": "admittedAssistantJobs"
+          },
+          "providerEnabled": {
+            "type": "boolean"
+          },
+          "streaming": {
+            "const": false
+          },
+          "sharing": {
+            "const": false
+          },
+          "tokenUsage": {
+            "const": "Unavailable"
+          },
+          "currencyUsage": {
+            "const": "Unavailable"
+          }
+        },
+        "required": [
+          "enabled",
+          "reason",
+          "volatileDraft",
+          "revision",
+          "unit",
+          "providerEnabled",
+          "streaming",
+          "sharing",
+          "tokenUsage",
+          "currencyUsage"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "assistantHistory.budget",
+      "method": "GET",
+      "path": "assistant/conversations/budget",
+      "capability": "read",
+      "title": "Read your explicitly configured admitted-job quota",
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "unit": {
+            "const": "admittedAssistantJobs"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "spent": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reserved": {
+            "const": 0
+          },
+          "periodStart": {
+            "type": "string"
+          },
+          "periodEnd": {
+            "type": "string"
+          },
+          "tokenUsage": {
+            "const": "Unavailable"
+          },
+          "currencyUsage": {
+            "const": "Unavailable"
+          }
+        },
+        "required": [
+          "unit",
+          "limit",
+          "spent",
+          "reserved",
+          "periodStart",
+          "periodEnd",
+          "tokenUsage",
+          "currencyUsage"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "assistantHistory.list",
+      "method": "GET",
+      "path": "assistant/conversations",
+      "capability": "read",
+      "title": "List your recent conversations in this scope",
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "type": "string"
+                },
+                "expiresAt": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "revision",
+                "createdAt",
+                "updatedAt",
+                "expiresAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "limit": {
+            "const": 30
+          }
+        },
+        "required": [
+          "items",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "assistantHistory.create",
+      "method": "POST",
+      "path": "assistant/conversations",
+      "capability": "write",
+      "title": "Create an owner-only conversation under configured retention",
+      "body": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "idempotency": true,
+      "successStatus": 201,
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "createdAt",
+          "updatedAt",
+          "expiresAt"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "assistantHistory.get",
+      "method": "GET",
+      "path": "assistant/conversations/{id}",
+      "capability": "read",
+      "title": "Read your redacted history with current citation authorization",
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string"
+          },
+          "turns": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+                },
+                "ordinal": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "state": {
+                  "enum": [
+                    "Draft",
+                    "Queued",
+                    "Running",
+                    "Complete",
+                    "Failed",
+                    "Cancelled",
+                    "Incomplete"
+                  ]
+                },
+                "question": {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "jobId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "budgetState": {
+                  "enum": [
+                    "None",
+                    "Spent"
+                  ]
+                },
+                "answer": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "answer": {
+                          "type": "string",
+                          "maxLength": 6000
+                        },
+                        "citationIds": {
+                          "type": "array",
+                          "maxItems": 40,
+                          "uniqueItems": true,
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "generated": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "answer",
+                        "citationIds",
+                        "generated"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "presentation": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "asOf": {
+                          "type": "string"
+                        },
+                        "source": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "period": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "tables": {
+                          "type": "array",
+                          "maxItems": 1,
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "title": {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              "columns": {
+                                "type": "array",
+                                "maxItems": 4,
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "rows": {
+                                "type": "array",
+                                "maxItems": 30,
+                                "items": {
+                                  "type": "array",
+                                  "maxItems": 4,
+                                  "items": {
+                                    "type": [
+                                      "string",
+                                      "number",
+                                      "boolean",
+                                      "null"
+                                    ],
+                                    "maxLength": 2000
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "title",
+                              "columns",
+                              "rows"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "charts": {
+                          "type": "array",
+                          "maxItems": 1,
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "title": {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              "unit": {
+                                "type": "string"
+                              },
+                              "values": {
+                                "type": "array",
+                                "maxItems": 16,
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "label": {
+                                      "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "label",
+                                    "value"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "title",
+                              "unit",
+                              "values"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "denominator": {
+                          "type": "object",
+                          "properties": {
+                            "included": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "available": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "limit": {
+                              "const": 30
+                            },
+                            "meaning": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "included",
+                            "available",
+                            "limit",
+                            "meaning"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "asOf",
+                        "source",
+                        "period",
+                        "tables",
+                        "charts"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "citations": {
+                  "type": "array",
+                  "maxItems": 40,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 128
+                      },
+                      "path": {
+                        "type": "string",
+                        "pattern": "^(?:analytics|runs/[A-Za-z0-9-]{1,64}(?:#frame-[1-9][0-9]{0,18})?)$"
+                      },
+                      "label": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "path",
+                      "label"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidenceAvailable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "ordinal",
+                "state",
+                "question",
+                "jobId",
+                "budgetState",
+                "answer",
+                "presentation",
+                "citations",
+                "reason",
+                "evidenceAvailable"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "turnsTruncated": {
+            "type": "boolean"
+          },
+          "readOnly": {
+            "const": true
+          },
+          "streaming": {
+            "const": false
+          },
+          "tokenUsage": {
+            "const": "Unavailable"
+          },
+          "currencyUsage": {
+            "const": "Unavailable"
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "createdAt",
+          "updatedAt",
+          "expiresAt",
+          "turns",
+          "turnsTruncated",
+          "readOnly",
+          "streaming",
+          "tokenUsage",
+          "currencyUsage"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "assistantHistory.draft",
+      "method": "POST",
+      "path": "assistant/conversations/{id}/draft",
+      "capability": "write",
+      "title": "Save a redacted question at the expected revision",
+      "body": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "intent": {
+            "enum": [
+              "run-explanation",
+              "fleet-summary",
+              "recent-failures",
+              "sessions"
+            ]
+          },
+          "runId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "question",
+          "intent",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": true,
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "conversation": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "type": "string"
+              },
+              "expiresAt": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "revision",
+              "createdAt",
+              "updatedAt",
+              "expiresAt"
+            ],
+            "additionalProperties": false
+          },
+          "turnId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+          }
+        },
+        "required": [
+          "conversation",
+          "turnId"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "assistantHistory.submit",
+      "method": "POST",
+      "path": "assistant/conversations/{id}/submit",
+      "capability": "write",
+      "title": "Admit the original draft under configured job quota and current source guards",
+      "body": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "turnId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+          }
+        },
+        "required": [
+          "revision",
+          "turnId"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": true,
+      "successStatus": 202,
+      "response": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+          },
+          "replayed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "jobId",
+          "replayed"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": true
+    },
+    {
+      "id": "assistantHistory.cancel",
+      "method": "POST",
+      "path": "assistant/conversations/{id}/cancel",
+      "capability": "write",
+      "title": "Cancel your original draft or pending job without refund fiction",
+      "body": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "turnId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+          }
+        },
+        "required": [
+          "revision",
+          "turnId"
+        ],
+        "additionalProperties": false
+      },
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "cancelRequested": {
+            "type": "boolean"
+          },
+          "quotaRefunded": {
+            "const": false
+          }
+        },
+        "required": [
+          "cancelRequested",
+          "quotaRefunded"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
+    {
+      "id": "assistantHistory.delete",
+      "method": "POST",
+      "path": "assistant/conversations/{id}/delete",
+      "capability": "write",
+      "title": "Tombstone your conversation and clear retained content",
+      "body": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "successStatus": 200,
+      "response": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "const": true
+          }
+        },
+        "required": [
+          "deleted"
+        ],
+        "additionalProperties": false
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fieldErrors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fieldErrors",
+              "retryable",
+              "requestId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "querySchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "asynchronous": false
+    },
     {
       "id": "traceImports.validateCreate",
       "method": "POST",
@@ -65168,7 +66343,8 @@
     "local-v1.27",
     "local-v1.28",
     "local-v1.29",
-    "local-v1.30"
+    "local-v1.30",
+    "local-v1.31"
   ],
   "eventResume": "Use opaque nextAfter/nextCursor; after=0 starts retained history; after=now establishes a cursor before refreshing the snapshot.",
   "exclusions": {

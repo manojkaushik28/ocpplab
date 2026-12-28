@@ -703,6 +703,60 @@
       "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
       "renderer": "/w/pilot/e/local/trace-replay",
       "description": "Explicit current export of BOTH reviewed sanitized layers; no raw trace or original identities"
+    },
+    "assistantHistory.status": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "apps/console/assistant_history.ts",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.budget": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "apps/console/assistant_history.ts",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "apps/console/assistant_history.ts",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "apps/console/assistant_history.ts",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "apps/console/assistant_history.ts",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.draft": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "apps/console/assistant_history.ts",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.submit": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "apps/console/assistant_history.ts",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.cancel": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "apps/console/assistant_history.ts",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.delete": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "apps/console/assistant_history.ts",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
     }
   }
 }

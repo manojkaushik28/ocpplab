@@ -23,7 +23,7 @@ import { sampleFrames } from '../../packages/test-fixtures/charging.js';
 import { suiteScreen, runsScreen, runScreen, bindRuns } from './runs.js';
 import { traceScreen, healthScreen, settingsScreen, bindOperations, disposeTraceScreen } from './operations.js';
 import {environmentSwitcher,workspaceSettings,bindWorkspaceSettings} from './workspaces.js';
-import {assistantScreen,bindAssistant} from './assistant.js';
+import {assistantScreen,bindAssistant,disposeAssistant} from './assistant.js';
 import {ocpp201ModelsScreen,bindOcpp201Models,availableCapability201,type Ocpp201AuthoringContext} from './ocpp201_models.js';
 import {ocpp201SuitesScreen,bindOcpp201Suites} from './ocpp201_suites.js';
 import {ocpp201WorkspaceScreen,bindOcpp201Workspace} from './ocpp201_workspace.js';
@@ -236,6 +236,7 @@ function bind(): void {
 }
 
 async function boot(focusResult=false): Promise<void> {
+  disposeAssistant();
   if(!main)return;
   mountedOffline?.dispose();mountedOffline=undefined;
   mountedDeviceWorkflow?.dispose();mountedDeviceWorkflow=undefined;
