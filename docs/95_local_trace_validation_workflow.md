@@ -1,4 +1,4 @@
-# Validate a recorded trace on your local EVLab server
+# Validate a recorded trace on your local EV Lab server
 
 **Description:** Explicitly submit raw NDJSON for transient local schema checks,
 then inspect, review and export only the saved sanitized fields and report.
