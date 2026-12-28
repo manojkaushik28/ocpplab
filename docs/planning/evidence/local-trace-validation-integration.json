@@ -232,6 +232,8 @@
     "originalCurrentSourceObject": "HistoricalFunctionalV2Checkpoint",
     "nativeV3": "9105fcd63f2064c0eb39f1eb49bad86524ab36db17dfa6ff85bd5195441fad89",
     "wholeFunctionalMatrixRepeated": false,
-    "actualDelayedNativeExpiry": "NotRunFixtureFailedBeforeMFA"
+    "actualDelayedNativeExpiry": "PassedSelectedPostCommitFrontier",
+    "actualExpiryReportSha256": "f2dc9bf654d083cc80925ecd3665bdc3141860794f05dff7a054206f784ce8a6",
+    "earlierFixtureFailureRetained": true
   }
 }

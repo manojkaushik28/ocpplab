@@ -240,9 +240,18 @@ owner checks, locks, query count and request/protocol budgets remain unchanged.
 
 Eleven controlled checks exercise the actual authority and transaction functions,
 including held live-content and acknowledged-COMMIT awaits. Eight native numeric
-receipt checks and the isolated v3 Main compile pass. The actual native Main
-COMMIT-gate test remains NotRun here; the earlier v2 functional receipts retain
-their original source scope. This does not establish native device startup.
+receipt checks and the isolated v3 Main compile pass. A separate36.233s actual
+real-MFA/native v3 run then passes four owner and five consumer checkpoints.
+It creates a genuine report, reviews both layers, issues an exact projection-read
+credential and observes its positive200 read. The selected read then witnesses
+all four grant reads, content/live checks and the original COMMIT; a private
+backend-PID observation confirms the transaction is idle. Only the original
+ReadyForQuery response is held5934.358ms, across actual DB-clock credential expiry.
+The native API returns403 without projection/report or export-audit growth. The
+single issued credential is revoked. This is one post-COMMIT projection-read
+frontier, not natural row-lock or write-expiry coverage, the whole IAM matrix,
+normal runtime activation or device startup. Earlier v2 functional receipts
+retain their original source scope.
 
 One owned real-IAM v3 attempt stopped after33.2s when the human-session HTTP
 check returned503, before the expiry consumer. The owned proxy reported
@@ -251,6 +260,10 @@ expiry-tail success is inferred. The evidence links the failed owner receipt and
 Root's separate post-exit check of five closed ports, absent Main process group,
 data/socket removal and stable protected164 hashes. PG status3 and empty Docker
 labels are retained owner witnesses, not fresh observations from that check.
+The successful successor changes only the owned proxy's EOF/half-close handling
+and mechanics tests:18 controls pass, retaining all original14 bodies. Its own
+owner and separate Root cleanup receipts are linked independently; all owned
+groups, ports, data, identity resources and private inputs are removed.
 
 Reproduce the controlled check without services:
 

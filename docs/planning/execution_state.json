@@ -1,7 +1,7 @@
 {
   "mode": "Automatic continuation authorized by the owner",
   "currentTask": "DEV-046",
-  "stage": "Current source local-v1.30/117/schema52 mounts opt-in local trace payload validation alongside default browser-only envelope review. Finite nativeHTTP13, retainedPG23, migration21, real-MFA clients12, actual113-born credential continuity10 and final V5 browser10 mandatory checks pass; their differing scopes are not summed into release acceptance. Same-token113-to117 continuity does not qualify preserved normal95-born credentials. Normal local-v1.28/95/schema049 remains unmodified and unactivated. Device workflow stays blocked beforeReady at OriginalSupervisorStartup/Unavailable; inner cause unproven, native four-control3s timing unresolved, no successful command/Finish/journal claim. Current source UI baseline is codex-neutral@2; historical@1 UI receipts retain their original scope. Actual200percent zoom for the mounted validation workflow, full AT/contrast, OS-egress/storage, every-client/lifecycle and normal activation remain open. D05 remains parked; no routine owner permission is needed for unblocked engineering. Follow-up source uses nativeMainv3 after the one-file manual-credential expiry-tail fix (11 controlled/8 native helper/compile passed); earlier functional, browser and MFA receipts stay bound to v2. SDK raw validation is loopback-only with Python8/TypeScript10 focused controls. Actual held-COMMIT native expiry remains NotRun: its one disposable relay attempt failed before MFA, all resources cleaned. Normal95 remains unchanged.",
+  "stage": "Pushed local trace workflow and approved transient local payload validation in stacked draft PR4, head c601ba7; local-only Graphify PR3 remains separate/open. Source local-v1.30/117/schema052 has atomic sanitized envelope/projection/report, exact manual grants, review/export/delete/expiry lifecycle, native CLI and Python/TypeScript UI workflows. Earlier functional v2 HTTP/PG/migration/MFA/V5browser and frozen109-test/1skip receipts retain their exact source scopes. Follow-up nativeMainv3 preserves403 original inputs and changes only manual trace credential expiry:11 controlled service/8 native helper conditions and full compile pass, plus a36.233s actual real-MFA native post-COMMIT expiry checkpoint passes after a narrowly tested disposable relay EOF fix. SDK raw-validation loopback guards pass Python8/TypeScript10 controlled conditions; final EV Lab consent copy passes45 component checks. Normal local-v1.28/95/schema049/protected164 remain unchanged. Full task/every-client/AT/OS-egress/normal95credential-upgrade/release acceptance stays open. Device-command original startup remains failed closed before Ready; a reviewed error-only boundary proposal is prepared for the next bounded integration step. D05 MCP write subset remains asked/parked; no new owner decision is needed for the next local work.",
   "lastQualifiedTask": "DEV-044 independent pinned native OCPP 2.0.1 validator",
   "lastQualificationTests": 167,
   "lastEvidence": "docs/planning/evidence/dev044-native-validator.json",
@@ -1299,8 +1299,9 @@
     "evidence": "docs/planning/evidence/trace-credential-expiry.json",
     "transportEvidence": "docs/planning/evidence/trace-local-transport.json",
     "nativeBinarySha256": "9105fcd63f2064c0eb39f1eb49bad86524ab36db17dfa6ff85bd5195441fad89",
-    "actualNativeDelayedExpiry": "NotRunFixtureFailedBeforeMFA",
-    "normalActivated": false
+    "actualNativeDelayedExpiry": "PassedSelectedPostCommitFrontier",
+    "normalActivated": false,
+    "actualReportSha256": "f2dc9bf654d083cc80925ecd3665bdc3141860794f05dff7a054206f784ce8a6"
   },
   "finiteDefaultRegression": {
     "summary": ".local/validated-trace-default-regression-v5/summary.json",

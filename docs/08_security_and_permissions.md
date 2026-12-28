@@ -121,7 +121,11 @@ replaces current generation, exact operation, membership, owner and export-grant
 checks. An acknowledged commit is not reported as rolled back merely because
 the subsequent authority tail withholds the response. See the separately scoped
 [expiry evidence](planning/evidence/trace-credential-expiry.json); actual native
-HTTP COMMIT-gate proof remains NotRun in that checkpoint.
+HTTP now proves the selected real-MFA projection-read post-COMMIT expiry tail.
+The original transaction was already idle while its final ReadyForQuery response
+was held across actual DB-clock expiry; the API withheld projection/report with403.
+This does not prove natural row-lock tails, write-expiry paths, all IAM lifecycle
+cases or device execution. The earlier setup-only failed attempt remains separate.
 
 The raw-validation SDK operation must reject remote base URLs before credential
 lookup, body serialization or dispatch, even if the URL uses HTTPS. Other
