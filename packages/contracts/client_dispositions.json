@@ -703,6 +703,48 @@
       "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
       "renderer": "/w/pilot/e/local/trace-replay",
       "description": "Explicit current export of BOTH reviewed sanitized layers; no raw trace or original identities"
+    },
+    "fleetDeployments.preview": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Preview a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "fleetDeployments.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Create a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "fleetDeployments.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Get a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "fleetDeployments.pause": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Pause a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "fleetDeployments.resume": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Resume a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "fleetDeployments.stop": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Stop a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "fleetDeployments.retry": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Retry a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
     }
   }
 }

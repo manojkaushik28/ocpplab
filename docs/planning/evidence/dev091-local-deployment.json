@@ -1,0 +1,40 @@
+{
+  "scope": "Isolated local OCPP 1.6 station configuration deployments. Node test tooling, development sessions, PostgreSQL and original HTTP routes.",
+  "status": "PassedFiniteLocalConfigurationWorkflow",
+  "reportSha256": "cd42952e5ab3a2cbe6f1bfb4f72a9df417f0729b2085b9fc04ecc70560f582b0",
+  "report": ".local/qualification/dev091-http-3c9c83d18499/report.json",
+  "cases": [
+    "FreshDatabase",
+    "PreviewAndRoleValidation",
+    "ReplayAndCollision",
+    "DurableCreationNoNetworkEffects",
+    "CompletedJobCannotBeStopped",
+    "PauseRestartAndResume",
+    "ReservationAndStop",
+    "RecoveredOriginalProgress",
+    "StopAfterPartialProgress",
+    "MembershipLossPreventsResumption"
+  ],
+  "seconds": 13.051,
+  "cleanup": {
+    "main": {
+      "started": true,
+      "mainExited": true,
+      "gone": true,
+      "termSent": true,
+      "killSent": false
+    },
+    "pgStatusBeforeDelete": 3,
+    "dataAbsent": true,
+    "socketAbsent": true,
+    "portsAbsent": true,
+    "privateInputsRemoved": []
+  },
+  "protected164Unchanged": true,
+  "sourceInputsUnchanged": true,
+  "limitations": [
+    "No online connection during configuration creation",
+    "Native Perry and real MFA acceptance pending",
+    "Remaining retry, cross-environment, rendering, release and online workflow checks pending"
+  ]
+}
