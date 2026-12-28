@@ -114,12 +114,20 @@ class InstalledSdkArtifacts(unittest.TestCase):
         for path in sorted(self.artifacts.iterdir()):
             if path.suffix=='.whl':
                 with zipfile.ZipFile(path) as a:names=a.namelist()
-                self.assertEqual(len(names),6)
-                self.assertTrue(all(n.startswith(('evcharginglab/','ev_charging_lab_client-0.1.0.dist-info/')) for n in names))
+                self.assertEqual(set(names), {
+                    'evcharginglab/__init__.py', 'evcharginglab/operations.py',
+                    'ev_lab_client-0.1.0.dist-info/METADATA', 'ev_lab_client-0.1.0.dist-info/WHEEL',
+                    'ev_lab_client-0.1.0.dist-info/top_level.txt', 'ev_lab_client-0.1.0.dist-info/RECORD'
+                })
+                self.assertEqual(path.name, 'ev_lab_client-0.1.0-py3-none-any.whl')
             else:
                 with tarfile.open(path) as a:names=a.getnames()
                 if path.suffix=='.tgz':
-                    self.assertEqual(set(names),{'package/package.json','package/README.md','package/dist/index.js','package/dist/index.d.ts','package/dist/operations.js','package/dist/operations.d.ts'})
+                    self.assertEqual(path.name, 'ev-lab-client-0.1.0.tgz')
+                    self.assertEqual(set(names), {'package/package.json', 'package/README.md'} | {
+                        'package/dist/'+module+suffix for module in ('index','operations','operation_limits')
+                        for suffix in ('.js','.d.ts')
+                    })
                 else:self.assertTrue(any(n.endswith('/README.md') for n in names))
             inventory.append({'name':path.name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'members':names})
         self.assertEqual(len(inventory),3)
@@ -161,6 +169,14 @@ console.log(JSON.stringify({origin:fileURLToPath(import.meta.resolve('@ev-lab/cl
             def log_message(self,*args):pass
             def do_GET(self):
                 requests.append(self.path)
+                if self.path.endswith('/stations/revoked'):
+                    data=json.dumps({'error':{'code':'UNAUTHENTICATED','message':'Controlled expired or revoked grant','requestId':'owned401','retryable':False}}).encode()
+                    self.send_response(401)
+                    self.send_header('Content-Type','application/json')
+                    self.send_header('Content-Length',str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
                 missing='/stations/missing' in self.path
                 value={'error':{'code':'NOT_FOUND','message':'Controlled missing station','fieldErrors':{'id':'missing'},'requestId':'owned404','retryable':False}} if missing else {'items':[],'nextCursor':None}
                 data=json.dumps(value).encode();self.send_response(404 if missing else 200);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
@@ -187,12 +203,17 @@ c=Client(base_url=os.environ['EVLAB_BASE_URL'],token='owned-controlled-fixture',
 try:c.stations.get('missing')
 except LabError as e:assert(e.code,e.status,e.request_id,e.field_errors,e.retryable)==('NOT_FOUND',404,'owned404',{'id':'missing'},False)
 else:raise AssertionError('Missing structured error')
+try:c.stations.get('revoked')
+except LabError as e:assert(e.code,e.status,e.request_id,e.retryable)==('UNAUTHENTICATED',401,'owned401',False)
+else:raise AssertionError('Missing revoked credential error')
 """
             self.command([self.python,'-I','-c',py],self.output/'python-consumer','python-error',env)
             js="import assert from 'node:assert/strict';import {Client,LabError} from '@ev-lab/client';const c=new Client({baseUrl:process.env.EVLAB_BASE_URL,token:'owned-controlled-fixture',workspaceId:'owned',environmentId:'local'});await assert.rejects(()=>c.stations.get('missing'),e=>e instanceof LabError&&e.code==='NOT_FOUND'&&e.status===404&&e.requestId==='owned404'&&e.fieldErrors.id==='missing'&&!e.retryable);"
+            js+="await assert.rejects(()=>c.stations.get('revoked'),e=>e instanceof LabError&&e.code==='UNAUTHENTICATED'&&e.status===401&&e.requestId==='owned401'&&!e.retryable);"
             self.command([self.node,'--input-type=module','-e',js],self.consumer,'typescript-error',env)
-            self.assertEqual(len(requests),4)
-            self.observations.append('Public TS example compiled and both public examples executed against a controlled loopback fixture, changing only API origin. Both installed clients retained actual controlled404 code/status/field/request ID. Native product API remains separate.')
+            self.assertEqual(len(requests),6)
+            self.assertEqual(sum(path.endswith('/stations/revoked') for path in requests),2)
+            self.observations.append('Public TS example compiled and both public examples executed against a controlled loopback fixture, changing only API origin. Both installed clients retained controlled 404 and 401 code/status/request IDs, with no automatic retry. Native product API remains separate.')
         finally:
             server.shutdown();server.server_close();thread.join()
 

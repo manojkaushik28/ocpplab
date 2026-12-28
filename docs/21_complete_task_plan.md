@@ -933,12 +933,12 @@ State: **Partial**. Original release: R2. Package: PC-12. Responsible discipline
 
 State: **Partial**. Original release: R2. Package: PC-17. Responsible discipline: Developer experience. Relative size: M.
 
-- Current subset: Local developer guidance exists; full released quickstarts are not accepted.
-- Remaining work: Write and execute separate SDK/MCP/skills guides, revocation/failure examples and package compatibility/changelog.
+- Current subset: Separate SDK, read-only MCP and managed skill guides now cover local installation, operation scopes, failure recovery and revocation. Clean Python and TypeScript installs passed five tests including current catalog parity and 401/404 responses. Four controlled MCP checks exercised the actual message handler. Native skill generation passed three lifecycle checks and all four guide commands. The installed Python and TypeScript examples and the read-only MCP example passed native Perry with real MFA on catalog 133. All stopped after revocation and the API returned 401.
+- Remaining work: Qualify remaining operation examples, client and OS matrix, accessibility and SCN-39/AC-39 release acceptance. Keep registry distribution separate.
 - Complete only when: Every offered quickstart succeeds on a clean supported environment and unsupported installs are absent.
 - Prerequisites: [DEV-078](#dev-078), [DEV-079](#dev-079), [DEV-080](#dev-080), [DEV-041](#dev-041).
 - Owner decision/configuration: No additional owner input identified; resolve routine implementation choices within existing authorization..
-- Inspected source or existing evidence: [docs/20_developer_and_fleet_delivery.md](../docs/20_developer_and_fleet_delivery.md), [docs/16_developer_delivery_contracts.md](../docs/16_developer_delivery_contracts.md).
+- Inspected source or existing evidence: [docs/20_developer_and_fleet_delivery.md](../docs/20_developer_and_fleet_delivery.md), [docs/16_developer_delivery_contracts.md](../docs/16_developer_delivery_contracts.md), [docs/planning/evidence/dev081-local-quickstarts.json](../docs/planning/evidence/dev081-local-quickstarts.json), [docs/quickstarts/local-sdk.md](../docs/quickstarts/local-sdk.md), [docs/quickstarts/local-mcp.md](../docs/quickstarts/local-mcp.md), [docs/quickstarts/local-skills.md](../docs/quickstarts/local-skills.md).
 
 - Implementation brief: [Complete SDK, MCP and skills quickstarts](tasks/DEV-081.md).
 
