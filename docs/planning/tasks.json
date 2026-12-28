@@ -3438,10 +3438,11 @@
         "apps/api/run_store.ts",
         "docs/planning/evidence/local-history-fleet-integration.json",
         "docs/implementation-dev091-local-fleet.md",
-        "docs/planning/evidence/dev091-local-deployment.json"
+        "docs/planning/evidence/dev091-local-deployment.json",
+        "docs/planning/evidence/dev091-native-fleet-mfa.json"
       ],
-      "implemented": "The Fleet inventory panel previews station identities, model, site and target revisions and available online slots. Durable configuration jobs reserve identities and support pause, resume, stop and retry of failed items. A fresh PostgreSQL test with development sessions verified ten cases including restart, competing submissions, partial stop, and removal of access. Station creation leaves each configuration NeverConnected. A Chrome operator created one station through the mounted panel and saw its detail link. The database confirmed exactly one station.",
-      "remaining": "Complete real-MFA, native Perry and full accessibility and rendered failure-path qualification, failed-item retries and online connection and boot observations under the original quota. Complete the remaining lifecycle and release checks.",
+      "implemented": "The Fleet inventory panel previews station identities, model, site and target revisions and available online slots. Durable configuration jobs reserve identities and support pause, resume, stop and retry of failed items. A fresh PostgreSQL test with development sessions verified ten cases including restart, competing submissions, partial stop, and removal of access. Station creation leaves each configuration NeverConnected. A Chrome operator created one station through the mounted panel and saw its detail link. The database confirmed exactly one station. A disposable administrator with real MFA passed eight native Perry local-v1.32 checks. The worker created three distinct virtual stations under one job. Same-key replay returned the original receipt, and changed input and competing reservations returned 409. All three stations remained NeverConnected with zero runs and online reservations.",
+      "remaining": "Complete native worker restart, changed-authority and failed-item retry cases, rendered recovery and full accessibility. Online connection and boot observations under the original quota, remaining lifecycle and release checks are open.",
       "completion": "Concurrent/restarted bulk jobs never duplicate identities or exceed limits; partial success lists actual created/connected items.",
       "gates": [],
       "wave": "W4",

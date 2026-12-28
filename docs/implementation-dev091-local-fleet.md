@@ -54,8 +54,7 @@ The isolated PostgreSQL and HTTP workflow passed ten checkpoints in 13.051
 seconds. It covered original-key replay, conflicting submissions, an ordinary
 station creation race, stopping after partial progress, resuming across server
 restart, and changed membership. See [the recorded tests](planning/evidence/dev091-local-deployment.json).
-The run used development accounts and Node test tooling. Real MFA, native Perry,
-rendered console acceptance and online station execution remain open.
+The run used development accounts and Node test tooling.
 
 ## Combined local operator workflow
 
@@ -64,4 +63,18 @@ previewed a virtual station, submitted the job and displayed its detail link.
 PostgreSQL confirmed exactly one identity. The same workspace verified draft
 submission, deletion and quota retention in Fleet insight. Both screens fit at
 375 pixels with reduced motion. See the [combined checks](planning/evidence/local-history-fleet-integration.json).
-The full accessibility, real account, native and online connection checks remain open.
+
+## Native fleet creation with MFA
+
+An administrator signed in through a disposable Keycloak instance and created a
+site. The [native Perry check](planning/evidence/dev091-native-fleet-mfa.json)
+passed eight checkpoints against local-v1.32 and schema 054. The preview rejected
+eleven stations and accepted three. Repeating the same request returned the
+original job. Changing the plan under its key or attempting a competing reservation
+returned HTTP 409.
+
+The worker created three unique configurations. PostgreSQL showed all three as
+`NeverConnected`, with zero runs and zero online reservations. The completed job
+rejected a stop request. The fixture removed its database and identity services.
+Native restart and retry coverage, full accessibility and online connection checks
+remain open.

@@ -6,6 +6,12 @@ Status: Local charging execution slice implemented 2026-12-23 UTC. Full R0 accep
 
 ## Current source delivery — 2026-12-28
 
+[Native fleet deployment](planning/evidence/dev091-native-fleet-mfa.json)
+passed eight checkpoints on the local-v1.32 binary with real MFA. The worker
+created three virtual stations under one job despite an original-key replay.
+All three remained `NeverConnected`. The test verified zero runs and zero
+online reservations.
+
 [Schedule recovery](planning/evidence/dev039-schedule-recovery.json) passed
 29 controlled cases and a real-MFA browser workflow on local-v1.33 under Node
 test tooling. A station outage left the list readable. After two interrupted
