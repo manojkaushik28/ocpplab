@@ -256,9 +256,11 @@ async function boot(focusResult=false): Promise<void> {
     }else {
       const session = await request('/api/auth/session');
       const environment = await request(api);
-      // Version-specific screens resolve their own inventory. Never pass a
-      // 201 resource through the historical 1.6 station mapper or list request.
-      const page = is201||isDeviceJournal||isDeviceWorkflow||screen201==='trace-replay'?{items:[],nextCursor:null}:await request(api + '/stations');
+      // Screens with independent inventory recovery must mount even when a
+      // station read fails. Viewers of schedules do not need authoring choices.
+      const ownInventory = is201 || isDeviceJournal || isDeviceWorkflow ||
+        screen201 === 'trace-replay' || screen201 === 'schedules';
+      const page = ownInventory ? {items:[],nextCursor:null} : await request(api + '/stations');
       state = { principal:session.identity, identity: session.name || session.identity, role: environment.role, workspace: environment.workspaceName || environment.workspaceId,
         environment: environment.environmentName || environment.environmentId, stations: page.items.map(stationRecord), nextCursor: page.nextCursor, canExport: environment.canExport === true,supportsCaseCatalog:environment.supportsCaseCatalog===true,supportsFleetInventory:environment.supportsFleetInventory===true,supportsSessionHistory:environment.supportsSessionHistory===true,supportsModelCatalog:environment.supportsModelCatalog===true,supportsStationInvestigation:environment.supportsStationInvestigation===true,supportsAuthorizationCatalog:environment.supportsAuthorizationCatalog===true,supportsTestTariffs:environment.supportsTestTariffs===true,supportsEmptySelection:environment.supportsEmptySelection===true,supportsTraceSnapshots:environment.supportsTraceSnapshots===true,supportsHealthObservations:environment.supportsHealthObservations===true,supportsReportManifests:environment.supportsReportManifests===true,supportsOfflineForms:environment.supportsOfflineForms===true,supportsTracePayloadValidation:environment.supportsTracePayloadValidation===true };
       if(is201){
