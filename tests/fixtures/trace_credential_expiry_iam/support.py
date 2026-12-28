@@ -32,4 +32,3 @@ def product_markers():
  content=[q for q in re.findall(r"client\.query\('([^']+)'",validated)if q.startswith('SELECT projection,report FROM evlab.offline_trace_payload_contents')]
  resources.need(len(grant)==len(live)==len(content)==1 and all('${'not in q for q in grant+live+content),'EXACT_PINNED_STATIC_PRODUCT_QUERY_MARKERS_REQUIRED')
  return {'Grant':grant[0],'ProjectionContent':content[0],'LiveContent':live[0]}
-
