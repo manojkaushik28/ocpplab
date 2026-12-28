@@ -6,7 +6,7 @@ accounting is claimed. Normal Main/DB/config/binaries remain untouched.
 from contextlib import redirect_stdout
 from pathlib import Path
 import hashlib,importlib.util,json,os,shutil,signal,socket,subprocess,sys,time,unittest,uuid
-ROOT=Path(__file__).resolve().parents[1];REFERENCE=ROOT.parent/'ocpplab';NODE=Path.home()/'.local/share/fnm/node-versions/v22.23.2/installation/bin/node'
+ROOT=Path(__file__).resolve().parents[1];REFERENCE=ROOT if (ROOT/'.local/ocpp201-runtime/runtime').is_dir() else ROOT.parent/'ocpplab';NODE=Path.home()/'.local/share/fnm/node-versions/v22.23.2/installation/bin/node'
 sys.path[:0]=[str(ROOT/'scripts'),str(ROOT/'tests')]
 from workspace_lab import WorkspaceLab,DATABASE,free_port
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -66,7 +66,7 @@ class FleetDeploymentHTTP(unittest.TestCase):
   try:
    signal.signal(signal.SIGALRM,alarm);signal.alarm(180)
    with(out/'migration-private.log').open('x')as log:os.chmod(log.name,0o600);with_stdout=redirect_stdout(log);with_stdout.__enter__();lab.initialize();with_stdout.__exit__(None,None,None)
-   self.assertEqual(lab.sql('SELECT count(*) FROM evlab.schema_migrations;'), '53')
+   self.assertEqual(lab.sql('SELECT count(*) FROM evlab.schema_migrations;'), '54')
    mark('FreshDatabase')
    models=call('GET','/models')['items']
    targets=call('GET','/targets')['items']
