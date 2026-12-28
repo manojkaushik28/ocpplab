@@ -11,6 +11,8 @@ assert(/^\d+$/.test(debug));
 const checks = [];
 const pending = new Map();
 const failures=[];
+const testEnergy=process.env.EVLAB_LOCAL_ENERGY_BROWSER==='root-slot-approved';
+let simulating=false, simulationRequests=0;
 let ws, session, sequence = 0, stage='connect', error = false, outside = 0, exceptions = 0;
 function send(method, params={}, sid=session) {
   return new Promise((resolve,reject)=>{
@@ -31,6 +33,10 @@ async function wait(label, expression) {
   while (Date.now()<end) {
     if (await evaluate(expression)) { checks.push(label); return; }
     await new Promise(resolve=>setTimeout(resolve,100));
+  }
+  if(label==='saved virtual connectors') {
+    const state=await evaluate("(()=>{const text=document.querySelector('#energy-source-status')?.textContent||'';return ['saved virtual model','site changed','complete virtual inventory','Assign virtual stations','Operator access','saved configuration','Checking site access'].find(t=>text.includes(t))||'unclassified';})()");
+    checks.push('snapshot state '+state);
   }
   throw Error('WAIT_FAILED');
 }
@@ -61,6 +67,7 @@ try {
     if(data.method==='Runtime.exceptionThrown')exceptions++;
     if(data.method==='Fetch.requestPaused') {
       const request=data.params.request;
+      if(simulating) simulationRequests++;
       const allow=request.url.startsWith(origin+'/')||request.url==='about:blank'||request.url.startsWith('data:');
       if(!allow) outside++;
       send(allow?'Fetch.continueRequest':'Fetch.failRequest',{requestId:data.params.requestId,...allow?{}:{errorReason:'BlockedByClient'}}).catch(()=>{error=true;});
@@ -81,11 +88,16 @@ try {
   await click('#deployment-panel summary');
   await wait('loaded fleet options',"[...document.querySelectorAll('#deployment-form select')].length===3&&[...document.querySelectorAll('#deployment-form select')].every(s=>s.options.length>1)");
   await evaluate("(()=>{for(const s of document.querySelectorAll('#deployment-form select')){s.selectedIndex=1;s.dispatchEvent(new Event('input',{bubbles:true}));}return true})()");
+  if(testEnergy) {
+    await evaluate("(()=>{const model=document.querySelector('#deployment-form [name=model]');model.selectedIndex=[...model.options].findIndex(o=>o.textContent.startsWith('Browser energy AC'));model.dispatchEvent(new Event('input',{bubbles:true}));return true;})()");
+  }
   await input('#deployment-form [name=prefix]','BrowserFleet');
+  if(testEnergy) await evaluate("(()=>{const count=document.querySelector('#deployment-form [name=count]');count.value='2';count.dispatchEvent(new Event('input',{bubbles:true}));return true;})()");
   await click('#deployment-form button[type=submit]');
   await wait('preview available',"document.querySelector('#deployment-result')?.textContent.includes('BrowserFleet-01')&&!document.querySelector('#deployment-start').disabled");
   await click('#deployment-start');
   await wait('created station link',"document.querySelector('#deployment-status')?.textContent.endsWith('Complete')&&!!document.querySelector('#deployment-result a')");
+  if(testEnergy) await energyWorkflow();
   await checkWidth('fleet mobile');
   await visit('/w/pilot/e/local/assistant');
   await click('#history-new');
@@ -103,7 +115,38 @@ try {
 } catch {error=true;}
 finally {
   ws?.close();
-  const report={stage,checks,failures,passed:!error&&stage==='Complete',outside,exceptions};
+  const report={stage,checks,failures,...testEnergy?{simulationRequests}: {},passed:!error&&stage==='Complete',outside,exceptions};
   fs.writeFileSync(path.join(output,'browser-report.json'),JSON.stringify(report,null,2)+'\n',{mode:0o600});
   process.exit(report.passed?0:1);
+}
+
+async function energyWorkflow() {
+  await click('#fleet-energy summary');
+  await wait('available site snapshot',"document.querySelector('#energy-site')?.options.length===2");
+  await evaluate("(()=>{const site=document.querySelector('#energy-site');site.selectedIndex=1;site.dispatchEvent(new Event('change',{bubbles:true}));return true;})()");
+  await wait('saved virtual connectors', "document.querySelector('#energy-workspace [data-energy=form]') && document.querySelector('#energy-source-status').textContent.includes('saved configuration')");
+  for (const [key,value] of Object.entries({siteLimitW:1000,seed:7,durationSeconds:120,stepSeconds:60})) {
+    await input('[data-energy="'+key+'"]',String(value));
+  }
+  for(let row=0;row<2;row++) {
+    await click('[data-energy=add]');
+    const prefix='[data-energy=vehicles] tr:nth-child('+(row+1)+') ';
+    const vehicle={arrivalSeconds:0,arrivalSpreadSeconds:0,departureSeconds:120,capacityWh:50000,initialWh:0,targetWh:40000,maxPowerW:1000,curve:'0:1000'};
+    for (const [key,value] of Object.entries(vehicle)) {
+      await input(prefix+'[data-ev="'+key+'"]',String(value));
+    }
+    await evaluate("(()=>{const s=document.querySelector("+JSON.stringify(prefix+'select')+");s.selectedIndex="+row+";s.dispatchEvent(new Event('input',{bubbles:true}));return true;})()");
+  }
+  simulating=true;
+  await click('[data-energy=form] button[type=submit]');
+  await wait('two EVs share a 1000 W site limit',"document.querySelector('[data-energy=sample]')?.textContent.includes('Requested 2000 W · allocated 1000 W · simulated delivery 60000 watt-seconds')");
+  await click('[data-energy=next]');
+  await wait('logical timeline advances',"document.querySelector('[data-energy=position]')?.textContent.includes('[60, 120)')");
+  await checkWidth('energy mobile');
+  await input('[data-energy=siteLimitW]','0');
+  await wait('editing clears the old timeline',"!document.querySelector('[data-energy=sample]')");
+  simulating=false;
+  assert.equal(simulationRequests,0);
+  await click('#fleet-energy summary');
+  await wait('closing removes the plan',"!document.querySelector('#energy-workspace form')");
 }

@@ -22,6 +22,11 @@ class FleetDeploymentHTTP(unittest.TestCase):
   (out/'build.json').write_text(json.dumps(build,indent=2)+'\n');self.assertEqual(build['returncode'],0,'CLOSED_MAIN_BUILD_FAILED');self.assertTrue(build['ownedProcessGroupGone'])
   pins=json.loads(Path(str(binary)+'.review.json').read_text())['sourcePins'];pins.update({str(p):sha(p)for p in [Path(__file__),ROOT/'scripts/workspace_lab.py',ROOT/'scripts/local_db.py',ROOT/'tests/fixtures/fleet_deployment/http-build.mjs',*sorted((ROOT/'apps/api/migrations').glob('*.sql'))]})
   browser_enabled = os.environ.get("EVLAB_FLEET_BROWSER") == "root-slot-approved"
+  energy_enabled = os.environ.get('EVLAB_LOCAL_ENERGY_BROWSER') == 'root-slot-approved'
+  if energy_enabled:
+   self.assertTrue(browser_enabled)
+   env['EVLAB_LOCAL_ENERGY_BROWSER']='root-slot-approved'
+   pins.update({str(p):sha(p) for p in [ROOT/'apps/console/fleet_energy.ts',ROOT/'apps/console/energy_simulation.ts',ROOT/'packages/contracts/energy_simulation.ts']})
   if browser_enabled:
    pins.update({str(p):sha(p) for p in [ROOT/'tests/fixtures/fleet_deployment/history_fleet_browser.mjs',ROOT/'dist/site-manifest.json',ROOT/'scripts/dev.py',ROOT/'scripts/configure_assistant_history.py']})
   names=json.loads((REFERENCE/'.local/dev046-entry-prepared-native-compile/review-v3.json').read_text())['protectedPaths'];normal={str(REFERENCE/p):sha(REFERENCE/p)for p in names};self.assertEqual(len(normal),164)
@@ -120,10 +125,16 @@ class FleetDeploymentHTTP(unittest.TestCase):
    mark('FreshDatabase')
    if browser_enabled:
     call('POST','/sites',{'name':'Browser fleet site'},201,key='browser-site')
+    if energy_enabled:
+     call('POST','/models',{'name':'Browser energy AC','kind':'AC','maxPowerKw':7.4,'connectorType':'Type2'},201,key='energy-model')
     browser()
     self.assertEqual(lab.sql("SELECT count(*) FROM evlab.stations WHERE identity='BrowserFleet-01';"),'1')
     self.assertEqual(lab.sql("SELECT spent::text || '/' || call_limit::text FROM evlab.assistant_call_budgets WHERE workspace_id='pilot' AND environment_id='local' AND owner_id='engineer';"),'1/50')
     mark('OneStationAndOneAdmittedJobAfterConversationDeletion')
+    if energy_enabled:
+     self.assertEqual(lab.sql("SELECT count(*) FROM evlab.stations WHERE identity LIKE 'BrowserFleet-%' AND connection_state='NeverConnected';"),'2')
+     self.assertEqual(lab.sql("SELECT count(*) FROM evlab.runs;"),'0')
+     mark('TwoVirtualStationsNoRunOrCommandDispatch')
    else:
     models=call('GET','/models')['items']
     targets=call('GET','/targets')['items']
