@@ -1,0 +1,120 @@
+{
+  "format": "evlab-integrated-native-device-read@1",
+  "status": "FailedBeforeReady_CommandNotRun",
+  "previous": "docs/planning/evidence/dev046-native-read-attempt.json",
+  "source": "f0e85897ab8e6aa2f7c9f08418c9d9e4050f1280",
+  "catalog": "local-v1.32",
+  "operations": 133,
+  "schema": 54,
+  "nativeCompiler": "Perry 0.5.1665",
+  "sourceCount": 580,
+  "actualImports": 360,
+  "compileSeconds": 159.776,
+  "compiled": true,
+  "artifacts": {
+    ".local/device-integrated-main-v7/source-closure.cjs": "21f6041e4b3e1337dbdb297beb6f51a7f06a25449914bc67a3c68951d4ecd545",
+    ".local/device-integrated-main-v7/source-closure.meta.json": "83d3b34d8a3617fe6d0cde8bc4a36f1efe00fb361211fcfa431b2eda69d772e9",
+    ".local/device-integrated-main-v7/source-pins.json": "933e67d3130e4f926370ef5cfdcfdf3637b37562481f2aa3fe5f5e0d77b54dc6",
+    ".local/device-integrated-main-v7/control-api": "d1a900d45af0b0b0e5b11774765cd7f9a16c8cae63b6d55a0318eaa9fc3afe7f",
+    ".local/device-integrated-main-v7/control-api.build.json": "ed91a51692f8a6e8a3fdbfb3cabac0817f21cac889a24a19886ecbf7a9652934"
+  },
+  "compile": {
+    "path": ".local/device-integrated-main-v7/compile-round1/report.json",
+    "sha256": "4b598ed299911dea4d1bf21d108396df1626c221e346d3ac74fa5b95529e5bd3"
+  },
+  "preflight": {
+    "path": ".local/native-integrated-read-v7/preflight-report.json",
+    "sha256": "38f2aca099f17d6c36f553325ae57a2aed6de464819fd744a6d445df485639cb"
+  },
+  "preparation": {
+    "path": ".local/native-integrated-read-v7/review.json",
+    "sha256": "cddee22ca9347cb1265ac9ed3c44b68f912caf80aa63d3ac4b102df64309274e"
+  },
+  "externalPinProof": {
+    "path": ".local/device-integrated-v7-launch/pre-body-external-pins.json",
+    "sha256": "5c8875a05973e0a6bd3814f949664a097f439cb671d9571b87f6633641cf89cb"
+  },
+  "owner": {
+    "path": ".local/native-integrated-read-v7/round-f33a03fd5aba/report.json",
+    "sha256": "bdf26deeb37222feb7628838637ca5ec468e8751698824aff3d34deab3d77351"
+  },
+  "consumer": {
+    "path": ".local/native-integrated-read-v7/round-f33a03fd5aba/read-command-consumer-report.json",
+    "sha256": "8b72faeda0eb28ed276e1ba07a393af831d90a9e63bfb72e17b28ce07fa86b96"
+  },
+  "launch": {
+    "path": ".local/device-integrated-v7-launch/read-actual-launch.json",
+    "sha256": "5e7e08d4de24c40106c93563d6b304085c1299e94eb3703e8c0d1451cc0b5680"
+  },
+  "elapsedOwnerSeconds": 42.171,
+  "elapsedLaunchSeconds": 43.158,
+  "ownerExit": 1,
+  "genuineMFA": true,
+  "queuedAdmissionHTTP": 202,
+  "originalReady": false,
+  "diagnostics": {
+    "kind": "ClosedMarkers",
+    "markers": [
+      {
+        "phase": "RuntimeBoot",
+        "fault": "RuntimeMessageTimeout"
+      }
+    ],
+    "invalidMarkers": 0,
+    "nonDiagnosticLinesExcluded": true
+  },
+  "getVariables": "NotRun",
+  "finish": "NotRun",
+  "journal": "NotRun",
+  "authority": {
+    "protected164Unchanged": true,
+    "sourceInputsUnchanged": true,
+    "legacyReaderPinUnchanged": true,
+    "normalActivated": false
+  },
+  "cleanup": {
+    "main": {
+      "groupGone": true,
+      "listenerAbsent": true
+    },
+    "identity": {
+      "containersRemoved": true,
+      "volumesRemoved": true,
+      "networksRemoved": true,
+      "listenersAbsent": true,
+      "privateIdentitySettingsRemoved": true,
+      "ownDockerConfigRemoved": true
+    },
+    "pgStatusBeforeDelete": 3,
+    "database": {
+      "stopped": true,
+      "dataRemoved": true,
+      "socketRemoved": true,
+      "listenerAbsent": true
+    }
+  },
+  "independentCleanup": {
+    "portsAbsent": true,
+    "identityLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "mainGroupGone": true,
+    "databaseDataAbsent": true,
+    "socketAbsent": true
+  },
+  "privateInputsAbsent": true,
+  "limits": {
+    "ownerSeconds": 600,
+    "consumerSeconds": 120,
+    "HTTPSeconds": 10,
+    "readyObservationSeconds": 30,
+    "caseSeconds": 30,
+    "RPCSeconds": 3,
+    "runSeconds": 300
+  },
+  "scope": "One original assessed ReadIndicator plan. The fixture inherited old PG52 and v6 labels. The actual SQL guard requires 54 migrations, and the actual Main returned local-v1.32 with 133 operations. The result is a failed owner, with the diagnostic collected separately.",
+  "interpretation": "The closed timeout category includes MESSAGE_TIMEOUT and TIMEOUT. RuntimeBoot identifies the original BootNotification path. The 42.171 seconds include provisioning, authentication and cleanup. The RPC elapsed time and location of delay within dispatch, capture, authority, reply and settlement are unmeasured.",
+  "next": "Measure the existing BootNotification deadline across original station dispatch, peer reply and response capture before changing the implementation. Retain current authority, exact source proof and the original 3 s RPC limit."
+}
