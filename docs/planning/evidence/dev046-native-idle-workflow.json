@@ -1,0 +1,211 @@
+{
+  "format": "evlab-device-idle-integration@1",
+  "status": "IdleWorkflowPassed_ControlsPartial",
+  "scope": "Native local-v1.30, 117 operations, schema052, real MFA and owned disposable PostgreSQL",
+  "previous": "docs/planning/evidence/dev046-startup-boundary-v4.json",
+  "controlled": {
+    "sessionCatalog": 14,
+    "writer": 18,
+    "defaultComposition": 6,
+    "gateEvidence": {
+      "path": ".local/device201-session-gate-fix/interim-receipt.json",
+      "sha256": "121ce9eff9382c73d93ee0bd864ae31a5e2e89660149347a1b22562a75a909a9"
+    }
+  },
+  "attempts": [
+    {
+      "version": 5,
+      "compile": {
+        "path": ".local/device-session-main-v5/compile-round1/report.json",
+        "sha256": "44fabcd37f71ba71ad159ae9b55e68f2b83cfcc063c725c315bc19154ceb6a18"
+      },
+      "binary": {
+        "path": ".local/device-session-main-v5/control-api",
+        "sha256": "8fbeb502e96dc250407a2805b63070b2373532568e9d69e1b879c5074e4f9010"
+      },
+      "sourceManifest": {
+        "path": ".local/device-session-main-v5/source-pins.json",
+        "sha256": "5753bf4ca40d3a3eaf08f7babc82a9a840bb12eed47822de08a223e5befa1ef3"
+      },
+      "importCount": 349,
+      "sourceCount": 405,
+      "preflight": {
+        "path": ".local/native-v5-idle-host-diagnostic/preflight-report.json",
+        "sha256": "c133bea9534b0c62fceca80118c22cc8f481312af628077ee48f32344a41cb5b"
+      },
+      "report": {
+        "path": ".local/native-v5-idle-host-diagnostic/round-9866d20bfd1d/report.json",
+        "sha256": "e671d735c8562acfb8af6461bb68f8ed6a5dc134d506669f58aa2c7326ac6fcb"
+      },
+      "consumer": {
+        "path": ".local/native-v5-idle-host-diagnostic/round-9866d20bfd1d/genuine-idle-consumer-report.json",
+        "sha256": "b1eb7be9559df9d9c3c4554ea80267b358c0f03cf5f7626edf672207c5cfba62"
+      },
+      "seconds": 37.07,
+      "passed": false,
+      "witnesses": {
+        "admissionHTTPStatus": 202,
+        "queuedReceiptValidated": true,
+        "originalReadyValidated": true,
+        "finishHTTPStatus": 503,
+        "finishReceiptValidated": false,
+        "journalHTTPStatus": null,
+        "journalTruthAndCleanupValidated": false,
+        "storedWitnessesAreNotSuccessFallback": true
+      },
+      "consumerChecks": [
+        "Actual native Main real MFA human",
+        "Actual own IN organization and current owner",
+        "Genuine HTTP model station and fixture-only source suite",
+        "Actual profile authored one-command plan and assessed admission202",
+        "Original owner Live retained Ready no command Step or effect"
+      ],
+      "finalHTTP": {
+        "purpose": "ActualSynchronousIdleFinish",
+        "status": 503,
+        "expectedStatus": 200,
+        "code": "DEVICE_SOURCE_UNAVAILABLE"
+      },
+      "credentialsIssued": 0,
+      "credentialsRevoked": 0,
+      "cleanup": {
+        "main": {
+          "groupGone": true,
+          "listenerAbsent": true
+        },
+        "identity": {
+          "containersRemoved": true,
+          "volumesRemoved": true,
+          "networksRemoved": true,
+          "listenersAbsent": true,
+          "privateIdentitySettingsRemoved": true,
+          "ownDockerConfigRemoved": true
+        },
+        "pgStatusBeforeDelete": 3,
+        "database": {
+          "stopped": true,
+          "dataRemoved": true,
+          "socketRemoved": true,
+          "listenerAbsent": true
+        }
+      },
+      "independentCleanup": {
+        "portsAbsent": true,
+        "identityLabelCounts": {
+          "containers": 0,
+          "volumes": 0,
+          "networks": 0
+        },
+        "mainGroupGone": true,
+        "databaseDataAbsent": true,
+        "socketAbsent": true
+      },
+      "freshRootPortAndDataAbsence": true,
+      "protected164Unchanged": true
+    },
+    {
+      "version": 6,
+      "compile": {
+        "path": ".local/device-result-main-v6/compile-round1/report.json",
+        "sha256": "250b3c0250b6d77950babe76ed0e8271ba9c24211c736030b628ad12a5b45e05"
+      },
+      "binary": {
+        "path": ".local/device-result-main-v6/control-api",
+        "sha256": "e5ef9fb23d91e718cb0c780f7376332ef8b3bec783258b5f8bc20208afe8802c"
+      },
+      "sourceManifest": {
+        "path": ".local/device-result-main-v6/source-pins.json",
+        "sha256": "62e0c4e80fc1f9802bc596e3391aec4ee1c1bdf1078785225fecb6eba08e94fc"
+      },
+      "importCount": 349,
+      "sourceCount": 405,
+      "preflight": {
+        "path": ".local/native-v6-idle-host-diagnostic/preflight-report.json",
+        "sha256": "f5df4a60cc54153474b1a170343cd69cc15b8da97c9912ec8100e823120ad31b"
+      },
+      "report": {
+        "path": ".local/native-v6-idle-host-diagnostic/round-139cd8cd1bce/report.json",
+        "sha256": "446a6036decf8ba434fbb7fea48a82704b4a1d7026064556b8451cb0f459ea1a"
+      },
+      "consumer": {
+        "path": ".local/native-v6-idle-host-diagnostic/round-139cd8cd1bce/genuine-idle-consumer-report.json",
+        "sha256": "cad1d9147c680631a913a3ced0804ace0a00c8cf3d151d5207e8d51e524463a4"
+      },
+      "seconds": 39.858,
+      "passed": true,
+      "witnesses": {
+        "admissionHTTPStatus": 202,
+        "queuedReceiptValidated": true,
+        "originalReadyValidated": true,
+        "finishHTTPStatus": 200,
+        "finishReceiptValidated": true,
+        "journalHTTPStatus": 200,
+        "journalTruthAndCleanupValidated": true,
+        "storedWitnessesAreNotSuccessFallback": true
+      },
+      "consumerChecks": [
+        "Actual native Main real MFA human",
+        "Actual own IN organization and current owner",
+        "Genuine HTTP model station and fixture-only source suite",
+        "Actual profile authored one-command plan and assessed admission202",
+        "Original owner Live retained Ready no command Step or effect",
+        "Actual original idle finish without control dispatch",
+        "Actual journal200 unattempted NotReached Blocked and released originals",
+        "Actual invited Viewer and genuine singleton manual journal read"
+      ],
+      "finalHTTP": {
+        "purpose": "ActualSingletonRevoke",
+        "status": 200,
+        "expectedStatus": 200,
+        "code": "Unavailable"
+      },
+      "credentialsIssued": 1,
+      "credentialsRevoked": 1,
+      "cleanup": {
+        "main": {
+          "groupGone": true,
+          "listenerAbsent": true
+        },
+        "identity": {
+          "containersRemoved": true,
+          "volumesRemoved": true,
+          "networksRemoved": true,
+          "listenersAbsent": true,
+          "privateIdentitySettingsRemoved": true,
+          "ownDockerConfigRemoved": true
+        },
+        "pgStatusBeforeDelete": 3,
+        "database": {
+          "stopped": true,
+          "dataRemoved": true,
+          "socketRemoved": true,
+          "listenerAbsent": true
+        }
+      },
+      "independentCleanup": {
+        "portsAbsent": true,
+        "identityLabelCounts": {
+          "containers": 0,
+          "volumes": 0,
+          "networks": 0
+        },
+        "mainGroupGone": true,
+        "databaseDataAbsent": true,
+        "socketAbsent": true
+      },
+      "freshRootPortAndDataAbsence": true,
+      "protected164Unchanged": true
+    }
+  ],
+  "v5FixturePreparation": "First launch stopped before services because the copied consumer hash preceded a path correction. Verified the namespace-only consumer changes and rebound the hash. The recorded owner run used the corrected fixture.",
+  "codeChanges": [
+    "Use the released session operation at all three preflight checks and still validate the exact stored operation.",
+    "Pass the result catalog adapter only for the original compiled catalog identity."
+  ],
+  "notRun": [
+    "Command dispatch and observed effects",
+    "Four-control RPC performance",
+    "Normal activation",
+    "Full device acceptance"
+  ]
+}

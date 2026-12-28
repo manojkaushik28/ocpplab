@@ -81,3 +81,19 @@ The preflight passed all 15 cases. Three additional classification checks passed
 The first workflow stopped at suite creation (503). The second reached queued
 admission (202) and failed at `RuntimeIdentityBind` before Ready. See the
 [recorded attempts](../../../docs/planning/evidence/dev046-startup-boundary-v4.json).
+
+## Reproduce the v6 idle checkpoint
+
+With the recorded local v6 binary, build metadata and source manifest available,
+run these commands from the repository root. Preparation creates a fresh fixture
+directory and verifies the original fixture hashes.
+
+```sh
+python3 tests/fixtures/native_v4_idle_diagnostic/prepare_v6.py
+EVLAB_NATIVE_V6_IDLE_PREFLIGHT=root-slot-approved python3 -I -B .local/native-v6-idle-host-diagnostic/preflight.py
+EVLAB_NATIVE_V6_DEVICE_IDLE_IAM=root-slot-approved python3 -I -B .local/native-v6-idle-host-diagnostic/owner.py
+```
+
+The [recorded run](../../../docs/planning/evidence/dev046-native-idle-workflow.json)
+includes queued admission, Ready, idle Finish, retained journal, invited Viewer
+access and a separate journal credential followed by revocation.

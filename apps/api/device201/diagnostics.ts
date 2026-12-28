@@ -4,7 +4,7 @@ import type {DatabaseFactory} from './source/postgres';
 import type {OwnedRuntimeBinding} from './owned-runtime';
 import type {DiagnosticPort,RuntimeTicket} from './runtime-ports';
 import type {Ticket,CatalogPort} from './authority/ports';
-import {compiledCatalog} from './authority/authority';
+import {compiledCatalog,compiledSessionOperation} from './authority/authority';
 import {requireCompiledWrite} from './authority/capture';
 import {SourceFault,LIMITS,type StoredRow} from './source/types';
 import {canonical,closed,hash,source,sealRows} from './source/policy';
@@ -25,7 +25,7 @@ export class RetainedDeviceDiagnostics implements DiagnosticPort {
   this.execution=new PgExecutionTransactions(database,catalog);
  }
  record(ticket:RuntimeTicket,input:Input){
-  requireCompiledWrite('deviceRuns201.create',this.catalog);
+  requireCompiledWrite(compiledSessionOperation(this.catalog),this.catalog);
   const value=inputCopy(input);if(this.failed)fail('DIAGNOSTIC_SOURCE_FAILED');if(this.pending>=8||this.ordinal>=64)fail('DIAGNOSTIC_LIMIT');this.pending++;
   const result=this.tail.then(()=>this.write(ticket,value));this.tail=result.then(()=>{},()=>{});return result.finally(()=>{this.pending--;});
  }

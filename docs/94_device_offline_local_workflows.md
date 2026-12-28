@@ -80,15 +80,11 @@ The source routes under **Workspace** are:
   A failed/unavailable owner can be inspected without automatic restart. Missing,
   expired or incomplete source does not become a cached successful result.
 
-The original same-process owner, explicit idle Finish and retained result wiring
-are mounted in source. **Native device execution is not qualified:** the latest
-bounded run reached Ready, then SetVariables submitted at 3,716.143 ms and timed
-out under the unchanged three-second RPC limit. The other three controls were
-not reached. Controlled host/UI checks do not close that failure. Do not treat
-these writer routes as a reliable released device feature until the actual
-Main/host/IAM/four-control/Finish workflow passes. Development-only sessions are
-explicitly refused device evidence authority with
-`403 DEVICE_RESULT_AUTHORITY_REQUIRED`.
+On the new source build, an operator can open an assessed local session, wait for Ready, finish it while idle and read its journal. The native test verified this sequence with real MFA, then checked the journal as an invited Viewer and with an independently issued read credential. It revoked that credential after the read.
+
+From the environment API root, use `POST ocpp201-device/tests` with the original plan and key, wait for the original owner to reach Ready, then use `POST ocpp201-device/runs/{id}/finish` with `{}` and `GET ocpp201-device/runs/{id}/journal`. The idle journal records the unattempted case as `NotReached` and the assessment as `Blocked`. Development-only identities receive `403 DEVICE_RESULT_AUTHORITY_REQUIRED`.
+
+The earlier SetVariables attempt exceeded the three-second RPC limit at 3,716.143 ms. All four command paths still need native execution and effect checks. The [idle workflow evidence](planning/evidence/dev046-native-idle-workflow.json) records the exact runs.
 
 ## Repeat the finite native checks
 
@@ -137,8 +133,7 @@ development identities; it does not establish full assistive technology support.
 Reports and source hashes are recorded in the
 [integration evidence](planning/evidence/device-offline-integration.json).
 
-The native device writer remains unqualified. A real-IAM reader attempt against
+A historical real-IAM reader attempt against
 an older controlled source returned `503 DEVICE_RESULT_SOURCE_UNAVAILABLE`;
 that result is retained rather than represented as a successful journal. A
-separate genuine HTTP admission/idle-Finish investigation does not dispatch any
-control action and cannot establish the four-command timing requirement.
+later native idle workflow passed with the original owner and retained journal. Command timing remains open.

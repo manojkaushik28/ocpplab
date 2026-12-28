@@ -85,7 +85,7 @@ import {record} from '../authority/authority';
 import {SourceFault} from '../source/types';
 import {checkBoundary} from './checkpoint';
 import {CommandCaseBoundaryWriter} from './command-case-writer';
-import {DeviceResultWriter} from './writer';
+import {DeviceResultWriter,actualResultCatalog} from './writer';
 import {PgResultSourceLoader} from './postgres-result-source';
 import {PgResultAuthority} from './postgres-result-authority';
 import type {Scope} from '../../store';
@@ -95,7 +95,7 @@ import type {Plan} from './types';
 export function createAssessedRetainedDeviceSession(options:AssessedRetainedDeviceRuntimeOptions&Readonly<{beginCommonCleanup:CommonCleanupBegin}>){
  const {actor,owned}=composeAssessedRetainedDeviceRuntime(options),catalog=options.catalog??compiledCatalog,
  terminal=new PgRuntimeTerminal({database:options.database,owned,clock:options.clock,beginCommonCleanup:options.beginCommonCleanup}),
- admissions=new AssessedCaseAdmission(options.database,owned,catalog),resourceOwner=new OwnedResourceScope(options.database,owned,catalog),writer=new DeviceResultWriter(options.database,new PgResultSourceLoader(options.validation,Date.now),new PgResultAuthority(Date.now,catalog),catalog);
+ admissions=new AssessedCaseAdmission(options.database,owned,catalog),resourceOwner=new OwnedResourceScope(options.database,owned,catalog),writer=new DeviceResultWriter(options.database,new PgResultSourceLoader(options.validation,Date.now),new PgResultAuthority(Date.now,catalog),catalog===compiledCatalog?actualResultCatalog:catalog);
  return Object.freeze({runtime:actor,sealNewWork:()=>actor.sealNewWork(),
   async assertCommandCaller(scope:Scope,operation:DeviceControlOperation){return options.database(async client=>{let committing=false,acknowledged=false;await client.query('BEGIN');try{const access=await requireCurrentDeviceResourceAccess(client,scope,operation);access.checkFresh();committing=true;await client.query('COMMIT');acknowledged=true;access.checkFresh();}catch(error){if(!committing&&!acknowledged)await client.query('ROLLBACK').catch(()=>{});if(committing&&!acknowledged)throw new SourceFault('COMMAND_ACCESS_COMMIT_UNCONFIRMED',true);throw error;}});},
   sealIdleForFinish:()=>actor.sealIdleForFactoryFinish(),

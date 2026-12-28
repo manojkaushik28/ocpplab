@@ -1,0 +1,34 @@
+/** Actual catalog/guards/classes; all noncatalog work is controlled and deny-only. */
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {compiledCatalog,compiledSessionOperation,OriginalAuthority,anchorOf} from '../../../apps/api/device201/authority/authority';
+import {requireCompiledWrite} from '../../../apps/api/device201/authority/capture';
+import {PgExecutionTransactions} from '../../../apps/api/device201/authority/execution';
+import {RetainedDeviceDiagnostics} from '../../../apps/api/device201/diagnostics';
+import {RetainedCommandAdmission} from '../../../apps/api/device201/runtime-authority';
+import {SourceFault} from '../../../apps/api/device201/source/types';
+import {hash} from '../../../apps/api/device201/source/policy';
+import type {CatalogPort,Operation} from '../../../apps/api/device201/authority/ports';
+import {AuthorityFixture} from '../device201_authority/fixture';
+const legacy='deviceRuns201.create',assessed='deviceTests201.create';
+const row=(id:Operation)=>({id,method:'POST',path:'ocpp201-device/session-gate/'+id,capability:'write'});
+const only=(id:Operation):CatalogPort=>({classification:'ControlledFixture',find:operation=>operation===id?row(id):null});
+const absent:CatalogPort={classification:'ControlledFixture',find:()=>null};
+const ticket={context:{workspaceId:'w',environmentId:'e',runId:'r',stationId:'s'},executionFence:'f',sourceFingerprint:'a'.repeat(64)};
+const deny=()=>{throw new SourceFault('CONTROLLED_NONCATALOG_WORK_FORBIDDEN');};
+const epochs={classification:'OwnedRuntime' as const,assertCurrent:async()=>deny(),checkFresh:deny};
+const owned={classification:'OwnedRuntime' as const,original:deny,assertOriginal:deny,snapshot:deny,connection:deny};
+function storedAssessed(f:AuthorityFixture){const old=f.session(),snapshot={...old.snapshot,operation:assessed as typeof assessed};f.records.set('Session:'+f.ticket.context.runId,{...old,snapshot,anchor:anchorOf(snapshot),fingerprint:hash(snapshot)});}
+test('actual current catalog releases assessed session without inventing legacy route',()=>{assert.equal(compiledCatalog.find(legacy),null);assert.equal(compiledCatalog.find(assessed)?.path,'ocpp201-device/tests');assert.equal(compiledSessionOperation(),assessed);requireCompiledWrite(compiledSessionOperation(),compiledCatalog);});
+test('execution actual current catalog reaches mandatory database but never grants work',async()=>{let calls=0,body=0;const database=async<T>():Promise<T>=>{calls++;throw new SourceFault('CONTROLLED_DATABASE_UNAVAILABLE');};await assert.rejects(new PgExecutionTransactions(database).active(ticket,epochs,{kind:'Session',wireEpoch:null},async()=>{body++;}),{code:'CONTROLLED_DATABASE_UNAVAILABLE'});assert.equal(calls,1);assert.equal(body,0);});
+test('diagnostic actual current catalog still requires exact static input',()=>{const port=new RetainedDeviceDiagnostics(async()=>deny(),owned as any);assert.throws(()=>port.record(ticket as any,{}as any),{code:'SOURCE_FIELDS_INVALID'});});
+test('command reserve actual current catalog still requires original resource reference',async()=>{const port=new RetainedCommandAdmission(async()=>deny(),owned as any);await assert.rejects(port.reserve(ticket as any,{id:'resource',fingerprint:'invalid'},'control-1',1),{code:'ORIGINAL_RESOURCE_REFERENCE_INVALID'});});
+test('empty catalog denies execution before database or owned callbacks',async()=>{let calls=0;const db=async<T>():Promise<T>=>{calls++;return deny();};await assert.rejects(new PgExecutionTransactions(db,absent).active(ticket,epochs,{kind:'Session',wireEpoch:null},async()=>deny()),{code:'DEVICE_OPERATION_NOT_RELEASED'});assert.equal(calls,0);});
+test('empty catalog denies diagnostics before input or owned callbacks',()=>{const port=new RetainedDeviceDiagnostics(async()=>deny(),owned as any,absent);assert.throws(()=>port.record(ticket as any,{}as any),{code:'DEVICE_OPERATION_NOT_RELEASED'});});
+test('empty catalog denies command reserve before reference or owned callbacks',async()=>{const port=new RetainedCommandAdmission(async()=>deny(),owned as any,absent);await assert.rejects(port.reserve(ticket as any,{}as any,'invalid',0),{code:'DEVICE_OPERATION_NOT_RELEASED'});});
+test('old-only controlled catalog preserves exact original legacy session success',async()=>{const f=new AuthorityFixture();assert.equal(compiledSessionOperation(only(legacy)),legacy);await new OriginalAuthority(f.live,only(legacy)).assertSession(f.tx,f.ticket,'AfterAwait',null);assert.equal(f.calls.session,1);assert.equal(f.calls.run,2);});
+test('old-only catalog cannot authorize a stored assessed session',async()=>{const f=new AuthorityFixture();storedAssessed(f);await assert.rejects(new OriginalAuthority(f.live,only(legacy)).assertSession(f.tx,f.ticket,'AfterAwait',null),{code:'DEVICE_OPERATION_NOT_RELEASED'});assert.equal(f.calls.session,1);assert.equal(f.calls.run,0);assert.equal(f.calls.scope,0);});
+test('assessed-only catalog cannot replace exact stored legacy operation',async()=>{const f=new AuthorityFixture();await assert.rejects(new OriginalAuthority(f.live,only(assessed)).assertSession(f.tx,f.ticket,'AfterAwait',null),{code:'DEVICE_OPERATION_NOT_RELEASED'});assert.equal(f.calls.session,1);assert.equal(f.calls.run,0);assert.equal(f.calls.scope,0);});
+test('current compiled catalog still refuses a controlled authority implementation',async()=>{const f=new AuthorityFixture();await assert.rejects(new OriginalAuthority(f.live,compiledCatalog).assertSession(f.tx,f.ticket,'AfterAwait',null),{code:'ESTABLISHED_AUTHORITY_REQUIRED'});assert.equal(f.calls.session,0);assert.equal(f.calls.scope,0);});
+test('malformed present legacy descriptor cannot fall through to assessed descriptor',()=>{let assessedReads=0;const catalog:CatalogPort={classification:'ControlledFixture',find:id=>id===legacy?{...row(legacy),method:'GET'}:id===assessed?(assessedReads++,row(assessed)):null};assert.equal(compiledSessionOperation(catalog),legacy);assert.throws(()=>requireCompiledWrite(compiledSessionOperation(catalog),catalog),{code:'DEVICE_OPERATION_NOT_RELEASED'});assert.equal(assessedReads,0);});
+test('forged compiled catalog cannot become released authority',()=>{const forged:CatalogPort={classification:'CompiledCatalog',find:compiledCatalog.find};assert.throws(()=>requireCompiledWrite(compiledSessionOperation(forged),forged),{code:'CATALOG_AUTHORITY_INVALID'});});
+test('selection is freshly checked and stores no prior permission decision',()=>{let released=true;const catalog:CatalogPort={classification:'ControlledFixture',find:id=>id===assessed&&released?row(assessed):null};requireCompiledWrite(compiledSessionOperation(catalog),catalog);released=false;assert.throws(()=>requireCompiledWrite(compiledSessionOperation(catalog),catalog),{code:'DEVICE_OPERATION_NOT_RELEASED'});});

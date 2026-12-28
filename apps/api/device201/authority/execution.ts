@@ -6,7 +6,7 @@ import {PgDeviceRepository,type DatabaseFactory} from '../source/postgres';
 import {canonical} from '../source/policy';
 import {TransactionLifetime} from './lifetime';
 import {retainedSourceScope} from './source_scope';
-import {OriginalAuthority,AuthorityFault,compiledCatalog} from './authority';
+import {OriginalAuthority,AuthorityFault,compiledCatalog,compiledSessionOperation} from './authority';
 import {EstablishedAuthority} from './established_ports';
 import {PgAuthorityTransaction,type CurrentEpochGuard} from './postgres';
 import {captureExecutionBudget,assertExecutionBudget,type ExecutionBudget} from './session_source';
@@ -40,7 +40,7 @@ export class PgExecutionTransactions {
  private repository:PgDeviceRepository;
  constructor(database:DatabaseFactory,private catalog:CatalogPort=compiledCatalog){this.repository=new PgDeviceRepository(database);}
  async active<T>(input:Ticket,epochs:ExecutionEpochGuard,initial:ExecutionSubject,body:(scope:ExecutionScope)=>Promise<T>):Promise<T>{
-  requireCompiledWrite('deviceRuns201.create',this.catalog);
+  requireCompiledWrite(compiledSessionOperation(this.catalog),this.catalog);
   if(epochs?.classification!=='OwnedRuntime'||typeof epochs.assertCurrent!=='function'||typeof epochs.checkFresh!=='function'||typeof body!=='function')fail('OWNED_RUNTIME_EPOCH_REQUIRED');
   const ticket:Ticket=freeze({context:contextCopy(input.context),executionFence:input.executionFence,sourceFingerprint:input.sourceFingerprint}),first=subjectCopy(initial);
   const subjects=new Map<string,ExecutionSubject>(),checks:ExecutionChecks[]=[],guards:(()=>void)[]=[],life=new TransactionLifetime();
