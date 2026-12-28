@@ -53,7 +53,7 @@ export class OriginalDeviceCommandHost{
    entry.owner={handle,original,supervisor};
    // start() synchronously arms the original deadline and ownership lanes before
    // startup awaits; the factory independently rechecks original Session authority.
-   phase='OriginalSupervisorStartup';await supervisor.start();
+   phase='OriginalSupervisorStartCall';const startup=supervisor.start();phase='OriginalSupervisorStartAwait';await startup;
   }).catch(error=>{entry.failed=true;entry.diagnostic=originalStartDiagnostic(phase,error);notifyOriginalStartDenied(this.options.onStartupDenied,entry.diagnostic);throw error;});
   this.sessions.set(id,entry);return entry.promise;
  }

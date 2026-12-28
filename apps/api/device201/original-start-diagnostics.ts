@@ -1,8 +1,9 @@
+import {STARTUP_BOUNDARIES,startupBoundary} from './startup-boundary';
 /** Closed deny-only startup diagnostics. Never authority, readiness or cleanup.
  * Inspect only own data properties; no raw error, message, stack or source body
  * is retained. Existing rejected promises keep their original error identity.
  */
-export const ORIGINAL_START_PHASES=Object.freeze(['OriginalTransaction','CurrentAdmissionCheck','QueuedHeaderRead','QueuedShapeCheck','OriginalAdmissionOwnerCheck','OriginalSourceRead','FinalCurrentAdmissionCheck','OriginalPreflightCommit','OriginalPreflightTail','AtomicQueuedClaim','OriginalFactoryConstruction','OriginalSupervisorStartup'] as const);
+export const ORIGINAL_START_PHASES=Object.freeze(['OriginalTransaction','CurrentAdmissionCheck','QueuedHeaderRead','QueuedShapeCheck','OriginalAdmissionOwnerCheck','OriginalSourceRead','FinalCurrentAdmissionCheck','OriginalPreflightCommit','OriginalPreflightTail','AtomicQueuedClaim','OriginalFactoryConstruction','OriginalSupervisorStartup',...STARTUP_BOUNDARIES] as const);
 export type OriginalStartPhase=typeof ORIGINAL_START_PHASES[number];
 const groups=Object.freeze({
  CurrentAuthorityDenied:['ACCESS_DENIED','NOT_FOUND','UNAUTHENTICATED','MFA_REQUIRED','PLAN_CREDENTIAL_REVOKED','PLAN_HUMAN_AUTHORITY_REVOKED','PLAN_ACCOUNT_POLICY_REVOKED','PLAN_MEMBERSHIP_CHANGED','ORIGINAL_HUMAN_AUTHORITY_REVOKED','ORIGINAL_CREDENTIAL_REVOKED','ORIGINAL_MEMBERSHIP_REVOKED'],
@@ -27,7 +28,7 @@ const groups=Object.freeze({
 export type OriginalStartFault=keyof typeof groups|'Unavailable';
 export type OriginalStartDiagnostic=Readonly<{phase:OriginalStartPhase|'Unavailable';fault:OriginalStartFault}>;
 export function originalStartDiagnostic(phase:unknown,error:unknown):OriginalStartDiagnostic{
- const selected=ORIGINAL_START_PHASES.find(p=>p===phase)??'Unavailable';let fault:OriginalStartFault='Unavailable';
+ const boundary=startupBoundary(error),selected=boundary!=='Unavailable'?boundary:ORIGINAL_START_PHASES.find(p=>p===phase)??'Unavailable';let fault:OriginalStartFault='Unavailable';
  try{if(error!==null&&(typeof error==='object'||typeof error==='function')){const descriptor=Object.getOwnPropertyDescriptor(error,'code');if(descriptor&&Object.hasOwn(descriptor,'value')&&typeof descriptor.value==='string'){
   for(const [category,codes]of Object.entries(groups))if((codes as readonly string[]).includes(descriptor.value)){fault=category as keyof typeof groups;break;}
  }}}catch{/* Unknown/proxy failures stay unavailable. Never inspect a message. */}

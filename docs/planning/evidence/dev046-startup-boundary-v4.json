@@ -1,0 +1,228 @@
+{
+  "format": "dev046-original-startup-boundary-v4@1",
+  "status": "NativeComponentChecksPassed;OwnedWorkflowFailedAtIdentityBind",
+  "purpose": "AttributeActualStartupFailureToClosedOriginalCallAwaitBoundaryWithoutRawErrorsOrBehaviorChanges",
+  "productTargets": [
+    "apps/api/device201/startup-boundary.ts",
+    "apps/api/device201/runtime.ts",
+    "apps/api/device201/command-http.ts",
+    "apps/api/device201/original-start-diagnostics.ts"
+  ],
+  "reviewedProductPatchSha256": "00bac4a8c6c064311f1ab57877656c0992ba53b0bc213526df042bac9d49c401",
+  "testOnlyClosurePatchSha256": "14469196fecf85f36e5399362e866bd01db0589bd5d14d2eb39b31bdee857075",
+  "componentChecks": {
+    "canonicalActualRuntimeControlledPorts": 16,
+    "existingDiagnosticHelper": 15,
+    "originalHostGuards": 20,
+    "total": 51,
+    "strictTypeScript": "Passed",
+    "realPGOrIAM": false,
+    "realSockets": false,
+    "nativeActualActor": false
+  },
+  "priorIsolatedNativeHelperChecks": {
+    "checks": 6,
+    "scope": "WeakErrorMetadataAndFixedDiagnosticOnly;NotActorOrMain"
+  },
+  "semantics": {
+    "errorOnlyModulePrivateWeakMap": true,
+    "noErrorMessageStackBodyCodeCopy": true,
+    "noErrorPropertyReadInBoundaryModule": true,
+    "firstInnermostBoundaryRetained": true,
+    "sameSupervisorStartPromiseAwaitedOnce": true,
+    "innerBoundaryCatchRethrowsSameError": true,
+    "existingRuntimeFaultConversionPreserved": true,
+    "forwardingCopiesOnlyClosedPhaseToAlreadyProducedError": true,
+    "newRuntimeClassFields": 0,
+    "constructorLayoutUnchanged": true,
+    "runtimeAwaitExpressionsUnchanged": 192,
+    "existingQueryTimerPromiseHandlerStructureUnchanged": true,
+    "noSourcePermissionReadinessOrCleanupGrant": true,
+    "noNewQueryTimerWaitOrBudget": true,
+    "original3SecondRPCAndOtherLifecycleBudgetsUnchanged": true,
+    "faultCategoriesUnchanged": true,
+    "defaultLoggingUnchanged": true
+  },
+  "diagnosticABI": {
+    "optIn": "EVLAB_LOCAL_START_DIAGNOSTICS=1OnOwnedMainOnly",
+    "prefix": "EVLAB_LOCAL_START_DENIED ",
+    "fields": [
+      "phase",
+      "fault"
+    ],
+    "additionalClosedPhases": [
+      "OriginalSupervisorStartCall",
+      "OriginalSupervisorStartAwait",
+      "RuntimeStartCall",
+      "RuntimeStartTrackedWork",
+      "RuntimeStartWork",
+      "RuntimeFirstExecution",
+      "RuntimeIdentityBind",
+      "RuntimeIdentityCurrent",
+      "RuntimeInitialPair",
+      "RuntimeBoot",
+      "RuntimeBootRetryWait",
+      "RuntimeBootRetryCurrent",
+      "RuntimeInitialStatus",
+      "RuntimeCreateActors",
+      "RuntimeReadyTransition",
+      "RuntimeFailureBlock",
+      "RuntimeFailureTranslation"
+    ],
+    "unknownPrimitiveFallback": "Unavailable",
+    "noPublicContractChange": true
+  },
+  "nativeCompile": {
+    "seconds": 139.77,
+    "nativeStageSeconds": 138.228,
+    "watchdogSeconds": 360,
+    "closureWatchdogSeconds": 90,
+    "sustainedDiskFloorBytes": 1073741824,
+    "sourceCount": 405,
+    "actualBundleInputs": 349,
+    "capturedInputs": 483,
+    "catalog": 117,
+    "migrations": 52,
+    "binarySha256": "156ee081c2e4fc4601a6629c5876dea418ba8b4114df847d8bdcba0fa87bc159",
+    "metadataSha256": "a59ab4abd126e6f9d4e1b391f45cf24aba286c91d14853282e79ab18524313dc",
+    "sourceManifestSha256": "7a4dbc504ab5dd8cc03e14967d163510312d794f90aa7ae53fca783d43e61dbf",
+    "authorityUnchangedSha256": "cd1b5734b9c60fed713e4fab43ef5b50f19ee6454023c7d11ee8a9859e00bd85",
+    "services": "NotRun",
+    "nativeBody": "NotRun",
+    "normalArtifactsReplaced": false
+  },
+  "receipts": {
+    "originalProposalReview": {
+      "path": ".local/device-start-boundary-proposal/review.json",
+      "sha256": "4ef1eab4b35988777c363d978f4e437eab9bd14a569e63b386454b196f7e69cd"
+    },
+    "sourceInvariants": {
+      "path": ".local/device-start-boundary-proposal/audit-report.json",
+      "sha256": "b79d1e60a4d186d9c6c85954de0be9f0f63773ca97f9910aef68f1fefcfe8f27"
+    },
+    "preapply": {
+      "path": ".local/device-start-boundary-main-v4/preapply.json",
+      "sha256": "e8a637421dc2eb77fd647ad86b51e7c8094106120f92456cc457936b78b2fab3"
+    },
+    "compile": {
+      "path": ".local/device-start-boundary-main-v4/compile-round1/report.json",
+      "sha256": "005d402b2349e8d22f9e076cdabad9683272f20588e7625fd85f0b59950c3e27"
+    },
+    "postcompile": {
+      "path": ".local/device-start-boundary-main-v4/compile-round1/postcompile-observation.json",
+      "sha256": "1cec990ed9aed6efc194327a5fa27d05fe1166c3819d96c42477c4db51766c1a"
+    }
+  },
+  "cleanup": {
+    "trackedClosureAndCompilerGroupsGone": true,
+    "dedicatedPendingOutputProcessReferences": 0,
+    "protected164FreshEqual": true,
+    "all483CapturedInputsFreshEqual": true,
+    "v3BinaryAndMetadataPreserved": true
+  },
+  "historicalFailuresPreserved": [
+    {
+      "report": ".local/dev046-journal-iam-qualification/round-4b0622bd3bd4/report.json",
+      "sha256": "52271054b9989cff76170e1680bd74f61ed5a48def3c2c0d4e4377fefb08df9c",
+      "diagnostic": "OriginalSupervisorStartup/Unavailable",
+      "meaning": "Genuine117ResourceCreationAndAssessedAdmissionPassed;NoReadyFinishJournal"
+    },
+    {
+      "report": ".local/dev046-journal-iam-qualification/round-7d6568221eb3/report.json",
+      "sha256": "d746016ae145b85136d8dfa7dc5a1bfbc510e5484025dbe8dee85d9f681f015b",
+      "diagnostic": "OriginalSupervisorStartup/Unavailable",
+      "meaning": "Historical113DiagnosticMain;NotReinterpreted"
+    }
+  ],
+  "ownedWorkflowAttempt": {
+    "status": "FailedBeforeAdmission",
+    "seconds": 30.394,
+    "realHumanMFAHTTPStatus": 200,
+    "catalogOperations": 117,
+    "organizationHTTPStatus": 201,
+    "model201HTTPStatus": 201,
+    "suite201HTTPStatus": 503,
+    "suite201ClosedCode": "Unavailable",
+    "startupDiagnosticMarkers": 0,
+    "cause": "NotAttributed",
+    "regression": "NotEstablished",
+    "report": {
+      "path": ".local/native-v4-idle-host-diagnostic/round-fedcc6acab82/report.json",
+      "sha256": "87509d079ea261a7f712fe46a11cb695b2bb2ba2a91bf921d979fb4304de9ac9"
+    },
+    "consumer": {
+      "path": ".local/native-v4-idle-host-diagnostic/round-fedcc6acab82/genuine-idle-consumer-report.json",
+      "sha256": "66e0bfbd96136de9d408411a50af866769db4d0de2d6c82d868bb451909e32a2"
+    },
+    "independentCleanup": {
+      "path": ".local/native-v4-idle-host-diagnostic/round-fedcc6acab82/independent-cleanup.json",
+      "sha256": "7a12732fdf9ca2482ef7063c00feec741f18545eaef8e4be2c4ff8aeec553126"
+    },
+    "compiled405SourcesAndArtifactsUnchanged": true,
+    "protected164Unchanged": true,
+    "ownedResourcesCleaned": true,
+    "privateInputsRemoved": true
+  },
+  "notRun": [
+    "ReadyFinishRetainedJournalOnV4",
+    "ActualCommandOrStepDispatch",
+    "NativeControlTimingResolution",
+    "NormalRuntimeActivation",
+    "FullDeviceAcceptance"
+  ],
+  "classificationFollowUp": {
+    "review": {
+      "path": ".local/native-v4-idle-host-diagnostic/classification-successor/review.json",
+      "sha256": "333bddd7639b2f1c5c4d274247d7c850ba7833bb0e07fa3ddf87fbf8483d5c58"
+    },
+    "controls": {
+      "path": ".local/native-v4-idle-host-diagnostic/classification-successor/classification-report.json",
+      "sha256": "f0ce7038747d1d9a2455bb79d86e319fb654ed4c3d0622a32a2b371a40f8a9dd"
+    },
+    "initialDiskGuard": {
+      "path": ".local/native-v4-idle-host-diagnostic/classification-successor/actual-prelaunch-floor-refusal.json",
+      "sha256": "f8d1c9bafe5bbf7a2ab2c5aec05aed840e8d1f67ec243123d4b5b9422b2d5d1d"
+    },
+    "scope": "Three known project error codes added to the fixture allowlist. No change to product, assertions or limits. The disk guard stopped the initial launch before any child started."
+  },
+  "ownedWorkflowAfterClassification": {
+    "status": "FailedBeforeReady",
+    "seconds": 28.974,
+    "witnesses": {
+      "admissionHTTPStatus": 202,
+      "queuedReceiptValidated": true,
+      "originalReadyValidated": false,
+      "finishHTTPStatus": null,
+      "finishReceiptValidated": false,
+      "journalHTTPStatus": null,
+      "journalTruthAndCleanupValidated": false,
+      "storedWitnessesAreNotSuccessFallback": true
+    },
+    "diagnostics": {
+      "kind": "ClosedMarkers",
+      "markers": [
+        {
+          "phase": "RuntimeIdentityBind",
+          "fault": "Unavailable"
+        }
+      ],
+      "invalidMarkers": 0,
+      "nonDiagnosticLinesExcluded": true
+    },
+    "cause": "NotAttributed",
+    "report": {
+      "path": ".local/native-v4-idle-host-diagnostic/round-7eee00984590/report.json",
+      "sha256": "29b24a55bfd19f88e07be2c397de9e1463f2bba6d4e50564ff34e935cba6e143"
+    },
+    "consumer": {
+      "path": ".local/native-v4-idle-host-diagnostic/round-7eee00984590/genuine-idle-consumer-report.json",
+      "sha256": "59608496059d6d603fb7bf2b49a22f708c212519450e5c6299dd90f0c2848c23"
+    },
+    "independentCleanup": {
+      "path": ".local/native-v4-idle-host-diagnostic/round-7eee00984590/independent-cleanup.json",
+      "sha256": "fd63d6b7f5fe656fe098448ba1d395d95e749222528092928614ae7ccdf31103"
+    },
+    "sourceAndProtectedInputsUnchanged": true,
+    "ownedResourcesCleaned": true
+  }
+}
