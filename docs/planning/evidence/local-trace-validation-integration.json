@@ -225,5 +225,13 @@
     "AllConsentLifecycleAndOfferedOSClientMatrices",
     "NativeDeviceCommandWorkflow",
     "FullTaskOrReleaseAcceptance"
-  ]
+  ],
+  "successorSourceBoundary": {
+    "evidence": "docs/planning/evidence/trace-credential-expiry.json",
+    "localTransport": "docs/planning/evidence/trace-local-transport.json",
+    "originalCurrentSourceObject": "HistoricalFunctionalV2Checkpoint",
+    "nativeV3": "9105fcd63f2064c0eb39f1eb49bad86524ab36db17dfa6ff85bd5195441fad89",
+    "wholeFunctionalMatrixRepeated": false,
+    "actualDelayedNativeExpiry": "NotRunFixtureFailedBeforeMFA"
+  }
 }

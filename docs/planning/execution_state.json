@@ -1,7 +1,7 @@
 {
   "mode": "Automatic continuation authorized by the owner",
   "currentTask": "DEV-046",
-  "stage": "Current source local-v1.30/117/schema52 mounts opt-in local trace payload validation alongside default browser-only envelope review. Finite nativeHTTP13, retainedPG23, migration21, real-MFA clients12, actual113-born credential continuity10 and final V5 browser10 mandatory checks pass; their differing scopes are not summed into release acceptance. Same-token113-to117 continuity does not qualify preserved normal95-born credentials. Normal local-v1.28/95/schema049 remains unmodified and unactivated. Device workflow stays blocked beforeReady at OriginalSupervisorStartup/Unavailable; inner cause unproven, native four-control3s timing unresolved, no successful command/Finish/journal claim. Current source UI baseline is codex-neutral@2; historical@1 UI receipts retain their original scope. Actual200percent zoom for the mounted validation workflow, full AT/contrast, OS-egress/storage, every-client/lifecycle and normal activation remain open. D05 remains parked; no routine owner permission is needed for unblocked engineering.",
+  "stage": "Current source local-v1.30/117/schema52 mounts opt-in local trace payload validation alongside default browser-only envelope review. Finite nativeHTTP13, retainedPG23, migration21, real-MFA clients12, actual113-born credential continuity10 and final V5 browser10 mandatory checks pass; their differing scopes are not summed into release acceptance. Same-token113-to117 continuity does not qualify preserved normal95-born credentials. Normal local-v1.28/95/schema049 remains unmodified and unactivated. Device workflow stays blocked beforeReady at OriginalSupervisorStartup/Unavailable; inner cause unproven, native four-control3s timing unresolved, no successful command/Finish/journal claim. Current source UI baseline is codex-neutral@2; historical@1 UI receipts retain their original scope. Actual200percent zoom for the mounted validation workflow, full AT/contrast, OS-egress/storage, every-client/lifecycle and normal activation remain open. D05 remains parked; no routine owner permission is needed for unblocked engineering. Follow-up source uses nativeMainv3 after the one-file manual-credential expiry-tail fix (11 controlled/8 native helper/compile passed); earlier functional, browser and MFA receipts stay bound to v2. SDK raw validation is loopback-only with Python8/TypeScript10 focused controls. Actual held-COMMIT native expiry remains NotRun: its one disposable relay attempt failed before MFA, all resources cleaned. Normal95 remains unchanged.",
   "lastQualifiedTask": "DEV-044 independent pinned native OCPP 2.0.1 validator",
   "lastQualificationTests": 167,
   "lastEvidence": "docs/planning/evidence/dev044-native-validator.json",
@@ -1294,5 +1294,19 @@
     "normal": "local-v1.28/95/schema49 unchanged",
     "scope": "Finite current local validation API/client/browser plus actual113-to117 credential continuity; no device execution or release acceptance",
     "taskCountsUnchanged": true
+  },
+  "traceExpiryFollowup": {
+    "evidence": "docs/planning/evidence/trace-credential-expiry.json",
+    "transportEvidence": "docs/planning/evidence/trace-local-transport.json",
+    "nativeBinarySha256": "9105fcd63f2064c0eb39f1eb49bad86524ab36db17dfa6ff85bd5195441fad89",
+    "actualNativeDelayedExpiry": "NotRunFixtureFailedBeforeMFA",
+    "normalActivated": false
+  },
+  "finiteDefaultRegression": {
+    "summary": ".local/validated-trace-default-regression-v5/summary.json",
+    "sha256": "44afdfa383f968006a34a29e490436de064a2874eb91fe6de849059bff17ff2b",
+    "testsRun": 109,
+    "expectedSkips": 1,
+    "scope": "Frozen source before subsequent expiry/SDK-loopback fixes; affected scoped checks recorded separately; no whole-matrix retag"
   }
 }

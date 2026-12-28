@@ -111,3 +111,19 @@ names them. Fleet-chat evidence selection does not ingest these tables. The
 confirmed MCP-write decision remains independent and unselected. Client redirects
 must be denied for this sensitive path; no raw input may follow a redirect to a
 third-party destination.
+
+Manual trace credentials retain a conservative DB-clock expiry receipt sampled
+before each original grant query. The same wall/monotonic elapsed checks run at
+the existing transaction tails, including after acknowledged COMMIT. Invalid,
+expired or regressing receipts deny content with a fixed access error; a later
+read cannot revive an earlier receipt. This supplements rather than caches or
+replaces current generation, exact operation, membership, owner and export-grant
+checks. An acknowledged commit is not reported as rolled back merely because
+the subsequent authority tail withholds the response. See the separately scoped
+[expiry evidence](planning/evidence/trace-credential-expiry.json); actual native
+HTTP COMMIT-gate proof remains NotRun in that checkpoint.
+
+The raw-validation SDK operation must reject remote base URLs before credential
+lookup, body serialization or dispatch, even if the URL uses HTTPS. Other
+operations' remote-HTTPS support does not grant raw local-processing permission.
+Exact loopback destination admission and redirect refusal are independent guards.

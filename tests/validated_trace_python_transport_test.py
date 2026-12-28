@@ -19,6 +19,18 @@ class Opener:
 def client(response=None):
  c=sdk.Client(base_url='http://127.0.0.1:61234',token='controlled-fixture-token',workspace_id='w',environment_id='e');c.opener=Opener(response or Response());return c
 class ValidatedTracePythonTransport(unittest.TestCase):
+ def test_raw_remote_destination_denied_before_token_and_serialization(self):
+  class Unserializable:pass
+  for base in ['https://example.invalid','https://localhost.example.invalid','https://127.0.0.1.example.invalid','https://[2001:db8::1]']:
+   def forbidden_token():self.fail('Remote raw validation must not read credentials')
+   c=sdk.Client(base_url=base,token=forbidden_token,workspace_id='w',environment_id='e');c.opener=Opener(Response())
+   with self.assertRaises(sdk.LabError)as error:c.call('traceImports.validateCreate',body=Unserializable(),idempotency_key='original')
+   self.assertEqual(error.exception.code,'CLIENT_CONFIG');self.assertEqual(c.opener.calls,[])
+ def test_loopback_hosts_and_other_remote_operations_preserved(self):
+  for scheme in ['http','https']:
+   for host in ['localhost','127.0.0.1','[::1]']:
+    c=sdk.Client(base_url=scheme+'://'+host+':61234',token='controlled-fixture-token',workspace_id='w',environment_id='e');c.opener=Opener(Response());c.call('traceImports.validateCreate',body={},idempotency_key='original');self.assertEqual(len(c.opener.calls),1)
+  c=sdk.Client(base_url='https://example.invalid',token='controlled-fixture-token',workspace_id='w',environment_id='e');c.opener=Opener(Response());c.call('traceImports.list');self.assertEqual(len(c.opener.calls),1)
  def test_large_unicode_raw_body_transmitted_compact_and_timeout_unchanged(self):
   body={'rawNDJSON':'é🔐'*8192,'consent':'TransientLocalProcessing','baselineId':'ocpp201-ed4-errata-2026-11-app15'};raw=encoded(body);self.assertGreater(len(raw),16384)
   c=client();c.call('traceImports.validateCreate',body=body,idempotency_key='original')

@@ -1,0 +1,27 @@
+{
+  "format": "trace-local-transport-focused@1",
+  "status": "PassedControlledTransportOnly",
+  "scope": "Actual SDK serialization and transport with controlled opener/fetch; no HTTP/IAM/model/network qualification",
+  "pythonTests": 8,
+  "typeScriptConditions": 10,
+  "typeScriptFetches": 12,
+  "rawOperation": "traceImports.validateCreate",
+  "rawDestinations": "HTTP(S) localhost, 127.0.0.1 or IPv6 ::1 only",
+  "remoteRawDeniedBefore": [
+    "Token callback",
+    "Body serialization",
+    "Transport dispatch"
+  ],
+  "otherRemoteOperationsUnchanged": true,
+  "redirectPolicy": "Existing SDK redirects denied; CLI already hardcoded loopback; browser explicit local consent and redirect:error",
+  "priorRealMFARunRepeated": false,
+  "sourcePins": {
+    "packages/clients/typescript/src/index.ts": "26c74047c8127635d2f63aa45c6172abf2d674e699e0c85e2c02096d2a8fb8d5",
+    "packages/clients/python/evcharginglab/__init__.py": "f445578d082200d4485d006e0cbc7c124ce773564e87df9e0c2f5654feb7e835",
+    "tests/validated_trace_python_transport_test.py": "34f82525bd5b2090179d583024c99973738d9523072e4c476e3367b5b6ea9be1",
+    "tests/validated_trace_typescript_transport_test.py": "c7ae2d5fa2952236bb5d13f83fd0e53970e8c915bf8fbcd7e04470f25ba0bf47",
+    "tests/fixtures/validated_trace_typescript_transport/runtime.ts": "a77cbee71384e838a66ea13c6df07ca602291b58b65d0b31a2465b8fb764f3d9",
+    ".local/trace-sdk-loopback-python.log": "4f3df8d1ab731036c6069d82257166e329868a5cef034469c926ab6e08613338",
+    ".local/trace-sdk-loopback-typescript.log": "b8c1ef7525355fe6fc6d73cc7fb1e8582a19924dd1ca2de72a7b3c2ad2ddcec7"
+  }
+}

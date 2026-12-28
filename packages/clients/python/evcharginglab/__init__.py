@@ -38,6 +38,9 @@ class Client:
     def call(self,operation_id,*,id=None,body=None,query=None,idempotency_key=None,headers=None):
         op=next((o for o in OPERATIONS if o['id']==operation_id),None)
         if not op:raise LabError('UNKNOWN_OPERATION','Operation is absent from the released catalog.')
+        if operation_id=='traceImports.validateCreate':
+            destination=urlsplit(self.base_url)
+            if destination.scheme not in ('http','https') or destination.hostname not in ('localhost','127.0.0.1','::1'):raise LabError('CLIENT_CONFIG','Raw trace validation requires a loopback EV Lab API URL.')
         if '{id}' in op['path'] and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}',id or ''):raise LabError('VALIDATION_FAILED','A valid resource ID is required.')
         if op.get('idempotency') and not re.fullmatch(r'[A-Za-z0-9_.:-]{1,128}',idempotency_key or ''):raise LabError('VALIDATION_FAILED','Use the original logical request idempotency key.')
         if bool(op.get('body')) != (body is not None):raise LabError('VALIDATION_FAILED','Body does not match this operation contract.')

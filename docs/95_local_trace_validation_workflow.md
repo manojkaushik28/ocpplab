@@ -227,3 +227,47 @@ Normal200-before/after and protected164 checks preserve the old95 installation;
 they do not imply normal117 activation. Native device startup remains blocked
 beforeReady at OriginalSupervisorStartup/Unavailable; no command, Finish or journal
 success follows from this independent trace-validation workflow.
+
+## Manual-credential expiry during transaction completion
+
+The later [expiry-tail correction](planning/evidence/trace-credential-expiry.json)
+is a separate one-file authority change. Each original credential query returns a
+remaining DB-clock lifetime, anchored before that query to wall and monotonic
+time. Both receipts stay conservative and irreversible. Existing checks before
+and after COMMIT withhold content if that lifetime has elapsed; a post-COMMIT
+denial does not claim that an acknowledged commit was rolled back. Exact grants,
+owner checks, locks, query count and request/protocol budgets remain unchanged.
+
+Eleven controlled checks exercise the actual authority and transaction functions,
+including held live-content and acknowledged-COMMIT awaits. Eight native numeric
+receipt checks and the isolated v3 Main compile pass. The actual native Main
+COMMIT-gate test remains NotRun here; the earlier v2 functional receipts retain
+their original source scope. This does not establish native device startup.
+
+One owned real-IAM v3 attempt stopped after33.2s when the human-session HTTP
+check returned503, before the expiry consumer. The owned proxy reported
+`OWN_PROXY_TRANSPORT_FAILED` and observed zero COMMIT gates. No product cause or
+expiry-tail success is inferred. The evidence links the failed owner receipt and
+Root's separate post-exit check of five closed ports, absent Main process group,
+data/socket removal and stable protected164 hashes. PG status3 and empty Docker
+labels are retained owner witnesses, not fresh observations from that check.
+
+Reproduce the controlled check without services:
+
+```sh
+python3 tests/trace_credential_expiry_test.py
+```
+
+The source-bound native leaf uses the existing bounded build tools and requires
+a separately coordinated compiler window. It creates only a fresh owned output:
+
+```sh
+EVLAB_TRACE_CREDENTIAL_NATIVE=root-slot-approved python3 -I -B tests/fixtures/trace_credential_expiry/native.py --output .local/trace-credential-expiry-reproduction
+```
+
+For the raw-validation operation, a client must also reject a non-loopback base
+URL before reading credentials or serializing the body; HTTPS alone is not a
+local-processing guarantee. Redirect refusal remains required. The SDK locality
+guard has [separate focused evidence](planning/evidence/trace-local-transport.json)
+for Python8 and TypeScript10 conditions; it does not retag or repeat the
+historical real-MFA client receipt.

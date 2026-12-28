@@ -25,6 +25,10 @@ export class Client {
  async call<T=JsonRecord>(operationId:OperationId,options:RequestOptions={}):Promise<T> {
   const op=OPERATIONS.find(op=>op.id===operationId) as any;
   if(!op)throw new LabError('UNKNOWN_OPERATION','Operation is absent from the released catalog.');
+  if(op.id==='traceImports.validateCreate'){
+   const destination=new URL(this.baseUrl);
+   if(!['http:','https:'].includes(destination.protocol)||!['localhost','127.0.0.1','[::1]'].includes(destination.hostname))throw new LabError('CLIENT_CONFIG','Raw trace validation requires a loopback EV Lab API URL.');
+  }
   if(op.path.includes('{id}') && !/^[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}$/.test(options.id || ''))throw new LabError('VALIDATION_FAILED','A valid resource ID is required.');
   if(op.idempotency && !/^[A-Za-z0-9_.:-]{1,128}$/.test(options.idempotencyKey || ''))throw new LabError('VALIDATION_FAILED','Provide the original logical request idempotency key.');
   if(op.body && options.body===undefined)throw new LabError('VALIDATION_FAILED','Request body is required.');
