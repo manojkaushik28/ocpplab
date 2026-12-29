@@ -6,7 +6,7 @@ Status: Approved for implementation by the user in this conversation on 2026-12-
 
 ## Visual system
 
-The December 29 screenshots guide spacing, type scale, navigation and account settings. EV Lab uses its own icon, system sans-serif lettering, station and evidence workflows. The supplied reference shows light mode. The dark palette below is an EV Lab design choice. The browser and offline viewer use the same base colors.
+The December 29 references guide spacing, type scale, navigation and account settings. The workspace uses linked summaries, visible filter counts and status labels to connect each observation to its source. EV Lab uses its own icon, system sans-serif lettering, station and evidence workflows. The supplied reference shows light mode. The dark palette below is an EV Lab design choice. The browser and offline viewer use the same base colors.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ The December 29 screenshots guide spacing, type scale, navigation and account se
 
 Use the system sans-serif stack for text and the EV Lab wordmark. Use monospace for payloads, code and identifiers. The single-line 22 px name uses weight 650 with tight letter spacing and sits next to the approved 30 px icon. At narrow widths use an 18 px name and 24 px icon. Reserve green, red and amber for status and pair each color with text. Use a 2 px focus outline with a 2 px offset, reduced to 1 px for form fields. The active invalid field uses the error color. Keep links in running text underlined.
 
-The desktop console has a 276 px rail with the station and evidence shortcuts, grouped navigation and a bottom account control. Use 18 px line icons, 14 px labels and 38 px minimum rows. The active row has a soft background and a small dot. Show the person's name and role on separate lines. Keep the name available to assistive technology when visually truncated. The navigation scrolls independently. At 801–1050 px use a 240 px rail. At 800 px and below keep the section selector, account and theme controls accessible in the top area.
+The desktop console has a 276 px rail with a station shortcut, grouped navigation and a bottom account control. Use 18 px line icons, 14 px labels and 38 px minimum rows. The active row has a soft blue background and a trailing vertical marker. Show the person's name and role on separate lines. Keep the name available to assistive technology when visually truncated. The navigation scrolls independently. At 801–1050 px use a 240 px rail. At 800 px and below keep the section selector, account and theme controls accessible in the top area.
 
 Share tokens, buttons, labeled fields, menus, tabs, badges, tables, alerts, dialogs, drawers, code panels and loading/empty/error/success states across public previews and the console. Shared components must not couple a public synthetic fixture to private APIs. Per-release capability labels come from a public allowlist, not from navigation presence.
 
@@ -63,11 +63,18 @@ Provide Play/Pause, Step and Reset. Stop on completion. Respect reduced-motion p
 
 ## Operational screen layouts
 
+Use the neutral canvas behind raised panels, subtle borders and restrained shadows. Keep the compact workspace header and visible environment switcher. Use blue for navigation selection and interactive emphasis, with #255C99 on #EDF5FF in light mode and #98C7FF on #23364B in dark mode. Reserve the dark primary action for the next task. Include text alongside status colors.
+
+The overview counts only the loaded virtual stations. Distinguish Ready, Connecting, Check connection and Idle. The station counts filter the table and combine with name or ID search. The connection bar summarizes the same loaded records. Expose the first-page limit when another page exists. A filtered empty list offers a clear route back to All stations. The full inventory keeps its own server filters.
+
+Run history filters the current page by execution state. Show the count per group and the number visible on this page. Keep cleanup and evidence gate separate from execution. A failed, timed-out or infrastructure-error run belongs in Needs review. The filter never changes the selected workspace or submits a run. Keep pagination and refresh available even for an empty filter.
+
+
 Private route prefix remains `/w/:workspace/e/:environment`; preserve workspace/environment/target context, filters and evidence selection. Desktop navigation collapses on mobile. Frame drawers become full detail routes with a return link. Do not expose Routing/Roaming as active R0 areas.
 
 | Screen | Content and action |
 | --- | --- |
-| Overview | Environment, connections, active/recent runs and Run seeded check; metrics link to records |
+| Overview | Workspace and environment, loaded station counts by connection, searchable station table, fleet inventory, test runs and evidence links |
 | Onboarding/create station | Environment → generic model/protocol → internal target → review; inline quota and field feedback |
 | Charging/stations | Shared inventory components, search/filter, source, connection, connector state, protocol and last seen; avoid duplicate unexplained destinations |
 | Station detail | Identity, connection/target, connectors, active/recent session and messages; run suite and filtered trace links |
@@ -154,7 +161,7 @@ Use the single EV Lab wordmark on the website, console, identity pages and offli
 
 ### Account and organization setup
 
-Use a single heading with a short introduction on sign-in, workspace selection, invitations, organization setup and account settings. Center the content in a column up to 760 px wide. On the account page, group the signed-in name and email under Details and two-factor authentication under Security. Use thin row dividers, right-aligned values at desktop widths and stacked rows at 620 px and below. Keep profile edits and authenticator management in Keycloak. Use the current account response for all values.
+Sign-in combines a short product introduction, a dedicated access panel and links to the demo, the sample report and the quickstart. At widths up to 800 px, stack the access panel before the links. Show enabled providers only. Leave password entry and recovery to Keycloak. Use a single heading with a short introduction on workspace selection, invitations, organization setup and account settings. Center the content in a column up to 760 px wide. On the account page, group the signed-in name and email under Details and two-factor authentication under Security. Use thin row dividers, right-aligned values at desktop widths and stacked rows at 620 px and below. Keep profile edits and authenticator management in Keycloak. Use the current account response for all values.
 
 On organization setup keep labels visible above 44 px controls. Show errors below the associated fields and focus the first invalid control. Reject blank names, names outside 2–120 trimmed characters and a country code outside two letters. Keep the draft editable after an error. Disable the form during submission and restore it on failure. Preserve the session-scoped draft, original idempotency key and administrator MFA handoff. Use the same layout for field errors returned by the API.
 
@@ -162,6 +169,6 @@ Shared fields have 42px minimum height, 10px corners, visible neutral boundaries
 
 Dialogs use native modal dialog/showModal, an accessible heading, explicit close control, contained scrolling, 18px corners (16px on narrow screens), quiet backdrop and compact spacing. Preserve Escape, focus containment and return to the opener. Forms keep primary/secondary actions grouped and avoid closing on failed submission. Narrow dialogs remain inset and readable; larger inspection workflows may use an explicitly labelled full-screen variant. Never replace semantic controls with clickable generic divs.
 
-Workspace navigation groups actual destinations into Workspace, Explore and Manage with consistent 18px decorative line icons, regular-weight labels, rounded selected rows and a bottom account control. Every available destination, including Offline trace replay, must appear in desktop and mobile navigation. Keep mobile/desktop labels and selected states aligned. Use EV Lab destinations and permissions.
+Workspace navigation groups actual destinations into Operations, Testing, Evidence, Configuration and Workspace with consistent 18px decorative line icons, regular-weight labels, rounded selected rows and a bottom account control. Every available destination, including Offline trace replay, must appear in desktop and mobile navigation. Keep mobile/desktop labels and selected states aligned. Use EV Lab destinations and permissions.
 
 Acceptance: inspect branded header/sidebar/favicon, representative text/JSON/checkbox fields, a modal open/close cycle, keyboard focus, light/dark themes and narrow layouts. Source/token checks are not a claim that every existing screen or assistive-technology combination is qualified.

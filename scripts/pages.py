@@ -120,10 +120,18 @@ def console_page(screen, prefix=CONSOLE_PREFIX):
  def nav_link(item):
   slug,name,ico=item
   return f'<a href="{prefix}/{slug}"'+(' aria-current="page"' if active==slug else '')+f'>{icon(ico,20)}<span>{name}</span></a>'
- groups=[('Workspace',['overview','stations','suites','runs','sessions','health','ocpp201','device-journal','device-commands']),('Explore',['traces','playground','trace-replay','models','test-authorizations','test-tariffs','sites','analytics','schedules','assistant']),('Manage',['team','developer-access','webhooks','settings'])]
- nav=''.join('<div class="console-nav-group"><span class="nav-group-label">'+label+'</span>'+''.join(nav_link(item) for item in navigation if item[0] in slugs)+'</div>' for label,slugs in groups)
- options=''.join(f'<option value="{prefix}/{slug}"'+(' selected' if active==slug else '')+f'>{name}</option>' for slug,name,_ in navigation)
- return f'''<a class="skip" href="#main-content">Skip to content</a><div class="console-layout"><aside class="console-sidebar">{brand()}<div class="sidebar-actions"><a class="sidebar-new" hidden href="{prefix}/stations/new">{icon('plus',22)}<span>New station</span></a><a href="{prefix}/traces">{icon('search',22)}<span>Search evidence</span></a></div><nav class="console-nav" aria-label="Workspace">{nav}</nav><div class="sidebar-footer"><a class="sidebar-guide" href="/docs/quickstart">{icon('file',18)}<span>Quickstart guide</span></a><button class="sidebar-account" id="account-security" aria-label="Open account"><span class="account-avatar" data-account-avatar aria-hidden="true">E</span><span><span id="current-identity">Checking access…</span><small id="current-role"></small></span>{icon('arrow',16)}</button></div></aside><div class="console-main"><header class="console-topbar"><div class="context-switch"><a href="/platform" data-workspace-name>Workspaces</a><span>/</span><span data-environment-name>Environment</span>{badge('Development','warn')}</div><div class="actions"><span class="workspace-role">Internal reference target</span>{theme_button()}<a class="button small mobile-account" href="/account">Account</a><button class="button small" id="sign-out">Sign out</button></div></header><div class="mobile-console-nav"><label for="console-nav-select">Workspace section</label><select id="console-nav-select">{options}</select></div><main class="console-content" id="main-content" tabindex="-1" data-console-screen="{screen}"><div class="console-page-heading"><div><h1>{dict((slug,name) for slug,name,_ in CONSOLE_NAV).get(active,'Workspace')}</h1><p>Loading your workspace…</p></div></div><div class="card" aria-busy="true"><span class="sr-only">Loading workspace</span><div class="skeleton"></div><div class="skeleton"></div></div><noscript><div class="alert">The console requires JavaScript. <a href="/sample-report">Read the static sample report</a>.</div></noscript></main></div></div>'''
+ groups=[
+  ('Operations', ['overview','stations','sessions','runs','health','analytics']),
+  ('Testing', ['suites','playground','ocpp201','device-commands','schedules']),
+  ('Evidence', ['traces','trace-replay','device-journal','assistant']),
+  ('Configuration', ['sites','models','test-authorizations','test-tariffs']),
+  ('Workspace', ['team','developer-access','webhooks','settings'])
+ ]
+ links={item[0]:item for item in navigation}
+ grouped=[(title,[links[slug] for slug in slugs if slug in links]) for title,slugs in groups]
+ nav=''.join('<div class="console-nav-group"><span class="nav-group-label">'+label+'</span>'+''.join(nav_link(item) for item in items)+'</div>' for label,items in grouped if items)
+ options=''.join(f'<optgroup label="{label}">'+''.join(f'<option value="{prefix}/{slug}"'+(' selected' if active==slug else '')+f'>{name}</option>' for slug,name,_ in items)+'</optgroup>' for label,items in grouped if items)
+ return f'''<a class="skip" href="#main-content">Skip to content</a><div class="console-layout"><aside class="console-sidebar">{brand()}<div class="sidebar-actions"><a class="sidebar-new" hidden href="{prefix}/stations/new">{icon('plus',18)}<span>New station</span></a></div><nav class="console-nav" aria-label="Workspace">{nav}</nav><div class="sidebar-footer"><a class="sidebar-guide" href="/docs/quickstart">{icon('book',18)}<span>Quickstart guide</span></a><button class="sidebar-account" id="account-security" aria-labelledby="account-label current-identity current-role"><span class="account-avatar" data-account-avatar aria-hidden="true">E</span><span><span id="account-label" class="sr-only">Open account</span><span id="current-identity">Checking access…</span><small id="current-role"></small></span>{icon('arrow',16)}</button></div></aside><div class="console-main"><header class="console-topbar"><div class="context-switch"><a href="/platform" data-workspace-name>Workspaces</a><span>/</span><span data-environment-name>Environment</span>{badge('Preview' if prefix.startswith('/demo/') else 'Local')}</div><div class="actions"><a class="workspace-role" href="/protocols">Protocol scope</a>{theme_button()}<a class="button small mobile-account" href="/account">Account</a><button class="button small" id="sign-out">Sign out</button></div></header><div class="mobile-console-nav"><label for="console-nav-select">Workspace section</label><select id="console-nav-select">{options}</select></div><main class="console-content" id="main-content" tabindex="-1" data-console-screen="{screen}"><div class="console-page-heading"><div><h1>{dict((slug,name) for slug,name,_ in CONSOLE_NAV).get(active,'Workspace')}</h1><p>Loading your workspace…</p></div></div><div class="card" aria-busy="true"><span class="sr-only">Loading workspace</span><div class="skeleton"></div><div class="skeleton"></div></div><noscript><div class="alert">The console requires JavaScript. <a href="/sample-report">Read the static sample report</a>.</div></noscript></main></div></div>'''
 
 def account_layout(title, description, target='platform-access'):
  return f'''<section class="account-layout">
@@ -132,7 +140,21 @@ def account_layout(title, description, target='platform-access'):
  </section>'''
 
 def login():
- return account_layout('Sign in to EV Lab', 'Open your workspace or create an account.', 'account-access')
+ return f'''<section class="access-entry">
+ <header class="access-intro">
+   <h1>Test a charging session.<br><span>Trace every message.</span></h1>
+   <p>EV Lab connects virtual stations to a local test system so your team can reproduce failures and review the evidence.</p>
+ </header>
+ <section class="access-panel" aria-labelledby="access-heading">
+   <h2 id="access-heading">Sign in to EV Lab</h2>
+   <div id="account-access"><p role="status">Checking sign-in options…</p></div>
+ </section>
+ <nav class="access-explore" aria-label="Explore EV Lab">
+   <a href="/demo">{icon('play',22)}<span>Try a charging session<small>Step through a simulated charge.</small></span>{icon('arrow')}</a>
+   <a href="/sample-report">{icon('file',22)}<span>Inspect a sample report<small>Follow a check back to its protocol message.</small></span>{icon('arrow')}</a>
+   <a href="/docs/quickstart">{icon('book',22)}<span>Set up your workspace<small>Start with a virtual station and a test suite.</small></span>{icon('arrow')}</a>
+ </nav>
+ </section>'''
 
 def account_page(title, description, target='platform-access'):
  return page_heading(title, description, 'EV Lab')+f'<section class="section" style="padding-top:32px"><div class="container"><div class="card" id="{target}" aria-live="polite"><p>Loading account access…</p></div></div></section>'

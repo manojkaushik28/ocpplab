@@ -58,7 +58,62 @@ export async function runsScreen(request:Request,viewer:boolean,stations:{id:str
  const original=source?`<section class="card" style="margin-bottom:20px"><h2 style="font-size:18px">Review original inputs</h2><p>Source run <a class="mono" href="${e(sourceLink)}">${e(source.sourceRunId.slice(0,8))}</a> · Seed ${e(draft.seed)}</p><p>Original engine ${e(source.originalEngine)} · Baseline ${e(source.originalBaseline)}</p><p>This creates a new run under the currently installed engine and policy. Its connections, transaction IDs, evidence and result will be new. Edits below change the prepared inputs.</p><a class="button" href="${e(sourceLink)}">Return to source run</a></section>`:'';
  const startLabel=source?'Start new run from these inputs':'Start test run';
  const form=viewer?'':original+`<form id="run-form" class="card form-card" style="margin-bottom:20px"><h2 style="font-size:18px">${source?'Review repeat run':'Start an internal run'}</h2><div class="grid2"><div class="field"><label for="run-station">Station</label><select id="run-station" required>${choices.map(s=>`<option value="${e(s.id)}" data-model="${e(s.modelRevisionId || 'Unavailable')}" data-target="${e(s.targetRevisionId || 'Unavailable')}" ${draft.stationId===s.id?'selected':''}>${e(s.name)}</option>`).join('')}</select></div><div class="field"><label for="run-suite">Saved suite revision</label><select id="run-suite" required>${suites.items.map((s:any)=>`<option value="${e(s.revisionId)}" ${draft.suiteRevisionId===s.revisionId?'selected':''}>${e(s.name)} · ${e(s.revisionId)}</option>`).join('')}</select></div></div><p id="run-target-summary" class="hint" style="overflow-wrap:anywhere"></p>${catalog?`<div class="field"><label for="run-catalog-case">Original catalog case (optional)</label><select id="run-catalog-case" data-revision="${e(catalog.revision)}"><option value="">Custom suite · No catalog coverage claim</option>${catalog.items.map((item:any)=>`<option value="${e(item.id)}" ${draft.catalogCase?.caseId===item.id?'selected':''}>${e(item.title)}${item.manualChecks.length?' · Independent review required':''}</option>`).join('')}</select><p class="hint">Select only when the saved suite is the unchanged original catalog workflow. Every repeat has its own evidence and review.</p></div>`:''}${syntheticFields}<div class="field"><label for="run-seed">Reproducibility seed</label><input type="number" id="run-seed" min="0" max="2147483647" step="1" value="${e(draft.seed)}" required></div><div class="field"><label for="run-case">Input case ID (optional)</label><input id="run-case" maxlength="32" pattern="[A-Za-z][A-Za-z0-9_-]{0,31}" value="${e(draft.caseId || '')}"></div><div class="field"><label for="run-inputs">Integer input overrides (optional JSON object)</label><textarea id="run-inputs" spellcheck="false" aria-describedby="run-input-hint">${e(draft.inputs?JSON.stringify(draft.inputs,null,2):'')}</textarea><p id="run-input-hint" class="hint">Leave both blank for defaults, choose one declared case, or provide inputs such as {&quot;energy&quot;:123}. A run executes one input set. Case and overrides cannot be combined.</p></div>${supportsEmptySelection?`<label class="failure-toggle" style="margin:16px 0"><input type="checkbox" id="run-none" ${draft.caseSelection==='none'?'checked':''}> No case selected · Record a skipped result without protocol execution</label>`:''}<p class="muted" id="run-admission-hint">Creates a durable run against its private loopback reference CSMS. No physical or external endpoint is used.</p><button class="button primary" type="submit" data-start-label="${e(startLabel)}" ${!choices.length || !suites.items.length?'disabled':''}>${e(startLabel)}</button>${!choices.length?`<p>Create a <a href="${base}/stations/new">virtual station</a> first.</p>`:''}<p id="run-status" role="status" tabindex="-1"></p></form>`;
- return heading('Test runs','Actual executions with saved inputs, per-check results and captured protocol evidence.')+notice+form+pagination(page,'runs',query.context)+`<section class="card console-panel"><div class="panel-heading split"><h2>Run history</h2><button class="button small" id="refresh-runs">Refresh</button></div>${!page.items.length?'<div class="empty-state"><h3>No runs yet</h3><p>No executions have been recorded in this environment.</p></div>':`<div class="table-scroll"><table><caption class="sr-only">Actual local test runs</caption><thead><tr><th>Run</th><th>Created</th><th>Execution</th><th>Cleanup</th><th>Gate</th></tr></thead><tbody>${page.items.map((r:any)=>`<tr><td><a class="mono" href="${base}/runs/${e(r.id)}">${e(r.id.slice(0,8))}</a><small>${e(r.suiteRevisionId)}</small></td><td>${e(r.createdAt)}</td><td>${outcome(r.state)}</td><td>${outcome(r.cleanup)}</td><td>${outcome(r.gate)}</td></tr>`).join('')}</tbody></table></div>`}</section>`;
+ return heading('Test runs','Check execution results, cleanup and captured evidence.')+notice+form+
+   runHistory(page.items, pagination(page,'runs',query.context));
+}
+
+type RunHistoryItem = {id:string; suiteRevisionId:string; createdAt:string; state:string; cleanup:string; gate:string};
+
+function runHistory(items: RunHistoryItem[], paging: string): string {
+ const groups = [
+   {key:'active', label:'In progress', states:['Queued','Running']},
+   {key:'passed', label:'Passed', states:['Passed']},
+   {key:'review', label:'Needs review', states:['Failed','InfrastructureError','TimedOut']},
+   {key:'other', label:'Other outcomes', states:['Skipped','Cancelled']}
+ ];
+ const counts = new Map<string,number>();
+ const rows = items.map(run => {
+   const group = groups.find(item => item.states.includes(run.state))?.key || 'other';
+   counts.set(group, (counts.get(group) || 0) + 1);
+   return `<tr data-run-group="${group}"><td><a class="mono" href="${base}/runs/${encodeURIComponent(run.id)}">${e(run.id.slice(0,8))}</a>
+     <small>${e(run.suiteRevisionId)}</small></td><td>${e(run.createdAt)}</td>
+     <td>${outcome(run.state)}</td><td>${outcome(run.cleanup)}</td><td>${outcome(run.gate)}</td></tr>`;
+ });
+ const filters = [{key:'all',label:'All runs'}, ...groups].map(group => {
+   const count = group.key === 'all' ? items.length : (counts.get(group.key) || 0);
+   return `<button type="button" aria-pressed="${group.key === 'all'}" data-run-filter="${group.key}" aria-controls="run-history-table">${group.label}<span>${count}</span></button>`;
+ }).join('');
+ return `<section class="card console-panel run-history">
+   <div class="panel-heading split"><h2>Run history</h2><button class="button small" id="refresh-runs">Refresh</button></div>
+   ${items.length ? `<div class="history-filters" role="group" aria-label="Filter this page by execution status">${filters}</div>
+     <p id="run-history-count" role="status">${items.length} of ${items.length} runs on this page</p>
+     <div class="table-scroll" id="run-history-table"><table><caption class="sr-only">Actual local test runs</caption>
+       <thead><tr><th>Run</th><th>Created</th><th>Execution</th><th>Cleanup</th><th>Gate</th></tr></thead>
+       <tbody>${rows.join('')}</tbody></table></div>
+     <p id="run-history-empty" hidden>No matching runs on this page. Select All runs to clear the filter.</p>`
+     : '<div class="empty-state"><h3>No runs yet</h3><p>No executions have been recorded in this environment.</p></div>'}
+   ${paging}</section>`;
+}
+
+function bindRunHistory() {
+ const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-run-filter]'));
+ if (!filters.length) return;
+ const table = document.getElementById('run-history-table')!;
+ const rows = Array.from(table.querySelectorAll<HTMLTableRowElement>('tbody tr'));
+ const count = document.getElementById('run-history-count')!;
+ const message = document.getElementById('run-history-empty')!;
+ filters.forEach(button => button.addEventListener('click', () => {
+   const filter = button.dataset.runFilter;
+   filters.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
+   let shown = 0;
+   for (const row of rows) {
+     row.hidden = filter !== 'all' && filter !== row.dataset.runGroup;
+     if (!row.hidden) shown++;
+   }
+   count.textContent = `${shown} of ${rows.length} runs on this page`;
+   table.hidden = shown === 0;
+   message.hidden = shown > 0;
+ }));
 }
 
 export async function runScreen(request: Request, id: string, identity: string, role: string, canExport: boolean,manifests=false): Promise<string> {
@@ -118,6 +173,7 @@ function terminationPanel(run:any):string{
 }
 
 export function bindRuns(request: Request, refresh: () => Promise<void>,principal=''): void {
+  bindRunHistory();
   const readSuiteDraft=bindSuiteBuilder();
   bindCaseCatalog(request);bindCaseReviews(request,refresh);bindAuthorizationRunSelection();
   const tabDraft=bindWorkflowDraft(principal);

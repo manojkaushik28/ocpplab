@@ -1,0 +1,56 @@
+{
+  "format": "evlab-view-verification@1",
+  "status": "PassedScopedControls",
+  "preview": {
+    "report": ".local/qualification/evlab-workspace-u2sjo0lg/report.json",
+    "sha256": "ebf216675b505c0707f5abf694a94c5a89521529e5f819c4fd2f854d281b4953",
+    "checks": 240,
+    "chrome": "159.0.8154.113",
+    "widths": [
+      320,
+      390,
+      1280
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "KeycloakImage",
+      "FullAccessibility"
+    ]
+  },
+  "installedSite": {
+    "report": ".local/qualification/evlab-real-read-6dk_tiiw/report.json",
+    "sha256": "0277c01004d11f4c69d545973f9cb8d1ee7e3ce46658ef1f7ca820b915beceba",
+    "checks": 240,
+    "chrome": "159.0.8154.113",
+    "widths": [
+      320,
+      390,
+      1280
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "KeycloakImage",
+      "FullAccessibility"
+    ]
+  },
+  "installedManifest": "4c97049629b45fa536f64609c9a60c0c6a1a7ff29c15a6cea9bc5765bb692136",
+  "publicAndHTTP": 18,
+  "installedRouteChecks": 11,
+  "scope": "The installed local-v1.28 UI was staged separately and verified with controlled viewer responses. Real connection and run states came from a read-only local PostgreSQL query of one workspace, with example identifiers and timestamps substituted. One disconnected station, one failed run with a blocked gate and one passed run with a passed gate; both cleanups complete. The actual login and API status endpoints and live asset contents were checked after publication. Signed-in browser access was not exercised."
+}

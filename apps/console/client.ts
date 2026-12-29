@@ -58,17 +58,100 @@ function stationRecord(value: any): Station {
     created_at: value.createdAt,modelRevisionId:value.modelRevisionId,targetRevisionId:value.targetRevisionId,connectionEpoch:value.connectionEpoch,registrationStatus:value.registrationStatus,lastBootAt:value.lastBootAt,lastHeartbeatAt:value.lastHeartbeatAt,heartbeatIntervalSeconds:value.heartbeatIntervalSeconds,recordedConnectionState:value.recordedConnectionState,connectionFreshUntil:value.connectionFreshUntil,connectionRunId:value.connectionRunId };
 }
 
-function stationTable(stations: Station[]): string {
-  if (!stations.length) return empty('No virtual stations yet', 'Create a configuration for the first internal-target station.', isViewer() ? 'Viewer access is read-only.' : link('stations/new', 'Create virtual station', true));
-  return `<div class="table-scroll"><table><caption class="sr-only">Virtual station configurations</caption><thead><tr><th>Station</th><th>Protocol target</th><th>Source</th><th>Connection</th><th></th></tr></thead><tbody>${stations.map(s => `<tr><td><a href="${base}/stations/${encodeURIComponent(s.id)}">${e(s.name)}</a><small class="mono">${e(s.id)}</small></td><td>${e(s.protocol)}</td><td>${badge('Simulated')}</td><td>${badge(s.state)}</td><td><a href="${base}/stations/${encodeURIComponent(s.id)}" aria-label="Open ${e(s.name)}">View →</a></td></tr>`).join('')}</tbody></table></div>`;
+const stationGroups = [
+  { id: 'ready', label: 'Ready', detail: 'Registered and available', tone: 'good' },
+  { id: 'connecting', label: 'Connecting', detail: 'Connection or boot pending', tone: 'info' },
+  { id: 'review', label: 'Check connection', detail: 'Rejected or unknown', tone: 'warn' },
+  { id: 'idle', label: 'Idle', detail: 'Offline or not yet connected', tone: 'idle' },
+];
+
+function stationGroup(station: Station): string {
+  if (station.state === 'Ready') return 'ready';
+  if (['Connecting', 'Connected', 'BootPending'].includes(station.state)) return 'connecting';
+  if (['Never connected', 'Disconnected', 'Configuration only'].includes(station.state)) return 'idle';
+  return 'review';
+}
+
+function stationTable(stations: Station[], filtered = false): string {
+  if (!stations.length) {
+    if (filtered) return empty('No matching stations', 'Select All stations to see the full loaded list.');
+    return empty('No virtual stations yet', 'Create a configuration for the first internal-target station.', isViewer() ? 'Viewer access is read-only.' : link('stations/new', 'Create virtual station', true));
+  }
+  const rows = stations.map(station => {
+    const group = stationGroups.find(g => g.id === stationGroup(station))!;
+    const id = encodeURIComponent(station.id);
+    const status = station.state === 'BootRejected' ? 'Boot rejected' : station.state === 'BootPending' ? 'Boot pending' : station.state;
+    return `<tr><th scope="row"><a href="${base}/stations/${id}">${e(station.name)}</a>${station.id === station.name ? '' : `<small class="mono">${e(station.id)}</small>`}</th>
+      <td>${e(station.protocol)}</td><td>${badge('Simulated')}</td>
+      <td>${badge(status, group.tone)}</td>
+      <td><a href="${base}/stations/${id}" aria-label="Open ${e(station.name)}">Details →</a></td></tr>`;
+  }).join('');
+  return `<div class="table-scroll" role="region" tabindex="0" aria-label="Virtual station configurations · Scrollable table">
+    <table class="station-table"><caption class="sr-only">Virtual station configurations</caption>
+    <thead><tr><th scope="col">Station</th><th scope="col">Protocol</th><th scope="col">Source</th><th scope="col">Connection</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
 }
 
 function overview(): string {
-  if (!preview) return heading('Your local engineering workspace.', 'Station configurations are persisted in PostgreSQL.') + warning +
-    `<div class="summary-grid"><div class="card summary-card"><small>Loaded station configurations</small><div class="number">${state.stations.length}</div><a href="${base}/stations">View stations →</a></div><div class="card summary-card"><small>Test execution</small><div class="number">Local</div><a href="${base}/runs">Open actual test runs →</a></div></div>` +
-    panel('Virtual stations', stationTable(state.stations), isViewer() ? '' : link('stations/new', 'Create station')) +
-    panel('Charging workflow', empty('Run the internal charging lifecycle', 'Connect a virtual station, execute the saved suite and inspect captured protocol evidence.', link('runs', 'Open test runs', true)));
-  return heading('Your charging test workspace.', 'Start with a station, then follow a sample result to its evidence.')+warning+`<div class="summary-grid"><div class="card summary-card"><small>Virtual station configurations</small><div class="number">${state.stations.length}</div><a href="${base}/stations">View stations →</a></div><div class="card summary-card"><small>Live connections</small><div class="number">0</div><small>Protocol execution pending</small></div><div class="card summary-card"><small>Runtime test runs</small><div class="number">0</div><a href="${base}/runs">Explore a sample result →</a></div></div><div class="next-action"><div class="next-icon">↗</div><div><h2>Follow the station-to-evidence workflow.</h2><p>The sample links a completed session to its checks and protocol frames.</p></div>${link('runs/sample-41', 'Inspect sample run', true)}</div>`+panel('Virtual stations',stationTable(state.stations),isViewer()?'':link('stations/new','Create station'))+panel('Test execution',empty('No runtime runs yet','The official protocol baseline must be pinned before the live runner is enabled.',link('runs/sample-41','Explore synthetic evidence')));
+  const stations = state.stations;
+  const total = stations.length;
+  const groups = stationGroups.map(group => ({
+    ...group, count: stations.filter(station => stationGroup(station) === group.id).length
+  }));
+  const summary = [{ id: 'all', label: 'All stations', detail: 'Loaded configurations', tone: '', count: total }, ...groups];
+  const metrics = summary.map(group => `<button type="button" class="overview-metric ${group.tone}" data-station-group="${group.id}" aria-pressed="${group.id === 'all'}" aria-controls="overview-stations">
+    <span>${group.label}</span><strong>${group.count}</strong><small>${group.detail}</small>
+  </button>`).join('');
+  const bar = groups.filter(group => group.count > 0).map(group =>
+    `<span class="${group.tone}" style="flex:${group.count}"></span>`).join('');
+  const title = preview ? 'Workspace preview' : e(state.workspace);
+  const description = preview ? 'Explore a simulated station and a sample test result.' : 'Review station connections and follow test runs to their evidence.';
+  const action = preview ? link('runs/sample-41', 'Inspect sample run', true) : link('runs', 'Test runs', true);
+  const scope = state.nextCursor ? 'First page only. Open fleet inventory to see more stations.' : 'Current loaded inventory';
+  return heading(title, description, action) + `
+    <section class="station-overview" aria-label="Virtual station summary">
+      <div class="overview-metrics" role="group" aria-label="Filter loaded stations by connection">${metrics}</div>
+      <div class="card station-summary">
+        <div class="panel-heading split">
+          <div><h2>Virtual stations</h2><p>${scope}</p></div>
+          <div class="actions">${link('stations','Fleet inventory')}${total && !isViewer() ? link('stations/new','New station') : ''}</div>
+        </div>
+        ${total ? `<div class="station-breakdown" aria-hidden="true">${bar}</div>` : ''}
+        <div class="station-filter">
+          <label for="overview-search">Search loaded stations</label>
+          <input id="overview-search" type="search" placeholder="Station name or ID" autocomplete="off">
+          <span id="overview-count" role="status">${total} of ${total} loaded</span>
+        </div>
+        <div id="overview-stations">${stationTable(stations)}</div>
+      </div>
+    </section>
+    <nav class="overview-links" aria-label="Testing and evidence">
+      <a href="${base}/suites"><strong>Test suites</strong><span>Review saved scenarios →</span></a>
+      <a href="${base}/traces"><strong>Protocol traces</strong><span>Inspect messages →</span></a>
+      <a href="${base}/health"><strong>Health</strong><span>Check the test environment →</span></a>
+    </nav>`;
+}
+
+function bindOverview() {
+  const search = document.querySelector<HTMLInputElement>('#overview-search');
+  if (!search) return;
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-station-group]'));
+  const results = document.getElementById('overview-stations')!;
+  const count = document.getElementById('overview-count')!;
+  let selected = 'all';
+  const update = () => {
+    const term = search.value.trim().toLowerCase();
+    const matches = state.stations.filter(station => (selected === 'all' || stationGroup(station) === selected)
+      && (station.name.toLowerCase().includes(term) || station.id.toLowerCase().includes(term)));
+    results.innerHTML = stationTable(matches, selected !== 'all' || Boolean(term));
+    count.textContent = `${matches.length} of ${state.stations.length} loaded`;
+  };
+  search.addEventListener('input', update);
+  buttons.forEach(button => button.addEventListener('click', () => {
+    selected = button.dataset.stationGroup!;
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    update();
+  }));
 }
 
 function stations(): string {
@@ -124,6 +207,7 @@ function settings(): string {
 }
 
 function bind(): void {
+  bindOverview();
   document.querySelector<HTMLButtonElement>('#load-stations')?.addEventListener('click', async event => {
     const button = event.currentTarget as HTMLButtonElement;
     const message = document.querySelector<HTMLElement>('#station-page-status')!;

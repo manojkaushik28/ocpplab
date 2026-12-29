@@ -9,12 +9,26 @@ async function boot(): Promise<void> {
       access.innerHTML = '<div class="alert warn">Developer fixture mode is enabled. Real account login is disabled in this explicit test mode.</div><a class="button" href="/dev-login">Open developer identities</a>';
       return;
     }
-    access.innerHTML = `<div class="actions"><button class="button primary" id="account-signin">Sign in with email</button><button class="button" id="account-signup">Create account</button></div>
-      <hr><div class="actions">${['google','github'].map(provider => `<button class="button" id="account-${provider}" ${config.providers.includes(provider) ? '' : 'disabled aria-describedby="provider-setup"'}>Continue with ${provider === 'google' ? 'Google' : 'GitHub'}</button>`).join('')}</div>
-      ${config.providers.length < 2 ? '<p class="muted" id="provider-setup">Some social providers need their OAuth app credentials before they can be used.</p>' : ''}
-      <p class="muted">Email verification protects your account. Administrators set up two-factor authentication before creating or opening their workspace. Password recovery is available on the secure sign-in page.</p><p id="account-status" role="status"></p>`;
-    const action = (id: string, options = {}) => document.getElementById(id)?.addEventListener('click', () => {
-      signIn(options).catch(() => { document.getElementById('account-status')!.textContent = 'Sign-in is unavailable. Please try again.'; });
+    const providers = ['google','github'].filter(provider => config.providers.includes(provider));
+    access.innerHTML = `<div class="actions">
+      <button class="button primary" id="account-signin">Sign in with email</button>
+      ${providers.map(provider => `<button class="button" id="account-${provider}">Continue with ${provider === 'google' ? 'Google' : 'GitHub'}</button>`).join('')}
+      </div>
+      <p class="access-help">Forgot your password? Select email sign-in to reset it.</p>
+      <div class="access-signup"><span>New to EV Lab?</span><button class="button" id="account-signup">Create account</button></div>
+      <p id="account-status" role="status"></p>`;
+    const buttons = access.querySelectorAll<HTMLButtonElement>('button');
+    const status = document.getElementById('account-status')!;
+    const action = (id: string, options = {}) => document.getElementById(id)?.addEventListener('click', async () => {
+      buttons.forEach(button => button.disabled = true);
+      status.textContent = 'Opening secure sign-in…';
+      try {
+        await signIn(options);
+      } catch {
+        buttons.forEach(button => button.disabled = false);
+        status.textContent = 'Sign-in is unavailable. Please try again.';
+        document.getElementById(id)?.focus();
+      }
     });
     action('account-signin'); action('account-signup', { register: true });
     for (const provider of config.providers) action('account-' + provider, { provider });

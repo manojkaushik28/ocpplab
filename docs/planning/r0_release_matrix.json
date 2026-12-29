@@ -7,7 +7,7 @@
   "sources": {
     "docs/10_delivery_and_acceptance.md": "d6c57eed7f3c105f411af0b7fa2b1c4cb399ff8f872f360a995d6b38e96206e2",
     "docs/05_non_functional_requirements.md": "8078692be24f16470e542abffffe282103e82aa852982ba58cacaf676bcabfb5",
-    "docs/planning/tasks.json": "30ff20fbf01876181c452f4406d306ecb4a44d618e99f7e75829fa92c3d524ce"
+    "docs/planning/tasks.json": "bc5f6c4b42acf265bdd090e557e23a1de83d1fe9906c6efe5538e133179c7840"
   },
   "scenarioBranches": [
     {
@@ -140,6 +140,10 @@
         {
           "path": "docs/planning/evidence/dev033-ui-states.json",
           "sha256": "f549ebc374b22127e268112f26748f8845835a1bed79ae96f32be825028f8a9e"
+        },
+        {
+          "path": "docs/planning/evidence/dev033-workspace-overview.json",
+          "sha256": "398810bba5ba26bbe57f7dcd8aaf66f37f1bb1205e039766828b116b8b893de2"
         }
       ],
       "assertions": []
@@ -462,6 +466,10 @@
         {
           "path": "docs/planning/evidence/dev033-ui-states.json",
           "sha256": "f549ebc374b22127e268112f26748f8845835a1bed79ae96f32be825028f8a9e"
+        },
+        {
+          "path": "docs/planning/evidence/dev033-workspace-overview.json",
+          "sha256": "398810bba5ba26bbe57f7dcd8aaf66f37f1bb1205e039766828b116b8b893de2"
         }
       ],
       "assertions": []
