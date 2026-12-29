@@ -18,7 +18,8 @@ async function readBody(response:Response):Promise<Uint8Array>{
  finally{clearTimeout(timer);reader.releaseLock();}
 }
 export async function requestReportDownload(anchor:HTMLAnchorElement):Promise<void>{
- const response=await authorizedFetch(anchor.getAttribute('href')!);
+ const route=location.pathname;
+ const response=await authorizedFetch(anchor.getAttribute('href')!,{cache:'no-store',redirect:'error'});
  const body=await readBody(response);let text:string;try{text=new TextDecoder('utf-8',{fatal:true}).decode(body);}catch{throw new Error('The report body is unreadable. No download was prepared.');}
  if(!response.ok){let data:any;try{data=JSON.parse(text);}catch{throw new Error('Report retrieval failed. Retry explicitly.');}throw new Error(data.error?.message || 'Report unavailable.');}
  const xml=anchor.href.endsWith('junit'),contentType=(response.headers.get('Content-Type') || '').split(';')[0].toLowerCase();
@@ -36,6 +37,7 @@ export async function requestReportDownload(anchor:HTMLAnchorElement):Promise<vo
   let value:any;try{value=JSON.parse(text);}catch{throw new Error('The service returned an unreadable JSON report. No download was prepared.');}
   if(value?.schemaVersion!==1 || value?.run?.id!==runId || value.redacted!==true || !Array.isArray(value.frames) || anchor.dataset.reportManifest==='true' && !artifactMatches(value,workspace,environment,runId))throw new Error('The report source or manifest is inconsistent. No download was prepared.');
  }
+ if(!anchor.isConnected || location.pathname!==route)return;
  const url=URL.createObjectURL(new Blob([body as BlobPart],{type:xml?'application/xml':'application/json'}));
  try{const download=document.createElement('a');download.href=url;download.download='run-'+runId+(xml?'.xml':'.json');download.click();}finally{setTimeout(()=>URL.revokeObjectURL(url),1000);}
 }

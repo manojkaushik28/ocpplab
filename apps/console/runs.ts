@@ -93,7 +93,7 @@ export async function runScreen(request: Request, id: string, identity: string, 
     `<section class="card console-panel"><div class="panel-heading"><h2>Assertions${expired ? ' · Historical verdicts' : ''}</h2></div>${!run.checks.length ? '<div class="empty-state"><p>No assertion results have been captured.</p></div>' : `<div class="table-scroll"><table><caption class="sr-only">Run assertion results</caption><thead><tr><th>Check</th><th>Expected</th><th>Observed</th><th>Result</th><th>Evidence</th></tr></thead><tbody>${run.checks.map((c: any) => `<tr><td>${e(c.title)}</td><td class="mono">${value(c.expected)}</td><td class="mono">${value(c.actual)}</td><td>${c.resultStatus==='Legacy'?`Historical ${outcome(c.passed?'Passed':'Failed')}`:outcome(c.resultStatus || (c.passed?'Passed':'Failed'))}${c.checkId?`<small>${e(c.checkId)} · Step ${e(c.stepIndex)} · Required</small>`:''}</td><td>${evidenceLink(c.frameSequence)}</td></tr>`).join('')}</tbody></table></div>`}</section>` +
     `<section class="card console-panel" id="captured-evidence" tabindex="-1" style="margin-top:20px"><div class="panel-heading"><h2>Captured protocol evidence</h2></div><p style="padding:0 24px" class="muted">Identifiers and sensitive payload fields are redacted before storage. Schema verdicts apply to the original volatile payload, before redaction. An outbound capture records intent; matching responses show an observed exchange.</p>${!frames.items.length ? expired ? '<div class="empty-state"><p>Captured payloads expired under the seven-day policy.</p></div>' : '<div class="empty-state"><p>No captured frames yet.</p></div>' : frames.items.map((f: any) => `<details id="frame-${e(f.sequence)}" style="padding:16px 24px;border-top:1px solid var(--border)"><summary><span class="mono">${e(f.sequence)}</span> · ${f.direction === 'out' ? 'Station → CSMS' : 'CSMS → Station'} · ${e(f.action)} · ${e(validationLabel(f))}</summary><p class="muted">${e(f.capturedAt)} · Connection epoch ${e(f.epoch)}</p>${provenanceDetails(f)}<pre style="overflow:auto">${e(JSON.stringify(f.wire, null, 2))}</pre></details>`).join('')}</section>` +
     triggerPanel(run) +
-    `<section class="card" style="margin-top:20px"><h2>Reproducibility</h2>${run.snapshot.suiteExecution?`<p>Selected input case: <strong>${e(run.snapshot.suiteExecution.assertionManifest?.selected===false?'None · Skipped':run.snapshot.suiteExecution.caseId || 'Default / supplied inputs')}</strong> · ${run.snapshot.suiteExecution.assertionManifest?.selected===false?'No input set executed':'One admitted input set'}; ${run.snapshot.suiteExecution.expandedCases?.length ?? 'Unknown'} declared case(s).</p><details><summary>Admitted input values</summary><pre tabindex="0" aria-label="Admitted integer input values">${e(JSON.stringify(run.snapshot.suiteExecution.inputs ?? 'Unavailable',null,2))}</pre></details>`:'<p class="muted">Typed input projection was not recorded for this historical run.</p>'}<p>Baseline: ${e(run.snapshot.baseline)}<br>Engine: ${e(run.snapshot.engineRevision)}<br>Policy: ${e(run.snapshot.policyRevision)}<br>Seed: ${e(run.snapshot.seed)}</p><p class="muted">This is the selected internal action subset. It does not establish complete OCPP conformance or physical interoperability.</p>${canExport && !expired ? `<div class="actions"><a class="button" data-report-manifest="${manifests}" href="${api}/runs/${encodeURIComponent(id)}/report?format=json">Download JSON report</a><a class="button" data-report-manifest="${manifests}" href="${api}/runs/${encodeURIComponent(id)}/report?format=junit">Download JUnit report</a></div>` : expired ? '<p class="muted">Report downloads are gone because evidence expired.</p>' : '<p class="muted">Report downloads require an explicit export entitlement.</p>'}</section>`;
+    `<section class="card" style="margin-top:20px"><h2>Reproducibility</h2>${run.snapshot.suiteExecution?`<p>Selected input case: <strong>${e(run.snapshot.suiteExecution.assertionManifest?.selected===false?'None · Skipped':run.snapshot.suiteExecution.caseId || 'Default / supplied inputs')}</strong> · ${run.snapshot.suiteExecution.assertionManifest?.selected===false?'No input set executed':'One admitted input set'}; ${run.snapshot.suiteExecution.expandedCases?.length ?? 'Unknown'} declared case(s).</p><details><summary>Admitted input values</summary><pre tabindex="0" aria-label="Admitted integer input values">${e(JSON.stringify(run.snapshot.suiteExecution.inputs ?? 'Unavailable',null,2))}</pre></details>`:'<p class="muted">Typed input projection was not recorded for this historical run.</p>'}<p>Baseline: ${e(run.snapshot.baseline)}<br>Engine: ${e(run.snapshot.engineRevision)}<br>Policy: ${e(run.snapshot.policyRevision)}<br>Seed: ${e(run.snapshot.seed)}</p><p class="muted">This is the selected internal action subset. It does not establish complete OCPP conformance or physical interoperability.</p>${canExport && !expired ? `<p id="report-status" role="status" aria-live="polite" tabindex="-1"></p><div class="actions"><a class="button" data-report-manifest="${manifests}" href="${api}/runs/${encodeURIComponent(id)}/report?format=json">Download JSON report</a><a class="button" data-report-manifest="${manifests}" href="${api}/runs/${encodeURIComponent(id)}/report?format=junit">Download JUnit report</a></div>` : expired ? '<p class="muted">Report downloads are gone because evidence expired.</p>' : '<p class="muted">Report downloads require an explicit export entitlement.</p>'}</section>`;
 }
 
 function triggerPanel(run:any):string{
@@ -134,14 +134,26 @@ export function bindRuns(request: Request, refresh: () => Promise<void>,principa
   const updateRepeat=()=>{if(!repeatAnchor)return;const url=new URL(repeatAnchor.href),source=safeConsoleReturn(location.pathname+location.search+location.hash);if(source==='/platform')url.searchParams.delete('source');else url.searchParams.set('source',source);repeatAnchor.href=url.pathname+url.search;};
   for(const event of ['click','focus','pointerenter','contextmenu'])repeatAnchor?.addEventListener(event,updateRepeat);
   let reportBusy=false;
-  document.querySelectorAll<HTMLAnchorElement>('a[href*="/report?format="]').forEach(anchor=>anchor.addEventListener('click',async event=>{
+  const reports=document.querySelectorAll<HTMLAnchorElement>('a[href*="/report?format="]');
+  reports.forEach(anchor=>anchor.addEventListener('click',async event=>{
     event.preventDefault();
-    const status=document.querySelector<HTMLElement>('#run-status');
-    if(reportBusy)return;reportBusy=true;anchor.setAttribute('aria-disabled','true');if(status)status.textContent='Preparing the authorized report…';
+    const status=document.querySelector<HTMLElement>('#report-status');
+    if(reportBusy || !anchor.isConnected || !status)return;
+    reportBusy=true;
+    reports.forEach(link=>link.setAttribute('aria-disabled','true'));
+    status.textContent='Preparing the authorized report…';
     try {
       await requestReportDownload(anchor);
-      if(status)status.textContent='Authorized report prepared; browser download requested.';
-    }catch(error){if(status){status.textContent=error instanceof Error?error.message:'Report download failed.';status.focus();}}finally{reportBusy=false;anchor.removeAttribute('aria-disabled');}
+      if(status.isConnected)status.textContent='Authorized report prepared; browser download requested.';
+    }catch(error){
+      if(status.isConnected){
+        status.textContent=error instanceof Error?error.message:'Report download failed.';
+        status.focus();
+      }
+    }finally{
+      reportBusy=false;
+      reports.forEach(link=>link.removeAttribute('aria-disabled'));
+    }
   }));
   if(location.hash==='#captured-evidence'){const section=document.getElementById('captured-evidence');section?.focus();section?.scrollIntoView({block:'start'});}
   if (/^#frame-[0-9]+$/.test(location.hash)) {
