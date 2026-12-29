@@ -58,10 +58,55 @@ structured LabError code/status/request ID privately. No revoked page is yielded
 empty result is fabricated, and no report or mutation is automatically requested.
 Already yielded details are older observations; do not relabel them as current.
 Restore legitimate current access before explicitly starting a separate first-page query.
-Do not log response bodies or credentials. The public [session guide](/docs/sessions)
+Do not log response bodies or credentials. The public [session guide](/docs/session-history)
 publishes the exact same two executable source examples.
 
 These new examples have controlled transport/type/public-snippet checks only. They do
 not extend the historical real-account installation receipts above or claim a new
 real-MFA/API/browser/OS/distribution run. See the focused
 [example proof](../implementation/DEV-081-typed-session-examples.md).
+
+
+## Export one selected session measurement range
+
+The same checked-in Python and TypeScript examples now include independent
+`export_measurements` / `exportMeasurements` functions. Use an **original attempt
+ID** returned by session history, not the owning run ID. Supply both capture
+boundaries explicitly as UTC Z timestamps (up to milliseconds), for example
+`2026-12-28T00:00:00Z` through `2026-12-28T00:01:00Z`.
+
+Python entry point:
+`export_measurements(lab, original_attempt_id, from_capture=from_utc, to_capture=to_utc)`.
+TypeScript entry point:
+`await exportMeasurements(lab, originalAttemptId, {from: fromUtc, to: toUtc}, signal)`.
+These call the typed `session_history.download_measurements` and
+`sessionHistory.downloadMeasurements` helpers exactly once, using your existing
+explicitly scoped client. They do not perform a preceding detail/list read.
+
+Request **export** with the exact `sessionhistory.export` operation and a separate
+current export entitlement. The read-only list/get grant and `runs.report` export
+are different permissions; neither substitutes. If the original attempt ID is
+already known, this function does not also require the example's list/get or
+run-report operations. Use those only for their separate workflows.
+
+The result contains exact original JSON bytes in memory, a safe suggested
+filename, original scope, normalized range and returned/available point counts.
+Python returns frozen metadata with immutable `data`; TypeScript returns frozen
+metadata with an application-owned `data` byte array. Inspect `truncated`: true
+means a partial projection, even if few points match the chosen range. Null
+energy/power remains unknown and must not be rewritten as zero. The complete
+attempt summary is not a range energy total or a passing run-report gate. Your
+application chooses whether and where to save; the example never saves or logs.
+
+A 401/403, expiry, source bound, malformed response or interrupted download raises
+its SDK/transport error. No empty artifact, wider query, automatic retry, detail
+fallback or run-report fallback is requested. A lost response does not prove the
+server recorded no export audit. Inspect current legitimate access before an
+explicit new request. TypeScript passes the caller's AbortSignal; Python retains
+its existing synchronous request timeout and makes no instant-cancellation claim.
+
+The focused `tests/session_sdk_examples_test.py` checks the exact published
+functions against controlled transports, including rejected export and no
+fallback. The public guide publishes those same files verbatim. This additive
+example has no new live HTTP/IAM, entitlement, browser, native or installation
+qualification; earlier receipts retain their original scope.

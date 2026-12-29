@@ -1,4 +1,4 @@
-import type {Client, SessionHistoryDetail, RunReportDownload} from '@ev-lab/client';
+import type {Client, SessionHistoryDetail, RunReportDownload, SessionMeasurementDownload} from '@ev-lab/client';
 
 export async function* inspectSessions(
   lab: Client, runId: string, range: {from?: string; to?: string} = {}, signal?: AbortSignal
@@ -22,4 +22,15 @@ export async function inspectRun(lab: Client, runId: string): Promise<RunReportD
     if (page.items.length) return lab.runs.downloadReport(runId);
   }
   return null;
+}
+
+
+export async function exportMeasurements(
+  lab: Client, attemptId: string, range: {from: string; to: string}, signal?: AbortSignal
+): Promise<SessionMeasurementDownload> {
+  // Independent export: exact sessionhistory.export plus current entitlement.
+  // Use the original attempt ID and explicitly selected capture range.
+  // Nulls remain unknown; truncated=true is partial, never a complete run gate.
+  // Return original bytes in memory. Your application chooses whether to save.
+  return lab.sessionHistory.downloadMeasurements(attemptId, range, signal);
 }

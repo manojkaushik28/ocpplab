@@ -192,21 +192,33 @@ def session_history_guide():
             '<p>Choose <strong>Download current measurement JSON</strong> to export the displayed measurement '
             'range. EV Lab checks your current export entitlement again. To inspect the wider result, '
             'choose <strong>Open original run</strong> and review its checks, cleanup and evidence gate.</p>')
-        + section('run-report', 'Prepare the original run report with an SDK',
+        + section('run-report', 'Use typed session reads and separate exports',
             '<p>Use the <a href="/developers/sdk">local SDK setup</a> to create a client named '
             '<code>lab</code> for the same workspace and environment. Check the active catalog for both '
             'filters. The examples require the exact <a href="/docs/api/reference#operation-sessionhistory-list">'
             'sessionhistory.list</a> and <a href="/docs/api/reference#operation-sessionhistory-get">sessionhistory.get</a> read grants. The optional inspect_run / inspectRun helpers additionally need <a href="/docs/api/reference#operation-runs-report">'
-            'runs.report</a> export grant. For the separate session measurement export, use '
-            '<a href="/docs/api/reference#operation-sessionhistory-export">sessionhistory.export</a>.</p>'
+            'runs.report</a> export grant. The independent export_measurements / exportMeasurements helpers require the exact '
+            '<a href="/docs/api/reference#operation-sessionhistory-export">sessionhistory.export</a> export grant '
+            '<strong>and separate current export entitlement</strong>. Session reads or a run-report grant cannot substitute.</p>'
             '<p>Pass the original run ID to inspect_sessions / inspectSessions to iterate filtered pages and inspect each exact attempt in a capture range. Missing energy/power remains None/null. Errors stop traversal; revocation, expiry, a stale cursor or source bound never becomes an empty success or an automatic retry. The optional report helpers are separate: with no match, Python returns <code>None</code> and '
             'TypeScript returns <code>null</code>. Neither requests a report in that case. '
             'A match prepares the run report in memory. The Python result contains <code>data</code>, '
             '<code>gate</code> and <code>evidence_complete</code>. TypeScript returns <code>data</code>, '
             '<code>gate</code> and <code>evidenceComplete</code>. Check the gate and evidence before using '
             'the report. Your application chooses whether to save the bytes.</p>'
-            + example('session-python', 'Python typed sessions and optional report', python)
-            + example('session-typescript', 'TypeScript typed sessions and optional report', typescript))
+            '<p>For measurement export, pass an <strong>original attempt ID</strong> from a session row and '
+            '<strong>explicit from/to UTC capture boundaries</strong> to export_measurements / exportMeasurements. '
+            'This makes one export request; it does not list, get detail or request a run report as a fallback. '
+            'The typed result retains the original JSON bytes, normalized range, returned and available point counts, '
+            'and the actual <code>truncated</code> flag. Null measurements remain unknown. A truncated projection '
+            'is partial; counts and owning run state do not make it a complete passing report. The summary still '
+            'describes the retained attempt, not a range energy total.</p>'
+            '<p>A denied, expired, interrupted or invalid export stops with its original SDK error; it is not '
+            'converted into an empty file or retried. A lost response may already have recorded an export audit. '
+            'Inspect current access before explicitly requesting again. Python returns immutable bytes; TypeScript '
+            'returns application-owned bytes and accepts the caller abort signal. Neither automatically saves or logs.</p>'
+            + example('session-python', 'Python typed sessions, measurements and optional run report', python)
+            + example('session-typescript', 'TypeScript typed sessions, measurements and optional run report', typescript))
         + next_steps('Open Platform', '/platform', 'Set up SDK credentials', '/developers#access')
     )
 

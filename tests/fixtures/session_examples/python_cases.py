@@ -48,5 +48,26 @@ class Examples(unittest.TestCase):
   from html import escape
   rendered=session_history_guide()
   for name in['session_history.py','session_history.ts']:self.assertIn(escape((ROOT/'packages/clients/examples'/name).read_text()),rendered)
-  self.assertIn('sessionhistory.get',rendered);self.assertIn('Errors stop traversal',rendered)
+  self.assertIn('sessionhistory.get',rendered);self.assertIn('Errors stop traversal',rendered);self.assertIn('sessionhistory.export',rendered);self.assertIn('separate current export entitlement',rendered);self.assertIn('explicit from/to UTC capture boundaries',rendered)
+ def test_09_measurement_example_exports_one_original_range_and_keeps_partial_null_bytes(self):
+  value=detail('run-one.1');value['measurements'].update(revision='local-session-measurements@1',units={'energy':'Wh','power':'W'},truncated=True);value['range'].update(to='2026-12-28T00:01:00.000Z',availablePoints=2048)
+  response=Response(value);c=self.client(lambda path:response)
+  artifact=example.export_measurements(c,'run-one.1',from_capture='2026-12-28T00:00:00Z',to_capture='2026-12-28T00:01:00Z')
+  self.assertEqual(artifact.data,response.body);self.assertIsNone(json.loads(artifact.data)['measurements']['points'][0]['powerW']);self.assertTrue(artifact.truncated);self.assertEqual((artifact.returned_points,artifact.available_points),(1,2048));self.assertEqual((artifact.from_capture,artifact.to_capture),('2026-12-28T00:00:00.000Z','2026-12-28T00:01:00.000Z'))
+  self.assertEqual(len(self.paths),1);self.assertIn('/session-history/run-one.1/export?',self.paths[0]);self.assertIn('from=2026-12-28T00%3A00%3A00Z',self.paths[0]);self.assertIn('to=2026-12-28T00%3A01%3A00Z',self.paths[0])
+ def test_10_export_rejection_preserves_error_without_detail_or_report_fallback(self):
+  for status,code in[(403,'ACCESS_DENIED'),(410,'EVIDENCE_EXPIRED'),(503,'EVIDENCE_LIMIT')]:
+   c=self.client(lambda _:Response({'error':{'code':code,'requestId':'original-export','retryable':True}},status))
+   with self.assertRaises(sdk.LabError)as caught:example.export_measurements(c,'run-one.1',from_capture='2026-12-28T00:00:00Z',to_capture='2026-12-28T00:01:00Z')
+   self.assertEqual((caught.exception.code,caught.exception.status,caught.exception.request_id),(code,status,'original-export'));self.assertTrue(caught.exception.retryable);self.assertEqual(len(self.paths),1);self.assertIn('/session-history/run-one.1/export?',self.paths[0])
+ def test_11_export_wrong_range_is_not_an_empty_or_fallback_artifact(self):
+  value=detail('run-one.1');value['range'].update(to='2026-12-28T00:02:00.000Z');c=self.client(lambda _:Response(value))
+  with self.assertRaises(sdk.LabError)as caught:example.export_measurements(c,'run-one.1',from_capture='2026-12-28T00:00:00Z',to_capture='2026-12-28T00:01:00Z')
+  self.assertEqual(caught.exception.code,'INVALID_RESPONSE');self.assertEqual(len(self.paths),1)
+ def test_12_export_transport_uncertainty_keeps_original_exception_and_no_retry(self):
+  failure=OSError('Controlled transport failure')
+  def reply(path):raise failure
+  c=self.client(reply)
+  with self.assertRaises(OSError)as caught:example.export_measurements(c,'run-one.1',from_capture='2026-12-28T00:00:00Z',to_capture='2026-12-28T00:01:00Z')
+  self.assertIs(caught.exception,failure);self.assertEqual(len(self.paths),1);self.assertIn('/session-history/run-one.1/export?',self.paths[0])
 if __name__=='__main__':unittest.main(verbosity=2)

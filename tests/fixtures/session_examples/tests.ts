@@ -1,5 +1,5 @@
 import test from'node:test';import assert from'node:assert/strict';
-import{Client}from'../../../packages/clients/typescript/src/index';import{inspectSessions,inspectRun}from'../../../packages/clients/examples/session_history';
+import{Client}from'../../../packages/clients/typescript/src/index';import{inspectSessions,inspectRun,exportMeasurements}from'../../../packages/clients/examples/session_history';
 const config={baseUrl:'http://127.0.0.1:1',workspaceId:'owned',environmentId:'local',token:'synthetic-fixture-only'},run='run-one';
 const summary=(id:string)=>({id,runId:run,stationId:'station-one',state:'Stop acknowledged',runState:'Passed',source:'Simulated',energyWh:null,startAcknowledged:true,stopAcknowledged:true,captureIntegrity:'Incomplete'});
 const common={revision:'local-session-history@1',scope:{workspaceId:'owned',environmentId:'local'},source:'Simulated',physicalSessions:false};
@@ -15,3 +15,30 @@ test('optional report requests separate export once and retains blocked gate',as
 test('report denial cannot become null no-match success',async()=>{await transport(async path=>String(path).includes('/report?')?json({error:{code:'ACCESS_DENIED'}},403):json(page()),async()=>{await assert.rejects(inspectRun(new Client(config),run),{code:'ACCESS_DENIED'});});});
 test('pre-aborted example performs no transport call',async()=>{const controller=new AbortController();controller.abort();let requests=0;await transport(async()=>{requests++;return json(page());},async()=>{await assert.rejects(inspectSessions(new Client(config),run,{},controller.signal).next(),{code:'ABORTED'});});assert.equal(requests,0);});
 test('wrong detail scope refuses without yielding or saving it',async()=>{await transport(async path=>new URL(String(path)).pathname.endsWith('/session-history')?json(page()):json({...detail('run-one.1'),scope:{workspaceId:'foreign',environmentId:'local'}}),async()=>{await assert.rejects(inspectSessions(new Client(config),run,{from:'2026-12-28T00:00:00Z'}).next(),{code:'INVALID_RESPONSE'});});});
+
+
+test('measurement example makes one explicit range export and keeps original partial/null metadata',async()=>{
+ const selected={from:'2026-12-28T00:00:00Z',to:'2026-12-28T00:01:00Z'};
+ const value=detail('run-one.1')as any;value.measurements.revision='local-session-measurements@1';value.measurements.units={energy:'Wh',power:'W'};value.measurements.truncated=true;value.range.to='2026-12-28T00:01:00.000Z';value.range.availablePoints=2048;
+ const original='  '+JSON.stringify(value)+'\n';let calls=0;
+ await transport(async path=>{calls++;const url=new URL(String(path));assert.equal(url.pathname,'/v1/workspaces/owned/environments/local/session-history/run-one.1/export');assert.deepEqual(Object.fromEntries(url.searchParams),selected);return new Response(original);},async()=>{
+  const file=await exportMeasurements(new Client(config),'run-one.1',selected);assert.equal(new TextDecoder().decode(file.data),original);assert.equal(JSON.parse(original).measurements.points[0].powerW,null);assert.equal(file.truncated,true);assert.equal(file.returnedPoints,1);assert.equal(file.availablePoints,2048);assert.equal(file.fromCapture,'2026-12-28T00:00:00.000Z');assert.equal(file.toCapture,'2026-12-28T00:01:00.000Z');
+ });assert.equal(calls,1);
+});
+
+test('export rejection preserves exact access/source error and requests no detail/report fallback',async()=>{
+ for(const[status,code]of[[403,'ACCESS_DENIED'],[410,'EVIDENCE_EXPIRED'],[503,'EVIDENCE_LIMIT']]as const){const paths:string[]=[];
+  await transport(async path=>{paths.push(String(path));return json({error:{code,requestId:'original-export',retryable:true}},status);},async()=>{await assert.rejects(exportMeasurements(new Client(config),'run-one.1',{from:'2026-12-28T00:00:00Z',to:'2026-12-28T00:01:00Z'}),{code,status,requestId:'original-export',retryable:true});});assert.equal(paths.length,1);assert(new URL(paths[0]).pathname.endsWith('/session-history/run-one.1/export'));
+ }
+});
+
+test('wrong export range rejects without a fallback artifact',async()=>{let calls=0;
+ await transport(async()=>{calls++;return json(detail('run-one.1'));},async()=>{await assert.rejects(exportMeasurements(new Client(config),'run-one.1',{from:'2026-12-28T00:00:00Z',to:'2026-12-28T00:01:00Z'}),{code:'INVALID_RESPONSE'});});assert.equal(calls,1);
+});
+
+test('export transport uncertainty propagates original error and pre-abort never dispatches',async()=>{
+ const selected={from:'2026-12-28T00:00:00Z',to:'2026-12-28T00:01:00Z'},failure=Error('Controlled transport failure');let calls=0;
+ await transport(async()=>{calls++;throw failure;},async()=>{await assert.rejects(exportMeasurements(new Client(config),'run-one.1',selected),error=>error===failure);});assert.equal(calls,1);
+ const abort=new AbortController();abort.abort();calls=0;
+ await transport(async()=>{calls++;return json(detail('run-one.1'));},async()=>{await assert.rejects(exportMeasurements(new Client({...config,token:()=>{calls++;return config.token;}}),'run-one.1',selected,abort.signal),{code:'ABORTED'});});assert.equal(calls,0);
+});

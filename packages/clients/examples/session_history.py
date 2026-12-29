@@ -1,6 +1,6 @@
 """Retained OCPP 1.6 sessions; explicit caller-configured scoped client only."""
 from typing import Iterator
-from evcharginglab import Client, SessionHistoryDetail, RunReportDownload
+from evcharginglab import Client, SessionHistoryDetail, RunReportDownload, SessionMeasurementDownload
 
 
 def inspect_sessions(lab: Client, run_id: str, *, from_capture: str | None = None,
@@ -28,3 +28,14 @@ def inspect_run(lab: Client, run_id: str) -> RunReportDownload | None:
         if page['items']:
             return lab.runs.download_report(run_id)
     return None
+
+
+def export_measurements(lab: Client, attempt_id: str, *, from_capture: str,
+                        to_capture: str) -> SessionMeasurementDownload:
+    # Independent export: exact sessionhistory.export plus current entitlement.
+    # Use the original attempt ID and explicitly selected capture range.
+    # Nulls remain unknown; truncated=True is partial, never a complete run gate.
+    # Return original bytes in memory. Your application chooses whether to save.
+    return lab.session_history.download_measurements(
+        attempt_id, {'from': from_capture, 'to': to_capture},
+    )
