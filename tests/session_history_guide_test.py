@@ -72,6 +72,7 @@ class SessionHistoryGuide(unittest.TestCase):
         catalog = json.loads((ROOT / 'packages/clients/operations.json').read_text())
         operations = {op['id']: op for op in catalog['operations']}
         for name, capability in [('sessionhistory.list', 'read'),
+                                 ('sessionhistory.get', 'read'),
                                  ('sessionhistory.export', 'export'), ('runs.report', 'export')]:
             self.assertEqual(operations[name]['capability'], capability)
             self.assertIn('/docs/api/reference#operation-' + name.replace('.', '-'), self.guide.links)
@@ -80,16 +81,19 @@ class SessionHistoryGuide(unittest.TestCase):
 
     def test_python_example_resolves_only_matching_run(self):
         methods = {}
+        sys.path.insert(0, str(ROOT / 'packages/clients/python'))
+        self.addCleanup(sys.path.pop, 0)
         exec(self.guide.examples['session-python'], methods)
         class Client:
             def __init__(self, items):
                 self.items = items
                 self.runs = self
+                self.session_history = self
                 self.calls = []
 
-            def call(self, operation, query):
-                self.calls.append((operation, query))
-                return {'items': self.items}
+            def pages(self, query):
+                self.calls.append(('sessionhistory.list', query))
+                yield {'items': self.items}
 
             def download_report(self, run_id):
                 self.calls.append(('report', run_id))
@@ -124,7 +128,10 @@ class SessionHistoryGuide(unittest.TestCase):
         for (const items of [[], [{runId:'run-one'}]]) {
           const calls = [];
           const lab = {
-            call: async (operation, options) => { calls.push([operation, options]); return {items}; },
+            sessionHistory: { async *pages(query) {
+              calls.push(['sessionhistory.list', {query}]);
+              yield {items};
+            }},
             runs: { downloadReport: async id => { calls.push(['report', id]); return 'example'; } }
           };
           const result = await inspectRun(lab, 'run-one');
