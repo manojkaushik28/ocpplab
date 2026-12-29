@@ -9,5 +9,5 @@ class SourceBatchTests(unittest.TestCase):
    subprocess.run(['node',str(ROOT/'tests/fixtures/device201_source_batch/build.mjs'),str(ROOT),str(output)],cwd=ROOT,check=True,capture_output=True,text=True,timeout=30)
    r=subprocess.run(['node','--test',str(output)],cwd=ROOT,capture_output=True,text=True,timeout=15)
    self.assertEqual(r.returncode,0,r.stdout+r.stderr)
-   for key,value in [('tests',26),('pass',26),('fail',0),('skipped',0)]:self.assertRegex(r.stdout,rf'(?m)^# {key} {value}$')
+   for key,value in [('tests',30),('pass',30),('fail',0),('skipped',0)]:self.assertRegex(r.stdout,rf'(?m)^# {key} {value}$')
 if __name__=='__main__':unittest.main(verbosity=2)

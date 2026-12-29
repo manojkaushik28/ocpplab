@@ -1,6 +1,33 @@
 /** Finite controlled SQL source-lock batching; no database/runtime/native/IAM performance claim. */
 import test from 'node:test';import assert from 'node:assert/strict';import {Fixture} from './fixture';
 import {hash} from '../../../apps/api/device201/source/policy';
+for (const first of ['get', 'list'] as const) {
+ test('a later locked read cannot replace the first '+first+' observation',async()=>{
+  const f=new Fixture();
+  const row=f.row('one');
+  const read=()=>f.scoped.source.get(row.kind,row.id);
+  const list=()=>f.scoped.source.list(row.kind);
+  await (first==='get'?read():list());
+  // Both independent and locked reads now agree on a different, valid epoch.
+  f.row(row.id,row.kind,1);
+  await assert.rejects(first==='get'?list:read,{code:'ORIGINAL_SOURCE_CHANGED'});
+  f.row(row.id);
+  f.life.phase='Checking';
+  assert.throws(f.scoped.recheck,{code:'ORIGINAL_SOURCE_CHANGED'});
+ });
+}
+test('a previously observed row cannot disappear during a later filtered list',async()=>{
+ const f=new Fixture(),row=f.row('one');
+ await f.scoped.source.get(row.kind,row.id);
+ f.storage.clear();
+ await assert.rejects(()=>f.scoped.source.list(row.kind),{code:'ORIGINAL_SOURCE_CHANGED'});
+});
+test('a previously observed row cannot disappear during a later get',async()=>{
+ const f=new Fixture(),row=f.row('one');
+ await f.scoped.source.list();
+ f.storage.clear();
+ await assert.rejects(()=>f.scoped.source.get(row.kind,row.id),{code:'ORIGINAL_SOURCE_CHANGED'});
+});
 test('list keeps independent original snapshot and batches all actual locks plus final reread',async()=>{const f=new Fixture(),expected=[f.row('one'),f.row('two'),f.row('three')];assert.deepEqual(await f.scoped.source.list(),expected);assert.equal(f.originalReads,1);assert.equal(f.batchQueries,1);assert.equal(f.singleLocks,0);f.life.phase='Checking';await f.scoped.recheck();assert.equal(f.batchQueries,2);assert.equal(f.calls[1].values.length,4);assert(f.calls[0].sql.includes('FOR SHARE) m'));assert(f.calls[0].sql.includes('FOR SHARE) p'));assert.deepEqual(f.calls[0].values.slice(0,3),['workspace-1','environment-1','run-1']);});
 test('batch order does not replace the independent original list order',async()=>{const f=new Fixture(),rows=[f.row('one'),f.row('two')];f.reverse=true;assert.deepEqual(await f.scoped.source.list(),rows);});
 test('kind-filtered source snapshot is preserved and parameterized',async()=>{const f=new Fixture(),row=f.row('one');f.row('other','RuntimeCommit');assert.deepEqual(await f.scoped.source.list('ModelCommit'),[row]);assert.equal(f.calls[0].values[3],'ModelCommit');});
