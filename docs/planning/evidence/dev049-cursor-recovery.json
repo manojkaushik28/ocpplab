@@ -1,0 +1,29 @@
+{
+  "format": "evlab-session-cursor-recovery@1",
+  "source": "f3f3a295568b22b780e164cacc0567602a4eff53",
+  "status": "PassedScopedChecks",
+  "scope": "Actual list and browser handlers with controlled clock, database, authority, DOM and HTTP.",
+  "stateControls": 29,
+  "legacyControls": 20,
+  "receipts": [
+    {
+      "path": ".local/qualification/dev049-states-bd445dbc2143/report.json",
+      "sha256": "4a36a83fabc495a8d806bdaf586d0d10532e77cca6b6e2edc05390678c9a4c19"
+    },
+    {
+      "path": ".local/qualification/dev049-filters-c5f49e244a16/report.json",
+      "sha256": "50de8e0fd3a409b246390f4e1741105390ab606ea7f61f02aa4e09609a835cf9"
+    }
+  ],
+  "cases": [
+    "One millisecond before the one-hour expiry and exactly at expiry.",
+    "Eviction of the oldest entry after 1,001 cursor issuances.",
+    "Explicit page-one restart on a rejected cursor with the original filters.",
+    "Non-cursor errors preserve the exact original query."
+  ],
+  "notRun": [
+    "Browser requalification",
+    "Native PostgreSQL capacity pressure",
+    "Full release acceptance"
+  ]
+}

@@ -31,7 +31,7 @@ node node_modules/typescript/bin/tsc --noEmit
 node node_modules/typescript/bin/tsc -p tests/fixtures/session_filters/tsconfig.json
 ```
 
-The 25 new scenarios exercise the actual query parser, handler, original exchange projection, cursor map and console controls with controlled database, authority, HTTP and DOM ports. The 20 existing run-state checks cover the previous list path. The state fixture writes source pins, process results and logs to `.local/qualification/dev049-states-*/report.json`.
+The 29 scenarios exercise the actual query parser, handler, original exchange projection, cursor map and console controls with controlled database, authority, HTTP and DOM ports. The 20 existing run-state checks cover the previous list path. The state fixture writes source pins, process results and logs to `.local/qualification/dev049-states-*/report.json`.
 
 The [native local-v1.34 workflow](../planning/evidence/dev049-dev078-native-integration.json)
 used a Keycloak MFA administrator and an internal OCPP 1.6J run. PostgreSQL
@@ -41,7 +41,7 @@ request with the list-only filter both returned HTTP 400.
 
 Chrome at 200% zoom applied the two filters, reset them and retained keyboard
 access to the result table. Both SDKs read the same matching session. Larger
-datasets, cursor aging, wider role coverage and assistive technology remain
+datasets, wider role coverage and assistive technology remain
 open.
 
 ## Return after sign-in
@@ -59,3 +59,17 @@ and restored the selected measurement range. **Return to session query**
 reopened the same workspace with **Passed** and **Stop acknowledged** selected.
 The browser then showed zero failed stops, one acknowledged stop and the
 original attempt after reset.
+
+## Restart a rejected page
+
+When the service rejects the page cursor, the list marks the previous count
+and rows stale. Choose **Restart from first page** to request a fresh count
+with the same station, run, observed state, owning state, capture range and
+page size. This action removes the expired cursor. A temporary service
+failure still offers **Retry session query** with the original cursor.
+
+The [cursor checks](../planning/evidence/dev049-cursor-recovery.json) used
+a controlled clock. A cursor worked just before one hour and expired at the
+hour boundary. The 1,001st outstanding cursor evicted the oldest entry.
+Both rejected requests stopped before database access. Browser verification
+of the restart control remains open.
