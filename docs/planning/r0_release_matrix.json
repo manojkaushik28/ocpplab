@@ -7,7 +7,7 @@
   "sources": {
     "docs/10_delivery_and_acceptance.md": "d6c57eed7f3c105f411af0b7fa2b1c4cb399ff8f872f360a995d6b38e96206e2",
     "docs/05_non_functional_requirements.md": "87a46f21d5aa00b47e64cc2e694a772fb2a07a39d5c66f5ac79403dec3f882cd",
-    "docs/planning/tasks.json": "48a25043e07b3a1484860ec76330bc8053a00b62425217ad40c0a78b0414c23e"
+    "docs/planning/tasks.json": "52bfa618ffa5eeaca68c12b6ea0cd04cb5a5de336bbcad67fbc7db4ef4fe3380"
   },
   "scenarioBranches": [
     {
@@ -240,6 +240,10 @@
         {
           "path": "docs/planning/evidence/dev026-report-manifests.json",
           "sha256": "3eb08375ded6559977199d366ea7cd2851f8bce50ed81c66d58909496c359db0"
+        },
+        {
+          "path": "docs/planning/evidence/dev026-report-recovery-zoom.json",
+          "sha256": "6da2d1819f7f87c6f91f5ffd3409a74a195faabb27da64292624ea7fb84d70f0"
         }
       ],
       "assertions": []
@@ -282,6 +286,10 @@
         {
           "path": "docs/planning/evidence/dev026-report-manifests.json",
           "sha256": "3eb08375ded6559977199d366ea7cd2851f8bce50ed81c66d58909496c359db0"
+        },
+        {
+          "path": "docs/planning/evidence/dev026-report-recovery-zoom.json",
+          "sha256": "6da2d1819f7f87c6f91f5ffd3409a74a195faabb27da64292624ea7fb84d70f0"
         }
       ],
       "assertions": []
@@ -660,7 +668,7 @@
       "id": "DEV-026",
       "title": "Deliver scoped redacted reports and downloads",
       "status": "Partial",
-      "remaining": "Complete whole SCN-17/AC-17, actual browser 200-percent zoom and full rendered accessibility/release acceptance; public sharing remains outside this local scope."
+      "remaining": "Complete whole SCN-17/AC-17, authenticated browser 200% coverage and full rendered accessibility and release acceptance. Public sharing remains outside this local scope."
     },
     {
       "id": "DEV-027",
