@@ -167,3 +167,10 @@ and failed-item revision retry. These endpoints require current human authority;
 manual/service credentials cannot enable them merely by selecting the operations.
 The examples do not issue human credentials, connect stations or retry writes
 automatically. Their new proof uses controlled transports only.
+
+## Local test-price reads and previews
+
+The [local tariff SDK workflow](local-test-tariffs.md) reads exact StationTest
+revisions and previews explicit decimal quantities or retained session costs.
+It preserves Unknown as an unavailable price, separately from known zero, and
+uses only existing read operations; no tariff write or protocol dispatch occurs.
