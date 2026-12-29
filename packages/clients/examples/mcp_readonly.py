@@ -1,4 +1,4 @@
-"""Page scoped MCP discovery, then read one virtual-station page locally."""
+"""Page scoped MCP discovery; read one station page or explicitly iterate bounded pages."""
 import http.client
 import json
 import os
@@ -34,7 +34,11 @@ def rpc(port, token, method, params, identifier):
         if len(body) > MAX_BYTES:
             raise RuntimeError('The response exceeded the local example limit.')
         reply = json.loads(body)
-        if reply.get('jsonrpc') != '2.0' or reply.get('id') != identifier or 'error' in reply:
+        if reply.get('jsonrpc') != '2.0' or reply.get('id') != identifier:
+            raise RuntimeError('The tool is unavailable or returned an invalid response.')
+        if 'error' in reply:
+            if method == 'tools/list' and isinstance(reply['error'], dict) and reply['error'].get('code') == -32602:
+                raise RuntimeError('Discovery was rejected. Check current access, then explicitly restart without the old cursor.')
             raise RuntimeError('The tool is unavailable or returned an invalid response.')
         return reply['result']
     finally:
@@ -60,7 +64,7 @@ def discover_tools(port, token):
     raise RuntimeError('MCP discovery exceeded the bounded example page count. Narrow the credential grant.')
 
 
-def list_stations(port, token):
+def _initialize_station_read(port, token):
     info = rpc(port, token, 'initialize', {
         'protocolVersion': VERSION, 'capabilities': {},
         'clientInfo': {'name': 'EV Lab local quickstart', 'version': '0.1.0'},
@@ -71,10 +75,51 @@ def list_stations(port, token):
     tools = discover_tools(port, token)
     if not any(tool['name'] == 'stations_list' and tool['annotations']['readOnlyHint'] is True for tool in tools):
         raise RuntimeError('The credential must include read and stations.list.')
+
+
+def list_stations(port, token):
+    _initialize_station_read(port, token)
     result = rpc(port, token, 'tools/call', {'name': 'stations_list', 'arguments': {'limit': '10'}}, 3)
     if result.get('isError') is not False:
         raise RuntimeError('The scoped station read failed. Check access and the local API.')
     return len(result['structuredContent']['items'])
+
+
+def station_pages(port, token):
+    """Lazy read-only traversal; each page is current, not a whole-fleet snapshot.
+
+    Stop on any rejection. After restoring legitimate access, explicitly create a
+    NEW iterator; neither discovery nor station cursors are reusable grants.
+    The example limits traversal to 16 pages of 10, never silently truncating.
+    """
+    _initialize_station_read(port, token)
+    cursor = None
+    seen = set()
+    for page in range(16):
+        arguments = {'limit': '10'}
+        if cursor is not None:
+            arguments['cursor'] = cursor
+        result = rpc(port, token, 'tools/call', {
+            'name': 'stations_list', 'arguments': arguments,
+        }, 100 + page)
+        if result.get('isError') is not False:
+            raise RuntimeError('Station page rejected. Check current access and query; explicitly restart without the old cursor.')
+        content = result.get('structuredContent')
+        if (not isinstance(content, dict) or not isinstance(content.get('items'), list)
+                or len(content['items']) > 10 or 'nextCursor' not in content):
+            raise RuntimeError('The station page is invalid.')
+        following = content.get('nextCursor')
+        if following is not None:
+            if (not isinstance(following, str) or not following or len(following) > 256
+                    or any(ord(char) < 32 or ord(char) == 127 for char in following)
+                    or following in seen):
+                raise RuntimeError('The station cursor is invalid or repeated. Explicitly restart without it.')
+            seen.add(following)
+        yield content
+        if following is None:
+            return
+        cursor = following
+    raise RuntimeError('Station traversal exceeded 16 pages. No complete inventory was obtained.')
 
 
 def main():

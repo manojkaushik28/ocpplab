@@ -21,3 +21,41 @@ For a grant covering more than 25 tools, the example follows the returned
 `tools/list` request with an empty parameter object. The
 [read-only discovery guide](../implementation/DEV-079-local-discovery.md)
 covers the native 32-tool check and the narrower station-only grant.
+
+## Explicit station-page traversal and recovery
+
+Tool discovery and station results have **different cursors**. The default command
+above still reads one station page. To opt into bounded lazy result paging, import
+the checked-in example into your application, passing your existing protected
+credential and local port explicitly:
+
+```python
+from mcp_readonly import station_pages  # packages/clients/examples on your import path
+
+for page in station_pages(local_port, protected_token):
+    inspect_locally(page['items'])  # your local handler; never log credentials
+```
+
+The iterator initializes and completes current tool discovery before calling only
+`stations_list`. It sends `limit='10'` and then each original station `nextCursor`.
+It closes each HTTP connection before yielding. It requests the next page only
+when the caller advances; closing the iterator makes no further requests.
+Each page is a fresh observation, **not** one whole-fleet snapshot. It permits at
+most 16 station pages. A remaining cursor after that bound is an explicit error,
+not a complete inventory or permission to broaden the query.
+
+On HTTP 401/403, a rejected discovery cursor, or `isError=true` from a station
+read, iteration stops without an automatic restart or another request. A station
+tool error can represent stale cursor, lost access or another read failure; the
+example does not infer which cause from untrusted text. Previously yielded data
+remains an older observation. Inspect current membership, expiry, exact operation
+selection and server status. Restore legitimate access if needed, then explicitly
+create a **new** iterator starting from first discovery and first station page.
+Never reuse the rejected cursor or treat cached tool discovery as authority.
+The example emits fixed diagnostic guidance rather than protocol error bodies.
+
+`python3 -I -B tests/quickstart_paging_test.py` checks the actual Python RPC encoder,
+headers, bounded reads and connection cleanup with controlled HTTPConnection;
+it starts no server and uses no credential. It also checks the CLI generic-call
+paging envelopes against current discovery. Existing native/MFA receipts above
+remain historical; these new result-paging/recovery checks are controlled only.
