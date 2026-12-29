@@ -1,0 +1,40 @@
+{
+  "format": "evlab-device-console-and-read-only-paging@1",
+  "status": "PassedScopedControls",
+  "device": {
+    "source": "3b9b2e4c1b42e57fffc2bf73d1ff28d9c9f0d8f6",
+    "scope": "Controlled DOM and request ports exercising actual command console and the journal parent. Browser-targeted bundle and project TypeScript passed.",
+    "cases": 12,
+    "checks": [
+      "A Live owner label alone cannot authorize a command after terminal state, cleanup, blocked gate or a finish timestamp.",
+      "Hidden workspaces clear metadata and invalidate detached confirmations.",
+      "An exact Finish receipt opens the original journal selector. Loss of the response or a mismatched run leaves Finish unconfirmed. All three invalidate earlier command readiness."
+    ],
+    "notRun": [
+      "Native command effect",
+      "Native Finish or journal for the failed command",
+      "Live authorization",
+      "Actual browser"
+    ],
+    "previousNativeEvidence": "docs/planning/evidence/dev046-native-proof-order.json"
+  },
+  "quickstarts": {
+    "source": "d7cb1224a93990484c978dcefe2e336f9bad1bfe",
+    "receipt": {
+      "path": ".local/qualification/dev081-quickstart-paging-ef98a67f58a6/report.json",
+      "sha256": "75bb9e13f658b328a2cfc9b11dbeb78708ea7a95c5d572b89072f2257cfd57eb"
+    },
+    "cases": {
+      "MCPAndGuide": 9,
+      "CLIRequestPreparation": 3,
+      "DiscoveryRegression": 5
+    },
+    "notRun": [
+      "NativeCLIExecution",
+      "CurrentIAM",
+      "InstalledPackageOrOSMatrix",
+      "LiveMCPServer"
+    ],
+    "scope": "Read-only examples against the local generated catalog, actual CLI request preparation and controlled MCP HTTP. Bounded station traversal and explicit recovery after stale or denied reads."
+  }
+}

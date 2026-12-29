@@ -80,6 +80,18 @@ The source routes under **Workspace** are:
   A failed/unavailable owner can be inspected without automatic restart. Missing,
   expired or incomplete source does not become a cached successful result.
 
+The command panel requires a fresh observation of a live, running owner in
+the execution phase. A finished timestamp, cleanup or a blocked gate keeps
+dispatch disabled. Hiding the workspace clears readiness and earlier
+confirmation controls. **Finish** also clears the previous observation.
+An exact receipt for the same run opens the retained journal selector.
+If the response is lost, refresh the original run and inspect its journal
+before taking further action.
+
+The [console checks](planning/evidence/dev046-dev081-console-and-quickstarts.json)
+verified these behaviors with controlled responses. The native command
+failure described below remains open.
+
 On the new source build, an operator can open an assessed local session, wait for Ready, finish it while idle and read its journal. The native test verified this sequence with real MFA, then checked the journal as an invited Viewer and with an independently issued read credential. It revoked that credential after the read.
 
 From the environment API root, use `POST ocpp201-device/tests` with the original plan and key, wait for the original owner to reach Ready, then use `POST ocpp201-device/runs/{id}/finish` with `{}` and `GET ocpp201-device/runs/{id}/journal`. The idle journal records the unattempted case as `NotReached` and the assessment as `Blocked`. Development-only identities receive `403 DEVICE_RESULT_AUTHORITY_REQUIRED`.
