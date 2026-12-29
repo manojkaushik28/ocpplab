@@ -92,6 +92,15 @@ HTTP 202. BootNotification then timed out before Ready. The command, Finish and
 journal were never reached. The timeout classification identifies the failing
 stage. The elapsed time within individual RPC exchanges remains unmeasured.
 
+### Follow-up Boot observation
+
+The [diagnostic-only native build](planning/evidence/dev046-boot-observation.json)
+received HTTP 202 and stopped before Ready with `RuntimeEvidenceUnavailable`.
+The observer exports a record only for `RuntimeMessageTimeout`. This attempt
+produced no timing record, so the peer and reply-guard timing remain unknown.
+GetVariables, Finish and journal retrieval did not run. The test verified cleanup
+and all 164 protected files.
+
 ## Repeat the finite native checks
 
 Use the approved local standards setup and pinned development dependencies

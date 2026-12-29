@@ -31,3 +31,23 @@ Thirty-two controls use the actual deployment handlers with controlled request, 
 The permanent wrapper uses the fixed Node 22.23.2 path, existing owned-group helper, 15-second build/body bounds and sustained 1 GiB floor. Fresh `.local/qualification/dev091-recovery-*/report.json` files retain source hashes, child output and group cleanup. All 32 controls and global/fixture strict TypeScript checks passed. The earlier 31-case checkpoint is preserved separately; the final case adds the acknowledged-revision stale-read guard.
 
 `deploymentPanel()` and `bindDeployment(request)` signatures are unchanged. The module additionally subscribes to the existing `auth.js` unavailable notification for UI clearing only; that existing published module requires no new build entry. Central integration owns the actual current-IAM/API and browser outage/recovery checks, including mounted focus/zoom, worker restart/failed-item execution and every role. This controlled UI proof does not close full DEV-091/SCN-26 release acceptance, real-MFA/native/physical/proxy support or online boot/connection observations.
+
+## Browser recovery on local-v1.33
+
+The [real-MFA browser check](../planning/evidence/dev091-fleet-browser-recovery.json)
+used the full local API under Node test tooling and a disposable PostgreSQL
+workspace. The test stopped the worker so the operator could inspect a queued
+deployment without any station creation.
+
+A failed site read left the draft intact. **Refresh deployment choices** loaded
+the current site, model and target. After the server committed the original
+request, the test interrupted the response. **Resolve original deployment
+request** sent the same body and key. The resulting ID stayed visible when
+the first detail read failed. **Refresh current deployment** showed three
+queued configurations.
+
+At 375 px, a lost pause response disabled the old actions. The operator
+refreshed, saw the paused job and stopped it. PostgreSQL confirmed one job
+at revision 3, three stopped items, zero stations and zero runs. The separate
+[native worker check](../planning/evidence/dev091-native-fleet-mfa.json)
+verified actual creation with the worker enabled.

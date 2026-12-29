@@ -4,7 +4,22 @@
 
 Status: Local charging execution slice implemented 2026-12-23 UTC. Full R0 acceptance remains pending. No cloud deployment, external charger connection, package publication or new Git push is included.
 
-## Current source delivery — 2026-12-28
+## Current source delivery — 2026-12-29
+
+The [fleet recovery check](planning/evidence/dev091-fleet-browser-recovery.json)
+passed 32 controlled cases and a Chrome workflow with real MFA. One original
+request created one job. The operator recovered its ID after an interrupted
+response, refreshed after a failed read and confirmed the paused state before
+stopping the job. The worker was off. PostgreSQL confirmed three stopped items
+and zero stations or runs.
+
+The [native Boot diagnostic](planning/evidence/dev046-boot-observation.json)
+compiled with 362 imports. The assessed session received HTTP 202, then failed
+before Ready with `RuntimeEvidenceUnavailable`. The timeout-only observer
+produced no record. Command execution, Finish and journal retrieval remain open
+for this workflow.
+
+## Previous source delivery — 2026-12-28
 
 [Native fleet deployment](planning/evidence/dev091-native-fleet-mfa.json)
 passed eight checkpoints on the local-v1.32 binary with real MFA. The worker

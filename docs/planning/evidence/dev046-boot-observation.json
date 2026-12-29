@@ -1,0 +1,158 @@
+{
+  "format": "evlab-boot-failure-observation@1",
+  "status": "FailedBeforeReady_TimeoutDiscriminatorNotApplicable",
+  "previous": "docs/planning/evidence/dev046-integrated-native-read.json",
+  "source": "870c75488c5c3684ce473e85a838ccb183edeba6",
+  "fixtureSource": "0a5c9bfdd1f63313efc310236b44cd3296503ca0",
+  "catalog": "local-v1.32",
+  "operations": 133,
+  "schema": 54,
+  "scope": "Diagnostic-only copy of the original native Perry host. No changes to production runtime, deadlines, current authority, source guards or owner assertions.",
+  "preparation": {
+    "originalParserFailure": {
+      "path": "../ocpplab-boot-timing/.local/device-boot-execution-preflight/report.json",
+      "sha256": "bd99297e8232a7f9951bfe938561ff14a022097faad39d12036dd1aab611e2aa"
+    },
+    "testOnlyFix": "Canonical temporary fixture root plus ancestor alias rejection. The original parser guard is unchanged.",
+    "correctedPreflight": {
+      "path": "../ocpplab-boot-timing/.local/device-boot-execution-preflight-v2/report.json",
+      "sha256": "c99cfbb8533015c6070c719fff2184f04003a3c44126d7a1dbdb5182d539a8ff"
+    },
+    "exportControls": 8,
+    "parserControls": 12,
+    "methodControls": 17,
+    "methodReport": {
+      "path": ".local/device-boot-timing-dae9e45988a3/report.json",
+      "sha256": "00876e5772b1b4bbf122ee7186298d99649a3719987b02d5fa00e242a4b28e02"
+    },
+    "rootReview": {
+      "path": ".local/device-boot-v8-launch/root-review.json",
+      "sha256": "8851dda09d2db63aeaa2cfcaa6247433add8c80ed4396aea0798e3ec107e6b1e"
+    },
+    "compileReview": {
+      "path": ".local/device-integrated-main-boot-v8/review.json",
+      "sha256": "2c6d79112d1e4d4bf3486f4b08da105b9ecf6c0af932e47dcf4256dff84d1102"
+    },
+    "transforms": {
+      "path": ".local/device-integrated-main-boot-v8/transformation-proof.json",
+      "sha256": "93a627f76e2bb5ac0ef74818a8b4ec6c7463b83ef18542e5c0dd12a8f834906f"
+    },
+    "historicalThree": {
+      "path": ".local/device-integrated-main-boot-v8/historical-three-proof.json",
+      "sha256": "28eeda98720523c56defc1e876d172c658f3bfa87f73ea7ca25bae69d95c6f74"
+    },
+    "closure": {
+      "path": ".local/device-integrated-main-boot-v8/closure-proof.json",
+      "sha256": "ce1375246a5a63fe7dcaa7f787e9177177bc7decc0b57c7af770641411b607b1"
+    },
+    "inputCount": 1029,
+    "actualImports": 362,
+    "changes": "Two diagnostic-only instrumented module copies and two observer leaves. The 360 imported baseline inputs were bound to the v7 graph."
+  },
+  "build": {
+    "receipt": {
+      "path": ".local/device-integrated-main-boot-v8/compile-round1/report.json",
+      "sha256": "f438906114ab62c83eb5f015f4c6249964c50cb800b42b37c3157d061c0ff5df"
+    },
+    "artifacts": {
+      ".local/device-integrated-main-boot-v8/source-closure.cjs": "2ad536940fe518e0a9fbc5bfb5bd602c963d4d602771d652d618c06b05a70f75",
+      ".local/device-integrated-main-boot-v8/source-closure.meta.json": "f8c38efcdce7f53018670211bb87b01ff5bdffafe1272eae219f60f8b290ce3d",
+      ".local/device-integrated-main-boot-v8/source-pins.json": "48b4b226140d083d345452e5616e8c3ffaaaed49bf351e00055630ab81c771cf",
+      ".local/device-integrated-main-boot-v8/control-api": "d97a22e1b8927bf0c12eba6217263c45c1ee2fbed58fa69f637434251f916f12",
+      ".local/device-integrated-main-boot-v8/control-api.build.json": "db4845a8dfb82a96e2a6612697ed64419fe47c0028c6c5c81136f42f2468ef6b"
+    },
+    "seconds": 181.929,
+    "metadataValidated": true
+  },
+  "preflight": {
+    "path": ".local/native-integrated-read-boot-v8/preflight-report.json",
+    "sha256": "ade3885ca6cc47fb0ab2ea8330c9c3a1b243c204cee5217be832a66c7bcacf6e"
+  },
+  "supplement": {
+    "path": ".local/native-integrated-read-boot-v8/body-supplement.json",
+    "sha256": "97d82c7c1ab44c18e0feff20baa749ce293084d29503dd208d86fa5a3f9effbb"
+  },
+  "owner": {
+    "path": ".local/native-integrated-read-boot-v8/round-70ea77a5474c/report.json",
+    "sha256": "78f5dbe2c6b0a2dff91d182a355501d2216cdcc8012d7f02487d87c955d47d5e"
+  },
+  "consumer": {
+    "path": ".local/native-integrated-read-boot-v8/round-70ea77a5474c/read-command-consumer-report.json",
+    "sha256": "8cb3ca064191fd2ef2f999a30222ff1b1ce2ae62979b30e14114a2bea6b465b1"
+  },
+  "diagnostic": {
+    "path": ".local/native-integrated-read-boot-v8/discriminator-report.json",
+    "sha256": "2c159bf04f2880a465dfbc860caa30a73f5d1a134db15a52e6e7066782f6965f"
+  },
+  "limits": {
+    "ownerSeconds": 600,
+    "cleanupAllowanceSeconds": 90,
+    "consumerSeconds": 120,
+    "HTTPSeconds": 10,
+    "RPCSeconds": 3,
+    "caseSeconds": 30,
+    "runSeconds": 300
+  },
+  "genuineMFA": true,
+  "queuedAdmissionHTTP": 202,
+  "ready": false,
+  "getVariables": "NotRun",
+  "finish": "NotRun",
+  "journal": "NotRun",
+  "ownerSeconds": 44.163,
+  "ownerReturnCode": 1,
+  "marker": {
+    "phase": "RuntimeBoot",
+    "fault": "RuntimeEvidenceUnavailable"
+  },
+  "observation": {
+    "kind": "NoObservation",
+    "records": [],
+    "invalidMarkers": 0,
+    "rawLinesExcluded": true
+  },
+  "classification": {
+    "classification": "NotEstablished",
+    "functionalOutcomeIndependent": true,
+    "elapsed": "Unavailable"
+  },
+  "interpretation": "The failure-only export required a RuntimeMessageTimeout marker. The actual RuntimeEvidenceUnavailable category did not match. No cohort was exported. Neither completion of the peer nor expiry of the reply guard was established. The category is shared by multiple evidence failures.",
+  "cleanup": {
+    "main": {
+      "groupGone": true,
+      "listenerAbsent": true
+    },
+    "identity": {
+      "containersRemoved": true,
+      "volumesRemoved": true,
+      "networksRemoved": true,
+      "listenersAbsent": true,
+      "privateIdentitySettingsRemoved": true,
+      "ownDockerConfigRemoved": true
+    },
+    "pgStatusBeforeDelete": 3,
+    "database": {
+      "stopped": true,
+      "dataRemoved": true,
+      "socketRemoved": true,
+      "listenerAbsent": true
+    }
+  },
+  "independentCleanup": {
+    "portsAbsent": true,
+    "identityLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "mainGroupGone": true,
+    "databaseDataAbsent": true,
+    "socketAbsent": true
+  },
+  "privateInputsAbsent": true,
+  "protected164Unchanged": true,
+  "sourceAndExternalPinsUnchanged": true,
+  "ownerSourcePins": 1054,
+  "noRetry": true,
+  "normalActivated": false
+}

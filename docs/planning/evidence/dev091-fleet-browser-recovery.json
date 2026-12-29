@@ -1,0 +1,124 @@
+{
+  "format": "evlab-fleet-browser-recovery@1",
+  "scope": "Local-v1.33 whole Main under Node test tooling, owned PostgreSQL54, actual Chrome and Keycloak MFA Administrator. The worker was off to keep all three configurations queued until stop.",
+  "source": "3eb7cd44287e13949e4ed608815cc575dd4d4231",
+  "sources": [
+    {
+      "path": "apps/console/fleet_deployment.ts",
+      "sha256": "7b2b3814686db0ca43411fde7ac02160a42e7e8767609ad2ec0860535804449b"
+    },
+    {
+      "path": "tests/fleet_recovery_test.py",
+      "sha256": "86660b3964d5548d107c7ac589282cf865da169ed4b2c728a51544997173520b"
+    }
+  ],
+  "controls": 32,
+  "focused": {
+    "path": ".local/qualification/dev091-recovery-2d5f35081706/report.json",
+    "sha256": "bf52599580921cf07dd8cf89050ec1b283550773bc27a6cb87c30dd6a96cd066"
+  },
+  "peer": {
+    "path": "../ocpplab-fleet-recovery/.local/qualification/dev091-recovery-8ac0206ec727/report.json",
+    "sha256": "f5f8261bf998225d4f43c8d843cb9a070d2695537d9a59af00dab696d5d7a80f"
+  },
+  "strictChecks": [
+    "Global TypeScript",
+    "Fixture TypeScript"
+  ],
+  "site": {
+    "path": "../ocpplab-fleet-recovery/dist/site-manifest.json",
+    "sha256": "491a2c523abd803e73394337baa367c61790fe18cc7938e132dc74ede7c8a6eb"
+  },
+  "main": {
+    "path": ".local/dev091-fleet-browser/current-main.cjs",
+    "sha256": "f21430cdb494ee1dc3298634105393c7e9a61c53dfbacd81b918ff1babe1a678"
+  },
+  "fixture": [
+    {
+      "path": ".local/dev091-fleet-browser/owner.py",
+      "sha256": "60368c4a98150da71de3d32fc6d9879fb63185e39ecccb3e9482baa2cc864895"
+    },
+    {
+      "path": ".local/dev091-fleet-browser/browser.mjs",
+      "sha256": "f6590234fade018f4abfaaf5ae2c62441544f4ebbc92285694377dae9602c187"
+    }
+  ],
+  "owner": {
+    "path": ".local/dev091-fleet-browser/round-1fc25d6c9543/report.json",
+    "sha256": "1454f8a68f825371d65dd65d825c48234fa25d864b077d46940c28dbeef45c43"
+  },
+  "browser": {
+    "path": ".local/dev091-fleet-browser/round-1fc25d6c9543/browser-report.json",
+    "sha256": "8f95ce6b75bff10310c858eaf3c18336a7948c48fbf36eab688f8028289759fc"
+  },
+  "browserChecks": [
+    "owned sign-in #username",
+    "owned sign-in #password",
+    "owned sign-in input[name=otp]",
+    "real MFA operator fleet screen",
+    "available #deployment-panel summary",
+    "failed inventory prevents preview",
+    "available #deployment-form [name=prefix]",
+    "available #deployment-inventory-retry",
+    "recovered exact draft and current choices",
+    "available #deployment-preview",
+    "three available identities",
+    "available #deployment-start",
+    "first committed response lost and draft disabled",
+    "available #deployment-start",
+    "confirmed original receipt survives failed detail read",
+    "available #deployment-read",
+    "three queued configurations and current actions",
+    "375px mobile layout",
+    "available [data-deployment-action=pause]",
+    "uncertain pause locks old revision",
+    "available #deployment-read",
+    "explicit read shows paused",
+    "available [data-deployment-action=stop]",
+    "original job stopped"
+  ],
+  "sourcePins": 976,
+  "seconds": 65.7,
+  "http": [
+    [
+      "deployments",
+      202
+    ],
+    [
+      "deployments",
+      202
+    ],
+    [
+      "pause",
+      200
+    ],
+    [
+      "stop",
+      200
+    ]
+  ],
+  "interruptions": "One site inventory read and first detail read failed in the browser. The test preview replaced the committed create 202 and committed pause 200 responses with 503.",
+  "sameOriginalPost": true,
+  "outcome": [
+    "Owned MFA Administrator and active site",
+    "Original POST body/key twice, one job, one pause and one stop, revision 3, three stopped items and zero runs"
+  ],
+  "cleanup": {
+    "node": true,
+    "chrome": true,
+    "preview": true,
+    "api": true,
+    "identity": true,
+    "database": true
+  },
+  "closed": true,
+  "protected164Unchanged": true,
+  "sourceInputsUnchanged": true,
+  "notRun": [
+    "NativeLocalV1.33",
+    "BrowserWithWorkerEnabled",
+    "AllRoles",
+    "FullAccessibility",
+    "FullReleaseAcceptance"
+  ]
+}
