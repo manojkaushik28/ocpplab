@@ -46,6 +46,18 @@ class ConsoleWorkflow(unittest.TestCase):
    with self.subTest(valid=value):self.assertEqual(self.js('safeConsoleReturn',[value])['value'],value)
   for value in ['/developer/authorize?request=bad','/developer/authorize?request=00000000-0000-4000-8000-000000000001&next=/account','/developer/authorize?request=00000000-0000-4000-8000-000000000001#code','https://evil.invalid','//evil.invalid','/\\evil.invalid','/w/pilot/e/local/runs?send=1','/w/pilot/e/local/traces?cursor=a&cursor=b','/w/pilot/e/local/runs/run-123#script','/w/pilot/e/local/traces?action=%0a','/w/pilot/e/local/unknown','/w/pilot/e/local/overview?cursor=opaque','/w/pilot/e/local/playground#frame-2','/platform?next=https://evil.invalid','/w/pilot/e/local/runs?source=/account','/'+('x'*9000)]:
    with self.subTest(invalid=value):self.assertEqual(self.js('safeConsoleReturn',[value])['value'],'/platform')
+ def test_trace_mode_survives_sign_in_and_frame_return(self):
+  base='/w/pilot/e/local'
+  from urllib.parse import urlencode
+  for mode in ['paused','live']:
+   filters='?runId=run-123&mode='+mode+'&limit=5'
+   for value in [base+'/traces'+filters,base+'/runs/run-123?'+urlencode({'trace':filters})+'#frame-24']:
+    with self.subTest(value=value):
+     self.assertEqual(self.js('safeConsoleReturn',[value])['value'],value)
+  for invalid in ['mode=unrecognized','mode=paused&mode=live','mode=paused&next=/account','mode=']:
+   for value in [base+'/traces?'+invalid,base+'/runs/run-123?'+urlencode({'trace':'?'+invalid}),base+'/settings?'+invalid]:
+    with self.subTest(value=value):
+     self.assertEqual(self.js('safeConsoleReturn',[value])['value'],'/platform')
  def test_12_preparation_query_is_separate_from_actual_api_pagination(self):
   first=self.actual();self.actual();page=self.call('GET',self.base+'/runs?limit=1');from urllib.parse import urlencode
   query='?'+urlencode({'rerun':first['id'],'cursor':page['nextCursor'],'limit':'1'});prepared=self.js('runPreparationQuery',[query])['value'];self.assertEqual(prepared['rerun'],first['id']);self.assertNotIn('rerun',prepared['list']);self.assertEqual(len(self.call('GET',self.base+'/runs'+prepared['list'])['items']),1);self.call('GET',self.base+'/runs'+query,status=400)

@@ -2,9 +2,13 @@
 const id=/^[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}$/;
 const cases=/^[A-Za-z][A-Za-z0-9_-]{0,31}$/;
 const screens=new Set(['overview','stations','suites','runs','traces','playground','health','settings','team','developer-access','models','test-authorizations','test-tariffs','sites','sessions','analytics','schedules','webhooks','assistant','ocpp201','device-journal','device-commands','trace-replay']);
-const traceKeys=new Set(['action','runId','stationId','messageId','epoch','direction','from','to','schemaValid','limit','cursor','live']);
+const traceKeys=new Set(['action','runId','stationId','messageId','epoch','direction','from','to','schemaValid','limit','cursor','live','mode']);
 function queryAllowed(search:URLSearchParams,allowed:Set<string>):boolean{
  const seen=new Set<string>();for(const [key,value]of search){if(!allowed.has(key) || seen.has(key) || value.length>4096 || /[\x00-\x1f\x7f]/.test(value))return false;seen.add(key);}return true;
+}
+function traceQueryAllowed(search:URLSearchParams):boolean{
+ const mode=search.get('mode');
+ return queryAllowed(search,traceKeys) && (mode===null || mode==='paused' || mode==='live');
 }
 export function safeConsoleReturn(value:unknown):string{
  if(typeof value!=='string' || value.length>8192 || !value.startsWith('/') || value.startsWith('//') || /[\\\x00-\x20\x7f]/.test(value))return '/platform';
@@ -17,7 +21,8 @@ export function safeConsoleReturn(value:unknown):string{
  const allowed=match[1]==='traces'?traceKeys:match[1]==='runs'?new Set(match[2]?['trace','health']:['cursor','limit','rerun','station','source']):match[1]==='suites'?new Set(['cursor','limit']):match[1]==='webhooks'?new Set(['event']):new Set<string>();
  if(!queryAllowed(url.searchParams,allowed)||match[1]==='webhooks'&&url.searchParams.has('event')&&!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(url.searchParams.get('event')||''))return '/platform';
  if(url.searchParams.has('source') && (!url.searchParams.has('rerun') || !/^\/w\/[A-Za-z0-9-]+\/e\/[A-Za-z0-9-]+\/runs\/[A-Za-z0-9@_.-]{1,128}(?:[?#]|$)/.test(url.searchParams.get('source')!) || safeConsoleReturn(url.searchParams.get('source'))==='/platform'))return '/platform';
- if(url.searchParams.has('trace') && !queryAllowed(new URLSearchParams(url.searchParams.get('trace')!),traceKeys))return '/platform';
+ if(match[1]==='traces' && !traceQueryAllowed(url.searchParams))return '/platform';
+ if(url.searchParams.has('trace') && !traceQueryAllowed(new URLSearchParams(url.searchParams.get('trace')!)))return '/platform';
  if(url.hash && url.hash!=='#main-content' && !(match[1]==='runs' && match[2] && /^#(?:captured-evidence|frame-[0-9]{1,20})$/.test(url.hash)))return '/platform';
  return url.pathname+url.search+url.hash;
 }
