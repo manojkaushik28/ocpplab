@@ -21,6 +21,7 @@ import {Device201Validation,DEVICE_PROTOCOL,DEVICE_BASELINE,CONTROL_ACTIONS} fro
 import {openDevicePair} from './owned-pair';
 import {DeviceConnectionReference as Reference201State} from './reference-state';
 import {Ocpp201TransportFault} from '../ocpp201_transport';
+import {SourceFault} from './source/types';
 import type {DevicePeerHooks,DeviceIncoming,DeviceCallResult} from './transport-types';
 import type {Ocpp201InternalAction,Ocpp201WireObservation} from '../../../packages/contracts/ocpp201_runtime';
 import type {BindingRef} from './source/types';
@@ -227,7 +228,53 @@ export class AsyncDeviceRuntime{
    await this.scopedEffects.assertCurrent(this.t(),effect,'BeforeOpen',nextEpoch);await this.transition('Connecting');await this.open({kind:'Reset',effect});const boot=await this.boot('RemoteReset',effect);if(boot.registration==='Accepted'&&boot.interval>0){const status=await this.status(this.actor().status(),this.commandBirth(meta,effect));const intent=await this.ports.source.requireEntry('ResetStarted',meta.coreId+':reset-start');await this.scopedEffects.observeApplied(this.t(),effect,{kind:'RebootObserved',intent:intent.source,actualState:{wireEpoch:this.epoch,registration:boot.registration,status:this.actor().status()},actualStateFingerprint:hash({wireEpoch:this.epoch,registration:boot.registration,status:this.actor().status()}),sources:[boot.source,status],wireEpoch:this.epoch});}return {context:this.t().context,epoch:this.epoch,registration:boot.registration as 'Accepted'|'Pending'|'Rejected',source:boot.source};
   }},this.tx,{assertReady:()=>this.ready()},this.t().runDeadlineMonotonicMs,this.scopedConnection,this.newWork);
   this.controller=new CommandReference(this.t().context,clock,journal,authority,schema,{context:this.t().context,profile:PROFILE,get epoch(){return runtime.epoch;},get isOpen(){return !!runtime.pair?.csms.isOpen;},call:async(action,payload,meta,options)=>{
-   let binding:BindingRef|null=null;const request=this.wireRequest(payload),birth=this.commandBirth(meta);try{const result=await this.p().csms.call(action,request,{deadlineMonotonicMs:options.deadline,beforeDispatch:async()=>{await options.beforeWrite();await this.ensure('BeforeCall',meta);},onAllocated:async raw=>{const core=await this.ports.source.requireEntry('ControlCore',meta.coreId);await this.births.wire(raw,action,'CSMS',meta.epoch,request,birth.cause,birth.check,()=>this.ports.source.registerAllocatedWire(raw,action,meta.epoch,'CSMS',request,commandAuthorityBinding({coreId:meta.coreId,epoch:meta.epoch})));this.requireNewWork();binding=await this.ports.source.bindAllocatedControl(core.source,raw,action,request);this.requireNewWork();},onWritten:async proof=>{if(!binding)throw new DeviceFault('ORIGINAL_BINDING_MISSING',true);const actual=await this.ports.source.requireWrittenControl(binding,this.sequence(proof.captureSequence));this.requireNewWork();await options.onWritten({context:this.t().context,epoch:actual.epoch,coreId:actual.coreId,source:actual.source});}});if(!binding)throw new DeviceFault('ORIGINAL_BINDING_MISSING',true);const actual=await this.ports.source.requireReceivedResponse(binding,result.responseSource,result.payload);return {payload:result.payload,context:this.t().context,epoch:actual.epoch,coreId:actual.coreId,source:actual.source};}catch(error){throw fault(error);}
+   let binding:BindingRef|null=null;
+   const request=this.wireRequest(payload),birth=this.commandBirth(meta);
+   const ticket=this.t();
+   const writeProof:{pending?:Promise<void>}={};
+   try{
+    const result=await this.p().csms.call(action,request,{
+     deadlineMonotonicMs:options.deadline,
+     beforeDispatch:async()=>{await options.beforeWrite();await this.ensure('BeforeCall',meta);},
+     onAllocated:async raw=>{
+      const core=await this.ports.source.requireEntry('ControlCore',meta.coreId);
+      await this.births.wire(raw,action,'CSMS',meta.epoch,request,birth.cause,birth.check,()=>
+       this.ports.source.registerAllocatedWire(raw,action,meta.epoch,'CSMS',request,
+        commandAuthorityBinding({coreId:meta.coreId,epoch:meta.epoch})));
+      this.requireNewWork();
+      binding=await this.ports.source.bindAllocatedControl(core.source,raw,action,request);
+      this.requireNewWork();
+     },
+     onWritten:proof=>{
+      const original=binding;
+      if(!original)throw new DeviceFault('ORIGINAL_BINDING_MISSING',true);
+      const pending=(async()=>{
+       const actual=await this.ports.source.requireWrittenControl(original,this.sequence(proof.captureSequence));
+       this.requireNewWork();
+       await options.onWritten({context:ticket.context,epoch:actual.epoch,coreId:actual.coreId,source:actual.source});
+      })();
+      writeProof.pending=pending;
+      return pending;
+     }
+    });
+    if(!binding)throw new DeviceFault('ORIGINAL_BINDING_MISSING',true);
+    const actual=await this.ports.source.requireReceivedResponse(binding,result.responseSource,result.payload);
+    return {payload:result.payload,context:ticket.context,epoch:actual.epoch,coreId:actual.coreId,source:actual.source};
+   }catch(error){
+    // The RPC is settled. Finish an already-started outbound proof before
+    // recording uncertainty, without reopening the call or accepting a reply.
+    const pending=writeProof.pending;
+    if(pending){
+     try{
+      await this.within(()=>pending,this.commandCases.deadlineFor(ticket));
+      this.requireNewWork();
+      this.commandCases.checkCurrent(ticket);
+     }catch{
+      throw new SourceFault('CONTROL_WRITE_PROOF_UNCONFIRMED',true);
+     }
+    }
+    throw fault(error);
+   }
   }},this.t().runDeadlineMonotonicMs,this.newWork);const runtime=this;
  }
  private async recordApplied(r:Received,before:ReturnType<DeviceStation['snapshot']>,step:AdmittedStep|null=null){if(!r.effect)return;const observe=(source:SourceRef)=>{if(step)this.stepScopes.record(this.t(),step,'Effect',source);};const after=this.actor().snapshot();
