@@ -40,4 +40,18 @@ class Console201Return(unittest.TestCase):
            listing+'?redirect=/platform','//example.invalid/']
   nested=[attempt+'?'+urlencode({'sessionReturn':back}) for back in invalid+['/w/other/e/local/sessions']]
   self.assertEqual(self.returns(invalid+nested),['/platform']*len(invalid+nested))
+ def test_fleet_and_site_queries_survive_sign_in_without_reusing_a_cursor(self):
+  base='/w/owned/e/local/'
+  fleet=base+'stations?source=All&tag=night&q=North+Gate&connection=Ready&siteId=one&sort=identity-desc&limit=25'
+  site=base+'sites?source=All&countryCode=IN&favoritesOnly=true&hasCoordinates=false&sort=name-asc&limit=50'
+  detail=base+'stations/charger-1?'+urlencode({'inventoryReturn':fleet})
+  valid=[site,fleet,detail,detail+'#main-content',base+'stations/charger-1']
+  self.assertEqual(self.returns(valid),valid)
+  invalid=[site+'&cursor=previous',site+'&favoritesOnly=false',site+'&redirect=/platform',
+           base+'sites?source=Physical',base+'stations?source=Managed',base+'stations?limit=0',
+           base+'stations?sort=name-asc',base+'stations/new?'+urlencode({'inventoryReturn':fleet})]
+  nested=[base+'stations/charger-1?'+urlencode({'inventoryReturn':back})
+          for back in [site, fleet+'&cursor=previous',fleet+'#main-content','/w/foreign/e/local/stations',
+                       '/w/owned/e/other/stations','//example.invalid/stations']]
+  self.assertEqual(self.returns(invalid+nested),['/platform']*len(invalid+nested))
 if __name__=='__main__':unittest.main()

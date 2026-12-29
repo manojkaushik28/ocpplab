@@ -41,9 +41,23 @@ export function bindFleet(request:Request,principal:string):void{
    sources.innerHTML=`<h2 style="font-size:18px">Source availability · ${e(value.completeness)}</h2>${value.sources.map((source:any)=>`<div class="alert ${source.status==='Available'?'':'warn'}"><strong>${e(source.source)} · ${e(source.status)}</strong><p>${e(source.meaning)}${source.matchedCount===null?' Count unknown.':' '+e(source.matchedCount)+' matching record(s) in this source.'}</p></div>`).join('')}<p class="hint">Observed ${e(value.evaluatedAt)}. ${e(value.pagingMeaning)}</p>`;
    results.innerHTML=resultsMarkup(value);summary=`Page ${page+1} · ${value.returnedCount} returned row(s). ${value.matchedCount===null?'Complete fleet total unavailable.':value.matchedCount+' matching virtual record(s).'}${value.completeness==='Partial'?' Some requested sources are unavailable.':''}`;status.textContent=summary;if(focus)status.focus();
   }catch(error){
-   if(own!==generation || !form.isConnected)return;failed={query:new URLSearchParams(params),cursor,page:targetPage,updateURL};retry.hidden=false;
+   if(own!==generation || !form.isConnected)return;
+   const failure=error as {status?:number;code?:string;fieldErrors?:Record<string,string>};
+   const rejectedCursor=!!cursor && failure?.status===400 && failure.code==='VALIDATION_FAILED' && !!failure.fieldErrors?.cursor;
+   const denied=failure?.status===401 || failure?.status===403;
+   if(denied){
+    last=null;nextCursor=null;history=[null];page=0;
+    results.textContent='';sources.textContent='';
+   }
+   const restart=denied || rejectedCursor;
+   failed={query:new URLSearchParams(params),cursor:restart?null:cursor,page:restart?0:targetPage,updateURL};
+   retry.textContent=restart?'Restart from first page':'Retry current page';
+   retry.hidden=false;
    const feedback=Object.entries((error as any)?.fieldErrors || {}).slice(0,12).map(([field,message])=>field+': '+String(message).slice(0,200)).join(' · ');
-   status.textContent=(error instanceof Error?error.message:'Inventory unavailable.')+(feedback?' '+feedback:'')+(last?' Previous rows and source summaries are stale and do not describe the failed query.':' No inventory observation is available.');status.focus();
+   status.textContent=(error instanceof Error?error.message:'Inventory unavailable.')+(feedback?' '+feedback:'')+
+    (last?' Previous rows and source summaries are stale and do not describe the failed query.':' No inventory observation is available.')+
+    (rejectedCursor?' Restart from the first page with the same filters.':'');
+   status.focus();
   }finally{if(own===generation){pending.finish();busy=false;if(form.isConnected)paging();}}
  };
  form.addEventListener('submit',event=>{event.preventDefault();void load(read(),null,0,true,true);});
