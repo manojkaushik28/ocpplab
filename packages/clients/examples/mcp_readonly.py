@@ -1,4 +1,4 @@
-"""Read a single page of virtual stations via the local EV Lab MCP server."""
+"""Page scoped MCP discovery, then read one virtual-station page locally."""
 import http.client
 import json
 import os
@@ -41,6 +41,25 @@ def rpc(port, token, method, params, identifier):
         connection.close()
 
 
+def discover_tools(port, token):
+    """Standard read-only discovery; refuse loops rather than hide omitted tools."""
+    tools,seen,names=[],set(),set()
+    cursor=None
+    for page in range(16):
+        result=rpc(port,token,'tools/list',{'cursor':cursor} if cursor else {},2+page)
+        batch=result.get('tools')
+        if not isinstance(batch,list):raise RuntimeError('MCP discovery returned an invalid tool page.')
+        for tool in batch:
+            name=tool.get('name') if isinstance(tool,dict) else None
+            if not isinstance(name,str) or not name or name in names:raise RuntimeError('MCP discovery repeated or omitted a tool identity.')
+            names.add(name);tools.append(tool)
+        cursor=result.get('nextCursor')
+        if cursor is None:return tools
+        if not isinstance(cursor,str) or not cursor or len(cursor)>64 or cursor in seen:raise RuntimeError('MCP discovery cursor is invalid or repeated. Start discovery again.')
+        seen.add(cursor)
+    raise RuntimeError('MCP discovery exceeded the bounded example page count. Narrow the credential grant.')
+
+
 def list_stations(port, token):
     info = rpc(port, token, 'initialize', {
         'protocolVersion': VERSION, 'capabilities': {},
@@ -49,7 +68,7 @@ def list_stations(port, token):
     if info['protocolVersion'] != VERSION or info['serverInfo']['name'] != 'EV Lab':
         raise RuntimeError('Check the local MCP server and protocol revision.')
     rpc(port, token, 'notifications/initialized', {}, None)
-    tools = rpc(port, token, 'tools/list', {}, 2)['tools']
+    tools = discover_tools(port, token)
     if not any(tool['name'] == 'stations_list' and tool['annotations']['readOnlyHint'] is True for tool in tools):
         raise RuntimeError('The credential must include read and stations.list.')
     result = rpc(port, token, 'tools/call', {'name': 'stations_list', 'arguments': {'limit': '10'}}, 3)
