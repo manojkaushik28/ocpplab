@@ -1,0 +1,348 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "catalog": {
+    "report": ".local/qualification/dev052-zoom-6bhsqj27/report.json",
+    "sha256": "a74b52d022fc692919cb166d56b1a36ac548d841a0768b79ce56b25edd1e7a86",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "WorkerExecution",
+      "RealStations",
+      "RealAuthorization",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Operator catalog loaded",
+      "Mounted catalog and alias editor",
+      "Exact catalog details",
+      "Review focuses exact revision",
+      "Keyboard reaches immutable definition",
+      "Reject wrongId",
+      "Review error wrongId",
+      "Reject wrongFingerprint",
+      "Review error wrongFingerprint",
+      "Reject changedAlias",
+      "Review error changedAlias",
+      "Reject unavailable",
+      "Review error unavailable",
+      "Exact parent selected",
+      "Revise focuses draft title",
+      "Three project aliases",
+      "Removal moves to the new first alias",
+      "Add focuses new alias",
+      "Generated alias avoids existing name",
+      "Exact draft edit retained",
+      "Delayed detail in flight",
+      "Late review cannot overwrite draft",
+      "Delayed review preserves editor focus",
+      "Second delayed detail underway",
+      "Newer query clears old detail",
+      "Old detail cannot replace a newer query",
+      "Query focus preserved after late response",
+      "Reject badCount list",
+      "Failed list badCount",
+      "Reverse Tab reaches query retry",
+      "Exact query recovered",
+      "Reject wrongQuery list",
+      "Failed list wrongQuery",
+      "Reverse Tab reaches query retry",
+      "Exact query recovered",
+      "Reject duplicate list",
+      "Failed list duplicate",
+      "Reverse Tab reaches query retry",
+      "Exact query recovered",
+      "Exact filter applied",
+      "Denied access clears catalog and editor",
+      "Access recovery message",
+      "Check access link",
+      "Viewer has review access only",
+      "Exact catalog details",
+      "Review focuses exact revision",
+      "Viewer immutable review",
+      "Administrator recovers original scoped draft",
+      "Restored exact draft"
+    ],
+    "samples": [
+      {
+        "label": "Mounted catalog and alias editor",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 10,
+        "overflow": 0
+      },
+      {
+        "label": "Review focuses exact revision",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Keyboard reaches immutable definition",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Review error wrongId",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Review error wrongFingerprint",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Review error changedAlias",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Review error unavailable",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Revise focuses draft title",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Three project aliases",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 10,
+        "overflow": 0
+      },
+      {
+        "label": "Removal moves to the new first alias",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Add focuses new alias",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Delayed review preserves editor focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Query focus preserved after late response",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Failed list badCount",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reverse Tab reaches query retry",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Failed list wrongQuery",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reverse Tab reaches query retry",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Failed list duplicate",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reverse Tab reaches query retry",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Access recovery message",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Check access link",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Review focuses exact revision",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Viewer immutable review",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 3,
+        "overflow": 0
+      },
+      {
+        "label": "Restored exact draft",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 10,
+        "overflow": 0
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "8ca2e974c35d5c6145c4667210269171e85c8e3c",
+    "scope": "Controlled mounted catalog in isolated Chrome at 200% zoom and reduced motion. The integrated tree matched all 87 pinned inputs. Delayed details preserve newer edits and query results. Access re-entry and Viewer review passed. Separate isolated selection checks require an explicit alias after a catalog change.",
+    "nativeRegression": {
+      "test": "tests/authorization_catalog_test.py",
+      "cases": [
+        "01",
+        "02",
+        "03",
+        "16"
+      ],
+      "source": "ff94264988937abb5ec4634d6a29628778f43f64",
+      "binary": {
+        "path": ".local/device-integrated-main-v12/control-api",
+        "sha256": "0f6ee08d8a1dbf27171ec6f41c087e137fa93275d8f5d8715252c58b7c7333e0"
+      },
+      "scope": "Disposable PostgreSQL with existing local-v1.34 binary and development fixtures. Validation, immutable revisions, idempotency, role and bounded window checks only. No live identity or dispatch."
+    }
+  },
+  "examples": {
+    "report": ".local/qualification/dev052-sdk-examples-7d46747c0ef1/report.json",
+    "sha256": "1e6e4138b55b574b2f7635e8ea52fefc5b1e07c172a36f2e727006951d0655ea",
+    "notRun": [
+      "CurrentIAMAndScopedPersistence",
+      "PostgreSQLPersistenceOrDispatch",
+      "NativeBrowserOrInstalledPackages",
+      "BroaderDEV052AcceptanceAndRuntimeAliasBehavior"
+    ],
+    "stages": [
+      "strict",
+      "build",
+      "typescript-controls",
+      "python-controls"
+    ],
+    "commit": "a3970b0f66d1adad8ab2b7824cd8d2e1727cb161",
+    "scope": "Read-only Python and TypeScript StationTest list and exact revision reads, controlled responses with real SDKs.",
+    "python": 11,
+    "typescript": 11
+  },
+  "guide": {
+    "report": ".local/qualification/dev106-tariff-guide-jkqcw_bc/report.json",
+    "sha256": "22c515722775894143a6a148d56fdc9fae6b550ca49e5f2c445591fc5d3e3b3f",
+    "notRun": [
+      "LiveAccount",
+      "Browser",
+      "InstalledSite",
+      "Publication"
+    ],
+    "commit": "37a56732e123da72e740749793c0042b4988ddd8",
+    "route": "/docs/test-tariffs",
+    "scope": "Isolated static render of the public routes and search module. Four guide checks and five DOM fixtures. Exact example sources and eight links checked. No publication.",
+    "guides": 23
+  }
+}
