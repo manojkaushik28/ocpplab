@@ -78,7 +78,7 @@
     "DEV-106": "Complete remaining solution, integration and resource pages, authorship, release notes, accessibility and public release acceptance."
   },
   "continuation": "Continue through unblocked tasks in dependency order; retain incomplete checks and existing activation/deployment gates.",
-  "activeUIChange": "The live 8787 site now includes the updated sign-in panel, grouped navigation, station counts, overview search and run filters. The API remains local-v1.28. The live local portal on port 8787 serves the updated EV Lab wordmark, light and dark palettes, account layout and inline onboarding feedback. Keycloak serves the rebuilt EV Lab login theme. The isolated preview passed 126 Chrome checks at 320, 390 and 1280 pixels. Eleven route and HTTP checks passed against the installed local-v1.28 site. Previous checks apply to their original builds. Final isolated V5 local-validation browser workflow passes ten mandatory checks including375px/reduced-motion and keyboard review; its actual200percent zoom remainsNotRun. Historical codex-neutral@1 Team/result/journal zoom/AX observations stay scoped to those older components and do not qualify this mounted workflow. Full AT/contrast/OS-egress and every role/state remain open.",
+  "activeUIChange": "The live 8787 UI passed 41 signed-in Chrome checks with a new local MFA administrator and workspace. The EV Lab Keycloak theme now handles email-first registration without a missing-field error. The live 8787 site now includes the updated sign-in panel, grouped navigation, station counts, overview search and run filters. The API remains local-v1.28. The live local portal on port 8787 serves the updated EV Lab wordmark, light and dark palettes, account layout and inline onboarding feedback. Keycloak serves the rebuilt EV Lab login theme. The isolated preview passed 126 Chrome checks at 320, 390 and 1280 pixels. Eleven route and HTTP checks passed against the installed local-v1.28 site. Previous checks apply to their original builds. Final isolated V5 local-validation browser workflow passes ten mandatory checks including375px/reduced-motion and keyboard review; its actual200percent zoom remainsNotRun. Historical codex-neutral@1 Team/result/journal zoom/AX observations stay scoped to those older components and do not qualify this mounted workflow. Full AT/contrast/OS-egress and every role/state remain open.",
   "browserPermission": "Owner explicitly approved browser testing of local disposable workspaces, desktop/mobile/forms/keyboard/themes.",
   "modelSelection": {
     "provider": "anthropic",
@@ -1465,5 +1465,6 @@
   "workspaceAndRetainedTraceReads": "docs/planning/evidence/dev045-dev081-dev088-read-recovery.json",
   "fleetRetryAndClientExamples": "docs/planning/evidence/dev081-dev091-fleet-retry-and-examples.json",
   "energyAndTraceDeveloperGuide": "docs/planning/evidence/dev093-dev106-energy-and-trace-guide.json",
-  "workspaceUIReview": "docs/planning/evidence/dev033-workspace-overview.json"
+  "workspaceUIReview": "docs/planning/evidence/dev033-workspace-overview.json",
+  "liveWorkspaceUIReview": "docs/planning/evidence/dev033-live-workspace.json"
 }

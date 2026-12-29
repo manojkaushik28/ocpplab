@@ -7,7 +7,7 @@
   "sources": {
     "docs/10_delivery_and_acceptance.md": "d6c57eed7f3c105f411af0b7fa2b1c4cb399ff8f872f360a995d6b38e96206e2",
     "docs/05_non_functional_requirements.md": "8078692be24f16470e542abffffe282103e82aa852982ba58cacaf676bcabfb5",
-    "docs/planning/tasks.json": "bc5f6c4b42acf265bdd090e557e23a1de83d1fe9906c6efe5538e133179c7840"
+    "docs/planning/tasks.json": "87e13e41033185f45a6ac553ef607289285a0bfbb92db214c187440aa68c824a"
   },
   "scenarioBranches": [
     {
@@ -124,6 +124,10 @@
         {
           "path": "docs/planning/evidence/dev033-docs-viewer.json",
           "sha256": "96a5e4b235e82f19bd0c0be18c8ab16542121975f4765727a4e3f43f9ef19f0c"
+        },
+        {
+          "path": "docs/planning/evidence/dev033-live-workspace.json",
+          "sha256": "0e2bb0811777a62b69e39c410d2e3ca93c92fdeedee285ad5be135b88834c7c1"
         },
         {
           "path": "docs/planning/evidence/dev033-stale-contrast.json",
@@ -450,6 +454,10 @@
         {
           "path": "docs/planning/evidence/dev033-docs-viewer.json",
           "sha256": "96a5e4b235e82f19bd0c0be18c8ab16542121975f4765727a4e3f43f9ef19f0c"
+        },
+        {
+          "path": "docs/planning/evidence/dev033-live-workspace.json",
+          "sha256": "0e2bb0811777a62b69e39c410d2e3ca93c92fdeedee285ad5be135b88834c7c1"
         },
         {
           "path": "docs/planning/evidence/dev033-stale-contrast.json",
