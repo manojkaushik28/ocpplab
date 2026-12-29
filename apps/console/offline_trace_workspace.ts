@@ -114,20 +114,112 @@ export function mountTraceWorkspace(host:HTMLElement,context:TraceWorkspaceConte
  function clearExpired(){if(!selected||!selectedBudget)return;const record=selected;if(selectedBudget.remaining(clock())>0)return;clearContent();appendMetadata(record);details.append(n('p','Display budget exhausted. Lifecycle metadata above is from the last retrieval; current source availability requires a fresh request.'));if(c.role!=='Viewer')detailButtons(record);status.textContent='Saved trace display expired. Content cleared. Reopen only after fresh server access.';}
  function scheduleExpiry(){if(expiryTimer!==undefined)clearTimeout(expiryTimer);if(!selectedBudget||!selected||selected.evidenceState!=='Available')return;const remaining=selectedBudget.remaining(clock());if(remaining<=0){clearExpired();return;}expiryTimer=setTimeout(()=>{expiryTimer=undefined;if(!active())return;try{guard();clearExpired();if(selected)scheduleExpiry();}catch{clearContent();pending=null;retry.hidden=true;status.textContent='Current access unavailable. Trace content cleared.';}},Math.min(remaining,30000));}
  function begin(){try{guard();}catch{clearContent();pending=null;retry.hidden=true;saved.replaceChildren();status.textContent='Current workspace access is unavailable. Trace content cleared.';return null;}controller?.abort();controller=new AbortController();epoch++;clearContent();refreshButton.disabled=true;upload.disabled=true;retry.disabled=true;host.setAttribute('aria-busy','true');return{generation:epoch,signal:controller.signal,started:clock()};}
- function finish(generation:number){if(!active()||generation!==epoch)return;refreshButton.disabled=false;upload.disabled=false;retry.disabled=false;host.setAttribute('aria-busy','false');}
- function failure(error:unknown,generation:number){if(!active()||generation!==epoch)return;clearContent();saved.replaceChildren();const e=error as {status?:number;code?:string};if(e.status===401||e.status===403){pending=null;retry.hidden=true;status.textContent='Current access is unavailable. Trace content cleared. Refresh this workspace after signing in.';}else if(e.status===409){status.textContent='The import changed. Refresh the saved list and inspect its current revision before trying again.';}else if(e.code==='TRACE_DISPLAY_EXPIRED'){status.textContent='Saved trace display expired. Content cleared. Reopen with fresh server access.';}else if(e.status===410){status.textContent='This import has expired or was deleted. Trace content cleared.';}else{status.textContent='Saved trace request unavailable or rejected. Content cleared. Retry explicitly; no operation was replayed automatically.';}status.focus();}
+ function finish(generation:number){if(!active()||generation!==epoch)return;refreshButton.disabled=false;upload.disabled=!!pending;retry.disabled=false;host.setAttribute('aria-busy','false');}
+ function failure(error:unknown,generation:number){
+  if(!active()||generation!==epoch)return;
+  clearContent();
+  saved.replaceChildren();
+  const e=error as {status?:number;code?:string};
+  let denied=e?.status===401||e?.status===403;
+  try{guard();}catch{denied=true;}
+  if(denied){
+   pending=null;
+   retry.hidden=true;
+   payloadCreate?.invalidate();
+   status.textContent='Current access is unavailable. Trace content cleared. Refresh this workspace after signing in.';
+  }else if(e?.status===409){
+   status.textContent='The import changed. Refresh the saved list and inspect its current revision before trying again.';
+  }else if(e?.code==='TRACE_DISPLAY_EXPIRED'){
+   status.textContent='Saved trace display expired. Content cleared. Reopen with fresh server access.';
+  }else if(e?.status===410){
+   status.textContent='This import has expired or was deleted. Trace content cleared.';
+  }else{
+   status.textContent='Saved trace request unavailable or rejected. Content cleared. Retry explicitly; no operation was replayed automatically.';
+  }
+  status.focus();
+ }
  function appendMetadata(record:TraceImportRecord){details.replaceChildren();const heading=n('h3','Saved trace '+record.id),summary=n('p',`${record.state} · ${record.evidenceState} · revision ${record.revision} · ${record.eventCount} events · ${record.byteLength} bytes`),expiry=n('p','Evidence expires '+record.expiresAt),coverage=n('p','Envelope view: envelope and correlation only · All bodies omitted · Wire schema not validated · Device effect and test acceptance not evaluated.');details.append(heading,summary,expiry,coverage);}
  function detailButtons(record:TraceImportRecord){const rendered=epoch;const bar=n('div');bar.className='actions';const available=record.evidenceState==='Available'&&remember(record).remaining(clock())>0;
   if(available&&c.role!=='Viewer'&&record.state==='Quarantined'){const review=n('button','Acknowledge omissions and review');review.type='button';review.className='button';review.addEventListener('click',()=>{if(active()&&rendered===epoch)void change('review',record);},{signal:events.signal});bar.append(review);}
-  if(c.role!=='Viewer'){const remove=n('button','Delete saved content');remove.type='button';remove.className='button';remove.addEventListener('click',()=>{if(active()&&rendered===epoch)void change('delete',record);},{signal:events.signal});bar.append(remove);}
+  if(c.role!=='Viewer'&&record.evidenceState!=='Deleted'){const remove=n('button','Delete saved content');remove.type='button';remove.className='button';remove.addEventListener('click',()=>{if(active()&&rendered===epoch)void change('delete',record);},{signal:events.signal});bar.append(remove);}
   if(available&&c.canExport&&record.state==='Reviewed'){const exportButton=n('button','Export sanitized envelopes');exportButton.type='button';exportButton.className='button';exportButton.addEventListener('click',()=>{if(active()&&rendered===epoch)void exportSaved(record);},{signal:events.signal});bar.append(exportButton);}details.append(bar);
  }
  function listRows(items:readonly TraceImportRecord[],truncated:boolean,start=clock()){const retained=new Set(items.map(item=>item.id));for(const id of observed.keys())if(!retained.has(id))observed.delete(id);for(const item of items)remember(item,start);saved.replaceChildren(n('h2','Saved imports'));if(!items.length)saved.append(n('p','No saved imports are available in this workspace.'));for(const item of items){const row=n('div');row.className='trace-import-row';const open=n('button',`${item.protocol} · ${item.state} · ${item.evidenceState} · ${item.eventCount} events · ${item.createdAt}`);open.type='button';open.className='button';open.setAttribute('aria-label','Open saved trace '+item.id);open.addEventListener('click',()=>{if(active()&&saved.contains(open))void openSaved(item);},{signal:events.signal});row.append(open);saved.append(row);}if(truncated)saved.append(n('p','The newest 200 imports are shown. Additional records are not loaded.'));}
- async function refresh(){const op=begin();if(!op)return;try{status.textContent='Loading saved imports…';const list=await client.list(op.signal);if(!active()||op.generation!==epoch)return;guard();listRows(list.items,list.truncated,op.started);status.textContent='Saved imports refreshed. Select an import to reopen it.';}catch(error){failure(error,op.generation);}finally{finish(op.generation);}}
+ async function refresh(){const op=begin();if(!op)return;try{status.textContent='Loading saved imports…';const list=await client.list(op.signal);if(!active()||op.generation!==epoch)return;guard();listRows(list.items,list.truncated,op.started);status.textContent=pending?'Saved imports refreshed. The original upload is still unconfirmed. Use Retry same sanitized upload to resolve it.':'Saved imports refreshed. Select an import to reopen it.';}catch(error){failure(error,op.generation);}finally{finish(op.generation);}}
  async function openSaved(record:TraceImportRecord){const op=begin();if(!op)return;status.textContent='Opening sanitized saved envelopes…';try{if(record.evidenceState!=='Available'||remember(record,op.started).remaining(clock())<=0){appendMetadata(record);if(c.role!=='Viewer')detailButtons(record);status.textContent='Saved content is unavailable under its display budget or last retrieval state. Only lifecycle metadata is shown.';return;}const detail=await client.get(record.id,op.signal);if(!active()||op.generation!==epoch)return;guard();selected=detail.record;selectedBudget=remember(selected,op.started);if(selectedBudget.remaining(clock())<=0){clearExpired();return;}appendMetadata(selected);detailButtons(selected);selectedBundle=detail.bundle;viewer.reopenText(detail.bundle);if(selected.state==='Reviewed')attachComparison(selected,detail.bundle);attachPayloadDetails(selected);scheduleExpiry();status.textContent=`Opened ${selected.state} import. Playback remains local and sends no protocol traffic.`;}catch(error){failure(error,op.generation);}finally{finish(op.generation);}}
- async function save(retryPending=false){const bundle=retryPending?pending?.bundle:viewer.sanitizedText();if(!bundle){status.textContent='Review trace text locally before saving its sanitized envelopes.';status.focus();return;}const op=begin();if(!op)return;if(!retryPending)pending={bundle,key:crypto.randomUUID()};const attempt=pending!;retry.hidden=false;status.textContent='Saving sanitized envelopes to quarantine…';try{const record=await client.create(attempt.bundle,attempt.key,op.signal);if(!active()||op.generation!==epoch)return;guard();pending=null;retry.hidden=true;selected=record;selectedBudget=remember(record,op.started);appendMetadata(record);detailButtons(record);scheduleExpiry();status.textContent='Sanitized import saved in quarantine. Reopen it, inspect omissions, then explicitly review.';const list=await client.list(op.signal);if(active()&&op.generation===epoch){guard();listRows(list.items,list.truncated,op.started);}}catch(error){failure(error,op.generation);}finally{finish(op.generation);}}
- async function change(kind:'review'|'delete',record:TraceImportRecord){const op=begin();if(!op)return;status.textContent=kind==='review'?'Reviewing the selected revision…':'Deleting saved content…';try{const result=await client[kind](record,op.signal);if(!active()||op.generation!==epoch)return;guard();selected=result;selectedBudget=remember(result,op.started);appendMetadata(result);if(kind==='review')detailButtons(result);scheduleExpiry();status.textContent=kind==='review'?'Reviewed: omissions acknowledged. No protocol or test verdict was created.':'Saved content deleted. Content-free lifecycle metadata is retained.';const list=await client.list(op.signal);if(active()&&op.generation===epoch){guard();listRows(list.items,list.truncated,op.started);}}catch(error){failure(error,op.generation);}finally{finish(op.generation);}}
+ // A failed list read cannot undo a confirmed write or authorize another write.
+ async function afterMutation(record:TraceImportRecord,op:NonNullable<ReturnType<typeof begin>>,message:string){
+  selected=record;
+  selectedBudget=remember(record,op.started);
+  appendMetadata(record);
+  if(record.evidenceState==='Available')detailButtons(record);
+  scheduleExpiry();
+  status.textContent=message;
+  try{
+   const list=await client.list(op.signal);
+   if(!active()||op.generation!==epoch)return;
+   guard();
+   listRows(list.items,list.truncated,op.started);
+   const latest=list.items.find(item=>item.id===record.id);
+   if(latest && (latest.revision!==record.revision || latest.evidenceState!==record.evidenceState || latest.state!==record.state)){
+    clearContent();
+    status.textContent=message+' The saved list shows a later state. Reopen the current import before acting.';
+   }
+  }catch(error){
+   if(!active()||op.generation!==epoch)return;
+   const statusCode=(error as {status?:number})?.status;
+   if(statusCode===401||statusCode===403){failure(error,op.generation);return;}
+   try{guard();}catch{failure({status:403},op.generation);return;}
+   clearContent();
+   saved.replaceChildren();
+   status.textContent=message+' Saved-list refresh failed. Refresh saved imports before any further action.';
+  }
+  status.focus();
+ }
+ async function save(retryPending=false){
+  if(!active() || (retryPending?!pending:!!pending))return;
+  const bundle=retryPending?pending!.bundle:viewer.sanitizedText();
+  if(!bundle){status.textContent='Review trace text locally before saving its sanitized envelopes.';status.focus();return;}
+  const op=begin();if(!op)return;
+  if(!retryPending)pending={bundle,key:crypto.randomUUID()};
+  const attempt=pending!;
+  retry.hidden=false;
+  status.textContent='Saving sanitized envelopes to quarantine…';
+  try{
+   const record=await client.create(attempt.bundle,attempt.key,op.signal);
+   if(!active()||op.generation!==epoch)return;
+   guard();
+   pending=null;
+   retry.hidden=true;
+   const message=record.evidenceState!=='Available'
+    ?'Original import '+record.id+' is '+record.evidenceState+'. No content was restored.'
+    :record.state==='Reviewed'
+     ?'Original import '+record.id+' was already reviewed. Reopen the retained import.'
+     :'Sanitized import '+record.id+' saved in quarantine. Reopen it, inspect omissions, then explicitly review.';
+   await afterMutation(record,op,message);
+  }catch(error){
+   if(!active()||op.generation!==epoch)return;
+   const code=(error as {status?:number})?.status;
+   if(!retryPending && (code===400||code===413||code===422)){pending=null;retry.hidden=true;}
+   failure(error,op.generation);
+   if(pending)status.textContent+=' The original upload is unconfirmed. Retry only the same sanitized upload.';
+  }finally{finish(op.generation);}
+ }
+ async function change(kind:'review'|'delete',record:TraceImportRecord){
+  const op=begin();if(!op)return;
+  status.textContent=kind==='review'?'Reviewing the selected revision…':'Deleting saved content…';
+  try{
+   const result=await client[kind](record,op.signal);
+   if(!active()||op.generation!==epoch)return;
+   guard();
+   const message=kind==='review'
+    ?'Reviewed '+result.id+'. Omissions acknowledged. No protocol or test verdict was created.'
+    :'Saved content for '+result.id+' deleted. Content-free lifecycle metadata is retained.';
+   await afterMutation(result,op,message);
+  }catch(error){failure(error,op.generation);}
+  finally{finish(op.generation);}
+ }
  async function exportSaved(record:TraceImportRecord){const op=begin();if(!op)return;status.textContent='Checking current export access…';try{const bundle=await client.export(record,op.signal);if(!active()||op.generation!==epoch)return;guard();if(remember(record,op.started).remaining(clock())<=0)throw Error('Trace display expired.');const url=URL.createObjectURL(new Blob([bundle],{type:'application/json'})),link=n('a');link.href=url;link.download='sanitized-trace-'+record.id+'.json';try{link.click();}finally{URL.revokeObjectURL(url);}status.textContent='Sanitized envelope export prepared. No raw bodies or original identifiers are included.';}catch(error){failure(error,op.generation);}finally{finish(op.generation);}}
  function dispose(){if(disposed||owners.get(host)!==dispose)return;controller?.abort();epoch++;pending=null;payloadCreate?.dispose();payloadCreate=undefined;clearContent();observed.clear();saved.replaceChildren();viewer?.dispose();events.abort();disposed=true;owners.delete(host);status.textContent='Trace workspace closed. Local content cleared.';}
- owners.set(host,dispose);viewer=mountOfflineTrace(local,()=>{guard();if(selectedBudget&&selectedBudget.remaining(clock())<=0){clearExpired();throw Error('Trace expired.');}},()=>invalidateComparison());refreshButton.addEventListener('click',()=>void refresh(),{signal:events.signal});upload.addEventListener('click',()=>void save(),{signal:events.signal});retry.addEventListener('click',()=>void save(true),{signal:events.signal});doc.defaultView?.addEventListener('pagehide',dispose,{signal:events.signal});doc.addEventListener?.('visibilitychange',()=>{if(doc.hidden){controller?.abort();epoch++;clearContent();payloadCreate?.invalidate();pending=null;retry.hidden=true;refreshButton.disabled=false;upload.disabled=false;retry.disabled=false;host.setAttribute('aria-busy','false');status.textContent='Trace content cleared while the page is hidden.';}else clearExpired();},{signal:events.signal});doc.defaultView?.addEventListener('pageshow',()=>clearExpired(),{signal:events.signal});doc.defaultView?.addEventListener('focus',()=>clearExpired(),{signal:events.signal});if(features?.localPayloadValidation){const disclosure=n('details'),summary=n('summary','Validate fields on the local server (optional)'),createHost=n('section');disclosure.append(summary,createHost);host.insertBefore(disclosure,saved);payloadCreate=mountTracePayloadCreate(createHost,c,payloadRequest,currentPayload,features.destination,async record=>{await refresh();if(!active())return;currentPayload();await openSaved(record);});}void refresh();return Object.freeze({dispose,refresh});
+ owners.set(host,dispose);viewer=mountOfflineTrace(local,()=>{guard();if(selectedBudget&&selectedBudget.remaining(clock())<=0){clearExpired();throw Error('Trace expired.');}},()=>invalidateComparison());refreshButton.addEventListener('click',()=>void refresh(),{signal:events.signal});upload.addEventListener('click',()=>void save(),{signal:events.signal});retry.addEventListener('click',()=>void save(true),{signal:events.signal});doc.defaultView?.addEventListener('pagehide',dispose,{signal:events.signal});doc.addEventListener?.('visibilitychange',()=>{if(doc.hidden){controller?.abort();epoch++;clearContent();payloadCreate?.invalidate();pending=null;retry.hidden=true;refreshButton.disabled=false;upload.disabled=!!pending;retry.disabled=false;host.setAttribute('aria-busy','false');status.textContent='Trace content cleared while the page is hidden.';}else clearExpired();},{signal:events.signal});doc.defaultView?.addEventListener('pageshow',()=>clearExpired(),{signal:events.signal});doc.defaultView?.addEventListener('focus',()=>clearExpired(),{signal:events.signal});if(features?.localPayloadValidation){const disclosure=n('details'),summary=n('summary','Validate fields on the local server (optional)'),createHost=n('section');disclosure.append(summary,createHost);host.insertBefore(disclosure,saved);payloadCreate=mountTracePayloadCreate(createHost,c,payloadRequest,currentPayload,features.destination,async record=>{await refresh();if(!active())return;currentPayload();await openSaved(record);});}void refresh();return Object.freeze({dispose,refresh});
 }

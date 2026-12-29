@@ -88,7 +88,7 @@ async function setup(options:Options={}){
  const button=(label:string)=>host.querySelectorAll('button').find(n=>n.textContent===label)!;
  const select=()=>host.querySelector<ControlledNode>('button[aria-label="Open saved trace '+id+'"]')!.click();
  const file=()=>host.querySelector<ControlledNode>('input')!;
- await view.refresh();select();await until(()=>host.textContent.includes('Opened '));
+ await view.refresh();select();await until(()=>host.textContent.includes('Opened ')||host.textContent.includes('unavailable or rejected'));
  const compare=()=>button('Compare two replays').click();
  const download=()=>button('Download replay comparison');
  return {host,doc,calls,view,button,select,file,compare,download,deny(){allowed=false;},close(){view.dispose();globalThis.setTimeout=oldTimer;globalThis.clearTimeout=oldClear;}};
@@ -115,8 +115,8 @@ test('Viewer can compare reviewed evidence without gaining export',()=>using(asy
  assert(s.download().hidden&&s.download().disabled);
  s.download().click();assert(!s.calls.some(path=>path.endsWith('/export')));
 },{role:'Viewer',canExport:false}));
-test('a mismatched stored digest clears saved content',()=>using(async s=>{
- s.compare();await until(()=>s.host.textContent.includes('digest does not match'));
+test('a mismatched stored digest blocks opening the trace and comparison',()=>using(async s=>{
+ assert(s.host.textContent.includes('unavailable or rejected'));
  assert(!s.host.querySelector('table')&&!s.download());
 },{record:{digest:'0'.repeat(64)}}));
 test('an explicit export checks access, revokes the URL and verifies a reopened manifest offline',()=>using(async s=>{

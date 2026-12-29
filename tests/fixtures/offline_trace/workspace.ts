@@ -20,9 +20,29 @@ async function expiryFixture(body:(f:any)=>Promise<void>){
  Date.now=()=>wall;Object.defineProperty(globalThis,'performance',{configurable:true,value:{now:()=>mono}});globalThis.setTimeout=((fn:()=>void)=>{const id=next++;timers.set(id,fn);return id;}) as any;globalThis.clearTimeout=((id:number)=>{timers.delete(id);}) as any;
  const doc=new ControlledDocument(),host=doc.createElement('section');(doc as any).addEventListener=(event:string,fn:Function,options:unknown)=>doc.defaultView.addEventListener(event,fn,options);let reads=0,late=false,deliver:(v:unknown)=>void=()=>{};const record=baseRecord();
  const view=mountTraceWorkspace(host as unknown as HTMLElement,c,async path=>{if(path.endsWith('/trace-imports'))return{items:[record],limit:200,truncated:false};reads++;if(late)return new Promise(r=>{deliver=r;});return{record,bundle};},()=>{});
- const flush=async()=>{for(let i=0;i<16;i++)await Promise.resolve();};
+ const flush=async()=>{for(let i=0;i<4;i++)await new Promise<void>(resolve=>setImmediate(resolve));};
  try{await view.refresh();await body({doc,host,view,timers,flush,get reads(){return reads;},advance(ms:number){wall+=ms;mono+=ms;},open(){const b=host.querySelectorAll<ControlledNode>('button').find(x=>x.getAttribute('aria-label')==='Open saved trace '+id);assert(b);b.click();},late(){late=true;},deliver(){deliver({record,bundle});}});}
  finally{view.dispose();Date.now=oldNow;if(descriptor)Object.defineProperty(globalThis,'performance',descriptor);globalThis.setTimeout=oldSet;globalThis.clearTimeout=oldClear;}
+}
+const settle=async()=>{for(let i=0;i<6;i++)await new Promise<void>(resolve=>setImmediate(resolve));};
+async function mutationFixture(body:(f:any)=>Promise<void>){
+ const doc=new ControlledDocument(),host=doc.createElement('section');
+ (doc as any).addEventListener=(event:string,fn:Function,options:unknown)=>doc.defaultView.addEventListener(event,fn,options);
+ const requests:{path:string;options:RequestInit}[]=[];
+ const response={list:async()=>({items:[baseRecord()],limit:200,truncated:false}) as any,
+  mutation:async()=>baseRecord() as any,allowed:true};
+ const view=mountTraceWorkspace(host as unknown as HTMLElement,c,async(path,options={})=>{
+  requests.push({path,options});
+  if(options.method)return response.mutation();
+  if(path.endsWith('/trace-imports'))return response.list();
+  return {record:baseRecord(),bundle};
+ },()=>{if(!response.allowed)throw Error('Access lost');});
+ const button=(name:string)=>host.querySelectorAll<ControlledNode>('button').find(b=>b.textContent===name)!;
+ const click=async(name:string)=>{button(name).click();await settle();};
+ const prepare=async(input=raw)=>{Object.assign(host.querySelector<ControlledNode>('textarea')!,{value:input});await click('Review locally');};
+ const open=async()=>{host.querySelector<ControlledNode>('button[aria-label="Open saved trace '+id+'"]')!.click();await settle();};
+ try{await settle();await body({host,doc,response,button,click,prepare,open,view,writes:()=>requests.filter(r=>r.options.method)});}
+ finally{view.dispose();}
 }
 async function main(){
  await test(()=>assert.equal(parseTraceRecord(baseRecord(),c).id,id));
@@ -55,6 +75,134 @@ async function main(){
  await test(()=>expiryFixture(async f=>{f.open();await f.flush();f.doc.hidden=true;f.doc.defaultView.emit('visibilitychange');assert.equal(f.host.querySelectorAll('table').length,0);assert.equal(f.timers.size,0);assert(f.host.textContent.includes('page is hidden'));}));
  await test(()=>expiryFixture(async f=>{f.late();f.open();await f.flush();f.doc.hidden=true;f.doc.defaultView.emit('visibilitychange');f.deliver();await f.flush();assert.equal(f.host.querySelectorAll('table').length,0);assert(!f.host.textContent.includes('Opened Quarantined'));assert(f.host.textContent.includes('page is hidden'));}));
  await test(()=>expiryFixture(async f=>{f.open();await f.flush();assert.equal(f.reads,1);f.open();await f.flush();assert.equal(f.reads,2);assert(f.host.textContent.includes('Opened Quarantined'));}));
+ await test(()=>mutationFixture(async f=>{
+  await f.prepare();
+  f.response.mutation=async()=>{throw Object.assign(Error('Response lost'),{status:503});};
+  await f.click('Save sanitized review');
+  assert(f.button('Save sanitized review').disabled);
+  assert(!f.button('Retry same sanitized upload').hidden);
+  await f.prepare(raw.replace('Heartbeat','BootNotification'));
+  await f.click('Save sanitized review');
+  assert.equal(f.writes().length,1);
+  await f.view.refresh();
+  assert(f.button('Save sanitized review').disabled);
+  f.response.mutation=async()=>baseRecord();
+  await f.click('Retry same sanitized upload');
+  const [first,second]=f.writes();
+  assert.equal(first.options.body,second.options.body);
+  assert.equal(JSON.parse(first.options.body).bundle,bundle);
+  assert.equal(new Headers(first.options.headers).get('Idempotency-Key'),new Headers(second.options.headers).get('Idempotency-Key'));
+  assert(!f.host.textContent.includes('secret'));
+  assert(f.button('Retry same sanitized upload').hidden);
+  assert(!f.button('Save sanitized review').disabled);
+ }));
+ await test(()=>mutationFixture(async f=>{
+  await f.prepare();
+  f.response.list=async()=>{throw Error('List unavailable');};
+  await f.click('Save sanitized review');
+  assert.match(f.host.textContent,/saved in quarantine/);
+  assert.match(f.host.textContent,/Saved-list refresh failed/);
+  assert(f.host.textContent.includes(id));
+  assert(f.button('Retry same sanitized upload').hidden);
+  assert(!f.button('Acknowledge omissions and review'));
+  f.response.list=async()=>({items:[baseRecord()],limit:200,truncated:false});
+  await f.click('Refresh saved imports');
+  await f.open();
+  assert.equal(f.writes().length,1);
+  assert(f.button('Acknowledge omissions and review'));
+ }));
+ await test(()=>mutationFixture(async f=>{
+  await f.open();
+  f.response.list=async()=>{throw Error('List unavailable');};
+  f.response.mutation=async()=>({...baseRecord(),revision:2,state:'Reviewed',reviewedAt:'2026-01-01T00:01:00Z',reviewedBy:'operator'});
+  await f.click('Acknowledge omissions and review');
+  assert(f.host.textContent.includes('Reviewed '+id));
+  assert(f.host.textContent.includes('Saved-list refresh failed'));
+  assert(!f.button('Export sanitized envelopes'));
+  assert.equal(f.writes().length,1);
+ }));
+ await test(()=>mutationFixture(async f=>{
+  await f.open();
+  f.response.list=async()=>{throw Error('List unavailable');};
+  f.response.mutation=async()=>({...baseRecord(),revision:2,evidenceState:'Deleted',deletedAt:'2026-01-01T00:01:00Z'});
+  await f.click('Delete saved content');
+  assert(f.host.textContent.includes('Saved content for '+id+' deleted'));
+  assert(!f.button('Delete saved content'));
+  assert.equal(f.writes().length,1);
+ }));
+ await test(()=>mutationFixture(async f=>{
+  await f.prepare();
+  f.response.list=async()=>{throw Object.assign(Error('Access lost'),{status:403});};
+  await f.click('Save sanitized review');
+  assert(!f.host.textContent.includes(id));
+  assert(f.host.textContent.includes('Current access is unavailable'));
+  assert(f.button('Retry same sanitized upload').hidden);
+ }));
+ await test(()=>mutationFixture(async f=>{
+  await f.prepare();
+  f.response.mutation=async()=>{throw Error('Lost response');};
+  await f.click('Save sanitized review');
+  f.doc.hidden=true;
+  f.doc.defaultView.emit('visibilitychange');
+  assert(f.button('Retry same sanitized upload').hidden);
+  await f.click('Retry same sanitized upload');
+  assert.equal(f.writes().length,1);
+ }));
+ await test(()=>mutationFixture(async f=>{
+  await f.prepare();
+  f.response.mutation=async()=>({...baseRecord(),revision:2,evidenceState:'Deleted',deletedAt:'2026-01-01T00:01:00Z'});
+  await f.click('Save sanitized review');
+  assert(f.host.textContent.includes('is Deleted'));
+  assert(!f.host.textContent.includes('saved in quarantine'));
+  assert(!f.button('Acknowledge omissions and review'));
+  assert(!f.button('Delete saved content'));
+ }));
+ await test(async()=>{
+  const changed=canonicalTraceEnvelopes(importTraceEnvelopes(raw.replace('Heartbeat','Authorize')));
+  assert.equal(changed.length,bundle.length);
+  const client=traceImportClient(c,async(path,options)=>{
+   if(options?.method)return {...baseRecord(),digest:'0'.repeat(64)};
+   if(path.endsWith('/export'))return JSON.parse(changed);
+   return {record:baseRecord(),bundle:changed};
+  },()=>{});
+  await assert.rejects(client.create(bundle,'original',signal()));
+  await assert.rejects(client.get(id,signal()));
+  await assert.rejects(client.export({...baseRecord(),state:'Reviewed'} as any,signal()));
+ });
+ await test(async()=>{
+  const original=parseTraceRecord(baseRecord(),c);
+  const foreign={...baseRecord(),id:'00000000-0000-4000-8000-000000000001',revision:2};
+  const client=traceImportClient(c,async(_path,options)=>options?.method==='DELETE'
+   ?{...foreign,evidenceState:'Deleted',deletedAt:'2026-01-01T00:01:00Z'}
+   :{...foreign,state:'Reviewed',reviewedBy:'operator',reviewedAt:'2026-01-01T00:01:00Z'},()=>{});
+  await assert.rejects(client.review(original,signal()));
+  await assert.rejects(client.delete(original,signal()));
+ });
+ await test(()=>mutationFixture(async f=>{
+  await f.prepare();
+  f.response.mutation=async()=>{f.response.allowed=false;return baseRecord();};
+  await f.click('Save sanitized review');
+  assert(!f.host.textContent.includes(id));
+  assert(f.button('Retry same sanitized upload').hidden);
+  assert(f.host.textContent.includes('Current access is unavailable'));
+  assert.equal(f.writes().length,1);
+ }));
+ await test(()=>mutationFixture(async f=>{
+  await f.prepare();
+  f.response.list=async()=>({items:[{...baseRecord(),revision:2,evidenceState:'Deleted',deletedAt:'2026-01-01T00:01:00Z'}],limit:200,truncated:false});
+  await f.click('Save sanitized review');
+  assert(f.host.textContent.includes('The saved list shows a later state'));
+  assert(!f.button('Acknowledge omissions and review'));
+  assert(!f.button('Delete saved content'));
+ }));
+ await test(()=>mutationFixture(async f=>{
+  await f.prepare();
+  f.response.mutation=async()=>{throw Object.assign(Error('Too large'),{status:413});};
+  await f.click('Save sanitized review');
+  assert(f.button('Retry same sanitized upload').hidden);
+  assert(!f.button('Save sanitized review').disabled);
+  assert.equal(f.writes().length,1);
+ }));
  console.log(JSON.stringify({format:'offline-trace-workspace-controlled@1',checks,HTTP:false,PG:false,realIAM:false}));
 }
 void main().catch(e=>{console.error(e);process.exitCode=1;});

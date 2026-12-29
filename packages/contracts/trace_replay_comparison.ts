@@ -13,15 +13,19 @@ const instances=new WeakSet<object>();
 const invalid=()=>new Error('TRACE_REPLAY_COMPARISON_UNAVAILABLE');
 /** SHA-256 covers only canonical sanitized text, never raw input or raw identities.
  * Standard WebCrypto is required; an unavailable digest fails closed. */
-export async function compareTraceReplays(trace:SanitizedTrace):Promise<TraceReplayComparison>{
- const canonical=canonicalTraceEnvelopes(trace),bytes=new TextEncoder().encode(canonical);
+export async function traceEnvelopeIdentity(trace:SanitizedTrace):Promise<TraceReplayComparison['source']>{
+ const bytes=new TextEncoder().encode(canonicalTraceEnvelopes(trace));
  if(bytes.length>TRACE_IMPORT_LIMITS.inputBytes)throw invalid();
- const first=replayTraceEnvelopes(trace),second=replayTraceEnvelopes(trace);
  const digest=await globalThis.crypto.subtle.digest('SHA-256',bytes);
  if(!(digest instanceof ArrayBuffer)||digest.byteLength!==32)throw invalid();
  const sha256=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+ return Object.freeze({format:'local-offline-trace-envelope@1',sha256,byteLength:bytes.length,protocol:trace.protocol,eventCount:trace.events.length});
+}
+export async function compareTraceReplays(trace:SanitizedTrace):Promise<TraceReplayComparison>{
+ const first=replayTraceEnvelopes(trace),second=replayTraceEnvelopes(trace);
+ const source=await traceEnvelopeIdentity(trace);
  const result:TraceReplayComparison=Object.freeze({format:'local-offline-trace-comparison@1',
-  source:Object.freeze({format:'local-offline-trace-envelope@1',sha256,byteLength:bytes.length,protocol:trace.protocol,eventCount:trace.events.length}),
+  source,
   mapping:Object.freeze({revision:'envelope-alias-and-order@1',order:'RecordedInputOrder',clock:'DeclaredUnverifiedUTC',payloadPolicy:'AllBodiesOmitted'}),
   replay:Object.freeze({revision:'envelope-fold@1',passes:2,comparison:'CompleteFinalStatesOnly',first,second,equal:JSON.stringify(first)===JSON.stringify(second)}),
   sourceAuthenticity:'NotAttested',payloadSchema:'NotEvaluated',deviceEffect:'NotEvaluated',testAcceptance:'NotEvaluated',network:'NoTransportAdapter'});
