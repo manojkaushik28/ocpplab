@@ -33,6 +33,7 @@ export interface SessionHistoryQuery {stationId?:string;
  cursor?:string;
  }
 export interface SessionSummary extends JsonRecord {id:string;
+ startCapturedAt?:string;
  runId:string;
  stationId:string;
  state:SessionTransactionState;
@@ -100,6 +101,16 @@ export class LabError extends Error {
  constructor(public code:string,message:string,public status=0,public fieldErrors:Record<string,string>={},public requestId='',public retryable=false){super(message);}
 }
 function checkRequestSignal(signal?:AbortSignal):void {if(signal?.aborted)throw new LabError('ABORTED','Client request stopped; no server cancellation was requested. A mutation may have committed.');}
+// The API accepts UTC Z through milliseconds and normalizes with toISOString().
+function canonicalSessionRange(input:string|undefined):string|null {
+ if(input===undefined||input==='')return null;
+ const date=new Date(input);
+ if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(input)||
+  !Number.isFinite(date.getTime())||date.toISOString().slice(0,19)!==input.slice(0,19)) {
+  throw new LabError('INVALID_RESPONSE','Session selected range cannot be matched.');
+ }
+ return date.toISOString();
+}
 export function requireCompletePass(run:Run):void {
  if(run.state!=='Passed' || run.gate!=='Passed' || !['Complete','NotNeeded'].includes(run.cleanup) || run.evidenceState!=='Available' || !run.checks?.length || run.checks.some(c=>!c.passed || !c.frameSequence)) throw new LabError('RUN_GATE_BLOCKED','Run did not satisfy execution, evidence and cleanup gates.');
 }
@@ -221,7 +232,8 @@ export class Client {
   const validPage=object(value.query) && object(value.denominator) && Array.isArray(value.items) &&
    Number.isSafeInteger(value.matchedCount) && value.matchedCount>=0 &&
    Number.isSafeInteger(value.returnedCount) && value.returnedCount===value.items.length &&
-   value.matchedCount>=value.returnedCount && value.denominator.matched===value.matchedCount &&
+   value.matchedCount>=value.returnedCount && value.items.length<=(original.limit??25) &&
+   (value.nextCursor===null||value.items.length>0) && value.denominator.matched===value.matchedCount &&
    value.denominator.loaded===value.returnedCount && (value.nextCursor===null ||
     typeof value.nextCursor==='string'&&value.nextCursor.length>0&&value.nextCursor.length<=64);
   if(!validPage)throw new LabError('INVALID_RESPONSE','Session page query, counts or cursor are unavailable.');
@@ -230,10 +242,27 @@ export class Client {
     throw new LabError('INVALID_RESPONSE','Session filter response changed.');
    }
   }
+  const selectedBounds:{from?:string|null;to?:string|null}={};
+  if(original.from!==undefined||original.to!==undefined) {
+   for(const field of ['from','to']as const) {
+    selectedBounds[field]=canonicalSessionRange(original[field]);
+    // Lists echo empty bounds as '', unlike detail range nulls.
+    if(value.query[field]!== (selectedBounds[field]??'')) {
+     throw new LabError('INVALID_RESPONSE','Session list capture range changed.');
+    }
+   }
+  }
   const rowFilters=[['transactionState','state'],['runState','runState'],['stationId','stationId'],['runId','runId']]as const;
   for(const item of value.items) {
    if(!object(item)||item.source!=='Simulated'||typeof item.id!=='string') {
     throw new LabError('INVALID_RESPONSE','Session item identity/source is unavailable.');
+   }
+   if(selectedBounds.from||selectedBounds.to) {
+    const captured=canonicalSessionRange(item.startCapturedAt);
+    if(captured===null||(selectedBounds.from&&captured<selectedBounds.from)||
+     (selectedBounds.to&&captured>selectedBounds.to)) {
+     throw new LabError('INVALID_RESPONSE','Session item start-capture range changed.');
+    }
    }
    for(const [filter,field]of rowFilters) {
     if(original[filter]!==undefined && original[filter]!=='' && item[field]!==original[filter]) {
@@ -246,7 +275,8 @@ export class Client {
  sessionHistoryPages(query:SessionHistoryQuery={},signal?:AbortSignal):AsyncGenerator<SessionHistoryPage> {
   const original={...query},context=this.sessionContext(),client=this;
   return(async function*(){
-   const seen=new Set<string>();
+   // A resumed cursor already belongs to this chain; never refetch it.
+   const seen=new Set<string>(original.cursor?[original.cursor]:[]);
    while(true) {
     if(context!==client.sessionContext()) {
      throw new LabError('CLIENT_CONTEXT_CHANGED','Session scope changed; start a separate query explicitly.');
@@ -273,19 +303,8 @@ export class Client {
    Array.isArray(value.measurements.points) && value.measurements.points.length<=2048 &&
    object(value.range) && value.range.returnedPoints===value.measurements.points.length;
   if(!validDetail)throw new LabError('INVALID_RESPONSE','Original session detail identity/source or points changed.');
-  // The API dateField accepts UTC Z with at most millisecond precision and
-  // echoes Date.toISOString(), including .000 for a whole-second input.
-  const canonical=(input:string|undefined):string|null=>{
-   if(input===undefined||input==='')return null;
-   const date=new Date(input);
-   if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(input) ||
-    !Number.isFinite(date.getTime()) || date.toISOString().slice(0,19)!==input.slice(0,19)) {
-    throw new LabError('INVALID_RESPONSE','Session selected range cannot be matched.');
-   }
-   return date.toISOString();
-  };
   for(const name of ['from','to']as const) {
-   if(value.range[name]!==canonical(selected[name])) {
+   if(value.range[name]!==canonicalSessionRange(selected[name])) {
     throw new LabError('INVALID_RESPONSE','Session returned range changed.');
    }
   }

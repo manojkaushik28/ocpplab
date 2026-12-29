@@ -5,7 +5,7 @@ import math
 import threading
 from datetime import datetime
 from dataclasses import dataclass
-from typing import Literal, TypedDict, Any, Iterator
+from typing import Literal, TypedDict, Any, Iterator, NotRequired
 from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
@@ -49,6 +49,7 @@ SessionTransactionState=Literal['Start failed','Start rejected','Start unconfirm
 SessionHistoryQuery=TypedDict('SessionHistoryQuery',{'stationId':str,'runId':str,'runState':SessionRunState,'transactionState':SessionTransactionState,'from':str,'to':str,'limit':int,'cursor':str},total=False)
 class SessionSummary(TypedDict):
     id:str
+    startCapturedAt:NotRequired[str]
     runId:str
     stationId:str
     state:SessionTransactionState
@@ -137,6 +138,8 @@ class SessionHistory:
                     and type(value.get('matchedCount'))is int and value['matchedCount']>=0
                     and type(value.get('returnedCount'))is int and value['returnedCount']==len(items)
                     and value['matchedCount']>=len(items)
+                    and len(items)<=original.get('limit',25)
+                    and (cursor is None or len(items)>0)
                     and type(denominator.get('matched'))is int
                     and denominator['matched']==value['matchedCount']
                     and type(denominator.get('loaded'))is int and denominator['loaded']==len(items)
@@ -146,11 +149,24 @@ class SessionHistory:
         for field in('transactionState','runState','stationId','runId','limit'):
             if field in original and value['query'].get(field)!=original[field]:
                 raise LabError('INVALID_RESPONSE','Session filter response changed.')
+        selected_bounds={}
+        if any(field in original for field in('from','to')):
+            for field in('from','to'):
+                selected_bounds[field]=self.canonical_range(original.get(field))
+                # Lists echo empty bounds as '', unlike detail range nulls.
+                if value['query'].get(field)!=(selected_bounds[field]or''):
+                    raise LabError('INVALID_RESPONSE','Session list capture range changed.')
         row_filters=(('transactionState','state'),('runState','runState'),
                      ('stationId','stationId'),('runId','runId'))
         for item in items:
             if not isinstance(item,dict)or item.get('source')!='Simulated'or not isinstance(item.get('id'),str):
                 raise LabError('INVALID_RESPONSE','Session item identity/source is unavailable.')
+            if any(selected_bounds.values()):
+                captured=self.canonical_range(item.get('startCapturedAt'))
+                if (captured is None
+                        or selected_bounds.get('from')and captured<selected_bounds['from']
+                        or selected_bounds.get('to')and captured>selected_bounds['to']):
+                    raise LabError('INVALID_RESPONSE','Session item start-capture range changed.')
             for query_field,row_field in row_filters:
                 if query_field in original and original[query_field]!='' and item.get(row_field)!=original[query_field]:
                     raise LabError('INVALID_RESPONSE','Session item/filter binding changed.')
@@ -160,7 +176,9 @@ class SessionHistory:
         original=dict(query or {})
         context=self.context()
         def iterate():
-            seen=set()
+            # A resumed cursor already belongs to this chain; never refetch it.
+            initial=original.get('cursor')
+            seen={initial}if isinstance(initial,str)and initial else set()
             while True:
                 if self.context()!=context:
                     raise LabError('CLIENT_CONTEXT_CHANGED','Session scope changed; start a separate query explicitly.')

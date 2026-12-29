@@ -110,3 +110,42 @@ functions against controlled transports, including rejected export and no
 fallback. The public guide publishes those same files verbatim. This additive
 example has no new live HTTP/IAM, entitlement, browser, native or installation
 qualification; earlier receipts retain their original scope.
+
+## Keep a session page query intact
+
+The typed `client.session_history.pages(query)` and
+`client.sessionHistory.pages(query, signal)` iterators preserve the original
+run/station/state, limit and range selection across each original cursor. They
+are lazy: advancing requests the next page; closing the Python iterator or
+returning the TypeScript iterator stops without another request. Keep the same
+explicit client scope. Independent iterators keep their own filters/cursor chain.
+
+For a list query, `from`/`to` select the **original start-request capture time** of
+each attempt. Whole seconds and fractions through milliseconds are normalized by
+the API to UTC millisecond strings. Returned query bounds and each row's
+`startCapturedAt` must agree with that selection. Bounds are inclusive; an omitted
+opposite bound stays empty in the list response. This differs from a detail or
+measurement-export range, which selects measurement points inside one attempt
+and uses nulls for omitted bounds. It is not a run-finish-time filter.
+
+Each page remains a current authorized observation. Counts may change between
+pages; do not sum page denominators or claim one stable snapshot. An empty final
+page after a cursor can still report nonzero matching records before that cursor.
+Null energy/power is not zero. The SDK rejects changed range echoes, out-of-range
+rows, a page larger than the original requested size (the existing API default is
+25), or an empty page claiming a continuation cursor. A resumed cursor that
+points to itself is rejected before yielding or fetching it again.
+
+A revoked/expired/stale/source-bound third page stops just like a first-page
+failure. Previously yielded pages remain older observations, not renewed access.
+There is no automatic restart, wider query, duplicate submission, detail/export
+fallback or empty-success substitution. After checking current legitimate access,
+explicitly start a separate first-page query when appropriate. No new grants,
+page/time/byte budgets or server behavior are introduced.
+
+`python3 -I -B tests/sdk_session_pages_test.py` exercises three-page traversal,
+query/response mutation, independent interleaving, inclusive/empty ranges,
+resumed loops, third-page refusals and consumer stop with actual SDKs and
+controlled transports, plus affected typed detail regressions. These checks do
+not run live HTTP/IAM, server cursor SQL, native clients or an installed-package
+matrix; existing historical receipts keep their original scopes.
