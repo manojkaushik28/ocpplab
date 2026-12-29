@@ -127,6 +127,19 @@ separate transport and guard expiry at 3,000 ms. The earlier Boot timeout
 remains ambiguous. This session passed startup, so its failure-only Boot
 observer was inactive.
 
+### Local-v1.34 command proof ordering
+
+The [current native attempt](planning/evidence/dev046-native-proof-order.json)
+again reached Ready and admitted GetVariables. The retained request appeared
+at both peers. The first source fault was `STORAGE_UNAVAILABLE`. The command
+recorded `TIMEOUT` with a reported wire send and no completed write proof.
+The station recorded no control receipt or reply plan. The runtime closed
+before the checkpoint. Finish and journal retrieval did not run.
+
+Four controlled tests cover the pending-proof ordering fix. They retain the
+original three-second deadline and reject late replies. The actual attempt
+left the storage cause unresolved.
+
 ## Repeat the finite native checks
 
 Use the approved local standards setup and pinned development dependencies

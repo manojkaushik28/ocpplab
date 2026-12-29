@@ -1,6 +1,6 @@
 # Original GetVariables failure observation
 
-The controlled reproducer in commit `af9d0c4` exercises the original runtime
+The historical controlled reproducer in commit `af9d0c4` exercises the original runtime
 at `5c926ec`. Use the existing selected private validation files in
 `.local/ocpp201-runtime` and Node 22.23.2 from the repository root.
 
@@ -53,3 +53,19 @@ or retention. A false recorded `written` beside `controlWritten=1` identifies
 a disagreement at observation time. It cannot establish the precise await,
 delivery or success. The controlled Python checks mock the database process
 and check SQL shape, attachment and output boundaries.
+
+## Current proof ordering
+
+The current test includes the corrected runtime. It checks four cases.
+At 2999 ms the reply is available. At 3000 ms the call stays timed out.
+The runtime waits for an already-started write proof under the original
+case limit, then records uncertainty with the written flag set. A failed
+proof or an exhausted case budget closes the command without a checkpoint.
+These are controlled results using volatile storage.
+
+The native local-v1.34 attempt reached Ready and admitted the original
+command. Its failure observation showed an outbound request and a station
+inbound frame with no control proof or receiver record. The first stored
+source fault was STORAGE_UNAVAILABLE. The uncertainty record contained
+TIMEOUT, written false and wireReported true. The runtime closed before
+Finish or journal retrieval. The exact storage failure remains unresolved.

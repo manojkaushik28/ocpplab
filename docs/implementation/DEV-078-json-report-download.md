@@ -41,3 +41,11 @@ Eleven Python and ten TypeScript report cases pass with actual client code, cont
 The permanent wrapper additionally emits/imports the TypeScript package in isolated output and imports a physical copy of the Python package. Node 22.23.2 is selected by fixed path/hash; Python and source hashes are recorded. All child groups use the existing bounded helper with 15-second stages and sustained 1 GiB floor. An initial fixture invocation used an incorrect copied path and the next found a Python syntax spacing error; both first artifacts remain separate. No product/API expectation was widened to pass them.
 
 No real credentials, sockets, service, remote connection, browser, native build or normal output replacement is used. Fresh receipts live under `.local/qualification/dev078-report-*`. Actual current-IAM HTTP, full response models, all report/download operations, published wheel/npm install and every runtime/OS remain unqualified. Integration needs only the two owned client modules and new tests/guide; generated catalog artifacts, shared API/contracts/migrations and distribution are unchanged.
+
+## Native client check
+
+The [local-v1.34 check](../planning/evidence/dev049-dev078-native-integration.json)
+used an explicit read and export grant in a disposable workspace. Each SDK
+downloaded the JSON evidence for the original internal run and checked the
+run identity, passing gate and complete evidence. After revocation both
+helpers returned HTTP 401. The test retained the report bytes in memory.

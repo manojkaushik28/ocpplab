@@ -1,0 +1,154 @@
+{
+  "format": "evlab-native-read-proof-order@1",
+  "status": "FailedClosedAfterCommandAdmission",
+  "source": "4ec0137076eb8448bcdb44a080a9ad052f1e80ee",
+  "catalog": "local-v1.34",
+  "operations": 133,
+  "schema": 54,
+  "scope": "One disposable Keycloak MFA administrator, original assessed ReadIndicator session and one GetVariables request. Native Perry. Approved RPC 3 seconds, case 30 seconds and run 300 seconds. A failure-only read checked the exact owner, original command, source and execution fence.",
+  "compile": {
+    "path": ".local/device-integrated-main-v11/compile-round1/report.json",
+    "sha256": "3622a498a50c20926d503070f9cabd38e22e0feec304e5c8e9a242680444f5b6"
+  },
+  "compileReview": {
+    "path": ".local/device-integrated-main-v11/review.json",
+    "sha256": "bfd55a6f66ff2eec3b8b966c4da00d3c1827d6ed28e6e4ec2938fc45c0d34cfd"
+  },
+  "packageReview": {
+    "path": ".local/device-current-v11/tools/package-review.json",
+    "sha256": "d24cd2fccf8ef95f967fcda441e925b270deb80cf4b426b287ea69c25a2c9a9e"
+  },
+  "ownerReview": {
+    "path": ".local/native-integrated-read-v11/review.json",
+    "sha256": "f04d9bfd6be1473e490ac09bfd357fc7b85da6c3eae5ea6f0d8cd019746c68be"
+  },
+  "preflight": {
+    "path": ".local/native-integrated-read-v11/preflight-report.json",
+    "sha256": "74d7530e49299910608c1b4514233a479d975235fe6f72a7a456abcbc59236c9"
+  },
+  "owner": {
+    "path": ".local/native-integrated-read-v11/round-6f50877db2b8/report.json",
+    "sha256": "6c7a63ddbe2668b858a785a0d3c89cc9e4540a01b972969d79c34cddd3a5b789"
+  },
+  "consumer": {
+    "path": ".local/native-integrated-read-v11/round-6f50877db2b8/read-command-consumer-report.json",
+    "sha256": "836085d8f3a896ff682c40465163e79094c8d61c9e72da4345690c215e4f5a86"
+  },
+  "sourceCount": 622,
+  "actualBundleInputs": 361,
+  "nativeSha256": "0f6ee08d8a1dbf27171ec6f41c087e137fa93275d8f5d8715252c58b7c7333e0",
+  "ready": true,
+  "sessionAdmissionHTTP": 202,
+  "getVariablesAdmissionHTTP": 202,
+  "commandCheckpoint": "FailedClosed",
+  "finish": "NotRun",
+  "journal": "NotRun",
+  "lastReadOnlyObservation": {
+    "steps": 0,
+    "effects": 0,
+    "commands": 1,
+    "resultRows": 0,
+    "ControlCore": 1,
+    "reservation": {
+      "state": "Executing",
+      "quality": "Observed",
+      "onlineReleased": true,
+      "executionReleased": false
+    },
+    "caseBindings": 1,
+    "runtimePhase": "Terminal",
+    "ControlWritten": 0,
+    "commandAliases": 1,
+    "runtimeCleanup": 1,
+    "ControlResponse": 0,
+    "caseCheckpoints": 0,
+    "ControlUncertain": 1,
+    "originalCommandLink": 0
+  },
+  "sqlObservations": 28,
+  "commandSourceLatch": {
+    "status": "Observed",
+    "written": false,
+    "replyPlan": 0,
+    "csmsInbound": 0,
+    "csmsOutbound": 1,
+    "replyWritten": 0,
+    "wireReported": true,
+    "uncertainCode": "TIMEOUT",
+    "controlWritten": 0,
+    "stationInbound": 1,
+    "controlReceived": 0,
+    "controlResponse": 0,
+    "stationOutbound": 0,
+    "wireAllocations": 1,
+    "firstSourceFault": "STORAGE_UNAVAILABLE"
+  },
+  "interpretation": "The CSMS outbound and station inbound frames were retained. The command proof and receiver record were absent. The first source fault was STORAGE_UNAVAILABLE. The uncertainty code was TIMEOUT with written false and wireReported true. The observation does not identify the specific failing SQL or prove the source of timing pressure. Online release was observed, execution release remained pending.",
+  "controlledProofOrder": {
+    "originalReproducer": "af9d0c4",
+    "fix": "e48d975",
+    "tests": 4,
+    "observations": [
+      "2999 ms reply",
+      "3000 ms timeout with ordered write proof",
+      "proof failure closed",
+      "case expiry closed"
+    ],
+    "runtimeChecks": 34,
+    "diagnosticControls": 6,
+    "volatileOnly": true
+  },
+  "normalActivated": false,
+  "seconds": 46.23,
+  "actualFunctionalWitnesses": {
+    "admissionHTTPStatus": 202,
+    "queuedReceiptValidated": true,
+    "originalReadyValidated": true,
+    "finishHTTPStatus": null,
+    "finishReceiptValidated": false,
+    "journalHTTPStatus": null,
+    "journalTruthAndCleanupValidated": false,
+    "storedWitnessesAreNotSuccessFallback": true
+  },
+  "startupDiagnostics": {
+    "kind": "ClosedMarkers",
+    "markers": [],
+    "invalidMarkers": 0,
+    "nonDiagnosticLinesExcluded": true
+  },
+  "cleanup": {
+    "main": {
+      "groupGone": true,
+      "listenerAbsent": true
+    },
+    "identity": {
+      "containersRemoved": true,
+      "volumesRemoved": true,
+      "networksRemoved": true,
+      "listenersAbsent": true,
+      "privateIdentitySettingsRemoved": true,
+      "ownDockerConfigRemoved": true
+    },
+    "pgStatusBeforeDelete": 3,
+    "database": {
+      "stopped": true,
+      "dataRemoved": true,
+      "socketRemoved": true,
+      "listenerAbsent": true
+    }
+  },
+  "independentCleanup": {
+    "portsAbsent": true,
+    "identityLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "mainGroupGone": true,
+    "databaseDataAbsent": true,
+    "socketAbsent": true
+  },
+  "sourceInputsUnchanged": true,
+  "protected164Unchanged": true,
+  "privateInputFilesAbsent": true
+}

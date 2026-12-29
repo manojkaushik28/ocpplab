@@ -14,7 +14,7 @@ An acknowledged start alone does not establish current charging. Missing energy 
 
 ## API and compatibility
 
-After catalog integration, an example request is `GET /v1/workspaces/{workspaceId}/environments/{environmentId}/session-history?runState=Passed&transactionState=Stop%20failed&limit=25`. The optional `transactionState` accepts the eight exact labels above. Omission preserves the previous query echo and SQL path. The DTO stays at `local-session-history@1`. Detail and export accept measurement ranges only.
+An example request is `GET /v1/workspaces/{workspaceId}/environments/{environmentId}/session-history?runState=Passed&transactionState=Stop%20failed&limit=25`. The optional `transactionState` accepts the eight exact labels above. Omission preserves the previous query echo and SQL path. The DTO stays at `local-session-history@1`. Detail and export accept measurement ranges only.
 
 The combined filters bind the opaque cursor to the requesting principal, workspace, environment and authority. A changed or omitted filter cannot adopt the cursor. Each page represents a fresh observation. The source remains simulated OCPP 1.6J retained evidence with `physicalSessions: false`.
 
@@ -33,4 +33,13 @@ node node_modules/typescript/bin/tsc -p tests/fixtures/session_filters/tsconfig.
 
 The 25 new scenarios exercise the actual query parser, handler, original exchange projection, cursor map and console controls with controlled database, authority, HTTP and DOM ports. The 20 existing run-state checks cover the previous list path. The state fixture writes source pins, process results and logs to `.local/qualification/dev049-states-*/report.json`.
 
-Central integration owns the catalog revision, query and response schemas, console revision header and generated clients. PostgreSQL execution, native compatibility, real current authority, browser behavior, accessibility and complete release acceptance remain separate verification steps.
+The [native local-v1.34 workflow](../planning/evidence/dev049-dev078-native-integration.json)
+used a Keycloak MFA administrator and an internal OCPP 1.6J run. PostgreSQL
+returned one acknowledged stop and zero failed stops. The earlier local-v1.33
+request retained its original query shape. An unknown state and a detail
+request with the list-only filter both returned HTTP 400.
+
+Chrome at 200% zoom applied the two filters, reset them and retained keyboard
+access to the result table. Both SDKs read the same matching session. Larger
+datasets, cursor aging, wider role coverage and assistive technology remain
+open.
