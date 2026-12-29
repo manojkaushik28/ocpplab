@@ -51,5 +51,15 @@ results.
 
 An isolated receipt under `.local/qualification/dev013-ui-*/report.json`
 records exact source hashes and bounded process cleanup. The existing
-backend retention qualification is separate. Current-account browser
-activation, full contrast, assistive technology and 200% zoom remain open.
+backend retention qualification is separate. Full contrast, assistive
+technology and 200% zoom remain open.
+
+## Native settings check
+
+A [disposable Keycloak MFA workspace](../planning/evidence/dev013-native-retention-recovery.json)
+held 5,001 synthetic audit records aged 91 days. The native API removed
+5,000 in the first batch. Chrome kept that receipt visible when the next
+read failed. **Refresh retention** showed one remaining record. The second
+batch removed it, but the response was interrupted. A fresh read confirmed
+zero eligible records. PostgreSQL recorded exactly two sweeps. The panel
+also passed a 375 px layout check.

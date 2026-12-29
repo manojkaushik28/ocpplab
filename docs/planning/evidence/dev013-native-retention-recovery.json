@@ -1,0 +1,163 @@
+{
+  "format": "evlab-native-retention-recovery@1",
+  "status": "PassedScopedWorkflow",
+  "scope": "Disposable native Perry with Keycloak MFA administrator, PostgreSQL schema 054 and Chrome. The fixture inserted 5001 synthetic audit entries aged 91 days in a new disposable workspace. Automatic sweep disabled.",
+  "nativeSource": "4689557ff50daefd7dea9b2444fcbf1e8b67d27c",
+  "consoleSource": "43b29f0923bddf6648ed3b6d95004666fde79536",
+  "nativeArtifact": {
+    "binary": ".local/device-integrated-main-v9/control-api",
+    "sha256": "51cccd2d96a8f590352380be7b2c23d67ad42f3a0fb958b965bde84cb8f2c65b",
+    "metadataSha256": "0e7e5f14453e4848dc53d0456346e161270684bdae1f9ff4aea1df99ea307156",
+    "sourceManifest": ".local/device-integrated-main-v9/source-pins.json",
+    "sourceManifestSha256": "d058b425b2b2c9eacf97e2a1335d89d73015e79a541e1b6bfc81c25c7b679818",
+    "catalogRevision": "local-v1.33",
+    "operations": 133,
+    "migrationCount": 54
+  },
+  "controlled": {
+    "path": "../ocpplab-cleanup-recovery/.local/qualification/dev013-ui-ddffc16b8828/report.json",
+    "sha256": "4a5ad9aba5cae91d18f50ecbfee96d421cae8252ef1ca06abefc5f7546d90597"
+  },
+  "controlledCases": 25,
+  "owner": {
+    "path": ".local/dev013-native-retention/round-733f98cec1da/report.json",
+    "sha256": "257fdd39a22d684acee3ba612c7cfd934f95c84288cc50f2043921d8e41eaaee"
+  },
+  "browser": {
+    "path": ".local/dev013-native-retention/round-733f98cec1da/browser-report.json",
+    "sha256": "af12b78888471803e7824f7973559d13b7713928b2cc9ae910c161a24af5985a"
+  },
+  "siteManifest": {
+    "path": "../ocpplab-retention-integration/dist/site-manifest.json",
+    "sha256": "ff157c6641543d3d898adc89c443989f71add55f46ee13dce3c059373e17a25e"
+  },
+  "preflight": {
+    "path": ".local/dev013-native-retention/preflight.json",
+    "sha256": "d40b7952c0c76511dbe017a3ce4c5e3173c6d49275e8df3257aaed0dbe51c063"
+  },
+  "fixture": [
+    {
+      "path": ".local/dev013-native-retention/browser.mjs",
+      "sha256": "bfd9a1fc50a1a31eb8d0e35824232f610decdc36b24ee4286cc976bb42897188"
+    },
+    {
+      "path": ".local/dev013-native-retention/owner.py",
+      "sha256": "b7d0211da785f5c7d8d82752b2a8f5414498d2fdf752f59ce3275ce05b295f37"
+    },
+    {
+      "path": ".local/dev013-native-retention/resources.py",
+      "sha256": "6a7a5632fd08460baa42d155e3c3e7f50697706cb44714d7efbb9bb542dad844"
+    }
+  ],
+  "sourcePinCount": 801,
+  "browserChecks": [
+    "owned sign-in #username",
+    "owned sign-in #password",
+    "owned sign-in input[name=otp]",
+    "real MFA retention screen",
+    "available #sweep-retention",
+    "committed receipt survives failed counts read",
+    "available #read-retention",
+    "read only confirms one remaining audit record",
+    "mobile retention panel",
+    "available #sweep-retention",
+    "unknown batch prevents repeated write",
+    "available #read-retention",
+    "confirmed empty current counts"
+  ],
+  "failedFollowupReads": 1,
+  "interruptedResponsesAfterCommit": 1,
+  "explicitSweepRequests": 2,
+  "remainingEligibleAudit": 0,
+  "normalActivated": false,
+  "seconds": 48.619,
+  "cases": [
+    "ExactNativeArtifactsKiriAndCachedImages",
+    "ActualOwnedDurable54AndNative133",
+    "ActualMFAAndCatalog133",
+    "OwnedMFAWorkspace",
+    "EligibleAuditBatch",
+    "SweepReceiptAndReadOnlyRecovery",
+    "TwoBatchesNoDuplicateSweeps"
+  ],
+  "httpObservations": [
+    {
+      "purpose": "ActualMFASession",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "NewCatalog133",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "OwnedWorkspace",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "Eligibility",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "CurrentEligibility",
+      "status": 200,
+      "code": null
+    }
+  ],
+  "sweepReceipts": [
+    [
+      200,
+      5000
+    ],
+    [
+      200,
+      1
+    ]
+  ],
+  "cleanup": {
+    "browser": {
+      "node": true,
+      "chrome": true,
+      "preview": true,
+      "profileAbsent": true,
+      "port50215": true,
+      "port58119": true
+    },
+    "newApi": {
+      "groupGone": true,
+      "listenerAbsent": true
+    },
+    "identity": {
+      "containersRemoved": true,
+      "volumesRemoved": true,
+      "networksRemoved": true,
+      "listenersAbsent": true,
+      "privateIdentitySettingsRemoved": true,
+      "ownDockerConfigRemoved": true
+    },
+    "pgStatusBeforeDelete": 3,
+    "database": {
+      "stopped": true,
+      "dataRemoved": true,
+      "socketRemoved": true,
+      "listenerAbsent": true
+    }
+  },
+  "independentCleanup": {
+    "portsAbsent": true,
+    "groupsGone": true,
+    "identityLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "databaseDataAbsent": true,
+    "socketAbsent": true
+  },
+  "sourceInputsUnchanged": true,
+  "protected164Unchanged": true,
+  "privateInputsAbsent": true
+}

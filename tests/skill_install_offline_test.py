@@ -66,5 +66,14 @@ class OfflineSkills(unittest.TestCase):
   for action in['update','remove']:self.assertTrue(self.install(action=action,dry_run=True)['dryRun']);self.assertEqual(self.snapshot(self.target),before)
  def test_20_unowned_receipt_is_not_adopted(self):
   self.target.mkdir(parents=True);(self.target/installer.MANIFEST).write_text('{"format":"foreign"}');before=self.snapshot(self.target);self.assertRaises(installer.Refusal,self.install,action='update');self.assertEqual(self.snapshot(self.target),before)
+ def test_21_conflicting_directory_stops_all_writes_before_installation(self):
+  self.target.mkdir(parents=True)
+  conflict = self.target / 'evlab-investigate-evidence'
+  conflict.write_text('Keep this unrelated file.')
+  before = self.snapshot(self.target)
+  for dry_run in [True, False]:
+   self.assertRaisesRegex(installer.Refusal, 'DESTINATION_DIRECTORY_REQUIRED', self.install, dry_run=dry_run)
+   self.assertEqual(self.snapshot(self.target), before)
+   self.assertEqual(list(self.target.iterdir()), [conflict])
 if __name__=='__main__':
  (ROOT/'.local').mkdir(exist_ok=True);unittest.main(verbosity=2)

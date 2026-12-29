@@ -7,7 +7,7 @@
   "sources": {
     "docs/10_delivery_and_acceptance.md": "d6c57eed7f3c105f411af0b7fa2b1c4cb399ff8f872f360a995d6b38e96206e2",
     "docs/05_non_functional_requirements.md": "87a46f21d5aa00b47e64cc2e694a772fb2a07a39d5c66f5ac79403dec3f882cd",
-    "docs/planning/tasks.json": "72970a2ad74479537ac3c4b02d0abe0281c944443c6abd5c74f716b6add64500"
+    "docs/planning/tasks.json": "17c259701d1b1d89c3ac5f0eea02b7f6ee37c05278c9f082aab9548fdbd3393c"
   },
   "scenarioBranches": [
     {
@@ -246,6 +246,10 @@
         {
           "path": "docs/planning/evidence/dev012-transport-regression.json",
           "sha256": "5e7efcb26ba382a86b44d74d08cbdbebbc7656f9e10a760bdd70dabb2dac3459"
+        },
+        {
+          "path": "docs/planning/evidence/dev013-native-retention-recovery.json",
+          "sha256": "30bf3d7fd07a533f61c885363b697bf6bb089da26109d1399395a85acdfab622"
         },
         {
           "path": "docs/planning/evidence/dev013-retention-recovery.json",
@@ -570,7 +574,7 @@
       "id": "DEV-013",
       "title": "Expire retained evidence and exports",
       "status": "Partial",
-      "remaining": "Complete interactive cleanup success/empty/error transitions, full contrast review and actual 200-percent browser zoom. Backend expiry, deletion, concurrency, interrupted recovery and model-source invalidation are qualified."
+      "remaining": "Complete contrast, assistive technology and actual 200-percent browser zoom checks. Verify remaining role and failure states before full release acceptance."
     },
     {
       "id": "DEV-014",

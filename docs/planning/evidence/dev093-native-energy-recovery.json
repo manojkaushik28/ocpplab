@@ -1,0 +1,200 @@
+{
+  "format": "evlab-native-offline-energy@1",
+  "status": "PassedScopedWorkflow",
+  "scope": "Disposable native Perry with Keycloak MFA administrator, PostgreSQL schema 054 and Chrome. A fixture edited the site through the authorized API after the list read. The planner failed closed until a new snapshot was obtained.",
+  "nativeSource": "4689557ff50daefd7dea9b2444fcbf1e8b67d27c",
+  "consoleSource": "1e4068bfa337947bb7597a69d3c7094ad8d837ae",
+  "nativeArtifact": {
+    "binary": ".local/device-integrated-main-v9/control-api",
+    "sha256": "51cccd2d96a8f590352380be7b2c23d67ad42f3a0fb958b965bde84cb8f2c65b",
+    "metadataSha256": "0e7e5f14453e4848dc53d0456346e161270684bdae1f9ff4aea1df99ea307156",
+    "sourceManifest": ".local/device-integrated-main-v9/source-pins.json",
+    "sourceManifestSha256": "d058b425b2b2c9eacf97e2a1335d89d73015e79a541e1b6bfc81c25c7b679818",
+    "catalogRevision": "local-v1.33",
+    "operations": 133,
+    "migrationCount": 54
+  },
+  "owner": {
+    "path": ".local/dev093-native-energy/round-149e6776fcf2/report.json",
+    "sha256": "7dca0a66a1520a2f3ca2d7cfdc1b20258ad5aec197198315aa3f1a512212a39d"
+  },
+  "browser": {
+    "path": ".local/dev093-native-energy/round-149e6776fcf2/browser-report.json",
+    "sha256": "b728107f7805fa7f41047f30f2209c6bc6123560e6343d35955e7d1f7d21601d"
+  },
+  "siteManifest": {
+    "path": "../ocpplab-history-recovery/dist/site-manifest.json",
+    "sha256": "1ab61b4f06014490045c1a2428b73599077add3211fe04efadd1be4d832c48c9"
+  },
+  "preflight": {
+    "path": ".local/dev093-native-energy/preflight.json",
+    "sha256": "4724c23946f66cb8d2ecdc44cefde82900add4aaedc30fc9d7b3c675cdaa887f"
+  },
+  "fixture": [
+    {
+      "path": ".local/dev093-native-energy/browser.mjs",
+      "sha256": "99bfe73e37e3906c7b7f9094d0e3eb320ecb61b9bbb6d49695ca24192004c17c"
+    },
+    {
+      "path": ".local/dev093-native-energy/owner.py",
+      "sha256": "3e0d74d18fe2fdb9654e52519a361b32c71fd27daa4c63328b7dde3a8307274a"
+    },
+    {
+      "path": ".local/dev093-native-energy/resources.py",
+      "sha256": "f867938903a2cbd6888e12071ff21bf7d70816d85ddf02568fb5a8cafaabd4a5"
+    }
+  ],
+  "sourcePinCount": 803,
+  "browserChecks": [
+    "owned sign-in #username",
+    "owned sign-in #password",
+    "owned sign-in input[name=otp]",
+    "real MFA fleet screen",
+    "available #fleet-energy summary",
+    "available site snapshot",
+    "failed inventory prevents planning",
+    "available #energy-refresh",
+    "stale site revision blocks planning",
+    "available #energy-refresh",
+    "saved virtual connectors",
+    "available [data-energy=\"siteLimitW\"]",
+    "available [data-energy=\"seed\"]",
+    "available [data-energy=\"durationSeconds\"]",
+    "available [data-energy=\"stepSeconds\"]",
+    "available [data-energy=add]",
+    "available [data-energy=vehicles] tr:nth-child(1) [data-ev=\"arrivalSeconds\"]",
+    "available [data-energy=vehicles] tr:nth-child(1) [data-ev=\"arrivalSpreadSeconds\"]",
+    "available [data-energy=vehicles] tr:nth-child(1) [data-ev=\"departureSeconds\"]",
+    "available [data-energy=vehicles] tr:nth-child(1) [data-ev=\"capacityWh\"]",
+    "available [data-energy=vehicles] tr:nth-child(1) [data-ev=\"initialWh\"]",
+    "available [data-energy=vehicles] tr:nth-child(1) [data-ev=\"targetWh\"]",
+    "available [data-energy=vehicles] tr:nth-child(1) [data-ev=\"maxPowerW\"]",
+    "available [data-energy=vehicles] tr:nth-child(1) [data-ev=\"curve\"]",
+    "available [data-energy=add]",
+    "available [data-energy=vehicles] tr:nth-child(2) [data-ev=\"arrivalSeconds\"]",
+    "available [data-energy=vehicles] tr:nth-child(2) [data-ev=\"arrivalSpreadSeconds\"]",
+    "available [data-energy=vehicles] tr:nth-child(2) [data-ev=\"departureSeconds\"]",
+    "available [data-energy=vehicles] tr:nth-child(2) [data-ev=\"capacityWh\"]",
+    "available [data-energy=vehicles] tr:nth-child(2) [data-ev=\"initialWh\"]",
+    "available [data-energy=vehicles] tr:nth-child(2) [data-ev=\"targetWh\"]",
+    "available [data-energy=vehicles] tr:nth-child(2) [data-ev=\"maxPowerW\"]",
+    "available [data-energy=vehicles] tr:nth-child(2) [data-ev=\"curve\"]",
+    "available [data-energy=form] button[type=submit]",
+    "two EVs share a 1000 W site limit",
+    "available [data-energy=next]",
+    "logical timeline advances",
+    "375px timeline",
+    "available [data-energy=siteLimitW]",
+    "editing clears old timeline",
+    "available #fleet-energy summary",
+    "closing removes plan"
+  ],
+  "failedInventoryReads": 1,
+  "scopeInventoryReads": 3,
+  "changedSiteRevision": 2,
+  "simulationRequests": 0,
+  "browserWrites": 0,
+  "stationsNeverConnected": 2,
+  "runs": 0,
+  "normalActivated": false,
+  "seconds": 36.474,
+  "cases": [
+    "ExactNativeArtifactsKiriAndCachedImages",
+    "ActualOwnedDurable54AndNative133",
+    "ActualMFAAndCatalog133",
+    "OwnedMFAWorkspace",
+    "TwoAssignedVirtualStations",
+    "InventoryRecoveryAndOfflineTimeline",
+    "TwoNeverConnectedAndNoRuns"
+  ],
+  "httpObservations": [
+    {
+      "purpose": "ActualMFASession",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "NewCatalog133",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "OwnedWorkspace",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "Site",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "Model",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "Station",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "Station",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "Assign",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "ConcurrentSiteEdit",
+      "status": 200,
+      "code": null
+    }
+  ],
+  "cleanup": {
+    "browser": {
+      "node": true,
+      "chrome": true,
+      "preview": true,
+      "profileAbsent": true,
+      "port51514": true,
+      "port51526": true
+    },
+    "newApi": {
+      "groupGone": true,
+      "listenerAbsent": true
+    },
+    "identity": {
+      "containersRemoved": true,
+      "volumesRemoved": true,
+      "networksRemoved": true,
+      "listenersAbsent": true,
+      "privateIdentitySettingsRemoved": true,
+      "ownDockerConfigRemoved": true
+    },
+    "pgStatusBeforeDelete": 3,
+    "database": {
+      "stopped": true,
+      "dataRemoved": true,
+      "socketRemoved": true,
+      "listenerAbsent": true
+    }
+  },
+  "independentCleanup": {
+    "portsAbsent": true,
+    "groupsGone": true,
+    "identityLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "databaseDataAbsent": true,
+    "socketAbsent": true
+  },
+  "sourceInputsUnchanged": true,
+  "protected164Unchanged": true,
+  "privateInputsAbsent": true
+}

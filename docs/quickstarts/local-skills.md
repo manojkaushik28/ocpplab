@@ -9,6 +9,19 @@ Run `npm run cli:build` in the dependency-installed checkout. Use the native CLI
 
 Read `drive-test/SKILL.md`, `investigate-evidence/SKILL.md` and `cleanup-resources/SKILL.md`. Check the revision and file hashes in `evlab-skill-manifest.json`. Review the instructions before adding a guide to an agent. Generation leaves agent configuration untouched. The files contain no credentials and grant no operations.
 
+To install the reviewed pack in an explicitly chosen project skills directory,
+replace the example destination with your local path. Preview the changes first.
+
+```sh
+python3 scripts/install_local_skills.py --pack .local/agent-skills --scope project --destination /absolute/project/.agents/skills --dry-run
+python3 scripts/install_local_skills.py --pack .local/agent-skills --scope project --destination /absolute/project/.agents/skills
+```
+
+Use the same pack, scope and destination with `--action update` or
+`--action remove` to manage installed copies. See the
+[offline installation guide](../implementation/DEV-080-local-installation.md)
+for user scope and compatibility checks.
+
 To refresh an existing managed pack after building a newer CLI, use
 
 ```sh

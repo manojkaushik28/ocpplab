@@ -763,15 +763,18 @@
         "scripts/qualify_retention.py",
         "docs/35_retention_artifact_and_recovery_policy.md",
         "docs/planning/evidence/dev013-retention-recovery.json",
-        "docs/planning/evidence/dev013-settings-review.json"
+        "docs/planning/evidence/dev013-settings-review.json",
+        "docs/implementation/DEV-013-local-recovery.md",
+        "docs/planning/evidence/dev013-native-retention-recovery.json"
       ],
-      "implemented": "Implemented immediate source-bound expiry, transactional 100-run/100-derived/5000-event/audit maintenance, metadata tombstones, repaired-copy cleanup and protocol-index invalidation. Owned private backup creation is journaled before bytes; source deadlines, hashes, permissions, resumable manifest batches and ninety-day tombstones govern recovery/cleanup. Fixed concurrent sweep lock upgrading and cancellation-vs-fence reason races. Qualification passed 173 engineering tests; actual settings loading, keyboard focus and 390px reflow were observed.",
-      "remaining": "Complete interactive cleanup success/empty/error transitions, full contrast review and actual 200-percent browser zoom. Backend expiry, deletion, concurrency, interrupted recovery and model-source invalidation are qualified.",
+      "implemented": "Implemented immediate source-bound expiry, transactional 100-run/100-derived/5000-event/audit maintenance, metadata tombstones, repaired-copy cleanup and protocol-index invalidation. Owned private backup creation is journaled before bytes; source deadlines, hashes, permissions, resumable manifest batches and ninety-day tombstones govern recovery/cleanup. Fixed concurrent sweep lock upgrading and cancellation-vs-fence reason races. Qualification passed 173 engineering tests; actual settings loading, keyboard focus and 390px reflow were observed. Workspace settings now preserves a completed sweep receipt across a failed refresh and requires a current read after an uncertain write. Twenty-five handler controls passed. Native Perry and Chrome with Keycloak MFA verified two explicit batches of 5,000 and one audit record, an interrupted response, zero eligible records after recovery and 375 px reflow.",
+      "remaining": "Complete contrast, assistive technology and actual 200-percent browser zoom checks. Verify remaining role and failure states before full release acceptance.",
       "completion": "Expiry immediately blocks evidence use; resumable cleanup removes every retained copy within the approved policy.",
       "gates": [],
       "wave": "W1",
       "acceptanceStatus": "173 engineering tests passed; consuming settings accessibility/state review remains partial.",
-      "specification": "docs/tasks/DEV-013.md"
+      "specification": "docs/tasks/DEV-013.md",
+      "evidenceUpdatedOn": "2026-12-29"
     },
     {
       "id": "DEV-014",
@@ -3111,17 +3114,22 @@
       "status": "Partial",
       "evidence": [
         "apps/cli/skills.ts",
-        "tests/test_skill_generation.py"
+        "tests/test_skill_generation.py",
+        "scripts/install_local_skills.py",
+        "tests/skill_install_offline_test.py",
+        "docs/implementation/DEV-080-local-installation.md",
+        "docs/planning/evidence/dev080-native-offline-installation.json"
       ],
-      "implemented": "Three original managed skills support generation/update/removal with inventory hashes.",
-      "remaining": "Finish selected agent installation guidance, versioned distribution and end-to-end compatibility fixtures.",
+      "implemented": "Three original managed skills support generation/update/removal with inventory hashes. The versioned manifest records exact operations and file hashes. An offline installer supports explicit project and user destinations, dry-run, install, update and removal. Twenty-one controls and three native generation checks passed. The native CLI generated all three guides and the installer verified their exact bytes in a disposable project directory.",
+      "remaining": "Verify selected-agent discovery and execution, additional OS combinations and full release acceptance. Keep distribution, credentials and agent write authority separately gated.",
       "completion": "Install/update/remove preserve unrelated files and generated guidance contains only shipped commands with no credentials.",
       "gates": [
         "D12"
       ],
       "wave": "W3",
       "acceptanceStatus": "Full task acceptance pending",
-      "specification": "docs/tasks/DEV-080.md"
+      "specification": "docs/tasks/DEV-080.md",
+      "evidenceUpdatedOn": "2026-12-29"
     },
     {
       "id": "DEV-081",
@@ -3500,16 +3508,17 @@
       "evidence": [
         "docs/specs/simulation.md",
         "docs/implementation/DEV-093-local-energy.md",
-        "docs/planning/evidence/dev093-local-energy.json"
+        "docs/planning/evidence/dev093-local-energy.json",
+        "docs/planning/evidence/dev093-native-energy-recovery.json"
       ],
-      "implemented": "Fleet inventory now includes a page-only EV arrival and power-sharing planner for active virtual sites with saved internal connector topology. The seeded logical timeline separates requested and allocated power, integrates watt-seconds and shows per-EV state of charge. Thirty-five focused cases and a Chrome workflow with two simultaneous arrivals passed. PostgreSQL verified both stations remained NeverConnected and no run was started.",
-      "remaining": "Qualify real-account access, broader failed and stale inventory paths, accessibility and full SCN-14/AC-14 acceptance. Version-specific control and observed power require separate approved profiles.",
+      "implemented": "Fleet inventory now includes a page-only EV arrival and power-sharing planner for active virtual sites with saved internal connector topology. The seeded logical timeline separates requested and allocated power, integrates watt-seconds and shows per-EV state of charge. Thirty-five focused cases and a Chrome workflow with two simultaneous arrivals passed. PostgreSQL verified both stations remained NeverConnected and no run was started. Chrome with a native Perry API and a disposable Keycloak MFA administrator recovered from an inventory failure and an actual site revision change. Both failures blocked planning until refresh. The two-EV timeline advanced at 375 px with zero simulation requests and zero runs.",
+      "remaining": "Complete role coverage, additional stale and incomplete inventory cases, accessibility and SCN-14/AC-14 acceptance. Version-specific control and observed power require separate approved profiles.",
       "completion": "Bounded simulations are reproducible, preserve units/limits and separate requested allocation from observed power.",
       "gates": [],
       "wave": "W9",
       "acceptanceStatus": "Full task acceptance pending",
       "specification": "docs/tasks/DEV-093.md",
-      "evidenceUpdatedOn": "2026-12-28"
+      "evidenceUpdatedOn": "2026-12-29"
     },
     {
       "id": "DEV-094",

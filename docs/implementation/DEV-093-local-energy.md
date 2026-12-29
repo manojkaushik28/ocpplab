@@ -12,6 +12,19 @@ For two simultaneous arrivals, use a 1,000 W site limit and a 120-second horizon
 
 Changing inputs clears the result. Refreshing the site or closing the panel clears the plan. The [browser and database checks](../planning/evidence/dev093-local-energy.json) verified this flow with development accounts, including no simulation requests and zero runs.
 
+## Recover a changed site
+
+In the [native API and Chrome check](../planning/evidence/dev093-native-energy-recovery.json),
+a disposable Keycloak MFA administrator selected a site with two virtual
+stations. The first inventory read failed. During the next read, an
+authorized site edit changed the revision. Both attempts kept the planner
+closed. **Refresh site snapshot** then loaded the current revision.
+
+The two-EV simulation allocated 1,000 W of 2,000 W requested and delivered
+60,000 watt-seconds in the first minute. The timeline advanced at 375 px.
+Changing an input cleared the result. The browser sent zero API requests
+during simulation. Both stations stayed NeverConnected and no run started.
+
 ## Mount API
 
 ```ts
