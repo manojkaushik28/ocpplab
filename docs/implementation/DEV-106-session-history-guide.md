@@ -25,3 +25,8 @@ copyable Python and TypeScript examples with controlled client calls for
 matching and empty pages. TypeScript also checks the example against the
 local client source under strict settings. Checks are static or controlled.
 Browser navigation and customer release acceptance remain open.
+
+Chrome opened the published guide from **Search public guides** at 100%
+and 200% zoom. The two code examples remained keyboard-focusable at both
+widths. The [browser evidence](../planning/evidence/dev091-dev106-fleet-guides.json)
+records the isolated site and the 21 guide entries.

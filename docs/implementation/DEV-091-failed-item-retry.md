@@ -29,3 +29,8 @@ node node_modules/typescript/bin/tsc -p tests/fixtures/fleet_recovery/tsconfig.j
 The 25 focused cases exercise the actual console, preview, detail, retry and single-item worker handlers, plus the original transaction and audit helpers. The fixture controls HTTP, DOM, timers, authority, source lookups and database transactions. Restart copies committed fixture state into a fresh store and calls the actual worker step. The test includes interruptions before commit, lost commit responses, stale revisions, identity conflicts, denied access and successful failed-only retry. The existing suite adds 32 UI recovery cases.
 
 The focused runner retains source pins, logs and owned-process cleanup in `.local/qualification/dev091-retry-*/report.json`. A live PostgreSQL restart, native worker loop, real IAM, browser rendering and accessibility remain separate verification. No operation, permission, deployment limit or migration changes are needed.
+
+The [integrated build and controlled checks](../planning/evidence/dev091-dev106-fleet-guides.json)
+include the retry panel and the current session-history guide. The retry
+cases used controlled transaction ports. Actual worker restart and browser
+retry qualification remain open.

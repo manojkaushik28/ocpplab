@@ -1,0 +1,106 @@
+{
+  "format": "evlab-local-fleet-and-guide@1",
+  "source": "febe85d1b849ecbc0aa2157f7a6635e7b48bc1d2",
+  "catalog": "local-v1.34",
+  "siteManifest": {
+    "path": "../ocpplab-fleet-guide-integration/dist/site-manifest.json",
+    "sha256": "e4dbaa6bffc3b4423b4c4b1ef47721a301c44ec58bd0c8a3cfad271f32b1e964"
+  },
+  "siteRoutes": 66,
+  "siteAssets": 177,
+  "staticImports": 163,
+  "fleet": {
+    "scope": "Volatile transaction ports, actual fleet UI, deployment and worker functions. No live PostgreSQL restart or browser retry verified.",
+    "source": "8af61b6d1639304a7aee0daa10fa147d0625aa20",
+    "controls": 25,
+    "existingControls": 32,
+    "receipt": {
+      "path": "../ocpplab-fleet-guide-integration/.local/qualification/dev091-retry-8fe31dea06d3/report.json",
+      "sha256": "25f81e314e125629fa1efbe197f2ec74ee3ec187e9ad72b893a4103ed49c6d40"
+    },
+    "sourceUnchanged": true
+  },
+  "guide": {
+    "scope": "Public static isolated Chrome guide navigation at 100% and 200% zoom. No live API or browser credentials.",
+    "source": "ed5df101385ea65a981713d667b0c36b8155aca2",
+    "route": "/docs/session-history",
+    "indexCount": 21,
+    "controlledCases": 4,
+    "receipt": {
+      "path": ".local/qualification/guide-zoom-uzhna9v8/report.json",
+      "sha256": "3fce88dc506370a1747be3b595ddd717e09a20d4d8f5a65f801cdd7bf68b8ca8"
+    },
+    "siteManifest": {
+      "path": "../ocpplab-local-guides/dist/site-manifest.json",
+      "sha256": "f53400b567d90dc6651aee0b527ef49ceef986c62582765a9269d0c7e4b6d952"
+    },
+    "publishedGuide": {
+      "path": "../ocpplab-local-guides/dist/docs/session-history/index.html",
+      "sha256": "c0328b2a2e84a07acc43effd299a5898f1ae20007f11b14e8402e0acd92e7f07"
+    },
+    "integratedGuide": {
+      "path": "../ocpplab-fleet-guide-integration/dist/docs/session-history/index.html",
+      "sha256": "c0328b2a2e84a07acc43effd299a5898f1ae20007f11b14e8402e0acd92e7f07"
+    },
+    "measurements": {
+      "1": {
+        "dpr": 1,
+        "width": 1280,
+        "outer": 1280,
+        "visual": 1,
+        "document": 1280,
+        "codeBlocks": 2
+      },
+      "2": {
+        "dpr": 2,
+        "width": 640,
+        "outer": 1280,
+        "visual": 1,
+        "document": 640,
+        "codeBlocks": 2
+      }
+    },
+    "cleanup": {
+      "groups": [
+        {
+          "started": true,
+          "mainExited": true,
+          "gone": true,
+          "termSent": false,
+          "killSent": false
+        },
+        {
+          "started": true,
+          "mainExited": true,
+          "gone": true,
+          "termSent": false,
+          "killSent": false
+        },
+        {
+          "started": true,
+          "mainExited": true,
+          "gone": true,
+          "termSent": false,
+          "killSent": false
+        },
+        {
+          "started": true,
+          "mainExited": true,
+          "gone": true,
+          "termSent": false,
+          "killSent": false
+        }
+      ],
+      "groupsGone": true,
+      "portsClosed": {
+        "static": true,
+        "debug": true
+      },
+      "staticThreadGone": true,
+      "profileRemoved": true,
+      "privateInputRemoved": true
+    },
+    "protected164Unchanged": true
+  },
+  "normalActivated": false
+}

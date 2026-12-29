@@ -1,0 +1,209 @@
+{
+  "format": "evlab-native-station-to-report@1",
+  "status": "PassedScopedWorkflow",
+  "scope": "Disposable Keycloak MFA administrator, native Perry, internal OCPP 1.6J run, PostgreSQL schema 054 and Chrome 200 percent default zoom with reduced motion.",
+  "nativeSource": "4ec0137076eb8448bcdb44a080a9ad052f1e80ee",
+  "consoleSource": "febe85d1b849ecbc0aa2157f7a6635e7b48bc1d2",
+  "nativeArtifact": {
+    "binary": ".local/device-integrated-main-v11/control-api",
+    "sha256": "0f6ee08d8a1dbf27171ec6f41c087e137fa93275d8f5d8715252c58b7c7333e0",
+    "metadataSha256": "29ffddb448dc50f8a82b3308efce80c45962921007fc3868c89bf935d1730264",
+    "sourceManifest": ".local/device-integrated-main-v11/source-pins.json",
+    "sourceManifestSha256": "30e442507faf4da38a3100a38ff414e43af74c22f24ee7c4b98a753653ca9317",
+    "catalogRevision": "local-v1.34",
+    "operations": 133,
+    "migrationCount": 54
+  },
+  "owner": {
+    "path": ".local/dev017-station-browser-v5/round-80f5ccf34b7a/report.json",
+    "sha256": "b1c67848f09782d9a6d3167596bf92addcec6d5c38260e91e890ad53ff628e88"
+  },
+  "browser": {
+    "path": ".local/dev017-station-browser-v5/round-80f5ccf34b7a/browser-report.json",
+    "sha256": "c92ff5c3593a04a6f7e04185cb76903bfb098f08135aed22359be9c41ced01cc"
+  },
+  "siteManifest": {
+    "path": "../ocpplab-fleet-guide-integration/dist/site-manifest.json",
+    "sha256": "e4dbaa6bffc3b4423b4c4b1ef47721a301c44ec58bd0c8a3cfad271f32b1e964"
+  },
+  "preflight": {
+    "path": ".local/dev017-station-browser-v5/preflight.json",
+    "sha256": "a9b71d3deaba2864b69b3fe96b2917c7eb8d60613083afd8416b7fccef597992"
+  },
+  "fixture": [
+    {
+      "path": ".local/dev017-station-browser-v5/browser.mjs",
+      "sha256": "0c2f44aa3344a6b84fe49e1dc5d764d71b3daca973da0fa98d5507fcbbdd8802"
+    },
+    {
+      "path": ".local/dev017-station-browser-v5/owner.py",
+      "sha256": "1e760df5d2c083a0a115a3779780f123f0093c7c2add395f456e35a55094dde8"
+    },
+    {
+      "path": ".local/dev017-station-browser-v5/resources.py",
+      "sha256": "8b804d7a2995fe561b70ea2f67152f15288642550a09b300eb7d6e99149e345e"
+    }
+  ],
+  "sourcePinCount": 815,
+  "browserChecks": [
+    "owned sign-in #username",
+    "owned sign-in #password",
+    "owned sign-in input[name=otp]",
+    "MFA and failed model inventory",
+    "native page zoom 200 percent",
+    "available #station-name",
+    "available #retry-station-revisions",
+    "saved revisions and original draft",
+    "configuration layout",
+    "available #station-form button[type=submit]",
+    "lost station receipt",
+    "available #station-form button[type=submit]",
+    "one station and investigation",
+    "station detail layout",
+    "available a[href*=\"/runs?station=\"]",
+    "original station selected",
+    "internal run form layout",
+    "available #run-form button[type=submit]",
+    "real report links",
+    "available #refresh-runs",
+    "new observation",
+    "terminal run",
+    "report layout",
+    "available a[href$=\"/report?format=json\"]",
+    "download completed",
+    "completed JSON before requesting JUnit",
+    "available a[href$=\"/report?format=junit\"]",
+    "download completed",
+    "JUnit report request completed"
+  ],
+  "previousAttempts": [
+    {
+      "receipt": {
+        "path": ".local/dev017-station-browser/round-e0c7e1b85c1d/report.json",
+        "sha256": "17375e6166267e701ac035abfac7a99584b7d98e91ece6e53c10d9f76d191f66"
+      },
+      "status": "Failed",
+      "observation": "The test requested both reports concurrently. The console serialized the actions. The second test waited for the first receipt."
+    },
+    {
+      "receipt": {
+        "path": ".local/dev017-station-browser-v2/round-c2f740f9a731/report.json",
+        "sha256": "104a04b4bf59a4ec33c14e4c8a500819365a95e2c413d8ce370760c2c97060c6"
+      },
+      "status": "Failed",
+      "observation": "Both downloads completed. The finite check expected a terminal run before verifying that execution had ended."
+    },
+    {
+      "receipt": {
+        "path": ".local/dev017-station-browser-v3/round-5e29aa4dea96/report.json",
+        "sha256": "58bb4375e410569abf5560867dfc9724051c272b8fc1229d2689857e5c801628"
+      },
+      "status": "Failed",
+      "observation": "The test captured a running observation with eight frames. The next fixture explicitly refreshed the run to terminal before downloading."
+    },
+    {
+      "receipt": {
+        "path": ".local/dev017-station-browser-v4/round-1a3e8d8b7439/report.json",
+        "sha256": "e7c7270d5dfd15cfd2fd23337cd33f6d27daa34adcad65490b0c655cb76335c0"
+      },
+      "status": "Failed",
+      "observation": "The application completed nine checkpoints. The fixture incorrectly expected eight, so the owner reported failure. The final run corrected the count and used the integrated site."
+    }
+  ],
+  "failedInventoryRead": 1,
+  "lostStationResponse": true,
+  "sameBodyAndIdempotencyKey": true,
+  "stations": 1,
+  "runs": 1,
+  "frames": 20,
+  "finalRun": {
+    "gate": "Passed",
+    "state": "Passed",
+    "cleanup": "Complete",
+    "runCount": 1,
+    "frameCount": 20
+  },
+  "browserDownloads": [
+    "JSON",
+    "JUnit"
+  ],
+  "normalActivated": false,
+  "seconds": 67.123,
+  "cases": [
+    "ExactNativeArtifactsKiriAndCachedImages",
+    "ActualOwnedDurable54AndNative133",
+    "ActualMFAAndCatalog133",
+    "OwnedMFAWorkspace",
+    "OwnedInternalSuite",
+    "BrowserStationAndOriginalRun",
+    "OriginalStationKeyAndOneRun",
+    "BothBrowserDownloadsVerified",
+    "OneRunAndOriginalFramesPreserved"
+  ],
+  "httpObservations": [
+    {
+      "purpose": "ActualMFASession",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "NewCatalog133",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "OwnedWorkspace",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "OwnedSuite",
+      "status": 201,
+      "code": null
+    }
+  ],
+  "cleanup": {
+    "browser": {
+      "downloadsAbsent": true,
+      "node": true,
+      "chrome": true,
+      "preview": true,
+      "profileAbsent": true,
+      "port52661": true,
+      "port52999": true
+    },
+    "newApi": {
+      "groupGone": true,
+      "listenerAbsent": true
+    },
+    "identity": {
+      "containersRemoved": true,
+      "volumesRemoved": true,
+      "networksRemoved": true,
+      "listenersAbsent": true,
+      "privateIdentitySettingsRemoved": true,
+      "ownDockerConfigRemoved": true
+    },
+    "pgStatusBeforeDelete": 3,
+    "database": {
+      "stopped": true,
+      "dataRemoved": true,
+      "socketRemoved": true,
+      "listenerAbsent": true
+    }
+  },
+  "independentCleanup": {
+    "portsAbsent": true,
+    "groupsGone": true,
+    "identityLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "databaseDataAbsent": true,
+    "socketAbsent": true
+  },
+  "sourceInputsUnchanged": true,
+  "protected164Unchanged": true,
+  "privateInputsAbsent": true
+}

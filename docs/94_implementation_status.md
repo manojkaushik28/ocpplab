@@ -545,3 +545,21 @@ passed separate browser checks.
 The [current device startup](planning/evidence/dev046-native-current-boot.json)
 timed out before Ready. One allocation and four frame records were present.
 GetVariables, Finish and journal retrieval remain unverified on this build.
+
+## Local-v1.34 station and report workflow
+
+The [current browser check](planning/evidence/dev017-dev018-dev023-station-report.json)
+started at **Create virtual station** in a disposable MFA workspace.
+After a failed model read, **Retry saved revisions** recovered the station
+draft. A lost creation response required **Retry original configuration**.
+The server received the same body and key twice and retained one station.
+
+From station details, **Start test run** opened the original configuration.
+**Refresh results** showed the completed internal run with 20 frames, a
+passing gate and completed cleanup. Chrome downloaded JSON and JUnit
+sequentially. Both reports matched the original run. The 200% zoom check
+covered the configuration, detail, run and report layouts.
+
+The [session guide and fleet retry update](planning/evidence/dev091-dev106-fleet-guides.json)
+added a searchable guide and a review of failed deployment identities.
+The fleet retry tests exercised controlled transaction ports.

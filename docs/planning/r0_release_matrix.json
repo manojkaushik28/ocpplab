@@ -7,7 +7,7 @@
   "sources": {
     "docs/10_delivery_and_acceptance.md": "d6c57eed7f3c105f411af0b7fa2b1c4cb399ff8f872f360a995d6b38e96206e2",
     "docs/05_non_functional_requirements.md": "87a46f21d5aa00b47e64cc2e694a772fb2a07a39d5c66f5ac79403dec3f882cd",
-    "docs/planning/tasks.json": "7d12585639d71411e6d54ee6caaa9f1b1ee1488d6155d35eec26626bb543a1bb"
+    "docs/planning/tasks.json": "cf655ec2ae103d7aa4d3e3d5df46fff4075b144cc4b791852a50a5b0b352ccc4"
   },
   "scenarioBranches": [
     {
@@ -190,6 +190,10 @@
         {
           "path": "docs/planning/evidence/dev011-job-recovery.json",
           "sha256": "642ada252bc82df9b16863a2fc9ccfaed1126f63548a990200b679a77ed09dd6"
+        },
+        {
+          "path": "docs/planning/evidence/dev017-dev018-dev023-station-report.json",
+          "sha256": "8127ff79ef566a339a79ee039604952d3e0315e232955df702d9b665dd241f73"
         },
         {
           "path": "docs/planning/evidence/dev017-station-connections.json",
@@ -600,13 +604,13 @@
       "id": "DEV-017",
       "title": "Connect, boot and maintain a virtual station",
       "status": "Partial",
-      "remaining": "Rendered station list/detail/reconnect/editor keyboard/mobile/contrast/zoom review remains pending after declined browser-origin permission. Physical/external provisioning and whole-release acceptance remain separate."
+      "remaining": "Complete remaining station list, reconnection, role, keyboard, contrast and assistive technology acceptance. Physical and external provisioning retain separate gates."
     },
     {
       "id": "DEV-018",
       "title": "Complete the internal charging lifecycle",
       "status": "Partial",
-      "remaining": "Complete full rendered accessibility acceptance including actual 200-percent browser zoom/reduced-motion review. Focused approved desktop/mobile/form/error/recovery/keyboard review passed; complete SCN/AC release acceptance remains separate."
+      "remaining": "Complete remaining rendered accessibility, interrupted cleanup and SCN/AC release acceptance."
     },
     {
       "id": "DEV-019",
@@ -630,7 +634,7 @@
       "id": "DEV-023",
       "title": "Export consistent local machine results",
       "status": "Partial",
-      "remaining": "Complete rendered accessibility including actual 200-percent zoom/reduced motion/contrast/screen-reader acceptance. Investigate the one-off loading stall recovered by reload and followed by successful repeat navigation; carry into DEV-024. Whole release SCN/AC/DX acceptance stays separate."
+      "remaining": "Complete contrast, screen-reader and remaining SCN/AC/DX acceptance. The historical intermittent loading stall remains without a confirmed cause."
     },
     {
       "id": "DEV-024",

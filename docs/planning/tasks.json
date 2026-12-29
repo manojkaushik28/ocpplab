@@ -906,15 +906,17 @@
         "tests/station_native.py",
         "scripts/qualify_connections.py",
         "docs/39_station_connection_observations.md",
-        "docs/planning/evidence/dev017-station-connections.json"
+        "docs/planning/evidence/dev017-station-connections.json",
+        "docs/planning/evidence/dev017-dev018-dev023-station-report.json"
       ],
-      "implemented": "Original boot replies establish run/epoch-owned readiness; current station reads distinguish history, lease/cancellation/freshness and live socket loss. Serialized wall-time heartbeats and bounded safe boot retries/reconnect execute over owned native sockets. Local-v1.6 retains older client revisions.",
-      "remaining": "Rendered station list/detail/reconnect/editor keyboard/mobile/contrast/zoom review remains pending after declined browser-origin permission. Physical/external provisioning and whole-release acceptance remain separate.",
+      "implemented": "Original boot replies establish run/epoch-owned readiness; current station reads distinguish history, lease/cancellation/freshness and live socket loss. Serialized wall-time heartbeats and bounded safe boot retries/reconnect execute over owned native sockets. Local-v1.6 retains older client revisions. The native local-v1.34 MFA browser workflow recovered a failed model inventory read and an interrupted station creation receipt using the original body and key. The station detail and investigation mounted at 200% zoom. The internal run used that exact station.",
+      "remaining": "Complete remaining station list, reconnection, role, keyboard, contrast and assistive technology acceptance. Physical and external provisioning retain separate gates.",
       "completion": "Accepted, pending, rejected and lost-connection cases show observed state and leave no abandoned station connection.",
       "gates": [],
       "wave": "W1",
       "acceptanceStatus": "213 engineering regression tests plus 89 reference, eight station socket and 106 transport/action checks passed, including an actual sixty-second heartbeat. Backend scope qualified; task remains Partial for rendered review.",
-      "specification": "docs/tasks/DEV-017.md"
+      "specification": "docs/tasks/DEV-017.md",
+      "evidenceUpdatedOn": "2026-12-29"
     },
     {
       "id": "DEV-018",
@@ -938,15 +940,17 @@
         "scripts/qualify_lifecycle.py",
         "docs/40_charging_lifecycle_contract.md",
         "docs/planning/evidence/dev018-charging-lifecycle.json",
-        "docs/planning/evidence/dev018-browser-review.json"
+        "docs/planning/evidence/dev018-browser-review.json",
+        "docs/planning/evidence/dev017-dev018-dev023-station-report.json"
       ],
-      "implemented": "Virtual plug/unplug, accepted/rejected/concurrent transaction boundaries, exact decimal Wh/kWh register normalization, nonzero delivered-energy deltas and strict retained session acknowledgment/correlation are implemented; missing effects remain uncertain and cleanup preserves original run outcome.",
-      "remaining": "Complete full rendered accessibility acceptance including actual 200-percent browser zoom/reduced-motion review. Focused approved desktop/mobile/form/error/recovery/keyboard review passed; complete SCN/AC release acceptance remains separate.",
+      "implemented": "Virtual plug/unplug, accepted/rejected/concurrent transaction boundaries, exact decimal Wh/kWh register normalization, nonzero delivered-energy deltas and strict retained session acknowledgment/correlation are implemented; missing effects remain uncertain and cleanup preserves original run outcome. Chrome at actual 200% zoom with reduced motion started an internal run from the original station. The native runner completed the charging lifecycle with 20 frames, a passing gate and completed cleanup.",
+      "remaining": "Complete remaining rendered accessibility, interrupted cleanup and SCN/AC release acceptance.",
       "completion": "Each session transition has correlated evidence; uncertain or incomplete transactions never become a passing result.",
       "gates": [],
       "wave": "W1",
       "acceptanceStatus": "229 engineering tests plus 89 reference, eight station, 38 lifecycle and 106 transport/action checks passed. Focused browser review fixed immediate editor synchronization, step/evidence focus and named keyboard table scrolling. Task stays Partial for remaining full UI acceptance.",
-      "specification": "docs/tasks/DEV-018.md"
+      "specification": "docs/tasks/DEV-018.md",
+      "evidenceUpdatedOn": "2026-12-29"
     },
     {
       "id": "DEV-019",
@@ -1099,15 +1103,17 @@
         "docs/planning/evidence/dev023-machine-results.json",
         "docs/planning/evidence/dev023-browser-review.json",
         "tests/result_consistency_test.py",
-        "packages/contracts/results.ts"
+        "packages/contracts/results.ts",
+        "docs/planning/evidence/dev017-dev018-dev023-station-report.json"
       ],
-      "implemented": "Single-observation API run details and repeatable scoped JSON/JUnit report transactions prevent mixed evidence snapshots. Versioned verification/blocker metadata is shared with the native CLI; exit 0/1/2 distinguishes qualified, obtained blocked and unavailable/malformed/watch-timeout results. Actual terminal classes, pruning interleavings, expiry, export denial, audit rollback, XML safety and six negative native-client responses are qualified. Approved browser review saved/parsed real JSON/JUnit downloads and verified focused revocation denial and refreshed controls.",
-      "remaining": "Complete rendered accessibility including actual 200-percent zoom/reduced motion/contrast/screen-reader acceptance. Investigate the one-off loading stall recovered by reload and followed by successful repeat navigation; carry into DEV-024. Whole release SCN/AC/DX acceptance stays separate.",
+      "implemented": "Single-observation API run details and repeatable scoped JSON/JUnit report transactions prevent mixed evidence snapshots. Versioned verification/blocker metadata is shared with the native CLI; exit 0/1/2 distinguishes qualified, obtained blocked and unavailable/malformed/watch-timeout results. Actual terminal classes, pruning interleavings, expiry, export denial, audit rollback, XML safety and six negative native-client responses are qualified. Approved browser review saved/parsed real JSON/JUnit downloads and verified focused revocation denial and refreshed controls. Native local-v1.34 Chrome at 200% zoom refreshed the original run to terminal, then downloaded JSON and JUnit separately. Both files matched the run. The JSON report carried all 20 frames and a passing gate.",
+      "remaining": "Complete contrast, screen-reader and remaining SCN/AC/DX acceptance. The historical intermittent loading stall remains without a confirmed cause.",
       "completion": "API, JSON, JUnit and CLI agree on outcome, required evidence, cleanup and current gate for every terminal class.",
       "gates": [],
       "wave": "W1",
       "acceptanceStatus": "302 engineering tests and 266 standalone native checks passed. Focused approved report browser review passed with the recorded loading limitation; full rendered acceptance pending.",
-      "specification": "docs/tasks/DEV-023.md"
+      "specification": "docs/tasks/DEV-023.md",
+      "evidenceUpdatedOn": "2026-12-29"
     },
     {
       "id": "DEV-024",
@@ -3467,10 +3473,12 @@
         "docs/planning/evidence/dev091-local-deployment.json",
         "docs/planning/evidence/dev091-native-fleet-mfa.json",
         "docs/planning/evidence/dev091-fleet-browser-recovery.json",
-        "docs/implementation/DEV-091-local-recovery.md"
+        "docs/implementation/DEV-091-local-recovery.md",
+        "docs/implementation/DEV-091-failed-item-retry.md",
+        "docs/planning/evidence/dev091-dev106-fleet-guides.json"
       ],
-      "implemented": "The Fleet inventory panel previews station identities, model, site and target revisions and available online slots. Durable configuration jobs reserve identities and support pause, resume, stop and retry of failed items. A fresh PostgreSQL test with development sessions verified ten cases including restart, competing submissions, partial stop, and removal of access. Station creation leaves each configuration NeverConnected. A Chrome operator created one station through the mounted panel and saw its detail link. The database confirmed exactly one station. A disposable administrator with real MFA passed eight native Perry local-v1.32 checks. The worker created three distinct virtual stations under one job. Same-key replay returned the original receipt, and changed input and competing reservations returned 409. All three stations remained NeverConnected with zero runs and online reservations. The fleet panel keeps the original request and confirmed deployment ID through interrupted responses. Thirty-two controls and a local-v1.33 real-MFA Chrome workflow passed. The worker was off. An inventory failure, lost create response, failed detail read and lost pause response recovered through explicit actions. One job stopped at revision 3 with three stopped items, zero stations and zero runs.",
-      "remaining": "Complete native worker restart, changed-authority and failed-item retry cases, broader role, rendered worker-enabled and full accessibility checks. Online connection and boot observations under the original quota, remaining lifecycle and release checks are open.",
+      "implemented": "The Fleet inventory panel previews station identities, model, site and target revisions and available online slots. Durable configuration jobs reserve identities and support pause, resume, stop and retry of failed items. A fresh PostgreSQL test with development sessions verified ten cases including restart, competing submissions, partial stop, and removal of access. Station creation leaves each configuration NeverConnected. A Chrome operator created one station through the mounted panel and saw its detail link. The database confirmed exactly one station. A disposable administrator with real MFA passed eight native Perry local-v1.32 checks. The worker created three distinct virtual stations under one job. Same-key replay returned the original receipt, and changed input and competing reservations returned 409. All three stations remained NeverConnected with zero runs and online reservations. The fleet panel keeps the original request and confirmed deployment ID through interrupted responses. Thirty-two controls and a local-v1.33 real-MFA Chrome workflow passed. The worker was off. An inventory failure, lost create response, failed detail read and lost pause response recovered through explicit actions. One job stopped at revision 3 with three stopped items, zero stations and zero runs. The Partial review now identifies failed stations and preserves the original deployment revision for retry. A failed read after a confirmed retry leaves the receipt visible. Stale, malformed and denied observations disable retry. Twenty-five new cases and 32 existing checks passed with controlled transaction ports.",
+      "remaining": "Verify real PostgreSQL restart, current authority changes, failed-item retry, rendered worker behavior and accessibility. Complete online connection, boot and lifecycle checks under the original quota.",
       "completion": "Concurrent/restarted bulk jobs never duplicate identities or exceed limits; partial success lists actual created/connected items.",
       "gates": [],
       "wave": "W4",
@@ -3916,10 +3924,12 @@
         "docs/09_public_website.md",
         "docs/specs/website.md",
         "docs/planning/evidence/dev088-dev106-browser-delivery.json",
-        "docs/implementation/DEV-106-guide-search.md"
+        "docs/implementation/DEV-106-guide-search.md",
+        "docs/implementation/DEV-106-session-history-guide.md",
+        "docs/planning/evidence/dev091-dev106-fleet-guides.json"
       ],
-      "implemented": "Original product/developer/customer pages exist for the current subset. The public /docs directory searches 20 guide titles, descriptions, category labels and link labels locally. It preserves browsing without JavaScript. Three static checks and five handler cases passed. Chrome verified a CLI match, keyboard focus, empty results, Escape, reset and the 375 px layout.",
-      "remaining": "Complete remaining solution, integration and resource pages, authorship, release notes, full accessibility and public release acceptance.",
+      "implemented": "Original product/developer/customer pages exist for the current subset. The public /docs directory searches 20 guide titles, descriptions, category labels and link labels locally. It preserves browsing without JavaScript. Three static checks and five handler cases passed. Chrome verified a CLI match, keyboard focus, empty results, Escape, reset and the 375 px layout. The searchable directory now includes 21 guides. The new session-history guide connects the observed-state filters to measurement exports and authorized Python and TypeScript report downloads. Four focused tests and Chrome navigation at 100% and 200% passed.",
+      "remaining": "Complete remaining solution, integration and resource pages, authorship, release notes, accessibility and public release acceptance.",
       "completion": "The complete route/content audit has working CTAs, tested snippets, accurate claims and no leaked internal documents.",
       "gates": [
         "D07",
