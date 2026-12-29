@@ -7,7 +7,7 @@
   "sources": {
     "docs/10_delivery_and_acceptance.md": "d6c57eed7f3c105f411af0b7fa2b1c4cb399ff8f872f360a995d6b38e96206e2",
     "docs/05_non_functional_requirements.md": "87a46f21d5aa00b47e64cc2e694a772fb2a07a39d5c66f5ac79403dec3f882cd",
-    "docs/planning/tasks.json": "7332d78c61d94f3200cad2781a4a4404e5e24e87f95642037f398c09f3f89f8f"
+    "docs/planning/tasks.json": "1ba3ff9b5daf003d7d18cf97b67fcc1ecdeed79e60cdc442b4c4113af04d7501"
   },
   "scenarioBranches": [
     {
@@ -58,6 +58,10 @@
         {
           "path": "docs/planning/evidence/dev015-wire-adapter.json",
           "sha256": "8e61143832f4f7f26abc09497091c008eb715ab9f5b9da2e81e008a3e8015701"
+        },
+        {
+          "path": "docs/planning/evidence/dev016-dev028-dev039-dev047-dev081-workflows.json",
+          "sha256": "e952c733312320b8d046d389f0db3512b2d0d6aa6ffebbefab7b21a18a324611"
         },
         {
           "path": "docs/planning/evidence/dev016-reference-fixtures.json",
@@ -614,7 +618,7 @@
       "id": "DEV-016",
       "title": "Build the internal reference CSMS",
       "status": "Partial",
-      "remaining": "Rendered reference editor/state-panel keyboard/mobile/error/readonly/contrast/zoom review remains pending after declined local-origin browser access; whole-release acceptance is separate."
+      "remaining": "Complete live execution, authorization and publication checks, full contrast, assistive technology and release acceptance."
     },
     {
       "id": "DEV-017",

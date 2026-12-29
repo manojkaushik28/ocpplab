@@ -874,10 +874,12 @@
         "tests/reference_native.py",
         "scripts/qualify_reference.py",
         "docs/38_internal_reference_fixtures.md",
-        "docs/planning/evidence/dev016-reference-fixtures.json"
+        "docs/planning/evidence/dev016-reference-fixtures.json",
+        "docs/implementation/DEV-016-reference-zoom.md",
+        "docs/planning/evidence/dev016-dev028-dev039-dev047-dev081-workflows.json"
       ],
-      "implemented": "Immutable suite-owned reference profiles, original scoped admission seals, deterministic synthetic clocks, bounded selected-action errors/delays, atomic business rejection and fenced retained state are implemented. Friendly suite fields and run-state panels use the neutral UI.",
-      "remaining": "Rendered reference editor/state-panel keyboard/mobile/error/readonly/contrast/zoom review remains pending after declined local-origin browser access; whole-release acceptance is separate.",
+      "implemented": "Immutable suite-owned reference profiles, original scoped admission seals, deterministic synthetic clocks, bounded selected-action errors/delays, atomic business rejection and fenced retained state are implemented. Friendly suite fields and run-state panels use the neutral UI. The required logical tick remains blank and invalid after draft restoration. A malformed rule is linked to its field. Controlled Chrome at 200% passed 28 checks including keyboard editing and read-only review.",
+      "remaining": "Complete live execution, authorization and publication checks, full contrast, assistive technology and release acceptance.",
       "completion": "Reference behavior is reproducible by saved revision and cannot affect another run or hide an unsupported action.",
       "gates": [],
       "wave": "W1",
@@ -1278,9 +1280,10 @@
         "packages/contracts/console_workflow.ts",
         "docs/49_signed_in_workflow_and_rerun_contract.md",
         "docs/planning/evidence/dev028-console-workflow.json",
-        "docs/planning/evidence/dev028-browser-review.json"
+        "docs/planning/evidence/dev028-browser-review.json",
+        "docs/planning/evidence/dev016-dev028-dev039-dev047-dev081-workflows.json"
       ],
-      "implemented": "Reviewed new-run preparation preserves actual admitted defaults/cases/overrides/no-case input and exact source context; current source/authority/revision checks prevent silent substitution. Account-scoped drafts, safe sign-in return and current-session-only cross-tab recovery implemented. 124 affected tests and isolated real-account email/MFA/onboarding/station/run/repeat/mobile review passed.",
+      "implemented": "Reviewed new-run preparation preserves actual admitted defaults/cases/overrides/no-case input and exact source context; current source/authority/revision checks prevent silent substitution. Account-scoped drafts, safe sign-in return and current-session-only cross-tab recovery implemented. 124 affected tests and isolated real-account email/MFA/onboarding/station/run/repeat/mobile review passed. Six scoped return-route checks preserved station and site filters across the sign-in redirect without replaying a cursor. The checks used browser modules and controlled data.",
       "remaining": "Complete browser signup/recovery/enrollment and environment-switch/uncertain-admission/outage matrix, actual 200-percent zoom and full rendered/release acceptance.",
       "completion": "A new verified user completes the real local workflow and recovers from denied, unavailable and stale-state cases.",
       "gates": [],
@@ -1673,10 +1676,11 @@
         "scripts/qualify_ci_schedule.py",
         "docs/planning/evidence/dev039-ci-schedule.json",
         "docs/planning/evidence/dev039-schedule-recovery.json",
-        "docs/implementation/DEV-039-local-recovery.md"
+        "docs/implementation/DEV-039-local-recovery.md",
+        "docs/planning/evidence/dev016-dev028-dev039-dev047-dev081-workflows.json"
       ],
-      "implemented": "Durable scoped CI execution/commit identity, cross-key concurrent deduplication and canonical conflicts; caller-supplied provenance in results/UI, current typed CLI/SDK inputs and tested provider-neutral CI example. Scheduled run/tick linkage is atomic; competing/stale/killed/finalizer-failed/dependency-interrupted workers recover the original tick and current authority without catch-up bursts. 193 affected regressions pass, including sixteen owned real-account/native fault cases. The schedule list now opens independently of authoring inventories. In a real-MFA administrator browser, the station read failed and recovered with the draft intact. Exact original-key resolution after a committed create returned one schedule. After a committed keyboard disable with a lost response, an explicit refresh showed revision 2 disabled. PostgreSQL held zero ticks and runs. Passed 29 controls and the 375 px Chrome workflow on local-v1.33 under Node test tooling.",
-      "remaining": "Complete rendered CI provenance, wider role and accessibility checks including 200% zoom, every-client and SCN/AC/release acceptance. Hosted runner access and code-host commit verification remain inactive.",
+      "implemented": "Durable scoped CI execution/commit identity, cross-key concurrent deduplication and canonical conflicts; caller-supplied provenance in results/UI, current typed CLI/SDK inputs and tested provider-neutral CI example. Scheduled run/tick linkage is atomic; competing/stale/killed/finalizer-failed/dependency-interrupted workers recover the original tick and current authority without catch-up bursts. 193 affected regressions pass, including sixteen owned real-account/native fault cases. The schedule list now opens independently of authoring inventories. In a real-MFA administrator browser, the station read failed and recovered with the draft intact. Exact original-key resolution after a committed create returned one schedule. After a committed keyboard disable with a lost response, an explicit refresh showed revision 2 disabled. PostgreSQL held zero ticks and runs. Passed 29 controls and the 375 px Chrome workflow on local-v1.33 under Node test tooling. The local CI guide and Python and TypeScript examples separate admission from observation. Twenty controlled checks passed. Chrome at 200% showed all four caller-supplied fields, verification notice and failed gate without clipping.",
+      "remaining": "Complete wider role and accessibility checks, live CI deduplication, native CLI, every-client and SCN/AC/release acceptance. Hosted runner access and code-host commit verification remain inactive.",
       "completion": "Duplicate ticks/triggers have one run; revoked access stops admission and incomplete evidence fails CI.",
       "gates": [],
       "wave": "W3",
@@ -2181,10 +2185,11 @@
         "docs/67_source_separated_inventory_contract.md",
         "docs/planning/evidence/dev047-fleet-inventory.json",
         "docs/planning/evidence/dev047-fleet-browser.json",
-        "docs/planning/evidence/dev047-local-refresh.json"
+        "docs/planning/evidence/dev047-local-refresh.json",
+        "docs/planning/evidence/dev016-dev028-dev039-dev047-dev081-workflows.json"
       ],
-      "implemented": "Scoped source-separated inventory now supports bounded search/model/target/site/tag/connection filters, stable keyset sorting/paging, source availability, unknown faults, explicit saved topology and current observations. Native CLI/Python/TypeScript and current read authority agree. 225 affected tests and focused paging/detail-return/real outage/retry/history/delayed-response/320px/theme/focus browser checks passed; normal app refreshed to local-v1.20 / 40 operations.",
-      "remaining": "Physical/proxy adapter observations and mixed successful live-source failures depend on later enrollment/routing. Fault telemetry, actual one-hour cursor aging/pressure and complete SCN-26/AC-26/every-client/role/state/accessibility/zoom/motion/release/performance acceptance remain open.",
+      "implemented": "Scoped source-separated inventory now supports bounded search/model/target/site/tag/connection filters, stable keyset sorting/paging, source availability, unknown faults, explicit saved topology and current observations. Native CLI/Python/TypeScript and current read authority agree. 225 affected tests and focused paging/detail-return/real outage/retry/history/delayed-response/320px/theme/focus browser checks passed; normal app refreshed to local-v1.20 / 40 operations. An expired fleet page offers an explicit restart with the same filters. A denied read clears prior rows and source summaries. Five fleet and six site handler checks passed. Eight controlled Chrome checks passed at 200% zoom.",
+      "remaining": "Physical/proxy adapter observations and mixed successful live-source failures depend on later enrollment/routing. Fault telemetry, actual one-hour cursor aging/pressure and complete SCN-26/AC-26/every-client/role/state/accessibility/remaining zoom/motion/release/performance acceptance remain open.",
       "completion": "Never connected, unknown and partial-source failures remain explicit; inventory does not present demo data as managed devices.",
       "gates": [],
       "wave": "W4",
@@ -3198,9 +3203,11 @@
         "docs/implementation/DEV-081-cli-mcp-paging.md",
         "docs/quickstarts/local-cli.md",
         "docs/planning/evidence/dev046-dev081-console-and-quickstarts.json",
-        "docs/planning/evidence/dev048-dev081-site-cursor-and-export-examples.json"
+        "docs/planning/evidence/dev048-dev081-site-cursor-and-export-examples.json",
+        "docs/planning/evidence/dev016-dev028-dev039-dev047-dev081-workflows.json",
+        "docs/quickstarts/local-ci.md"
       ],
-      "implemented": "Separate SDK, read-only MCP and managed skill guides now cover local installation, operation scopes, failure recovery and revocation. Clean Python and TypeScript installs passed five tests including current catalog parity and 401/404 responses. Four controlled MCP checks exercised the actual message handler. Native skill generation passed three lifecycle checks and all four guide commands. The installed Python and TypeScript examples and the read-only MCP example passed native Perry with real MFA on catalog 133. All stopped after revocation and the API returned 401. The session guide and local quickstart now use executable Python and TypeScript examples for filtered page iteration, exact ranges and null measurements. Sixteen controlled checks and four public guide tests passed. The read-only MCP example offers bounded station paging and the local CLI guide shows explicit cursor recovery. Nine MCP and guide checks, three CLI preparation checks and five discovery regressions passed. The public session guide and local quickstart now include executable Python and TypeScript measurement export examples. Twenty-four controlled cases and four guide regressions passed.",
+      "implemented": "Separate SDK, read-only MCP and managed skill guides now cover local installation, operation scopes, failure recovery and revocation. Clean Python and TypeScript installs passed five tests including current catalog parity and 401/404 responses. Four controlled MCP checks exercised the actual message handler. Native skill generation passed three lifecycle checks and all four guide commands. The installed Python and TypeScript examples and the read-only MCP example passed native Perry with real MFA on catalog 133. All stopped after revocation and the API returned 401. The session guide and local quickstart now use executable Python and TypeScript examples for filtered page iteration, exact ranges and null measurements. Sixteen controlled checks and four public guide tests passed. The read-only MCP example offers bounded station paging and the local CLI guide shows explicit cursor recovery. Nine MCP and guide checks, three CLI preparation checks and five discovery regressions passed. The public session guide and local quickstart now include executable Python and TypeScript measurement export examples. Twenty-four controlled cases and four guide regressions passed. The local CI quickstart and /docs/ci include tested two-phase Python and TypeScript examples. Incomplete evidence blocks a pass. The CLI helper cases used a controlled process.",
       "remaining": "Qualify remaining operation examples, client and OS matrix, accessibility and SCN-39/AC-39 release acceptance. Keep registry distribution separate.",
       "completion": "Every offered quickstart succeeds on a clean supported environment and unsupported installs are absent.",
       "gates": [],
