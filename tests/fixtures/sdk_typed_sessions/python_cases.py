@@ -18,7 +18,7 @@ class TypedSessions(unittest.TestCase):
  def test_01_page_filters_are_copied_and_null_energy_preserved(self):
   values=iter([page('next'),page()]);c=self.client(lambda _:Response(next(values)));q={'transactionState':'Start unconfirmed','runState':'Failed','limit':1};iterator=c.session_history.pages(q);q['limit']=2;first=next(iterator);first['nextCursor']='caller-edited';rows=[first,*iterator];self.assertEqual(len(rows),2);self.assertIsNone(rows[0]['items'][0]['energyWh']);self.assertTrue(all('limit=1'in p for p in self.calls));self.assertIn('cursor=next',self.calls[1])
  def test_02_detail_exact_identity_range_and_gap(self):
-  c=self.client(lambda _:Response({**page(),'id':ID,'summary':page()['items'][0],'measurements':{'points':[{'powerW':None,'energyStatus':'Gap'}]},'range':{'returnedPoints':1}}));value=c.session_history.get(ID,{'from':'2026-12-28T00:00:00Z'});self.assertIsNone(value['measurements']['points'][0]['powerW']);self.assertIn('/session-history/'+ID+'?from=',self.calls[0])
+  c=self.client(lambda _:Response({**page(),'id':ID,'summary':page()['items'][0],'measurements':{'points':[{'powerW':None,'energyStatus':'Gap'}]},'range':{'from':'2026-12-28T00:00:00.000Z','to':None,'returnedPoints':1}}));value=c.session_history.get(ID,{'from':'2026-12-28T00:00:00Z'});self.assertIsNone(value['measurements']['points'][0]['powerW']);self.assertIn('/session-history/'+ID+'?from=',self.calls[0])
  def test_03_authority_expiry_bound_stale_errors_not_empty(self):
   for status,code in[(403,'ACCESS_DENIED'),(410,'EVIDENCE_EXPIRED'),(503,'EVIDENCE_LIMIT'),(400,'VALIDATION_FAILED')]:
    c=self.client(lambda _:Response({'error':{'code':code,'requestId':'original'}},status))
@@ -45,6 +45,29 @@ class TypedSessions(unittest.TestCase):
   self.assertEqual(self.calls,[])
  def test_08_unknown_detail_is_invalid_not_an_empty_measurement(self):
   c=self.client(lambda _:Response({**page(),'id':'wrong','summary':{},'measurements':{},'range':{}}))
+  with self.assertRaises(sdk.LabError)as caught:c.session_history.get(ID)
+  self.assertEqual(caught.exception.code,'INVALID_RESPONSE')
+ def test_09_missing_query_and_null_rows_are_controlled_invalid_response(self):
+  for mutate in[lambda p:p.pop('query'),lambda p:p.update(query=None),lambda p:p.update(query=[]),lambda p:p.update(items=[None]),lambda p:p.update(items=['unexpected'])]:
+   p=page();mutate(p);c=self.client(lambda _:Response(p))
+   with self.assertRaises(sdk.LabError)as caught:c.session_history.list()
+   self.assertEqual(caught.exception.code,'INVALID_RESPONSE')
+ def test_10_selected_station_and_run_must_match_each_row(self):
+  for field in['stationId','runId']:
+   p=page();p['query'][field]='selected';p['items'][0][field]='foreign';c=self.client(lambda _:Response(p))
+   with self.assertRaises(sdk.LabError)as caught:c.session_history.list({field:'selected'})
+   self.assertEqual(caught.exception.code,'INVALID_RESPONSE')
+ def test_11_detail_source_and_normalized_both_range_boundaries(self):
+  selected={'from':'2026-12-28T00:00:00Z','to':'2026-12-28T00:01:00.1Z'}
+  def value():return{**page(),'id':ID,'summary':dict(page()['items'][0]),'measurements':{'points':[]},'range':{'from':'2026-12-28T00:00:00.000Z','to':'2026-12-28T00:01:00.100Z','returnedPoints':0}}
+  c=self.client(lambda _:Response(value()));self.assertEqual(c.session_history.get(ID,selected)['range']['returnedPoints'],0)
+  for mutate in[lambda p:p['summary'].update(source='Physical'),lambda p:p['summary'].pop('source'),lambda p:p['range'].update({'from':'2026-12-27T00:00:00.000Z'}),lambda p:p['range'].update(to=None),lambda p:p['range'].pop('to')]:
+   p=value();mutate(p);c=self.client(lambda _:Response(p))
+   with self.assertRaises(sdk.LabError)as caught:c.session_history.get(ID,selected)
+   self.assertEqual(caught.exception.code,'INVALID_RESPONSE')
+ def test_12_no_selected_range_requires_null_and_empty_identity_is_all(self):
+  p=page();p['query'].update(stationId='',runId='');c=self.client(lambda _:Response(p));self.assertEqual(c.session_history.list({'stationId':'','runId':''})['returnedCount'],1)
+  c=self.client(lambda _:Response({**page(),'id':ID,'summary':page()['items'][0],'measurements':{'points':[]},'range':{'from':'2026-12-28T00:00:00.000Z','to':None,'returnedPoints':0}}))
   with self.assertRaises(sdk.LabError)as caught:c.session_history.get(ID)
   self.assertEqual(caught.exception.code,'INVALID_RESPONSE')
 if __name__=='__main__':unittest.main(verbosity=2)

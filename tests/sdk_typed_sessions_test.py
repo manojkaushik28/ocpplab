@@ -15,8 +15,8 @@ class SDKTypedSessions(unittest.TestCase):
     stages.append({'name':name,**r});self.assertEqual(r['returncode'],0,'SDK_REPORT_STAGE_FAILED');self.assertTrue(r['ownedProcessGroupGone']);
     if name!='python-controls':self.assertEqual(r['stderrBytes'],0)
    text=(out/'typescript-controls.stdout').read_text()
-   for label,count in[('tests',8),('pass',8),('fail',0),('skipped',0)]:self.assertRegex(text,rf'(?m)^# {label} {count}$')
-   self.assertIn('Ran 8 tests',(out/'python-controls.stderr').read_text());self.assertTrue((out/'python-controls.stderr').read_text().rstrip().endswith('OK'))
+   for label,count in[('tests',12),('pass',12),('fail',0),('skipped',0)]:self.assertRegex(text,rf'(?m)^# {label} {count}$')
+   self.assertIn('Ran 12 tests',(out/'python-controls.stderr').read_text());self.assertTrue((out/'python-controls.stderr').read_text().rstrip().endswith('OK'))
    # Import the copied Python package and emitted TypeScript package in owned
    # child processes. No installed package fallback, dependencies or network.
    copy=out/'python/evcharginglab';copy.mkdir(parents=True)
