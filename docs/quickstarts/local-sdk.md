@@ -188,3 +188,10 @@ The [original model catalog workflow](original-model-catalog.md) uses existing
 read-only discovery and detail operations, preserving the exact selected
 revision, definition hash, source and limitation claims. It does not create a
 model, configure a station, activate a connection or fetch an OEM inventory.
+
+## Private virtual-site reads
+
+The [local sites workflow](local-sites.md) preserves supplied coordinates,
+partial-source denominators and the exact query on an explicit continuation or
+restart. Current detail can guard the selected revision; personal favorites stay
+human-only, and no external map, geocoder or write operation is invoked.
