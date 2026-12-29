@@ -1,4 +1,4 @@
-import {transactionStates} from './session_states';
+import {transactionStates} from './session_states.js';
 
 // Original browser workflow policy. Route context never confers authorization.
 const id=/^[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}$/;
