@@ -2,6 +2,7 @@
 
 No internal Markdown tree or normative schema is copied into public output.
 """
+import re
 from html import escape
 from pages import article_page, badge, button, icon
 from developer_reference import reference_body,load_catalog
@@ -43,6 +44,53 @@ DEVELOPERS = [
  ('/developers/mcp','Read-only tools','MCP server','Give an agent bounded access to permitted environment evidence.','Connect MCP'),
  ('/developers/ai-agents','Managed instructions','Agent skills','Generate an original local skill pack without granting access or changing agent settings.','Generate skills'),
 ]
+
+
+def public_guide_search(pages):
+    """Use public guide metadata only. Keep the full directory accessible without JS."""
+    guides = []
+    action_labels = {route: action for route, _, _, _, action in PRODUCTS + DEVELOPERS}
+    for route, (title, description, _, label, _) in pages.items():
+        if route not in ('/product', '/developers') and not route.startswith(('/docs/', '/developers/', '/product/')):
+            continue
+        if not re.fullmatch(r'/(?:docs|developers|product)(?:/[a-z0-9-]+)*', route):
+            raise ValueError('Public guide route is outside the reviewed namespace.')
+        if label not in ('Docs', 'Developers', 'Product') or not all(
+                isinstance(value, str) and value.strip() for value in (title, description)):
+            raise ValueError('Public guide metadata is unavailable.')
+        guides.append((label, title, description, route))
+    if not guides:
+        raise ValueError('No public guide metadata is available.')
+    guides.sort(key=lambda guide: (guide[0], guide[1].casefold(), guide[3]))
+
+    def action_label(route):
+        action = action_labels.get(route)
+        return f'<span class="text-link">{escape(action)}</span>' if action else ''
+
+    items = ''.join(
+        f'<li data-public-guide><a class="card guide-link" href="{escape(route, quote=True)}">'
+        f'<span class="eyebrow">{escape(label)}</span><h3>{escape(title)}</h3>'
+        f'<p>{escape(description)}</p>{action_label(route)}</a></li>'
+        for label, title, description, route in guides
+    )
+    return (
+        '<section class="guide-section" aria-labelledby="guide-search-title" data-guide-search>'
+        '<h2 id="guide-search-title">Find a public guide</h2>'
+        '<form role="search" aria-labelledby="guide-search-title" data-guide-form hidden>'
+        '<div class="field"><label for="guide-query">Search public guides</label>'
+        '<input type="search" id="guide-query" maxlength="120" autocomplete="off" '
+        'aria-describedby="guide-search-help" aria-controls="guide-directory">'
+        '<p class="hint" id="guide-search-help">Try account, CLI or evidence. '
+        'Match all words in the title, description or labels. Search stays in this browser.</p></div>'
+        '<div class="actions"><button type="submit" class="button primary">Search guides</button>'
+        '<button type="button" class="button" data-guide-reset>Clear search</button></div></form>'
+        '<p id="guide-search-status" role="status" tabindex="-1"></p>'
+        '<details id="guide-directory"><summary>Browse all public guides</summary>'
+        '<div class="empty-state" data-guide-empty hidden><h3>No matching guides</h3>'
+        '<p>Try fewer words or clear the search to browse all guides.</p></div>'
+        f'<ul class="grid2 guide-cards" style="list-style:none;padding:0">{items}</ul></details></section>'
+        '<script type="module" src="/assets/apps/website/src/guide_search.js"></script>'
+    )
 
 
 def content_pages():
@@ -122,4 +170,10 @@ print(lab.call("stations.list", query={"limit": 20}))'''
     for route,kind,title,description in [('/contact','contact','Contact the lab team.','Ask about the current local workflow and describe the problem you want to solve.'),('/request-demo','demo','Request a product demonstration.','Describe the workflow you want to explore. No meeting is booked by opening this page.'),('/plans','plan','Discuss your testing needs.','Describe your expected use. Commercial rates, plan names and service commitments are not configured.')]:
         body='<div data-enquiry-root data-enquiry-kind="'+kind+'"><p class="alert">Enquiry delivery is not configured by default. Submission remains unavailable until configuration is checked.</p></div>'+section('availability','Available next steps','<p>The platform and public synthetic demo are available locally. External enquiry routing, email delivery and bookings remain unconfigured. A configured local test receiver is explicitly labeled and does not send external mail.</p>')+next_steps('Open Platform','/platform','Explore the public demo','/demo')
         add(route,title,description,body,'','Enquiries')
+    title,description,body,active,demo=pages['/docs']
+    # Keep the original task cards/terms intact and add metadata-only search.
+    search=public_guide_search(pages)
+    marker='<h2 class="sr-only">Choose a workflow</h2>'
+    if marker not in body: raise ValueError('Public guide landing marker changed.')
+    pages['/docs']=(title,description,body.replace(marker,search+marker,1),active,demo)
     return pages
