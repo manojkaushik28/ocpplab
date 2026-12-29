@@ -1,0 +1,21 @@
+{
+  "format": "evlab-session-return@1",
+  "source": "1166b40f11567710f3ead0d445337d33bf06e173",
+  "status": "PassedScopedControls",
+  "scope": "Actual auth.ts, controlled development mode, storage, location and HTTP ports",
+  "receipt": {
+    "path": ".local/session-return-9b079807-fd51-4e98-ab10-b2a640b2ef9f/report.json",
+    "sha256": "272d3771c23c503a0e497a96940d04792014f42c2fab3bd2cee2f8af593d3f09"
+  },
+  "controls": 11,
+  "checks": [
+    "Five valid list and attempt returns including a bounded measurement range and preserved query",
+    "Five invalid returns fall back to the platform",
+    "A failed session check prevents navigation"
+  ],
+  "notRun": [
+    "Keycloak",
+    "Chrome",
+    "NativeBackend"
+  ]
+}

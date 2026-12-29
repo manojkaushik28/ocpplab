@@ -43,3 +43,16 @@ Chrome at 200% zoom applied the two filters, reset them and retained keyboard
 access to the result table. Both SDKs read the same matching session. Larger
 datasets, cursor aging, wider role coverage and assistive technology remain
 open.
+
+## Return after sign-in
+
+An administrator can reopen a filtered list or an original attempt link after
+sign-in. The return path includes the selected measurement range and the
+same-workspace, same-environment list query. A malformed filter, repeated
+field or cross-workspace return falls back to `/platform`. The console
+requires a current browser session before navigating.
+
+The [sign-in checks](../planning/evidence/dev049-session-return.json) exercised
+the console's sign-in and callback handlers with controlled storage, location
+and HTTP responses. These checks used development mode. A fresh browser MFA
+round trip for these links remains open.
