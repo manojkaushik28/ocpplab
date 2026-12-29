@@ -30,5 +30,10 @@ The static checks compare the generated metadata and destinations against
 the public page registry, verify route boundaries and exclude private body
 sentinels. The emitted JavaScript runs against controlled DOM events for
 search, focus, reset, empty results, length limits and the fallback directory.
-The checks cover the built assets and interaction handlers. Rendered browser,
-screen-reader and release qualification remain open.
+The checks cover the built assets and interaction handlers. Screen-reader and release qualification remain open.
+
+## Local browser verification
+
+The public /docs directory searches 20 guide titles, descriptions, category labels and link labels locally. It preserves browsing without JavaScript. Three static checks and five handler cases passed. Chrome verified a CLI match, keyboard focus, empty results, Escape, reset and the 375 px layout.
+
+See the [integrated browser checks](../planning/evidence/dev088-dev106-browser-delivery.json).

@@ -58,3 +58,9 @@ The transport tripwire observes zero attempts. A test-only expiry timer stands
 in for the existing display timer. These checks cover local computation and
 controlled UI transitions. Actual browser, current-account, accessibility,
 operating-system egress and full release qualification remain open.
+
+## Local browser verification
+
+The reviewed trace screen now compares two complete local replays, downloads a versioned comparison after a fresh scoped export, and verifies the downloaded file against a reopened trace. Seventeen focused controls passed. In Chrome with real MFA, both final states matched for a reviewed two-event heartbeat trace. Search, comparison and verification generated zero additional requests. The explicit export used one request.
+
+See the [integrated browser checks](../planning/evidence/dev088-dev106-browser-delivery.json).
