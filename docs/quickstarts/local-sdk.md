@@ -174,3 +174,10 @@ The [local tariff SDK workflow](local-test-tariffs.md) reads exact StationTest
 revisions and previews explicit decimal quantities or retained session costs.
 It preserves Unknown as an unavailable price, separately from known zero, and
 uses only existing read operations; no tariff write or protocol dispatch occurs.
+
+## Synthetic authorization catalog reads
+
+The [StationTest catalog workflow](synthetic-authorization-catalog.md) lists a
+bounded local window and reads an exact immutable revision. Synthetic aliases,
+expiry and cache policy remain definitions, not current permission or runtime
+state. It uses only the existing two read operations and never admits a run.
