@@ -1,4 +1,6 @@
 import test from'node:test';import assert from'node:assert/strict';
+import{createHash}from'node:crypto';
+import{MODEL_CATALOG_REVISION,MODEL_CATALOG_SOURCE,ORIGINAL_MODEL_TEMPLATES}from'../../../packages/contracts/model_catalog';
 import{modelScreen,bindCatalog}from'../../../apps/console/catalog';
 import{modelCatalogScreen,bindModelCatalog}from'../../../apps/console/model_catalog';
 import{DOM}from'./dom';import{api,base,setReply,calls,authLost}from'./ports';
@@ -38,8 +40,27 @@ test('detached page ignores late detail and error',async()=>{const{dom:d}=await 
 test('auth loss clears inventory and denies late result without automatic replay',async()=>{const{dom:d}=await mount();const wait=deferred();setReply(()=>wait.promise);choose(d);authLost();wait.resolve(model());await tick();assert.match(d.get('model-inventory').textContent,/access is unavailable/);assert.equal(d.get('model-parent').value,'');assert.equal(d.get('model-save').disabled,true);assert.equal(posts().length,0);});
 test('accessible model feedback keeps labelled controls and no protocol claim',async()=>{const{dom:d}=await mount();for(const key of ['name','kind','maxPowerKw','connectorType','vendor','wireModel','firmwareVersion'])assert.ok(d.get('model-error-'+key));assert.equal(d.get('model-errors').getAttribute('role'),'alert');assert.equal(d.get('model-status').getAttribute('role'),'status');assert.equal(d.get('model-inventory').querySelector('[role="region"]')!.getAttribute('tabindex'),'0');assert.match(d.get('model-recovery-hint').textContent,/Nothing is retried automatically/);});
 
-const template={id:'original-ac',revision:1,catalogRevision:'original@1',title:'Original template',description:'Synthetic',definition:{name:'Template draft',kind:'AC',maxPowerKw:7.4,connectorType:'Type2',vendor:'EV Lab',wireModel:'Template'},claims:{runtime:'Internal',physicalCapability:'Unverified',vendorEndorsement:'None'},source:{publisher:'Original',media:{attribution:'Original'}}};
-async function mountCatalog(){location.pathname=base+'/models';setReply(async()=>({items:[model()]}));const d=new DOM().install(await modelCatalogScreen(false));bindCatalog(async()=>assert.fail('route refresh'));setReply(async(path)=>path.includes('/model-catalog/')?template:{query:{},total:1,revision:'original@1',source:{attribution:'Original'},inventoryMeaning:'Original templates',items:[template]});bindModelCatalog(false,async()=>assert.fail('route refresh'));await tick();d.get('model-catalog-results').querySelector('button')!.click();await tick();return d;}
+const templates=ORIGINAL_MODEL_TEMPLATES.map(original=>{
+const canonical=JSON.stringify(original.definition,(_,value)=>value && typeof value==='object' && !Array.isArray(value)
+ ? Object.fromEntries(Object.keys(value).sort().map(key=>[key,value[key]])):value);
+return {...original,catalogRevision:MODEL_CATALOG_REVISION,source:MODEL_CATALOG_SOURCE,protocol:'OCPP 1.6J',
+ definitionSha256:createHash('sha256').update(canonical).digest('hex'),
+ claims:{topology:'Declared single virtual EVSE/connector',runtime:'Selected local OCPP 1.6J station/internal-reference subset',physicalCapability:'Unverified',vendorEndorsement:'Not claimed'}};
+});
+const template=templates[0];
+async function mountCatalog(){
+ location.pathname=base+'/models';
+ setReply(async()=>({items:[model()]}));
+ const d=new DOM().install(await modelCatalogScreen(false));
+ bindCatalog(async()=>assert.fail('route refresh'));
+ setReply(async(path)=>path==='/api/auth/session'?{identity:'fixture'}:path.includes('/model-catalog/')?template:
+  {query:{q:'',kind:'',connectorType:'',publisher:'',protocol:''},total:templates.length,revision:MODEL_CATALOG_REVISION,source:MODEL_CATALOG_SOURCE,inventoryMeaning:'Original templates',items:templates});
+ bindModelCatalog(false,async()=>assert.fail('route refresh'));
+ await tick();
+ d.get('model-catalog-results').querySelector('button')!.click();
+ for(let i=0;i<50 && !d.getElementById('catalog-customize');i++)await new Promise<void>(resolve=>setTimeout(resolve,2));
+ return d;
+}
 test('catalog customization cannot replace unresolved authored draft',async()=>{const d=await mountCatalog();named(d,'Original unresolved');setReply(async()=>{throw failure(503);});submit(d);await tick();d.get('catalog-customize').click();assert.equal(d.get('model-name').value,'Original unresolved');assert.equal(d.get('model-fields').disabled,true);assert.match(d.get('model-catalog-status').textContent,/Resolve the original/);});
-test('catalog customization invalidates an older asynchronous revision read',async()=>{const d=await mountCatalog();const wait=deferred();setReply(()=>wait.promise);choose(d);d.get('catalog-customize').click();wait.resolve(model());await tick();assert.equal(d.get('model-name').value,'Template draft');assert.equal(d.get('model-parent').value,'');});
+test('catalog customization invalidates an older asynchronous revision read',async()=>{const d=await mountCatalog();const wait=deferred();setReply(()=>wait.promise);choose(d);d.get('catalog-customize').click();wait.resolve(model());await tick();assert.equal(d.get('model-name').value,template.definition.name);assert.equal(d.get('model-parent').value,'');});
 test('catalog refresh uses local inventory without resetting authored draft',async()=>{const d=await mountCatalog();named(d);const b=d.createElement('button');b.id='catalog-refresh-models';d.get('original-model-catalog').append(b);setReply(async()=>({items:[]}));b.click();await tick();assert.equal(d.get('model-name').value,'My draft');assert.match(d.get('model-inventory').textContent,/successful inventory is empty/);});
