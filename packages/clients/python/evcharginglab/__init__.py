@@ -3,8 +3,9 @@ import json
 import time
 import math
 import threading
+from datetime import datetime
 from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, TypedDict, Any, Iterator
 from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
@@ -26,6 +27,173 @@ class RunReportDownload:
     data:bytes
     gate:Literal['Passed','Blocked']
     evidence_complete:bool
+
+
+SessionRunState=Literal['Queued','Running','Passed','Failed','TimedOut','Cancelled','InfrastructureError','Skipped']
+SessionTransactionState=Literal['Start failed','Start rejected','Start unconfirmed','Start acknowledged','Stop failed','Stop unconfirmed','Stop acknowledged','No retained stop acknowledgment']
+SessionHistoryQuery=TypedDict('SessionHistoryQuery',{'stationId':str,'runId':str,'runState':SessionRunState,'transactionState':SessionTransactionState,'from':str,'to':str,'limit':int,'cursor':str},total=False)
+class SessionSummary(TypedDict):
+    id:str
+    runId:str
+    stationId:str
+    state:SessionTransactionState
+    runState:SessionRunState
+    source:Literal['Simulated']
+    energyWh:float|None
+    startAcknowledged:bool
+    stopAcknowledged:bool
+    captureIntegrity:str
+class SessionHistoryPage(TypedDict):
+    revision:str
+    scope:dict[str,str]
+    source:Literal['Simulated']
+    physicalSessions:bool
+    query:dict[str,Any]
+    items:list[SessionSummary]
+    nextCursor:str|None
+    matchedCount:int
+    returnedCount:int
+    denominator:dict[str,Any]
+class SessionMeasurementPoint(TypedDict):
+    ordinal:int
+    kind:Literal['Start','Meter','Stop']
+    capturedAt:str|None
+    acknowledgedAt:str|None
+    payloadTimestamp:str|None
+    requestSequence:str
+    responseSequence:str|None
+    energyRegisterWh:float|None
+    deliveredEnergyWh:float|None
+    powerW:float|None
+    energyStatus:Literal['Gap','Acknowledged']
+    powerStatus:Literal['Unknown','Acknowledged']
+    energyReason:str
+    powerReason:str
+    sourceEnergyUnits:list[str]
+    sourcePowerUnits:list[str]
+    epoch:str
+class SessionMeasurements(TypedDict):
+    revision:str
+    meteringRevision:str
+    points:list[SessionMeasurementPoint]
+    truncated:bool
+    units:dict[str,str]
+    clock:str
+    gapPolicy:str
+    pricing:dict[str,Any]
+class SessionHistoryDetail(TypedDict):
+    id:str
+    summary:SessionSummary
+    measurements:SessionMeasurements
+    range:dict[str,Any]
+class SessionHistory:
+    def __init__(self,client):
+        self.client=client
+
+    def context(self):
+        return(self.client.base_url,self.client.workspace_id,self.client.environment_id)
+
+    def check(self,value,context):
+        if self.context()!=context:
+            raise LabError('CLIENT_CONTEXT_CHANGED','Session scope changed; start a separate query explicitly.')
+        expected_scope={'workspaceId':context[1],'environmentId':context[2]}
+        valid=(isinstance(value,dict) and value.get('revision')=='local-session-history@1'
+               and value.get('source')=='Simulated' and value.get('physicalSessions')is False
+               and value.get('scope')==expected_scope)
+        if not valid:
+            raise LabError('INVALID_RESPONSE','Session response scope or revision did not match.')
+
+    def list(self,query:SessionHistoryQuery|None=None)->SessionHistoryPage:
+        original=dict(query or {})
+        context=self.context()
+        op=next(op for op in OPERATIONS if op['id']=='sessionhistory.list')
+        for field in('transactionState','runState'):
+            if field in original and original[field]not in op['querySchema']['properties'][field]['enum']:
+                raise LabError('VALIDATION_FAILED','Use an exact released session filter.')
+        if 'limit'in original and(type(original['limit'])is not int or not 1<=original['limit']<=200):
+            raise LabError('VALIDATION_FAILED','Use a session page limit from 1 to 200.')
+        value=self.client.call('sessionhistory.list',query=original)
+        self.check(value,context)
+        items=value.get('items')
+        cursor=value.get('nextCursor')
+        denominator=value.get('denominator')
+        valid_page=(isinstance(value.get('query'),dict) and isinstance(denominator,dict)
+                    and 'nextCursor'in value and isinstance(items,list)
+                    and type(value.get('matchedCount'))is int and value['matchedCount']>=0
+                    and type(value.get('returnedCount'))is int and value['returnedCount']==len(items)
+                    and value['matchedCount']>=len(items)
+                    and type(denominator.get('matched'))is int
+                    and denominator['matched']==value['matchedCount']
+                    and type(denominator.get('loaded'))is int and denominator['loaded']==len(items)
+                    and (cursor is None or isinstance(cursor,str)and 0<len(cursor)<=64))
+        if not valid_page:
+            raise LabError('INVALID_RESPONSE','Session page query, counts or cursor unavailable.')
+        for field in('transactionState','runState','stationId','runId','limit'):
+            if field in original and value['query'].get(field)!=original[field]:
+                raise LabError('INVALID_RESPONSE','Session filter response changed.')
+        row_filters=(('transactionState','state'),('runState','runState'),
+                     ('stationId','stationId'),('runId','runId'))
+        for item in items:
+            if not isinstance(item,dict)or item.get('source')!='Simulated'or not isinstance(item.get('id'),str):
+                raise LabError('INVALID_RESPONSE','Session item identity/source is unavailable.')
+            for query_field,row_field in row_filters:
+                if query_field in original and original[query_field]!='' and item.get(row_field)!=original[query_field]:
+                    raise LabError('INVALID_RESPONSE','Session item/filter binding changed.')
+        return value
+
+    def pages(self,query:SessionHistoryQuery|None=None)->Iterator[SessionHistoryPage]:
+        original=dict(query or {})
+        context=self.context()
+        def iterate():
+            seen=set()
+            while True:
+                if self.context()!=context:
+                    raise LabError('CLIENT_CONTEXT_CHANGED','Session scope changed; start a separate query explicitly.')
+                page=self.list(original)
+                cursor=page['nextCursor']
+                if cursor is not None and cursor in seen:
+                    raise LabError('CURSOR_LOOP','Server repeated a session cursor.')
+                if cursor is not None:
+                    seen.add(cursor)
+                yield page
+                if cursor is None:
+                    return
+                original['cursor']=cursor
+        return iterate()
+
+    @staticmethod
+    def canonical_range(value):
+        if value is None or value=='':
+            return None
+        if not isinstance(value,str)or not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z',value):
+            raise LabError('INVALID_RESPONSE','Session selected range cannot be matched.')
+        try:
+            return datetime.fromisoformat(value[:-1]+'+00:00').isoformat(timespec='milliseconds').replace('+00:00','Z')
+        except ValueError:
+            raise LabError('INVALID_RESPONSE','Session selected range cannot be matched.')from None
+
+    def get(self,id:str,range:dict[str,str]|None=None)->SessionHistoryDetail:
+        selected=dict(range or {})
+        if any(key not in('from','to')for key in selected):
+            raise LabError('VALIDATION_FAILED','Detail accepts only the measurement range.')
+        context=self.context()
+        value=self.client.call('sessionhistory.get',id=id,query=selected)
+        self.check(value,context)
+        summary=value.get('summary')
+        measurements=value.get('measurements')
+        returned_range=value.get('range')
+        points=measurements.get('points')if isinstance(measurements,dict)else None
+        valid_detail=(isinstance(summary,dict) and isinstance(returned_range,dict)
+                      and value.get('id')==id and summary.get('id')==id
+                      and summary.get('source')=='Simulated' and isinstance(points,list)
+                      and len(points)<=2048 and type(returned_range.get('returnedPoints'))is int
+                      and returned_range['returnedPoints']==len(points))
+        if not valid_detail:
+            raise LabError('INVALID_RESPONSE','Original session detail identity/source or points changed.')
+        for name in('from','to'):
+            if name not in returned_range or returned_range[name]!=self.canonical_range(selected.get(name)):
+                raise LabError('INVALID_RESPONSE','Session returned range changed.')
+        return value
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -53,7 +221,7 @@ class Client:
         self.base_url,self.token,self.workspace_id,self.environment_id=base_url.rstrip('/'),token,workspace_id,environment_id
         self.origin=f'{url.scheme}://{url.netloc}';self.request_timeout=request_timeout
         self.opener=build_opener(ProxyHandler({}),NoRedirect())
-        self.stations=Resource(self,'stations');self.suites=Resource(self,'suites');self.runs=Resource(self,'runs')
+        self.session_history=SessionHistory(self);self.stations=Resource(self,'stations');self.suites=Resource(self,'suites');self.runs=Resource(self,'runs')
     def call(self,operation_id,*,id=None,body=None,query=None,idempotency_key=None,headers=None):
         return self._call(operation_id,id=id,body=body,query=query,idempotency_key=idempotency_key,headers=headers)
     def _call(self,operation_id,*,id=None,body=None,query=None,idempotency_key=None,headers=None,_watch_deadline=None,_cancel_event=None,_download_report=False):

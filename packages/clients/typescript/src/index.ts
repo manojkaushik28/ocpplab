@@ -8,6 +8,79 @@ export type CiTrigger={kind:'ci';provider:string;pipelineId:string;executionId:s
 export type RunAdmission={stationId:string;suiteRevisionId:string;seed:number;inputs?:Record<string,number>;caseId?:string;caseSelection?:'none';authorizationSelection?:{catalogRevisionId:string;alias:string};trigger?:CiTrigger;catalogCase?:{catalogRevision:'evlab-original-regressions@1';caseId:'registration-heartbeat'|'internal-charge'|'authorization-rejection'}};
 export interface Run extends JsonRecord {id:string;state:string;gate:string;cleanup:string;evidenceState:string;checks:{passed:boolean;frameSequence?:string|number|null}[];}
 export interface RunReportDownload {readonly runId:string;readonly workspaceId:string;readonly environmentId:string;readonly fileName:string;readonly mediaType:'application/json';readonly data:Uint8Array;readonly gate:'Passed'|'Blocked';readonly evidenceComplete:boolean;}
+export type SessionTransactionState='Start failed'|'Start rejected'|'Start unconfirmed'|'Start acknowledged'|'Stop failed'|'Stop unconfirmed'|'Stop acknowledged'|'No retained stop acknowledgment';
+export type SessionRunState='Queued'|'Running'|'Passed'|'Failed'|'TimedOut'|'Cancelled'|'InfrastructureError'|'Skipped';
+export interface SessionHistoryQuery {stationId?:string;
+ runId?:string;
+ runState?:SessionRunState;
+ transactionState?:SessionTransactionState;
+ from?:string;
+ to?:string;
+ limit?:number;
+ cursor?:string;
+ }
+export interface SessionSummary extends JsonRecord {id:string;
+ runId:string;
+ stationId:string;
+ state:SessionTransactionState;
+ runState:SessionRunState;
+ source:'Simulated';
+ energyWh:number|null;
+ startAcknowledged:boolean;
+ stopAcknowledged:boolean;
+ captureIntegrity:string;
+ }
+export interface SessionHistoryPage extends Page<SessionSummary>{revision:'local-session-history@1';
+ scope:{workspaceId:string;
+ environmentId:string};
+ source:'Simulated';
+ physicalSessions:false;
+ query:SessionHistoryQuery;
+ matchedCount:number;
+ returnedCount:number;
+ denominator:{matched:number;
+ loaded:number;
+ scope:string;
+ clock:string;
+ paging:string};
+ }
+export interface SessionMeasurementPoint {ordinal:number;
+ kind:'Start'|'Meter'|'Stop';
+ capturedAt:string|null;
+ acknowledgedAt:string|null;
+ payloadTimestamp:string|null;
+ requestSequence:string;
+ responseSequence:string|null;
+ energyRegisterWh:number|null;
+ deliveredEnergyWh:number|null;
+ powerW:number|null;
+ energyStatus:'Gap'|'Acknowledged';
+ powerStatus:'Unknown'|'Acknowledged';
+ energyReason:string;
+ powerReason:string;
+ sourceEnergyUnits:string[];
+ sourcePowerUnits:string[];
+ epoch:string;
+ }
+export interface SessionHistoryDetail extends JsonRecord {id:string;
+ summary:SessionSummary;
+ measurements:{points:SessionMeasurementPoint[];
+ truncated:boolean;
+ units:{energy:'Wh';
+ power:'W'};
+ clock:string;
+ gapPolicy:string;
+ pricing:{state:'Unavailable';
+ cost:null;
+ currency:null;
+ meaning:string}};
+ range:{from:string|null;
+ to:string|null;
+ availablePoints:number;
+ returnedPoints:number;
+ clock:string;
+ meaning:string};
+ }
 export interface RequestOptions { id?:string;body?:unknown;query?:Record<string,string|number|boolean>;headers?:Record<string,string>;idempotencyKey?:string;signal?:AbortSignal; }
 export class LabError extends Error {
  constructor(public code:string,message:string,public status=0,public fieldErrors:Record<string,string>={},public requestId='',public retryable=false){super(message);}
@@ -101,6 +174,110 @@ export class Client {
    await new Promise<void>((resolve,reject)=>{const done=()=>{signal?.removeEventListener('abort',abort);resolve();};const timer=setTimeout(done,pause);const abort=()=>{clearTimeout(timer);signal?.removeEventListener('abort',abort);reject(stopped());};signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();});
   }
  }
+ private sessionContext():string {
+  return JSON.stringify([this.baseUrl,this.config.workspaceId,this.config.environmentId]);
+ }
+ private checkSession(value:any,context:string):void {
+  if(context!==this.sessionContext()) {
+   throw new LabError('CLIENT_CONTEXT_CHANGED','Session scope changed; start a separate query explicitly.');
+  }
+  const valid=value && typeof value==='object' && !Array.isArray(value) &&
+   value.revision==='local-session-history@1' && value.source==='Simulated' &&
+   value.physicalSessions===false && value.scope?.workspaceId===this.config.workspaceId &&
+   value.scope?.environmentId===this.config.environmentId;
+  if(!valid)throw new LabError('INVALID_RESPONSE','Session response scope or revision did not match.');
+ }
+ async sessionHistoryList(query:SessionHistoryQuery={},signal?:AbortSignal):Promise<SessionHistoryPage> {
+  const original={...query},context=this.sessionContext();
+  const op=OPERATIONS.find(op=>op.id==='sessionhistory.list')as any;
+  for(const field of ['transactionState','runState']as const) {
+   if(original[field]!==undefined && !op.querySchema.properties[field].enum.includes(original[field])) {
+    throw new LabError('VALIDATION_FAILED','Use an exact released session filter.');
+   }
+  }
+  if(original.limit!==undefined && (!Number.isInteger(original.limit)||original.limit<1||original.limit>200)) {
+   throw new LabError('VALIDATION_FAILED','Use a session page limit from 1 to 200.');
+  }
+  const value=await this.call<SessionHistoryPage>('sessionhistory.list',{
+   query:original as Record<string,string|number>,signal
+  });
+  this.checkSession(value,context);
+  const object=(v:unknown):v is Record<string,any>=>!!v&&typeof v==='object'&&!Array.isArray(v);
+  const validPage=object(value.query) && object(value.denominator) && Array.isArray(value.items) &&
+   Number.isSafeInteger(value.matchedCount) && value.matchedCount>=0 &&
+   Number.isSafeInteger(value.returnedCount) && value.returnedCount===value.items.length &&
+   value.matchedCount>=value.returnedCount && value.denominator.matched===value.matchedCount &&
+   value.denominator.loaded===value.returnedCount && (value.nextCursor===null ||
+    typeof value.nextCursor==='string'&&value.nextCursor.length>0&&value.nextCursor.length<=64);
+  if(!validPage)throw new LabError('INVALID_RESPONSE','Session page query, counts or cursor are unavailable.');
+  for(const field of ['transactionState','runState','stationId','runId','limit']as const) {
+   if(original[field]!==undefined && value.query[field]!==original[field]) {
+    throw new LabError('INVALID_RESPONSE','Session filter response changed.');
+   }
+  }
+  const rowFilters=[['transactionState','state'],['runState','runState'],['stationId','stationId'],['runId','runId']]as const;
+  for(const item of value.items) {
+   if(!object(item)||item.source!=='Simulated'||typeof item.id!=='string') {
+    throw new LabError('INVALID_RESPONSE','Session item identity/source is unavailable.');
+   }
+   for(const [filter,field]of rowFilters) {
+    if(original[filter]!==undefined && original[filter]!=='' && item[field]!==original[filter]) {
+     throw new LabError('INVALID_RESPONSE','Session item/filter binding changed.');
+    }
+   }
+  }
+  return value;
+ }
+ sessionHistoryPages(query:SessionHistoryQuery={},signal?:AbortSignal):AsyncGenerator<SessionHistoryPage> {
+  const original={...query},context=this.sessionContext(),client=this;
+  return(async function*(){
+   const seen=new Set<string>();
+   while(true) {
+    if(context!==client.sessionContext()) {
+     throw new LabError('CLIENT_CONTEXT_CHANGED','Session scope changed; start a separate query explicitly.');
+    }
+    const page=await client.sessionHistoryList(original,signal),next=page.nextCursor;
+    if(next&&seen.has(next))throw new LabError('CURSOR_LOOP','Server repeated a session cursor.');
+    if(next)seen.add(next);
+    yield page;
+    if(!next)return;
+    original.cursor=next;
+   }
+  })();
+ }
+ async sessionHistoryGet(id:string,range:{from?:string;to?:string}={},signal?:AbortSignal):Promise<SessionHistoryDetail> {
+  const selected={...range},context=this.sessionContext();
+  const value=await this.call<SessionHistoryDetail>('sessionhistory.get',{id,query:selected,signal});
+  this.checkSession(value,context);
+  const object=(v:unknown):v is Record<string,any>=>!!v&&typeof v==='object'&&!Array.isArray(v);
+  const validDetail=object(value.summary) && value.id===id && value.summary.id===id &&
+   value.summary.source==='Simulated' && object(value.measurements) &&
+   Array.isArray(value.measurements.points) && value.measurements.points.length<=2048 &&
+   object(value.range) && value.range.returnedPoints===value.measurements.points.length;
+  if(!validDetail)throw new LabError('INVALID_RESPONSE','Original session detail identity/source or points changed.');
+  // The API dateField accepts UTC Z with at most millisecond precision and
+  // echoes Date.toISOString(), including .000 for a whole-second input.
+  const canonical=(input:string|undefined):string|null=>{
+   if(input===undefined||input==='')return null;
+   const date=new Date(input);
+   if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(input) ||
+    !Number.isFinite(date.getTime()) || date.toISOString().slice(0,19)!==input.slice(0,19)) {
+    throw new LabError('INVALID_RESPONSE','Session selected range cannot be matched.');
+   }
+   return date.toISOString();
+  };
+  for(const name of ['from','to']as const) {
+   if(value.range[name]!==canonical(selected[name])) {
+    throw new LabError('INVALID_RESPONSE','Session returned range changed.');
+   }
+  }
+  return value;
+ }
+ readonly sessionHistory={
+  list:(query:SessionHistoryQuery={},signal?:AbortSignal)=>this.sessionHistoryList(query,signal),
+  pages:(query:SessionHistoryQuery={},signal?:AbortSignal)=>this.sessionHistoryPages(query,signal),
+  get:(id:string,range:{from?:string;to?:string}={},signal?:AbortSignal)=>this.sessionHistoryGet(id,range,signal)
+ };
  readonly stations={list:(query:Record<string,string|number>={},signal?:AbortSignal)=>this.call<Page<Station>>('stations.list',{query,signal}),get:(id:string)=>this.call<Station>('stations.get',{id}),create:(body:{identity:string;modelRevisionId:string;targetRevisionId:string},idempotencyKey:string)=>this.call<Station>('stations.create',{body,idempotencyKey})};
  readonly suites={list:()=>this.call<Page>('suites.list'),create:(body:JsonRecord,idempotencyKey:string)=>this.call('suites.create',{body,idempotencyKey})};
  readonly runs={downloadReport:(id:string,options?:{signal?:AbortSignal})=>this.downloadRunReport(id,options),list:()=>this.call<Page<Run>>('runs.list'),get:(id:string)=>this.call<Run>('runs.get',{id}),create:(body:RunAdmission,idempotencyKey:string)=>this.call<Run>('runs.create',{body,idempotencyKey}),wait:(id:string,options?:{timeoutMs?:number;signal?:AbortSignal})=>this.waitRun(id,options),cancel:(id:string)=>this.call<Run>('runs.cancel',{id,body:{}}),frames:(id:string)=>this.call<Page>('runs.frames',{id}),report:(id:string,format:'json'|'junit'='json')=>this.call<JsonRecord|string>('runs.report',{id,query:{format}})};
