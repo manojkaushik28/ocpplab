@@ -31,7 +31,18 @@ export function bindSessionHistory():void{
   const own=++generation;if(!busy)pending.begin();busy=true;paging();status.textContent=last?'Refreshing retained attempts. Previous rows and denominator remain stale.':'Loading retained attempts…';for(const box of [results,denominator])box.setAttribute('data-stale','true');const query=new URLSearchParams(params);if(cursor)query.set('cursor',cursor);
   try{const value=await request(api+'/session-history?'+query);if(own!==generation || !form.isConnected)return;last=value;page=index;applied=new URLSearchParams(Object.entries(value.query).map(([name,value])=>[name,String(value)]));fill(applied);if(index===0)history=[null];if(updateURL){const target=base+'/sessions'+cleanQuery(applied);if(target!==location.pathname+location.search)window.history.pushState(null,'',target);}else if(index===0)window.history.replaceState(null,'',base+'/sessions'+cleanQuery(applied));
    results.innerHTML=listMarkup(value);denominator.innerHTML=`<p><strong>${value.matchedCount} matching retained original attempt(s) · ${value.returnedCount} loaded on this page</strong></p><p class="hint">${e(value.denominator.scope)}. ${e(value.denominator.clock)}. ${e(value.denominator.paging)} Observed ${e(value.evaluatedAt)}.</p>`;for(const box of [results,denominator])box.removeAttribute('data-stale');failed=null;retry.hidden=true;status.textContent=`Session page ${page+1} · ${value.returnedCount} loaded of ${value.matchedCount} matching retained attempts.`;status.focus();
-  }catch(error){if(own!==generation || !form.isConnected)return;failed={params:new URLSearchParams(params),cursor,page:index,updateURL};retry.hidden=false;status.textContent=diagnostics(error)+(last?' Previous rows/denominator remain stale.':' No current observation is available.');status.focus();if([401,403,404].includes((error as any)?.status)){results.textContent='Session access is unavailable.';denominator.textContent='';}}
+  }catch(error){
+   if(own!==generation || !form.isConnected)return;
+   const failure=error as {status?:number;code?:string;fieldErrors?:Record<string,string>};
+   const rejectedCursor=!!cursor && failure?.status===400 && failure.code==='VALIDATION_FAILED' && !!failure.fieldErrors?.cursor;
+   failed={params:new URLSearchParams(params),cursor:rejectedCursor?null:cursor,page:rejectedCursor?0:index,updateURL};
+   retry.textContent=rejectedCursor?'Restart from first page':'Retry session query';
+   retry.hidden=false;
+   status.textContent=diagnostics(error)+(last?' Previous rows/denominator remain stale.':' No current observation is available.')+
+    (rejectedCursor?' Restart from the first page with the same filters to get a fresh count.':'');
+   status.focus();
+   if([401,403,404].includes(failure?.status??0)){results.textContent='Session access is unavailable.';denominator.textContent='';}
+  }
   finally{if(own===generation){pending.finish();busy=false;if(form.isConnected)paging();}}
  };
  form.addEventListener('submit',event=>{event.preventDefault();void load(read(),null,0,true);});document.getElementById('history-reset')!.addEventListener('click',()=>{fill(new URLSearchParams());void load(read(),null,0,true);});retry.addEventListener('click',()=>{if(failed)void load(failed.params,failed.cursor,failed.page,failed.updateURL);});next.addEventListener('click',()=>{if(last?.nextCursor && !busy){history[page+1]=last.nextCursor;void load(applied,last.nextCursor,page+1);}});previous.addEventListener('click',()=>{if(page>0 && !busy)void load(applied,history[page-1],page-1);});

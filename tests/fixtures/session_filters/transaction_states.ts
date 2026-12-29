@@ -212,6 +212,36 @@ test('candidate, frame or byte capacity never returns an incomplete count',async
  }
 });
 
+test('cursor is usable just before expiry and rejected at exactly one hour before database access',async t=>{
+ const clock=t.mock.method(Date,'now',()=>1000);
+ const {db,statements}=database([attempt(0,'Stop failed'),attempt(1,'Stop failed')]);
+ const q=state('Stop failed')+'&limit=1';
+ const first=await list(db,q);
+ const next=q+'&cursor='+first.nextCursor;
+ clock.mock.mockImplementation(()=>1000+3599999);
+ assert.equal((await list(db,next)).returnedCount,1);
+ clock.mock.mockImplementation(()=>1000+3600000);
+ const before=statements.length;
+ await assert.rejects(list(db,next),{status:400,code:'VALIDATION_FAILED',fieldErrors:{cursor:'Cursor expired or changed context. Apply the first-page query.'}});
+ assert.equal(statements.length,before);
+});
+
+test('capacity eviction invalidates the oldest cursor without silently widening the query',async t=>{
+ t.mock.method(Date,'now',()=>Date.parse(at)+7200000);
+ const {db,statements}=database([attempt(0,'Stop failed'),attempt(1,'Stop failed')]);
+ const q=state('Stop failed')+'&limit=1';
+ const first=await list(db,q);
+ let newest=first;
+ for(let n=0;n<1000;n++)newest=await list(db,q);
+ const before=statements.length;
+ await assert.rejects(list(db,q+'&cursor='+first.nextCursor),{status:400,code:'VALIDATION_FAILED'});
+ assert.equal(statements.length,before);
+ const kept=await list(db,q+'&cursor='+newest.nextCursor);
+ assert.equal(kept.matchedCount,2);
+ assert.equal(kept.returnedCount,1);
+ assert.notEqual(kept.items[0].id,newest.items[0].id);
+});
+
 test('missing original material cannot become a partial result',async()=>{
  const {db}=database([attempt(0,'Stop failed')],{missingFrames:true});
  await assert.rejects(list(db,state('Stop failed')),{code:'EVIDENCE_UNAVAILABLE'});
@@ -308,6 +338,44 @@ test('paging and retry retain the same filters and cursor',async()=>{
  await tick();
  assert.equal(requested(1).has('cursor'),false);
  assert.equal(requested(1).get('transactionState'),'Stop failed');
+});
+
+test('expired page explicitly restarts with the same query and a fresh denominator',async()=>{
+ const dom=await mount(saved,'Stop failed','c1');
+ const stale=Object.assign(Error('Cursor expired'),{status:400,code:'VALIDATION_FAILED',fieldErrors:{cursor:'Restart the query'}});
+ setReply(async()=>{throw stale;});
+ dom.get('history-next').click();
+ await tick();
+ assert.equal(calls.length,1);
+ const original=requested();
+ assert.equal(original.get('cursor'),'c1');
+ assert.equal(dom.get('history-denominator').getAttribute('data-stale'),'true');
+ assert.equal(dom.get('history-next').disabled,true);
+ assert.equal(dom.get('history-retry').textContent,'Restart from first page');
+ assert.match(dom.get('history-status').textContent,/same filters/);
+ original.delete('cursor');
+ setReply(()=>page('Stop failed','new-cursor'));
+ dom.get('history-retry').click();
+ await tick();
+ assert.equal(calls.length,1);
+ assert.equal(requested().toString(),original.toString());
+ assert.equal(dom.get('history-denominator').hasAttribute('data-stale'),false);
+ assert.equal(dom.get('history-previous').disabled,true);
+ assert.equal(dom.get('history-retry').hidden,true);
+ assert.match(dom.get('history-status').textContent,/Session page 1/);
+});
+
+test('non-cursor validation failures keep the exact original request for explicit retry',async()=>{
+ const dom=await mount(saved,'Stop failed','c1');
+ setReply(async()=>{throw Object.assign(Error('Invalid range'),{status:400,code:'VALIDATION_FAILED',fieldErrors:{from:'Check the date'}});});
+ dom.get('history-next').click();
+ await tick();
+ assert.equal(dom.get('history-retry').textContent,'Retry session query');
+ const original=calls[0].path;
+ setReply(()=>page('Stop failed'));
+ dom.get('history-retry').click();
+ await tick();
+ assert.equal(calls[0].path,original);
 });
 
 test('reset drops both optional filters and cursor',async()=>{
