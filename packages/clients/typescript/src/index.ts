@@ -7,6 +7,7 @@ export interface Station extends JsonRecord {id:string;identity:string;modelRevi
 export type CiTrigger={kind:'ci';provider:string;pipelineId:string;executionId:string;commitSha:string};
 export type RunAdmission={stationId:string;suiteRevisionId:string;seed:number;inputs?:Record<string,number>;caseId?:string;caseSelection?:'none';authorizationSelection?:{catalogRevisionId:string;alias:string};trigger?:CiTrigger;catalogCase?:{catalogRevision:'evlab-original-regressions@1';caseId:'registration-heartbeat'|'internal-charge'|'authorization-rejection'}};
 export interface Run extends JsonRecord {id:string;state:string;gate:string;cleanup:string;evidenceState:string;checks:{passed:boolean;frameSequence?:string|number|null}[];}
+export interface RunReportDownload {readonly runId:string;readonly workspaceId:string;readonly environmentId:string;readonly fileName:string;readonly mediaType:'application/json';readonly data:Uint8Array;readonly gate:'Passed'|'Blocked';readonly evidenceComplete:boolean;}
 export interface RequestOptions { id?:string;body?:unknown;query?:Record<string,string|number|boolean>;headers?:Record<string,string>;idempotencyKey?:string;signal?:AbortSignal; }
 export class LabError extends Error {
  constructor(public code:string,message:string,public status=0,public fieldErrors:Record<string,string>={},public requestId='',public retryable=false){super(message);}
@@ -23,7 +24,9 @@ export class Client {
   if(![config.workspaceId,config.environmentId].every(v=>/^[A-Za-z0-9_.-]{1,64}$/.test(v)))throw new LabError('CLIENT_CONFIG','Explicit workspace and environment IDs are required.');
   this.baseUrl=url.href.replace(/\/$/,'');
  }
- async call<T=JsonRecord>(operationId:OperationId,options:RequestOptions={}):Promise<T> {
+ async call<T=JsonRecord>(operationId:OperationId,options:RequestOptions={}):Promise<T> {return this.request<T>(operationId,options);}
+ private async request<T>(operationId:OperationId,options:RequestOptions,downloadReport=false):Promise<T> {
+  const requestedScope={workspaceId:this.config.workspaceId,environmentId:this.config.environmentId};
   const op=OPERATIONS.find(op=>op.id===operationId) as any;
   if(!op)throw new LabError('UNKNOWN_OPERATION','Operation is absent from the released catalog.');
   if(op.id==='traceImports.validateCreate'){
@@ -65,11 +68,17 @@ export class Client {
    if(reader)while(true){const next=await reader.read();checkRequestSignal(options.signal);if(next.done)break;length+=next.value.length;if(length>operationResponseBytes(op.id,version201?16777216:5242880)){await reader.cancel();throw new LabError('RESULT_TOO_LARGE','Narrow the requested evidence.');}chunks.push(next.value);}
   }finally{options.signal?.removeEventListener('abort',cancelReader);reader?.releaseLock();}
   const all=new Uint8Array(length);let offset=0;for(const chunk of chunks){all.set(chunk,offset);offset+=chunk.length;}
-  const text=new TextDecoder().decode(all);
+  let text:string;try{text=new TextDecoder('utf-8',{fatal:downloadReport}).decode(all);}catch{throw new LabError('INVALID_RESPONSE','Unreadable UTF-8 report response.',response.status);}
   let value:any;try{value=JSON.parse(text);}catch{if(response.ok && op.id==='runs.report' && options.query?.format==='junit')return text as T;throw new LabError('INVALID_RESPONSE','Server returned an unreadable response.',response.status);}
   if(!response.ok){const e=value.error || {};throw new LabError(e.code || 'API_ERROR',e.message || 'Request rejected.',response.status,e.fieldErrors,e.requestId,e.retryable);}
+  if(downloadReport){
+   const manifest=value?.manifest,scope=manifest?.scope;
+   if(!value||typeof value!=='object'||manifest?.kind!=='Export'||manifest.runId!==options.id||value.run?.id!==options.id||scope?.workspaceId!==requestedScope.workspaceId||scope?.environmentId!==requestedScope.environmentId||value.schemaVersion!==1||value.redacted!==true||manifest.revision!=='local-evidence-manifest@1'||!['Passed','Blocked'].includes(value.gate)||value.gate==='Passed'&&value.evidenceComplete!==true||typeof value.evidenceComplete!=='boolean'||manifest.gate!==value.gate||manifest.evidenceComplete!==value.evidenceComplete)throw new LabError('INVALID_RESPONSE','Report identity, scope or evidence metadata did not match the requested export.',response.status);
+   return Object.freeze({runId:options.id!,workspaceId:requestedScope.workspaceId,environmentId:requestedScope.environmentId,fileName:'run-'+options.id+'.json',mediaType:'application/json' as const,data:all.slice(),gate:value.gate,evidenceComplete:value.evidenceComplete})as T;
+  }
   return value as T;
  }
+ async downloadRunReport(id:string,{signal}:{signal?:AbortSignal}={}):Promise<RunReportDownload>{if(!/^[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}$/.exec(id)||/^[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}$/.exec(id)?.[0]!==id)throw new LabError('VALIDATION_FAILED','A valid resource ID is required.');return this.request<RunReportDownload>('runs.report',{id,query:{format:'json'},signal},true);}
  async *pages<T=JsonRecord>(operationId:OperationId,query:Record<string,string|number|boolean>={},signal?:AbortSignal):AsyncGenerator<Page<T>> {
   const op=OPERATIONS.find(op=>op.id===operationId) as any;
   if(!op?.paginated)throw new LabError('VALIDATION_FAILED','This operation is not paginated.');
@@ -94,5 +103,5 @@ export class Client {
  }
  readonly stations={list:(query:Record<string,string|number>={},signal?:AbortSignal)=>this.call<Page<Station>>('stations.list',{query,signal}),get:(id:string)=>this.call<Station>('stations.get',{id}),create:(body:{identity:string;modelRevisionId:string;targetRevisionId:string},idempotencyKey:string)=>this.call<Station>('stations.create',{body,idempotencyKey})};
  readonly suites={list:()=>this.call<Page>('suites.list'),create:(body:JsonRecord,idempotencyKey:string)=>this.call('suites.create',{body,idempotencyKey})};
- readonly runs={list:()=>this.call<Page<Run>>('runs.list'),get:(id:string)=>this.call<Run>('runs.get',{id}),create:(body:RunAdmission,idempotencyKey:string)=>this.call<Run>('runs.create',{body,idempotencyKey}),wait:(id:string,options?:{timeoutMs?:number;signal?:AbortSignal})=>this.waitRun(id,options),cancel:(id:string)=>this.call<Run>('runs.cancel',{id,body:{}}),frames:(id:string)=>this.call<Page>('runs.frames',{id}),report:(id:string,format:'json'|'junit'='json')=>this.call<JsonRecord|string>('runs.report',{id,query:{format}})};
+ readonly runs={downloadReport:(id:string,options?:{signal?:AbortSignal})=>this.downloadRunReport(id,options),list:()=>this.call<Page<Run>>('runs.list'),get:(id:string)=>this.call<Run>('runs.get',{id}),create:(body:RunAdmission,idempotencyKey:string)=>this.call<Run>('runs.create',{body,idempotencyKey}),wait:(id:string,options?:{timeoutMs?:number;signal?:AbortSignal})=>this.waitRun(id,options),cancel:(id:string)=>this.call<Run>('runs.cancel',{id,body:{}}),frames:(id:string)=>this.call<Page>('runs.frames',{id}),report:(id:string,format:'json'|'junit'='json')=>this.call<JsonRecord|string>('runs.report',{id,query:{format}})};
 }
