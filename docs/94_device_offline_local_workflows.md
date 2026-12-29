@@ -111,6 +111,22 @@ records. The first stored fault fell outside the diagnostic allowlist.
 Those counts leave the peer reply, guard completion and elapsed RPC time
 unknown. GetVariables, Finish and journal retrieval did not run.
 
+### Original GetVariables admission on the next native build
+
+The [next isolated run](planning/evidence/dev046-native-command-uncertain.json)
+reached Ready with a live owner. The server admitted the original
+GetVariables command with HTTP 202. The first observations of uncertainty
+preceded the written record. The final observation showed one written and
+one uncertain record, zero responses, zero case checkpoints and zero result
+rows. The runtime reached Terminal and released the online slot. Execution
+release was still pending at the last read. Finish and journal retrieval
+did not run.
+
+The [controlled startup checks](../tests/fixtures/device_boot_latch/SPEC.md)
+separate transport and guard expiry at 3,000 ms. The earlier Boot timeout
+remains ambiguous. This session passed startup, so its failure-only Boot
+observer was inactive.
+
 ## Repeat the finite native checks
 
 Use the approved local standards setup and pinned development dependencies

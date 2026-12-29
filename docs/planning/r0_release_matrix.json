@@ -7,7 +7,7 @@
   "sources": {
     "docs/10_delivery_and_acceptance.md": "d6c57eed7f3c105f411af0b7fa2b1c4cb399ff8f872f360a995d6b38e96206e2",
     "docs/05_non_functional_requirements.md": "87a46f21d5aa00b47e64cc2e694a772fb2a07a39d5c66f5ac79403dec3f882cd",
-    "docs/planning/tasks.json": "faf58f6e514effd607866fa4351e3633383f26aa023bd0abca69812f40b5556a"
+    "docs/planning/tasks.json": "9ac62360ac6ae7eb9d0c728720ca25183f22c563ca3b93b7c86d8716f0676a3b"
   },
   "scenarioBranches": [
     {
@@ -92,6 +92,10 @@
         {
           "path": "docs/planning/evidence/dev024-browser-review.json",
           "sha256": "064e26b3c47d8272212a1c54eb3b3dc1f3b6f7cc1b6b026503de1d54ba7aac0e"
+        },
+        {
+          "path": "docs/planning/evidence/dev024-native-trace-recovery.json",
+          "sha256": "9e27a124d26ea8670cc505185e77e1b3797156e14cf0b3513284449ef085d023"
         },
         {
           "path": "docs/planning/evidence/dev024-trace-investigation.json",
@@ -292,6 +296,10 @@
         {
           "path": "docs/planning/evidence/dev024-browser-review.json",
           "sha256": "064e26b3c47d8272212a1c54eb3b3dc1f3b6f7cc1b6b026503de1d54ba7aac0e"
+        },
+        {
+          "path": "docs/planning/evidence/dev024-native-trace-recovery.json",
+          "sha256": "9e27a124d26ea8670cc505185e77e1b3797156e14cf0b3513284449ef085d023"
         },
         {
           "path": "docs/planning/evidence/dev024-trace-investigation.json",
@@ -628,7 +636,7 @@
       "id": "DEV-024",
       "title": "Wire correlated trace investigation",
       "status": "Partial",
-      "remaining": "Complete whole-release rendered accessibility, actual 200-percent browser zoom and remaining SCN/AC/DX acceptance. Selected-run event-feed narrowing is implemented and browser/backend qualified with DEV-025."
+      "remaining": "Complete remaining contrast, assistive technology, live-update and role coverage, and SCN/AC/DX acceptance. The historical intermittent loading stall still lacks a confirmed cause."
     },
     {
       "id": "DEV-025",

@@ -19,3 +19,18 @@ The snapshot view mounts before the initial trace read. Its single active operat
 Run `python3 -I -B tests/trace_recovery_ui_test.py` with the repository's Node dependencies installed. The runner checks strict TypeScript, bundles the actual trace handlers with controlled DOM, HTTP and authorization ports, and exercises 25 scenarios. It records source hashes, outputs and process cleanup in a fresh `.local/qualification/dev024-ui-*/report.json`. Run `node node_modules/typescript/bin/tsc --noEmit` for the project check.
 
 The original intermittent DEV-023 stall has no established cause. The existing module watchdog covers loading before the trace view mounts. These scoped checks cover the mounted trace lifecycle. Browser behavior, native service integration, actual zoom, complete accessibility and release acceptance require separate verification against the changed source.
+
+## Sign-in and saved-page recovery
+
+A [disposable native Perry and Chrome check](../planning/evidence/dev024-native-trace-recovery.json)
+found that the sign-in return policy rejected the documented paused mode.
+It now accepts `paused` and `live` for trace links and nested frame return
+links. Unknown or duplicated modes still fail validation. Sixteen focused
+checks covered the route policy.
+
+After signing in through Keycloak, the administrator stopped the initial
+read and retried the same search. The next-page request failed. **Retry same
+page** used the original cursor and displayed the next five frames. The
+two pairs of requests matched exactly. The run retained all 20 frames.
+The table remained keyboard-focusable at 200% Chrome zoom with reduced
+motion. The earlier intermittent loading stall has no established cause.

@@ -25,4 +25,13 @@ node node_modules/typescript/bin/tsc -p tests/fixtures/mcp_discovery/tsconfig.js
 
 Fourteen actual handler controls and five actual example controls pass. They cover complete ordered paging, interleaving, expiry, changed authority/generation/scope/grant/catalog, small-grant compatibility, exact input schemas, forced private/write denial, original API cursor forwarding, downstream denial and preserved result caps. The actual handler/catalog and example are used; HTTP forwarding and catalog-revision change are explicitly controlled test ports. No sockets, real credentials, service, browser or native build runs. Current-IAM HTTP, native Main rebuild and real external MCP-client acceptance remain Not run.
 
-The permanent handler wrapper uses the existing owned-process helper, 15-second stage bounds and sustained 1 GiB floor, retaining fresh `.local/qualification/dev079-discovery-*/report.json` source hashes/logs and cleanup. Integration must rebuild native Main from the changed `apps/api/mcp.ts` and its unchanged contract dependencies; no shared catalog/migration/build change is required. This is a bounded local discovery/paging delivery, not connected-app OAuth/consent, every client/runtime or full DEV-079/SCN-30 release acceptance.
+The permanent handler wrapper uses the existing owned-process helper, 15-second stage bounds and sustained 1 GiB floor, retaining fresh `.local/qualification/dev079-discovery-*/report.json` source hashes/logs and cleanup. The [native Perry check](../planning/evidence/dev079-native-discovery.json)
+used a disposable Keycloak MFA administrator and two explicit read grants.
+One grant listed 32 selected tools in pages of 25 and 7. The separate
+station-only grant received one tool and rejected the first grant's cursor.
+The Python example read the empty station list with each grant. After
+revocation the original cursor returned HTTP 401. Both grants were revoked
+and all disposable resources were removed.
+
+Connected-app OAuth and consent, additional client runtimes and full
+DEV-079/SCN-30 acceptance remain open.

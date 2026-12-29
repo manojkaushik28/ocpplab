@@ -15,3 +15,9 @@ If the tool is absent, check the exact operation selection and read capability. 
 The [local test](../planning/evidence/dev081-local-quickstarts.json) exercised the real MCP message handler against a controlled station endpoint. It covered a successful read, missing selection, simulated revocation and a refused downstream read. Real MFA and native permission tests have their own evidence.
 
 A separate native Perry run used a disposable Keycloak account with MFA, catalog 133 and schema 054. Both installed SDK examples and the MCP example successfully listed an empty fleet. After the owner revoked the exact read grant, all three examples failed and the API returned HTTP 401. The [native run](../planning/evidence/dev081-local-quickstarts.json) verified cleanup.
+
+For a grant covering more than 25 tools, the example follows the returned
+`nextCursor` until discovery finishes. If the scope changes, start a new
+`tools/list` request with an empty parameter object. The
+[read-only discovery guide](../implementation/DEV-079-local-discovery.md)
+covers the native 32-tool check and the narrower station-only grant.
