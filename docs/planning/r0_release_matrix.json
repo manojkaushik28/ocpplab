@@ -7,7 +7,7 @@
   "sources": {
     "docs/10_delivery_and_acceptance.md": "d6c57eed7f3c105f411af0b7fa2b1c4cb399ff8f872f360a995d6b38e96206e2",
     "docs/05_non_functional_requirements.md": "8078692be24f16470e542abffffe282103e82aa852982ba58cacaf676bcabfb5",
-    "docs/planning/tasks.json": "2fa75882fc6f17d646b1542df2f9c3826803b8f6a5e2e8b12039573f24de9159"
+    "docs/planning/tasks.json": "22d26613f4f93e2bb706434beb645660f7dfe779e083b85fad888d6f00177c89"
   },
   "scenarioBranches": [
     {
@@ -370,6 +370,10 @@
           "sha256": "53cac66cf4daeae1c558201148d18ad3e134161e27828520851123c81efb843a"
         },
         {
+          "path": "docs/planning/evidence/dev027-dev033-dev078-integrated.json",
+          "sha256": "60152fb5a135143d8cbfd729b7b8bb56ad36f2f366367976e0e948277003c80c"
+        },
+        {
           "path": "docs/planning/evidence/dev027-offline-playground.json",
           "sha256": "495b2eba536343b7ebdc910a11ddb26bc6228f59739b19af22853733ae386e45"
         }
@@ -678,7 +682,7 @@
       "id": "DEV-027",
       "title": "Replace shape checks with offline schema validation",
       "status": "Partial",
-      "remaining": "Complete whole SCN-23/AC-23, actual 200-percent browser zoom and full rendered accessibility/release acceptance; protocol send remains a separate later scope."
+      "remaining": "Complete live schema validation, SCN-23/AC-23, full rendered accessibility and release acceptance. Protocol send remains a separate later scope."
     },
     {
       "id": "DEV-028",
