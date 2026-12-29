@@ -1,0 +1,338 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "tariffs": {
+    "report": ".local/qualification/dev053-zoom-i9ln6p37/report.json",
+    "sha256": "0ba9e94912aaae12d59e3eae4e1af634dd94634a600201f0637e1cf25c17af12",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "WorkerExecution",
+      "RealStations",
+      "RealAuthorization",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Operator tariff editor",
+      "Mounted local test-price editors",
+      "Exact revision review",
+      "Review moves to exact revision",
+      "Elapsed input after energy",
+      "Preview after quantities",
+      "Exact authored total",
+      "Exact selected-revision arithmetic",
+      "Edited quantity clears prior total",
+      "Incomplete arithmetic has no total",
+      "Missing calculation status",
+      "Failed detail read removes stale retirement",
+      "Detail error focus",
+      "Wrong revision rejected",
+      "Exact revision review",
+      "Review moves to exact revision",
+      "Current selections allow a draft save",
+      "Changed revision requires adoption",
+      "Changed revision requires adoption focus",
+      "Station choice reachable after refresh",
+      "Reviewed revision keyboard path",
+      "Explicit adoption control",
+      "Explicitly adopted station revision",
+      "Revised station binding",
+      "Block retired choices",
+      "Block retired choices focus",
+      "Block missingTariff choices",
+      "Block missingTariff choices focus",
+      "Block incomplete choices",
+      "Block incomplete choices focus",
+      "Block count choices",
+      "Block count choices focus",
+      "Block scope choices",
+      "Block scope choices focus",
+      "Fresh observations do not replace the draft",
+      "Fresh observations do not replace the draft focus",
+      "Matching revisions ready again",
+      "Tariff list retirement disables the existing association choice",
+      "Incomplete list removes old detail and rows",
+      "Incomplete list focus",
+      "Reverse Tab reaches exact retry",
+      "Exact query restored",
+      "Denied access removes both editors",
+      "Access loss focuses recovery",
+      "Access recovery link",
+      "Viewer can only review",
+      "Exact revision review",
+      "Review moves to exact revision",
+      "Viewer review"
+    ],
+    "samples": [
+      {
+        "label": "Mounted local test-price editors",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 36,
+        "overflow": 0
+      },
+      {
+        "label": "Review moves to exact revision",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Elapsed input after energy",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Preview after quantities",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Exact selected-revision arithmetic",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 40,
+        "overflow": 0
+      },
+      {
+        "label": "Missing calculation status",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Detail error focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Review moves to exact revision",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Changed revision requires adoption focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Station choice reachable after refresh",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Reviewed revision keyboard path",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Explicit adoption control",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Revised station binding",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 41,
+        "overflow": 0
+      },
+      {
+        "label": "Block retired choices focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Block missingTariff choices focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Block incomplete choices focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Block count choices focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Block scope choices focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Fresh observations do not replace the draft focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Incomplete list focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reverse Tab reaches exact retry",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Access loss focuses recovery",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Access recovery link",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Review moves to exact revision",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Viewer review",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 10,
+        "overflow": 0
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "b094393c65fb0a20148a194697e7459ef624e3a3",
+    "scope": "Controlled mounted tariff editor at 200% zoom with reduced motion. Stale previews and retirement actions cleared. Changed station revisions and retired tariffs block association saves. Access recovery requires explicit reload. The local preview returned INR 18.00.",
+    "nativeRegression": {
+      "test": "tests/tariff_cost_test.py",
+      "tests": 23,
+      "source": "ff94264988937abb5ec4634d6a29628778f43f64",
+      "binary": {
+        "path": ".local/device-integrated-main-v12/control-api",
+        "sha256": "0f6ee08d8a1dbf27171ec6f41c087e137fa93275d8f5d8715252c58b7c7333e0"
+      },
+      "scope": "Disposable PostgreSQL, local-v1.34 native executable and development fixture identities. The initial isolated startup lacked standards paths. Providing the existing private standards and validator paths allowed all 23 regressions to pass. No new native build or normal activation."
+    }
+  },
+  "examples": {
+    "report": ".local/qualification/dev053-sdk-examples-27bca4ba2517/report.json",
+    "sha256": "70fd14dcaaa585a1820c1544bdf0dd3e8edb2024fc0e4f6f20c952857dece292",
+    "notRun": [
+      "CurrentIAMSourceAndAssociationEligibility",
+      "PostgreSQLPersistenceOrDispatch",
+      "NativeBrowserOrInstalledPackages",
+      "IndependentArithmeticOracleOrBroaderDEV053Acceptance"
+    ],
+    "stages": [
+      "strict",
+      "build",
+      "typescript-controls",
+      "python-controls"
+    ],
+    "commit": "960c0231c309db5bd46bad7cda48f93586eb5d21",
+    "scope": "Read-only Python and TypeScript examples verify exact scope and revision, preserve decimal strings and distinguish Unknown from known zero. Controlled transports and existing arithmetic contract.",
+    "python": 11,
+    "typescript": 11
+  }
+}
