@@ -200,6 +200,23 @@ test('partial review identifies exact failed identities, saved revisions and pre
  assert.equal(writes().length,0);
 });
 
+test('restart and stale revisions explain recovery without substituting an authority or creating a job',async()=>{
+ for(const [error,expected] of [
+  ['DISPATCH_REVOKED',/Signing in again cannot restore that authority/],
+  ['STATE_CONFLICT',/Compare the site, model and target revisions/]
+ ] as const){
+  const store=await partial();
+  for(const row of store.committed.items)if(row.state==='Failed')row.error_code=error;
+  const dom=await mount(store);
+  const summary=dom.get('deployment-retry-summary');
+  assert.match(summary.textContent,expected);
+  assert.match(summary.textContent,/Fleet-02, Fleet-03/);
+  assert.doesNotMatch(summary.textContent,/Fleet-01/);
+  assert.equal(action(dom).getAttribute('aria-describedby'),summary.id);
+  assert.equal(writes().length,0);
+ }
+});
+
 test('actual UI retry uses only original revision and reads the current queued job',async()=>{
  const store=await partial();
  const dom=await mount(store);

@@ -49,7 +49,7 @@ class FleetRetry(unittest.TestCase):
                 if name == 'bundle':
                     pins.update(json.loads((out / 'controls.cjs.review.json').read_text())['sourcePins'])
             output = (out / 'controls.stdout').read_text().splitlines()
-            for expected in ['# tests 25', '# pass 25', '# fail 0', '# skipped 0']:
+            for expected in ['# tests 26', '# pass 26', '# fail 0', '# skipped 0']:
                 self.assertIn(expected, output)
             passed = True
         finally:

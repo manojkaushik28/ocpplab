@@ -16,6 +16,8 @@ function failedReview(job:any):string{
   throw Error('DEPLOYMENT_REVIEW_UNAVAILABLE');
  const createdIds=new Set<string>();
  const failed:string[]=[];
+ let authorityExpired=false;
+ let revisionConflict=false;
  for(const [index,item] of items.entries()){
   const ordinal=index+1;
   if(item?.ordinal!==ordinal || item.identity!==plan.prefix+'-'+String(ordinal).padStart(2,'0'))
@@ -24,13 +26,20 @@ function failedReview(job:any):string{
    createdIds.add(item.stationId);
   }else if(item.state==='Failed' && item.stationId===null && validId(item.errorCode)){
    failed.push(item.identity);
+   if(item.errorCode==='DISPATCH_REVOKED')authorityExpired=true;
+   if(item.errorCode==='STATE_CONFLICT')revisionConflict=true;
   }else throw Error('DEPLOYMENT_REVIEW_UNAVAILABLE');
  }
  if(!failed.length)throw Error('DEPLOYMENT_REVIEW_UNAVAILABLE');
+ const recovery=authorityExpired
+  ?'The worker lost the original session authority. Signing in again cannot restore that authority. Review the failed identities and existing stations before preparing a separate deployment.'
+  :revisionConflict
+   ?'The saved configuration may have changed. Compare the site, model and target revisions with the current choices before retrying.'
+   :'The original human session, saved revisions and available identities must still qualify.';
  return `<section aria-labelledby="deployment-retry-title"><h3 id="deployment-retry-title">Review failed items</h3>
   <p id="deployment-retry-summary">Revision ${job.revision} · ${failed.length} failed · ${createdIds.size} created.
   Retry queues only ${failed.map(escape).join(', ')}. Created configurations stay in place.
-  The original human session, saved revisions and available identities must still qualify.</p>
+  ${recovery}</p>
   <p class="hint">Site ${escape(plan.siteId)} · revision ${plan.siteRevision} · Model ${escape(plan.modelRevisionId)} · Target ${escape(plan.targetRevisionId)}</p></section>`;
 }
 export const deploymentPanel=()=>`
@@ -109,7 +118,7 @@ export function bindDeployment(request:Request):void{
     catch(error){if(!live()||activeId!==id)return;fresh=false;result.setAttribute('data-stale','true');
      if(denied(error))clearProtected();
      const guidance=action==='retry' && (error as {status?:number})?.status===409
-      ?'Retry requires the original legitimate session, current membership and unchanged saved revisions. Check the failed identities for conflicts. Stop/review remaining items only when currently authorized.':explain(error);
+      ?'Retry requires the original legitimate session, current membership and unchanged saved revisions. Check the failed identities for conflicts. If the original authority expired, review the existing stations and preview only the missing identities in a separate deployment.':explain(error);
      say(guidance+' No successful current state is assumed. Refresh this deployment before any further action; the old revision is not retried.');}
     finally{if(live()){actionBusy=false;sync();armPoll();}}})();
    };result.append(button);
