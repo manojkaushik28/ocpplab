@@ -144,7 +144,7 @@ export function bindRuns(request: Request, refresh: () => Promise<void>,principa
     status.textContent='Preparing the authorized report…';
     try {
       await requestReportDownload(anchor);
-      if(status.isConnected)status.textContent='Authorized report prepared; browser download requested.';
+      if(status.isConnected && anchor.isConnected)status.textContent='Authorized report prepared; browser download requested.';
     }catch(error){
       if(status.isConnected){
         status.textContent=error instanceof Error?error.message:'Report download failed.';
