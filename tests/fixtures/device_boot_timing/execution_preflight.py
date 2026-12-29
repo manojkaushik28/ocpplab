@@ -46,7 +46,7 @@ def main():
     need(str(Path(sys.executable).resolve()) == seed['tools']['python']['path'], 'PINNED_PYTHON_REQUIRED')
     bounded = load('boot_export_bounds', PRIMARY / 'tests/fixtures/shared_worker_isolation/bounded-child-v2.py')
     need(shutil.disk_usage(ROOT).free >= 1073741824, 'ONE_GIB_FLOOR_REQUIRED')
-    base = ROOT / '.local/device-boot-execution-preflight'
+    base = ROOT / '.local/device-boot-execution-preflight-v2'
     need(not base.exists(), 'PREFLIGHT_ONCE_REQUIRED')
     base.mkdir(parents=True, mode=0o700)
     output = base / 'export'
@@ -60,7 +60,7 @@ def main():
         commands = [
             ('export-build', [seed['tools']['node']['path'], str(HERE / 'export_preflight.mjs'), str(ROOT), str(output)], None),
             ('export-vectors', [seed['tools']['node']['path'], '--test', str(output / 'export-tests.cjs')], 8),
-            ('parser-vectors', [seed['tools']['python']['path'], '-I', str(HERE / 'boot_log_tests.py')], 11),
+            ('parser-vectors', [seed['tools']['python']['path'], '-I', str(HERE / 'boot_log_tests.py')], 12),
             ('export-strict', [seed['tools']['node']['path'], str(PRIMARY / 'node_modules/typescript/bin/tsc'), '--noEmit', '--strict',
                                '--target', 'ES2022', '--module', 'ES2022', '--moduleResolution', 'Bundler', '--skipLibCheck',
                                str(HERE / 'observer.ts'), str(HERE / 'export.ts'), str(HERE / 'export_tests.ts')], None),
@@ -75,7 +75,7 @@ def main():
             need(value['returncode'] == 0 and value['ownedProcessGroupGone'] and not value['timedOut']
                  and not value['diskFloorAborted'], 'PREFLIGHT_STAGE_FAILED')
             if name == 'parser-vectors':
-                need('Ran 11 tests' in stderr and '\nOK\n' in stderr and stdout == '', 'EXACT11_PARSER_VECTORS_REQUIRED')
+                need('Ran 12 tests' in stderr and '\nOK\n' in stderr and stdout == '', 'EXACT12_PARSER_VECTORS_REQUIRED')
             else:
                 need(value['stderrBytes'] == 0, 'PREFLIGHT_STDERR_REQUIRED_EMPTY')
             if name == 'export-vectors':

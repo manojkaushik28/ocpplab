@@ -79,7 +79,7 @@ class BootLogTests(unittest.TestCase):
 
     def test_owned_private_log_recovery_and_mode_symlink_denial(self):
         with tempfile.TemporaryDirectory(prefix='boot-export-private-') as temporary:
-            directory = Path(temporary) / 'native-integrated-read-boot-v8/round-controlled'
+            directory = Path(temporary).resolve() / 'native-integrated-read-boot-v8/round-controlled'
             directory.mkdir(parents=True, mode=0o700)
             path = directory / 'main-private.log'
             path.write_text(line())
@@ -92,6 +92,21 @@ class BootLogTests(unittest.TestCase):
             path.rename(original)
             path.symlink_to(original)
             self.assertEqual(parser.read_owned(path, directory)['kind'], 'Unavailable')
+
+
+    def test_noncanonical_parent_alias_refused(self):
+        with tempfile.TemporaryDirectory(prefix='boot-export-alias-') as temporary:
+            canonical = Path(temporary).resolve()
+            directory = canonical / 'owned/native-integrated-read-boot-v8/round-controlled'
+            directory.mkdir(parents=True, mode=0o700)
+            path = directory / 'main-private.log'
+            path.write_text(line())
+            path.chmod(0o600)
+            alias = canonical / 'alias'
+            alias.symlink_to(canonical / 'owned', target_is_directory=True)
+            aliased_round = alias / 'native-integrated-read-boot-v8/round-controlled'
+            self.assertEqual(parser.read_owned(path, directory)['kind'], 'ClosedBootObservation')
+            self.assertEqual(parser.read_owned(aliased_round / 'main-private.log', aliased_round)['kind'], 'Unavailable')
 
 
 if __name__ == '__main__':

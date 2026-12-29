@@ -1,16 +1,16 @@
 {
   "format": "boot-discriminator-execution-preparation@1",
-  "status": "SourceOnly_NotExecuted",
+  "status": "SourceOnly_TestPathSuccessor_NotExecuted",
   "sourceCommit": "870c75488c5c3684ce473e85a838ccb183edeba6",
   "sourcePins": {
     "tests/device_boot_timing_test.py": "770a29a4011cd0a5003f4beb982312583b0fb5a43e541f99f5baca46cc3423fe",
-    "tests/fixtures/device_boot_timing/EXECUTION.md": "0005efcdbf2c9702f392da217ffbfd72d1e2186de397f24c5f1179aa346bf503",
+    "tests/fixtures/device_boot_timing/EXECUTION.md": "d72f8c129ca12719fab936befbb68482a301ca5cda729a2f4721542656033daf",
     "tests/fixtures/device_boot_timing/SPEC.md": "963414e05e6b3598959086a4da8a2c28ec2a607ee70de075f62d8e0ae1e22381",
     "tests/fixtures/device_boot_timing/boot_log.py": "c9ed13da733d94ba64205f131d483292a2e269425d067cc6a2f205b074d6ee37",
-    "tests/fixtures/device_boot_timing/boot_log_tests.py": "be7771a7a5e5d18ab70dd3ae6529b1ab158320fea7d84d35ecfa2d36846a0570",
+    "tests/fixtures/device_boot_timing/boot_log_tests.py": "fb21c7a37db5d059db2301c4d09f79c794976227f87c22bac3a2cb71c9407e13",
     "tests/fixtures/device_boot_timing/build.mjs": "876e5a000952480a0aaedd363f2f34a4ef21657491c6e9b1a9120540291debec",
     "tests/fixtures/device_boot_timing/calibration.ts": "42afe2d51d607c9d4e8802919766784720eadca86c29191b1d7babb26b8de9c6",
-    "tests/fixtures/device_boot_timing/execution_preflight.py": "6600dafd5f7a84e7245688b2e6b6aba469e6f45cea5e63a1de37c2cfa4fe4807",
+    "tests/fixtures/device_boot_timing/execution_preflight.py": "b99d5d77954eb55f32f8f1145939972e0f1242f5fab75c0f0054ed52fd96a994",
     "tests/fixtures/device_boot_timing/export.ts": "6923d855f3b1477e87db1687d7ea32a60774d596b47357ccf89585d50a9bc77f",
     "tests/fixtures/device_boot_timing/export_preflight.mjs": "331315740108082c69301f7b6f1b5055af47b2e3f66f2be00a875c5689c40e6e",
     "tests/fixtures/device_boot_timing/export_tests.ts": "369f9f40b672ec1015881a0cb410ed37e67c993520bd1772815cd2fa18cc2c01",
@@ -55,7 +55,7 @@
   "nativeCompileAndServices": "NotReleased",
   "preflightExpected": {
     "exportCases": 8,
-    "parserCases": 11,
+    "parserCases": 12,
     "successHook": false,
     "noMainImport": true
   },
@@ -65,5 +65,8 @@
     "maximumLogBytes": 1048576,
     "trigger": "Only original RuntimeBoot/RuntimeMessageTimeout after original log write",
     "elapsed": "Unavailable"
-  }
+  },
+  "previousReviewSha256": "2fae5f27b8bb169ba23e7610853e300bc8065e6ee2cf1144111766f569f644f0",
+  "preservedFailureProofSha256": "c82b9ac616e3e65a3667a1b3fc9cd19035bb6d117b469e51d4f75c689e520b32",
+  "testOnlyDelta": "Canonical temporary fixture root + ancestor-alias negative; separate v2 output and exact12 parser count; no parser/runtime/export change"
 }

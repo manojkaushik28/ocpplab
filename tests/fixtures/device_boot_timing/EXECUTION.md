@@ -26,3 +26,6 @@ Release sequence, with pinned Python and minimal environment:
 6. Only after a separate release: `EVLAB_BOOT_DISCRIMINATOR_BODY=root-slot-approved ... run_body.py --review-sha BODY_SUPPLEMENT --preflight-sha BODY_PREFLIGHT`.
 
 Every release gate is distinct. None of this source preparation authorizes a compiler or real workflow.
+
+
+Test-only successor: the first preflight is preserved under `.local/device-boot-execution-preflight` (export8 passed; parser10 passed/1 failed due to the noncanonical `/tmp` fixture root). The positive private-log fixture now resolves its temporary root before creating files; an additional ancestor-symlink vector retains explicit noncanonical-path denial. Parser guards and runtime/export source are unchanged. The successor uses `.local/device-boot-execution-preflight-v2`, expects12 parser vectors, and remains source-only pending its actual receipt.
