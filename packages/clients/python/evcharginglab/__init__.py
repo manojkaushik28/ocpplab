@@ -3,6 +3,8 @@ import json
 import time
 import math
 import threading
+from dataclasses import dataclass
+from typing import Literal
 from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
@@ -13,6 +15,18 @@ class LabError(Exception):
     def __init__(self, code, message, status=0, field_errors=None, request_id='', retryable=False):
         super().__init__(message)
         self.code,self.status,self.field_errors,self.request_id,self.retryable=code,status,field_errors or {},request_id,retryable
+
+@dataclass(frozen=True)
+class RunReportDownload:
+    run_id:str
+    workspace_id:str
+    environment_id:str
+    file_name:str
+    media_type:Literal['application/json']
+    data:bytes
+    gate:Literal['Passed','Blocked']
+    evidence_complete:bool
+
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):
@@ -26,6 +40,9 @@ class Resource:
     def wait(self,id,*,timeout_seconds=120,cancel_event=None):return self.client.wait_run(id,timeout_seconds=timeout_seconds,cancel_event=cancel_event)
     def cancel(self,id):return self.client.call(self.name+'.cancel',id=id,body={})
     def frames(self,id):return self.client.call(self.name+'.frames',id=id)
+    def download_report(self,id):
+        if self.name!='runs':raise LabError('UNKNOWN_OPERATION','Download preparation is available only for runs.report.')
+        return self.client.download_run_report(id)
     def report(self,id,*,format='json'):return self.client.call(self.name+'.report',id=id,query={'format':format})
 
 class Client:
@@ -39,8 +56,9 @@ class Client:
         self.stations=Resource(self,'stations');self.suites=Resource(self,'suites');self.runs=Resource(self,'runs')
     def call(self,operation_id,*,id=None,body=None,query=None,idempotency_key=None,headers=None):
         return self._call(operation_id,id=id,body=body,query=query,idempotency_key=idempotency_key,headers=headers)
-    def _call(self,operation_id,*,id=None,body=None,query=None,idempotency_key=None,headers=None,_watch_deadline=None,_cancel_event=None):
+    def _call(self,operation_id,*,id=None,body=None,query=None,idempotency_key=None,headers=None,_watch_deadline=None,_cancel_event=None,_download_report=False):
         _watch_check(_watch_deadline,_cancel_event)
+        download_scope=(self.workspace_id,self.environment_id)
         op=next((o for o in OPERATIONS if o['id']==operation_id),None)
         if not op:raise LabError('UNKNOWN_OPERATION','Operation is absent from the released catalog.')
         if operation_id=='traceImports.validateCreate':
@@ -81,13 +99,26 @@ class Client:
             text=response.read(limit+1)
             _watch_check(_watch_deadline,_cancel_event)
             if len(text)>limit:raise LabError('RESULT_TOO_LARGE','Narrow the requested evidence.')
-            try:value=json.loads(text)
+            if _download_report:
+                try:value=json.loads(text.decode('utf8'))
+                except (ValueError,UnicodeError):raise LabError('INVALID_RESPONSE','Unreadable UTF-8 report response.',response.status)from None
+            else:value=None
+            try:value=value if _download_report else json.loads(text)
             except (ValueError,UnicodeError):
                 if response.status<400 and operation_id=='runs.report' and query.get('format')=='junit':return text.decode()
                 raise LabError('INVALID_RESPONSE','Unreadable API response.',response.status)
             if response.status>=400:
                 e=value.get('error',{});raise LabError(e.get('code','API_ERROR'),e.get('message','Request rejected.'),response.status,e.get('fieldErrors'),e.get('requestId',''),e.get('retryable',False))
+            if _download_report:
+                manifest=value.get('manifest')if isinstance(value,dict)else None
+                scope=manifest.get('scope')if isinstance(manifest,dict)else None
+                run=value.get('run')if isinstance(value,dict)else None
+                if not isinstance(scope,dict)or not isinstance(run,dict)or manifest.get('kind')!='Export'or manifest.get('runId')!=id or run.get('id')!=id or scope.get('workspaceId')!=download_scope[0] or scope.get('environmentId')!=download_scope[1] or value.get('schemaVersion')!=1 or isinstance(value.get('schemaVersion'),bool) or value.get('redacted')is not True or manifest.get('revision')!='local-evidence-manifest@1' or value.get('gate')not in('Passed','Blocked') or value.get('gate')=='Passed'and value.get('evidenceComplete')is not True or not isinstance(value.get('evidenceComplete'),bool)or manifest.get('gate')!=value['gate']or manifest.get('evidenceComplete')!=value['evidenceComplete']:raise LabError('INVALID_RESPONSE','Report identity, scope or evidence metadata did not match the requested export.',response.status)
+                return RunReportDownload(id,*download_scope,'run-'+id+'.json','application/json',bytes(text),value['gate'],value['evidenceComplete'])
             return value
+    def download_run_report(self,id):
+        """Prepare one authorized JSON report in memory; never write a file."""
+        return self._call('runs.report',id=id,query={'format':'json'},_download_report=True)
     def pages(self,operation_id,**query):
         op=next((o for o in OPERATIONS if o['id']==operation_id),None)
         if not op or not op.get('paginated'):raise LabError('VALIDATION_FAILED','Operation is not paginated.')
