@@ -525,6 +525,23 @@ The normal application remains local-v1.28, 95 operations and schema 049. DEV-04
 
 DEV-088 is now Partial. Its canonical [envelope importer, sanitized-bundle decoder and deterministic fold](specs/trace_import_replay.md) pass 87 controlled Node cases under transport/timer tripwires, with focused strict TypeScript checks. Its separate unmounted viewer passes 22 controlled DOM cases and finite actual mobile/keyboard checks. A durable native test compiles the canonical contract and passes 53 finite Perry cases including technical input/depth/node limits. The bundle omits all bodies and keeps correlation gaps and declared clock limitations explicit. API, persistence, mounting, exhaustive native/browser/assistive-technology acceptance, actual operating-system egress observation and full task acceptance remain open. See the [scoped evidence](planning/evidence/dev088-envelope-foundation.json).
 
-The current register contains **10 Done, 55 Partial, 39 Not started and 2 Deferred**. These component checks do not make the project release ready. Independent preparation continues in parallel; shared native/database qualifications and integration remain coordinated.
+That checkpoint recorded **10 Done, 55 Partial, 39 Not started and 2 Deferred**. These component checks do not make the project release ready. Independent preparation continues in parallel; shared native/database qualifications and integration remain coordinated.
 
 The latest isolated device-journal integration passes nine real-current-IAM checkpoints, including membership/owner revocation and source expiry. Its earlier six-of-nine failure remains historical with the exact failed sub-call unknown. A separate prepared-entry candidate passes twenty actual PostgreSQL correctness conditions with independent cleanup; it has no native performance qualification or canonical promotion. Normal operation count remains 95 while journal HTTP/client/console integration is prepared separately. See the [IAM evidence](planning/evidence/dev046-real-iam-journal.json) and [prepared-entry evidence](planning/evidence/dev046-entry-prepared-correctness.json).
+
+## Local-v1.33 delivery
+
+The [current register](planning/tasks.json) contains **10 Done, 58 Partial,
+36 Not started and 2 Deferred**. The preserved installation runs local-v1.28,
+95 operations and schema 049. The isolated local-v1.33 build has 133 operations
+and schema 054.
+
+[Private history recovery](implementation/DEV-098-recovery.md) passed with
+a disposable Keycloak MFA administrator and native Perry. Chrome recovered
+interrupted draft and admission receipts and verified deletion with one
+job charged. The [replay comparison and public guide search](planning/evidence/dev088-dev106-browser-delivery.json)
+passed separate browser checks.
+
+The [current device startup](planning/evidence/dev046-native-current-boot.json)
+timed out before Ready. One allocation and four frame records were present.
+GetVariables, Finish and journal retrieval remain unverified on this build.

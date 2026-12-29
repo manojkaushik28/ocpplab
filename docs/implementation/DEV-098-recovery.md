@@ -53,5 +53,18 @@ The 19 controlled handler cases use the actual console modules and existing
 DOM fixture with controlled requests, timers and account notifications. They
 cover independent reads, exact recovery, budget feedback, lost receipts,
 storage boundaries, stale observations and cleanup. The existing 44 history
-cases also pass. Real browser, provider, live account, actual streaming and
-release qualification remain open.
+cases also pass.
+
+## Native recovery with a disposable account
+
+The [native Perry and Chrome checks](../planning/evidence/dev098-native-history.json)
+used a Keycloak MFA administrator, PostgreSQL 054 and the approved history
+policy. The test interrupted the draft and submit responses after commit.
+Each explicit recovery sent the original body and key. A failed detail read
+left the admission receipt visible and disabled deletion until refresh.
+
+At 375 px, an interrupted delete cleared the displayed content. Refresh
+confirmed the deletion with one request and one admission out of 50.
+The database retained a deletion marker with the question, answer and
+evidence cleared. The model stayed off. Provider streaming, remaining
+account roles, full accessibility and release acceptance remain open.

@@ -101,6 +101,16 @@ produced no timing record, so the peer and reply-guard timing remain unknown.
 GetVariables, Finish and journal retrieval did not run. The test verified cleanup
 and all 164 protected files.
 
+### Current native startup on local-v1.33
+
+The [current native build](planning/evidence/dev046-native-current-boot.json)
+compiled with 360 imports and passed the disposable Keycloak MFA check.
+The original session returned HTTP 202, then timed out during Boot before
+Ready. A scoped read found one wire allocation and four retained frame
+records. The first stored fault fell outside the diagnostic allowlist.
+Those counts leave the peer reply, guard completion and elapsed RPC time
+unknown. GetVariables, Finish and journal retrieval did not run.
+
 ## Repeat the finite native checks
 
 Use the approved local standards setup and pinned development dependencies

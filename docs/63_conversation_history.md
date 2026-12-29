@@ -23,7 +23,10 @@ With policy configured, create a conversation, save its redacted immutable draft
 
 Recent history is private to the human owner in the selected workspace/environment. There is no sharing, machine-credential history or MCP exposure. Switching scope clears the old view; late responses cannot populate the new selection. Deleting a conversation tombstones its key and removes retained text and derived answers. Retention expiry also denies reads and is physically purged through the scoped retention sweep. Minimal quota and tombstone records remain to prevent free retries or silent resurrection.
 
-The [implementation and evidence scope](implementation/DEV-098-local-history-slice.md) separates actual PostgreSQL/HTTP development-session checks from native runtime, real-IAM, provider, streaming, cost and full acceptance work still pending. Existing ADK JavaScript/native Perry and protected provider-key/remote-evidence gates remain unchanged.
+The [implementation guide](implementation/DEV-098-local-history-slice.md)
+describes local storage and quota enforcement. The
+[recovery guide](implementation/DEV-098-recovery.md) covers native Perry
+and Keycloak MFA checks for interrupted requests. Existing ADK JavaScript/native Perry and protected provider-key/remote-evidence gates remain unchanged.
 
 ## Approved local policy setup
 
@@ -53,6 +56,11 @@ the draft. Submit it once. An empty evidence view can return a no-data answer
 without invoking a model. Deleting the conversation removes its content while
 the admission stays charged. In the [combined Chrome and PostgreSQL check](planning/evidence/local-history-fleet-integration.json)
 one job remained charged against the allowance of 50 after deletion.
+
+If a save or submission loses its response, keep the tab open and choose
+**Resolve original request**. The console resends the original body and key.
+After a failed read or uncertain deletion, choose **Refresh conversations**
+to check the current state before taking another action.
 
 A contiguous successor window can admit new work in a still-live conversation.
 The original conversation expiry stays fixed. A cited answer also requires

@@ -1,0 +1,524 @@
+{
+  "format": "evlab-native-history-recovery@1",
+  "status": "PassedScopedRecovery",
+  "scope": "Disposable Keycloak MFA administrator, local native Perry, PostgreSQL 054 and Chrome. Explicit 30-day history and 50 jobs per person per environment per 30-day window. Model and assistant worker disabled.",
+  "nativeSource": "4689557ff50daefd7dea9b2444fcbf1e8b67d27c",
+  "nativeArtifact": {
+    "binary": ".local/device-integrated-main-v9/control-api",
+    "sha256": "51cccd2d96a8f590352380be7b2c23d67ad42f3a0fb958b965bde84cb8f2c65b",
+    "metadataSha256": "0e7e5f14453e4848dc53d0456346e161270684bdae1f9ff4aea1df99ea307156",
+    "sourceManifest": ".local/device-integrated-main-v9/source-pins.json",
+    "sourceManifestSha256": "d058b425b2b2c9eacf97e2a1335d89d73015e79a541e1b6bfc81c25c7b679818",
+    "catalogRevision": "local-v1.33",
+    "operations": 133,
+    "migrationCount": 54
+  },
+  "controlled": {
+    "path": "../ocpplab-history-recovery/.local/qualification/dev098-recovery-232125d59776/report.json",
+    "sha256": "b5ef86cc30f51bfef219182ab9cdf1d22d11a03cb85f773eebc2705436b31073"
+  },
+  "controlledHandlers": 19,
+  "existingHistoryChecks": 44,
+  "firstAttempt": {
+    "owner": {
+      "path": ".local/dev098-native-history/round-67040bfc01ba/report.json",
+      "sha256": "07918cc144202c696ecfc458a925aee088f4754e1dfe14e09ba4545cac7c0ce3"
+    },
+    "preflight": {
+      "path": ".local/dev098-native-history/preflight.json",
+      "sha256": "96a64b65bf1637e6e257e35d5c7d433f2dfad83b75d300da517d49a29a897832"
+    },
+    "fixture": [
+      {
+        "path": ".local/dev098-native-history/consumer.py",
+        "sha256": "32cff954804525af71f8daba65d6290ee690f462598e067dc37a3f7783d59068"
+      },
+      {
+        "path": ".local/dev098-native-history/owner.py",
+        "sha256": "40f67d61970ae011e00b238b534a0b6dfa4e4b2e78705c2c00140bd6810d5de8"
+      },
+      {
+        "path": ".local/dev098-native-history/resources.py",
+        "sha256": "46497f942ee544c442da91e0b4efa9948f567706e6846e755ad54b744b371e9a"
+      }
+    ],
+    "sourcePinCount": 619,
+    "passed": false,
+    "seconds": 32.151,
+    "cases": [
+      "ExactNativeArtifactsKiriAndCachedImages",
+      "ActualOwnedDurable54AndNative133",
+      "ActualMFAAndCatalog133",
+      "ActualPolicyAndNoProvider",
+      "OriginalConversation",
+      "RedactedDraftRead",
+      "OneJobOriginalReceiptAndQuota",
+      "CompletedNoDataAndLateCancel"
+    ],
+    "httpObservations": [
+      {
+        "purpose": "ActualMFASession",
+        "status": 200,
+        "code": null
+      },
+      {
+        "purpose": "NewCatalog133",
+        "status": 200,
+        "code": null
+      },
+      {
+        "purpose": "POST organizations",
+        "status": 201
+      },
+      {
+        "purpose": "GET status",
+        "status": 200
+      },
+      {
+        "purpose": "GET budget",
+        "status": 200
+      },
+      {
+        "purpose": "POST conversations",
+        "status": 201
+      },
+      {
+        "purpose": "POST conversations",
+        "status": 201
+      },
+      {
+        "purpose": "POST draft",
+        "status": 200
+      },
+      {
+        "purpose": "GET detail",
+        "status": 200
+      },
+      {
+        "purpose": "POST submit",
+        "status": 202
+      },
+      {
+        "purpose": "POST submit",
+        "status": 202
+      },
+      {
+        "purpose": "GET budget",
+        "status": 200
+      },
+      {
+        "purpose": "GET detail",
+        "status": 200
+      },
+      {
+        "purpose": "POST cancel",
+        "status": 409
+      },
+      {
+        "purpose": "POST cancel",
+        "status": 200
+      },
+      {
+        "purpose": "GET detail",
+        "status": 200
+      },
+      {
+        "purpose": "POST delete",
+        "status": 200
+      },
+      {
+        "purpose": "GET detail",
+        "status": 404
+      },
+      {
+        "purpose": "POST conversations",
+        "status": 404
+      },
+      {
+        "purpose": "GET budget",
+        "status": 200
+      }
+    ],
+    "cleanup": {
+      "newApi": {
+        "groupGone": true,
+        "listenerAbsent": true
+      },
+      "identity": {
+        "containersRemoved": true,
+        "volumesRemoved": true,
+        "networksRemoved": true,
+        "listenersAbsent": true,
+        "privateIdentitySettingsRemoved": true,
+        "ownDockerConfigRemoved": true
+      },
+      "pgStatusBeforeDelete": 3,
+      "database": {
+        "stopped": true,
+        "dataRemoved": true,
+        "socketRemoved": true,
+        "listenerAbsent": true
+      }
+    },
+    "independentCleanup": {
+      "portsAbsent": true,
+      "groupsGone": true,
+      "identityLabelCounts": {
+        "containers": 0,
+        "volumes": 0,
+        "networks": 0
+      },
+      "databaseDataAbsent": true,
+      "socketAbsent": true
+    },
+    "sourceInputsUnchanged": true,
+    "protected164Unchanged": true,
+    "privateInputsAbsent": true,
+    "failure": {
+      "class": "RuntimeError",
+      "code": "NO_REFUND_OR_REVIVAL"
+    },
+    "correction": "The initial fixture required zero conversation rows. The deletion contract retains one tombstone. The corrected independent run checks revision 4, hidden content, empty turn and job fields, one remaining charge and 404 on original create replay.",
+    "status": "FailedFixtureAssertion"
+  },
+  "correctedNativeHttp": {
+    "owner": {
+      "path": ".local/dev098-native-history-v2/round-03aa0807e675/report.json",
+      "sha256": "8b121e97df523dcd7b7352686bd470b3f7a2c28bd5abc9557bf33cb23c81ca7e"
+    },
+    "preflight": {
+      "path": ".local/dev098-native-history-v2/preflight.json",
+      "sha256": "22134988da8f385dcf2e0e50f81e8324632e30b9b1b2f3cac91452d9cd03186b"
+    },
+    "fixture": [
+      {
+        "path": ".local/dev098-native-history-v2/consumer.py",
+        "sha256": "30048b0a5dcf3710d3a4cbc32cb34d0ea49a0fac21f0d43bd08fbf43f062ac95"
+      },
+      {
+        "path": ".local/dev098-native-history-v2/owner.py",
+        "sha256": "ad3ec65b7086db70b66f307d3fdc22a850052b3164ebf1ef7829b8a57bb38b74"
+      },
+      {
+        "path": ".local/dev098-native-history-v2/resources.py",
+        "sha256": "c6d7951c2a2e55b61ec54b2bafccc153f9875cfbaddc4ce997fd92107069f069"
+      }
+    ],
+    "sourcePinCount": 619,
+    "passed": true,
+    "seconds": 30.407,
+    "cases": [
+      "ExactNativeArtifactsKiriAndCachedImages",
+      "ActualOwnedDurable54AndNative133",
+      "ActualMFAAndCatalog133",
+      "ActualPolicyAndNoProvider",
+      "OriginalConversation",
+      "RedactedDraftRead",
+      "OneJobOriginalReceiptAndQuota",
+      "CompletedNoDataAndLateCancel",
+      "DeletionAndQuotaPreserved"
+    ],
+    "httpObservations": [
+      {
+        "purpose": "ActualMFASession",
+        "status": 200,
+        "code": null
+      },
+      {
+        "purpose": "NewCatalog133",
+        "status": 200,
+        "code": null
+      },
+      {
+        "purpose": "POST organizations",
+        "status": 201
+      },
+      {
+        "purpose": "GET status",
+        "status": 200
+      },
+      {
+        "purpose": "GET budget",
+        "status": 200
+      },
+      {
+        "purpose": "POST conversations",
+        "status": 201
+      },
+      {
+        "purpose": "POST conversations",
+        "status": 201
+      },
+      {
+        "purpose": "POST draft",
+        "status": 200
+      },
+      {
+        "purpose": "GET detail",
+        "status": 200
+      },
+      {
+        "purpose": "POST submit",
+        "status": 202
+      },
+      {
+        "purpose": "POST submit",
+        "status": 202
+      },
+      {
+        "purpose": "GET budget",
+        "status": 200
+      },
+      {
+        "purpose": "GET detail",
+        "status": 200
+      },
+      {
+        "purpose": "POST cancel",
+        "status": 409
+      },
+      {
+        "purpose": "POST cancel",
+        "status": 200
+      },
+      {
+        "purpose": "GET detail",
+        "status": 200
+      },
+      {
+        "purpose": "POST delete",
+        "status": 200
+      },
+      {
+        "purpose": "GET detail",
+        "status": 404
+      },
+      {
+        "purpose": "POST conversations",
+        "status": 404
+      },
+      {
+        "purpose": "GET budget",
+        "status": 200
+      }
+    ],
+    "cleanup": {
+      "newApi": {
+        "groupGone": true,
+        "listenerAbsent": true
+      },
+      "identity": {
+        "containersRemoved": true,
+        "volumesRemoved": true,
+        "networksRemoved": true,
+        "listenersAbsent": true,
+        "privateIdentitySettingsRemoved": true,
+        "ownDockerConfigRemoved": true
+      },
+      "pgStatusBeforeDelete": 3,
+      "database": {
+        "stopped": true,
+        "dataRemoved": true,
+        "socketRemoved": true,
+        "listenerAbsent": true
+      }
+    },
+    "independentCleanup": {
+      "portsAbsent": true,
+      "groupsGone": true,
+      "identityLabelCounts": {
+        "containers": 0,
+        "volumes": 0,
+        "networks": 0
+      },
+      "databaseDataAbsent": true,
+      "socketAbsent": true
+    },
+    "sourceInputsUnchanged": true,
+    "protected164Unchanged": true,
+    "privateInputsAbsent": true
+  },
+  "nativeBrowser": {
+    "owner": {
+      "path": ".local/dev098-native-browser/round-c109f8a8edb5/report.json",
+      "sha256": "169c2768f439b26ab04e19cbe4c413d39fceb24752fa016862cd089b16b04640"
+    },
+    "preflight": {
+      "path": ".local/dev098-native-browser/preflight.json",
+      "sha256": "59def2c875203ac338d322cd8fa645dcd4b28703c65662394752260de95234ff"
+    },
+    "fixture": [
+      {
+        "path": ".local/dev098-native-browser/browser.mjs",
+        "sha256": "9f23cb2768331c056a0ab5c641c72f8b6c9305ab5f66df5b61b6e6c628b5476d"
+      },
+      {
+        "path": ".local/dev098-native-browser/owner.py",
+        "sha256": "3daac7c89313dfddd0e5168801f0b1d9b24d9d11c0f8d6f4f76d9dbfa670dcb1"
+      },
+      {
+        "path": ".local/dev098-native-browser/resources.py",
+        "sha256": "1422280e8a64584ece3bb9fefa596cecaf7c94cf395b16a05df788dd416286cb"
+      }
+    ],
+    "sourcePinCount": 802,
+    "passed": true,
+    "seconds": 37.855,
+    "cases": [
+      "ExactNativeArtifactsKiriAndCachedImages",
+      "ActualOwnedDurable54AndNative133",
+      "ActualMFAAndCatalog133",
+      "OwnedMFAWorkspace",
+      "OriginalDraftAndAdmissionAndInterruptedDelete",
+      "OneChargeAndScrubbedContent"
+    ],
+    "httpObservations": [
+      {
+        "purpose": "ActualMFASession",
+        "status": 200,
+        "code": null
+      },
+      {
+        "purpose": "NewCatalog133",
+        "status": 200,
+        "code": null
+      },
+      {
+        "purpose": "OwnedWorkspace",
+        "status": 201,
+        "code": null
+      },
+      {
+        "purpose": "BudgetAfterDeletion",
+        "status": 200,
+        "code": null
+      }
+    ],
+    "cleanup": {
+      "browser": {
+        "node": true,
+        "chrome": true,
+        "preview": true,
+        "profileAbsent": true,
+        "port57111": true,
+        "port50830": true
+      },
+      "newApi": {
+        "groupGone": true,
+        "listenerAbsent": true
+      },
+      "identity": {
+        "containersRemoved": true,
+        "volumesRemoved": true,
+        "networksRemoved": true,
+        "listenersAbsent": true,
+        "privateIdentitySettingsRemoved": true,
+        "ownDockerConfigRemoved": true
+      },
+      "pgStatusBeforeDelete": 3,
+      "database": {
+        "stopped": true,
+        "dataRemoved": true,
+        "socketRemoved": true,
+        "listenerAbsent": true
+      }
+    },
+    "independentCleanup": {
+      "portsAbsent": true,
+      "groupsGone": true,
+      "identityLabelCounts": {
+        "containers": 0,
+        "volumes": 0,
+        "networks": 0
+      },
+      "databaseDataAbsent": true,
+      "socketAbsent": true
+    },
+    "sourceInputsUnchanged": true,
+    "protected164Unchanged": true,
+    "privateInputsAbsent": true,
+    "browserWrites": [
+      [
+        "conversations",
+        201
+      ],
+      [
+        "draft",
+        200
+      ],
+      [
+        "draft",
+        200
+      ],
+      [
+        "submit",
+        202
+      ],
+      [
+        "submit",
+        202
+      ],
+      [
+        "delete",
+        200
+      ]
+    ],
+    "browser": {
+      "path": ".local/dev098-native-browser/round-c109f8a8edb5/browser-report.json",
+      "sha256": "1f1aa0e11dce4485cab22427209d62def629cd92855e79e098ed5e26fdca34cf"
+    },
+    "browserChecks": [
+      "owned sign-in #username",
+      "owned sign-in #password",
+      "owned sign-in input[name=otp]",
+      "real MFA private history screen",
+      "available #history-new",
+      "ready for a private draft",
+      "available #history-question",
+      "available #history-save",
+      "unconfirmed save preserves page draft and blocks new work",
+      "available #history-resolve",
+      "review redacted draft after original receipt",
+      "available #history-submit",
+      "lost admission blocks duplicate submit",
+      "available #history-resolve",
+      "receipt retained despite failed read",
+      "available #history-refresh",
+      "one admission and no data answer",
+      "375px mobile layout",
+      "available #history-delete",
+      "uncertain delete hides content and prevents duplicate writes",
+      "available #history-refresh",
+      "deleted content stays hidden and budget stays charged"
+    ],
+    "outsideRequests": 0,
+    "browserExceptions": 0,
+    "blockedDetailReads": 1,
+    "siteManifest": {
+      "path": "../ocpplab-history-recovery/dist/site-manifest.json",
+      "sha256": "1ab61b4f06014490045c1a2428b73599077add3211fe04efadd1be4d832c48c9"
+    },
+    "consoleSource": "1e4068bfa337947bb7597a69d3c7094ad8d837ae",
+    "note": "The Python process reported an unclosed reader at test exit. Independent checks confirmed the browser, preview, profile, API, identity resources and database were removed.",
+    "sameOriginalBodyAndKey": [
+      "draft",
+      "submit"
+    ],
+    "interruptedAfterCommit": [
+      "draft",
+      "submit",
+      "delete"
+    ],
+    "deleteRequests": 1,
+    "admittedJobs": 1,
+    "allowance": 50
+  },
+  "notRun": [
+    "LiveProvider",
+    "StreamingCostReceipts",
+    "EveryRoleAndExpiryState",
+    "FullAccessibility",
+    "NormalInstallationReplacement",
+    "FullReleaseAcceptance"
+  ]
+}
