@@ -50,7 +50,7 @@ const empty = (title: string, description: string, action = '') => `<div class="
 const panel = (title: string, content: string, action = '') => `<section class="card console-panel"><div class="panel-heading split"><h2>${title}</h2>${action}</div>${content}</section>`;
 const isViewer = () => state.role === 'Viewer';
 
-const request:typeof authRequest=(path,options={})=>{const headers=new Headers(options.headers);if(path.startsWith('/v1/'))headers.set('X-EVLab-API-Revision','local-v1.33');return authRequest(path,{...options,headers});};
+const request:typeof authRequest=(path,options={})=>{const headers=new Headers(options.headers);if(path.startsWith('/v1/'))headers.set('X-EVLab-API-Revision','local-v1.34');return authRequest(path,{...options,headers});};
 
 function stationRecord(value: any): Station {
   return { id: value.id, name: value.identity, protocol: 'OCPP 1.6J',

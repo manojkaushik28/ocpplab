@@ -8,8 +8,9 @@ import {CI_TRIGGER_SCHEMA} from './triggers';
 import {ocpp201ModelBody,ocpp201SuiteBody,ocpp201StationBody,ocpp201StationRebindBody,ocpp201RunBody,ocpp201EmptyBody,ocpp201ValidationBody,ocpp201IfMatchHeaders} from './ocpp201_schemas';
 // This catalog describes implemented environment operations, not planned features.
 import { OPERATION_RESPONSE_SCHEMAS, ERROR_SCHEMA, runStates, suiteBody,modelBody,inputValues,catalogCaseInput,siteCreateBody,siteUpdateBody,siteAssignmentBody,authorizationBody,type JsonSchema } from './operation_schemas';
-export const CATALOG_REVISION = 'local-v1.33';
-export const SUPPORTED_CLIENT_REVISIONS = ['v1','local-v1.2','local-v1.3','local-v1.4','local-v1.5','local-v1.6','local-v1.7','local-v1.8','local-v1.9','local-v1.10','local-v1.11','local-v1.12','local-v1.13','local-v1.14','local-v1.15','local-v1.16','local-v1.17','local-v1.18','local-v1.19','local-v1.20','local-v1.21','local-v1.22','local-v1.23','local-v1.24','local-v1.25','local-v1.26','local-v1.27','local-v1.28','local-v1.29','local-v1.30','local-v1.31','local-v1.32',CATALOG_REVISION];
+import { transactionStates } from './session_states';
+export const CATALOG_REVISION = 'local-v1.34';
+export const SUPPORTED_CLIENT_REVISIONS = ['v1','local-v1.2','local-v1.3','local-v1.4','local-v1.5','local-v1.6','local-v1.7','local-v1.8','local-v1.9','local-v1.10','local-v1.11','local-v1.12','local-v1.13','local-v1.14','local-v1.15','local-v1.16','local-v1.17','local-v1.18','local-v1.19','local-v1.20','local-v1.21','local-v1.22','local-v1.23','local-v1.24','local-v1.25','local-v1.26','local-v1.27','local-v1.28','local-v1.29','local-v1.30','local-v1.31','local-v1.32','local-v1.33',CATALOG_REVISION];
 export type Capability = 'read' | 'write' | 'export';
 export type Operation = { id: string; method: string; path: string; capability: Capability;
   title: string; paginated?: boolean; idempotency?: boolean; body?: Record<string, unknown>; query?: string[];
@@ -126,7 +127,7 @@ const RELEASED: Omit<Operation,'successStatus'|'response'|'errors'|'querySchema'
  { id:'operations.get',method:'GET',path:'operations/{id}',capability:'read',title:'Poll an admitted run operation' },
  { id:'analytics.get',method:'GET',path:'analytics',capability:'read',title:'Read actual run outcomes, current gates and daily activity' },
  { id:'sessions.list',method:'GET',path:'sessions',capability:'read',title:'Read retained virtual charging-session evidence' },
- { id:'sessionhistory.list',method:'GET',path:'session-history',capability:'read',title:'Page retained original virtual session attempts with explicit denominators',paginated:true,query:['stationId','runId','runState','from','to','limit','cursor'] },
+ { id:'sessionhistory.list',method:'GET',path:'session-history',capability:'read',title:'Page retained original virtual session attempts with explicit denominators',paginated:true,query:['stationId','runId','runState','transactionState','from','to','limit','cursor'] },
  { id:'sessionhistory.get',method:'GET',path:'session-history/{id}',capability:'read',title:'Inspect one original session attempt and acknowledged measurements',query:['from','to'] },
  { id:'sessionhistory.export',method:'GET',path:'session-history/{id}/export',capability:'export',title:'Export entitled original session measurements as JSON',query:['from','to'] },
  { id:'health.get',method:'GET',path:'health',capability:'read',title:'Read observed worker and protocol health' },
@@ -173,7 +174,10 @@ export const OPERATIONS:Operation[]=RELEASED.map(source=>{
   for(const name of ['q','countryCode','operatorLabel','cursor'])properties[name]={type:'string',maxLength:name==='countryCode'?12:name==='cursor'?64:120,pattern:'^[^\\u0000-\\u001f\\u007f]*$'};
  }
  if(op.id.startsWith('sessionhistory.')){for(const name of op.query || [])properties[name]={type:'string',maxLength:['from','to'].includes(name)?30:name==='limit'?3:64,pattern:'^[^\\u0000-\\u001f\\u007f]*$'};if(op.id==='sessionhistory.list')properties.limit={type:'string',pattern:'^(?:[1-9]|[1-9][0-9]|1[0-9]{2}|200)$'};}
- if(op.id==='sessionhistory.list')properties.runState={type:'string',enum:runStates};
+ if(op.id==='sessionhistory.list'){
+  properties.runState={type:'string',enum:runStates};
+  properties.transactionState={type:'string',enum:transactionStates};
+ }
  return {...op,successStatus:(['runs.create','runs201.create','deviceTests201.create','fleetDeployments.create','assistantHistory.submit'].includes(op.id)||op.id.startsWith('deviceControls201.'))?202:op.id==='traceImports.validateCreate'||op.id==='deviceProfile201.initialize'||op.id.endsWith('.create') || op.id.endsWith('.revise')?201:200,
   response,errors:ERROR_SCHEMA,querySchema:{type:'object',properties,additionalProperties:false},asynchronous:['runs.create','runs201.create','deviceTests201.create','fleetDeployments.create','assistantHistory.submit'].includes(op.id)||op.id.startsWith('deviceControls201.')};
 });

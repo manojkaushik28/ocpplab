@@ -48,6 +48,17 @@ class ClientDiscovery(unittest.TestCase):
   param=next(value for value in operation['parameters'] if value['name']=='runState')
   self.assertEqual(param['schema'],listing['querySchema']['properties']['runState'])
   self.assertIn('local-v1.32',self.catalog['supportedClientRevisions'])
+  self.assertIn('local-v1.33',self.catalog['supportedClientRevisions'])
+  transaction=listing['querySchema']['properties']['transactionState']
+  self.assertEqual(transaction['enum'],[
+   'Start failed','Start rejected','Start unconfirmed','Start acknowledged',
+   'Stop failed','Stop unconfirmed','Stop acknowledged','No retained stop acknowledgment'])
+  self.assertEqual(echoed['properties']['transactionState']['enum'],transaction['enum'])
+  self.assertNotIn('transactionState',echoed['required'])
+  for key in ['sessionhistory.get','sessionhistory.export']:
+   self.assertNotIn('transactionState',entries[key]['query'])
+  param=next(value for value in operation['parameters'] if value['name']=='transactionState')
+  self.assertEqual(param['schema'],transaction)
 
  def test_composed_tombstone_response_requires_closed_complete_variants(self):
   response=copy.deepcopy(next(op for op in self.catalog['operations']if op['id']=='traceImports.validateCreate')['response'])

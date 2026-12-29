@@ -53646,6 +53646,7 @@ export const OPERATIONS = [
       "stationId",
       "runId",
       "runState",
+      "transactionState",
       "from",
       "to",
       "limit",
@@ -53711,6 +53712,18 @@ export const OPERATIONS = [
                 "Cancelled",
                 "InfrastructureError",
                 "Skipped"
+              ]
+            },
+            "transactionState": {
+              "enum": [
+                "Start failed",
+                "Start rejected",
+                "Start unconfirmed",
+                "Start acknowledged",
+                "Stop failed",
+                "Stop unconfirmed",
+                "Stop acknowledged",
+                "No retained stop acknowledgment"
               ]
             }
           },
@@ -54023,6 +54036,19 @@ export const OPERATIONS = [
             "Cancelled",
             "InfrastructureError",
             "Skipped"
+          ]
+        },
+        "transactionState": {
+          "type": "string",
+          "enum": [
+            "Start failed",
+            "Start rejected",
+            "Start unconfirmed",
+            "Start acknowledged",
+            "Stop failed",
+            "Stop unconfirmed",
+            "Stop acknowledged",
+            "No retained stop acknowledgment"
           ]
         },
         "from": {

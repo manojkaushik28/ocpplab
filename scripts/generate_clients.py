@@ -60,7 +60,7 @@ def main():
     compiled=cache/'compiled/packages/contracts'
     # This is a closed contract-only module graph. Reject unexpected imports
     # rather than evaluating arbitrary product/service modules in the generator.
-    allowed={'fleet_deployment_schemas','assistant_history','assistant_history_schema','catalog','operation_schemas','reference','local','triggers','test_price_schemas','ocpp201_schemas','ocpp201_runtime','ocpp201_capability','ocpp201_device_journal_schema','ocpp201_device_journal_capability','ocpp201_device_workflow_schema','ocpp201_device','trace_import_records','trace_payload_records','trace_payload_projection','imported_trace'}
+    allowed={'session_states','fleet_deployment_schemas','assistant_history','assistant_history_schema','catalog','operation_schemas','reference','local','triggers','test_price_schemas','ocpp201_schemas','ocpp201_runtime','ocpp201_capability','ocpp201_device_journal_schema','ocpp201_device_journal_capability','ocpp201_device_workflow_schema','ocpp201_device','trace_import_records','trace_payload_records','trace_payload_projection','imported_trace'}
     for name in sorted(allowed):
         source=(compiled/(name+'.js')).read_text()
         def rewrite(match):
@@ -68,7 +68,7 @@ def main():
             if target not in allowed:raise RuntimeError('Unexpected client contract import; review the closed generator graph.')
             return "from './"+target+".mjs'"
         source=re.sub(r"from ['\"]\./([A-Za-z_][A-Za-z0-9_]*)['\"]",rewrite,source)
-        if re.search(r"(?:from\s+|import\s*\()['\"](?!\./(?:fleet_deployment_schemas|assistant_history|assistant_history_schema|catalog|operation_schemas|reference|local|triggers|test_price_schemas|ocpp201_schemas|ocpp201_runtime|ocpp201_capability|ocpp201_device_journal_schema|ocpp201_device_journal_capability|ocpp201_device_workflow_schema|ocpp201_device|trace_import_records|trace_payload_records|trace_payload_projection|imported_trace)\.mjs['\"])",source):raise RuntimeError('Unreviewed client module import.')
+        if re.search(r"(?:from\s+|import\s*\()['\"](?!\./(?:session_states|fleet_deployment_schemas|assistant_history|assistant_history_schema|catalog|operation_schemas|reference|local|triggers|test_price_schemas|ocpp201_schemas|ocpp201_runtime|ocpp201_capability|ocpp201_device_journal_schema|ocpp201_device_journal_capability|ocpp201_device_workflow_schema|ocpp201_device|trace_import_records|trace_payload_records|trace_payload_projection|imported_trace)\.mjs['\"])",source):raise RuntimeError('Unreviewed client module import.')
         (cache/(name+'.mjs')).write_text(source)
     result=subprocess.run(['node','--input-type=module','-e',
       "const m=await import('./.local/catalog-runtime/catalog.mjs');process.stdout.write(JSON.stringify(m.catalog()));"],cwd=ROOT,capture_output=True,text=True,check=True)
