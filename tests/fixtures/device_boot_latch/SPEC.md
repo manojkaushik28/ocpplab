@@ -32,6 +32,14 @@ does not prove that no failure occurred. The snapshot may precede a later
 commit. Counts establish retained records only, never socket delivery, Ready,
 command success, chronology or RPC elapsed time.
 
+The closed codes `MESSAGE_TIMEOUT` and `TIMEOUT` distinguish two possible
+first writes. The runtime records the original failure before translating
+transport `MESSAGE_TIMEOUT` into `DeviceFault('TIMEOUT')`. Both can yield
+`RuntimeBoot` and `RuntimeMessageTimeout`. An earlier source fault can win
+the latch, and other timeout paths can use the same codes. The codes alone
+cannot identify an exact await or duration. Previously recorded `Other`
+values stay ambiguous.
+
 ## Attach during fixture preparation
 
 1. Start from the original read fixture sources and use the existing reviewed
@@ -69,3 +77,32 @@ files["owner.py"] = owner.decode("utf-8")
    observation succeeds. Check the closed report only. No retry is introduced.
 
 Run the isolated controls with `python3 -I -B tests/device_boot_latch_test.py`.
+
+## Controlled startup checks
+
+Use Node 22 with the repository's installed esbuild. The required alias
+routes every `ws` import to the in-memory fixture for this test bundle only.
+Run from the repository root with the alias intact.
+
+```sh
+node node_modules/esbuild/bin/esbuild tests/fixtures/device_boot_latch/timeout.test.ts \
+  --bundle --platform=node --format=cjs \
+  --alias:ws=./tests/fixtures/device_boot_latch/memory-ws.ts \
+  --outfile=.local/boot-timeout.test.cjs
+node --test .local/boot-timeout.test.cjs
+```
+
+The checks run actual startup, owned pair, transport, reference, reply guards,
+frame verification and failure translation against a fenced volatile repository.
+The validation and identity ports use controlled inputs. The test advances
+mock timers and the monotonic clock together at the original 3000 ms deadline.
+
+| Boundary | First source fault | Translated startup |
+| --- | --- | --- |
+| Station inbound capture completes at 3000 ms | `MESSAGE_TIMEOUT` | `RuntimeBoot`, `RuntimeMessageTimeout` |
+| Inbound frame proof completes at 3000 ms | `TIMEOUT` | `RuntimeBoot`, `RuntimeMessageTimeout` |
+
+Both cases retain one wire allocation and four frame rows. At 2999 ms each
+control continues to initial status, where an explicit test stop prevents
+another allocation. These checks cover controlled behavior only. They make
+no native timing, private schema, retained database or Ready claim.

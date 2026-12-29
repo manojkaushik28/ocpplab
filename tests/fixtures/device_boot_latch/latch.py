@@ -15,6 +15,7 @@ CODES = frozenset({
     "FRAME_SOURCE_MISMATCH", "ADMISSION_SOURCE_CHANGED", "IMMUTABLE_SOURCE_CONFLICT",
     "CURRENT_AUTHORITY_UNAVAILABLE", "EXECUTION_COMMIT_UNCONFIRMED",
     "COMMIT_UNCONFIRMED", "STORAGE_UNAVAILABLE", "SOURCE_UNAVAILABLE",
+    "MESSAGE_TIMEOUT", "TIMEOUT",
 })
 FIELDS = {"executionStarted", "firstSourceFault", "wireAllocations", "frameMetadata"}
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}")

@@ -37,6 +37,14 @@ class Parser(unittest.TestCase):
         not_started = dict(executionStarted=False, firstSourceFault=None, wireAllocations=0, frameMetadata=0)
         self.assertEqual(latch.parse_row(json.dumps(not_started).encode())["executionStarted"], False)
 
+    def test_timeout_bins_are_exact_and_distinct(self):
+        for code in ("MESSAGE_TIMEOUT", "TIMEOUT"):
+            row = dict(VALID, firstSourceFault=code)
+            self.assertEqual(latch.parse_row(json.dumps(row).encode())["firstSourceFault"], code)
+        for code in ("message_timeout", "TIMEOUT ", "TIMEOUT_PRIVATE", "RuntimeMessageTimeout"):
+            with self.assertRaises(ValueError):
+                latch.parse_row(json.dumps(dict(VALID, firstSourceFault=code)).encode())
+
     def test_rejects_untrusted_shapes(self):
         bad = [dict(VALID, firstSourceFault="PRIVATE_VALUE"), dict(VALID, firstSourceFault=[]),
                dict(VALID, executionStarted=1), dict(VALID, executionStarted=False),
@@ -110,6 +118,8 @@ class OwnedRead(unittest.TestCase):
         self.assertIn("f.execution_fence", sql)
         self.assertIn("e.kind = 'DeviceFrame'", sql)
         self.assertIn("ELSE 'Other'", sql)
+        self.assertIn("'MESSAGE_TIMEOUT'", sql)
+        self.assertIn("'TIMEOUT'", sql)
         for value in self.ids:
             self.assertIn(value, sql)
             self.assertNotIn(value, json.dumps(outcome))
