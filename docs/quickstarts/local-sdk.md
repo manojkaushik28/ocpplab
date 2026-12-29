@@ -181,3 +181,10 @@ The [StationTest catalog workflow](synthetic-authorization-catalog.md) lists a
 bounded local window and reads an exact immutable revision. Synthetic aliases,
 expiry and cache policy remain definitions, not current permission or runtime
 state. It uses only the existing two read operations and never admits a run.
+
+## Original virtual model discovery
+
+The [original model catalog workflow](original-model-catalog.md) uses existing
+read-only discovery and detail operations, preserving the exact selected
+revision, definition hash, source and limitation claims. It does not create a
+model, configure a station, activate a connection or fetch an OEM inventory.
