@@ -116,7 +116,7 @@ export function bindRuns(request: Request, refresh: () => Promise<void>,principa
   bindCaseCatalog(request);bindCaseReviews(request,refresh);bindAuthorizationRunSelection();
   const tabDraft=bindWorkflowDraft(principal);
   const suiteForm=document.getElementById('suite-form') as HTMLFormElement|null;let draftGeneration=0,revisionLoad=0;
-  for(const event of ['input','change','workflow-draft-change'])suiteForm?.addEventListener(event,()=>{draftGeneration++;});
+  for(const event of ['input','change','workflow-draft-change'])suiteForm?.addEventListener(event,change=>{if(change.target!==document.getElementById('suite-import'))draftGeneration++;});
   document.querySelectorAll<HTMLButtonElement>('.suite-revise').forEach(button=>button.addEventListener('click',async()=>{
     if(suiteForm?.getAttribute('aria-busy')==='true')return;
     const generation=draftGeneration,load=++revisionLoad;
@@ -166,7 +166,30 @@ export function bindRuns(request: Request, refresh: () => Promise<void>,principa
   document.getElementById('suite-validate')?.addEventListener('click',async event=>{const button=event.currentTarget as HTMLButtonElement;button.disabled=true;try{const value=readSuiteDraft(),generation=draftGeneration;const result=await request(api+'/suites/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)});if(!suiteForm?.isConnected)return;if(generation!==draftGeneration){setStatus('The draft changed during validation. Validate the current text again.');return;}setStatus('Valid draft. '+Object.keys(result.defaultInputs).length+' parameter(s) and '+result.expandedCases.length+' explicit case(s). Nothing saved or dispatched.');}catch(error){setStatus(authoringError(error),true);}finally{button.disabled=false;}});
   document.getElementById('suite-export-draft')?.addEventListener('click',()=>{try{download(readSuiteDraft());setStatus('Draft JSON exported. It has not been saved or qualified.');}catch(error){setStatus(authoringError(error),true);}});
   document.querySelectorAll<HTMLButtonElement>('.suite-export').forEach(button=>button.addEventListener('click',async()=>{try{const saved=await request(api+'/suites/'+button.dataset.id);download(saved.definition);setStatus('Saved immutable definition exported.');}catch(error){setStatus(authoringError(error),true);}}));
-  document.getElementById('suite-import')?.addEventListener('change',async event=>{const input=event.currentTarget as HTMLInputElement;const file=input.files?.[0];if(!file)return;try{if(file.size>16384)throw new Error('Import is limited to 16 KiB of original suite JSON.');const text=await file.text();JSON.parse(text);const editor=document.getElementById('suite-json') as HTMLTextAreaElement;editor.value=text;editor.dispatchEvent(new Event('input'));(document.getElementById('suite-parent') as HTMLInputElement).value='';document.getElementById('suite-parent-status')!.textContent='Imported draft · New suite family';editor.focus();setStatus('Imported draft. Validate and save before running.');}catch{setStatus('Import needs a valid JSON file within the 16 KiB bound. Existing saved revisions are unchanged.',true);}finally{input.value='';}});
+  document.getElementById('suite-import')?.addEventListener('change',async event=>{
+    const input=event.currentTarget as HTMLInputElement,file=input.files?.[0];
+    if(!file || !suiteForm || suiteForm.getAttribute('aria-busy')==='true')return;
+    const generation=draftGeneration,load=++revisionLoad;
+    try{
+      if(file.size>16384)throw new Error('Import is limited to 16 KiB of original suite JSON.');
+      const text=await file.text();
+      if(!suiteForm.isConnected || load!==revisionLoad)return;
+      if(generation!==draftGeneration){
+        setStatus('The draft changed during import. Your edits are retained. Choose the file again to replace this draft.');
+        return;
+      }
+      JSON.parse(text);
+      const editor=document.getElementById('suite-json') as HTMLTextAreaElement;
+      editor.value=text;
+      (document.getElementById('suite-parent') as HTMLInputElement).value='';
+      document.getElementById('suite-parent-status')!.textContent='Imported draft · New suite family';
+      editor.dispatchEvent(new Event('change',{bubbles:true}));
+      editor.focus();
+      setStatus('Imported draft. Validate and save before running.');
+    }catch{
+      if(suiteForm.isConnected && load===revisionLoad)setStatus('Import needs a valid JSON file within the 16 KiB bound. Existing saved revisions are unchanged.',true);
+    }finally{if(load===revisionLoad)input.value='';}
+  });
   let pendingBody = '', key = '';
   const post = (resource: string, value: any) => {
     const body = JSON.stringify(value);
@@ -178,7 +201,18 @@ export function bindRuns(request: Request, refresh: () => Promise<void>,principa
     const parent=(document.getElementById('suite-parent') as HTMLInputElement)?.value;
     revisionLoad++;
     const pending=formSubmission(suiteForm!,suiteForm!.querySelector<HTMLButtonElement>('button[type=submit]')!);pending.begin();
-    try{const saved=await post(parent?'suites/'+parent+'/revisions':'suites', value);tabDraft.published(); await refresh();const status=document.getElementById('suite-status');if(status){status.textContent='Saved '+saved.revisionId+' with its immutable reference fixture.';status.focus();}}finally{pending.finish();}
+    try{
+      const saved=await post(parent?'suites/'+parent+'/revisions':'suites',value);
+      if(!suiteForm?.isConnected)return;
+      if(typeof saved?.revisionId!=='string' || !/^[A-Za-z0-9@_.-]+@[1-9][0-9]*$/.test(saved.revisionId)
+        || saved.revisionId.length>128 || saved.revisionId===parent){
+        throw new Error('The saved revision could not be confirmed. Your draft remains available. Check saved revisions before retrying.');
+      }
+      tabDraft.published();
+      await refresh();
+      const status=document.getElementById('suite-status');
+      if(status){status.textContent='Saved '+saved.revisionId+' with its immutable reference fixture.';status.focus();}
+    }finally{pending.finish();}
   });
   const syncNone=()=>{const none=(document.getElementById('run-none') as HTMLInputElement|null)?.checked===true;const input=document.getElementById('run-case') as HTMLInputElement|null,overrides=document.getElementById('run-inputs') as HTMLTextAreaElement|null;if(input)input.disabled=none;if(overrides)overrides.disabled=none;const submit=document.querySelector<HTMLButtonElement>('#run-form button[type=submit]');if(submit)submit.textContent=none?'Record skipped run':submit.dataset.startLabel || 'Start test run';const hint=document.getElementById('run-admission-hint');if(hint)hint.textContent=none?'Record a skipped result without running this suite. Required checks remain unqualified.':'Creates a durable run against its private loopback reference CSMS. No physical or external endpoint is used.';};
   document.getElementById('run-none')?.addEventListener('change',syncNone);syncNone();
