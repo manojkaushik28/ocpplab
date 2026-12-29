@@ -28,11 +28,17 @@ build. The page appears under **Explore → Offline trace replay**.
 2. Choose **Save sanitized review** to save only the sanitized envelope bundle
    in the current workspace/environment. It starts in quarantine. An uncertain
    upload can be retried explicitly with its original key and exact bundle.
+   While the outcome is uncertain, **Save sanitized review** stays disabled.
+   Use **Retry same sanitized upload** in the same tab. A failed list refresh
+   after a confirmed save, review or deletion shows the receipt and asks you
+   to refresh before acting again.
 3. Open the saved import and acknowledge the envelope-only omissions to review
    its current revision. Review does not establish protocol validity, source
    authenticity, device effects or a passing test.
 4. Reopen the reviewed import and advance its recorded events locally. Playback
-   has no charger connection or protocol dispatch adapter.
+   has no charger connection or protocol dispatch adapter. The browser checks
+   the sanitized bundle against the original record before opening or exporting
+   it. A digest mismatch blocks the operation.
 5. Export requires current export entitlement. Delete requires the current
    revision and removes saved content while retaining content-free lifecycle
    metadata. A replayed original upload key cannot recreate deleted content.
@@ -43,6 +49,13 @@ exact credential operations; old credentials do not inherit new operations.
 Saved evidence expires after seven days. Display timers only clear client
 content; they do not establish server expiry or confer permission. Hidden-page,
 scope, access, disposal, error and delayed-response checks prevent stale refill.
+
+The [recovery checks](planning/evidence/dev021-dev022-dev078-dev088-workflows.json)
+used controlled responses in Chrome at 200% zoom. The browser retried one
+uncertain upload with the same key and sanitized request body, recovered the
+confirmed receipt after a failed list read and reopened the reviewed trace.
+Stepping through the two events and comparing both local replays made no
+additional requests.
 
 All paths below are relative to
 `/v1/workspaces/{workspaceId}/environments/{environmentId}`:

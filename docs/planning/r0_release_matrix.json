@@ -7,7 +7,7 @@
   "sources": {
     "docs/10_delivery_and_acceptance.md": "d6c57eed7f3c105f411af0b7fa2b1c4cb399ff8f872f360a995d6b38e96206e2",
     "docs/05_non_functional_requirements.md": "87a46f21d5aa00b47e64cc2e694a772fb2a07a39d5c66f5ac79403dec3f882cd",
-    "docs/planning/tasks.json": "9291188e710a43878dac44a32ddc8be97d5e5bb0e3a819bc3970a61a16aa35c4"
+    "docs/planning/tasks.json": "48a25043e07b3a1484860ec76330bc8053a00b62425217ad40c0a78b0414c23e"
   },
   "scenarioBranches": [
     {
@@ -92,6 +92,10 @@
         {
           "path": "docs/planning/evidence/dev021-browser-review.json",
           "sha256": "e632f34d52a1c48e0704579dd353ccef6636e566ad09bb6e458bff883b1692b8"
+        },
+        {
+          "path": "docs/planning/evidence/dev021-dev022-dev078-dev088-workflows.json",
+          "sha256": "0c7f3672b556a81a626587525fb33d6f160154c999e7b48d371423195df51ac1"
         },
         {
           "path": "docs/planning/evidence/dev024-browser-review.json",
@@ -626,13 +630,13 @@
       "id": "DEV-021",
       "title": "Execute assertions and classify outcomes",
       "status": "Partial",
-      "remaining": "Actual 200-percent browser zoom and complete rendered reduced-motion/contrast/screen-reader acceptance. Subsequent DEV-022 review verified the mobile pointer breadcrumb when visible; whole release SCN/AC/DX acceptance remains separate."
+      "remaining": "Complete authenticated rendered coverage, contrast, screen-reader and release acceptance. The mounted browser checks used controlled results."
     },
     {
       "id": "DEV-022",
       "title": "Cancel, clean up and recover interrupted runs",
       "status": "Partial",
-      "remaining": "Actual 200-percent browser zoom and complete rendered reduced-motion/contrast/screen-reader acceptance. Whole release SCN/AC/DX acceptance remains separate."
+      "remaining": "Verify live interrupted cleanup and cancellation coverage, remaining role, contrast and screen-reader checks and SCN/AC release acceptance."
     },
     {
       "id": "DEV-023",
