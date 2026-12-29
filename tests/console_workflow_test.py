@@ -58,6 +58,20 @@ class ConsoleWorkflow(unittest.TestCase):
    for value in [base+'/traces?'+invalid,base+'/runs/run-123?'+urlencode({'trace':'?'+invalid}),base+'/settings?'+invalid]:
     with self.subTest(value=value):
      self.assertEqual(self.js('safeConsoleReturn',[value])['value'],'/platform')
+ def test_session_login_return_preserves_observed_filters_and_original_attempt(self):
+  from urllib.parse import urlencode
+  listing='/w/pilot/e/local/sessions'
+  attempt=listing+'/00000000-0000-4000-8000-000000000001.12'
+  query=listing+'?runState=Passed&transactionState=Stop+acknowledged&limit=25'
+  for value in [listing,query,attempt,attempt+'?'+urlencode({'sessionReturn':query})]:
+   with self.subTest(value=value):
+    self.assertEqual(self.js('safeConsoleReturn',[value])['value'],value)
+  invalid=[listing+'?transactionState=Other',listing+'?limit=2&limit=4',
+           listing+'?redirect=/platform','//example.invalid/']
+  nested=[attempt+'?'+urlencode({'sessionReturn':back}) for back in invalid+['/w/other/e/local/sessions']]
+  for value in invalid+nested:
+   with self.subTest(value=value):
+    self.assertEqual(self.js('safeConsoleReturn',[value])['value'],'/platform')
  def test_12_preparation_query_is_separate_from_actual_api_pagination(self):
   first=self.actual();self.actual();page=self.call('GET',self.base+'/runs?limit=1');from urllib.parse import urlencode
   query='?'+urlencode({'rerun':first['id'],'cursor':page['nextCursor'],'limit':'1'});prepared=self.js('runPreparationQuery',[query])['value'];self.assertEqual(prepared['rerun'],first['id']);self.assertNotIn('rerun',prepared['list']);self.assertEqual(len(self.call('GET',self.base+'/runs'+prepared['list'])['items']),1);self.call('GET',self.base+'/runs'+query,status=400)
