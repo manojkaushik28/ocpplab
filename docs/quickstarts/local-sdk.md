@@ -158,3 +158,12 @@ operations. It distinguishes the single truncated 200-record window from cursor
 paging, verifies scoped retained bundle bytes against selected metadata, and
 keeps export entitlement separate. It adds no raw payload processing, dispatch,
 write/review/delete, live-account or installed-package qualification.
+
+## Explicit human-account fleet steps
+
+The [fleet client examples](fleet-client-steps.md) separate advisory preview,
+original body/key preparation, explicit creation receipt, original-ID inspection
+and failed-item revision retry. These endpoints require current human authority;
+manual/service credentials cannot enable them merely by selecting the operations.
+The examples do not issue human credentials, connect stations or retry writes
+automatically. Their new proof uses controlled transports only.
