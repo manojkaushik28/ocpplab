@@ -52,7 +52,10 @@ same-workspace, same-environment list query. A malformed filter, repeated
 field or cross-workspace return falls back to `/platform`. The console
 requires a current browser session before navigating.
 
-The [sign-in checks](../planning/evidence/dev049-session-return.json) exercised
-the console's sign-in and callback handlers with controlled storage, location
-and HTTP responses. These checks used development mode. A fresh browser MFA
-round trip for these links remains open.
+The [controlled sign-in checks](../planning/evidence/dev049-session-return.json)
+used development mode. In a [separate native run](../planning/evidence/dev049-dev078-session-links.json),
+Chrome opened an original attempt link at 200% zoom, completed Keycloak MFA
+and restored the selected measurement range. **Return to session query**
+reopened the same workspace with **Passed** and **Stop acknowledged** selected.
+The browser then showed zero failed stops, one acknowledged stop and the
+original attempt after reset.

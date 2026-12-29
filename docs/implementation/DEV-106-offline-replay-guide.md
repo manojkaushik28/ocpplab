@@ -25,5 +25,8 @@ all six cursor positions. The Python client reads the resulting sanitized
 bundle from an in-memory response. The example rejects mismatched scope,
 record identity, quarantine, expiry and deletion.
 
-The checks use the local client and contract sources at `1166b40`. Browser
-navigation, live authorization and public release acceptance remain open.
+The [integrated browser checks](../planning/evidence/dev088-dev106-replay-ui.json)
+searched the 22-guide directory for **offline replay** and opened the guide
+at 100% and 200% zoom. Both code blocks were keyboard focusable. At 200%, the
+document fit the 640-pixel CSS viewport. Live authorization for the optional
+SDK example and public release acceptance remain open.

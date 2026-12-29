@@ -45,6 +45,16 @@ node node_modules/typescript/bin/tsc -p tests/fixtures/sdk_typed_sessions/tsconf
 
 Twelve Python and twelve TypeScript controls exercise actual clients with controlled transports: filtered two-page navigation, exact detail/range, current denial/expiry/bound/stale errors, wrong scope/filter/count/cursor shapes, loops, scope mutation, invalid filter bounds, preserved null energy/power, pre-abort and malformed detail. They also show caller edits to the initial query or yielded nextCursor do not alter traversal. Isolated emitted TypeScript and copied Python package imports pass; global/fixture strict TypeScript passes. The existing 21 report-download controls pass against this current shared client source.
 
-No service, network, real credential/account, browser, native build or installed distribution was used. The existing bounded-child helper retains source/tool hashes and owned-group cleanup under fresh `.local/qualification/dev078-typed-sessions-*` receipts, with 15-second stages and sustained 1 GiB floor. Actual API/current-IAM/client distribution, full generated response coverage and every runtime/OS remain separate qualification.
+The controlled suite uses local transport fixtures. Its bounded-child helper
+records source and tool hashes and process cleanup in
+`.local/qualification/dev078-typed-sessions-*`. Each stage has a 15-second
+bound and requires at least 1 GiB free.
+
+In the [native session workflow](../planning/evidence/dev049-dev078-session-links.json),
+both SDKs listed the same retained attempt, walked one page, read measurements
+from the original start capture and obtained the JSON report. The session
+reported 123 Wh. Both clients received HTTP 401 for the detail and report
+requests after revocation. Multi-page live traversal, broader role and
+runtime coverage, generated response models and distribution remain open.
 
 The follow-up correctness review made the new predicates and helper methods explicit and readable. Additional regressions cover missing/null/array page queries, null/scalar rows, station/run substitution despite a matching query echo, missing/physical summary source, changed/missing range endpoints, real API timestamp normalization and unrequested non-null ranges. The API reference for these checks is the unchanged `apps/api/session_history.ts` historyQuery/dateField and detail range projection.
