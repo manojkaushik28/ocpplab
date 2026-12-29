@@ -2213,10 +2213,11 @@
         "scripts/qualify_site_lifecycle.py",
         "docs/planning/evidence/dev048-site-lifecycle.json",
         "docs/planning/evidence/dev048-sites-browser.json",
-        "docs/planning/evidence/dev048-local-refresh.json"
+        "docs/planning/evidence/dev048-local-refresh.json",
+        "docs/planning/evidence/dev048-dev081-site-cursor-and-export-examples.json"
       ],
-      "implemented": "Revision-safe virtual site create/get/update, paired coordinate clears, supplied country/operator grouping, guarded archive/restore, explicit atomic station assignments, human-only private favorites and shared filtered/paged offline map/list/clusters. 203 affected tests and focused browser checks passed; normal app refreshed to local-v1.21 / migration 041 with records/configuration retained.",
-      "remaining": "Full address/time-zone and managed-site modeling, verified party/publication associations, any external map/geocoder adapter, actual cursor aging/pressure and complete SCN-26/AC-26/client/role/state/AT/contrast/zoom/motion/release/performance acceptance.",
+      "implemented": "Revision-safe virtual site create/get/update, paired coordinate clears, supplied country/operator grouping, guarded archive/restore, explicit atomic station assignments, human-only private favorites and shared filtered/paged offline map/list/clusters. 203 affected tests and focused browser checks passed; normal app refreshed to local-v1.21 / migration 041 with records/configuration retained. Rejected cursors now offer a first-page restart with preserved filters. Stale site and map actions stay disabled until refresh. Six controlled handler tests and two projection tests passed. Chrome at 200% preserved the partial-source query and keyboard focus across a rejected cursor.",
+      "remaining": "Full address/time-zone and managed-site modeling, verified party/publication associations, any external map/geocoder adapter, live cursor aging and pressure under PostgreSQL and complete SCN-26/AC-26/client/role/state/AT/contrast/remaining authenticated zoom and motion/release/performance acceptance.",
       "completion": "Coordinate-free sites remain usable; site changes preserve references and map/list results share the same authorized scope.",
       "gates": [],
       "wave": "W4",
@@ -3196,9 +3197,10 @@
         "docs/planning/evidence/dev042-dev081-dev091-recovery.json",
         "docs/implementation/DEV-081-cli-mcp-paging.md",
         "docs/quickstarts/local-cli.md",
-        "docs/planning/evidence/dev046-dev081-console-and-quickstarts.json"
+        "docs/planning/evidence/dev046-dev081-console-and-quickstarts.json",
+        "docs/planning/evidence/dev048-dev081-site-cursor-and-export-examples.json"
       ],
-      "implemented": "Separate SDK, read-only MCP and managed skill guides now cover local installation, operation scopes, failure recovery and revocation. Clean Python and TypeScript installs passed five tests including current catalog parity and 401/404 responses. Four controlled MCP checks exercised the actual message handler. Native skill generation passed three lifecycle checks and all four guide commands. The installed Python and TypeScript examples and the read-only MCP example passed native Perry with real MFA on catalog 133. All stopped after revocation and the API returned 401. The session guide and local quickstart now use executable Python and TypeScript examples for filtered page iteration, exact ranges and null measurements. Sixteen controlled checks and four public guide tests passed. The read-only MCP example offers bounded station paging and the local CLI guide shows explicit cursor recovery. Nine MCP and guide checks, three CLI preparation checks and five discovery regressions passed.",
+      "implemented": "Separate SDK, read-only MCP and managed skill guides now cover local installation, operation scopes, failure recovery and revocation. Clean Python and TypeScript installs passed five tests including current catalog parity and 401/404 responses. Four controlled MCP checks exercised the actual message handler. Native skill generation passed three lifecycle checks and all four guide commands. The installed Python and TypeScript examples and the read-only MCP example passed native Perry with real MFA on catalog 133. All stopped after revocation and the API returned 401. The session guide and local quickstart now use executable Python and TypeScript examples for filtered page iteration, exact ranges and null measurements. Sixteen controlled checks and four public guide tests passed. The read-only MCP example offers bounded station paging and the local CLI guide shows explicit cursor recovery. Nine MCP and guide checks, three CLI preparation checks and five discovery regressions passed. The public session guide and local quickstart now include executable Python and TypeScript measurement export examples. Twenty-four controlled cases and four guide regressions passed.",
       "remaining": "Qualify remaining operation examples, client and OS matrix, accessibility and SCN-39/AC-39 release acceptance. Keep registry distribution separate.",
       "completion": "Every offered quickstart succeeds on a clean supported environment and unsupported installs are absent.",
       "gates": [],
