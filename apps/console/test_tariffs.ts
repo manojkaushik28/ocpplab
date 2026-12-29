@@ -1,3 +1,4 @@
+import {onCurrentAuthUnavailable} from './auth.js';
 import {api,base} from './context.js';
 import type {TestTariff,TestTariffAssociation} from '../../packages/contracts/test_tariffs.js';
 import type {TestCostBreakdown} from '../../packages/contracts/test_tariff_math.js';
@@ -9,6 +10,7 @@ const e=(value:unknown)=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','
 const encode=encodeURIComponent;
 const idPattern=/^[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}$/;
 const errorText=(error:any)=>(error instanceof Error?error.message:'The test-cost observation is unavailable.')+Object.entries(error?.fieldErrors||{}).slice(0,8).map(([field,message])=>' '+field+': '+String(message).slice(0,200)).join('');
+const denied=(error:any)=>[401,403].includes(Number(error?.status));
 const unknownOutcome=(error:any)=>!Number(error?.status) || Number(error.status)>=500;
 const json=(value:unknown,label:string)=>`<pre tabindex="0" role="region" aria-label="${e(label)}"><code>${e(JSON.stringify(value,null,2))}</code></pre>`;
 const field=(id:string,label:string,max=100,extra='')=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" maxlength="${max}" ${extra}></div>`;
@@ -49,23 +51,76 @@ function breakdownMarkup(value:TestCostBreakdown|null|undefined):string{
 function revisionMarkup(item:Revision):string{
  return `<h3 tabindex="-1">${e(item.definition.name)} · Revision ${e(item.revision)}</h3><p>${e(item.definition.description)}</p><dl><div class="kv"><dt>Exact revision / family</dt><dd>${e(item.revisionId)}<small>${e(item.familyId)} · Parent ${e(item.parentRevisionId??'None')}</small></dd></div><div class="kv"><dt>Availability</dt><dd>${e(item.availability.state)} · Availability revision ${e(item.availability.revision)}${typeof item.currentHead==='boolean'?' · '+(item.currentHead?'Current family head':'Historical revision'):''}<small>${e(item.availability.retiredAt??'No retirement recorded')}</small></dd></div><div class="kv"><dt>Local scope / source</dt><dd>Simulated · ${e(item.definition.store)} · ${e(item.definition.protocol)}<small>${e(item.partyContext.kind)} · ${e(item.partyContext.workspaceId)} / ${e(item.partyContext.environmentId)}</small></dd></div><div class="kv"><dt>Validity</dt><dd>${e(item.definition.validFrom)} → ${e(item.definition.validUntil??'No upper bound')}</dd></div><div class="kv"><dt>Fingerprint / creation</dt><dd class="mono">${e(item.fingerprint)}<small>${e(item.createdBy)} · ${e(item.createdAt)}</small></dd></div></dl>${item.binding?`<h4>Association-time binding</h4>${json(item.binding,'Exact association-time station, model, target and tariff binding')}`:''}<details><summary>Original immutable definition</summary>${json(item.definition,'Original immutable test definition')}</details>`;
 }
+function currentScope(scope:any):boolean{
+ return '/v1/workspaces/'+scope?.workspaceId+'/environments/'+scope?.environmentId===api;
+}
+function checkRevision(item:Revision,prefix:'tariff'|'association'):void{
+ const availability=item?.availability;
+ if(!item || typeof item.revisionId!=='string' || !idPattern.test(item.revisionId) ||
+    !Number.isSafeInteger(item.revision) || item.revision<1 || item.partyContext?.kind!=='WorkspaceTest' ||
+    !currentScope(item.partyContext) || item.definition?.store!=='StationTest' || item.definition.protocol!=='OCPP 1.6J' ||
+    item.definition.format!==(prefix==='tariff'?'local-test-tariff@1':'local-test-tariff-association@1') ||
+    typeof item.definition.name!=='string' || !['Active','Retired'].includes(availability?.state) ||
+    availability.revision!==(availability.state==='Active'?0:1)){
+  throw new Error('The exact scoped revision is unavailable or incomplete.');
+ }
+}
+function checkPricePage(page:any,prefix:'tariff'|'association',params:URLSearchParams):void{
+ const store=params.get('store'),available=store==='StationTest';
+ if(page?.revision!=='local-test-price-catalog@1' || page.query?.store!==store ||
+    page.query.q!==(params.get('q')??'').trim() || (prefix==='association' && page.query.stationId!==(params.get('stationId')??'')) ||
+    page.source?.store!==store || page.source.status!==(available?'Available':'NotImplemented') ||
+    !Array.isArray(page.items) || page.returnedCount!==page.items.length || page.items.length>200 ||
+    (available ? !Number.isSafeInteger(page.matchedCount) || page.matchedCount<page.items.length ||
+      page.truncated!==(page.matchedCount>page.items.length) || page.truncated && page.items.length!==200
+      : page.matchedCount!==null || page.items.length!==0 || page.truncated!==false)){
+  throw new Error('The revision list response is incomplete. Check the selected store and retry.');
+ }
+ for(const item of page.items)checkRevision(item,prefix);
+ if(new Set(page.items.map((item:Revision)=>item.revisionId)).size!==page.items.length){
+  throw new Error('The revision list contains duplicate identities. Retry the exact query.');
+ }
+}
+function checkStationChoices(page:any,params:URLSearchParams):void{
+ const source=Array.isArray(page?.sources) && page.sources.length===1?page.sources[0]:null;
+ if(page?.revision!=='local-fleet-inventory@1' || !currentScope(page.scope) || page.completeness!=='Complete' ||
+    page.query?.source!=='Simulated' || page.query.q!==(params.get('q')??'').trim() ||
+    page.query.limit!==200 || page.query.sort!=='created-desc' ||
+    ['connection','modelRevisionId','targetRevisionId','siteId','tag'].some(key=>page.query[key]) ||
+    source?.source!=='Simulated' || source.status!=='Available' || source.matchedCount!==page.matchedCount ||
+    !Array.isArray(page.items) || page.returnedCount!==page.items.length || page.items.length>200 ||
+    !Number.isSafeInteger(page.matchedCount) || page.matchedCount<page.items.length ||
+    (page.nextCursor===null ? page.matchedCount!==page.items.length :
+      typeof page.nextCursor!=='string' || !page.nextCursor || page.items.length!==200 || page.matchedCount<=page.items.length) ||
+    page.items.some((row:any)=>row?.source!=='Simulated' || typeof row.id!=='string' || !idPattern.test(row.id) || row.archivedAt!==null) ||
+    new Set(page.items.map((row:any)=>row.id)).size!==page.items.length){
+  throw new Error('Current virtual station choices are unavailable or incomplete.');
+ }
+}
 function listMarkup(page:any,prefix:string,viewer:boolean):string{
  const count=page.matchedCount===null || page.matchedCount===undefined?'Unknown':e(page.matchedCount);
  return `<p class="alert"><strong>${e(page.source?.store??page.query?.store??'Store unknown')} · ${e(page.source?.status??'Unknown')}</strong> ${e(page.source?.meaning??'No source availability description returned.')}</p><p>${e(page.returnedCount??page.items.length)} returned / ${count} matching revisions.${page.truncated?' Newest 200 shown. Narrow the query.':''} Unavailable stores have Unknown counts.</p>${page.items.length?`<div class="table-scroll" role="region" tabindex="0" aria-label="Saved ${prefix} revisions · Scrollable table"><table><caption class="sr-only">Saved ${prefix} revisions</caption><thead><tr><th>Title / exact revision</th><th>Profile / binding</th><th>Availability / validity</th><th>Action</th></tr></thead><tbody>${page.items.map((item:Revision)=>`<tr><td>${e(item.definition.name)}<small>${e(item.definition.description)}</small><small class="mono">${e(item.revisionId)} · Family revision ${e(item.revision)}</small></td><td>${e(item.definition.store)} · ${e(item.definition.protocol)}${item.definition.currency?`<small>${e(item.definition.currency)} · ${e(item.definition.calculationRevision)}</small>`:`<small>Station ${e(item.definition.stationId)} @${e(item.definition.expectedStationRevision)}</small><small>Tariff ${e(item.definition.tariffRevisionId)} · EVSE 1 / connector 1</small>`}</td><td>${e(item.availability.state)}${typeof item.currentHead==='boolean'?`<small>${item.currentHead?'Current family head':'Historical revision'}</small>`:''}<small>${e(item.definition.validFrom)} → ${e(item.definition.validUntil??'No upper bound')}</small></td><td><button class="button small" type="button" data-review="${e(item.revisionId)}">Review revision ${e(item.revision)}</button>${viewer?'':`<button class="button small" type="button" data-revise="${e(item.revisionId)}">Prepare next revision</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<p>No revisions returned by this query. An unavailable store is not an empty inventory.</p>'}`;
 }
-function wireAuthoredPreview(request:Request,prefix:string,definition:()=>TestTariff,isCurrent:()=>boolean):void{
+function wireAuthoredPreview(request:Request,prefix:string,definition:()=>TestTariff,isCurrent:()=>boolean,onDenied:()=>void):void{
  const action=button(prefix+'-preview'),message=document.getElementById(prefix+'-preview-status')!,result=document.getElementById(prefix+'-preview-result')!;let generation=0,busy=false;
- const edited=()=>{generation++;result.setAttribute('data-stale','true');message.textContent='Quantities changed. The previous authored arithmetic is stale until explicitly previewed again.';};
+ const edited=()=>{generation++;result.replaceChildren();result.setAttribute('data-stale','true');message.textContent='Quantities changed. The previous authored arithmetic is stale until explicitly previewed again.';};
  input(prefix+'-energy').addEventListener('input',edited);input(prefix+'-elapsed').addEventListener('input',edited);
- action.addEventListener('click',async()=>{if(busy)return;const ownerForm=action.closest('form');if(ownerForm && !ownerForm.reportValidity())return;const own=++generation,definitionText=JSON.stringify(definition()),body=JSON.stringify({definition:JSON.parse(definitionText),quantities:{...(input(prefix+'-energy').value!==''?{energyWh:input(prefix+'-energy').value}:{}),...(input(prefix+'-elapsed').value!==''?{elapsedMs:input(prefix+'-elapsed').value}:{})}});busy=true;action.disabled=true;result.setAttribute('data-stale','true');message.textContent='Calculating explicit authored quantities. Nothing is persisted or dispatched.';
-  try{const value=await post(request,'test-tariffs/preview',body);if(own!==generation || !isCurrent() || !action.isConnected)return;if(definitionText!==JSON.stringify(definition())){message.textContent='The definition changed while its example was calculating. The delayed result did not replace the current draft preview.';return;}result.innerHTML=`<h4>Authored quantity example</h4><p>${e(value.source)} · ${e(value.state)}. ${e(value.meaning)}</p>${breakdownMarkup(value.breakdown)}<details><summary>Exact authored preview JSON</summary>${json(value,'Authored test quantity preview JSON')}</details>`;result.removeAttribute('data-stale');announce(message,'Authored example calculated. This is not captured session evidence or a saved estimate.');}
-  catch(error){if(own===generation && isCurrent() && action.isConnected)announce(message,errorText(error)+' Previous authored results remain stale. Retry these explicit quantities.');}
+ action.addEventListener('click',async()=>{if(busy)return;const ownerForm=action.closest('form');if(ownerForm && !ownerForm.reportValidity())return;const own=++generation,definitionText=JSON.stringify(definition()),body=JSON.stringify({definition:JSON.parse(definitionText),quantities:{...(input(prefix+'-energy').value!==''?{energyWh:input(prefix+'-energy').value}:{}),...(input(prefix+'-elapsed').value!==''?{elapsedMs:input(prefix+'-elapsed').value}:{})}});busy=true;action.disabled=true;result.replaceChildren();result.setAttribute('data-stale','true');message.textContent='Calculating explicit authored quantities. Nothing is persisted or dispatched.';
+  try{const value=await post(request,'test-tariffs/preview',body);if(own!==generation || !isCurrent() || !action.isConnected)return;if(definitionText!==JSON.stringify(definition())){message.textContent='The definition changed while its example was calculating. The delayed result did not replace the current draft preview.';return;}if(value?.source!=='AuthoredPreview' || value.state!=='Known' || value.persisted!==false ||
+      value.dispatched!==false || value.breakdown?.currency!==definition().currency || typeof value.breakdown.total!=='string'){
+    throw new Error('The authored calculation is incomplete. No total is available.');
+   }
+   result.innerHTML=`<h4>Authored quantity example</h4><p>${e(value.source)} · ${e(value.state)}. ${e(value.meaning)}</p>${breakdownMarkup(value.breakdown)}<details><summary>Exact authored preview JSON</summary>${json(value,'Authored test quantity preview JSON')}</details>`;result.removeAttribute('data-stale');announce(message,'Authored example calculated. This is not captured session evidence or a saved estimate.');}
+  catch(error){
+   if(denied(error))onDenied();
+   else if(own===generation && isCurrent() && action.isConnected)announce(message,errorText(error)+' No current total is available. Retry these explicit quantities.');
+  }
   finally{busy=false;if(action.isConnected)action.disabled=false;}
  });
 }
-type EditorConfig={prefix:'tariff'|'association';endpoint:string;initial:()=>any;read:()=>any;fill:(definition:any)=>void;ready?:()=>boolean;afterFill?:()=>void};
+type EditorConfig={prefix:'tariff'|'association';endpoint:string;initial:()=>any;read:()=>any;fill:(definition:any)=>void;ready?:()=>boolean;afterFill?:()=>void;observed?:(item:Revision)=>void};
 type EditorBinding={changed:()=>void;refreshControls:()=>void;locked:()=>boolean;load:()=>Promise<void>};
-function bindRevisionPanel(request:Request,viewer:boolean,principal:string,config:EditorConfig):EditorBinding{
+function bindRevisionPanel(request:Request,viewer:boolean,principal:string,onDenied:()=>void,config:EditorConfig):EditorBinding{
  const p=config.prefix,root=document.getElementById(p+'-panel')!,query=document.getElementById(p+'-query') as HTMLFormElement,results=document.getElementById(p+'-results')!,detail=document.getElementById(p+'-detail')!,queryStatus=document.getElementById(p+'-query-status')!,retry=button(p+'-query-retry');
  const form=document.getElementById(p+'-form') as HTMLFormElement|null,fields=document.getElementById(p+'-fields') as HTMLFieldSetElement|null,saveStatus=document.getElementById(p+'-save-status'),storageStatus=document.getElementById(p+'-storage-status'),save=form?button(p+'-save'):null,resolve=form?button(p+'-resolve'):null;
  const key=storageKey(principal,p),resourcePattern=new RegExp('^'+config.endpoint+'(?:/[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}/(?:revisions|retire))?$');
@@ -73,20 +128,29 @@ function bindRevisionPanel(request:Request,viewer:boolean,principal:string,confi
  const locked=()=>busy || uncertain;
  const refreshControls=()=>{if(form)form.setAttribute('aria-busy',String(busy));if(fields)fields.disabled=locked();if(save)save.disabled=!dirty || !!config.ready && !config.ready();if(resolve){resolve.hidden=!uncertain;resolve.disabled=busy;}root.querySelectorAll<HTMLButtonElement>('[data-revise],[data-retire]').forEach(control=>control.disabled=viewer || locked() || !!control.dataset.retire && selected?.availability.state!=='Active');const note=document.getElementById(p+'-pending');if(note)note.innerHTML=pending?`<details><summary>Retained exact original ${e(pending.action)} request</summary><p class="mono">${e(pending.resource)}</p>${json(JSON.parse(pending.body),'Retained original request body')}</details>`:'';};
  const persist=()=>{if(!form)return true;const ok=retain(key,{format:'local-test-cost-tab@1',definition:config.read(),parent,pending});if(storageStatus)storageStatus.textContent=ok?'Draft and original mutation request retained in this principal/workspace/environment tab.':'Tab storage unavailable. A new mutation will not be dispatched until its original request can be retained.';return ok;};
- const changed=()=>{draftGeneration++;dirty=true;refreshControls();persist();if(p==='tariff'){document.getElementById('tariff-preview-result')?.setAttribute('data-stale','true');const message=document.getElementById('tariff-preview-status');if(message)message.textContent='Draft changed. Any previous authored preview is stale.';}};
+ const changed=()=>{draftGeneration++;dirty=true;refreshControls();persist();if(p==='tariff'){document.getElementById('tariff-preview-result')?.replaceChildren();document.getElementById('tariff-preview-result')?.setAttribute('data-stale','true');const message=document.getElementById('tariff-preview-status');if(message)message.textContent='Draft changed. Any previous authored preview is stale.';}};
  const fill=(definition:any,revision='')=>{parent=revision;config.fill(definition);document.getElementById(p+'-parent')!.textContent=revision?'Next immutable revision from '+revision:'New revision family';if(save)save.textContent=revision?'Save next immutable revision':'Save immutable '+(p==='tariff'?'test tariff':'connector association');dirty=true;config.afterFill?.();refreshControls();};
+ const invalidateDetail=()=>{
+  detailGeneration++;
+  selected=null;
+  detail.replaceChildren();
+  detail.setAttribute('data-stale','true');
+ };
  const load=async(params=new URLSearchParams(lastQuery),focus=false)=>{
+  invalidateDetail();
+  results.replaceChildren();
   const own=++queryGeneration;lastQuery=new URLSearchParams(params);query.setAttribute('aria-busy','true');query.querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLButtonElement>('input,select,button').forEach(control=>control.disabled=true);results.setAttribute('data-stale','true');queryStatus.textContent=hasResults?'Refreshing query. Previous rows and counts are stale.':'Loading saved revisions…';
-  try{const page=await request(api+'/'+config.endpoint+'?'+params);if(own!==queryGeneration || !root.isConnected)return;if(!Array.isArray(page.items))throw new Error('The revision list response is incomplete.');results.innerHTML=listMarkup(page,p,viewer);results.removeAttribute('data-stale');hasResults=true;retry.hidden=true;queryStatus.textContent='Current scoped revision query loaded.';if(focus)queryStatus.focus();refreshControls();}
-  catch(error){if(own!==queryGeneration || !root.isConnected)return;retry.hidden=false;announce(queryStatus,errorText(error)+(hasResults?' Previous results and exact counts remain stale.':' Store count is Unknown; no successful observation is available.'));if([401,403].includes(Number((error as any)?.status))){results.textContent='Current revision access is unavailable. Count Unknown.';detail.textContent='';}}
+  try{const page=await request(api+'/'+config.endpoint+'?'+params);if(own!==queryGeneration || !root.isConnected)return;checkPricePage(page,p,params);if(config.observed)page.items.forEach(config.observed);results.innerHTML=listMarkup(page,p,viewer);results.removeAttribute('data-stale');hasResults=true;retry.hidden=true;queryStatus.textContent='Current scoped revision query loaded.';if(focus)queryStatus.focus();refreshControls();}
+  catch(error){if(denied(error))return onDenied();if(own!==queryGeneration || !root.isConnected)return;retry.hidden=false;announce(queryStatus,errorText(error)+' Store count is Unknown. Retry the exact query.');}
   finally{if(own===queryGeneration && root.isConnected){query.setAttribute('aria-busy','false');query.querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLButtonElement>('input,select,button').forEach(control=>control.disabled=false);}}
  };
  const inspect=async(id:string,revise=false)=>{
-  const own=++detailGeneration,stamp=draftGeneration;detail.setAttribute('data-stale','true');queryStatus.textContent='Loading exact revision '+id+'…';
-  try{const item:Revision=await request(api+'/'+config.endpoint+'/'+encode(id));if(own!==detailGeneration || !root.isConnected)return;if(item.revisionId!==id)throw new Error('The exact selected revision was not returned.');selected=item;detail.innerHTML=revisionMarkup(item)+(viewer?'':`<button class="button" type="button" data-retire="${e(item.revisionId)}" ${item.availability.state!=='Active'?'disabled':''}>Retire this exact revision</button><p class="hint">Retirement preserves history and existing sealed estimates. It prevents new selections.</p>`)+(p==='tariff'?`<section aria-label="Authored arithmetic from selected revision">${authoredPreviewFields('selected-tariff')}</section>`:'');detail.removeAttribute('data-stale');if(stamp===draftGeneration && !locked())detail.querySelector<HTMLElement>('h3')!.focus();
-   if(p==='tariff')wireAuthoredPreview(request,'selected-tariff',()=>item.definition,()=>own===detailGeneration);
+  invalidateDetail();
+  const own=detailGeneration,stamp=draftGeneration;queryStatus.textContent='Loading exact revision '+id+'…';
+  try{const item:Revision=await request(api+'/'+config.endpoint+'/'+encode(id));if(own!==detailGeneration || !root.isConnected)return;checkRevision(item,p);if(item.revisionId!==id)throw new Error('The exact selected revision was not returned.');config.observed?.(item);selected=item;detail.innerHTML=revisionMarkup(item)+(viewer?'':`<button class="button" type="button" data-retire="${e(item.revisionId)}" ${item.availability.state!=='Active'?'disabled':''}>Retire this exact revision</button><p class="hint">Retirement preserves history and existing sealed estimates. It prevents new selections.</p>`)+(p==='tariff'?`<section aria-label="Authored arithmetic from selected revision">${authoredPreviewFields('selected-tariff')}</section>`:'');detail.removeAttribute('data-stale');if(stamp===draftGeneration && !locked())detail.querySelector<HTMLElement>('h3')!.focus();
+   if(p==='tariff')wireAuthoredPreview(request,'selected-tariff',()=>item.definition,()=>own===detailGeneration,onDenied);
    if(revise && !viewer){if(stamp!==draftGeneration || locked()){announce(saveStatus!,'Your draft changed or an original request is unresolved. The delayed revision review did not replace it.',false);return;}fill(item.definition,item.revisionId);changed();input(p+'-name').focus();}refreshControls();
-  }catch(error){if(own===detailGeneration && root.isConnected)announce(queryStatus,errorText(error)+' Selected detail remains stale. Retry Review for that exact revision.');}
+  }catch(error){if(denied(error))return onDenied();if(own===detailGeneration && root.isConnected)announce(queryStatus,errorText(error)+' No current revision detail is available. Retry Review for that exact revision.');}
  };
  query.addEventListener('submit',event=>{event.preventDefault();const params=new URLSearchParams({store:select(p+'-store').value,q:input(p+'-q').value});if(p==='association' && input('association-filter-station').value)params.set('stationId',input('association-filter-station').value);void load(params,true);});retry.addEventListener('click',()=>void load(lastQuery,true));query.addEventListener('input',()=>{queryStatus.textContent='Unapplied query edits. Previous rows and counts still belong to the last successful query.';});
  const submit=async(action:'save'|'retire'='save',retirement?:Revision)=>{
@@ -94,8 +158,8 @@ function bindRevisionPanel(request:Request,viewer:boolean,principal:string,confi
   if(!pending){if(action==='retire' && (!retirement || retirement.availability.state!=='Active' || retirement.availability.revision!==0))return;const body=JSON.stringify(action==='retire'?{expectedAvailabilityRevision:0}:config.read());if(new TextEncoder().encode(body).byteLength>16384){announce(saveStatus!,'Keep the original test definition within the 16 KiB request bound.');return;}pending={resource:config.endpoint+(action==='retire'?'/'+retirement!.revisionId+'/retire':parent?'/'+parent+'/revisions':''),body,key:crypto.randomUUID(),action};}
   if(!persist()){if(!uncertain)pending=null;refreshControls();announce(saveStatus!,uncertain?'The unresolved original request remains retained in memory. Restore scoped tab storage before resolving it; no replay was dispatched.':'Original request could not be retained in scoped tab storage. Nothing was dispatched. Restore tab storage before retrying.');return;}
   const original=pending;busy=true;refreshControls();announce(saveStatus!,uncertain?'Resolving the exact retained request…':'Recording immutable '+original.action+' request…');
-  try{const saved:Revision=await post(request,original.resource,original.body,original.key);if(!form.isConnected)return;if(typeof saved.revisionId!=='string' || !saved.definition)throw new Error('The service did not return a complete immutable revision receipt.');pending=null;uncertain=false;if(original.action==='save'){fill(saved.definition,saved.revisionId);dirty=false;}document.getElementById(p+'-receipt')!.innerHTML=`<p><strong>${original.action==='retire'?'Retirement recorded':'Immutable revision saved'}:</strong> <span class="mono">${e(saved.revisionId)}</span>. Existing associations and estimates were not rewritten.</p>`;persist();announce(saveStatus!,'Original request recorded. Review the receipt; no protocol action was dispatched.');void load();}
-  catch(error){if(!form.isConnected)return;uncertain=unknownOutcome(error);if(!uncertain)pending=null;persist();announce(saveStatus!,errorText(error)+(uncertain?' Outcome uncertain. Resolve the retained original resource, body and key before editing or another write.':' Draft retained and editable. Review fields, current references and authority before a new request.'));}
+  try{const saved:Revision=await post(request,original.resource,original.body,original.key);if(!form.isConnected)return;if(typeof saved.revisionId!=='string' || !saved.definition)throw new Error('The service did not return a complete immutable revision receipt.');config.observed?.(saved);pending=null;uncertain=false;if(original.action==='save'){fill(saved.definition,saved.revisionId);dirty=false;}document.getElementById(p+'-receipt')!.innerHTML=`<p><strong>${original.action==='retire'?'Retirement recorded':'Immutable revision saved'}:</strong> <span class="mono">${e(saved.revisionId)}</span>. Existing associations and estimates were not rewritten.</p>`;persist();announce(saveStatus!,'Original request recorded. Review the receipt; no protocol action was dispatched.');void load();}
+  catch(error){if(denied(error))return onDenied();if(!form.isConnected)return;uncertain=unknownOutcome(error);if(!uncertain)pending=null;persist();announce(saveStatus!,errorText(error)+(uncertain?' Outcome uncertain. Resolve the retained original resource, body and key before editing or another write.':' Draft retained and editable. Review fields, current references and authority before a new request.'));}
   finally{busy=false;refreshControls();}
  };
  root.addEventListener('click',event=>{const target=(event.target as Element).closest<HTMLButtonElement>('button');if(!target)return;if(target.dataset.review)void inspect(target.dataset.review);if(target.dataset.revise && !viewer && !locked())void inspect(target.dataset.revise,true);if(target.dataset.retire && selected?.revisionId===target.dataset.retire && !locked())void submit('retire',selected);});
@@ -103,36 +167,93 @@ function bindRevisionPanel(request:Request,viewer:boolean,principal:string,confi
   fill(config.initial());const saved=restore(key);if(saved?.format==='local-test-cost-tab@1' && saved.definition && typeof saved.parent==='string' && (!saved.parent || idPattern.test(saved.parent))){try{fill(saved.definition,saved.parent);if(pendingValid(saved.pending,resourcePattern)){pending=saved.pending;uncertain=true;}announce(saveStatus!,uncertain?'An unresolved original request was restored. Resolve it before editing or saving another request.':'Scoped tab draft restored. Nothing was saved by restoring it.');}catch{fill(config.initial());announce(saveStatus!,'The saved draft could not be restored. No saved resource or pending command was replayed.');}}
   form.addEventListener('input',changed);form.addEventListener('change',changed);form.addEventListener('submit',event=>{event.preventDefault();void submit();});resolve!.addEventListener('click',()=>void submit());button(p+'-new').addEventListener('click',()=>{if(locked())return;fill(config.read());changed();announce(saveStatus!,'New family draft. Existing immutable revisions are unchanged.');});
   if(p==='tariff'){
-   wireAuthoredPreview(request,'tariff',config.read,()=>!uncertain);
-   button('tariff-validate').addEventListener('click',async()=>{if(locked() || !form.reportValidity())return;const stamp=draftGeneration;busy=true;refreshControls();try{await post(request,'test-tariffs/validate',JSON.stringify(config.read()));if(form.isConnected && stamp===draftGeneration)announce(saveStatus!,'Definition validated. Nothing persisted or dispatched.');}catch(error){if(form.isConnected && stamp===draftGeneration)announce(saveStatus!,errorText(error));}finally{busy=false;refreshControls();}});
+   wireAuthoredPreview(request,'tariff',config.read,()=>!uncertain,onDenied);
+   button('tariff-validate').addEventListener('click',async()=>{if(locked() || !form.reportValidity())return;const stamp=draftGeneration;busy=true;refreshControls();try{await post(request,'test-tariffs/validate',JSON.stringify(config.read()));if(form.isConnected && stamp===draftGeneration)announce(saveStatus!,'Definition validated. Nothing persisted or dispatched.');}catch(error){if(denied(error))return onDenied();if(form.isConnected && stamp===draftGeneration)announce(saveStatus!,errorText(error));}finally{busy=false;refreshControls();}});
   }refreshControls();persist();
  }
  void load();return {changed,refreshControls,locked,load:()=>load()};
 }
 export function bindTestTariffs(request:Request,viewer:boolean,principal:string):void{
- if(!document.getElementById('tariff-panel'))return;
+ const panel=document.getElementById('tariff-panel');
+ if(!panel)return;
+ const onDenied=()=>{
+  if(!panel.isConnected || panel.dataset.denied)return;
+  panel.dataset.denied='true';
+  document.getElementById('association-panel')?.remove();
+  panel.innerHTML='<h2 tabindex="-1">Current test-price access is unavailable</h2><p>Reload this workspace after access is restored. A retained request must be resolved before editing.</p><a class="button" href="'+e(base)+'/test-tariffs">Check current access</a>';
+  panel.querySelector('h2')!.focus();
+ };
+ const unsubscribe=onCurrentAuthUnavailable(onDenied);
+ window.addEventListener('pagehide',unsubscribe,{once:true});
  const readTariff=():TestTariff=>({format:'local-test-tariff@1',name:input('tariff-name').value,description:input('tariff-description').value,store:'StationTest',protocol:'OCPP 1.6J',currency:select('tariff-currency').value as TestTariff['currency'],validFrom:input('tariff-from').value,validUntil:input('tariff-until').value || null,components:(['Energy','ElapsedTime','Flat'] as const).filter(kind=>input('tariff-use-'+kind).checked).map(kind=>({kind,rate:input('tariff-rate-'+kind).value})),tax:{mode:'Exclusive',basisPoints:Number(input('tariff-tax').value)},calculationRevision:'local-test-cost@1'});
  const syncRates=()=>{for(const kind of ['Energy','ElapsedTime','Flat']){const rate=input('tariff-rate-'+kind);rate.disabled=!input('tariff-use-'+kind).checked;rate.required=!rate.disabled;}};
  const fillTariff=(v:TestTariff)=>{for(const [field,value] of [['name',v.name],['description',v.description],['from',v.validFrom],['until',v.validUntil??''],['tax',String(v.tax.basisPoints)]])input('tariff-'+field).value=value;select('tariff-currency').value=v.currency;for(const kind of ['Energy','ElapsedTime','Flat']){const line=v.components.find(component=>component.kind===kind);input('tariff-use-'+kind).checked=!!line;input('tariff-rate-'+kind).value=line?.rate??'';}syncRates();};
- bindRevisionPanel(request,viewer,principal,{prefix:'tariff',endpoint:'test-tariffs',initial:originalTariff,read:readTariff,fill:fillTariff});
+ const observedTariff=(item:Revision)=>{
+  if(!sourcesReady || item.availability?.state!=='Retired' || !tariffs.some(row=>row.revisionId===item.revisionId))return;
+  tariffs=tariffs.map(row=>row.revisionId===item.revisionId?item:row);
+  const option=Array.from(select('association-tariff').options).find(row=>row.value===item.revisionId);
+  if(option){option.disabled=true;option.textContent=item.definition.name+' · '+item.revisionId+' · Retired';}
+  describeBinding();
+  associationBinding.refreshControls();
+ };
+ bindRevisionPanel(request,viewer,principal,onDenied,{prefix:'tariff',endpoint:'test-tariffs',initial:originalTariff,read:readTariff,fill:fillTariff,observed:observedTariff});
  if(!viewer)for(const kind of ['Energy','ElapsedTime','Flat'])input('tariff-use-'+kind).addEventListener('change',syncRates);
  let stations:any[]=[],tariffs:Revision[]=[],sourcesReady=false,sourceGeneration=0,associationBinding:EditorBinding;
  const preserveOptions=(control:HTMLSelectElement,items:Array<{value:string;label:string;disabled?:boolean}>,placeholder:string)=>{const previous=control.value;control.innerHTML=`<option value="">${placeholder}</option>`+items.map(item=>`<option value="${e(item.value)}" ${item.disabled?'disabled':''}>${e(item.label)}</option>`).join('');if(previous && !items.some(item=>item.value===previous))control.add(new Option('Retained exact selection · '+previous+' · Not in current choices',previous));control.value=previous;};
- const describeBinding=()=>{if(viewer)return;const row=stations.find(item=>item.id===select('association-station').value);document.getElementById('association-binding')!.textContent=row?`Reviewed current station @${row.revision}; draft expects @${input('association-station-revision').value || 'not selected'}. Model ${row.modelRevisionId}; target ${row.targetRevisionId}. ${String(row.revision)===input('association-station-revision').value?'No revision substitution.':'The expected revision is retained. Explicitly adopt the reviewed current revision to change it.'}`:'Exact selection is retained, but no current station observation is loaded for it. No replacement is selected.';};
+ const currentStation=()=>stations.find(item=>item.id===select('association-station').value);
+ const currentTariff=()=>tariffs.find(item=>item.revisionId===select('association-tariff').value);
+ const ready=()=>{
+  const station=currentStation();
+  return sourcesReady && !!station && String(station.revision)===input('association-station-revision').value &&
+   currentTariff()?.availability.state==='Active';
+ };
+ const describeBinding=()=>{if(viewer)return;const row=currentStation();document.getElementById('association-binding')!.textContent=row?`Reviewed current station @${row.revision}; draft expects @${input('association-station-revision').value || 'not selected'}. Model ${row.modelRevisionId}; target ${row.targetRevisionId}. ${String(row.revision)===input('association-station-revision').value?'No revision substitution.':'The expected revision is retained. Explicitly adopt the reviewed current revision to change it.'}`:'Exact selection is retained, but no current station observation is loaded for it. No replacement is selected.';
+  if(select('association-tariff').value && currentTariff()?.availability.state!=='Active'){
+   document.getElementById('association-binding')!.textContent+=' Choose an active tariff from current results. The retained tariff is unavailable or retired.';
+  }
+  button('association-adopt-station').disabled=!sourcesReady || !row || String(row.revision)===input('association-station-revision').value;
+ };
  const fillAssociation=(v:TestTariffAssociation)=>{for(const [field,value] of [['name',v.name],['description',v.description],['from',v.validFrom],['until',v.validUntil??''],['station-revision',String(v.expectedStationRevision)]])input('association-'+field).value=value;for(const [field,value] of [['station',v.stationId],['tariff',v.tariffRevisionId]]){const control=select('association-'+field);if(value && !Array.from(control.options).some(option=>option.value===value))control.add(new Option('Retained exact selection · '+value,value));control.value=value;}describeBinding();};
  const readAssociation=():TestTariffAssociation=>({format:'local-test-tariff-association@1',name:input('association-name').value,description:input('association-description').value,store:'StationTest',protocol:'OCPP 1.6J',stationId:select('association-station').value,expectedStationRevision:Number(input('association-station-revision').value),evseId:1,connectorId:1,tariffRevisionId:select('association-tariff').value,validFrom:input('association-from').value,validUntil:input('association-until').value || null});
- associationBinding=bindRevisionPanel(request,viewer,principal,{prefix:'association',endpoint:'test-tariff-associations',initial:originalAssociation,read:readAssociation,fill:fillAssociation,ready:()=>sourcesReady,afterFill:describeBinding});
+ associationBinding=bindRevisionPanel(request,viewer,principal,onDenied,{prefix:'association',endpoint:'test-tariff-associations',initial:originalAssociation,read:readAssociation,fill:fillAssociation,ready,afterFill:describeBinding});
  if(viewer)return;
+ const invalidateChoices=()=>{
+  sourcesReady=false;
+  stations=[];
+  tariffs=[];
+  preserveOptions(select('association-station'),[],'Choose a station explicitly');
+  preserveOptions(select('association-tariff'),[],'Choose an exact tariff revision explicitly');
+  describeBinding();
+  associationBinding.refreshControls();
+ };
  const loadChoices=async()=>{
-  if(associationBinding.locked())return;const own=++sourceGeneration;sourcesReady=false;associationBinding.refreshControls();const message=document.getElementById('association-choices-status')!;message.textContent='Refreshing scoped choices. Prior station/tariff observations are stale; exact draft references are retained.';message.setAttribute('data-stale','true');button('association-choices').disabled=true;
-  const values=await Promise.allSettled([request(api+'/inventory/stations?'+new URLSearchParams({source:'Simulated',q:input('association-station-q').value,limit:'200'})),request(api+'/test-tariffs?'+new URLSearchParams({store:'StationTest',q:input('association-tariff-q').value}))]);
+  if(associationBinding.locked())return;const own=++sourceGeneration;invalidateChoices();const message=document.getElementById('association-choices-status')!;message.textContent='Refreshing scoped choices. Prior station/tariff observations are stale; exact draft references are retained.';message.setAttribute('data-stale','true');button('association-choices').disabled=true;
+  const stationQuery=new URLSearchParams({source:'Simulated',q:input('association-station-q').value,limit:'200'});
+  const tariffQuery=new URLSearchParams({store:'StationTest',q:input('association-tariff-q').value});
+  const values=await Promise.allSettled([request(api+'/inventory/stations?'+stationQuery),request(api+'/test-tariffs?'+tariffQuery)]);
+  if(values.some(value=>value.status==='rejected' && denied(value.reason)))return onDenied();
   if(own!==sourceGeneration || !message.isConnected)return;
-  try{const stationPage=values[0],tariffPage=values[1];if(stationPage.status==='rejected' || tariffPage.status==='rejected')throw (stationPage.status==='rejected'?stationPage.reason:(tariffPage as PromiseRejectedResult).reason);const sp=stationPage.value,tp=tariffPage.value;if(!Array.isArray(sp.items) || !Array.isArray(tp.items) || sp.completeness==='Partial' || tp.source?.status && tp.source.status!=='Available')throw new Error('Current source choices are unavailable or incomplete.');stations=sp.items.filter((row:any)=>row.source==='Simulated' && row.protocol==='OCPP 1.6J' && Number.isSafeInteger(row.revision) && row.revision>=1 && !row.archivedAt);tariffs=tp.items;preserveOptions(select('association-station'),stations.map(row=>({value:row.id,label:row.identity+' · @'+row.revision+' · '+row.modelRevisionId+' / '+row.targetRevisionId})),'Choose a station explicitly');preserveOptions(select('association-tariff'),tariffs.map(row=>({value:row.revisionId,label:row.definition.name+' · '+row.revisionId+' · '+row.definition.currency+' · '+row.availability.state,disabled:row.availability.state!=='Active'})),'Choose an exact tariff revision explicitly');sourcesReady=true;message.removeAttribute('data-stale');announce(message,`${sp.returnedCount??sp.items.length} current station choices; ${tp.returnedCount??tp.items.length} tariff revisions / ${tp.matchedCount??'Unknown'} matching. ${sp.nextCursor || tp.truncated?'Only this bounded newest page is offered; narrow the query.':''} No station, revision or tariff was selected automatically.`,false);describeBinding();}
+  try{
+   const [stationPage,tariffPage]=values;
+   if(stationPage.status==='rejected')throw stationPage.reason;
+   if(tariffPage.status==='rejected')throw tariffPage.reason;
+   const sp=stationPage.value,tp=tariffPage.value;
+   checkStationChoices(sp,stationQuery);
+   checkPricePage(tp,'tariff',tariffQuery);
+   stations=sp.items.filter((row:any)=>row.protocol==='OCPP 1.6J' && row.definitionState==='Available' && Number.isSafeInteger(row.revision) && row.revision>=1 && row.modelRevisionId && row.targetRevisionId);
+   tariffs=tp.items;
+   preserveOptions(select('association-station'),stations.map(row=>({value:row.id,label:row.identity+' · @'+row.revision+' · '+row.modelRevisionId+' / '+row.targetRevisionId})),'Choose a station explicitly');
+   preserveOptions(select('association-tariff'),tariffs.map(row=>({value:row.revisionId,label:row.definition.name+' · '+row.revisionId+' · '+row.definition.currency+' · '+row.availability.state,disabled:row.availability.state!=='Active'})),'Choose an exact tariff revision explicitly');
+   sourcesReady=true;
+   message.removeAttribute('data-stale');
+   announce(message,`${stations.length} eligible station choices; ${tp.returnedCount??tp.items.length} tariff revisions / ${tp.matchedCount??'Unknown'} matching. ${sp.nextCursor || tp.truncated?'Only this bounded newest page is offered; narrow the query.':''} No station, revision or tariff was selected automatically.`,document.activeElement===document.body);
+   describeBinding();
+  }
   catch(error){announce(message,errorText(error)+' Choices remain stale; counts Unknown for failed sources. Retry explicitly. Exact draft references were not replaced.');}
   finally{if(message.isConnected){button('association-choices').disabled=false;associationBinding.refreshControls();}}
  };
- button('association-choices').addEventListener('click',()=>void loadChoices());select('association-station').addEventListener('change',()=>{const row=stations.find(item=>item.id===select('association-station').value);input('association-station-revision').value=row?String(row.revision):'';describeBinding();associationBinding.changed();});button('association-adopt-station').addEventListener('click',()=>{const row=stations.find(item=>item.id===select('association-station').value);if(!sourcesReady || !row || associationBinding.locked())return;input('association-station-revision').value=String(row.revision);associationBinding.changed();describeBinding();});
- for(const name of ['association-station-q','association-tariff-q'])input(name).addEventListener('input',()=>{sourceGeneration++;sourcesReady=false;button('association-choices').disabled=false;associationBinding.refreshControls();document.getElementById('association-choices-status')!.textContent='Unapplied choice filters. Load current choices before saving. Exact selected references are retained.';});
+ button('association-choices').addEventListener('click',()=>void loadChoices());select('association-tariff').addEventListener('change',describeBinding);select('association-station').addEventListener('change',()=>{const row=stations.find(item=>item.id===select('association-station').value);input('association-station-revision').value=row?String(row.revision):'';describeBinding();associationBinding.changed();});button('association-adopt-station').addEventListener('click',()=>{const row=stations.find(item=>item.id===select('association-station').value);if(!sourcesReady || !row || associationBinding.locked())return;input('association-station-revision').value=String(row.revision);associationBinding.changed();describeBinding();});
+ for(const name of ['association-station-q','association-tariff-q'])input(name).addEventListener('input',()=>{sourceGeneration++;invalidateChoices();button('association-choices').disabled=false;document.getElementById('association-choices-status')!.textContent='Unapplied choice filters. Load current choices before saving. Exact selected references are retained.';});
  void loadChoices();
 }
 
