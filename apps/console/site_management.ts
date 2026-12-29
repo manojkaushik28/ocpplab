@@ -31,7 +31,13 @@ export function bindSiteManagement(viewer:boolean):void{
  const control=(name:string)=>queryForm.elements.namedItem(name) as HTMLInputElement|HTMLSelectElement;
  const formQuery=()=>{const params=new URLSearchParams();for(const name of filterNames)params.set(name,control(name).value);return params;};
  const fillQuery=(params:URLSearchParams)=>{for(const name of filterNames){const field=control(name),value=params.get(name)??defaults[name];if(field instanceof HTMLSelectElement && ![...field.options].some(option=>option.value===value))field.add(new Option('Saved value: '+value,value));field.value=value;}};
- const paging=()=>{const dirty=filterNames.some(name=>control(name).value!==String(page.query[name]??''));previous.disabled=busy || !!failedQuery || dirty || pageIndex===0;next.disabled=busy || !!failedQuery || dirty || !nextCursor;};
+ const paging=()=>{
+  const dirty=filterNames.some(name=>control(name).value!==String(page.query[name]??''));
+  previous.disabled=busy || !!failedQuery || dirty || pageIndex===0;
+  next.disabled=busy || !!failedQuery || dirty || !nextCursor;
+  listBox.querySelectorAll<HTMLButtonElement>('button').forEach(button=>{button.disabled=busy || !!failedQuery;});
+  mapBox.querySelectorAll<HTMLButtonElement>('button').forEach(button=>{button.disabled=busy || !!failedQuery;});
+ };
  const feedback=(error:any)=>{const fields=Object.entries(error?.fieldErrors || {}).slice(0,12).map(([name,value])=>name+': '+String(value).slice(0,200)).join(' · ');return (error instanceof Error?error.message:'Site operation unavailable.')+(fields?' '+fields:'');};
  async function execute(status:HTMLElement,action:()=>Promise<void>){
   if(busy)return;busy=true;const controls=[...root.querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement|HTMLButtonElement>('input,select,textarea,button'),...document.querySelectorAll<HTMLButtonElement>('#site-new')],baseline=new Map(controls.map(field=>[field,field.disabled]));controls.forEach(field=>field.disabled=true);root.setAttribute('aria-busy','true');paging();
@@ -45,9 +51,20 @@ export function bindSiteManagement(viewer:boolean):void{
   listBox.innerHTML=listMarkup(value,viewer);clusterBox.innerHTML='';queryStatus.textContent=`Site page ${index+1} · ${value.items.length} returned. ${value.matchedCount===null?'Complete source total unavailable.':value.matchedCount+' matching virtual site(s).'}`;for(const box of [listBox,mapBox,sourceBox])box.removeAttribute('data-stale');failedQuery=null;retry.hidden=true;paging();
  }
  async function load(params:URLSearchParams,cursor:string|null,index:number,updateURL=false){
-  for(const box of [listBox,mapBox,sourceBox])box.setAttribute('data-stale','true');queryStatus.textContent='Refreshing sites. Previous list, map and source summaries are stale.';const args=new URLSearchParams(params);if(cursor)args.set('cursor',cursor);
+  clusterBox.textContent='';for(const box of [listBox,mapBox,sourceBox])box.setAttribute('data-stale','true');queryStatus.textContent='Refreshing sites. Previous list, map and source summaries are stale.';const args=new URLSearchParams(params);if(cursor)args.set('cursor',cursor);
   try{const value=await request(api+'/sites?'+args.toString());if(!root.isConnected)return;render(value,index);if(index===0)cursorHistory=[null];if(updateURL){const clean=new URLSearchParams();for(const [name,value] of applied)if(value!==defaults[name] && value!=='')clean.set(name,value);history.replaceState(null,'',base+'/sites'+(clean.size?'?'+clean.toString():''));}queryStatus.focus();}
-  catch(error){failedQuery={params:new URLSearchParams(params),cursor,index,updateURL};retry.hidden=false;queryStatus.textContent=feedback(error)+' Previous observations remain stale; retry the same query or apply a first-page query.';queryStatus.focus();if([401,403].includes((error as any)?.status))throw error;}
+  catch(error){
+   if(!root.isConnected)return;
+   const failure=error as {status?:number;code?:string;fieldErrors?:Record<string,string>};
+   const rejectedCursor=!!cursor && failure?.status===400 && failure.code==='VALIDATION_FAILED' && !!failure.fieldErrors?.cursor;
+   failedQuery={params:new URLSearchParams(params),cursor:rejectedCursor?null:cursor,index:rejectedCursor?0:index,updateURL};
+   retry.textContent=rejectedCursor?'Restart from first page':'Retry site query';
+   retry.hidden=false;
+   queryStatus.textContent=feedback(error)+' Previous list, map and source summaries remain stale. '+
+    (rejectedCursor?'Restart from the first page with the same filters.':'Retry the original query or apply a new one.');
+   queryStatus.focus();
+   if([401,403].includes(failure?.status??0))throw error;
+  }
  }
  function populate(site:any,moveFocus=true){
   editor=site;document.getElementById('site-editor')!.hidden=false;document.getElementById('site-assignment')!.hidden=true;
@@ -65,7 +82,7 @@ export function bindSiteManagement(viewer:boolean):void{
  document.getElementById('site-editor-form')!.addEventListener('submit',event=>{event.preventDefault();const status=document.getElementById('site-edit-status')!;void execute(status,async()=>{
   const lat=input('site-edit-latitude').value,lon=input('site-edit-longitude').value;if((lat==='')!==(lon===''))throw new Error('Supply or clear both coordinates together.');const values:any={name:input('site-edit-name').value,countryCode:input('site-edit-country').value.trim()?input('site-edit-country').value.trim().toUpperCase():null,operatorLabel:input('site-edit-operator').value.trim() || null};
   if(editor){values.revision=editor.revision;values.latitude=lat===''?null:Number(lat);values.longitude=lon===''?null:Number(lon);values.archived=input('site-edit-archived').checked;}else if(lat!==''){values.latitude=Number(lat);values.longitude=Number(lon);}
-  status.textContent='Saving the original site command…';const result=await command(api+'/sites'+(editor?'/'+encodeURIComponent(editor.id):''),editor?'PATCH':'POST',values);const fresh=await request(api+'/sites/'+encodeURIComponent(result.id));populate(fresh,false);await load(applied,null,0);status.textContent='Site command recorded. Current configuration reloaded.';status.focus();
+  status.textContent='Saving the original site command…';const result=await command(api+'/sites'+(editor?'/'+encodeURIComponent(editor.id):''),editor?'PATCH':'POST',values);const fresh=await request(api+'/sites/'+encodeURIComponent(result.id));populate(fresh,false);await load(applied,null,0);status.textContent=failedQuery?'Site command recorded. Refresh the stale site list and map.':'Site command recorded. Current configuration reloaded.';status.focus();
  });});
  async function stationChoices(){
   if(!assignment)throw new Error('Inspect a current target site first.');const params=new URLSearchParams({source:'Simulated',limit:'100',q:input('site-assignment-search').value});const scope=selection('site-assignment-scope').value;if(scope==='here')params.set('siteId',assignment.id);if(scope==='unassigned')params.set('siteId','unassigned');const value=await request(api+'/inventory/stations?'+params);choices=value.items;
@@ -77,12 +94,12 @@ export function bindSiteManagement(viewer:boolean):void{
  document.getElementById('site-assignment-close')!.addEventListener('click',()=>{document.getElementById('site-assignment')!.hidden=true;});
  document.getElementById('site-assignment-choices')!.addEventListener('change',()=>{const count=root.querySelectorAll('[data-assignment-station]:checked').length;document.getElementById('site-assignment-selection')!.textContent=`${count} explicit station(s) selected.`;});
  document.getElementById('site-assignment-form')!.addEventListener('submit',event=>{event.preventDefault();const status=document.getElementById('site-assignment-status')!;void execute(status,async()=>{
-  const selected=[...root.querySelectorAll<HTMLInputElement>('[data-assignment-station]:checked')].map(field=>choices.find(row=>row.id===field.dataset.assignmentStation)).filter(Boolean);if(!selected.length)throw new Error('Select at least one explicit current station.');const unassign=selection('site-assignment-mode').value==='unassign';const result=await command(api+'/stations/site-assignment','POST',{siteId:unassign?null:assignment.id,siteRevision:unassign?null:assignment.revision,stations:selected.map(row=>({id:row.id,revision:row.revision})).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)});assignment=await request(api+'/sites/'+encodeURIComponent(assignment.id));await stationChoices();await load(applied,null,0);status.textContent=`Original assignment recorded: ${result.changedCount} changed of ${result.count} explicit configurations. Current choices reloaded.`;status.focus();
+  const selected=[...root.querySelectorAll<HTMLInputElement>('[data-assignment-station]:checked')].map(field=>choices.find(row=>row.id===field.dataset.assignmentStation)).filter(Boolean);if(!selected.length)throw new Error('Select at least one explicit current station.');const unassign=selection('site-assignment-mode').value==='unassign';const result=await command(api+'/stations/site-assignment','POST',{siteId:unassign?null:assignment.id,siteRevision:unassign?null:assignment.revision,stations:selected.map(row=>({id:row.id,revision:row.revision})).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)});assignment=await request(api+'/sites/'+encodeURIComponent(assignment.id));await stationChoices();await load(applied,null,0);status.textContent=`Original assignment recorded: ${result.changedCount} changed of ${result.count} explicit configurations. ${failedQuery?'Refresh the stale site list and map.':'Current choices reloaded.'}`;status.focus();
  });});
  root.addEventListener('click',event=>{
-  const target=(event.target as Element).closest<HTMLElement>('[data-site-edit],[data-site-favorite],[data-site-assign],[data-site-cluster]');if(!target || busy)return;
+  const target=(event.target as Element).closest<HTMLElement>('[data-site-edit],[data-site-favorite],[data-site-assign],[data-site-cluster]');if(!target || busy || failedQuery)return;
   if(target.dataset.siteEdit && !viewer)void execute(queryStatus,()=>inspect(target.dataset.siteEdit!));
-  if(target.dataset.siteFavorite){const site=page.items.find((row:any)=>row.id===target.dataset.siteFavorite);if(site && page.personalPreferences==='Available')void execute(queryStatus,async()=>{await command(api+'/sites/'+encodeURIComponent(site.id)+'/favorite','POST',{revision:site.favoriteRevision,favorite:!site.favorite});await load(applied,cursorHistory[pageIndex],pageIndex);queryStatus.textContent='Personal favorite recorded; current site observations reloaded.';queryStatus.focus();});}
+  if(target.dataset.siteFavorite){const site=page.items.find((row:any)=>row.id===target.dataset.siteFavorite);if(site && page.personalPreferences==='Available')void execute(queryStatus,async()=>{await command(api+'/sites/'+encodeURIComponent(site.id)+'/favorite','POST',{revision:site.favoriteRevision,favorite:!site.favorite});await load(applied,cursorHistory[pageIndex],pageIndex);queryStatus.textContent=failedQuery?'Personal favorite recorded. '+queryStatus.textContent:'Personal favorite recorded; current site observations reloaded.';queryStatus.focus();});}
   if(target.dataset.siteAssign && !viewer)void execute(queryStatus,async()=>{document.getElementById('site-assignment-status')!.textContent='';assignment=await request(api+'/sites/'+encodeURIComponent(target.dataset.siteAssign!));selection('site-assignment-mode').value='assign';selection('site-assignment-scope').value='unassigned';input('site-assignment-search').value='';document.getElementById('site-assignment')!.hidden=false;document.getElementById('site-editor')!.hidden=true;document.getElementById('site-assignment-target')!.textContent=`Target: ${assignment.name} · Revision ${assignment.revision}. Select explicit virtual configurations.`;await stationChoices();selection('site-assignment-mode').focus();});
   if(target.dataset.siteCluster){const cluster=siteClusters(page.items).find(row=>row.key===target.dataset.siteCluster);if(cluster){clusterBox.innerHTML=`<h3>Current-page cluster · ${cluster.sites.length} site(s)</h3><ul>${cluster.sites.map(site=>`<li><a href="#site-row-${e(site.id)}">${e(site.name)}</a> · ${e(site.latitude)}, ${e(site.longitude)}</li>`).join('')}</ul>`;clusterBox.tabIndex=-1;clusterBox.focus();}}
  });
