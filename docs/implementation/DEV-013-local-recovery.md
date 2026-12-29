@@ -51,8 +51,8 @@ results.
 
 An isolated receipt under `.local/qualification/dev013-ui-*/report.json`
 records exact source hashes and bounded process cleanup. The existing
-backend retention qualification is separate. Full contrast, assistive
-technology and 200% zoom remain open.
+backend retention qualification is separate. Assistive technology and
+remaining visual states still require review.
 
 ## Native settings check
 
@@ -63,3 +63,23 @@ read failed. **Refresh retention** showed one remaining record. The second
 batch removed it, but the response was interrupted. A fresh read confirmed
 zero eligible records. PostgreSQL recorded exactly two sweeps. The panel
 also passed a 375 px layout check.
+
+## Browser zoom and keyboard checks
+
+The [same workflow at 200%](../planning/evidence/dev013-native-retention-recovery.json)
+used a fresh Chrome profile with the browser's default zoom set to 200%.
+A static control measured 1,280 CSS pixels at 100% and 640 at 200%. The
+window stayed 1,280 pixels wide. The device pixel ratio doubled and the
+visual viewport scale stayed at one. The retention panel had no horizontal
+overflow. Tab moved focus from **Apply approved retention now** to **Refresh
+retention** with a visible outline.
+
+The browser used reduced motion. Each of three states had 41 visible text
+samples, including enabled buttons. The lowest measured contrast ratios
+were 5.74:1 in light mode and 7.18:1 in dark mode. The empty light state
+also measured at least 5.74:1. Disabled controls and assistive technology
+remain outside these checks.
+
+[Chromium zoom preferences](https://chromium.googlesource.com/chromium/src/+/lkgr/chrome/browser/ui/zoom/chrome_zoom_level_prefs.cc)
+and [zoom factor conversion](https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/common/page/page_zoom.cc)
+describe the profile setting used by this fixture.

@@ -159,5 +159,161 @@
   },
   "sourceInputsUnchanged": true,
   "protected164Unchanged": true,
-  "privateInputsAbsent": true
+  "privateInputsAbsent": true,
+  "zoomReview": {
+    "profile": "Fresh disposable Chrome profile with a default page zoom of 200 percent. No viewport emulation, CSS zoom or pinch scaling. The reduced-motion media query was set to reduce.",
+    "capability": {
+      "path": ".local/qualification/trace-zoom-pref-mrquuqd3/report.json",
+      "sha256": "a85d5240c84ae6d07484250f31f141fec92e02a391be11851b806f48d4f6a22a"
+    },
+    "capabilityMeasurements": {
+      "1": {
+        "dpr": 1,
+        "width": 1280,
+        "outer": 1280,
+        "visual": 1,
+        "document": 1280
+      },
+      "2": {
+        "dpr": 2,
+        "width": 640,
+        "outer": 1280,
+        "visual": 1,
+        "document": 640
+      }
+    },
+    "capabilitySources": [
+      {
+        "path": ".local/dev013-zoom-probe/owner.py",
+        "sha256": "4e0a198481ef6285f754c36b81eae2d3e8457042c0a090dd7ddcaad94ab6752c"
+      },
+      {
+        "path": ".local/dev013-zoom-probe/zoom.mjs",
+        "sha256": "f093fd0bb53ac315c61e5223691eb20f7fc675da6477e0b5d1549a810bfde0ed"
+      }
+    ],
+    "owner": {
+      "path": ".local/dev013-zoom-retention/round-775ec41f82ab/report.json",
+      "sha256": "4981614ffe9d4467a455d0d9bb15f9734e240b1ffb709fec50b2730e1e76c90f"
+    },
+    "browser": {
+      "path": ".local/dev013-zoom-retention/round-775ec41f82ab/browser-report.json",
+      "sha256": "77f023f71f97726fc6e245556f895280d510df3625e0affbc18f12aaf4e00c88"
+    },
+    "preflight": {
+      "path": ".local/dev013-zoom-retention/preflight.json",
+      "sha256": "9887d20822b439a076067a027deeb7207bab31ef2ad838eadd3e629e86e1ebaf"
+    },
+    "fixture": [
+      {
+        "path": ".local/dev013-zoom-retention/browser.mjs",
+        "sha256": "6225eac5a9f9db314310c144afd1392d9356836af4249dc6236acd7611063330"
+      },
+      {
+        "path": ".local/dev013-zoom-retention/owner.py",
+        "sha256": "88ed2907aa69f969c7ae0b320b56e724cf89ce65b19149b49aa56f8a7a17998e"
+      },
+      {
+        "path": ".local/dev013-zoom-retention/resources.py",
+        "sha256": "ee9ddb4df1481d2484207fa1fc9e57958ce4d97cb7cf9a6f0a4aa520f6c09bbd"
+      }
+    ],
+    "sourcePinCount": 802,
+    "checks": [
+      "owned sign-in #username",
+      "owned sign-in #password",
+      "owned sign-in input[name=otp]",
+      "real MFA retention screen",
+      "native page zoom 200 percent",
+      "available [data-theme-toggle]",
+      "dark theme",
+      "available [data-theme-toggle]",
+      "light restored",
+      "keyboard focus on refresh",
+      "available #sweep-retention",
+      "committed receipt survives failed counts read",
+      "available #read-retention",
+      "read only confirms one remaining audit record",
+      "available #sweep-retention",
+      "unknown batch prevents repeated write",
+      "available #read-retention",
+      "confirmed empty current counts"
+    ],
+    "samples": [
+      {
+        "label": "initial light",
+        "ratio": 2,
+        "width": 640,
+        "outer": 1280,
+        "visual": 1,
+        "scroll": 640,
+        "unsupported": 0,
+        "overflows": [],
+        "enabledTextSamples": 41,
+        "minimumContrast": 5.742
+      },
+      {
+        "label": "dark",
+        "ratio": 2,
+        "width": 640,
+        "outer": 1280,
+        "visual": 1,
+        "scroll": 640,
+        "theme": "dark",
+        "unsupported": 0,
+        "overflows": [],
+        "enabledTextSamples": 41,
+        "minimumContrast": 7.175
+      },
+      {
+        "label": "empty light",
+        "ratio": 2,
+        "width": 640,
+        "outer": 1280,
+        "visual": 1,
+        "scroll": 640,
+        "theme": "light",
+        "unsupported": 0,
+        "overflows": [],
+        "enabledTextSamples": 41,
+        "minimumContrast": 5.742
+      }
+    ],
+    "cleanup": {
+      "browser": {
+        "node": true,
+        "chrome": true,
+        "preview": true,
+        "profileAbsent": true,
+        "port50951": true,
+        "port65173": true
+      },
+      "newApi": {
+        "groupGone": true,
+        "listenerAbsent": true
+      },
+      "identity": {
+        "containersRemoved": true,
+        "volumesRemoved": true,
+        "networksRemoved": true,
+        "listenersAbsent": true,
+        "privateIdentitySettingsRemoved": true,
+        "ownDockerConfigRemoved": true
+      },
+      "pgStatusBeforeDelete": 3,
+      "database": {
+        "stopped": true,
+        "dataRemoved": true,
+        "socketRemoved": true,
+        "listenerAbsent": true
+      }
+    },
+    "sourceInputsUnchanged": true,
+    "protected164Unchanged": true,
+    "privateInputsAbsent": true,
+    "reference": [
+      "https://chromium.googlesource.com/chromium/src/+/lkgr/chrome/browser/ui/zoom/chrome_zoom_level_prefs.cc",
+      "https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/common/page/page_zoom.cc"
+    ]
+  }
 }
