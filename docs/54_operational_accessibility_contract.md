@@ -2,11 +2,13 @@
 
 **Description:** DEV-033 reviews the existing public/account/console surfaces as one product, fixes shared interaction defects, and records a screen/state matrix with source, role, viewport, theme and evidence. It does not promote a synthetic preview or API-only check into rendered accessibility acceptance.
 
-Status: Implemented bounded checkpoint; complete task acceptance remains open. Retains codex-neutral@1, existing route/authority semantics and real-data versus sample boundaries. No provider, physical device, external target or hosted deployment is activated by UI qualification.
+Status: Implemented bounded checkpoint; complete task acceptance remains open. Uses the shared EV Lab tokens, existing route and authority rules and a clear distinction between real and sample data. No provider, physical device, external target or hosted deployment is activated by UI qualification.
 
 ## Measurable baseline
 
 Follow the project's NFR-04 and [UI/UX baseline](93_ui_ux_guidelines.md). W3C's [WCAG 2.2](https://www.w3.org/TR/WCAG22/) distinguishes text resizing to 200 percent from reflow at a 320 CSS-pixel width. Check those separately; a viewport override is not zoom evidence. Ordinary text needs 4.5:1 contrast, with the large-text exception evaluated only where applicable. Pointer targets have a 24px minimum subject to the documented exceptions; aim for 44px operational controls. Do not claim whole WCAG conformance from a token calculation or an accessibility-tree snapshot.
+
+Check the account name, email, two-factor settings and workspace links with a controlled account. Exercise blank, whitespace-only and corrected organization names, invalid country codes, API field errors and pending submission. At 320 px and 390 px confirm the account rows stack and the keyboard can reach each action. Verify that narrow navigation keeps the current destination and that switching themes preserves focus. Test the separate identity theme after rebuilding the Keycloak image.
 
 ## Screen and state matrix
 

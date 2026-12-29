@@ -1296,7 +1296,7 @@
       "package": "PC-17",
       "release": "R0",
       "title": "Finish the original product-led website",
-      "description": "Reuse the owner-selected codex-neutral@1 system, outcome-led hero, product navigation, original previews and exact coverage labels; every active CTA leads to an available account/demo/docs flow.",
+      "description": "Reuse the owner-selected EV Lab shared visual system system, outcome-led hero, product navigation, original previews and exact coverage labels; every active CTA leads to an available account/demo/docs flow.",
       "dependencies": [
         "DEV-028"
       ],

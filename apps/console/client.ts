@@ -276,7 +276,9 @@ async function boot(focusResult=false): Promise<void> {
     document.querySelectorAll('[data-environment-name]').forEach(el => el.textContent = state.environment);
     if(!preview)await environmentSwitcher(request);
     const createShortcut=document.querySelector<HTMLAnchorElement>('.sidebar-new');if(createShortcut)createShortcut.hidden=isViewer()||is201||isDeviceJournal||isDeviceWorkflow;
-    document.querySelector('#current-identity')!.textContent=`${state.identity} · ${state.role}`;
+    document.querySelector('#current-identity')!.textContent=state.identity;
+    const role = document.querySelector('#current-role');
+    if (role) role.textContent = state.role;
     document.querySelectorAll('[data-account-avatar]').forEach(el=>el.textContent=state.identity.trim().slice(0,1).toLocaleUpperCase() || 'E');
     const path=location.pathname.slice(base.length+1).replace(/\/$/,'');
     let content='';

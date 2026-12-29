@@ -545,7 +545,7 @@ State: **Partial**. Original release: R0. Package: PC-05. Responsible discipline
 
 **Finish the original product-led website**
 
-**Description:** Reuse the owner-selected codex-neutral@1 system, outcome-led hero, product navigation, original previews and exact coverage labels; every active CTA leads to an available account/demo/docs flow.
+**Description:** Reuse the owner-selected EV Lab shared visual system system, outcome-led hero, product navigation, original previews and exact coverage labels; every active CTA leads to an available account/demo/docs flow.
 
 State: **Partial**. Original release: R0. Package: PC-17. Responsible discipline: UI/content. Relative size: M.
 

@@ -130,7 +130,8 @@ def configure(origin='http://127.0.0.1:8787'):
             raise RuntimeError('External SMTP requires sender, credentials and TLS/starttls. No values were logged.')
         smtp={'host':smtp_config['host'],'port':str(int(smtp_config['port'])),'from':smtp_config['from'],'fromDisplayName':'EV Lab','user':smtp_config['username'],'password':smtp_config['password'],'auth':'true','ssl':str(smtp_config['security']=='tls').lower(),'starttls':str(smtp_config['security']=='starttls').lower()}
     # Realm identity policies apply to local accounts and brokered sign-ins alike.
-    api('', 'PUT', {'displayName': 'EV Lab', 'loginTheme': 'evlab', 'registrationAllowed': True, 'registrationEmailAsUsername': True,
+    api('', 'PUT', {'displayName': 'EV Lab', 'displayNameHtml': 'EV Lab', 'loginTheme': 'evlab',
+        'registrationAllowed': True, 'registrationEmailAsUsername': True,
         'loginWithEmailAllowed': True, 'duplicateEmailsAllowed': False, 'verifyEmail': True,
         'resetPasswordAllowed': True, 'rememberMe': False, 'bruteForceProtected': True,
         'accessTokenLifespan': 300, 'ssoSessionIdleTimeout': 1800, 'ssoSessionMaxLifespan': 28800,

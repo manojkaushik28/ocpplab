@@ -57,7 +57,7 @@ Actual200percent zoom for this mounted validation workflow remainsNotRun; histor
 component zoom checks do not replace it. Full AT/contrast, OS-egress/storage,
 every-client/lifecycle and release acceptance remain open.
 
-Current source UI uses **codex-neutral@2**. The normal real-account installation
+The local portal on port 8787 serves the updated [EV Lab interface](93_ui_ux_guidelines.md) for the wordmark, navigation, account pages and light and dark themes. Keycloak displays EV Lab on its sign-in page. The normal real-account installation
 remains **local-v1.28 /95 operations /schema49**, with its configuration and data
 preserved. The [disposable upgrade](planning/evidence/dev088-normal-credential-continuity.json)
 passed ten checkpoints for a station reader issued by that executable. It retained

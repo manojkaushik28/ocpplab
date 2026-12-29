@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 from collections import Counter
 import argparse
+import base64
 import html
 import json
 import posixpath
@@ -221,6 +222,11 @@ def build(check=False):
     data = build_data()
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
     app = (HERE/'app.js').read_text(); css = (HERE/'style.css').read_text()
+    # Embed the same icon and palette so the viewer works without the website.
+    root = DOCS.parent
+    icon = root/'apps/website/public/brand/ev-lab-icon-v2.png'
+    tokens = (root/'packages/ui/tokens.css').read_text().split('*{box-sizing', 1)[0]
+    css = tokens + css.replace('/*BRAND_ICON*/', base64.b64encode(icon.read_bytes()).decode('ascii'))
     assert '</script' not in app.lower() and '</style' not in css.lower()
     output = (HERE/'template.html').read_text().replace('/*STYLE*/',css).replace('/*DATA*/',payload).replace('/*APP*/',app)
     target = HERE/'index.html'

@@ -1,15 +1,110 @@
-/* Shared EV Lab identity: system typography, green actions, clear focus. */
-:root{--pf-v5-global--FontFamily--sans-serif:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--pf-v5-global--primary-color--100:#16784b;--pf-v5-global--primary-color--200:#115f3b;--pf-v5-global--active-color--100:#16784b;--pf-v5-global--link--Color:#16784b;--pf-v5-global--link--Color--hover:#115f3b}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f7fa;color:#192333}
-.pf-v5-c-login{--pf-v5-c-login__main--BackgroundColor:#fff}
-.pf-v5-c-login__main{border:1px solid #e0e5ed;border-radius:12px;box-shadow:0 8px 32px #19233306}
-.pf-v5-c-button.pf-m-primary{--pf-v5-c-button--m-primary--BackgroundColor:#16784b;--pf-v5-c-button--m-primary--hover--BackgroundColor:#115f3b;--pf-v5-c-button--m-primary--focus--BackgroundColor:#115f3b}
-a{color:#16784b}a:hover{color:#115f3b}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #16784b;outline-offset:3px}
-.kc-logo-text{background-image:url('../img/logo.svg')!important;background-size:contain!important;width:260px!important;height:48px!important;margin:auto}
-.kc-logo-text span{display:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-html.login-pf body#keycloak-bg{background:#f6f7fa!important}
-.pf-v5-c-login{background:none!important;--pf-v5-c-login__main--BorderTopColor:#16784b}
-.pf-v5-c-login__main{border-top:3px solid #16784b!important}
-#kc-header-wrapper{color:#192333!important;letter-spacing:.02em;font-weight:700}
-.pf-v5-c-form-control:focus-within{border-bottom-color:#16784b!important}
+/* Keycloak runs on a separate origin and follows the system appearance. */
+:root {
+  color-scheme: light;
+  --lab-bg: #f7f8f9;
+  --lab-panel: #fff;
+  --lab-ink: #1b1e22;
+  --lab-muted: #606468;
+  --lab-line: #e1e3e5;
+  --lab-field: #7e8389;
+  --lab-primary: #212529;
+  --lab-hover: #383d42;
+  --lab-action-text: #fff;
+  --lab-focus: #3165a6;
+  --lab-danger: #ab3038;
+  --pf-v5-global--FontFamily--sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --pf-v5-global--Color--100: var(--lab-ink);
+  --pf-v5-global--Color--200: var(--lab-muted);
+  --pf-v5-global--primary-color--100: var(--lab-primary);
+  --pf-v5-global--active-color--100: var(--lab-focus);
+  --pf-v5-global--link--Color: var(--lab-primary);
+  --pf-v5-global--link--Color--hover: var(--lab-hover);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --lab-bg: #181a1d;
+    --lab-panel: #222428;
+    --lab-ink: #f1f3f5;
+    --lab-muted: #b2b6bc;
+    --lab-line: #3c4046;
+    --lab-field: #858b93;
+    --lab-primary: #f0f2f4;
+    --lab-hover: #d8dce0;
+    --lab-action-text: #1b1e22;
+    --lab-focus: #94bfff;
+    --lab-danger: #ffb4bc;
+  }
+}
+body, html.login-pf body#keycloak-bg {
+  background: var(--lab-bg) !important;
+  color: var(--lab-ink);
+  font-family: var(--pf-v5-global--FontFamily--sans-serif);
+}
+.pf-v5-c-login {
+  background: none !important;
+  --pf-v5-c-login__main--BackgroundColor: var(--lab-panel);
+  --pf-v5-c-login__main--BorderTopColor: var(--lab-line);
+}
+.pf-v5-c-login__main {
+  background: var(--lab-panel);
+  color: var(--lab-ink);
+  border: 1px solid var(--lab-line);
+  border-radius: 16px;
+  box-shadow: none;
+}
+#kc-header-wrapper, .kc-logo-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--lab-ink) !important;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -.045em;
+  text-transform: none;
+}
+.kc-logo-text {
+  background: none !important;
+  width: auto !important;
+  height: auto !important;
+}
+#kc-header-wrapper:not(:has(.kc-logo-text))::before, .kc-logo-text::before {
+  content: "";
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  background: currentColor;
+  mask: url('../img/ev-lab-icon.png') center/contain no-repeat;
+}
+.kc-logo-text span { display: none; }
+.kc-logo-text::after { content: "EV Lab"; }
+#kc-page-title { font-size: 26px; font-weight: 500; letter-spacing: -.035em; }
+.pf-v5-c-form-control {
+  background: var(--lab-panel);
+  color: var(--lab-ink);
+  border: 1px solid var(--lab-field);
+  border-radius: 10px;
+  min-height: 44px;
+}
+.pf-v5-c-form-control::before, .pf-v5-c-form-control::after { border: 0; }
+.pf-v5-c-form-control input { color: inherit; background: transparent; }
+.pf-v5-c-form-control.pf-m-error { border-color: var(--lab-danger); }
+.pf-v5-c-button { border-radius: 10px; min-height: 40px; }
+.pf-v5-c-button.pf-m-primary {
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--lab-primary);
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--lab-hover);
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--lab-hover);
+  --pf-v5-c-button--m-primary--Color: var(--lab-action-text);
+  color: var(--lab-action-text);
+}
+a { color: var(--lab-primary); }
+a:hover { color: var(--lab-hover); }
+button:focus-visible, a:focus-visible, input:focus-visible, .pf-v5-c-form-control:focus-within {
+  outline: 2px solid var(--lab-focus);
+  outline-offset: 2px;
+}
+.pf-v5-c-form-control input:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

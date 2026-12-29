@@ -9,9 +9,8 @@ async function boot(): Promise<void> {
       access.innerHTML = '<div class="alert warn">Developer fixture mode is enabled. Real account login is disabled in this explicit test mode.</div><a class="button" href="/dev-login">Open developer identities</a>';
       return;
     }
-    access.innerHTML = `<h2>Welcome to EV Lab</h2><p>Sign in to your organization or create your account to start a new workspace.</p>
-      <div class="actions"><button class="button primary" id="account-signin">Sign in with email</button><button class="button" id="account-signup">Create account</button></div>
-      <hr style="margin:28px 0;border:0;border-top:1px solid var(--border)"><div class="actions">${['google','github'].map(provider => `<button class="button" id="account-${provider}" ${config.providers.includes(provider) ? '' : 'disabled aria-describedby="provider-setup"'}>Continue with ${provider === 'google' ? 'Google' : 'GitHub'}</button>`).join('')}</div>
+    access.innerHTML = `<div class="actions"><button class="button primary" id="account-signin">Sign in with email</button><button class="button" id="account-signup">Create account</button></div>
+      <hr><div class="actions">${['google','github'].map(provider => `<button class="button" id="account-${provider}" ${config.providers.includes(provider) ? '' : 'disabled aria-describedby="provider-setup"'}>Continue with ${provider === 'google' ? 'Google' : 'GitHub'}</button>`).join('')}</div>
       ${config.providers.length < 2 ? '<p class="muted" id="provider-setup">Some social providers need their OAuth app credentials before they can be used.</p>' : ''}
       <p class="muted">Email verification protects your account. Administrators set up two-factor authentication before creating or opening their workspace. Password recovery is available on the secure sign-in page.</p><p id="account-status" role="status"></p>`;
     const action = (id: string, options = {}) => document.getElementById(id)?.addEventListener('click', () => {
