@@ -1,7 +1,7 @@
 # Find a public guide in EV Lab
 
 Open `/docs` and use **Search public guides**. Try `CLI`, `account`, or
-`evidence`. The directory includes the 20 public destinations in the current
+`evidence`. The directory includes the 21 public destinations in the current
 build. It uses the existing guide titles, descriptions, categories and link
 labels from product, developer and documentation pages.
 
