@@ -1,5 +1,5 @@
 {
-  "revision": "local-v1.33",
+  "revision": "local-v1.34",
   "apiVersion": "v1",
   "scope": "workspace/environment",
   "operations": [
@@ -53649,6 +53649,7 @@
         "stationId",
         "runId",
         "runState",
+        "transactionState",
         "from",
         "to",
         "limit",
@@ -53714,6 +53715,18 @@
                   "Cancelled",
                   "InfrastructureError",
                   "Skipped"
+                ]
+              },
+              "transactionState": {
+                "enum": [
+                  "Start failed",
+                  "Start rejected",
+                  "Start unconfirmed",
+                  "Start acknowledged",
+                  "Stop failed",
+                  "Stop unconfirmed",
+                  "Stop acknowledged",
+                  "No retained stop acknowledgment"
                 ]
               }
             },
@@ -54026,6 +54039,19 @@
               "Cancelled",
               "InfrastructureError",
               "Skipped"
+            ]
+          },
+          "transactionState": {
+            "type": "string",
+            "enum": [
+              "Start failed",
+              "Start rejected",
+              "Start unconfirmed",
+              "Start acknowledged",
+              "Stop failed",
+              "Stop unconfirmed",
+              "Stop acknowledged",
+              "No retained stop acknowledgment"
             ]
           },
           "from": {
@@ -67269,7 +67295,8 @@
     "local-v1.30",
     "local-v1.31",
     "local-v1.32",
-    "local-v1.33"
+    "local-v1.33",
+    "local-v1.34"
   ],
   "eventResume": "Use opaque nextAfter/nextCursor; after=0 starts retained history; after=now establishes a cursor before refreshing the snapshot.",
   "exclusions": {

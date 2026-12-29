@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "EV Lab local developer API",
-    "version": "local-v1.33"
+    "version": "local-v1.34"
   },
   "paths": {
     "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/status": {
@@ -127442,6 +127442,23 @@
           },
           {
             "in": "query",
+            "name": "transactionState",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Start failed",
+                "Start rejected",
+                "Start unconfirmed",
+                "Start acknowledged",
+                "Stop failed",
+                "Stop unconfirmed",
+                "Stop acknowledged",
+                "No retained stop acknowledgment"
+              ]
+            }
+          },
+          {
+            "in": "query",
             "name": "from",
             "schema": {
               "type": "string"
@@ -127561,6 +127578,18 @@
                             "Cancelled",
                             "InfrastructureError",
                             "Skipped"
+                          ]
+                        },
+                        "transactionState": {
+                          "enum": [
+                            "Start failed",
+                            "Start rejected",
+                            "Start unconfirmed",
+                            "Start acknowledged",
+                            "Stop failed",
+                            "Stop unconfirmed",
+                            "Stop acknowledged",
+                            "No retained stop acknowledgment"
                           ]
                         }
                       },
