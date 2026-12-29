@@ -28,3 +28,40 @@ Both local packages are version 0.1.0. The installed examples were checked again
 The [installation checks](../planning/evidence/dev081-local-quickstarts.json) exercised Python 3.11.6, Node 22.23.2 and npm 10.8.2 on macOS ARM64, including clean installs, declarations, the public station examples and controlled 401 and 404 responses. The packages are distributed from the repository. Registry publication and the wider operating system matrix remain open.
 
 A separate native Perry run used a disposable Keycloak account with MFA, catalog 133 and schema 054. Both installed SDK examples and the MCP example successfully listed an empty fleet. After the owner revoked the exact read grant, all three examples failed and the API returned HTTP 401. The [native run](../planning/evidence/dev081-local-quickstarts.json) verified cleanup.
+
+## Typed retained-session workflow
+
+The checked-in [Python session example](../../packages/clients/examples/session_history.py)
+and [TypeScript session example](../../packages/clients/examples/session_history.ts)
+use `client.session_history.pages/get` and `client.sessionHistory.pages/get`.
+Supply the existing explicitly configured client; the examples never read a token,
+create credentials or choose a workspace. They combine exact `runId`, `runState=Passed`
+and `transactionState=Stop acknowledged`, follow the original cursor, then read each
+exact attempt with an optional point-capture UTC range. Check the active catalog
+supports both filters and the installed SDK exposes these additive helpers.
+
+Issue only **read** with exact `sessionhistory.list` and `sessionhistory.get` for this
+workflow. `inspect_sessions(lab, run_id, from_capture=..., to_capture=...)` yields
+original detail dictionaries. `inspectSessions(lab, runId, {from, to}, signal)` yields
+typed details. Missing energy or power remains None/null. A passed owning run and a
+recorded stop are separate from live charging, complete metering and a passing gate.
+Each page/detail is a fresh authorized observation, not one immutable multi-page snapshot.
+
+The optional `inspect_run` / `inspectRun` report helper requires the separate exact
+`runs.report` **export** operation and current entitlement. It downloads at most one
+original report into memory after a matching attempt; it does not save a file. An
+empty successful query returns None/null for that helper. It does not export individual
+session measurements or borrow `sessionhistory.export` authority.
+
+On revocation/expiry/stale cursor/source-bound failures, stop traversal and inspect the
+structured LabError code/status/request ID privately. No revoked page is yielded, no
+empty result is fabricated, and no report or mutation is automatically requested.
+Already yielded details are older observations; do not relabel them as current.
+Restore legitimate current access before explicitly starting a separate first-page query.
+Do not log response bodies or credentials. The public [session guide](/docs/sessions)
+publishes the exact same two executable source examples.
+
+These new examples have controlled transport/type/public-snippet checks only. They do
+not extend the historical real-account installation receipts above or claim a new
+real-MFA/API/browser/OS/distribution run. See the focused
+[example proof](../implementation/DEV-081-typed-session-examples.md).

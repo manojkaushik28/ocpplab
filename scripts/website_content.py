@@ -165,24 +165,11 @@ def inspect_trace(lab, import_id):
 
 
 def session_history_guide():
-    python = '''def inspect_run(lab, run_id):
-    page = lab.call("sessionhistory.list", query={
-        "runId": run_id, "runState": "Passed",
-        "transactionState": "Stop acknowledged", "limit": 25,
-    })
-    if not page["items"]:
-        return None
-    return lab.runs.download_report(run_id)'''
-
-    typescript = '''import type { Client } from '@ev-lab/client';
-
-export async function inspectRun(lab: Client, runId: string) {
-  const page = await lab.call('sessionhistory.list', {
-    query: { runId, runState: 'Passed', transactionState: 'Stop acknowledged', limit: 25 },
-  });
-  if (!page.items.length) return null;
-  return lab.runs.downloadReport(runId);
-}'''
+    # Publish only these two reviewed customer examples, never a docs/file tree.
+    from pathlib import Path
+    examples = Path(__file__).resolve().parents[1] / 'packages/clients/examples'
+    python = (examples / 'session_history.py').read_text()
+    typescript = (examples / 'session_history.ts').read_text()
     return (
         local_scope('Internal OCPP 1.6J virtual sessions · local-v1.34')
         + section('find-attempt', 'Find a retained charging attempt',
@@ -209,17 +196,17 @@ export async function inspectRun(lab: Client, runId: string) {
             '<p>Use the <a href="/developers/sdk">local SDK setup</a> to create a client named '
             '<code>lab</code> for the same workspace and environment. Check the active catalog for both '
             'filters. The examples require the exact <a href="/docs/api/reference#operation-sessionhistory-list">'
-            'sessionhistory.list</a> read grant and <a href="/docs/api/reference#operation-runs-report">'
+            'sessionhistory.list</a> and <a href="/docs/api/reference#operation-sessionhistory-get">sessionhistory.get</a> read grants. The optional inspect_run / inspectRun helpers additionally need <a href="/docs/api/reference#operation-runs-report">'
             'runs.report</a> export grant. For the separate session measurement export, use '
             '<a href="/docs/api/reference#operation-sessionhistory-export">sessionhistory.export</a>.</p>'
-            '<p>Pass the original run ID to the function. With no match, Python returns <code>None</code> and '
+            '<p>Pass the original run ID to inspect_sessions / inspectSessions to iterate filtered pages and inspect each exact attempt in a capture range. Missing energy/power remains None/null. Errors stop traversal; revocation, expiry, a stale cursor or source bound never becomes an empty success or an automatic retry. The optional report helpers are separate: with no match, Python returns <code>None</code> and '
             'TypeScript returns <code>null</code>. Neither requests a report in that case. '
             'A match prepares the run report in memory. The Python result contains <code>data</code>, '
             '<code>gate</code> and <code>evidence_complete</code>. TypeScript returns <code>data</code>, '
             '<code>gate</code> and <code>evidenceComplete</code>. Check the gate and evidence before using '
             'the report. Your application chooses whether to save the bytes.</p>'
-            + example('session-python', 'Python session query and report', python)
-            + example('session-typescript', 'TypeScript session query and report', typescript))
+            + example('session-python', 'Python typed sessions and optional report', python)
+            + example('session-typescript', 'TypeScript typed sessions and optional report', typescript))
         + next_steps('Open Platform', '/platform', 'Set up SDK credentials', '/developers#access')
     )
 
