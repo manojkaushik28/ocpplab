@@ -1,6 +1,6 @@
 # DEV-050 — Review an original model and protect the authored draft
 
-Open **Explore → Station models**. The [original catalog contract](../70_original_model_catalog_and_prefill_contract.md) covers the three internal OCPP 1.6J virtual templates.
+Open **Configuration → Station models**. The [original catalog contract](../70_original_model_catalog_and_prefill_contract.md) covers the three internal OCPP 1.6J virtual templates.
 
 Apply filters before reviewing a template. Changing a filter disables the old rows and closes the previous selection. If the query fails, use Shift+Tab from the error to reach **Retry catalog query**. This repeats the exact filters. A successful list must match the original catalog and the query. Review checks the returned identity, revision, source, definition and SHA-256 fingerprint before enabling either creation path.
 

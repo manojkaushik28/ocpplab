@@ -1,6 +1,6 @@
 # DEV-053 — Recover a local test tariff or connector association
 
-Open **Explore → Test tariffs** in the current workspace. The [test tariff contract](../73_test_tariff_cost_contract.md) defines the StationTest profile and exact rounding. The following workflow covers a simulated OCPP 1.6J tariff and one virtual connector.
+Open **Configuration → Test tariffs** in the current workspace. The [test tariff contract](../73_test_tariff_cost_contract.md) defines the StationTest profile and exact rounding. The following workflow covers a simulated OCPP 1.6J tariff and one virtual connector.
 
 1. Select **Review revision**. Enter 1,500 Wh and 90,000 ms for an example with INR 8.5/kWh, INR 60/hour, INR 1 per session and 1,800 basis points of exclusive tax. **Preview authored quantities** returns INR 18.00. Editing a quantity or a draft definition clears the old total. An incomplete response leaves no current total.
 2. Under **Connector association**, load the current scoped choices and select an exact station and active tariff revision. If a station changes, compare the reviewed revision with the draft and use **Use this reviewed current station revision** to update it explicitly. A missing or retired tariff requires an active selection. An unavailable, incomplete or mismatched response blocks saving while retaining the draft references.

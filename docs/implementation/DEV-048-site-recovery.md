@@ -1,6 +1,6 @@
 # DEV-048 — Recover a virtual site draft and review assignments
 
-Open **Explore → Sites and locations**. The [local site contract](../68_site_lifecycle_and_coordinate_map_contract.md) covers supplied coordinates, current revisions and explicit virtual station assignments.
+Open **Configuration → Sites**. The [local site contract](../68_site_lifecycle_and_coordinate_map_contract.md) covers supplied coordinates, current revisions and explicit virtual station assignments.
 
 **Edit** checks the chosen site's identity and workspace. Refreshing the list preserves an open draft. When the site's revision changes or the site leaves the page, saving pauses until you explicitly use **Load current values (discard edits)**. Opening another site cannot overwrite an open edited draft. Closing the editor returns keyboard focus to the site query.
 

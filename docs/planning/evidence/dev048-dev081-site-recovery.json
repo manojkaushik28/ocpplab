@@ -1,0 +1,398 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "sites": {
+    "report": ".local/qualification/dev048-zoom-oxli74ux/report.json",
+    "sha256": "c6cbe4d8680a111cc703d1b0a325f7a8981fc6cb31027dc91686635b69833d70",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "WorkerExecution",
+      "RealStations",
+      "RealAuthorization",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Operator site inventory",
+      "Coordinate-free virtual sites",
+      "Reject wrongId site detail",
+      "Exact site detail error wrongId",
+      "Reject wrongScope site detail",
+      "Exact site detail error wrongScope",
+      "Correct editor opened",
+      "Editor receives keyboard focus",
+      "Different site cannot replace authored draft",
+      "Unsaved draft warning",
+      "Edited site configuration",
+      "New revision preserves old draft and disables save",
+      "Explicit reload discards old edits",
+      "Denied editor hides previous site and draft",
+      "Access loss focuses recovery",
+      "Check current access",
+      "Different principal denied",
+      "Viewer cannot recover editor",
+      "Same account recovers its retained draft",
+      "Review current site after access restoration",
+      "Editor close returns to query",
+      "Assignments show exact site revision",
+      "Explicit station checked",
+      "Current virtual station focus",
+      "Explicit station choices",
+      "Failed refresh clears checked stations inventoryFailure",
+      "Failed station read inventoryFailure",
+      "Fresh choices clear selection",
+      "Choice refresh status",
+      "Explicit station checked",
+      "Current virtual station focus",
+      "Failed refresh clears checked stations partial",
+      "Failed station read partial",
+      "Fresh choices clear selection",
+      "Choice refresh status",
+      "Explicit station checked",
+      "Current virtual station focus",
+      "Failed refresh clears checked stations wrongCount",
+      "Failed station read wrongCount",
+      "Fresh choices clear selection",
+      "Choice refresh status",
+      "Explicit station checked",
+      "Current virtual station focus",
+      "Failed refresh clears checked stations wrongInventoryScope",
+      "Failed station read wrongInventoryScope",
+      "Fresh choices clear selection",
+      "Choice refresh status",
+      "Explicit station checked",
+      "Current virtual station focus",
+      "Unassignment locks scope to current site",
+      "Foreign station cannot be unassigned",
+      "Fresh choices clear selection",
+      "Choice refresh status",
+      "Explicit station checked",
+      "Current virtual station focus",
+      "Pending site filter clears old station choices",
+      "Fresh filtered site list",
+      "Fresh choices clear selection",
+      "Choice refresh status",
+      "Explicit station checked",
+      "Current virtual station focus",
+      "Target revision drift blocks station choices",
+      "Refresh observes new site revision",
+      "Fresh target requires new selection",
+      "Assignment close returns to query",
+      "Viewer site inventory",
+      "Viewer read-only virtual sites"
+    ],
+    "samples": [
+      {
+        "label": "Coordinate-free virtual sites",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 9,
+        "overflow": 0
+      },
+      {
+        "label": "Exact site detail error wrongId",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Exact site detail error wrongScope",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Editor receives keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Unsaved draft warning",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Edited site configuration",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 18,
+        "overflow": 0
+      },
+      {
+        "label": "Access loss focuses recovery",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Check current access",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Editor close returns to query",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Current virtual station focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Explicit station choices",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 15,
+        "overflow": 0
+      },
+      {
+        "label": "Failed station read inventoryFailure",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Choice refresh status",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Current virtual station focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Failed station read partial",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Choice refresh status",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Current virtual station focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Failed station read wrongCount",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Choice refresh status",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Current virtual station focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Failed station read wrongInventoryScope",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Choice refresh status",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Current virtual station focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Choice refresh status",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Current virtual station focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Choice refresh status",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Current virtual station focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Assignment close returns to query",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Viewer read-only virtual sites",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 9,
+        "overflow": 0
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "0238bc55add20cfb0ff2303073d4dd588a0c6af3",
+    "scope": "Controlled mounted virtual sites in isolated Chrome at 200% zoom and reduced motion. All 88 source pins matched the integrated tree. Stale targets, failed station queries, draft recovery, current account and role checks, cross-site unassignment prevention and Viewer behavior. No browser writes.",
+    "nativeRegression": {
+      "test": "tests/site_lifecycle_test.py",
+      "cases": 13,
+      "source": "ff94264988937abb5ec4634d6a29628778f43f64",
+      "binary": {
+        "path": ".local/device-integrated-main-v12/control-api",
+        "sha256": "0f6ee08d8a1dbf27171ec6f41c087e137fa93275d8f5d8715252c58b7c7333e0"
+      },
+      "scope": "Disposable PostgreSQL and existing local-v1.34 native API with development fixtures. Full lifecycle test file including revision conflicts, assignment receipts, rollback, cursor binding and role restrictions. No live account or external map."
+    }
+  },
+  "cursor": {
+    "test": "tests/site_cursor_test.py",
+    "cases": 11,
+    "commit": "0238bc55add20cfb0ff2303073d4dd588a0c6af3",
+    "scope": "Site and fleet queries, paging and failure recovery using controlled ports."
+  },
+  "examples": {
+    "report": ".local/qualification/dev048-sdk-examples-39a77af92b02/report.json",
+    "sha256": "5328212f8b1ac8d65988710559118597c2727da30a08aa18223b8b2b16c31df8",
+    "notRun": [
+      "CurrentIAMAndServerCursorBinding",
+      "PostgreSQLPersistenceOrDispatch",
+      "NativeBrowserOrInstalledPackages",
+      "BrowserMapManagedSourcesAndGeocoding"
+    ],
+    "stages": [
+      "strict",
+      "build",
+      "typescript-controls",
+      "python-controls"
+    ],
+    "commit": "97e7cbbd0ac550837b335f7fd0d307200561c0d9",
+    "scope": "Read-only Python and TypeScript sites.list and sites.get calls with controlled responses, explicit page binding, partial source and optional current revision guard.",
+    "python": 12,
+    "typescript": 12
+  }
+}
