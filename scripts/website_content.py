@@ -196,6 +196,44 @@ def offline_replay_guide():
     )
 
 
+def test_tariff_guide():
+    from pathlib import Path
+    examples = Path(__file__).resolve().parents[1] / 'packages/clients/examples'
+    return (
+        local_scope('StationTest · OCPP 1.6J')
+        + section('preview', 'Preview the cost of a test charge',
+            '<p>Open <strong>Test tariffs</strong> in your workspace. Select INR, enable Energy and Flat '
+            'only, and enter 0.05 per kWh, a flat fee of 0.005 and zero tax basis points. Enter 100 Wh '
+            'and choose <strong>Preview authored quantities</strong>. The energy and flat charges each round '
+            'from INR 0.005 to INR 0.01, so the total is <strong>INR 0.02</strong>. The preview leaves '
+            'your draft unsaved and sends no charger command.</p>'
+            '<p>To compare with a saved tariff, select its exact revision. If the tariff has retired, '
+            'you can still inspect its history. Choose a current revision before changing a connector association.</p>')
+        + section('retained', 'Review a retained session',
+            '<p>Open a <a href="/docs/session-history">retained session</a> and choose the recorded '
+            'connector association revision for a retrospective estimate. Check the quantities and reason '
+            'codes. If a required measurement is missing, the total can be Unknown even when some lines '
+            'have prices. A known zero displays as 0.00. These estimates are for simulated tests only.</p>')
+        + section('sdk', 'Use the local SDK',
+            '<p>Configure a client for the same workspace and environment using the '
+            '<a href="/developers/sdk">local SDK setup</a>. In Developer access, grant read access '
+            'only to the operations you need and set an expiry. Use '
+            '<a href="/docs/api/reference#operation-testtariffs-list">testtariffs.list</a> for the bounded '
+            'list and <a href="/docs/api/reference#operation-testtariffs-get">testtariffs.get</a> for one '
+            'revision. A truncated list has no next page. Use '
+            '<a href="/docs/api/reference#operation-testtariffs-preview">testtariffs.preview</a> for explicit '
+            'quantities or <a href="/docs/api/reference#operation-sessioncost-preview">sessioncost.preview</a> '
+            'for a retained session.</p>'
+            '<p>Copy the matching module below. Supply the configured client, the exact scope for reads '
+            'and a complete definition for a draft preview. Pass rates and quantities as decimal strings. '
+            'The total helper preserves the original decimal text and returns None or null for Unknown. '
+            'The examples require current access and were tested with controlled responses.</p>'
+            + example('tariff-python', 'Python test tariff reads and previews', (examples / 'test_tariffs.py').read_text())
+            + example('tariff-typescript', 'TypeScript test tariff reads and previews', (examples / 'test_tariffs.ts').read_text()))
+        + next_steps('Open Platform', '/platform', 'Review developer access', '/developers#access')
+    )
+
+
 def session_history_guide():
     # Publish only these two reviewed customer examples, never a docs/file tree.
     from pathlib import Path
@@ -340,6 +378,7 @@ print(lab.call("stations.list", query={"limit": 20}))'''
         ('/docs/local-setup','Local installation','Prepare the checkout','Check prerequisites, start real account access and recover safely.','Read local setup'),
         ('/docs/quickstart','First workflow','Account to first result','Verify your account, configure a station and execute an internal charging test.','Read Quickstart'),
         ('/docs/session-history','Session evidence','Inspect a charging attempt','Filter retained attempts, check measurements and prepare a JSON run report.','Inspect a session'),
+        ('/docs/test-tariffs','Test pricing','Preview a test tariff','Check rounded costs and distinguish missing data from a known zero.','Preview test costs'),
         ('/docs/offline-replay','Offline trace replay','Follow a recorded exchange and integrate SDK reads','Replay synthetic events, then inspect scoped retained envelopes with Python or TypeScript SDKs.','Replay and integrate'),
         ('/docs/api','API contract','Scoped control API','Discover operations, preserve request identity and interpret actual results.','Read the API guide'),
         ('/docs/ci','CI gates','One execution, one result','Submit explicit commit context and verify complete evidence.','Set up CI'),
@@ -353,6 +392,10 @@ print(lab.call("stations.list", query={"limit": 20}))'''
     add('/docs/offline-replay', 'Replay a trace offline.',
         'Replay a synthetic exchange, then integrate scoped retained-envelope reads and exports with Python or TypeScript SDKs.',
         offline_replay_guide(), 'Docs')
+
+    add('/docs/test-tariffs', 'Preview local test tariffs.',
+        'Calculate a simulated charging cost and review retained session estimates with Python or TypeScript.',
+        test_tariff_guide(), 'Docs')
 
     add('/docs/session-history', 'Inspect a retained charging session.',
         'Filter virtual session attempts by run and transaction state, then review measurements and prepare a JSON run report.',

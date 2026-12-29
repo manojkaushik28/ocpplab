@@ -1,6 +1,6 @@
 # DEV-052 — Review and recover a synthetic authorization catalog
 
-Open **Explore → Test authorization**. Use project test aliases only. The [local authorization contract](../72_synthetic_authorization_catalog_contract.md) defines the StationTest profile, the exact OCPP 1.6J selection and the 64-alias limit.
+Open **Configuration → Test authorization** in the current workspace at `/w/{workspaceId}/e/{environmentId}/test-authorizations`. Use project test aliases only. The [local authorization contract](../72_synthetic_authorization_catalog_contract.md) defines the StationTest profile, the exact OCPP 1.6J selection and the 64-alias limit.
 
 Use **Review revision** to inspect an immutable definition. **Revise** prepares an editable draft from the selected parent after the console checks the returned identity, revision, fingerprint and definition against the listed record. A delayed response cannot overwrite newer edits or reopen a detail after a fresh query. A mismatched or incomplete response removes obsolete controls. Use Shift+Tab from the query error to reach **Retry authorization query**.
 
