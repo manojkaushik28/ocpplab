@@ -7,7 +7,7 @@
   "sources": {
     "docs/10_delivery_and_acceptance.md": "d6c57eed7f3c105f411af0b7fa2b1c4cb399ff8f872f360a995d6b38e96206e2",
     "docs/05_non_functional_requirements.md": "87a46f21d5aa00b47e64cc2e694a772fb2a07a39d5c66f5ac79403dec3f882cd",
-    "docs/planning/tasks.json": "d172d9790f6a3a6e608ba77f99dd27a6eca104c869e29a356e739669ed489d4e"
+    "docs/planning/tasks.json": "e3489dcc2224149acdc98c724a1354ff46fc73748e40298ba7ed4e362766abdc"
   },
   "scenarioBranches": [
     {
@@ -76,6 +76,10 @@
         {
           "path": "docs/planning/evidence/dev019-browser-review.json",
           "sha256": "076f3afb636e7a52a0f2066d7e428619a0ad752cb3ec99a6ede35250692ed787"
+        },
+        {
+          "path": "docs/planning/evidence/dev019-dev042-editor-zoom.json",
+          "sha256": "a947ba03111e2ed1a4f4691f2a4b58ff7b3e2227576c720ffc76a05fab2bc451"
         },
         {
           "path": "docs/planning/evidence/dev019-typed-suite-authoring.json",
@@ -616,7 +620,7 @@
       "id": "DEV-019",
       "title": "Author and save typed suite revisions",
       "status": "Partial",
-      "remaining": "Complete full rendered accessibility acceptance including actual browser 200-percent zoom and reduced-motion coverage; enhanced graph/autosave stays DEV-042. Focused desktop/mobile/light/dark/import/export/save/case-run/error/keyboard and Viewer outage feedback review passed."
+      "remaining": "Complete full rendered accessibility acceptance including authenticated 200% zoom and reduced-motion coverage for save and execution; enhanced graph/autosave stays DEV-042. Focused desktop/mobile/light/dark/import/export/save/case-run/error/keyboard and Viewer outage feedback review passed."
     },
     {
       "id": "DEV-021",

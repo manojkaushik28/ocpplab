@@ -71,5 +71,6 @@ failure still offers **Retry session query** with the original cursor.
 The [cursor checks](../planning/evidence/dev049-cursor-recovery.json) used
 a controlled clock. A cursor worked just before one hour and expired at the
 hour boundary. The 1,001st outstanding cursor evicted the oldest entry.
-Both rejected requests stopped before database access. Browser verification
-of the restart control remains open.
+Both rejected requests stopped before database access. Chrome at 200% zoom showed
+visible keyboard focus on the restart action. With controlled HTTP responses,
+the original filters survived and the fresh count changed from two to one.

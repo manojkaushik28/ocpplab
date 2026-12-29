@@ -22,8 +22,84 @@
     "Non-cursor errors preserve the exact original query."
   ],
   "notRun": [
-    "Browser requalification",
     "Native PostgreSQL capacity pressure",
     "Full release acceptance"
-  ]
+  ],
+  "browser": {
+    "report": {
+      "path": ".local/qualification/dev049-zoom-uep5hgrr/report.json",
+      "sha256": "85743bf6af5c29ce08c3dadfd3bf3a1d4cf29702eb5288d4db10c7802ea093c9"
+    },
+    "browser": "159.0.8154.113",
+    "screen": [
+      1280,
+      900
+    ],
+    "zoomPercent": 200,
+    "checks": [
+      "Scoped session list",
+      "Initial viewport",
+      "Stale count after expired cursor",
+      "Rejected page",
+      "Visible keyboard focus on restart",
+      "Fresh denominator and same state filters",
+      "Reopened first page"
+    ],
+    "samples": [
+      {
+        "label": "Initial viewport",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 10,
+        "overflow": 0
+      },
+      {
+        "label": "Rejected page",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 10,
+        "overflow": 0
+      },
+      {
+        "label": "Visible keyboard focus on restart",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reopened first page",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 9,
+        "overflow": 0
+      }
+    ],
+    "sourceUnchanged": true,
+    "profileRemoved": true,
+    "portsClosed": true,
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "LiveCursorExpiry",
+      "FullAccessibility"
+    ],
+    "scope": "Mounted console with controlled HTTP, original run and observed state filters. The first page read returned 200, a rejected page returned 400 and an explicit keyboard restart returned 200 with the original filters and a fresh count.",
+    "initialFixture": "The first test host lacked the requested filtered route and station inventory response. These local fixture inputs were added before repeating the check."
+  }
 }
