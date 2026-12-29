@@ -5,7 +5,34 @@ import {escapeHtml as escape} from '../website/src/bridge.js';
 type Request=(path:string,options?:RequestInit)=>Promise<any>;
 type Choice={id:string;name:string;revision?:number;revisionId?:string};
 type Original=Readonly<{body:string;key:string;count:number}>;
+type ObservedItem={ordinal:number;identity:string;state:string;stationId:string|null;errorCode:string|null};
 const validId=(value:unknown):value is string=>typeof value==='string'&&/^[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}$/.exec(value)?.[0]===value;
+function failedReview(job:any):string{
+ const {plan,items}=job;
+ if(!plan || !validId(plan.siteId) || !validId(plan.modelRevisionId) || !validId(plan.targetRevisionId)
+  || !Number.isSafeInteger(plan.siteRevision) || plan.siteRevision<1
+  || !Number.isInteger(plan.count) || plan.count<1 || plan.count>10 || items.length!==plan.count
+  || typeof plan.prefix!=='string' || !/^[A-Za-z0-9][A-Za-z0-9_.-]{0,60}$/.test(plan.prefix))
+  throw Error('DEPLOYMENT_REVIEW_UNAVAILABLE');
+ const createdIds=new Set<string>();
+ const failed:string[]=[];
+ for(const [index,item] of items.entries()){
+  const ordinal=index+1;
+  if(item?.ordinal!==ordinal || item.identity!==plan.prefix+'-'+String(ordinal).padStart(2,'0'))
+   throw Error('DEPLOYMENT_REVIEW_UNAVAILABLE');
+  if(item.state==='Created' && validId(item.stationId) && item.errorCode===null && !createdIds.has(item.stationId)){
+   createdIds.add(item.stationId);
+  }else if(item.state==='Failed' && item.stationId===null && validId(item.errorCode)){
+   failed.push(item.identity);
+  }else throw Error('DEPLOYMENT_REVIEW_UNAVAILABLE');
+ }
+ if(!failed.length)throw Error('DEPLOYMENT_REVIEW_UNAVAILABLE');
+ return `<section aria-labelledby="deployment-retry-title"><h3 id="deployment-retry-title">Review failed items</h3>
+  <p id="deployment-retry-summary">Revision ${job.revision} · ${failed.length} failed · ${createdIds.size} created.
+  Retry queues only ${failed.map(escape).join(', ')}. Created configurations stay in place.
+  The original human session, saved revisions and available identities must still qualify.</p>
+  <p class="hint">Site ${escape(plan.siteId)} · revision ${plan.siteRevision} · Model ${escape(plan.modelRevisionId)} · Target ${escape(plan.targetRevisionId)}</p></section>`;
+}
 export const deploymentPanel=()=>`
  <details class="card" id="deployment-panel">
   <summary>Deploy virtual stations</summary>
@@ -25,6 +52,7 @@ export const deploymentPanel=()=>`
   <p class="hint" id="deployment-recovery">An uncertain submission keeps its exact preview body and request key in this tab. Keep the tab open and resolve that original request explicitly; no write is automatically retried.</p>
   <p id="deployment-status" role="status" tabindex="-1"></p>
   <p id="deployment-created" role="status" tabindex="-1"></p>
+  <p id="deployment-retry-receipt" role="status"></p>
   <button type="button" id="deployment-read" disabled>Refresh current deployment</button>
   <div id="deployment-result"></div>
   <form id="deployment-open">
@@ -37,14 +65,16 @@ export function bindDeployment(request:Request):void{
  disposeDeployment?.();disposeDeployment=undefined;
  const found=document.querySelector<HTMLDetailsElement>('#deployment-panel');if(!found)return;const panel:HTMLDetailsElement=found;
  const find=<T extends HTMLElement=HTMLElement>(id:string)=>panel.querySelector<T>('#'+id)!;
- const form=find<HTMLFormElement>('deployment-form'),lookup=find<HTMLFormElement>('deployment-open'),start=find<HTMLButtonElement>('deployment-start'),status=find('deployment-status'),result=find('deployment-result'),inventoryStatus=find('deployment-inventory-status'),created=find('deployment-created'),read=find<HTMLButtonElement>('deployment-read');
+ const form=find<HTMLFormElement>('deployment-form'),lookup=find<HTMLFormElement>('deployment-open'),start=find<HTMLButtonElement>('deployment-start'),status=find('deployment-status'),result=find('deployment-result'),inventoryStatus=find('deployment-inventory-status'),created=find('deployment-created'),retryReceipt=find('deployment-retry-receipt'),read=find<HTMLButtonElement>('deployment-read');
  const route=location.pathname,collection=api+'/fleet/deployments',receiptFloors=new Map<string,number>();
  let disposed=false,draftVersion=0,inventoryVersion=0,readVersion=0,timer:ReturnType<typeof setTimeout>|undefined,loaded=false,inventoryBusy=false,previewBusy=false,createBusy=false,actionBusy=false,readBusy=false,prepared:Original|null=null,pending:Original|null=null,activeId='',job:any=null,fresh=false;
+ const denied=(error:unknown)=>[401,403,404].includes((error as {status:number})?.status);
+ const clearProtected=()=>{job=null;result.replaceChildren();retryReceipt.textContent='';created.textContent='';};
  const live=()=>!disposed&&panel.isConnected&&location.pathname===route;
  const stopTimer=()=>{if(timer!==undefined)clearTimeout(timer);timer=undefined;};
  const say=(text:string,focus=true)=>{if(!live())return;status.textContent=text;if(focus)status.focus();};
  const explain=(error:unknown)=>{const value=(error as {status?:number})?.status;return value===401||value===403||value===404?'Current scoped deployment access is unavailable. Restore legitimate access and read the same ID; do not recreate the job or substitute credentials to bypass a denial.':value===409?'The saved revision or original human-session authority changed. Read the same deployment again. Resume/retry may require its original legitimate session; Stop/review remaining items only when currently authorized.':'The local service could not confirm this operation. Check that the backend is running, then retry the appropriate read or original request explicitly.';};
- const sync=()=>{if(!live())return;find<HTMLFieldSetElement>('deployment-fields').disabled=createBusy||actionBusy||!!pending;find<HTMLButtonElement>('deployment-preview').disabled=!loaded||inventoryBusy||previewBusy||createBusy||actionBusy||!!pending;start.disabled=createBusy||actionBusy||(!pending&&!prepared);start.textContent=pending?'Resolve original deployment request':'Create stations';form.setAttribute('aria-busy',String(createBusy||previewBusy));lookup.querySelector<HTMLInputElement>('input')!.disabled=createBusy;lookup.querySelector<HTMLButtonElement>('button')!.disabled=createBusy;read.disabled=!activeId||createBusy||actionBusy||readBusy;result.querySelectorAll<HTMLButtonElement>('[data-deployment-action]').forEach(button=>button.disabled=!fresh||actionBusy||readBusy||createBusy);};
+ const sync=()=>{if(!live())return;find<HTMLFieldSetElement>('deployment-fields').disabled=createBusy||actionBusy||!!pending;find<HTMLButtonElement>('deployment-preview').disabled=!loaded||inventoryBusy||previewBusy||createBusy||actionBusy||!!pending;start.disabled=createBusy||actionBusy||(!pending&&!prepared);start.textContent=pending?'Resolve original deployment request':'Create stations';form.setAttribute('aria-busy',String(createBusy||previewBusy));lookup.querySelector<HTMLInputElement>('input')!.disabled=createBusy||actionBusy;lookup.querySelector<HTMLButtonElement>('button')!.disabled=createBusy||actionBusy;read.disabled=!activeId||createBusy||actionBusy||readBusy;result.querySelectorAll<HTMLButtonElement>('[data-deployment-action]').forEach(button=>button.disabled=!fresh||actionBusy||readBusy||createBusy);};
  const invalidateView=()=>{stopTimer();readVersion++;readBusy=false;fresh=false;sync();};
  const invalidatePreview=()=>{if(pending||createBusy)return;draftVersion++;previewBusy=false;prepared=null;invalidateView();result.replaceChildren();sync();};
  const serialized=(suffix:string,body:string,key?:string)=>request(collection+suffix,{method:'POST',headers:{'Content-Type':'application/json',...(key?{'Idempotency-Key':key}:{})},body});
@@ -64,14 +94,23 @@ export function bindDeployment(request:Request):void{
  function observe(jobValue:any,id:string,own:number){
   if(!live()||own!==readVersion||activeId!==id)return;
   if(jobValue?.id!==id||!Number.isSafeInteger(jobValue.revision)||jobValue.revision<Math.max(1,receiptFloors.get(id)||0)||!['Queued','Running','Paused','Stopped','Complete','Partial'].includes(jobValue.state)||!Array.isArray(jobValue.items))throw Error('DEPLOYMENT_OBSERVATION_UNAVAILABLE');
+  const review=jobValue.state==='Partial'?failedReview(jobValue):'';
+  receiptFloors.set(id,jobValue.revision);
   job=jobValue;fresh=true;result.removeAttribute('data-stale');status.textContent='Deployment '+id+' · '+job.state+' · current observation; station configuration is separate from a live connection.';
-  result.innerHTML='<ul>'+job.items.map((item:any)=>'<li>'+escape(item.identity)+' · '+escape(item.state)+(item.errorCode?' · '+escape(item.errorCode):'')+(item.stationId?' · <a href="'+base+'/stations/'+encodeURIComponent(item.stationId)+'">Open station</a>':'')+'</li>').join('')+'</ul>';
+  result.innerHTML=review+'<ul>'+job.items.map((item:ObservedItem)=>'<li>'+escape(item.identity)+' · '+escape(item.state)+(item.errorCode?' · '+escape(item.errorCode):'')+(item.stationId?' · <a href="'+base+'/stations/'+encodeURIComponent(item.stationId)+'">Open station</a>':'')+'</li>').join('')+'</ul>';
   const actions:Record<string,string[]>={Queued:['pause','stop'],Running:['pause','stop'],Paused:['resume','stop'],Partial:['retry']};
   for(const action of actions[job.state]||[]){
    const original=job,button=document.createElement('button');button.type='button';button.dataset.deploymentAction=action;button.textContent=action==='retry'?'Retry failed items':action[0].toUpperCase()+action.slice(1);
-   button.onclick=()=>{if(!live()||!button.isConnected||!panel.open||!fresh||readBusy||actionBusy||createBusy||job!==original||activeId!==id)return;invalidateView();actionBusy=true;sync();say('Requesting '+action+' against the observed original revision…',false);
-    void(async()=>{try{const receipt=await serialized('/'+encodeURIComponent(id)+'/'+action,JSON.stringify({revision:original.revision}));if(!live()||activeId!==id)return;if(receipt?.id!==id||receipt.revision!==original.revision+1||receipt.state!==(action==='pause'?'Paused':action==='stop'?'Stopped':'Queued'))throw Error('DEPLOYMENT_ACTION_UNCONFIRMED');receiptFloors.set(id,Math.max(receiptFloors.get(id)||0,receipt.revision));say('State-change receipt confirmed. Reading current item state…',false);await render(id);}
-    catch(error){if(!live()||activeId!==id)return;fresh=false;result.setAttribute('data-stale','true');say(explain(error)+' No successful current state is assumed. Refresh this deployment before any further action; the old revision is not retried.');}
+   if(action==='retry')button.setAttribute('aria-describedby','deployment-retry-summary');
+   button.onclick=()=>{if(!live()||!button.isConnected||!panel.open||!fresh||readBusy||actionBusy||createBusy||job!==original||activeId!==id)return;invalidateView();actionBusy=true;if(action==='retry')retryReceipt.textContent='';sync();say('Requesting '+action+' against the observed original revision…',false);
+    void(async()=>{try{const receipt=await serialized('/'+encodeURIComponent(id)+'/'+action,JSON.stringify({revision:original.revision}));if(!live()||activeId!==id)return;if(receipt?.id!==id||receipt.revision!==original.revision+1||receipt.state!==(action==='pause'?'Paused':action==='stop'?'Stopped':'Queued'))throw Error('DEPLOYMENT_ACTION_UNCONFIRMED');receiptFloors.set(id,Math.max(receiptFloors.get(id)||0,receipt.revision));
+     if(action==='retry')retryReceipt.textContent='Retry receipt confirmed · Deployment '+id+' · Revision '+receipt.revision+'. The failed items were queued. Refresh this deployment for current progress.';
+     say('State-change receipt confirmed. Reading current item state…',false);await render(id);}
+    catch(error){if(!live()||activeId!==id)return;fresh=false;result.setAttribute('data-stale','true');
+     if(denied(error))clearProtected();
+     const guidance=action==='retry' && (error as {status?:number})?.status===409
+      ?'Retry requires the original legitimate session, current membership and unchanged saved revisions. Check the failed identities for conflicts. Stop/review remaining items only when currently authorized.':explain(error);
+     say(guidance+' No successful current state is assumed. Refresh this deployment before any further action; the old revision is not retried.');}
     finally{if(live()){actionBusy=false;sync();armPoll();}}})();
    };result.append(button);
   }
@@ -79,12 +118,15 @@ export function bindDeployment(request:Request):void{
  async function render(id:string){
   if(!live()||!panel.open)return;stopTimer();const own=++readVersion;readBusy=true;fresh=false;sync();result.setAttribute('data-stale','true');say('Reading deployment '+id+'. Prior item state remains stale.',false);
   try{const value=await request(collection+'/'+encodeURIComponent(id));if(!live()||own!==readVersion||activeId!==id)return;observe(value,id,own);}
-  catch(error){if(!live()||own!==readVersion||activeId!==id)return;fresh=false;result.setAttribute('data-stale','true');if([401,403,404].includes((error as {status:number})?.status))result.replaceChildren();say(explain(error)+' Deployment ID '+id+' is retained. Use Refresh current deployment or Open deployment; no creation is repeated.');}
+  catch(error){if(!live()||own!==readVersion||activeId!==id)return;fresh=false;result.setAttribute('data-stale','true');if(denied(error))clearProtected();
+   const unavailable=error instanceof Error && ['DEPLOYMENT_OBSERVATION_UNAVAILABLE','DEPLOYMENT_REVIEW_UNAVAILABLE'].includes(error.message);
+   const guidance=unavailable?'The returned deployment is incomplete, inconsistent or older than the last observed revision. Actions remain disabled.':explain(error);
+   say(guidance+' Deployment ID '+id+' is retained. Use Refresh current deployment or Open deployment; no creation is repeated.');}
   finally{if(live()&&own===readVersion){readBusy=false;sync();armPoll();}}
  }
  function armPoll(){stopTimer();if(live()&&fresh&&panel.open&&activeId&&!readBusy&&!actionBusy&&!createBusy&&['Queued','Running'].includes(job?.state)){const version=readVersion,id=activeId;timer=setTimeout(()=>{timer=undefined;if(live()&&panel.open&&version===readVersion&&activeId===id)void render(id);},1000);}}
- const open=(id:string)=>{if(!live()||createBusy)return;if(!validId(id)){say('Enter the original scoped deployment ID. No request was sent.');return;}invalidateView();activeId=id;(lookup.elements.namedItem('id')as HTMLInputElement).value=id;prepared=null;draftVersion++;sync();void render(id);};
- panel.ontoggle=()=>{if(!live())return;if(!panel.open){invalidateView();return;}if(!loaded)void loadInventory();if(activeId)void render(activeId);};
+ const open=(id:string)=>{if(!live()||createBusy||actionBusy)return;if(!validId(id)){say('Enter the original scoped deployment ID. No request was sent.');return;}invalidateView();if(id!==activeId){job=null;retryReceipt.textContent='';result.replaceChildren();}activeId=id;(lookup.elements.namedItem('id')as HTMLInputElement).value=id;prepared=null;draftVersion++;sync();void render(id);};
+ panel.ontoggle=()=>{if(!live())return;if(!panel.open){invalidateView();return;}if(!loaded)void loadInventory();if(activeId&&!actionBusy)void render(activeId);};
  find('deployment-inventory-retry').onclick=()=>{void loadInventory();};
  read.onclick=()=>{if(live()&&activeId&&!createBusy&&!actionBusy)void render(activeId);};
  form.oninput=()=>{if(pending||createBusy||actionBusy)return;invalidatePreview();say('Draft changed. Preview again before any new creation. Any known deployment ID remains in Open deployment.',false);};
@@ -99,11 +141,11 @@ export function bindDeployment(request:Request):void{
  lookup.onsubmit=event=>{event.preventDefault();open((lookup.elements.namedItem('id')as HTMLInputElement).value);};
  start.onclick=async()=>{
   if(!live()||createBusy||actionBusy||(!pending&&!prepared))return;const resolving=!!pending;pending??=prepared;const original=pending!;createBusy=true;invalidateView();sync();say(resolving?'Resolving the exact original deployment body and key…':'Submitting the reviewed deployment once…',false);
-  try{const receipt=await serialized('',original.body,original.key);if(!live())return;if(!validId(receipt?.id)||receipt.state!=='Queued'||receipt.revision!==1||receipt.count!==original.count)throw Error('DEPLOYMENT_RECEIPT_UNCONFIRMED');receiptFloors.set(receipt.id,Math.max(receiptFloors.get(receipt.id)||0,receipt.revision));pending=null;prepared=null;activeId=receipt.id;(lookup.elements.namedItem('id')as HTMLInputElement).value=receipt.id;created.textContent='Creation receipt confirmed · Deployment '+receipt.id+'. Retain this ID; it is not a completed item or connection result.';createBusy=false;sync();await render(receipt.id);}
+  try{const receipt=await serialized('',original.body,original.key);if(!live())return;if(!validId(receipt?.id)||receipt.state!=='Queued'||receipt.revision!==1||receipt.count!==original.count)throw Error('DEPLOYMENT_RECEIPT_UNCONFIRMED');receiptFloors.set(receipt.id,Math.max(receiptFloors.get(receipt.id)||0,receipt.revision));pending=null;prepared=null;activeId=receipt.id;retryReceipt.textContent='';(lookup.elements.namedItem('id')as HTMLInputElement).value=receipt.id;created.textContent='Creation receipt confirmed · Deployment '+receipt.id+'. Retain this ID; it is not a completed item or connection result.';createBusy=false;sync();await render(receipt.id);}
   catch(error){if(!live())return;const rejected=!resolving&&[400,401,403,404,422].includes((error as {status:number})?.status);if(rejected){pending=null;prepared=null;}say(explain(error)+(rejected?' Creation was rejected. Your draft remains; refresh choices and preview again before a separate submission.':' Submission remains unconfirmed. Keep this tab open; resolve only the original body/key, or open a known original ID. Do not replace it with a new preview.'));}
   finally{if(live()){createBusy=false;sync();}}
  };
  const stop=()=>{disposed=true;stopTimer();readVersion++;inventoryVersion++;draftVersion++;};
- const unlisten=onCurrentAuthUnavailable(()=>{if(live()){result.replaceChildren();created.textContent='';status.textContent='Current access changed. Do not adopt another session to bypass an original-authority denial; restore legitimate access and inspect the retained original ID.';panel.querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLButtonElement>('input,select,button').forEach(control=>control.disabled=true);}stop();});
+ const unlisten=onCurrentAuthUnavailable(()=>{if(live()){clearProtected();status.textContent='Current access changed. Do not adopt another session to bypass an original-authority denial; restore legitimate access and inspect the retained original ID.';panel.querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLButtonElement>('input,select,button').forEach(control=>control.disabled=true);}stop();});
  disposeDeployment=()=>{stop();unlisten();};sync();
 }
