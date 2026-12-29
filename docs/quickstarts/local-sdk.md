@@ -149,3 +149,12 @@ resumed loops, third-page refusals and consumer stop with actual SDKs and
 controlled transports, plus affected typed detail regressions. These checks do
 not run live HTTP/IAM, server cursor SQL, native clients or an installed-package
 matrix; existing historical receipts keep their original scopes.
+
+## Read retained sanitized offline traces
+
+The [retained trace SDK quickstart](retained-offline-traces.md) provides exact
+Python/TS read-only examples for the existing `traceImports.list/get/export`
+operations. It distinguishes the single truncated 200-record window from cursor
+paging, verifies scoped retained bundle bytes against selected metadata, and
+keeps export entitlement separate. It adds no raw payload processing, dispatch,
+write/review/delete, live-account or installed-package qualification.

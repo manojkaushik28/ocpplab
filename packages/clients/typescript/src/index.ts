@@ -21,6 +21,19 @@ export interface SessionMeasurementDownload {
  readonly availablePoints:number;
  readonly truncated:boolean;
 }
+export interface TraceImportRecord {
+ readonly format:'local-offline-trace-record@1';readonly id:string;readonly workspaceId:string;readonly environmentId:string;readonly revision:number;
+ readonly state:'Quarantined'|'Reviewed';readonly evidenceState:'Available'|'Expired'|'Deleted';readonly protocol:'OCPP1.6J'|'OCPP2.0.1';
+ readonly createdBy:string;readonly createdAt:string;readonly expiresAt:string;readonly reviewedBy:string|null;readonly reviewedAt:string|null;readonly deletedAt:string|null;readonly expiredAt:string|null;
+ readonly digest:string;readonly byteLength:number;readonly eventCount:number;readonly connections:number;readonly rpcAliases:number;readonly timestampRegressions:number;
+ readonly coverage:'EnvelopeAndCorrelationOnly';readonly payloadPolicy:'AllBodiesOmitted';readonly validation:'WireSchemaNotValidated';readonly clock:'DeclaredUnverifiedUTC';readonly deviceEffect:'NotEvaluated';readonly testAcceptance:'NotEvaluated';
+}
+export interface TraceImportList {items:TraceImportRecord[];limit:200;truncated:boolean;}
+export interface TraceImportDetail {record:TraceImportRecord;bundle:string;}
+export interface TraceEnvelopeDownload {
+ readonly importId:string;readonly workspaceId:string;readonly environmentId:string;readonly selectedRevision:number;readonly digest:string;
+ readonly fileName:string;readonly mediaType:'application/json';readonly data:Uint8Array;
+}
 export type SessionTransactionState='Start failed'|'Start rejected'|'Start unconfirmed'|'Start acknowledged'|'Stop failed'|'Stop unconfirmed'|'Stop acknowledged'|'No retained stop acknowledgment';
 export type SessionRunState='Queued'|'Running'|'Passed'|'Failed'|'TimedOut'|'Cancelled'|'InfrastructureError'|'Skipped';
 export interface SessionHistoryQuery {stationId?:string;
@@ -110,6 +123,62 @@ function canonicalSessionRange(input:string|undefined):string|null {
   throw new LabError('INVALID_RESPONSE','Session selected range cannot be matched.');
  }
  return date.toISOString();
+}
+const TRACE_POLICIES={coverage:'EnvelopeAndCorrelationOnly',payloadPolicy:'AllBodiesOmitted',validation:'WireSchemaNotValidated',clock:'DeclaredUnverifiedUTC'}as const;
+const TRACE_ACTIONS={
+ 'OCPP1.6J':['BootNotification','Heartbeat','StatusNotification','Authorize','StartTransaction','MeterValues','StopTransaction'],
+ 'OCPP2.0.1':['BootNotification','Heartbeat','Authorize','StatusNotification','TransactionEvent','Reset','ChangeAvailability','GetVariables','SetVariables']
+};
+const TRACE_EVENT_KEYS=['ordinal','line','connection','direction','rpc','kind','action','correlation','observedAt','relativeMicros','payload','errorDescription'];
+const TRACE_RECORD_KEYS=['format','id','workspaceId','environmentId','revision','state','evidenceState','protocol','createdBy','createdAt','expiresAt','reviewedBy','reviewedAt','deletedAt','expiredAt','digest','byteLength','eventCount','connections','rpcAliases','timestampRegressions',...Object.keys(TRACE_POLICIES),'deviceEffect','testAcceptance'];
+const TRACE_ID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+function traceInvalid():never {throw new LabError('INVALID_RESPONSE','Retained sanitized trace identity, shape or integrity did not match.');}
+function traceExact(value:unknown,keys:string[]):asserts value is Record<string,any> {
+ if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==keys.length||Object.keys(value).some(key=>!keys.includes(key)))traceInvalid();
+}
+function traceInteger(value:unknown,minimum:number,maximum:number):boolean {return typeof value==='number'&&Number.isSafeInteger(value)&&value>=minimum&&value<=maximum;}
+function checkedTraceRecord(value:unknown,workspace:string,environment:string):TraceImportRecord {
+ traceExact(value,TRACE_RECORD_KEYS);
+ if(value.format!=='local-offline-trace-record@1'||typeof value.id!=='string'||TRACE_ID.exec(value.id)?.[0]!==value.id||
+  value.workspaceId!==workspace||value.environmentId!==environment||!traceInteger(value.revision,1,2147483647)||
+  !['Quarantined','Reviewed'].includes(value.state)||!['Available','Expired','Deleted'].includes(value.evidenceState)||
+  !Object.hasOwn(TRACE_ACTIONS,value.protocol)||typeof value.digest!=='string'||/^[a-f0-9]{64}$/.exec(value.digest)?.[0]!==value.digest)traceInvalid();
+ for(const[key,expected]of Object.entries({...TRACE_POLICIES,deviceEffect:'NotEvaluated',testAcceptance:'NotEvaluated'}))if(value[key]!==expected)traceInvalid();
+ for(const key of ['createdBy','createdAt','expiresAt'])if(typeof value[key]!=='string'||!value[key].length||value[key].length>128)traceInvalid();
+ for(const key of ['reviewedBy','reviewedAt','deletedAt','expiredAt'])if(value[key]!==null&&(typeof value[key]!=='string'||!value[key].length||value[key].length>128))traceInvalid();
+ for(const[key,min,max]of [['byteLength',1,16777216],['eventCount',1,8192],['connections',1,8192],['rpcAliases',1,8192],['timestampRegressions',0,8191]]as const)if(!traceInteger(value[key],min,max))traceInvalid();
+ return value as unknown as TraceImportRecord;
+}
+async function checkedTraceEnvelope(value:unknown,record:TraceImportRecord,signal?:AbortSignal):Promise<Uint8Array> {
+ traceExact(value,['format','protocol',...Object.keys(TRACE_POLICIES),'events','connections','rpcAliases','timestampRegressions']);
+ if(value.format!=='local-offline-trace-envelope@1'||value.protocol!==record.protocol)traceInvalid();
+ for(const[key,expected]of Object.entries(TRACE_POLICIES))if(value[key]!==expected)traceInvalid();
+ if(!Array.isArray(value.events)||value.events.length<1||value.events.length>8192||value.events.length!==record.eventCount)traceInvalid();
+ const connections=new Set<string>(),rpcs=new Set<string>(),events:Record<string,unknown>[]=[];
+ for(const[index,event]of value.events.entries()) {
+  traceExact(event,TRACE_EVENT_KEYS);
+  if(event.ordinal!==index+1||event.line!==index+2||!['StationToCSMS','CSMSToStation'].includes(event.direction)||
+   !['Call','Result','Error'].includes(event.kind)||!['Call','Matched','Orphan','Duplicate'].includes(event.correlation)||
+   event.action!==null&&!TRACE_ACTIONS[record.protocol].includes(event.action)||event.payload!=='Omitted'||event.errorDescription!=='Omitted')traceInvalid();
+  for(const[key,prefix,seen]of [['connection','connection',connections],['rpc','rpc',rpcs]]as const) {
+   const alias=event[key];const matched=typeof alias==='string'?new RegExp('^'+prefix+'-[1-9][0-9]{0,3}$').exec(alias):null;
+   if(!matched||matched[0]!==alias||Number(alias.split('-')[1])>8192)traceInvalid();seen.add(alias);
+  }
+  if(event.observedAt!==null&&(typeof event.observedAt!=='string'||/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?Z$/.exec(event.observedAt)?.[0]!==event.observedAt))traceInvalid();
+  if(event.relativeMicros!==null&&(typeof event.relativeMicros!=='string'||event.relativeMicros.length>32||/^-?(?:0|[1-9][0-9]*)$/.exec(event.relativeMicros)?.[0]!==event.relativeMicros))traceInvalid();
+  events.push(Object.fromEntries(TRACE_EVENT_KEYS.map(key=>[key,event[key]])));
+ }
+ if(value.connections!==connections.size||value.rpcAliases!==rpcs.size)traceInvalid();
+ for(const key of ['connections','rpcAliases','timestampRegressions']as const)if(value[key]!==record[key])traceInvalid();
+ const canonical={format:value.format,protocol:value.protocol,...TRACE_POLICIES,events,connections:value.connections,rpcAliases:value.rpcAliases,timestampRegressions:value.timestampRegressions};
+ const data=new TextEncoder().encode(JSON.stringify(canonical));
+ if(data.length!==record.byteLength)traceInvalid();
+ if(!globalThis.crypto?.subtle)throw new LabError('CLIENT_CONFIG','SHA-256 verification is unavailable; sanitized data was not returned.');
+ checkRequestSignal(signal);
+ const digest=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',data));
+ checkRequestSignal(signal);
+ if(Array.from(digest,byte=>byte.toString(16).padStart(2,'0')).join('')!==record.digest)traceInvalid();
+ return data;
 }
 export function requireCompletePass(run:Run):void {
  if(run.state!=='Passed' || run.gate!=='Passed' || !['Complete','NotNeeded'].includes(run.cleanup) || run.evidenceState!=='Available' || !run.checks?.length || run.checks.some(c=>!c.passed || !c.frameSequence)) throw new LabError('RUN_GATE_BLOCKED','Run did not satisfy execution, evidence and cleanup gates.');
@@ -355,6 +424,34 @@ export class Client {
   get:(id:string,range:{from?:string;to?:string}={},signal?:AbortSignal)=>this.sessionHistoryGet(id,range,signal),
   downloadMeasurements:(id:string,range:{from?:string;to?:string}={},signal?:AbortSignal)=>this.downloadSessionMeasurements(id,range,signal)
  };
+ private checkTraceContext(context:string):void {
+  if(context!==this.sessionContext())throw new LabError('CLIENT_CONTEXT_CHANGED','Trace scope changed; begin a separate explicit read.');
+ }
+ async traceImportsList(signal?:AbortSignal):Promise<TraceImportList> {
+  const context=this.sessionContext();const value=await this.call<TraceImportList>('traceImports.list',{signal});this.checkTraceContext(context);
+  traceExact(value,['items','limit','truncated']);
+  if(value.limit!==200||typeof value.truncated!=='boolean'||!Array.isArray(value.items)||value.items.length>200||value.truncated&&value.items.length!==200)traceInvalid();
+  const ids=new Set<string>();
+  for(const item of value.items){const record=checkedTraceRecord(item,this.config.workspaceId,this.config.environmentId);if(ids.has(record.id))traceInvalid();ids.add(record.id);}
+  return value;
+ }
+ async traceImportsGet(id:string,signal?:AbortSignal):Promise<TraceImportDetail> {
+  if(typeof id!=='string'||TRACE_ID.exec(id)?.[0]!==id)throw new LabError('VALIDATION_FAILED','Use an original retained import ID.');
+  const context=this.sessionContext();const value=await this.call<TraceImportDetail>('traceImports.get',{id,signal});this.checkTraceContext(context);
+  traceExact(value,['record','bundle']);const record=checkedTraceRecord(value.record,this.config.workspaceId,this.config.environmentId);
+  if(record.id!==id||record.evidenceState!=='Available'||typeof value.bundle!=='string'||value.bundle.length>16777216)traceInvalid();
+  let decoded:unknown;try{decoded=JSON.parse(value.bundle);}catch{traceInvalid();}
+  const data=await checkedTraceEnvelope(decoded,record,signal);this.checkTraceContext(context);
+  if(new TextDecoder().decode(data)!==value.bundle)traceInvalid();return value;
+ }
+ async downloadTraceEnvelope(record:TraceImportRecord,signal?:AbortSignal):Promise<TraceEnvelopeDownload> {
+  const context=this.sessionContext();const selected=checkedTraceRecord({...record},this.config.workspaceId,this.config.environmentId);
+  if(selected.state!=='Reviewed'||selected.evidenceState!=='Available')throw new LabError('VALIDATION_FAILED','Select an available reviewed record; metadata never grants export access.');
+  const value=await this.call('traceImports.export',{id:selected.id,signal});this.checkTraceContext(context);
+  const data=await checkedTraceEnvelope(value,selected,signal);this.checkTraceContext(context);
+  return Object.freeze({importId:selected.id,workspaceId:selected.workspaceId,environmentId:selected.environmentId,selectedRevision:selected.revision,digest:selected.digest,fileName:'sanitized-trace-'+selected.id+'.json',mediaType:'application/json' as const,data});
+ }
+ readonly traceImports={list:(signal?:AbortSignal)=>this.traceImportsList(signal),get:(id:string,signal?:AbortSignal)=>this.traceImportsGet(id,signal),download:(record:TraceImportRecord,signal?:AbortSignal)=>this.downloadTraceEnvelope(record,signal)};
  readonly stations={list:(query:Record<string,string|number>={},signal?:AbortSignal)=>this.call<Page<Station>>('stations.list',{query,signal}),get:(id:string)=>this.call<Station>('stations.get',{id}),create:(body:{identity:string;modelRevisionId:string;targetRevisionId:string},idempotencyKey:string)=>this.call<Station>('stations.create',{body,idempotencyKey})};
  readonly suites={list:()=>this.call<Page>('suites.list'),create:(body:JsonRecord,idempotencyKey:string)=>this.call('suites.create',{body,idempotencyKey})};
  readonly runs={downloadReport:(id:string,options?:{signal?:AbortSignal})=>this.downloadRunReport(id,options),list:()=>this.call<Page<Run>>('runs.list'),get:(id:string)=>this.call<Run>('runs.get',{id}),create:(body:RunAdmission,idempotencyKey:string)=>this.call<Run>('runs.create',{body,idempotencyKey}),wait:(id:string,options?:{timeoutMs?:number;signal?:AbortSignal})=>this.waitRun(id,options),cancel:(id:string)=>this.call<Run>('runs.cancel',{id,body:{}}),frames:(id:string)=>this.call<Page>('runs.frames',{id}),report:(id:string,format:'json'|'junit'='json')=>this.call<JsonRecord|string>('runs.report',{id,query:{format}})};

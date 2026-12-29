@@ -1,5 +1,6 @@
 """EV Lab local SDK: explicit scoped credentials; no automatic mutation retries."""
 import json
+import hashlib
 import time
 import math
 import threading
@@ -263,6 +264,152 @@ class SessionHistory:
             value['range']['from'],value['range']['to'],returned,available,measurements['truncated'])
 
 
+class TraceImportRecord(TypedDict):
+    format:Literal['local-offline-trace-record@1']
+    id:str
+    workspaceId:str
+    environmentId:str
+    revision:int
+    state:Literal['Quarantined','Reviewed']
+    evidenceState:Literal['Available','Expired','Deleted']
+    protocol:Literal['OCPP1.6J','OCPP2.0.1']
+    createdBy:str
+    createdAt:str
+    expiresAt:str
+    reviewedBy:str|None
+    reviewedAt:str|None
+    deletedAt:str|None
+    expiredAt:str|None
+    digest:str
+    byteLength:int
+    eventCount:int
+    connections:int
+    rpcAliases:int
+    timestampRegressions:int
+    coverage:Literal['EnvelopeAndCorrelationOnly']
+    payloadPolicy:Literal['AllBodiesOmitted']
+    validation:Literal['WireSchemaNotValidated']
+    clock:Literal['DeclaredUnverifiedUTC']
+    deviceEffect:Literal['NotEvaluated']
+    testAcceptance:Literal['NotEvaluated']
+
+class TraceImportList(TypedDict):
+    items:list[TraceImportRecord]
+    limit:Literal[200]
+    truncated:bool
+
+class TraceImportDetail(TypedDict):
+    record:TraceImportRecord
+    bundle:str
+
+@dataclass(frozen=True)
+class TraceEnvelopeDownload:
+    import_id:str
+    workspace_id:str
+    environment_id:str
+    selected_revision:int
+    digest:str
+    file_name:str
+    media_type:Literal['application/json']
+    data:bytes
+
+_TRACE_POLICIES={'coverage':'EnvelopeAndCorrelationOnly','payloadPolicy':'AllBodiesOmitted','validation':'WireSchemaNotValidated','clock':'DeclaredUnverifiedUTC'}
+_TRACE_ACTIONS={'OCPP1.6J':('BootNotification','Heartbeat','StatusNotification','Authorize','StartTransaction','MeterValues','StopTransaction'),'OCPP2.0.1':('BootNotification','Heartbeat','Authorize','StatusNotification','TransactionEvent','Reset','ChangeAvailability','GetVariables','SetVariables')}
+_TRACE_EVENT_KEYS=('ordinal','line','connection','direction','rpc','kind','action','correlation','observedAt','relativeMicros','payload','errorDescription')
+
+def _trace_invalid():
+    raise LabError('INVALID_RESPONSE','Retained sanitized trace identity, shape or integrity did not match.')
+
+def _trace_exact(value,keys):
+    if not isinstance(value,dict)or set(value)!=set(keys):_trace_invalid()
+
+def _trace_integer(value,minimum,maximum):
+    return type(value)is int and minimum<=value<=maximum
+
+def _trace_record(value,workspace,environment):
+    _trace_exact(value,TraceImportRecord.__annotations__)
+    if (value['format']!='local-offline-trace-record@1' or not isinstance(value['id'],str)
+            or not re.fullmatch(r'[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}',value['id'])
+            or value['workspaceId']!=workspace or value['environmentId']!=environment
+            or not _trace_integer(value['revision'],1,2147483647)
+            or value['state']not in('Quarantined','Reviewed')or value['evidenceState']not in('Available','Expired','Deleted')
+            or not isinstance(value['protocol'],str)or value['protocol']not in _TRACE_ACTIONS or not isinstance(value['digest'],str)
+            or not re.fullmatch(r'[a-f0-9]{64}',value['digest'])):_trace_invalid()
+    for key,expected in {**_TRACE_POLICIES,'deviceEffect':'NotEvaluated','testAcceptance':'NotEvaluated'}.items():
+        if value[key]!=expected:_trace_invalid()
+    for key in('createdBy','createdAt','expiresAt'):
+        if not isinstance(value[key],str)or not 1<=len(value[key])<=128:_trace_invalid()
+    for key in('reviewedBy','reviewedAt','deletedAt','expiredAt'):
+        if value[key]is not None and(not isinstance(value[key],str)or not 1<=len(value[key])<=128):_trace_invalid()
+    for key,minimum,maximum in [('byteLength',1,16777216),('eventCount',1,8192),('connections',1,8192),('rpcAliases',1,8192),('timestampRegressions',0,8191)]:
+        if not _trace_integer(value[key],minimum,maximum):_trace_invalid()
+    return value
+
+def _trace_envelope(value,record):
+    _trace_exact(value,('format','protocol',*_TRACE_POLICIES,'events','connections','rpcAliases','timestampRegressions'))
+    if value['format']!='local-offline-trace-envelope@1'or value['protocol']!=record['protocol']:_trace_invalid()
+    for key,expected in _TRACE_POLICIES.items():
+        if value[key]!=expected:_trace_invalid()
+    events=value['events']
+    if not isinstance(events,list)or not 1<=len(events)<=8192 or len(events)!=record['eventCount']:_trace_invalid()
+    canonical_events=[];connections=set();rpcs=set()
+    for index,event in enumerate(events):
+        _trace_exact(event,_TRACE_EVENT_KEYS)
+        if (type(event['ordinal'])is not int or event['ordinal']!=index+1 or type(event['line'])is not int or event['line']!=index+2
+                or event['direction']not in('StationToCSMS','CSMSToStation')or event['kind']not in('Call','Result','Error')
+                or event['correlation']not in('Call','Matched','Orphan','Duplicate')
+                or event['action']is not None and event['action']not in _TRACE_ACTIONS[record['protocol']]
+                or event['payload']!='Omitted'or event['errorDescription']!='Omitted'):_trace_invalid()
+        for key,prefix,seen in [('connection','connection',connections),('rpc','rpc',rpcs)]:
+            if not isinstance(event[key],str)or not re.fullmatch(prefix+r'-[1-9][0-9]{0,3}',event[key])or int(event[key].split('-')[1])>8192:_trace_invalid()
+            seen.add(event[key])
+        if event['observedAt']is not None and(not isinstance(event['observedAt'],str)or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?Z',event['observedAt'])):_trace_invalid()
+        if event['relativeMicros']is not None and(not isinstance(event['relativeMicros'],str)or len(event['relativeMicros'])>32 or not re.fullmatch(r'-?(?:0|[1-9][0-9]*)',event['relativeMicros'])):_trace_invalid()
+        canonical_events.append({key:event[key]for key in _TRACE_EVENT_KEYS})
+    if (value['connections']!=len(connections)or value['rpcAliases']!=len(rpcs)
+            or any(type(value[key])is not int or value[key]!=record[key]for key in('connections','rpcAliases','timestampRegressions'))):_trace_invalid()
+    canonical={'format':value['format'],'protocol':value['protocol'],**_TRACE_POLICIES,'events':canonical_events,'connections':value['connections'],'rpcAliases':value['rpcAliases'],'timestampRegressions':value['timestampRegressions']}
+    data=json.dumps(canonical,ensure_ascii=False,separators=(',',':')).encode('utf8')
+    if len(data)!=record['byteLength']or hashlib.sha256(data).hexdigest()!=record['digest']:_trace_invalid()
+    return data
+
+class TraceImports:
+    def __init__(self,client):self.client=client
+    def context(self):return(self.client.base_url,self.client.workspace_id,self.client.environment_id)
+    def check(self,context):
+        if self.context()!=context:raise LabError('CLIENT_CONTEXT_CHANGED','Trace scope changed; begin a separate explicit read.')
+    def list(self)->TraceImportList:
+        context=self.context();value=self.client.call('traceImports.list');self.check(context)
+        _trace_exact(value,('items','limit','truncated'))
+        if (type(value['limit'])is not int or value['limit']!=200 or type(value['truncated'])is not bool
+                or not isinstance(value['items'],list)or len(value['items'])>200
+                or value['truncated']and len(value['items'])!=200):_trace_invalid()
+        identities=set()
+        for item in value['items']:
+            record=_trace_record(item,*context[1:])
+            if record['id']in identities:_trace_invalid()
+            identities.add(record['id'])
+        return value
+    def get(self,id:str)->TraceImportDetail:
+        if not isinstance(id,str)or not re.fullmatch(r'[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}',id):raise LabError('VALIDATION_FAILED','Use an original retained import ID.')
+        context=self.context();value=self.client.call('traceImports.get',id=id);self.check(context)
+        _trace_exact(value,('record','bundle'));record=_trace_record(value['record'],*context[1:])
+        if record['id']!=id or record['evidenceState']!='Available' or not isinstance(value['bundle'],str):_trace_invalid()
+        if len(value['bundle'])>16777216:_trace_invalid()
+        try:decoded=json.loads(value['bundle'])
+        except(ValueError,UnicodeError,RecursionError):_trace_invalid()
+        data=_trace_envelope(decoded,record)
+        if data.decode('utf8')!=value['bundle']:_trace_invalid()
+        return value
+    def download(self,record:TraceImportRecord)->TraceEnvelopeDownload:
+        if not isinstance(record,dict):_trace_invalid()
+        context=self.context();selected=_trace_record(dict(record),*context[1:])
+        if selected['state']!='Reviewed'or selected['evidenceState']!='Available':raise LabError('VALIDATION_FAILED','Select an available reviewed record; metadata never grants export access.')
+        value=self.client.call('traceImports.export',id=selected['id']);self.check(context)
+        data=_trace_envelope(value,selected)
+        return TraceEnvelopeDownload(selected['id'],context[1],context[2],selected['revision'],selected['digest'],'sanitized-trace-'+selected['id']+'.json','application/json',data)
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):
         raise LabError('REDIRECT_DENIED','API redirects are not followed with credentials.')
@@ -288,7 +435,7 @@ class Client:
         self.base_url,self.token,self.workspace_id,self.environment_id=base_url.rstrip('/'),token,workspace_id,environment_id
         self.origin=f'{url.scheme}://{url.netloc}';self.request_timeout=request_timeout
         self.opener=build_opener(ProxyHandler({}),NoRedirect())
-        self.session_history=SessionHistory(self);self.stations=Resource(self,'stations');self.suites=Resource(self,'suites');self.runs=Resource(self,'runs')
+        self.trace_imports=TraceImports(self);self.session_history=SessionHistory(self);self.stations=Resource(self,'stations');self.suites=Resource(self,'suites');self.runs=Resource(self,'runs')
     def call(self,operation_id,*,id=None,body=None,query=None,idempotency_key=None,headers=None):
         return self._call(operation_id,id=id,body=body,query=query,idempotency_key=idempotency_key,headers=headers)
     def _call(self,operation_id,*,id=None,body=None,query=None,idempotency_key=None,headers=None,_watch_deadline=None,_cancel_event=None,_download_report=False,_download_measurements=False):
