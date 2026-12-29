@@ -2,6 +2,7 @@ import {observedHealthScreen,bindObservedHealth} from './health_view.js';
 import {snapshotTraceScreen,bindTraceScreen,disposeTraceScreen} from './trace_view.js';
 export {disposeTraceScreen};
 import { base, api } from './context.js';
+import {onCurrentAuthUnavailable} from './auth.js';
 import { escapeHtml as e, statusBadge as badge } from '../website/src/bridge.js';
 
 type Request = (path: string, options?: RequestInit) => Promise<any>;
@@ -40,26 +41,161 @@ async function legacyHealthScreen(request: Request): Promise<string> {
     capacityView+`<section class="card console-panel" style="margin-top:20px"><div class="panel-heading"><h2>Recent local alerts</h2></div><p style="padding:0 24px" class="muted">At most ${snapshot.alertsLimit} recent problem runs. Each run appears once. Notification delivery: ${e(snapshot.alertDelivery)}.</p>${!snapshot.alerts.length ? '<div class="empty-state"><h3>No recorded problem runs</h3><p>This does not assert continuous charger uptime.</p></div>' : `<div class="table-scroll"><table><caption class="sr-only">Recent scoped run alerts</caption><thead><tr><th>Run</th><th>Outcome</th><th>Reason</th><th>Observed</th></tr></thead><tbody>${snapshot.alerts.map((a: any) => `<tr><td><a href="${base}/runs/${encodeURIComponent(a.runId)}">${e(a.runId.slice(0,8))}</a></td><td>${e(a.state)}</td><td>${e(a.code)}</td><td>${time(a.observedAt)}</td></tr>`).join('')}</tbody></table></div>`}</section><p class="muted">External CSMS and OCPI paths are not enabled. A stale or unknown observation is never presented as a healthy live connection.</p>`;
 }
 
+const policyFields = [
+  ['Online station ceiling','onlineStations'],['Concurrent runs','concurrentRuns'],
+  ['Run budget (seconds)','runSeconds'],['Step budget (seconds)','stepSeconds'],
+  ['Queue wait (seconds)','queueSeconds'],['Cleanup budget (seconds)','cleanupSeconds'],
+  ['Evidence retention (days)','evidenceDays'],['Audit retention (days)','auditDays'],
+  ['OCPP text frame bound (bytes)','frameBytes'],['Outstanding-call safety bound','outstandingRequests']
+] as const;
+const count = (value:unknown):value is number => typeof value==='number' && Number.isSafeInteger(value) && value>=0;
+const unavailable = () => new Error('Retention observation unavailable.');
+const categories = ['runsExpired','framesRemoved','auditRemoved'] as const;
+const extraCounts = [
+  ['derivedRemoved','expired AI evidence copy','expired AI evidence copies'],['eventsRemoved','event'],
+  ['caseReviewPayloadsPurged','case review payload'],['traceImportsPurged','trace import'],
+  ['testCostPayloadsPurged','test cost payload']
+] as const;
+function validateSweep(value:any){
+  if(!value || typeof value.completedAt!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?Z$/.test(value.completedAt)
+    || !Number.isFinite(Date.parse(value.completedAt))||!categories.every(key=>count(value[key]))) throw unavailable();
+  for(const [key] of extraCounts)if(Object.hasOwn(value,key)&&!count(value[key]))throw unavailable();
+  return value;
+}
+async function readRetention(request:Request,signal?:AbortSignal){
+  const data=await request(api+'/retention',{cache:'no-store',signal});
+  const p=data?.policy,c=data?.eligible;
+  if(!p||!c||typeof p.revision!=='string'||!p.revision||!policyFields.every(([,key])=>count(p[key]))
+    ||typeof data.automaticSweepEnabled!=='boolean'||!count(data.sweepIntervalSeconds)
+    ||typeof data.retainedSummary!=='string'||!count(c.eligibleRuns)||!count(c.eligibleDerived)||!count(c.eligibleAudit))throw unavailable();
+  if(data.lastSweep!==null)validateSweep(data.lastSweep);
+  const eligible=c.eligibleRuns>0||c.eligibleDerived>0||c.eligibleAudit>0;
+  const policy=`<h2>Pilot policy</h2><p class="muted">Revision ${e(p.revision)} · Read-only approved values</p>
+    <dl>${policyFields.map(([name,key])=>`<div class="kv"><dt>${name}</dt><dd>${p[key]}</dd></div>`).join('')}</dl>
+    <p class="muted">The runner uses connections owned by individual runs. Policy editing remains unavailable.</p>`;
+  const last=data.lastSweep;
+  const observation=`<p>${e(data.retainedSummary)}</p><dl>
+    <div class="kv"><dt>Automatic sweep</dt><dd>${data.automaticSweepEnabled?'Enabled':'Disabled'}</dd></div>
+    <div class="kv"><dt>Sweep interval</dt><dd>${data.sweepIntervalSeconds} seconds</dd></div>
+    <div class="kv"><dt>Eligible run evidence</dt><dd>${c.eligibleRuns}</dd></div>
+    <div class="kv"><dt>Expired AI evidence copies</dt><dd>${c.eligibleDerived}</dd></div>
+    <div class="kv"><dt>Eligible old audit records</dt><dd>${c.eligibleAudit}</dd></div>
+    <div class="kv"><dt>Last completed sweep</dt><dd>${time(last?.completedAt)}</dd></div>
+    </dl>${last?`<p class="muted">Last sweep: ${last.runsExpired} run evidence sets expired, ${last.framesRemoved} frames and ${last.auditRemoved} audit records removed.</p>`:''}`;
+  return {policy,observation,eligible};
+}
+
+const emptyRetention='No eligible run evidence, AI copies or audit records in this observation.';
+const accessDenied=(error:unknown)=>[401,403,404].includes((error as {status?:number})?.status??0)||(error as {code?:string})?.code==='MFA_REQUIRED';
 export async function settingsScreen(request: Request, role: string): Promise<string> {
-  const data = await request(api + '/retention');
-  const p = data.policy;
-  const values = [['Online station ceiling',p.onlineStations],['Concurrent runs',p.concurrentRuns],
-    ['Run budget (seconds)',p.runSeconds],['Step budget (seconds)',p.stepSeconds],['Queue wait (seconds)',p.queueSeconds],
-    ['Cleanup budget (seconds)',p.cleanupSeconds],['Evidence retention (days)',p.evidenceDays],['Audit retention (days)',p.auditDays],
-    ['OCPP text frame bound (bytes)',p.frameBytes],['Outstanding-call safety bound',p.outstandingRequests]];
-  return heading('Workspace settings', 'Approved local policy and actual retention activity.') + `<div class="grid2"><section class="card"><h2>Pilot policy</h2><p class="muted">Revision ${e(p.revision)} · Read-only approved values</p><dl>${values.map(([name,value]) => `<div class="kv"><dt>${e(name)}</dt><dd>${e(value)}</dd></div>`).join('')}</dl><p class="muted">The current runner uses run-owned connections; a persistent ten-station connection pool is not implemented. Policy editing remains unavailable.</p></section><section class="card"><h2>Evidence retention</h2><p>${e(data.retainedSummary)}</p><dl><div class="kv"><dt>Automatic sweep</dt><dd>${data.automaticSweepEnabled ? 'Enabled' : 'Disabled'}</dd></div><div class="kv"><dt>Sweep interval</dt><dd>${data.sweepIntervalSeconds} seconds</dd></div><div class="kv"><dt>Eligible run evidence</dt><dd>${data.eligible.eligibleRuns}</dd></div><div class="kv"><dt>Expired AI evidence copies</dt><dd>${data.eligible.eligibleDerived || 0}</dd></div><div class="kv"><dt>Eligible old audit records</dt><dd>${data.eligible.eligibleAudit}</dd></div><div class="kv"><dt>Last completed sweep</dt><dd>${time(data.lastSweep?.completedAt)}</dd></div></dl>${data.lastSweep ? `<p class="muted">Last sweep: ${data.lastSweep.runsExpired} run evidence sets expired, ${data.lastSweep.framesRemoved} frames and ${data.lastSweep.auditRemoved} audit records removed.</p>` : ''}<div class="alert warn">Expired payloads and audit records are removed under the approved policy. Download copies already saved outside the platform are not controlled by this service.</div>${role === 'Administrator' ? `<button class="button" style="margin-top:16px" id="sweep-retention" ${!data.eligible.eligibleRuns && !data.eligible.eligibleDerived && !data.eligible.eligibleAudit ? 'disabled' : ''}>Apply approved retention now</button><p role="status" id="retention-status"></p>` : '<p class="muted">Only an Administrator may request an immediate sweep. Scheduled retention runs independently.</p>'}</section></div>`;
+  let snapshot:Awaited<ReturnType<typeof readRetention>>|undefined,denied=false;
+  try{snapshot=await readRetention(request);}catch(error){denied=accessDenied(error);}
+  const message=denied?'Current access unavailable. Sign in again and refresh the workspace.'
+    :!snapshot?'Retention status unavailable. Refresh retention to read the current counts.'
+    :snapshot.eligible?'Current eligible counts loaded.':emptyRetention;
+  const action=role==='Administrator'
+    ? '<button class="button" type="button" id="sweep-retention" disabled>Apply approved retention now</button>'
+    : '<p class="muted">Only an Administrator may request an immediate sweep. Scheduled retention runs independently.</p>';
+  return heading('Workspace settings','Approved local policy and actual retention activity.')+
+    `<div class="grid2" id="retention-panel" data-eligible="${!!snapshot?.eligible}" data-denied="${denied}">
+      <section class="card" id="retention-policy">${snapshot?.policy??'<h2>Pilot policy</h2><p>Policy unavailable.</p>'}</section>
+      <section class="card">
+        <h2>Evidence retention</h2>
+        <div id="retention-observation">${snapshot?.observation??''}</div>
+        <div class="alert warn">Expired payloads and audit records are removed under the approved policy. Download copies already saved outside the platform are not controlled by this service.</div>
+        <div class="actions" style="margin-top:16px">${action}
+          <button class="button" type="button" id="read-retention" ${denied?'disabled':''}>Refresh retention</button>
+        </div>
+        <p role="status" tabindex="-1" id="retention-status">${message}</p>
+      </section>
+    </div>`;
+}
+function receiptText(value:any){
+  const result=validateSweep(value);
+  const label=(value:number,unit:string,plural=unit+'s')=>value+' '+(value===1?unit:plural);
+  const items=[label(result.runsExpired,'run evidence set')+' expired',label(result.framesRemoved,'frame')+' removed',label(result.auditRemoved,'audit record')+' removed'];
+  for(const [key,name,plural] of extraCounts)if(Object.hasOwn(result,key))items.push(label(result[key],name,plural)+' removed');
+  const empty=categories.every(key=>result[key]===0)&&extraCounts.every(([key])=>!Object.hasOwn(result,key)||result[key]===0);
+  return 'Sweep completed at '+result.completedAt+'. '+(empty?'All reported removal counts are zero. ':items.join(', ')+'. ');
+}
+let disposeRetention:(()=>void)|undefined;
+function bindRetention(request:Request,panel:HTMLElement){
+  const roleButton=panel.querySelector<HTMLButtonElement>('#sweep-retention');
+  const read=panel.querySelector<HTMLButtonElement>('#read-retention')!;
+  const refresh=document.querySelector<HTMLButtonElement>('#refresh-operations');
+  const message=panel.querySelector<HTMLElement>('#retention-status')!;
+  const observation=panel.querySelector<HTMLElement>('#retention-observation')!;
+  const policy=panel.querySelector<HTMLElement>('#retention-policy')!;
+  const route=location.pathname,controller=new AbortController(),options={signal:controller.signal};
+  let eligible=panel.dataset.eligible==='true',busy=false,denied=panel.dataset.denied==='true',receipt='';
+  const active=()=>!controller.signal.aborted&&panel.isConnected&&location.pathname===route;
+  const sync=()=>{
+    if(roleButton)roleButton.disabled=busy||denied||!eligible;
+    read.disabled=busy||denied;
+    if(refresh)refresh.disabled=busy;
+    panel.setAttribute('aria-busy',String(busy));
+  };
+  function say(text:string,focus=true){
+    message.textContent=receipt+text;
+    if(focus)message.focus();
+  }
+  function invalidate(){
+    eligible=false;
+    observation.replaceChildren();
+  }
+  function revoke(){
+    denied=true;busy=false;receipt='';invalidate();policy.replaceChildren();
+    say('Current access unavailable. Sign in again and refresh the workspace.');sync();
+  }
+  const clearAccess=()=>{if(active())revoke();dispose();};
+  const unlisten=onCurrentAuthUnavailable(clearAccess);
+  function dispose(){
+    controller.abort();unlisten();
+    if(disposeRetention===dispose)disposeRetention=undefined;
+  }
+  disposeRetention=dispose;
+  panel.ownerDocument.defaultView?.addEventListener('pagehide',clearAccess,options);
+  async function load(){
+    const snapshot=await readRetention(request,controller.signal);
+    if(!active()||denied)return;
+    policy.innerHTML=snapshot.policy;observation.innerHTML=snapshot.observation;
+    eligible=snapshot.eligible;
+    say(eligible?'Eligible counts refreshed. Review the current counts before starting another batch.':emptyRetention);
+  }
+  async function perform(sweep:boolean){
+    if(!active()||busy||denied||(sweep&&(!roleButton||!eligible)))return;
+    busy=true;invalidate();sync();
+    if(sweep)receipt='';
+    say(sweep?'Applying the approved age limits…':'Reading current retention counts…',false);
+    try{
+      if(sweep){
+        const result=await request(api+'/retention/sweep',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',signal:controller.signal});
+        if(!active()||denied)return;
+        receipt=receiptText(result);
+        say('Checking remaining eligible counts…',false);
+      }
+      await load();
+    }catch(error){
+      if(!active()||denied)return;
+      if(accessDenied(error)){revoke();return;}
+      if(sweep&&!receipt){
+        const code=(error as {status?:number})?.status;
+        receipt=code===400||code===422?'Sweep request rejected. ':'Sweep outcome unconfirmed. ';
+      }
+      say('Current counts are unavailable. Use Refresh retention to read them before taking another action.');
+    }finally{if(active()){busy=false;sync();}}
+  }
+  read.addEventListener('click',()=>void perform(false),options);
+  roleButton?.addEventListener('click',()=>void perform(true),options);
+  sync();
 }
 
 export function bindOperations(request: Request, refresh: () => Promise<void>): void {
+  disposeRetention?.();
   if(bindObservedHealth(request))return;
   if(document.querySelector('#trace-investigation')){bindTraceScreen(request);return;}
   document.querySelector('#refresh-operations')?.addEventListener('click',refresh);
-  document.querySelector<HTMLButtonElement>('#sweep-retention')?.addEventListener('click', async event => {
-    const button = event.currentTarget as HTMLButtonElement;
-    const message = document.querySelector<HTMLElement>('#retention-status')!;
-    button.disabled = true; message.textContent = 'Applying the approved age limits…';
-    try { await request(api+'/retention/sweep',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}); await refresh(); }
-    catch (error) { message.textContent = error instanceof Error ? error.message : 'Retention is unavailable.'; button.disabled = false; }
-  });
+  const retention=document.querySelector<HTMLElement>('#retention-panel');
+  if(retention)bindRetention(request,retention);
 }
 import {validationLabel} from './evidence_view.js';
