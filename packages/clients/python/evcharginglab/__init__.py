@@ -29,6 +29,21 @@ class RunReportDownload:
     evidence_complete:bool
 
 
+@dataclass(frozen=True)
+class SessionMeasurementDownload:
+    session_id:str
+    workspace_id:str
+    environment_id:str
+    file_name:str
+    media_type:Literal['application/json']
+    data:bytes
+    from_capture:str|None
+    to_capture:str|None
+    returned_points:int
+    available_points:int
+    truncated:bool
+
+
 SessionRunState=Literal['Queued','Running','Passed','Failed','TimedOut','Cancelled','InfrastructureError','Skipped']
 SessionTransactionState=Literal['Start failed','Start rejected','Start unconfirmed','Start acknowledged','Stop failed','Stop unconfirmed','Stop acknowledged','No retained stop acknowledgment']
 SessionHistoryQuery=TypedDict('SessionHistoryQuery',{'stationId':str,'runId':str,'runState':SessionRunState,'transactionState':SessionTransactionState,'from':str,'to':str,'limit':int,'cursor':str},total=False)
@@ -178,6 +193,9 @@ class SessionHistory:
             raise LabError('VALIDATION_FAILED','Detail accepts only the measurement range.')
         context=self.context()
         value=self.client.call('sessionhistory.get',id=id,query=selected)
+        return self._detail(value,id,selected,context)
+
+    def _detail(self,value,id,selected,context):
         self.check(value,context)
         summary=value.get('summary')
         measurements=value.get('measurements')
@@ -194,6 +212,37 @@ class SessionHistory:
             if name not in returned_range or returned_range[name]!=self.canonical_range(selected.get(name)):
                 raise LabError('INVALID_RESPONSE','Session returned range changed.')
         return value
+
+
+    def download_measurements(self,id:str,range:dict[str,str]|None=None)->SessionMeasurementDownload:
+        """One entitled export, exact JSON bytes in memory; never save or retry."""
+        if not isinstance(id,str)or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}',id):
+            raise LabError('VALIDATION_FAILED','A valid original session ID is required.')
+        if range is not None and not isinstance(range,dict):
+            raise LabError('VALIDATION_FAILED','Export accepts only the measurement range.')
+        selected=dict(range or {})
+        if any(key not in('from','to')for key in selected):
+            raise LabError('VALIDATION_FAILED','Export accepts only the measurement range.')
+        try:
+            bounds={key:self.canonical_range(selected.get(key)) for key in('from','to')}
+        except LabError:
+            raise LabError('VALIDATION_FAILED','Use valid UTC capture range boundaries.')from None
+        if any(not isinstance(value,str)for value in selected.values())or (bounds['from']is not None and bounds['to']is not None and bounds['from']>bounds['to']):
+            raise LabError('VALIDATION_FAILED','Use an ordered UTC capture range.')
+        context=self.context()
+        data,value=self.client._call('sessionhistory.export',id=id,query=selected,_download_measurements=True)
+        self._detail(value,id,selected,context)
+        measurements=value['measurements']
+        returned=value['range']['returnedPoints']
+        available=value['range'].get('availablePoints')
+        if (measurements.get('revision')!='local-session-measurements@1'
+                or measurements.get('units')!={'energy':'Wh','power':'W'}
+                or type(measurements.get('truncated'))is not bool
+                or type(available)is not int or not returned<=available<=2048):
+            raise LabError('INVALID_RESPONSE','Session export measurement metadata is unavailable.')
+        return SessionMeasurementDownload(id,context[1],context[2],
+            'session-'+id+'-measurements.json','application/json',data,
+            value['range']['from'],value['range']['to'],returned,available,measurements['truncated'])
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -224,7 +273,7 @@ class Client:
         self.session_history=SessionHistory(self);self.stations=Resource(self,'stations');self.suites=Resource(self,'suites');self.runs=Resource(self,'runs')
     def call(self,operation_id,*,id=None,body=None,query=None,idempotency_key=None,headers=None):
         return self._call(operation_id,id=id,body=body,query=query,idempotency_key=idempotency_key,headers=headers)
-    def _call(self,operation_id,*,id=None,body=None,query=None,idempotency_key=None,headers=None,_watch_deadline=None,_cancel_event=None,_download_report=False):
+    def _call(self,operation_id,*,id=None,body=None,query=None,idempotency_key=None,headers=None,_watch_deadline=None,_cancel_event=None,_download_report=False,_download_measurements=False):
         _watch_check(_watch_deadline,_cancel_event)
         download_scope=(self.workspace_id,self.environment_id)
         op=next((o for o in OPERATIONS if o['id']==operation_id),None)
@@ -267,16 +316,18 @@ class Client:
             text=response.read(limit+1)
             _watch_check(_watch_deadline,_cancel_event)
             if len(text)>limit:raise LabError('RESULT_TOO_LARGE','Narrow the requested evidence.')
-            if _download_report:
+            if _download_report or _download_measurements:
                 try:value=json.loads(text.decode('utf8'))
-                except (ValueError,UnicodeError):raise LabError('INVALID_RESPONSE','Unreadable UTF-8 report response.',response.status)from None
+                except (ValueError,UnicodeError):raise LabError('INVALID_RESPONSE','Unreadable UTF-8 session export response.' if _download_measurements else 'Unreadable UTF-8 report response.',response.status)from None
             else:value=None
-            try:value=value if _download_report else json.loads(text)
+            try:value=value if _download_report or _download_measurements else json.loads(text)
             except (ValueError,UnicodeError):
                 if response.status<400 and operation_id=='runs.report' and query.get('format')=='junit':return text.decode()
                 raise LabError('INVALID_RESPONSE','Unreadable API response.',response.status)
             if response.status>=400:
                 e=value.get('error',{});raise LabError(e.get('code','API_ERROR'),e.get('message','Request rejected.'),response.status,e.get('fieldErrors'),e.get('requestId',''),e.get('retryable',False))
+            if _download_measurements:
+                return bytes(text),value
             if _download_report:
                 manifest=value.get('manifest')if isinstance(value,dict)else None
                 scope=manifest.get('scope')if isinstance(manifest,dict)else None
@@ -287,6 +338,8 @@ class Client:
     def download_run_report(self,id):
         """Prepare one authorized JSON report in memory; never write a file."""
         return self._call('runs.report',id=id,query={'format':'json'},_download_report=True)
+    def download_session_measurements(self,id:str,range:dict[str,str]|None=None)->SessionMeasurementDownload:
+        return self.session_history.download_measurements(id,range)
     def pages(self,operation_id,**query):
         op=next((o for o in OPERATIONS if o['id']==operation_id),None)
         if not op or not op.get('paginated'):raise LabError('VALIDATION_FAILED','Operation is not paginated.')

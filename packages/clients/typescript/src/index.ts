@@ -8,6 +8,19 @@ export type CiTrigger={kind:'ci';provider:string;pipelineId:string;executionId:s
 export type RunAdmission={stationId:string;suiteRevisionId:string;seed:number;inputs?:Record<string,number>;caseId?:string;caseSelection?:'none';authorizationSelection?:{catalogRevisionId:string;alias:string};trigger?:CiTrigger;catalogCase?:{catalogRevision:'evlab-original-regressions@1';caseId:'registration-heartbeat'|'internal-charge'|'authorization-rejection'}};
 export interface Run extends JsonRecord {id:string;state:string;gate:string;cleanup:string;evidenceState:string;checks:{passed:boolean;frameSequence?:string|number|null}[];}
 export interface RunReportDownload {readonly runId:string;readonly workspaceId:string;readonly environmentId:string;readonly fileName:string;readonly mediaType:'application/json';readonly data:Uint8Array;readonly gate:'Passed'|'Blocked';readonly evidenceComplete:boolean;}
+export interface SessionMeasurementDownload {
+ readonly sessionId:string;
+ readonly workspaceId:string;
+ readonly environmentId:string;
+ readonly fileName:string;
+ readonly mediaType:'application/json';
+ readonly data:Uint8Array;
+ readonly fromCapture:string|null;
+ readonly toCapture:string|null;
+ readonly returnedPoints:number;
+ readonly availablePoints:number;
+ readonly truncated:boolean;
+}
 export type SessionTransactionState='Start failed'|'Start rejected'|'Start unconfirmed'|'Start acknowledged'|'Stop failed'|'Stop unconfirmed'|'Stop acknowledged'|'No retained stop acknowledgment';
 export type SessionRunState='Queued'|'Running'|'Passed'|'Failed'|'TimedOut'|'Cancelled'|'InfrastructureError'|'Skipped';
 export interface SessionHistoryQuery {stationId?:string;
@@ -64,7 +77,8 @@ export interface SessionMeasurementPoint {ordinal:number;
  }
 export interface SessionHistoryDetail extends JsonRecord {id:string;
  summary:SessionSummary;
- measurements:{points:SessionMeasurementPoint[];
+ measurements:{revision?:string;
+ points:SessionMeasurementPoint[];
  truncated:boolean;
  units:{energy:'Wh';
  power:'W'};
@@ -98,7 +112,7 @@ export class Client {
   this.baseUrl=url.href.replace(/\/$/,'');
  }
  async call<T=JsonRecord>(operationId:OperationId,options:RequestOptions={}):Promise<T> {return this.request<T>(operationId,options);}
- private async request<T>(operationId:OperationId,options:RequestOptions,downloadReport=false):Promise<T> {
+ private async request<T>(operationId:OperationId,options:RequestOptions,downloadReport=false,downloadMeasurements=false):Promise<T> {
   const requestedScope={workspaceId:this.config.workspaceId,environmentId:this.config.environmentId};
   const op=OPERATIONS.find(op=>op.id===operationId) as any;
   if(!op)throw new LabError('UNKNOWN_OPERATION','Operation is absent from the released catalog.');
@@ -141,9 +155,10 @@ export class Client {
    if(reader)while(true){const next=await reader.read();checkRequestSignal(options.signal);if(next.done)break;length+=next.value.length;if(length>operationResponseBytes(op.id,version201?16777216:5242880)){await reader.cancel();throw new LabError('RESULT_TOO_LARGE','Narrow the requested evidence.');}chunks.push(next.value);}
   }finally{options.signal?.removeEventListener('abort',cancelReader);reader?.releaseLock();}
   const all=new Uint8Array(length);let offset=0;for(const chunk of chunks){all.set(chunk,offset);offset+=chunk.length;}
-  let text:string;try{text=new TextDecoder('utf-8',{fatal:downloadReport}).decode(all);}catch{throw new LabError('INVALID_RESPONSE','Unreadable UTF-8 report response.',response.status);}
+  let text:string;try{text=new TextDecoder('utf-8',{fatal:downloadReport||downloadMeasurements}).decode(all);}catch{throw new LabError('INVALID_RESPONSE',downloadMeasurements?'Unreadable UTF-8 session export response.':'Unreadable UTF-8 report response.',response.status);}
   let value:any;try{value=JSON.parse(text);}catch{if(response.ok && op.id==='runs.report' && options.query?.format==='junit')return text as T;throw new LabError('INVALID_RESPONSE','Server returned an unreadable response.',response.status);}
   if(!response.ok){const e=value.error || {};throw new LabError(e.code || 'API_ERROR',e.message || 'Request rejected.',response.status,e.fieldErrors,e.requestId,e.retryable);}
+  if(downloadMeasurements)return {data:all.slice(),value}as T;
   if(downloadReport){
    const manifest=value?.manifest,scope=manifest?.scope;
    if(!value||typeof value!=='object'||manifest?.kind!=='Export'||manifest.runId!==options.id||value.run?.id!==options.id||scope?.workspaceId!==requestedScope.workspaceId||scope?.environmentId!==requestedScope.environmentId||value.schemaVersion!==1||value.redacted!==true||manifest.revision!=='local-evidence-manifest@1'||!['Passed','Blocked'].includes(value.gate)||value.gate==='Passed'&&value.evidenceComplete!==true||typeof value.evidenceComplete!=='boolean'||manifest.gate!==value.gate||manifest.evidenceComplete!==value.evidenceComplete)throw new LabError('INVALID_RESPONSE','Report identity, scope or evidence metadata did not match the requested export.',response.status);
@@ -248,6 +263,9 @@ export class Client {
  async sessionHistoryGet(id:string,range:{from?:string;to?:string}={},signal?:AbortSignal):Promise<SessionHistoryDetail> {
   const selected={...range},context=this.sessionContext();
   const value=await this.call<SessionHistoryDetail>('sessionhistory.get',{id,query:selected,signal});
+  return this.checkedSessionDetail(value,id,selected,context);
+ }
+ private checkedSessionDetail(value:SessionHistoryDetail,id:string,selected:{from?:string;to?:string},context:string):SessionHistoryDetail {
   this.checkSession(value,context);
   const object=(v:unknown):v is Record<string,any>=>!!v&&typeof v==='object'&&!Array.isArray(v);
   const validDetail=object(value.summary) && value.id===id && value.summary.id===id &&
@@ -273,10 +291,50 @@ export class Client {
   }
   return value;
  }
+ async downloadSessionMeasurements(id:string,range:{from?:string;to?:string}={},signal?:AbortSignal):Promise<SessionMeasurementDownload> {
+  if(typeof id!=='string'||/^[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}$/.exec(id)?.[0]!==id) {
+   throw new LabError('VALIDATION_FAILED','A valid original session ID is required.');
+  }
+  if(!range||typeof range!=='object'||Array.isArray(range)||Object.keys(range).some(key=>!['from','to'].includes(key))) {
+   throw new LabError('VALIDATION_FAILED','Export accepts only the measurement range.');
+  }
+  const selected:{from?:string;to?:string}={};
+  for(const key of ['from','to']as const)if(range[key]!==undefined)selected[key]=range[key];
+  const context=this.sessionContext();
+  const scope={workspaceId:this.config.workspaceId,environmentId:this.config.environmentId};
+  const bounds:Record<string,string|null>={};
+  for(const key of ['from','to']as const) {
+   const input=selected[key];
+   if(input===undefined||input===''){bounds[key]=null;continue;}
+   if(typeof input!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(input)) {
+    throw new LabError('VALIDATION_FAILED','Use valid UTC capture range boundaries.');
+   }
+   const date=new Date(input);
+   if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,19)!==input.slice(0,19)) {
+    throw new LabError('VALIDATION_FAILED','Use valid UTC capture range boundaries.');
+   }
+   bounds[key]=date.toISOString();
+  }
+  if(bounds.from!==null&&bounds.to!==null&&bounds.from>bounds.to) {
+   throw new LabError('VALIDATION_FAILED','Use an ordered UTC capture range.');
+  }
+  const {data,value}=await this.request<{data:Uint8Array;value:SessionHistoryDetail}>(
+   'sessionhistory.export',{id,query:selected,signal},false,true);
+  this.checkedSessionDetail(value,id,selected,context);
+  const measurements=value.measurements,returned=value.range.returnedPoints,available=value.range.availablePoints;
+  if(measurements.revision!=='local-session-measurements@1'||
+   measurements.units?.energy!=='Wh'||measurements.units?.power!=='W'||Object.keys(measurements.units).length!==2||
+   typeof measurements.truncated!=='boolean'||!Number.isInteger(available)||available<returned||available>2048) {
+   throw new LabError('INVALID_RESPONSE','Session export measurement metadata is unavailable.');
+  }
+  return Object.freeze({sessionId:id,...scope,fileName:'session-'+id+'-measurements.json',mediaType:'application/json' as const,
+   data,fromCapture:value.range.from,toCapture:value.range.to,returnedPoints:returned,availablePoints:available,truncated:measurements.truncated});
+ }
  readonly sessionHistory={
   list:(query:SessionHistoryQuery={},signal?:AbortSignal)=>this.sessionHistoryList(query,signal),
   pages:(query:SessionHistoryQuery={},signal?:AbortSignal)=>this.sessionHistoryPages(query,signal),
-  get:(id:string,range:{from?:string;to?:string}={},signal?:AbortSignal)=>this.sessionHistoryGet(id,range,signal)
+  get:(id:string,range:{from?:string;to?:string}={},signal?:AbortSignal)=>this.sessionHistoryGet(id,range,signal),
+  downloadMeasurements:(id:string,range:{from?:string;to?:string}={},signal?:AbortSignal)=>this.downloadSessionMeasurements(id,range,signal)
  };
  readonly stations={list:(query:Record<string,string|number>={},signal?:AbortSignal)=>this.call<Page<Station>>('stations.list',{query,signal}),get:(id:string)=>this.call<Station>('stations.get',{id}),create:(body:{identity:string;modelRevisionId:string;targetRevisionId:string},idempotencyKey:string)=>this.call<Station>('stations.create',{body,idempotencyKey})};
  readonly suites={list:()=>this.call<Page>('suites.list'),create:(body:JsonRecord,idempotencyKey:string)=>this.call('suites.create',{body,idempotencyKey})};
