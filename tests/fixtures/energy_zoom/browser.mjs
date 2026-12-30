@@ -107,7 +107,8 @@ async function intercept({requestId,request}){
   [api]:{...scope,role,canExport:false,supportsFleetInventory:true},
   '/v1/workspaces/pilot/environments':{projects:[{id:'fixture'}],environments:[{id:'local',projectId:'fixture',projectName:'Fixture',name:'Local'}]},
   [api+'/stations']:{items:[],nextCursor:null},
-  [inventory]:{...page,items:[],returnedCount:0,matchedCount:0,query,sources:source(0)}
+  [inventory]:{...page,revision:'local-fleet-inventory@1',items:[],returnedCount:0,matchedCount:0,
+   query:{source:'Simulated',q:'',connection:'',modelRevisionId:'',targetRevisionId:'',siteId:'',tag:'',sort:'created-desc',limit:25},sources:source(0)}
  };
  let value=data[url.pathname],status=200;
  if(url.pathname===sites){
