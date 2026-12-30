@@ -23,6 +23,6 @@ TypeScript and the workflow draft checks passed. Chrome 159.0.8154.113 passed 50
 
 The browser exercised duplicate activation, an interrupted response, conflicting run and cause, a rejected submission, a denied request, role and identity changes, uncertain cleanup, an acknowledged cancellation, queued cancellation and an already-finished run. It issued 154 controlled GETs and 11 deliberately intercepted POSTs. No automatic retry, unapproved request, runtime exception or protocol failure occurred.
 
-Both ports closed, the disposable profile was removed and the source pins stayed unchanged. The local receipt is `.local/qualification/dev022-cancel-zoom-_p3yo1ge/report.json` with SHA-256 `ff1459fa1514dc4c0cab9b1f890237968d0cce1229efcb9bc74b6fa02378fd01`.
+Both ports closed, the disposable profile was removed and the source pins stayed unchanged. The local receipt is `.local/qualification/dev022-cancel-zoom-xvzv3oto/report.json` with SHA-256 `b6f2cd142b0bf0b513c6650c1af9402d6aec768145961eda2af819e955a5c703`.
 
 The run covers the mounted UI. Live cancellation, protocol effects, worker recovery, real authorization and full accessibility remain outside this check.
