@@ -1,0 +1,436 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "report": {
+    "report": ".local/qualification/dev026-recovery-zoom-k5leq3tl/report.json",
+    "sha256": "531e70481c90d08b0b12c6527b6d12f6669eb56f0067068021f17382ed0746d7",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "LiveRunExecution",
+      "CleanupEffects",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Current inspection manifest and report controls",
+      "Incomplete but available diagnostic evidence",
+      "Historical result remains distinct from completeness",
+      "Source and versions expanded",
+      "Manifest summary focus",
+      "Changed path blocked before a request",
+      "Changed path warning",
+      "Reject forgedSource JSON",
+      "Reject forgedSource JSON focus",
+      "Reject foreignReport JSON",
+      "Reject foreignReport JSON focus",
+      "Reject wrongFormat JSON",
+      "Reject wrongFormat JSON focus",
+      "Reject denied JSON",
+      "Reject denied JSON focus",
+      "Reject unavailable JSON",
+      "Reject unavailable JSON focus",
+      "Reject duplicateProperty JUnit",
+      "Reject duplicateProperty JUnit focus",
+      "Reject wrongGate JUnit",
+      "Reject wrongGate JUnit focus",
+      "Reject wrongInventory JUnit",
+      "Reject wrongInventory JUnit focus",
+      "Both report formats locked during original read",
+      "Original report settles",
+      "Exact original JSON bytes saved",
+      "Request exact run-fixture-run.xml",
+      "Exact controlled bytes saved for run-fixture-run.xml",
+      "Prepared controlled report",
+      "Expired export clears all protected controls",
+      "Expired report message focus",
+      "Reload exact run reachable by Tab",
+      "Expired summary retains historical verdict only",
+      "Reject mismatched inspection foreignRun",
+      "Reject mismatched inspection foreignScope",
+      "Reject mismatched inspection wrongCount",
+      "Reject mismatched inspection wrongFrame",
+      "Viewer inspects original manifest without export controls",
+      "Viewer report inspection"
+    ],
+    "samples": [
+      {
+        "label": "Incomplete but available diagnostic evidence",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Manifest summary focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Changed path warning",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reject forgedSource JSON focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reject foreignReport JSON focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reject wrongFormat JSON focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reject denied JSON focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reject unavailable JSON focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reject duplicateProperty JUnit focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reject wrongGate JUnit focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reject wrongInventory JUnit focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Prepared controlled report",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Expired report message focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reload exact run reachable by Tab",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Viewer report inspection",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "818e30d6d5b422094d6524660f9b2dd143c8fe76",
+    "scope": "Controlled mounted inspection and report workflow at 200% zoom with reduced motion. All 95 source pins matched. Rejected mismatched source, counts, scope and JUnit properties. Two controlled downloads matched the original bytes and expired evidence cleared the viewer. No real account or browser writes.",
+    "controlledDownloads": {
+      "run-fixture-run.json": "db652e865bb1b719403aec8267395463b12c0b748998f5269b9cb63ed2c0f174",
+      "run-fixture-run.xml": "c736df628c8ebf09080a48ab0763e25ce3d03453e18b044645dc4a06ba392850"
+    }
+  },
+  "result": {
+    "report": ".local/qualification/dev021-zoom-ritsor13/report.json",
+    "sha256": "cbf168c15667adb9b51a5d058233c6214cb3b94a8590a92ffc03e0f6c3d7bb82",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "LiveRunExecution",
+      "CleanupEffects",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Mounted run result",
+      "Separate execution and cleanup outcomes",
+      "Original cause preserved",
+      "Unrecorded comparison stays planned",
+      "Interrupted cleanup and assertion results",
+      "Named planned-check region",
+      "Planned checks keyboard focus",
+      "Recorded assertions keyboard focus",
+      "Original meter evidence link",
+      "Expected and observed values distinct",
+      "Correct frame expanded and targeted",
+      "Original frame disclosure focus",
+      "Opened retained evidence",
+      "Refresh restores exact frame and focus",
+      "Refreshed result",
+      "Missing original frame exposes explicit notice",
+      "Unavailable evidence status",
+      "Missing assertion evidence cannot navigate to an absent frame",
+      "Unavailable retained evidence"
+    ],
+    "samples": [
+      {
+        "label": "Assertion table regions",
+        "tables": [
+          {
+            "label": "Planned required checks without recorded results · Scrollable table",
+            "role": "region",
+            "tabIndex": 0,
+            "width": 556,
+            "scrollWidth": 556
+          },
+          {
+            "label": "Run assertion results · Scrollable table",
+            "role": "region",
+            "tabIndex": 0,
+            "width": 598,
+            "scrollWidth": 598
+          }
+        ]
+      },
+      {
+        "label": "Interrupted cleanup and assertion results",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Planned checks keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Recorded assertions keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Original meter evidence link",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Frame activation",
+        "open": true,
+        "hash": "#frame-6",
+        "focused": true,
+        "action": true
+      },
+      {
+        "label": "Original frame disclosure focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Opened retained evidence",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Refreshed result",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Unavailable evidence status",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Unavailable retained evidence",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "scope": "19 controlled legacy result checks at 200% zoom. All 92 input pins matched."
+  },
+  "draft": {
+    "report": ".local/qualification/dev042-recovery-1db6cb0edfde/report.json",
+    "sha256": "c74abf6ca39b29c2444927253f0feecc3cb18e286aa87c2376cd3231186bc032",
+    "notRun": [
+      "PostgreSQL",
+      "Browser",
+      "NativeBackend",
+      "RealAccountAccess",
+      "FullAccessibility"
+    ],
+    "stages": [
+      "strict",
+      "bundle",
+      "controls"
+    ],
+    "commit": "323eedaaf6c8fdc7f3ee7c9041f850058d82344e",
+    "scope": "29 controlled recovery cases after restoring the exact dependency allowlist and auth listener. An earlier pre-integration bundle failed because of the missing catalog and auth dependencies."
+  },
+  "examples": {
+    "report": ".local/qualification/dev026-sdk-examples-5a3591c6db73/report.json",
+    "sha256": "095ce2679a932013c0f9ecf3c8052c13136bf80873b5cd6e214d2dc2ff97aa26",
+    "notRun": [
+      "CurrentIAMRepeatableReadAndExpiryRaces",
+      "PostgreSQLPersistenceOrDispatch",
+      "NativeBrowserOrInstalledPackages",
+      "ReportDownloadsExportEntitlementAndNativeProtocolExecution"
+    ],
+    "stages": [
+      "strict",
+      "build",
+      "typescript-controls",
+      "python-controls"
+    ],
+    "commit": "2b88964b414a9bd7080e05c98b47f074d0e369f3",
+    "scope": "Scoped included-evidence read using runs.get with controlled actual SDKs and schema checks. No download or fallback.",
+    "python": 12,
+    "typescript": 12
+  },
+  "guide": {
+    "report": ".local/qualification/dev106-run-guide-226bjnv5/report.json",
+    "sha256": "21803acd3d7488a27c6251c91766a8b4aa09eb074ea27c5447a084a4a6274681",
+    "notRun": [
+      "LiveAccount",
+      "Browser",
+      "InstalledSite",
+      "Publication"
+    ],
+    "commit": "f45ea7005994743294ff7fa9b633d60dd237b9c8",
+    "route": "/docs/run-evidence",
+    "scope": "Isolated static render, four guide and five DOM tests. No publication.",
+    "guides": 26
+  },
+  "native": {
+    "source": "5329fb0750d5ce30804011236a46c7d9cfff55fc",
+    "binary": {
+      "path": ".local/dev024-trace-gap-v1/control-api",
+      "sha256": "a84bcaa9b00e389e71494702f16995b22ddf6e5e7ca70f899d5f6c1a6ef5bd2f"
+    },
+    "test": "tests/report_manifest_test.py",
+    "cases": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "09",
+      "10",
+      "11",
+      "12"
+    ],
+    "scope": "Existing isolated Perry API with disposable PostgreSQL and fixture identities. The Python inspection example consumed the native included-evidence responses through a fixture. Separate native tests exercised JSON and JUnit preparation, source completeness, expiry and current authorization. No live login or activation."
+  }
+}
