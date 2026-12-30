@@ -230,3 +230,10 @@ The [run events SDK workflow](run-events.md) reads one original scoped run and
 continues only on explicit request with its opaque cursor. It preserves bounded
 retention gaps, recorded termination and cleanup facts without polling, actions,
 state inference or report downloads.
+
+## Original immutable suite reads
+
+The [local suite SDK workflow](suite-reads.md) explicitly pages the scoped retained
+inventory and reads one captured original revision. It preserves authored typed
+inputs and lineage without selecting latest, resolving cases, submitting runs or
+retrying rejected cursors automatically.
