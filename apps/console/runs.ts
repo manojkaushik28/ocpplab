@@ -116,6 +116,39 @@ function bindRunHistory() {
  }));
 }
 
+type Cancellation={
+ key:string;
+ firstCause:string;
+ state:'sending'|'unconfirmed'|'confirmed'|'denied'|'rejected';
+};
+let cancellation:Cancellation|undefined;
+const cancellationKey=(id:string,principal:string)=>JSON.stringify([api,principal,id]);
+const firstCause=(run:any)=>run.terminationState
+ ?JSON.stringify([run.terminationState,run.terminationReason,run.terminationRecordedAt]):'';
+function cancellationStatus(run:any,principal:string):string{
+ const pending=cancellation;
+ if(!pending || pending.key!==cancellationKey(run.id,principal))return '';
+ if(pending.firstCause && firstCause(run)!==pending.firstCause){
+  throw new Error('The current observation does not preserve the original execution cause. Refresh this exact run.');
+ }
+ if(pending.state==='sending')return 'Cancellation is being requested. Wait for the original response.';
+ if(run.cancelRequested || !['Queued','Running'].includes(run.state)){
+  cancellation=undefined;
+  return '';
+ }
+ if(pending.state==='confirmed')return 'Cancellation was acknowledged. This read has not confirmed its current state. Refresh results.';
+ cancellation=undefined;
+ return 'The current read shows no recorded cancellation. Review the run before submitting another request.';
+}
+function runProgress(run:any):string{
+ if(!['Queued','Running'].includes(run.state)){
+  return run.cleanup==='Uncertain'?'Execution has finished. Cleanup is uncertain. Review the recorded cause and recovery details.':'Execution has finished.';
+ }
+ if(run.executionPhase==='Cleanup')return 'Execution has ended. Run-owned cleanup is in progress. Refresh for its durable result.';
+ if(run.cancelRequested)return 'Cancellation requested. Refresh results for the final execution and cleanup outcomes.';
+ return run.state==='Queued'?'The run is queued. Refresh results for its latest state.':'Execution is in progress. Refresh to see its latest durable state.';
+}
+
 export async function runScreen(request: Request, id: string, identity: string, role: string, canExport: boolean,manifests=false): Promise<string> {
   let run:any;
   try{run=await request(api+'/runs/'+encodeURIComponent(id)+(manifests?'?includeEvidence=true':''));}
@@ -137,12 +170,15 @@ export async function runScreen(request: Request, id: string, identity: string, 
   const origin=safeConsoleReturn(location.pathname+location.search+location.hash);
   const repeatQuery=new URLSearchParams({rerun:id,...(origin!=='/platform'?{source:origin}:{})});
   const repeat=!active && role!=='Viewer'?`<a class="button" id="review-repeat" href="${base}/runs?${e(repeatQuery.toString())}">Review repeat run</a>`:'';
-  const cancellable = active && (role === 'Administrator' || identity === run.createdBy);
+  const cancellable = active && (role==='Administrator' || (role==='Operator' && !!identity && identity===run.createdBy));
+  const pendingStatus=cancellationStatus(run,identity);
+  const locked=run.cancelRequested || cancellation?.key===cancellationKey(id,identity);
+  const submitting=cancellation?.key===cancellationKey(id,identity) && cancellation.state==='sending';
   return `<div class="console-breadcrumb"><a href="${base}/runs">Test runs</a> / ${e(id.slice(0, 8))}</div>` +
     heading(e(run.snapshot.suite.name),run.state==='Skipped'?'No case selected · No protocol execution':run.state==='Queued'?'Saved inputs · Awaiting execution':run.state==='Running'?(run.executionPhase==='Cleanup'?'Internal reference CSMS · Run-owned cleanup in progress':'Internal reference CSMS · Execution in progress'):frames.items.length?'Internal reference CSMS · Retained captured evidence':'Internal reference CSMS · No retained protocol captures') + notice + back + repeat +
     (expired ? `<div class="alert warn">Evidence expired under the approved seven-day policy. Historical execution: ${e(run.state)}. Recorded gate: ${e(run.recordedGate)}. The current evidence gate is Blocked; payload downloads are gone.</div>` : '') +
     (!active && !expired && run.state!=='Skipped' && captureStatus !== 'Complete' ? `<div class="alert warn">Capture integrity: ${e(captureStatus || 'Unverified')}. The historical execution verdict is retained; the current gate requires a complete sealed frame and assertion inventory. Run this suite again to obtain new evidence.</div>` : '') +
-    `<div class="grid3"><div class="card"><small>Execution</small><p>${outcome(run.state)}</p></div><div class="card"><small>Cleanup</small><p>${outcome(run.cleanup)}</p></div><div class="card"><small>Evidence gate</small><p>${outcome(run.gate)}</p></div></div><div class="actions" style="margin:20px 0"><button class="button" id="refresh-runs">Refresh results</button>${cancellable ? `<button class="button" id="cancel-run" data-run-id="${e(id)}" ${run.cancelRequested ? 'disabled' : ''}>${run.cancelRequested ? 'Cancellation requested' : 'Cancel run'}</button>` : ''}<span role="status" id="run-status" tabindex="-1">${active ? (run.executionPhase==='Cleanup'?'Execution has ended. Run-owned cleanup is in progress. Refresh for its durable result.':'Execution is in progress. Refresh to see its latest durable state.') : 'Execution has finished.'}</span></div>${run.reason ? `<div class="alert warn">${e(run.reason)}</div>` : ''}` +
+    `<div class="grid3"><div class="card"><small>Execution</small><p>${outcome(run.state)}</p></div><div class="card"><small>Cleanup</small><p>${outcome(run.cleanup)}</p></div><div class="card"><small>Evidence gate</small><p>${outcome(run.gate)}</p></div></div><div class="actions" style="margin:20px 0"><button class="button" id="refresh-runs" ${submitting?'disabled':''}>Refresh results</button>${cancellable ? `<button class="button" id="cancel-run" data-run-id="${e(id)}" data-run-cause="${e(firstCause(run))}" data-run-role="${e(role)}" ${locked?'disabled':''}>${run.cancelRequested?'Cancellation requested':locked?'Cancellation pending':'Cancel run'}</button>` : ''}<span role="status" id="run-status" tabindex="-1">${e(pendingStatus || runProgress(run))}</span></div>${run.reason ? `<div class="alert warn">${e(run.reason)}</div>` : ''}` +
     (run.captureGaps?.length ? `<div class="alert bad" role="status"><strong>Capture gaps</strong><p>Some traffic could not be safely retained. Only diagnostic metadata was stored.</p><ul>${run.captureGaps.map((g:any)=>`<li><code style="overflow-wrap:anywhere">${e(g.code)}</code> · ${g.occurrences} occurrence(s) · original schema verdict: ${e(g.schemaVerdict)}</li>`).join('')}</ul></div>` : '') +
     (run.state==='Skipped'?'<div class="alert warn">No case was selected. No protocol action was executed; skipped required work cannot pass the evidence gate.</div>':'') +
     (manifests && !expired?manifestMarkup(run.evidenceManifest):'') + caseReviewMarkup(run,identity,role) + verificationPanel(run) + terminationPanel(run) + assertionCoveragePanel(run) + referenceStatePanel(run,expired) + authorizationEvidencePanel(run,expired) +
@@ -167,7 +203,7 @@ function verificationPanel(run:any):string{
 
 function terminationPanel(run:any):string{
  if(!run.executionPhase && !run.terminationState && !run.recoveryReason)return '';
- const items=[['Phase',run.executionPhase],['First recorded execution cause',run.terminationState?run.terminationState+' · '+run.terminationReason:null],
+ const items=[['Phase',run.executionPhase],['First recorded execution cause',run.terminationState?run.terminationState+' · '+(run.terminationReason??'Reason unavailable'):null],
  ['Cause recorded',run.terminationRecordedAt],['Cleanup started',run.cleanupStartedAt],['Shared cleanup deadline',run.cleanupDeadline],
  ['Cleanup finished',run.cleanupFinishedAt],['Cleanup reason',run.cleanupReason],['Recovery reason',run.recoveryReason]];
  return `<section class="card" style="margin:20px 0"><h2 style="font-size:18px">Execution and cleanup</h2><p>Cancellation and execution errors retain the first durably recorded cause. Cleanup has its own deadline and result. Interrupted effects are not replayed.</p>${run.cancelRequested && run.terminationState && run.terminationState!=='Cancelled'?'<p role="status">Cancellation was requested after the recorded execution cause. That original cause is retained.</p>':''}<dl>${items.filter(([,v])=>v).map(([label,v])=>`<div class="kv"><dt>${e(label)}</dt><dd style="overflow-wrap:anywhere">${e(v)}</dd></div>`).join('')}</dl></section>`;
@@ -203,7 +239,22 @@ export function bindRuns(request: Request, refresh: () => Promise<void>,principa
       if (details) { event.preventDefault();details.open = true;history.replaceState(null,'',anchor.hash);updateRepeat();details.querySelector('summary')?.focus();details.scrollIntoView({block:'start'}); }
     });
   });
-  document.querySelector('#refresh-runs')?.addEventListener('click', refresh);
+  const refreshButton=document.querySelector<HTMLButtonElement>('#refresh-runs');
+  const cancelButton=document.querySelector<HTMLButtonElement>('#cancel-run');
+  refreshButton?.addEventListener('click',async()=>{
+    if(refreshButton.disabled)return;
+    refreshButton.disabled=true;
+    const oldDisabled=cancelButton?.disabled;
+    if(cancelButton)cancelButton.disabled=true;
+    const focus=document.activeElement===refreshButton;
+    try{
+      await refresh();
+      if(focus && document.activeElement===document.body)document.getElementById('run-status')?.focus();
+    }finally{
+      if(refreshButton.isConnected)refreshButton.disabled=false;
+      if(cancelButton?.isConnected)cancelButton.disabled=!!oldDisabled;
+    }
+  });
   const bind = (formId: string, statusId: string, submit: () => Promise<void>) => {
     document.querySelector<HTMLFormElement>(formId)?.addEventListener('submit', async event => {
       event.preventDefault();
@@ -279,12 +330,84 @@ export function bindRuns(request: Request, refresh: () => Promise<void>,principa
       seed: Number(document.querySelector<HTMLInputElement>('#run-seed')!.value),...((document.getElementById('run-catalog-case') as HTMLSelectElement|null)?.value?{catalogCase:{catalogRevision:(document.getElementById('run-catalog-case') as HTMLSelectElement).dataset.revision,caseId:(document.getElementById('run-catalog-case') as HTMLSelectElement).value}}:{}),...((document.getElementById('run-authorization-catalog') as HTMLSelectElement|null)?.value?{authorizationSelection:{catalogRevisionId:(document.getElementById('run-authorization-catalog') as HTMLSelectElement).value,alias:(document.getElementById('run-authorization-alias') as HTMLSelectElement).value}}:{}),...(none?{caseSelection:'none'}:{}),...(!none && (document.getElementById('run-case') as HTMLInputElement).value.trim()?{caseId:(document.getElementById('run-case') as HTMLInputElement).value.trim()}:{}),...(!none && (document.getElementById('run-inputs') as HTMLTextAreaElement).value.trim()?{inputs:parseRunInputs((document.getElementById('run-inputs') as HTMLTextAreaElement).value)}:{}) });
     location.assign(base + '/runs/' + encodeURIComponent(run.id));
   });
-  document.querySelector<HTMLButtonElement>('#cancel-run')?.addEventListener('click', async event => {
-    const button = event.currentTarget as HTMLButtonElement;
-    button.disabled = true;
-    try { await request(api + '/runs/' + encodeURIComponent(button.dataset.runId!) + '/cancel',
-      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); await refresh();document.getElementById('run-status')?.focus(); }
-    catch (error) { const status=document.getElementById('run-status')!;status.textContent = error instanceof Error ? error.message : 'Cancellation unavailable.';status.focus(); button.disabled = false; }
+  cancelButton?.addEventListener('click',async()=>{
+    const button=cancelButton,status=document.getElementById('run-status');
+    const id=button.dataset.runId!,key=cancellationKey(id,principal);
+    if(!status || !button.isConnected || button.disabled || !principal || cancellation?.key===key ||
+       location.pathname!==base+'/runs/'+encodeURIComponent(id))return;
+    const pending:Cancellation={key,firstCause:button.dataset.runCause??'',state:'sending'};
+    cancellation=pending;
+    button.disabled=true;
+    if(refreshButton)refreshButton.disabled=true;
+    status.textContent='Requesting cancellation. Execution and cleanup outcomes are still pending.';
+    const originalFocus=document.activeElement;
+    const active=()=>cancellation===pending && button.isConnected && status.isConnected &&
+      location.pathname===base+'/runs/'+encodeURIComponent(id);
+    const announce=(message:string)=>{
+      if(!active())return;
+      status.textContent=message;
+      if(document.activeElement===originalFocus || document.activeElement===document.body)status.focus();
+    };
+    const deny=()=>{
+      pending.state='denied';
+      if(!active())return;
+      const root=status.closest<HTMLElement>('[data-console-screen]');
+      if(!root)return;
+      const message=document.createElement('h2');
+      message.tabIndex=-1;
+      message.textContent='Current access to this run is unavailable. Check the original account before reloading.';
+      const reload=document.createElement('a');
+      reload.href=location.pathname+location.search+location.hash;
+      reload.className='button';
+      reload.textContent='Reload this run';
+      root.replaceChildren(message,reload);
+      message.focus();
+    };
+    try{
+      const [session,environment]=await Promise.all([request('/api/auth/session'),request(api)]);
+      if(!active())return;
+      const scoped='/v1/workspaces/'+environment?.workspaceId+'/environments/'+environment?.environmentId;
+      if(session?.identity!==principal || scoped!==api){
+        deny();
+        return;
+      }
+      if(environment.role!==button.dataset.runRole){
+        pending.state='denied';
+        announce('Your run access changed. Refresh results before attempting cancellation.');
+        return;
+      }
+      const receipt=await request(api+'/runs/'+encodeURIComponent(id)+'/cancel',
+        {method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+      if(!active())return;
+      const running=['Queued','Running'].includes(receipt?.state);
+      if(receipt?.id!==id || typeof receipt.cancelRequested!=='boolean' ||
+         !['Queued','Running','Passed','Failed','TimedOut','Cancelled','InfrastructureError','Skipped'].includes(receipt.state) ||
+         (running && !receipt.cancelRequested) || (pending.firstCause && firstCause(receipt)!==pending.firstCause)){
+        throw new Error('The cancellation response could not be confirmed.');
+      }
+      pending.state='confirmed';
+      pending.firstCause=firstCause(receipt);
+      button.textContent=receipt.cancelRequested?'Cancellation requested':'Run already finished';
+      announce(receipt.cancelRequested?'Cancellation recorded. Refreshing the original execution and cleanup results…':
+        'The run had already finished. Refreshing its recorded outcome…');
+      await refresh();
+      const nextStatus=document.getElementById('run-status');
+      if(nextStatus && location.pathname===base+'/runs/'+encodeURIComponent(id) && document.activeElement===document.body)nextStatus.focus();
+    }catch(error){
+      if(!active())return;
+      const code=(error as {status?:number})?.status;
+      if(code===401 || code===404){deny();return;}
+      if(pending.state==='confirmed'){
+        announce('Cancellation response received. Refresh results to inspect the current execution and cleanup state.');
+        return;
+      }
+      pending.state=code===403?'denied':code && code<500?'rejected':'unconfirmed';
+      announce(pending.state==='denied'?'Current cancellation access is unavailable. Refresh results to check your role.':
+        pending.state==='rejected'?'Cancellation was rejected. Refresh results before making another request.':
+        'Cancellation outcome is unconfirmed. Refresh results to check the original run before another request.');
+    }finally{
+      if(refreshButton?.isConnected)refreshButton.disabled=false;
+    }
   });
 }
 import {validationLabel,provenanceDetails} from './evidence_view.js';
