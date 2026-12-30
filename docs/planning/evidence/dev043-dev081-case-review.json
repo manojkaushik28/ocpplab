@@ -1,0 +1,212 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "case": {
+    "report": ".local/qualification/dev043-zoom-5_6y0mjy/report.json",
+    "sha256": "0652fe0540790da30c18012488ec6d356e9227da1ee9f953e04c664de5993a50",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "ActualReviewOrExecution",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Mounted catalog",
+      "Pending older case",
+      "Newer empty selection",
+      "Old response settled",
+      "Old history cannot overwrite the current case",
+      "Wrong case rejected",
+      "Case history failure focus",
+      "Retry case history",
+      "Foreign history row rejected",
+      "Read failure enables recovery",
+      "History recovery",
+      "Latest and historical results",
+      "Access denial clears links",
+      "Fresh selected run",
+      "Viewer cannot review",
+      "Creator cannot review",
+      "Independent administrator form",
+      "Review form",
+      "Denied review blocked",
+      "Denied review focus",
+      "Refresh restores eligible form",
+      "Conflict requires refresh",
+      "Fresh review after conflict",
+      "Lost response freezes request",
+      "Unconfirmed event focus",
+      "Unconfirmed event",
+      "Wrong receipt cannot qualify",
+      "Old review cannot reopen the form",
+      "Older review recovery focus",
+      "Exact confirmation refreshed",
+      "Withdrawal form",
+      "Expired capture has no review or links",
+      "Current confirmation restored",
+      "Recorded withdrawal despite read failure",
+      "Refresh recovery focus",
+      "Withdrawal blocks qualification"
+    ],
+    "samples": [
+      {
+        "label": "Case history failure focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Retry case history",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "History recovery",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Review form",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 5,
+        "overflow": 0
+      },
+      {
+        "label": "Denied review focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Unconfirmed event focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Unconfirmed event",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 2,
+        "overflow": 0
+      },
+      {
+        "label": "Older review recovery focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "rgba(23, 37, 54, 0.043) 0px 2px 4px 0px, rgba(23, 37, 54, 0.02) 0px 6px 18px 0px",
+        "inside": true
+      },
+      {
+        "label": "Withdrawal form",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 3,
+        "overflow": 0
+      },
+      {
+        "label": "Refresh recovery focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "bda4b6d8eaf6921e81369111c0e8aaae46d17e07",
+    "scope": "36 controlled mounted Chrome checks at 200% zoom, 640 CSS pixels and reduced motion. 91 intercepted requests including six POSTs and two simulated review events. All 98 source pins matched the integrated checkout."
+  },
+  "draft": {
+    "report": ".local/qualification/dev042-recovery-9c9c399b64a1/report.json",
+    "sha256": "6003489effe9c32e87160ed32c325504f08891838fe2d36193fd2f190c37097a",
+    "notRun": [
+      "PostgreSQL",
+      "Browser",
+      "NativeBackend",
+      "RealAccountAccess",
+      "FullAccessibility"
+    ],
+    "stages": [
+      "strict",
+      "bundle",
+      "controls"
+    ],
+    "scope": "29 draft recovery controls."
+  },
+  "examples": {
+    "report": ".local/qualification/dev043-sdk-examples-168ba73897b9/report.json",
+    "sha256": "13f16cedb3a5fe085f38ec7aa1778be009f4ce109b7b4f77d8eafad42e065037",
+    "notRun": [
+      "CurrentIAMAndPostgreSQLLatestProvenanceSQL",
+      "PostgreSQLPersistenceOrDispatch",
+      "NativeBrowserOrInstalledPackages",
+      "CaseReviewAttestationRunSubmissionActivationAndProtocolExecution"
+    ],
+    "stages": [
+      "strict",
+      "build",
+      "typescript-controls",
+      "python-controls"
+    ],
+    "commit": "b2bc672be02d89d5e876d3c2a9c43757878f32e7",
+    "scope": "Controlled read-only SDK examples, released schemas and original project catalog consistency checks.",
+    "python": 12,
+    "typescript": 12
+  },
+  "native": {
+    "scope": "Existing isolated Perry build with disposable PostgreSQL. Original case catalog, local runs, required manual evidence, rejection of mismatched definitions and historical separation. An additional Python Viewer read through a local HTTP fixture adapter checked all three cases. The latest registration run remained Blocked despite a prior Passed run. No live identity or review.",
+    "test": "tests/case_catalog_test.py",
+    "cases": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05"
+    ],
+    "build": ".local/dev024-trace-gap-v1/report.json",
+    "binarySha256": "a84bcaa9b00e389e71494702f16995b22ddf6e5e7ca70f899d5f6c1a6ef5bd2f",
+    "changedNonApiInputs": [
+      "scripts/pages.py",
+      "scripts/website_content.py"
+    ]
+  }
+}
