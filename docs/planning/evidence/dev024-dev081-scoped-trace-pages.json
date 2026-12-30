@@ -1,0 +1,295 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "trace": {
+    "report": ".local/qualification/dev024-zoom-51ohsga_/report.json",
+    "sha256": "c358bde31f9012a5db5212d161d95a8d2a9bfd16244550afcf6163c7c78f09b1",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "WorkerExecution",
+      "RealStations",
+      "RealAuthorization",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Exact filtered trace mounted",
+      "Scoped redacted trace page",
+      "Exact frame and original request return paths",
+      "Second saved page with exact cursor",
+      "First page navigation by keyboard",
+      "First page restored on exact cursor",
+      "Pending manual read suspends evidence navigation",
+      "Stop read reachable from refresh",
+      "Interrupted read retains stale rows only",
+      "Stop moves keyboard to retry",
+      "Exact retry recovers the saved page",
+      "Retry returns focus to latest",
+      "Reject unavailable page",
+      "Exact retry recovers the saved page",
+      "Retry returns focus to latest",
+      "Reject wrongStation page",
+      "Exact retry recovers the saved page",
+      "Retry returns focus to latest",
+      "Reject wrongRun page",
+      "Exact retry recovers the saved page",
+      "Retry returns focus to latest",
+      "Reject wrongAction page",
+      "Exact retry recovers the saved page",
+      "Retry returns focus to latest",
+      "Reject badSequence page",
+      "Exact retry recovers the saved page",
+      "Retry returns focus to latest",
+      "Reject badCount page",
+      "Exact retry recovers the saved page",
+      "Retry returns focus to latest",
+      "Reject unredacted page",
+      "Exact retry recovers the saved page",
+      "Retry returns focus to latest",
+      "Retention gap has no replacement frames",
+      "Fresh first page after retention gap",
+      "Expired response requires a fresh search",
+      "Short remaining lifetime starts with valid links",
+      "Retained frame focused before expiry",
+      "Expired focused frame becomes unavailable",
+      "Expiry moves focus to refresh latest",
+      "Fresh observation after expiration",
+      "Resume live uses scoped event checkpoint",
+      "Live arrivals preserve inspected table",
+      "Live update preserves frame focus",
+      "Pause preserves inspected frame",
+      "Explicit latest resolves pending arrival",
+      "Wrong scope event removes protected evidence",
+      "Explicit access recovery",
+      "Access denial clears previous frame and navigation",
+      "Viewer can recover exact trace",
+      "Recovered paused trace page"
+    ],
+    "samples": [
+      {
+        "label": "Scoped redacted trace page",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 6,
+        "overflow": 0
+      },
+      {
+        "label": "First page navigation by keyboard",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Stop read reachable from refresh",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Stop moves keyboard to retry",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Retry returns focus to latest",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Retry returns focus to latest",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Retry returns focus to latest",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Retry returns focus to latest",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Retry returns focus to latest",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Retry returns focus to latest",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Retry returns focus to latest",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Retry returns focus to latest",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Retained frame focused before expiry",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Expiry moves focus to refresh latest",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Live update preserves frame focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Recovered paused trace page",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 6,
+        "overflow": 0
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "c47533625c569fc7f6d565e179066e4feba66b87",
+    "scope": "Controlled mounted trace navigation and live/pause recovery at 200% zoom with reduced motion. All 89 pinned inputs matched. Frame destinations were checked as URLs, without opening the run screen. No browser writes or full-hour aging."
+  },
+  "recovery": {
+    "report": ".local/qualification/dev024-ui-84ee57c50e5e/report.json",
+    "sha256": "6bebc7d28b5629bdc319f9d251314c636fb3bf689a9cb1603c65de051157ed2a",
+    "notRun": [
+      "Browser",
+      "NativeBackend",
+      "RealAccountAccess",
+      "FullAccessibility"
+    ],
+    "stages": [
+      "strict",
+      "bundle",
+      "controls"
+    ],
+    "cases": 25,
+    "scope": "Existing controlled recovery checks with complete response fixtures."
+  },
+  "examples": {
+    "report": ".local/qualification/dev024-sdk-examples-0dcd0509ffa5/report.json",
+    "sha256": "cd1a6cb1b9e86d82954fe44c95bfd7f05072529e61d1480f5291b13d0381f54d",
+    "notRun": [
+      "CurrentIAMSnapshotCommitOrderingAndRetentionRaces",
+      "PostgreSQLPersistenceOrDispatch",
+      "NativeBrowserOrInstalledPackages",
+      "BrowserEventsPollingAndProtocolExecution"
+    ],
+    "stages": [
+      "strict",
+      "build",
+      "typescript-controls",
+      "python-controls"
+    ],
+    "commit": "a5b412f5e935dbd2ca4b3656066e8b70b29c33aa",
+    "scope": "Scoped traces.list and explicit page navigation with controlled SDKs and schema checks.",
+    "python": 12,
+    "typescript": 12
+  },
+  "native": {
+    "commit": "5329fb0750d5ce30804011236a46c7d9cfff55fc",
+    "binary": {
+      "path": ".local/dev024-trace-gap-v1/control-api",
+      "sha256": "a84bcaa9b00e389e71494702f16995b22ddf6e5e7ca70f899d5f6c1a6ef5bd2f"
+    },
+    "buildReport": ".local/dev024-trace-gap-v1/report.json",
+    "buildReportSha256": "bcc8dd19ec036c05370e0b7458cd58f70d18f31cc8bed19f5c78996d3bbefd7a",
+    "sourcePins": 538,
+    "test": "tests/trace_investigation_test.py",
+    "cases": [
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "19",
+      "23"
+    ],
+    "scope": "Disposable PostgreSQL and isolated local Perry API, approved virtual simulation only. Python example read first, next and previous positions with a fixture against the same API. No live account or activation.",
+    "finding": "The initial local-v1.34 binary failed case 09: deleting a member invalidated a saved trace. Protocol-bound fingerprints now distinguish new searches from earlier cursors. A removed frame becomes a gap only with that binding and all surviving members verified. Older or mixed unverifiable sets remain unavailable. All 13 selected cases passed on the new binary. Two preflights stopped before compilation because Python isolated mode excluded local imports and the LLVM directory was missing from PATH. The corrected isolated build used the existing LLVM 23 installation."
+  },
+  "namespace": {
+    "test": "tests/legacy_projection_namespace_test.py",
+    "cases": 16,
+    "scope": "Controlled selectors, including old and newly bound continuations, removed members and mixed protocols."
+  }
+}

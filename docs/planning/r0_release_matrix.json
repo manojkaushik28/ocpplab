@@ -7,7 +7,7 @@
   "sources": {
     "docs/10_delivery_and_acceptance.md": "d6c57eed7f3c105f411af0b7fa2b1c4cb399ff8f872f360a995d6b38e96206e2",
     "docs/05_non_functional_requirements.md": "8078692be24f16470e542abffffe282103e82aa852982ba58cacaf676bcabfb5",
-    "docs/planning/tasks.json": "b17050e1ffb5998c7dbee09bc43a180c9a13e9f9588d7475be2893155b03571d"
+    "docs/planning/tasks.json": "bc8162a6627e796405f745048f2b4483935a3b5aa79cc9e95a902b8515156235"
   },
   "scenarioBranches": [
     {
@@ -104,6 +104,10 @@
         {
           "path": "docs/planning/evidence/dev024-browser-review.json",
           "sha256": "064e26b3c47d8272212a1c54eb3b3dc1f3b6f7cc1b6b026503de1d54ba7aac0e"
+        },
+        {
+          "path": "docs/planning/evidence/dev024-dev081-scoped-trace-pages.json",
+          "sha256": "62a2b32d1f7eb078c20f3c32503a80240b24e56ab3c2cc437e9b499ac9aaac92"
         },
         {
           "path": "docs/planning/evidence/dev024-native-trace-recovery.json",
@@ -328,6 +332,10 @@
         {
           "path": "docs/planning/evidence/dev024-browser-review.json",
           "sha256": "064e26b3c47d8272212a1c54eb3b3dc1f3b6f7cc1b6b026503de1d54ba7aac0e"
+        },
+        {
+          "path": "docs/planning/evidence/dev024-dev081-scoped-trace-pages.json",
+          "sha256": "62a2b32d1f7eb078c20f3c32503a80240b24e56ab3c2cc437e9b499ac9aaac92"
         },
         {
           "path": "docs/planning/evidence/dev024-native-trace-recovery.json",
