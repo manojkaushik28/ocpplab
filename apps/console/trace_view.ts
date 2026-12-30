@@ -10,6 +10,7 @@ type View={
  live:boolean;
  error:string;
  timer?:ReturnType<typeof setTimeout>;
+ expiry?:number;
  operation?:AbortController;
  release?:()=>void;
  failures:number;
@@ -22,6 +23,56 @@ let current:View|undefined;
 const filters=(params:URLSearchParams)=>{const copy=new URLSearchParams(params);copy.delete('mode');return copy;};
 const href=(params:URLSearchParams)=>`${base}/traces?${e(params.toString())}`;
 const denied=(error:any)=>['ACCESS_DENIED','NOT_FOUND','MEMBERSHIP_REVOKED','WORKSPACE_NOT_FOUND','ENVIRONMENT_NOT_FOUND','UNAUTHORIZED','AUTH_REQUIRED'].includes(error?.code) || [401,403,404].includes(error?.status);
+const exactId=(value:unknown)=>typeof value==='string' && /^[A-Za-z0-9-]{1,64}$/.test(value);
+const cursor=(value:unknown)=>typeof value==='string' && /^[A-Za-z0-9-]{1,64}$/.test(value);
+const sequence=(value:unknown)=>typeof value==='number'?Number.isSafeInteger(value) && value>0:
+ typeof value==='string' && /^[1-9][0-9]{0,18}$/.test(value);
+const inScope=(value:any)=>'/v1/workspaces/'+value?.workspaceId+'/environments/'+value?.environmentId===api;
+const expired=()=>Object.assign(new Error('Saved page expired'),{code:'TRACE_CURSOR_UNAVAILABLE'});
+function validatePage(page:any,params:URLSearchParams){
+ const meta=page?.querySnapshot,limit=Number(params.get('limit')||'50');
+ const time=Date.parse(meta?.expiresAt);
+ if(Number.isFinite(time) && time<=Date.now())throw expired();
+ if(page?.scope && !inScope(page.scope))throw Object.assign(new Error('Foreign trace scope'),{status:403});
+ if(page?.redacted!==true || meta?.revision!=='local-trace-query@1' || !Array.isArray(page.items) ||
+    !cursor(page.pageCursor) || !cursor(page.firstCursor) ||
+    (params.has('cursor') && page.pageCursor!==params.get('cursor')) ||
+    !Number.isFinite(time) || !Number.isFinite(Date.parse(meta.createdAt)) || time<=Date.parse(meta.createdAt) ||
+    !Number.isSafeInteger(meta.selectedCount) || meta.selectedCount<0 || meta.selectedCount>4096 ||
+    !Number.isSafeInteger(meta.pageOffset) || meta.pageOffset<0 || meta.pageOffset>meta.selectedCount ||
+    !Number.isSafeInteger(limit) || limit<1 || limit>200 || meta.pageOffset%limit ||
+    (!params.has('cursor') && meta.pageOffset!==0) ||
+    !Number.isSafeInteger(meta.missingOnPage) || meta.missingOnPage<0 ||
+    meta.gap!==(meta.missingOnPage>0) || typeof meta.truncated!=='boolean' ||
+    page.items.length+meta.missingOnPage!==Math.min(limit,meta.selectedCount-meta.pageOffset) ||
+    (meta.pageOffset===0?page.previousCursor!==null || page.firstCursor!==page.pageCursor:!cursor(page.previousCursor)) ||
+    (meta.pageOffset+limit<meta.selectedCount?!cursor(page.nextCursor):page.nextCursor!==null)){
+  throw Error('Invalid trace page');
+ }
+ const ids=new Set<string>();
+ for(const frame of page.items){
+  const captured=Date.parse(frame?.capturedAt);
+  if(!exactId(frame?.runId) || !exactId(frame.stationId) || !sequence(frame.sequence) ||
+     ids.has(String(frame.sequence)) || !['in','out'].includes(frame.direction) ||
+     typeof frame.schemaValid!=='boolean' || typeof frame.action!=='string' || !Number.isFinite(captured) ||
+     (frame.requestSequence!=null && (!sequence(frame.requestSequence) || BigInt(frame.requestSequence)>=BigInt(frame.sequence))) ||
+     ['runId','stationId','action','direction','epoch','messageId','schemaValid'].some(key=>
+       !!params.get(key) && params.get(key)!==String(frame[key])) ||
+     (params.get('from') && captured<Date.parse(params.get('from')!)) ||
+     (params.get('to') && captured>Date.parse(params.get('to')!))){
+   throw Error('Invalid trace evidence');
+  }
+  ids.add(String(frame.sequence));
+ }
+}
+function validateEvents(batch:any,run:string|null){
+ if(!cursor(batch?.nextCursor) || !Array.isArray(batch.items) || batch.items.length>200 ||
+    typeof batch.gap!=='boolean')throw Error('Invalid event batch');
+ const target=api+'/runs'+(run?'/'+encodeURIComponent(run):'');
+ if(batch.snapshotUrl!==target || batch.items.some((item:any)=>!inScope(item) || !exactId(item.runId) || (run && item.runId!==run))){
+  throw Object.assign(new Error('Foreign event scope'),{status:403});
+ }
+}
 const path=(params:URLSearchParams)=>api+'/traces?'+filters(params).toString();
 const feed=(v:View,query:string)=>{const p=new URLSearchParams(query),run=v.params.get('runId');if(run)p.set('runId',run);return api+'/events?'+p.toString();};
 function remember(v:View){
@@ -58,6 +109,7 @@ export function disposeTraceScreen(){
  if(!v)return;
  current=undefined;
  clearTimeout(v.timer);
+ window.clearTimeout(v.expiry);
  v.operation?.abort();
  v.release?.();
 }
@@ -117,6 +169,7 @@ export function bindTraceScreen(request:Request){
   remember(v);
  }
  function unavailable(){
+  window.clearTimeout(v.expiry);
   pause();
   v.unavailable=true;
   v.retry=false;
@@ -126,10 +179,35 @@ export function bindTraceScreen(request:Request){
   v.error='Trace access is unavailable. Protected evidence has been removed. Refresh latest after access is restored.';
   results.innerHTML='<div class="alert bad" role="alert">Trace access is unavailable. <a href="/platform">Choose a permitted workspace</a>.</div>';
  }
+ function suspendNavigation(){
+  if(!v.page)return;
+  results.setAttribute('data-stale','true');
+  for(const link of results.querySelectorAll('a')){
+   link.removeAttribute('href');
+   link.setAttribute('tabindex','-1');
+   link.setAttribute('aria-disabled','true');
+  }
+ }
+ function expirePage(){
+  if(!active() || !v.page)return;
+  const focused=results.contains(document.activeElement) || document.activeElement===interrupt;
+  v.operation?.abort();
+  v.operation=undefined;
+  fail(expired());
+  announce();
+  if(focused)latest.focus();
+ }
+ function scheduleExpiry(){
+  window.clearTimeout(v.expiry);
+  const delay=Date.parse(v.page.querySnapshot.expiresAt)-Date.now();
+  if(delay<=0){expirePage();return;}
+  v.expiry=window.setTimeout(expirePage,Math.min(delay,2147483647));
+ }
  function fail(error:any){
   if(denied(error)){unavailable();return;}
   pause();
   if(['TRACE_CURSOR_UNAVAILABLE','INVALID_CURSOR'].includes(error?.code)){
+   window.clearTimeout(v.expiry);
    v.page=null;
    v.pending=false;
    v.observed='';
@@ -139,8 +217,9 @@ export function bindTraceScreen(request:Request){
    results.innerHTML='<div class="alert warn" role="alert">The saved observation cannot be restored.</div>';
    return;
   }
+  suspendNavigation();
   v.retry=!v.unavailable;
-  v.error=v.unavailable?'The read failed. Refresh latest after access is restored.':v.page?'The read failed. The previous observation remains visible. Retry the same page or refresh latest.'
+  v.error=v.unavailable?'The read failed. Refresh latest after access is restored.':v.page?'The read failed. The previous observation is stale. Retry the same page or refresh latest.'
    :'The search could not be read. Retry with these filters.';
   if(!v.page)results.innerHTML='<div class="empty-state"><h3>Search unavailable</h3></div>';
  }
@@ -151,6 +230,7 @@ export function bindTraceScreen(request:Request){
   v.operation=undefined;
   pause();
   if(interrupted && !v.unavailable){
+   suspendNavigation();
    v.retry=true;
    v.error='Read stopped. Retry with these filters or refresh latest.';
    if(!v.page)results.innerHTML='<div class="empty-state"><h3>Read stopped</h3></div>';
@@ -163,10 +243,7 @@ export function bindTraceScreen(request:Request){
  async function readPage(params:URLSearchParams,operation:AbortController,background=false){
   const page=await request(path(params),{signal:operation.signal});
   if(!valid(operation))return;
-  const runId=params.get('runId');
-  if(!Array.isArray(page?.items) || page.items.some((frame:any)=>!frame?.runId || (runId && frame.runId!==runId))
-   || typeof page.pageCursor!=='string' || !page.pageCursor || page.querySnapshot?.revision!=='local-trace-query@1'
-   || (params.has('cursor') && page.pageCursor!==params.get('cursor')))throw Error('Invalid trace page');
+  validatePage(page,params);
   if(background && inspecting()){v.pending=true;return;}
   v.page=page;
   v.params=params;
@@ -178,17 +255,19 @@ export function bindTraceScreen(request:Request){
   if(page.querySnapshot.gap)pause();
   else remember(v);
   results.innerHTML=table(v);
+  results.removeAttribute('data-stale');
+  scheduleExpiry();
  }
  async function checkpoint(operation:AbortController){
   const batch=await request(feed(v,'after=now&limit=200'),{signal:operation.signal});
   if(!valid(operation))return;
-  if(typeof batch?.nextCursor!=='string' || !batch.nextCursor)throw Error('Missing event checkpoint');
+  validateEvents(batch,v.params.get('runId'));
   v.events=batch.nextCursor;
  }
  async function poll(operation:AbortController){
   const batch=await request(feed(v,'limit=200&cursor='+encodeURIComponent(v.events)),{signal:operation.signal});
   if(!valid(operation))return;
-  if(typeof batch?.nextCursor!=='string' || !batch.nextCursor || !Array.isArray(batch.items))throw Error('Invalid event batch');
+  validateEvents(batch,v.params.get('runId'));
   if(batch.gap){
    pause();
    v.error='Event history has a gap. Refresh latest with these filters to establish a new observation.';
@@ -215,6 +294,7 @@ export function bindTraceScreen(request:Request){
  }
  async function run(kind:'initial'|'retry'|'latest'|'resume'|'poll'){
   if(!active() || v.operation)return;
+  if(kind!=='poll')suspendNavigation();
   clearTimeout(v.timer);
   const operation=new AbortController();
   v.operation=operation;
@@ -248,6 +328,14 @@ export function bindTraceScreen(request:Request){
   }
  }
 
+ const recheckExpiry=(event:Event)=>{
+  if(v.page && Date.parse(v.page.querySnapshot.expiresAt)<=Date.now()){
+   event.preventDefault();
+   expirePage();
+  }
+ };
+ results.addEventListener('click',recheckExpiry,{...listen,capture:true});
+ window.addEventListener('pageshow',recheckExpiry,listen);
  toggle.addEventListener('click',()=>{
   if(v.live)stop();
   else if(!v.unavailable)void run('resume');

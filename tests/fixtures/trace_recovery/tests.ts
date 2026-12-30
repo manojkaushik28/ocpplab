@@ -10,6 +10,8 @@ const saved=selected+'&cursor=original&mode=paused';
 const loc={pathname:route,search:saved};
 const history={replaceState(_data:any,_title:string,url:string){loc.search=new URL(url,'https://example.invalid').search;}};
 const timers=new Map<number,{fn:()=>void;ms:number}>();
+const expirationTimers=new Map<number,{fn:()=>void;ms:number}>();
+Object.defineProperty(Date,'now',{value:()=>Date.parse('2026-12-25T00:30:00Z'),configurable:true});
 let timerId=0, selection='';
 const globals={location:loc,history,setTimeout:(fn:()=>void,ms:number)=>{
  const id=++timerId;
@@ -18,14 +20,20 @@ const globals={location:loc,history,setTimeout:(fn:()=>void,ms:number)=>{
 },clearTimeout:(id:number)=>timers.delete(id)};
 for(const [name,value] of Object.entries(globals))Object.defineProperty(globalThis,name,{value,configurable:true});
 
-const page=(cursor='original',sequence=28)=>({
- items:[{runId:'run-one',capturedAt:'2026-12-25T00:00:00Z',action:'Authorize',epoch:'E-2',direction:'out',
-  messageId:'A+B',schemaValid:true,sequence,requestSequence:27,captureOrdinal:1,latencyMs:5}],
- pageCursor:cursor,firstCursor:'first',previousCursor:'previous',nextCursor:'next',retentionNote:'Retained',
- querySnapshot:{revision:'local-trace-query@1',createdAt:'2026-12-25T00:01:00Z',expiresAt:'2026-12-25T01:01:00Z',
-  selectedCount:67,pageOffset:25,missingOnPage:0,gap:false,truncated:false}
-});
-const events=(items:any[]=[])=>({items,nextCursor:'checkpoint',gap:false});
+const page=(cursor='original',sequence=28)=>{
+ const savedPage=!!calls.at(-1)?.path.includes('cursor=');
+ return {
+  items:Array.from({length:savedPage?25:1},(_,index)=>({runId:'run-one',stationId:'owned',capturedAt:'2026-12-25T00:00:00Z',
+   action:'Authorize',epoch:'E-2',direction:'out',messageId:'A+B',schemaValid:true,sequence:sequence-index,
+   requestSequence:index?null:27,captureOrdinal:1,latencyMs:5})),
+  pageCursor:cursor,firstCursor:savedPage?'first':cursor,previousCursor:savedPage?'previous':null,nextCursor:savedPage?'next':null,
+  retentionNote:'Retained',redacted:true,
+  querySnapshot:{revision:'local-trace-query@1',createdAt:'2026-12-25T00:01:00Z',expiresAt:'2026-12-25T01:01:00Z',
+   selectedCount:savedPage?67:1,pageOffset:savedPage?25:0,missingOnPage:0,gap:false,truncated:false}
+ };
+};
+const events=(items:any[]=[])=>({items:items.map(item=>({runId:'run-one',workspaceId:'owned',environmentId:'local',...item})),
+ nextCursor:'checkpoint',gap:false,snapshotUrl:api+'/runs/run-one'});
 const standard=async(path:string)=>path.startsWith(api+'/events')?events():page();
 const error=(code='DOWN',status=503)=>Object.assign(Error('private message'),{code,status});
 const wait=async()=>{for(let i=0;i<20;i++)await Promise.resolve();};
@@ -52,12 +60,16 @@ async function mount(reader:typeof standard=standard,search=saved){
  loc.pathname=route;
  loc.search=search;
  timers.clear();
+ expirationTimers.clear();
  selection='';
  setReply(reader);
  const html=await snapshotTraceScreen(authRequest);
  assert.equal(calls.length,0);
  d=Object.assign(new DOM().install(html),{getSelection:()=>selection});
- Object.defineProperty(globalThis,'window',{value:d.createElement('window'),configurable:true});
+ Object.defineProperty(globalThis,'window',{value:Object.assign(d.createElement('window'),{
+  setTimeout:(fn:()=>void,ms:number)=>{const id=++timerId;expirationTimers.set(id,{fn,ms});return id;},
+  clearTimeout:(id:number)=>expirationTimers.delete(id)
+ }),configurable:true});
  bindTraceScreen(authRequest);
  await wait();
 }
@@ -150,9 +162,9 @@ test('a foreign run response cannot appear in a selected-run investigation',asyn
 });
 
 test('empty result and retention gaps stay distinct',async()=>{
- await mount(async()=>({...page(),items:[],querySnapshot:{...page().querySnapshot,selectedCount:0}}));
+ await mount(async()=>({...page(),items:[],querySnapshot:{...page().querySnapshot,selectedCount:0}}),selected);
  assert.match(results(),/No matching retained evidence/);
- await mount(async()=>({...page(),items:[],querySnapshot:{...page().querySnapshot,gap:true,missingOnPage:2}}));
+ await mount(async()=>({...page(),items:[],nextCursor:null,querySnapshot:{...page().querySnapshot,selectedCount:27,gap:true,missingOnPage:2}}));
  assert.match(results(),/Evidence gap: 2/);
  assert.match(results(),/No retained entries/);
  assert.equal(calls.length,1);
