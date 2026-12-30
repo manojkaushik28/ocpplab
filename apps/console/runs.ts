@@ -1,6 +1,6 @@
 import {authorizationRunFields,bindAuthorizationRunSelection,authorizationEvidencePanel} from './authorization_catalog.js';
 import {repeatDraft,runPreparationQuery,safeConsoleReturn} from '../../packages/contracts/console_workflow.js';
-import {manifestMarkup,requestReportDownload} from './report_view.js';
+import {manifestMarkup,verifyInspection,bindReportDownloads} from './report_view.js';
 import {builderMarkup,bindSuiteBuilder,referenceMarkup} from './suite_builder.js';
 import {bindWorkflowDraft} from './workflow_draft.js';
 import {formSubmission} from '../../packages/ui/form_submission.js';
@@ -120,6 +120,7 @@ export async function runScreen(request: Request, id: string, identity: string, 
   let run:any;
   try{run=await request(api+'/runs/'+encodeURIComponent(id)+(manifests?'?includeEvidence=true':''));}
   catch(error:any){if(!manifests || error?.code!=='EVIDENCE_EXPIRED')throw error;run=await request(api+'/runs/'+encodeURIComponent(id));}
+  verifyInspection(run,id,manifests);
   const expired = run.evidenceState === 'Expired';
   const frames = expired?{items:[]}:manifests?{items:run.evidenceFrames || []}:await request(api+'/runs/'+encodeURIComponent(id)+'/frames');
   const retainedFrames=new Set(frames.items.map((frame:any)=>String(frame.sequence)));
@@ -129,7 +130,7 @@ export async function runScreen(request: Request, id: string, identity: string, 
     return retainedFrames.has(String(sequence))?`<a href="#frame-${e(sequence)}">${label}</a>`:label+' unavailable';
   };
   const trace = new URLSearchParams(location.search).get('trace');
-  const back = trace !== null ? `<a class="button" href="${base}/traces?${e(new URLSearchParams(trace).toString())}">Return to filtered traces</a>` : new URLSearchParams(location.search).get('health')==='1' ? `<a class="button" href="${base}/health">Return to internal health</a>` : '';
+  const back = trace !== null && safeConsoleReturn(location.pathname+location.search+location.hash)!=='/platform' ? `<a class="button" href="${base}/traces?${e(new URLSearchParams(trace).toString())}">Return to filtered traces</a>` : new URLSearchParams(location.search).get('health')==='1' ? `<a class="button" href="${base}/health">Return to internal health</a>` : '';
   const value = (item: unknown) => expired ? 'Expired' : e(JSON.stringify(item));
   const active = ['Queued', 'Running'].includes(run.state);
   const captureStatus=run.wireEvidence?.status || run.captureIntegrity;
@@ -189,28 +190,7 @@ export function bindRuns(request: Request, refresh: () => Promise<void>,principa
   const repeatAnchor=document.querySelector<HTMLAnchorElement>('#review-repeat');
   const updateRepeat=()=>{if(!repeatAnchor)return;const url=new URL(repeatAnchor.href),source=safeConsoleReturn(location.pathname+location.search+location.hash);if(source==='/platform')url.searchParams.delete('source');else url.searchParams.set('source',source);repeatAnchor.href=url.pathname+url.search;};
   for(const event of ['click','focus','pointerenter','contextmenu'])repeatAnchor?.addEventListener(event,updateRepeat);
-  let reportBusy=false;
-  const reports=document.querySelectorAll<HTMLAnchorElement>('a[href*="/report?format="]');
-  reports.forEach(anchor=>anchor.addEventListener('click',async event=>{
-    event.preventDefault();
-    const status=document.querySelector<HTMLElement>('#report-status');
-    if(reportBusy || !anchor.isConnected || !status)return;
-    reportBusy=true;
-    reports.forEach(link=>link.setAttribute('aria-disabled','true'));
-    status.textContent='Preparing the authorized report…';
-    try {
-      await requestReportDownload(anchor);
-      if(status.isConnected && anchor.isConnected)status.textContent='Authorized report prepared; browser download requested.';
-    }catch(error){
-      if(status.isConnected){
-        status.textContent=error instanceof Error?error.message:'Report download failed.';
-        status.focus();
-      }
-    }finally{
-      reportBusy=false;
-      reports.forEach(link=>link.removeAttribute('aria-disabled'));
-    }
-  }));
+  bindReportDownloads();
   if(location.hash==='#captured-evidence'){const section=document.getElementById('captured-evidence');section?.focus();section?.scrollIntoView({block:'start'});}
   if (/^#frame-[0-9]+$/.test(location.hash)) {
     const target = document.getElementById(location.hash.slice(1)) as HTMLDetailsElement | null;
