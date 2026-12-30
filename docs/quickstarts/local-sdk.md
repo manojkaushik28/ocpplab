@@ -244,3 +244,10 @@ The [original case SDK workflow](original-case-results.md) checks the finite
 project catalog and preserves a selected case's latest run separately from its
 bounded history. Metadata consistency is labelled independently from evidence,
 manual review and current gate; no write, polling or historical-pass fallback occurs.
+
+## Read-only schedule/tick observations
+
+The [schedule SDK workflow](schedule-reads.md) reads bounded scoped schedules and
+recent original tick/run references. It keeps admission separate from execution,
+retains absent links and explicit inventory boundaries, and performs no scheduling,
+activation, polling, recovery write or automatic follow-up.
