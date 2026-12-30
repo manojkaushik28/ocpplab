@@ -224,6 +224,41 @@ def offline_replay_guide():
     )
 
 
+def health_guide():
+    from pathlib import Path
+    examples = Path(__file__).resolve().parents[1] / 'packages/clients/examples'
+    return (
+        local_scope('Internal observations · Manual refresh')
+        + section('read', 'Check a disconnected station',
+            '<p>Open <strong>Operations → Health</strong> in your workspace and choose '
+            '<strong>Refresh observations</strong>. Check the observation time before interpreting '
+            'each source. A healthy reference response can coexist with a disconnected station '
+            'when the run has closed its connection.</p>'
+            '<p>Under <strong>Station observations</strong>, compare the recorded state with current '
+            'readiness. A past accepted boot gives no measure of uptime or delivered power. '
+            'An unknown value means the observation is missing. A stale value retains the previous '
+            'result and its timestamp.</p>')
+        + section('recover', 'Follow the original evidence',
+            '<p>Open the original frame when the retained response has a qualified link. '
+            'A schema-valid error can still indicate a degraded response. When a refresh fails, '
+            'the earlier snapshot stays historical and its links are unavailable. After access '
+            'denial, restore the original account and role before refreshing again.</p>'
+            '<p>Check the truncation indicators. The view includes up to 50 station summaries and '
+            '20 local problem runs. Local problem history records the original cause and cleanup '
+            'separately. External notifications are disabled.</p>')
+        + section('sdk', 'Read one snapshot with the SDK',
+            '<p>Configure the <a href="/developers/sdk">local SDK</a> for your workspace and '
+            'environment. Grant read access to <a href="/docs/api/reference#operation-health-get">health.get</a> '
+            'with an expiry. Pass the client and its exact scope to <code>read_health</code> or '
+            '<code>readHealth</code>. Each call returns the observation, the scope you selected '
+            'and relative console links constructed by the client. The server does not echo the '
+            'scope in this response. Opening a link requires current access to its destination.</p>'
+            + example('health-python', 'Python health snapshot', (examples / 'health.py').read_text())
+            + example('health-typescript', 'TypeScript health snapshot', (examples / 'health.ts').read_text()))
+        + next_steps('Open Platform', '/platform', 'Review fleet tools', '/product/fleet-tools')
+    )
+
+
 def virtual_sites_guide():
     from pathlib import Path
     examples = Path(__file__).resolve().parents[1] / 'packages/clients/examples'
@@ -445,6 +480,7 @@ print(lab.call("stations.list", query={"limit": 20}))'''
         ('/docs/session-history','Session evidence','Inspect a charging attempt','Filter retained attempts, check measurements and prepare a JSON run report.','Inspect a session'),
         ('/docs/test-tariffs','Test pricing','Preview a test tariff','Check rounded costs and distinguish missing data from a known zero.','Preview test costs'),
         ('/docs/virtual-sites','Fleet organization','Find a virtual site','Filter the site list, inspect supplied coordinates and recover a rejected page.','Review sites'),
+        ('/docs/health','Observations','Read internal health','Check a disconnected station, compare recorded and current evidence and refresh a stale snapshot.','Inspect health'),
         ('/docs/offline-replay','Offline trace replay','Follow a recorded exchange and integrate SDK reads','Replay synthetic events, then inspect scoped retained envelopes with Python or TypeScript SDKs.','Replay and integrate'),
         ('/docs/api','API contract','Scoped control API','Discover operations, preserve request identity and interpret actual results.','Read the API guide'),
         ('/docs/ci','CI gates','One execution, one result','Submit explicit commit context and verify complete evidence.','Set up CI'),
@@ -458,6 +494,10 @@ print(lab.call("stations.list", query={"limit": 20}))'''
     add('/docs/offline-replay', 'Replay a trace offline.',
         'Replay a synthetic exchange, then integrate scoped retained-envelope reads and exports with Python or TypeScript SDKs.',
         offline_replay_guide(), 'Docs')
+
+    add('/docs/health', 'Read internal health observations.',
+        'Compare a station’s current connection with its recorded response and inspect the original evidence.',
+        health_guide(), 'Docs')
 
     add('/docs/virtual-sites', 'Find and inspect virtual sites.',
         'Use the coordinate grid and site list, then read scoped pages and current revisions with Python or TypeScript.',
