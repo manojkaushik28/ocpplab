@@ -223,3 +223,10 @@ The [included-evidence SDK workflow](run-inspection.md) requests one original ru
 with its private Inspection manifest. It separates recorded results, source
 inventory, recording completeness and qualified gate, without report downloads,
 new grants or fallback after expiry.
+
+## Explicit original run-event batches
+
+The [run events SDK workflow](run-events.md) reads one original scoped run and
+continues only on explicit request with its opaque cursor. It preserves bounded
+retention gaps, recorded termination and cleanup facts without polling, actions,
+state inference or report downloads.
