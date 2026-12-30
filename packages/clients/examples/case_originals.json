@@ -1,0 +1,387 @@
+{
+  "catalog": {
+    "revision": "evlab-original-regressions@1",
+    "source": {
+      "kind": "project-original",
+      "revision": "original-local-cases@1",
+      "qualification": "Product regression; not normative conformance or certification",
+      "publication": "Project originals only; official standards and external catalogs excluded"
+    },
+    "modules": [
+      "station-registration",
+      "charging-session",
+      "negative-authorization"
+    ],
+    "items": [
+      {
+        "id": "registration-heartbeat",
+        "moduleId": "station-registration",
+        "title": "Registration and heartbeat",
+        "description": "Observe accepted internal registration and a schema-valid heartbeat response.",
+        "templateId": "registration@1",
+        "manualChecks": [],
+        "revision": 1,
+        "protocol": "ocpp1.6",
+        "role": "station-against-internal-reference",
+        "kind": "automated",
+        "required": true,
+        "source": {
+          "kind": "project-original",
+          "revision": "original-local-cases@1",
+          "qualification": "Product regression; not normative conformance or certification",
+          "publication": "Project originals only; official standards and external catalogs excluded"
+        },
+        "definition": {
+          "name": "Registration and heartbeat",
+          "steps": [
+            {
+              "kind": "connect"
+            },
+            {
+              "kind": "heartbeat"
+            }
+          ],
+          "tags": [
+            "original",
+            "local"
+          ],
+          "templateId": "registration@1",
+          "formatRevision": "local-suite@3",
+          "workflow": {
+            "revision": "local-workflow@1",
+            "nodes": [
+              {
+                "id": "workflow_start",
+                "type": "start"
+              },
+              {
+                "id": "node_1",
+                "type": "call",
+                "step": 1
+              },
+              {
+                "id": "node_2",
+                "type": "call",
+                "step": 2
+              },
+              {
+                "id": "workflow_end",
+                "type": "end"
+              }
+            ],
+            "edges": [
+              {
+                "from": "workflow_start",
+                "to": "node_1"
+              },
+              {
+                "from": "node_1",
+                "to": "node_2"
+              },
+              {
+                "from": "node_2",
+                "to": "workflow_end"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "internal-charge",
+        "moduleId": "charging-session",
+        "title": "Internal charging lifecycle",
+        "description": "Observe internal authorization, transaction start, monotonic energy register and transaction stop.",
+        "templateId": "charging@1",
+        "manualChecks": [
+          {
+            "id": "capture-continuity",
+            "title": "Review original charging capture continuity",
+            "description": "Independently inspect retained start, meter and stop request/reply chronology for this exact run. This is an original product review, not physical-device certification.",
+            "required": true,
+            "independent": true
+          }
+        ],
+        "revision": 1,
+        "protocol": "ocpp1.6",
+        "role": "station-against-internal-reference",
+        "kind": "automated",
+        "required": true,
+        "source": {
+          "kind": "project-original",
+          "revision": "original-local-cases@1",
+          "qualification": "Product regression; not normative conformance or certification",
+          "publication": "Project originals only; official standards and external catalogs excluded"
+        },
+        "definition": {
+          "name": "Internal charging lifecycle",
+          "steps": [
+            {
+              "kind": "connect"
+            },
+            {
+              "kind": "authorize"
+            },
+            {
+              "kind": "local-start"
+            },
+            {
+              "kind": "meter",
+              "value": 123
+            },
+            {
+              "kind": "assert-energy",
+              "value": 123
+            },
+            {
+              "kind": "local-stop"
+            }
+          ],
+          "tags": [
+            "original",
+            "local"
+          ],
+          "templateId": "charging@1",
+          "formatRevision": "local-suite@3",
+          "workflow": {
+            "revision": "local-workflow@1",
+            "nodes": [
+              {
+                "id": "workflow_start",
+                "type": "start"
+              },
+              {
+                "id": "node_1",
+                "type": "call",
+                "step": 1
+              },
+              {
+                "id": "node_2",
+                "type": "call",
+                "step": 2
+              },
+              {
+                "id": "node_3",
+                "type": "call",
+                "step": 3
+              },
+              {
+                "id": "node_4",
+                "type": "call",
+                "step": 4
+              },
+              {
+                "id": "node_5",
+                "type": "assert",
+                "step": 5
+              },
+              {
+                "id": "node_6",
+                "type": "call",
+                "step": 6
+              },
+              {
+                "id": "workflow_end",
+                "type": "end"
+              }
+            ],
+            "edges": [
+              {
+                "from": "workflow_start",
+                "to": "node_1"
+              },
+              {
+                "from": "node_1",
+                "to": "node_2"
+              },
+              {
+                "from": "node_2",
+                "to": "node_3"
+              },
+              {
+                "from": "node_3",
+                "to": "node_4"
+              },
+              {
+                "from": "node_4",
+                "to": "node_5"
+              },
+              {
+                "from": "node_5",
+                "to": "node_6"
+              },
+              {
+                "from": "node_6",
+                "to": "workflow_end"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "authorization-rejection",
+        "moduleId": "negative-authorization",
+        "title": "Authorization rejection",
+        "description": "Observe an explicit Invalid authorization response and its matching original captured payload.",
+        "templateId": "authorization-rejection@1",
+        "manualChecks": [],
+        "revision": 1,
+        "protocol": "ocpp1.6",
+        "role": "station-against-internal-reference",
+        "kind": "automated",
+        "required": true,
+        "source": {
+          "kind": "project-original",
+          "revision": "original-local-cases@1",
+          "qualification": "Product regression; not normative conformance or certification",
+          "publication": "Project originals only; official standards and external catalogs excluded"
+        },
+        "definition": {
+          "name": "Authorization rejection",
+          "steps": [
+            {
+              "kind": "connect"
+            },
+            {
+              "kind": "authorize",
+              "expect": "Invalid"
+            },
+            {
+              "kind": "assert",
+              "assertion": {
+                "type": "payload",
+                "step": 2,
+                "field": "idTagInfo.status",
+                "equals": "Invalid"
+              }
+            }
+          ],
+          "tags": [
+            "original",
+            "local"
+          ],
+          "templateId": "authorization-rejection@1",
+          "reference": {
+            "authorizeStatus": "Invalid"
+          },
+          "formatRevision": "local-suite@3",
+          "workflow": {
+            "revision": "local-workflow@1",
+            "nodes": [
+              {
+                "id": "workflow_start",
+                "type": "start"
+              },
+              {
+                "id": "node_1",
+                "type": "call",
+                "step": 1
+              },
+              {
+                "id": "node_2",
+                "type": "call",
+                "step": 2
+              },
+              {
+                "id": "node_3",
+                "type": "expect",
+                "step": 3
+              },
+              {
+                "id": "workflow_end",
+                "type": "end"
+              }
+            ],
+            "edges": [
+              {
+                "from": "workflow_start",
+                "to": "node_1"
+              },
+              {
+                "from": "node_1",
+                "to": "node_2"
+              },
+              {
+                "from": "node_2",
+                "to": "node_3"
+              },
+              {
+                "from": "node_3",
+                "to": "workflow_end"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "selections": [
+    {
+      "policyRevision": "local-catalog-evidence@1",
+      "catalogRevision": "evlab-original-regressions@1",
+      "caseId": "registration-heartbeat",
+      "caseRevision": 1,
+      "moduleId": "station-registration",
+      "title": "Registration and heartbeat",
+      "protocol": "ocpp1.6",
+      "role": "station-against-internal-reference",
+      "kind": "automated",
+      "required": true,
+      "source": {
+        "kind": "project-original",
+        "revision": "original-local-cases@1",
+        "qualification": "Product regression; not normative conformance or certification",
+        "publication": "Project originals only; official standards and external catalogs excluded"
+      },
+      "definitionSha256": "af5bc276edc8e5f4e9220f3d163dd1a4057df6407f6b3a42a65391fbf40cedd3",
+      "manualChecks": []
+    },
+    {
+      "policyRevision": "local-catalog-evidence@1",
+      "catalogRevision": "evlab-original-regressions@1",
+      "caseId": "internal-charge",
+      "caseRevision": 1,
+      "moduleId": "charging-session",
+      "title": "Internal charging lifecycle",
+      "protocol": "ocpp1.6",
+      "role": "station-against-internal-reference",
+      "kind": "automated",
+      "required": true,
+      "source": {
+        "kind": "project-original",
+        "revision": "original-local-cases@1",
+        "qualification": "Product regression; not normative conformance or certification",
+        "publication": "Project originals only; official standards and external catalogs excluded"
+      },
+      "definitionSha256": "8bbdf4de4edc471840f64bfca8ac0f15c85a0f0ecac0037da9be7919ffdf1c58",
+      "manualChecks": [
+        {
+          "id": "capture-continuity",
+          "title": "Review original charging capture continuity",
+          "description": "Independently inspect retained start, meter and stop request/reply chronology for this exact run. This is an original product review, not physical-device certification.",
+          "required": true,
+          "independent": true
+        }
+      ]
+    },
+    {
+      "policyRevision": "local-catalog-evidence@1",
+      "catalogRevision": "evlab-original-regressions@1",
+      "caseId": "authorization-rejection",
+      "caseRevision": 1,
+      "moduleId": "negative-authorization",
+      "title": "Authorization rejection",
+      "protocol": "ocpp1.6",
+      "role": "station-against-internal-reference",
+      "kind": "automated",
+      "required": true,
+      "source": {
+        "kind": "project-original",
+        "revision": "original-local-cases@1",
+        "qualification": "Product regression; not normative conformance or certification",
+        "publication": "Project originals only; official standards and external catalogs excluded"
+      },
+      "definitionSha256": "f54f68c6bca09ec21d65a5a6b09a050d1e1991d3e70c41e9a5e53aff643c5941",
+      "manualChecks": []
+    }
+  ]
+}

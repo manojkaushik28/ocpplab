@@ -237,3 +237,10 @@ The [local suite SDK workflow](suite-reads.md) explicitly pages the scoped retai
 inventory and reads one captured original revision. It preserves authored typed
 inputs and lineage without selecting latest, resolving cases, submitting runs or
 retrying rejected cursors automatically.
+
+## Original case catalog and latest/history reads
+
+The [original case SDK workflow](original-case-results.md) checks the finite
+project catalog and preserves a selected case's latest run separately from its
+bounded history. Metadata consistency is labelled independently from evidence,
+manual review and current gate; no write, polling or historical-pass fallback occurs.
