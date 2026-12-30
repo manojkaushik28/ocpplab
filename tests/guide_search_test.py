@@ -65,7 +65,8 @@ class PublicGuideSearch(unittest.TestCase):
         for route, title, prefix, module in [
                 ('/docs/test-tariffs', 'test tariffs', 'tariff', 'test_tariffs'),
                 ('/docs/virtual-sites', 'virtual sites', 'sites', 'sites'),
-                ('/docs/health', 'internal health', 'health', 'health')]:
+                ('/docs/health', 'internal health', 'health', 'health'),
+                ('/docs/run-evidence', 'run evidence', 'inspection', 'run_inspection')]:
             with self.subTest(route=route):
                 guide = Guide(pages[route][2])
                 self.assertEqual(len(guide.ids), len(set(guide.ids)))

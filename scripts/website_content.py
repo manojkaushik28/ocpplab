@@ -224,6 +224,39 @@ def offline_replay_guide():
     )
 
 
+def run_inspection_guide():
+    from pathlib import Path
+    examples = Path(__file__).resolve().parents[1] / 'packages/clients/examples'
+    return (
+        local_scope('Private run evidence · OCPP 1.6J')
+        + section('review', 'Check the original run',
+            '<p>Open <strong>Operations → Test runs</strong>, select the run and expand '
+            '<strong>Versions and source details</strong> under <strong>Evidence source and completeness</strong>. '
+            'Check the original model, target and suite revisions. Compare the retained frame count '
+            'with the returned frames and check for missing comparisons.</p>'
+            '<p>A failed comparison can have a complete recording. Its gate remains Blocked. '
+            'When evidence is incomplete, use the recorded result for investigation and inspect '
+            'the gaps before drawing a conclusion. Open <strong>Captured protocol evidence</strong> '
+            'to review the available frames.</p>')
+        + section('export', 'Prepare a report when authorized',
+            '<p>Choose <strong>Download JSON report</strong> for the structured evidence or '
+            '<strong>Download JUnit report</strong> for a test runner. Both require current '
+            '<a href="/docs/api/reference#operation-runs-report">runs.report</a> export access. '
+            'If the evidence expires during preparation, choose <strong>Reload this run</strong> '
+            'to review the historical result. The expired evidence is no longer available for export.</p>')
+        + section('sdk', 'Inspect the manifest with one read',
+            '<p>Use the <a href="/developers/sdk">local SDK setup</a> and current read access to '
+            '<a href="/docs/api/reference#operation-runs-get">runs.get</a>. Pass your configured client, '
+            'its exact scope and the original run ID to <code>inspect_run_evidence</code> or '
+            '<code>inspectRunEvidence</code>. The helper requests <code>includeEvidence=true</code> '
+            'and checks the manifest and frames returned together. It raises the original expiry '
+            'error if the evidence has gone and makes no export request.</p>'
+            + example('inspection-python', 'Python run evidence inspection', (examples / 'run_inspection.py').read_text())
+            + example('inspection-typescript', 'TypeScript run evidence inspection', (examples / 'run_inspection.ts').read_text()))
+        + next_steps('Open Platform', '/platform', 'Review traces and reports', '/product/evidence')
+    )
+
+
 def health_guide():
     from pathlib import Path
     examples = Path(__file__).resolve().parents[1] / 'packages/clients/examples'
@@ -481,6 +514,7 @@ print(lab.call("stations.list", query={"limit": 20}))'''
         ('/docs/test-tariffs','Test pricing','Preview a test tariff','Check rounded costs and distinguish missing data from a known zero.','Preview test costs'),
         ('/docs/virtual-sites','Fleet organization','Find a virtual site','Filter the site list, inspect supplied coordinates and recover a rejected page.','Review sites'),
         ('/docs/health','Observations','Read internal health','Check a disconnected station, compare recorded and current evidence and refresh a stale snapshot.','Inspect health'),
+        ('/docs/run-evidence','Run evidence','Inspect a run manifest','Review recording completeness, qualification and report access.','Review run evidence'),
         ('/docs/offline-replay','Offline trace replay','Follow a recorded exchange and integrate SDK reads','Replay synthetic events, then inspect scoped retained envelopes with Python or TypeScript SDKs.','Replay and integrate'),
         ('/docs/api','API contract','Scoped control API','Discover operations, preserve request identity and interpret actual results.','Read the API guide'),
         ('/docs/ci','CI gates','One execution, one result','Submit explicit commit context and verify complete evidence.','Set up CI'),
@@ -494,6 +528,10 @@ print(lab.call("stations.list", query={"limit": 20}))'''
     add('/docs/offline-replay', 'Replay a trace offline.',
         'Replay a synthetic exchange, then integrate scoped retained-envelope reads and exports with Python or TypeScript SDKs.',
         offline_replay_guide(), 'Docs')
+
+    add('/docs/run-evidence', 'Inspect run evidence and reports.',
+        'Follow an original run from its recorded result to its evidence manifest and authorized report.',
+        run_inspection_guide(), 'Docs')
 
     add('/docs/health', 'Read internal health observations.',
         'Compare a station’s current connection with its recorded response and inspect the original evidence.',
