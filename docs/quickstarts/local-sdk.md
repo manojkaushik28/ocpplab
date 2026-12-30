@@ -195,3 +195,10 @@ The [local sites workflow](local-sites.md) preserves supplied coordinates,
 partial-source denominators and the exact query on an explicit continuation or
 restart. Current detail can guard the selected revision; personal favorites stay
 human-only, and no external map, geocoder or write operation is invoked.
+
+## Retained station investigation
+
+The [station investigation workflow](station-investigation.md) reads one original
+virtual station with source-labelled configuration, current versus historical
+network observations and newest-ten run metadata. It preserves expiry and null
+telemetry, validates scoped links, and never follows a link or issues a command.
