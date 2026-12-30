@@ -72,8 +72,11 @@ def document(title, description, body, active='', console=False, demo=False):
  if 'id="account-access"' in body: scripts += '<script type="module" src="/assets/apps/console/login.js"></script>'
  if 'id="platform-access"' in body: scripts += '<script type="module" src="/assets/apps/console/onboarding.js"></script>'
  if 'id="developer-consent"' in body: scripts += '<meta name="referrer" content="no-referrer"><script type="module" src="/assets/apps/console/developer_consent.js"></script>'
+ # Guided setup has its own account controls and no public navigation.
+ guided = 'id="setup-shell"' in body
+ content = body if console else ('' if guided else header(active))+'<main id="main-content" tabindex="-1">'+body+'</main>'+('' if guided else footer())
  # The bridge module loads the generated Perry engine only after installing FFI.
- return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(description,quote=True)}"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><title>{escape(title)} · EV Lab</title><link rel="icon" href="/assets/brand/ev-lab-icon.png" type="image/png"><link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="/assets/site.css">{scripts}</head><body{' class="console-body"' if console else ''}>{body if console else header(active)+'<main id="main-content" tabindex="-1">'+body+'</main>'+footer()}<dialog id="frame-dialog" aria-labelledby="frame-dialog-title"><div class="dialog-head split"><h2 id="frame-dialog-title">Message detail</h2><button class="button quiet small" data-close-dialog aria-label="Close message detail">{icon('close')}</button></div><div class="dialog-body" id="frame-dialog-body"></div></dialog></body></html>'''
+ return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(description,quote=True)}"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><title>{escape(title)} · EV Lab</title><link rel="icon" href="/assets/brand/ev-lab-icon.png" type="image/png"><link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="/assets/site.css">{scripts}</head><body{' class="console-body"' if console else ''}>{content}<dialog id="frame-dialog" aria-labelledby="frame-dialog-title"><div class="dialog-head split"><h2 id="frame-dialog-title">Message detail</h2><button class="button quiet small" data-close-dialog aria-label="Close message detail">{icon('close')}</button></div><div class="dialog-body" id="frame-dialog-body"></div></dialog></body></html>'''
 
 def preview(expanded=False):
  steps=''.join(f'<button disabled class="step-button" data-demo-action="{10+i}" aria-label="Show {name.lower()} step"'+(' aria-current="step"' if i==0 else '')+f'><span class="step-number">{i+1}</span>{name}</button>' for i,name in enumerate(['Connect','Authorize','Start','Meter','Stop','Inspect']))
@@ -139,6 +142,13 @@ def account_layout(title, description, target='platform-access'):
  <div id="{target}"><p role="status">Loading account access…</p></div>
  </section>'''
 
+def onboarding_layout():
+ return f'''<section id="setup-shell" class="account-layout">
+ <div class="setup-bar">{brand()}<div class="setup-tools">{theme_button()}
+ <button type="button" class="button quiet" id="setup-signout" disabled>Sign out</button></div></div>
+ <div id="platform-access"><h1>Set up EV Lab</h1><p role="status">Checking your account…</p></div>
+ </section>'''
+
 def login():
  return f'''<section class="access-entry">
  <header class="access-intro">
@@ -176,7 +186,7 @@ def public_pages():
  '/auth/callback':('Completing sign-in','Return securely to EV Lab.',account_page('Completing sign-in.','Verifying your account.','account-access'),'',False),
  '/developer/authorize':('Authorize local CLI','Review the exact workspace and permissions requested by your native CLI.',account_page('Authorize local CLI access.','Review and explicitly approve or deny the CLI you started.','developer-consent'),'',False),
  '/platform':('Your workspaces','Choose your organization and workspace.',account_layout('Workspaces','Choose a workspace or create an organization.'),'',False),
- '/onboarding':('Create organization','Set up your entity and first private workspace.',account_layout('Create your organization','Set up a private workspace. You’ll be its first administrator.'),'',False),
+ '/onboarding':('Set up EV Lab','Create your organization and first private workspace.',onboarding_layout(),'',False),
  '/account':('Account and security','Manage optional account MFA and your identity settings.',account_layout('Account','Manage your profile and security settings.'),'',False),
  '/invite':('Accept invitation','Join an explicitly assigned workspace.',account_layout('Join a workspace','Accept an invitation with your verified email address.'),'',False),
  '/dev-login':('Developer fixtures','Explicit developer mode only.',account_page('Developer fixture access.','Only available when the developer identity mode is explicitly enabled.','local-access'),'',False),

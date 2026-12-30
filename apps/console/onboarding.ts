@@ -1,5 +1,5 @@
 import {onboardingDraftKey} from '../../packages/contracts/console_workflow.js';
-import { authRequest, secureAdministrator, signOut, accountSecurity } from './auth.js';
+import { authRequest, secureAdministrator, signOut, accountSecurity, onCurrentAuthUnavailable } from './auth.js';
 import { escapeHtml as e } from '../website/src/bridge.js';
 const main = document.querySelector<HTMLElement>('#platform-access')!;
 const go = (item: any) => `/w/${encodeURIComponent(item.id || item.workspaceId)}/e/${encodeURIComponent(item.environmentId)}/overview`;
@@ -8,6 +8,13 @@ async function boot(): Promise<void> {
     if (location.pathname === '/invite' && /^[0-9a-f]{64}$/.test(location.hash.slice(1))) {
       sessionStorage.setItem('evlab-pending-invite',location.hash.slice(1));
       history.replaceState(null,'','/invite');
+    }
+    const logout = document.querySelector<HTMLButtonElement>('#setup-signout');
+    if (logout) {
+      logout.disabled = false;
+      logout.addEventListener('click', () => void signOut().catch(() => {
+        main.textContent = 'Sign out could not be confirmed. Try again.';
+      }));
     }
     const session = await authRequest('/api/auth/session');
     if (location.pathname === '/account') {
@@ -62,77 +69,405 @@ async function boot(): Promise<void> {
       }); return;
     }
     if (location.pathname === '/platform') {
+      const saved = loadDraft(onboardingDraftKey(session.identity));
+      if (session.mode === 'keycloak' && (!workspaces.items.length || saved?.created)) {
+        location.replace('/onboarding');
+        return;
+      }
       main.innerHTML = `<div class="split"><h2>Welcome, ${e(session.name)}</h2><div class="actions"><button class="button" id="account-security">Account and security</button><button class="button" id="account-logout">Sign out</button></div></div>` +
         (workspaces.items.length ? `<div class="grid2">${workspaces.items.map((item: any) => `<section class="card"><small>${e(item.organizationName || 'Developer workspace')}</small><h3>${e(item.name)}</h3><p>${e(item.role)}</p><div class="actions">${(item.environments || [{id:item.environmentId,name:item.environmentName}]).map((env:any)=>`<a class="button" href="${go({...item,environmentId:env.id})}">${e(env.name)} →</a>`).join('')}</div></section>`).join('')}</div>` : '<div class="empty-state"><h3>Create your first organization</h3><p>Your account is ready. Set up an organization and workspace to manage stations, run tests, and inspect real protocol evidence.</p></div>') + '<div class="actions" style="margin-top:24px"><a class="button primary" href="/onboarding">Create organization</a></div>';
       document.getElementById('account-security')?.addEventListener('click', () => location.assign('/account'));
       document.getElementById('account-logout')?.addEventListener('click', () => signOut());
       return;
     }
-    const draftKey=onboardingDraftKey(session.identity);
-    let draft: any = {};
-    try { draft = JSON.parse(sessionStorage.getItem(draftKey) || '{}'); } catch { /* Empty draft. */ }
-    const key = draft.key || crypto.randomUUID();
-    main.innerHTML = `<form id="organization-form" novalidate><div class="grid2"><div class="field"><label for="organization-name">Organization / entity name</label><input id="organization-name" name="organizationName" aria-describedby="organization-name-error" required minlength="2" maxlength="120" autocomplete="organization" value="${e(draft.organizationName || '')}"><span class="field-error" id="organization-name-error"></span></div>
-      <div class="field"><label for="entity-type">Entity type</label><select id="entity-type" name="entityType" aria-describedby="entity-type-error"><option value="company">Company</option><option value="individual">Individual</option><option value="education">Education / research</option><option value="other">Other organization</option></select><span class="field-error" id="entity-type-error"></span></div>
-      <div class="field"><label for="country">Country code</label><input id="country" name="country" aria-describedby="country-error country-help" required pattern="[A-Za-z]{2}" maxlength="2" autocomplete="country" value="${e(draft.country || 'IN')}"><small id="country-help">Two letters, for example IN.</small><span class="field-error" id="country-error"></span></div>
-      <div class="field"><label for="workspace-name">Workspace name</label><input id="workspace-name" name="workspaceName" aria-describedby="workspace-name-error" required minlength="2" maxlength="120" value="${e(draft.workspaceName || '')}" placeholder="Charging engineering"><span class="field-error" id="workspace-name-error"></span></div></div>
-      <div class="alert">${session.acr === '2' ? 'Two-factor authentication is verified for this administrator session.' : 'Before creation, Keycloak will help you secure administrator access with an authenticator app.'}</div>
-      <div class="actions" style="margin-top:24px"><button class="button primary" type="submit">${session.acr === '2' ? 'Create organization and workspace' : 'Continue to administrator security'}</button><a class="button" href="/platform">Back to workspaces</a></div><p role="status" aria-live="polite" id="onboarding-status"></p></form>`;
-    (document.getElementById('entity-type') as HTMLSelectElement).value = draft.entityType || 'company';
-    const form = document.querySelector<HTMLFormElement>('#organization-form')!;
-    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select'));
-    const status = document.getElementById('onboarding-status')!;
-    function setError(field: HTMLInputElement | HTMLSelectElement, message: string) {
-      document.getElementById(field.id + '-error')!.textContent = message;
-      if (message) field.setAttribute('aria-invalid','true');
-      else field.removeAttribute('aria-invalid');
+    setup(session, workspaces.items);
+  } catch(error) {
+    main.textContent = error instanceof Error ? error.message : 'Account access unavailable.';
+    main.className = 'alert bad';
+  }
+}
+type SetupSession = {identity: string; email?: string; mode: string; acr?: string};
+type Workspace = {id: string; name: string; organizationId: string; organizationName: string; environmentId: string; environmentName?: string; role: string};
+type SetupDraft = {
+  key: string;
+  organizationName: string;
+  workspaceName: string;
+  entityType: string;
+  country: string;
+  step: number;
+  pending?: boolean;
+  created?: {workspaceId: string; organizationId: string; environmentId: string};
+  invitationsStarted?: boolean;
+};
+const steps = ['Organization', 'Workspace', 'Team', 'Finish'];
+
+function loadDraft(key: string): SetupDraft | undefined {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(key) || 'null');
+    if (!saved || typeof saved.key !== 'string' || !saved.key ||
+        !['organizationName','workspaceName','entityType','country'].every(name => typeof saved[name] === 'string')) return;
+    return saved;
+  } catch { return; }
+}
+
+function setup(session: SetupSession, workspaces: Workspace[]) {
+  const key = onboardingDraftKey(session.identity);
+  const draft: SetupDraft = loadDraft(key) || {
+    key: crypto.randomUUID(), organizationName: '', workspaceName: '',
+    entityType: 'company', country: 'IN', step: 1
+  };
+  let workspace: Workspace | undefined;
+  let busy = false;
+  let active = true;
+  const links = new Map<string, {url: string; role: string}>();
+  const save = () => sessionStorage.setItem(key, JSON.stringify(draft));
+  const status = document.createElement('p');
+  status.id = 'onboarding-status';
+  status.setAttribute('role', 'status');
+  status.tabIndex = -1;
+  const message = (text: string, error = false) => {
+    status.className = error ? 'alert bad' : '';
+    status.textContent = text;
+  };
+  const unsubscribe = onCurrentAuthUnavailable(() => {
+    active = false;
+    links.clear();
+    main.replaceChildren();
+    const retry = document.createElement('a');
+    retry.href = '/onboarding';
+    retry.textContent = 'Resume setup';
+    main.append('Check your sign-in to continue. ', retry);
+  });
+  window.addEventListener('pagehide', () => {
+    unsubscribe();
+    active = false;
+    links.clear();
+    main.replaceChildren();
+  }, {once: true});
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) location.reload();
+  });
+
+  function show(step: number, title: string, description: string, html: string) {
+    draft.step = step;
+    main.innerHTML = `<ol class="setup-steps" aria-label="Workspace setup">
+      ${steps.map((name, index) => `<li ${index + 1 === step ? 'aria-current="step"' : index + 1 < step ? 'class="complete"' : ''}>
+        <span class="sr-only">${index + 1 < step ? 'Complete. ' : ''}Step ${index + 1} of 4. </span>${name}</li>`).join('')}
+      </ol><h1 tabindex="-1">${title}</h1><p>${description}</p>${html}`;
+    message('');
+    main.append(status);
+    main.querySelector('h1')!.focus();
+  }
+
+  function confirmWorkspace(items: Workspace[]) {
+    const saved = draft.created;
+    workspace = items.find(item => item.id === saved?.workspaceId && item.organizationId === saved.organizationId &&
+      item.environmentId === saved.environmentId && item.role === 'Administrator');
+    if (!workspace) throw new Error('Your workspace could not be verified. Check your current access and try again.');
+  }
+
+  function finish() {
+    const item = workspace!;
+    draft.step = 4;
+    save();
+    const path = go(item);
+    show(4, 'Your lab is ready', 'Start with a virtual station in your private workspace.', `
+      <dl class="setup-summary">
+        <dt>Organization</dt><dd>${e(item.organizationName)}</dd>
+        <dt>Workspace</dt><dd>${e(item.name)}</dd>
+        <dt>Environment</dt><dd>${e(item.environmentName || 'Local lab')}</dd>
+        <dt>Workspace address</dt><dd><a href="${e(path)}">${e(location.origin + path)}</a></dd>
+      </dl>
+      <a class="button primary" id="setup-open" href="${e(path)}">Open workspace</a>
+      <div class="setup-actions"><button class="button quiet" id="setup-back">Back to team</button>
+        <a class="button quiet" href="${e(path.replace(/overview$/, 'team'))}">Manage team</a></div>`);
+    main.querySelector('#setup-back')!.addEventListener('click', team);
+    main.querySelectorAll('a').forEach(link => link.addEventListener('click', () => sessionStorage.removeItem(key)));
+  }
+
+  function team() {
+    draft.step = 3;
+    save();
+    show(3, 'Invite your team', 'Create private links for colleagues. You can also invite people later from Team.', `
+      <form id="setup-invitations" novalidate>
+        <div id="setup-recipients"></div>
+        <button type="button" class="button" id="setup-add">+ Add another</button>
+        <p>Copy each link and share it privately with its recipient. Links expire after seven days.</p>
+        <button type="submit" class="button primary" id="setup-invite">Create invitation links</button>
+        <div class="setup-actions"><button type="button" class="button quiet" id="setup-skip">Skip for now</button>
+          <button type="button" class="button quiet" id="setup-finish" hidden>Continue to workspace</button></div>
+      </form>`);
+    const form = main.querySelector<HTMLFormElement>('form')!;
+    const rows = form.querySelector<HTMLElement>('#setup-recipients')!;
+    const add = form.querySelector<HTMLButtonElement>('#setup-add')!;
+    const invite = form.querySelector<HTMLButtonElement>('#setup-invite')!;
+    const skip = form.querySelector<HTMLButtonElement>('#setup-skip')!;
+    const next = form.querySelector<HTMLButtonElement>('#setup-finish')!;
+    let index = 0;
+    function update() {
+      const remaining = rows.querySelectorAll('input[name=email]:enabled').length;
+      invite.hidden = !remaining;
+      skip.hidden = links.size > 0 || !!draft.invitationsStarted;
+      next.hidden = !skip.hidden;
+      add.disabled = rows.children.length >= 10;
     }
-    function showErrors(errors: Record<string,string>) {
-      for (const field of fields) setError(field, errors[field.name] || '');
-      const invalid = fields.find(field => field.hasAttribute('aria-invalid'));
-      invalid?.focus();
-      return Boolean(invalid);
+    function addRow(email = '', saved?: {url: string; role: string}) {
+      const id = ++index;
+      const row = document.createElement('div');
+      row.className = 'setup-invite-row';
+      row.innerHTML = `<div class="field"><label for="setup-email-${id}">Email address ${id}</label>
+        <input type="email" name="email" id="setup-email-${id}" required maxlength="254" autocomplete="off"
+          placeholder="colleague@example.com" aria-describedby="setup-email-error-${id}"></div>
+        <div class="field"><label for="setup-role-${id}">Access</label>
+          <select id="setup-role-${id}" name="role"><option>Viewer</option><option>Operator</option></select></div>
+        <span class="field-error" id="setup-email-error-${id}"></span>
+        <button type="button" class="button quiet setup-remove" aria-label="Remove email address ${id}">Remove</button>`;
+      rows.append(row);
+      const input = row.querySelector('input')!;
+      input.value = email;
+      input.addEventListener('input', () => {
+        input.removeAttribute('aria-invalid');
+        row.querySelector('.field-error')!.textContent = '';
+      });
+      row.querySelector('.setup-remove')!.addEventListener('click', () => {
+        row.remove();
+        update();
+        add.focus();
+      });
+      if (saved) {
+        row.querySelector('select')!.value = saved.role;
+        showLink(row, saved.url);
+      }
+      update();
+      return input;
+    }
+    function showLink(row: HTMLElement, url: string) {
+      row.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select').forEach(field => field.disabled = true);
+      row.querySelector('.setup-remove')!.remove();
+      const result = document.createElement('div');
+      result.className = 'setup-link';
+      result.innerHTML = `<label>Private invitation link<input readonly></label>
+        <button type="button" class="button" ${rows.querySelector('#setup-copy') ? '' : 'id="setup-copy"'}>Copy link</button>`;
+      const field = result.querySelector('input')!;
+      field.value = url;
+      result.querySelector('button')!.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          message('Invitation link copied.');
+        } catch {
+          field.select();
+          message('Copy the selected link manually.');
+        }
+      });
+      row.append(result);
+    }
+    for (const [email, saved] of links) addRow(email, saved);
+    if (!links.size) addRow();
+    if (draft.invitationsStarted && !links.size) {
+      message('Check Team for existing invitations before creating another link. A new link replaces the earlier one.');
+    }
+    add.addEventListener('click', () => addRow().focus());
+    skip.addEventListener('click', finish);
+    next.addEventListener('click', finish);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (busy || !active) return;
+      const inputs = [...rows.querySelectorAll<HTMLInputElement>('input[name=email]:enabled')];
+      const seen = new Set([...links.keys(), session.email?.toLowerCase() || '']);
+      for (const input of inputs) {
+        const email = input.value.trim().toLowerCase();
+        const error = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254
+          ? 'Enter a valid email address.' : seen.has(email) ? 'Choose a different email address.' : '';
+        input.closest('.setup-invite-row')!.querySelector('.field-error')!.textContent = error;
+        if (error) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+        seen.add(email);
+      }
+      const invalid = inputs.find(input => input.hasAttribute('aria-invalid'));
+      if (invalid) return invalid.focus();
+      busy = true;
+      const controls = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>('button:enabled,input:enabled,select:enabled')];
+      controls.forEach(control => control.disabled = true);
+      message('Creating private links…');
+      try {
+        const item = workspace!;
+        const path = '/v1/workspaces/' + encodeURIComponent(item.id) + '/environments/' + encodeURIComponent(item.environmentId);
+        draft.invitationsStarted = true;
+        save();
+        for (const input of inputs) {
+          const row = input.closest<HTMLElement>('.setup-invite-row')!;
+          const email = input.value.trim().toLowerCase();
+          const role = row.querySelector('select')!.value;
+          const result = await authRequest(path + '/invitations', {
+            method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email, role})
+          });
+          if (!active) return;
+          if (result.email !== email || result.role !== role || result.delivery !== 'link-only' || !/^[0-9a-f]{64}$/.test(result.token)) {
+            throw new Error('The invitation could not be confirmed.');
+          }
+          const url = location.origin + '/invite#' + result.token;
+          links.set(email, {url, role});
+          showLink(row, url);
+        }
+        message('Your links are ready. Copy them before leaving this page.');
+      } catch (error) {
+        if (!active) return;
+        message((error instanceof Error ? error.message : 'Invitation unavailable.') + ' Check Team before replacing a link.', true);
+      } finally {
+        busy = false;
+        if (active) {
+          controls.forEach(control => {
+            if (!control.closest('.setup-invite-row')?.querySelector('.setup-link')) control.disabled = false;
+          });
+          update();
+          status.focus();
+        }
+      }
+    });
+  }
+
+  if (draft.created) {
+    confirmWorkspace(workspaces);
+    if (draft.step === 4) finish();
+    else team();
+    return;
+  }
+  setupOrganization();
+
+  function setupOrganization() {
+    const fields = [
+      ['organizationName', 'organization-name', 'Organization name'],
+      ['entityType', 'entity-type', 'Entity type'],
+      ['country', 'country', 'Country code'],
+      ['workspaceName', 'workspace-name', 'Workspace name']
+    ] as const;
+    const second = draft.step === 2 || draft.pending;
+    const markup = fields.map(([name, id, label]) => {
+      const type = name === 'entityType'
+        ? '<select id="entity-type" name="entityType" aria-describedby="entity-type-error"><option value="company">Company</option><option value="individual">Individual</option><option value="education">Education / research</option><option value="other">Other organization</option></select>'
+        : `<input id="${id}" name="${name}" required aria-describedby="${id}-error" value="${e(draft[name])}" ${name === 'country'
+          ? 'maxlength="2" autocomplete="country" placeholder="IN"'
+          : 'minlength="2" maxlength="120" ' + (name === 'organizationName' ? 'autocomplete="organization" placeholder="Example Charging"' : 'placeholder="Engineering lab"')}>`;
+      return `<div class="field"><label for="${id}">${label}</label>${type}
+        <span class="field-error" id="${id}-error"></span></div>`;
+    });
+    const security = session.mode === 'development' || session.acr === '2';
+    show(second ? 2 : 1, second ? 'Name your workspace' : 'Set up your organization',
+      second ? 'Your team will use this workspace to test virtual stations and review results.' :
+        'Enter the details for the organization that will own your lab.', `
+        <form id="organization-form" novalidate>
+          ${second ? `<p>Organization · ${e(draft.organizationName)}</p>${markup[3]}
+            <p>${security ? 'You’ll be the first workspace administrator.' : 'Verify two-factor authentication before creating the workspace.'}</p>
+            <button class="button primary" type="submit" id="setup-create">${draft.pending ? 'Retry original setup' : security ? 'Create workspace' : 'Verify administrator access'}</button>
+            <div class="setup-actions"><button class="button quiet" type="button" id="setup-back" ${draft.pending ? 'disabled' : ''}>Back</button></div>`
+          : `${markup.slice(0,3).join('')}<p>Use a two-letter country code, such as IN.</p>
+            <button class="button primary" type="submit" id="setup-next">Continue to workspace</button>
+            <div class="setup-actions">${workspaces.length ? '<a href="/platform">Back to workspaces</a>' : '<a href="/account">Account and security</a>'}</div>`}
+        </form>`);
+    const form = main.querySelector<HTMLFormElement>('form')!;
+    const controls = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')];
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const entity = form.querySelector<HTMLSelectElement>('select');
+    if (entity) entity.value = draft.entityType;
+    const setError = (field: HTMLInputElement | HTMLSelectElement, text: string) => {
+      document.getElementById(field.id + '-error')!.textContent = text;
+      if (text) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+    };
+    const lock = (locked: boolean) => {
+      controls.forEach(field => field.disabled = locked);
+      const back = form.querySelector<HTMLButtonElement>('#setup-back');
+      if (back) back.disabled = locked;
+    };
+    if (draft.pending) {
+      lock(true);
+      message('Creation is unconfirmed. Retry with the original details to avoid creating another workspace.');
     }
     form.addEventListener('input', event => {
-      const field = event.target;
-      if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) setError(field,'');
+      const field = event.target as HTMLInputElement | HTMLSelectElement;
+      setError(field, '');
+      Object.assign(draft, {[field.name]: field.value});
+      save();
+    });
+    form.querySelector('#setup-back')?.addEventListener('click', () => {
+      draft.step = 1;
+      save();
+      setupOrganization();
     });
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      const button = form.querySelector('button')!;
-      if (button.disabled) return;
-      status.textContent = '';
-      status.className = '';
-      const values = Object.fromEntries(new FormData(form).entries());
-      const errors: Record<string,string> = {};
-      for (const name of ['organizationName','workspaceName']) {
-        const value = String(values[name]).trim();
-        if (!value) errors[name] = name === 'organizationName' ? 'Enter your organization name.' : 'Enter a workspace name.';
-        else if (value.length < 2 || value.length > 120) errors[name] = 'Use 2–120 characters.';
+      if (busy || !active) return;
+      for (const field of controls) {
+        const value = field.value.trim();
+        let error = '';
+        if (field.name === 'country') error = /^[A-Za-z]{2}$/.test(value) ? '' : 'Enter two letters, such as IN.';
+        else if (field.name === 'entityType') error = value ? '' : 'Choose an entity type.';
+        else if (!value) error = second ? 'Enter a workspace name.' : 'Enter your organization name.';
+        else if (value.length < 2 || value.length > 120) error = 'Use 2–120 characters.';
+        setError(field, error);
+        Object.assign(draft, {[field.name]: field.name === 'country' ? value.toUpperCase() : value});
       }
-      if (!/^[A-Za-z]{2}$/.test(String(values.country))) errors.country = 'Use two letters, such as IN.';
-      if (!values.entityType) errors.entityType = 'Choose an entity type.';
-      if (showErrors(errors)) return;
-      values.country = String(values.country).toUpperCase();
-      sessionStorage.setItem(draftKey, JSON.stringify({ ...values, key }));
-      fields.forEach(field => field.disabled = true);
-      button.disabled = true; status.textContent = 'Preparing your workspace…';
+      const invalid = controls.find(field => field.hasAttribute('aria-invalid'));
+      if (invalid) return invalid.focus();
+      if (!second) {
+        draft.step = 2;
+        save();
+        setupOrganization();
+        return;
+      }
+      busy = true;
+      lock(true);
+      button.disabled = true;
+      message('Preparing your workspace…');
       try {
-        if (session.acr !== '2') { await secureAdministrator(); return; }
-        const result = await authRequest('/v1/organizations', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key }, body: JSON.stringify(values) });
-        sessionStorage.removeItem(draftKey); location.assign(go(result));
-      } catch(error) {
-        fields.forEach(field => field.disabled = false);
-        button.disabled = false;
-        const details = (error as { fieldErrors?: Record<string,string> }).fieldErrors;
-        if (details && showErrors(details)) {
-          status.textContent = 'Check the highlighted fields.';
-          return;
+        save();
+        if (!security) { await secureAdministrator(); return; }
+        const {organizationName, entityType, country, workspaceName} = draft;
+        draft.pending = true;
+        save();
+        const result = await authRequest('/v1/organizations', {
+          method: 'POST', headers: {'Content-Type': 'application/json', 'Idempotency-Key': draft.key},
+          body: JSON.stringify({organizationName, entityType, country, workspaceName})
+        });
+        if (!active) return;
+        if (!result.workspaceId || !result.organizationId || result.environmentId !== 'local' || result.role !== 'Administrator') {
+          throw new Error('The workspace receipt could not be verified.');
         }
-        status.textContent = error instanceof Error ? error.message : 'Creation failed. Try again.';
-        status.className = 'alert bad';
-      }
+        draft.created = result;
+        draft.pending = false;
+        draft.step = 3;
+        save();
+        confirmWorkspace((await authRequest('/v1/workspaces')).items);
+        if (active) team();
+      } catch (error) {
+        if (!active) return;
+        const failure = error as {status?: number; fieldErrors?: Record<string, string>; message?: string};
+        if (draft.created) {
+          message('Your workspace was created. Reload this page to confirm access.', true);
+          button.textContent = 'Check workspace access';
+          button.type = 'button';
+          button.addEventListener('click', () => location.reload());
+        } else if (failure.status === 400) {
+          draft.pending = false;
+          save();
+          const details = failure.fieldErrors || {};
+          if (details.organizationName || details.entityType || details.country) {
+            draft.step = 1;
+            setupOrganization();
+          }
+          const fields = [...main.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')];
+          fields.forEach(field => setError(field, details[field.name] || ''));
+          fields.find(field => field.hasAttribute('aria-invalid'))?.focus();
+          message(failure.message || 'Check your details.', true);
+        } else {
+          message(failure.message || 'Setup could not be confirmed.', true);
+          if (draft.pending) button.textContent = 'Retry original setup';
+        }
+        if (!draft.pending && !draft.created) lock(false);
+        button.disabled = false;
+      } finally { busy = false; }
     });
-  } catch(error) { main.textContent = error instanceof Error ? error.message : 'Account access unavailable.'; main.className = 'alert bad'; }
+  }
 }
+
 void boot();
