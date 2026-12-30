@@ -75,6 +75,16 @@ test('stale tick links are removed during failed reads and restored only from a 
  setReply(async p=>inventories(p));d.get('schedule-list-retry').click();await tick();
  assert.match(d.get('schedule-list').querySelector('a')!.getAttribute('href')!,/runs\/run-one/);
 });
+test('a full inventory can omit a tick parent without hiding current schedules or linking the unverified run',async()=>{
+ const items=Array.from({length:100},(_,i)=>schedule({id:'schedule-'+i}));
+ const ticks=[{scheduleId:'older-schedule',tickAt:'2030-01-01T00:00:00Z',state:'Admitted',runId:'older-run'}];
+ const {d}=await mount(false,async p=>p.endsWith('/schedules')?{items,ticks}:inventories(p));
+ const list=d.get('schedule-list');
+ assert.match(list.textContent,/Outside the latest 100 schedules/);
+ assert.match(list.textContent,/older-schedule/);
+ assert.equal(list.querySelector('a'),null);
+ assert.equal(d.get('schedule-list-retry').hidden,true);
+});
 test('a foreign parent or invalid tick link denies a current list',async()=>{
  for(const changes of [{scheduleId:'other'},{runId:'../other'},{state:'Pending'}]){
   const {d}=await mount(false,async p=>p.endsWith('/schedules')?{items:[schedule()],ticks:[{scheduleId:'schedule-one',tickAt:'2030-01-01T00:00:00Z',state:'Admitted',runId:'run-one',...changes}]}:inventories(p));

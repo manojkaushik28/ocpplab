@@ -13,7 +13,7 @@ class ScheduleRecovery(unittest.TestCase):
     for key in ['stdout','stderr']:(out/(name+'.'+key)).write_text(r.pop(key))
     stages.append({'name':name,**r});self.assertEqual(r['returncode'],0,'SCHEDULE_RECOVERY_STAGE_FAILED');self.assertEqual(r['stderrBytes'],0);self.assertTrue(r['ownedProcessGroupGone'])
    text=(out/'controls.stdout').read_text()
-   for label,count in [('tests',34),('pass',34),('fail',0),('skipped',0)]:self.assertRegex(text,rf'(?m)^# {label} {count}$')
+   for label,count in [('tests',35),('pass',35),('fail',0),('skipped',0)]:self.assertRegex(text,rf'(?m)^# {label} {count}$')
    passed=True
   finally:
    stable=all(sha(ROOT/p)==h for p,h in pins.items());(out/'report.json').write_text(json.dumps({'format':'dev039-schedule-recovery-proof@1','passed':passed and stable,'seconds':round(time.monotonic()-start,3),'stages':stages,'sourcePins':pins,'sourceUnchanged':stable,'classification':'ActualScheduleHandlers_ControlledHTTPAuthNotificationsAndDOM_NoServicesOrScheduler','notRun':['ActualHTTPCurrentIAM','SchedulerDispatchRecovery','RealBrowserAccessibilityAndZoom','NativeBackend']},indent=2)+'\n');self.assertTrue(stable)

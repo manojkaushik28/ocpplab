@@ -126,6 +126,7 @@ async function intercept({requestId,request}){
     status=mode==='offline'?503:403;
     body={error:{message:'Controlled failure.'}};
    }
+   if(mode==='fullInventory')body={items:Array.from({length:100},(_,i)=>({...schedule,id:'schedule-'+i})),ticks:[{...ticks[0],scheduleId:'older-schedule'}]};
    if(mode==='orphan')body={items:[schedule],ticks:[{...ticks[0],scheduleId:'unknown'}]};
   }
   if(target===api+'/credentials'){
@@ -248,6 +249,12 @@ try{
  await enter();
  await wait('Fresh tick link restored',list+'.querySelector("a[href]") && !'+toggle+'.disabled');
  await focusCheck('Fresh list focus',listStatus);
+ fault='fullInventory';
+ await activate(refresh);
+ await wait('Full inventory retains older tick without an unverified link',has(list,'Outside the latest 100 schedules')+' && !'+list+'.querySelector("a[href]")');
+ fault='';
+ await activate(refresh);
+ await wait('Current parent restores verified run link',list+'.querySelector("a[href]") && !'+toggle+'.disabled');
  await activate(toggle);
  await wait('Lost toggle response locks changes',toggle+'.disabled && !'+retry+'.hidden && '+has(change,'Outcome unconfirmed'));
  await focusCheck('Uncertain state focus',change);
