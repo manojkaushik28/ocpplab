@@ -251,3 +251,10 @@ The [schedule SDK workflow](schedule-reads.md) reads bounded scoped schedules an
 recent original tick/run references. It keeps admission separate from execution,
 retains absent links and explicit inventory boundaries, and performs no scheduling,
 activation, polling, recovery write or automatic follow-up.
+
+## Independent internal target reads
+
+The [internal target SDK workflow](internal-target-reads.md) reads exact original
+revisions under separate legacy and approved 201 namespaces. It verifies scoped
+metadata fingerprints and preserves inventory limits without connecting, admitting,
+activating or falling back between protocols.
