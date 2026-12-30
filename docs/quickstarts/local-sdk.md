@@ -209,3 +209,10 @@ The [internal health SDK workflow](local-health.md) preserves source times,
 unknown/degraded/historical status, bounded station/problem subsets and zero
 configured delivery. It constructs only local scoped references and performs no
 probe, notification, connection or command follow-up.
+
+## Committed redacted trace searches
+
+The [local trace SDK workflow](local-traces.md) keeps original filters and one
+snapshot's first/previous/next positions, retention gaps and exact frame return
+context. It preserves correlation/source-time uncertainty without uploads,
+event polling, retries, commands or a hidden broader search.
