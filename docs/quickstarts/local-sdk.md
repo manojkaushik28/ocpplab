@@ -216,3 +216,10 @@ The [local trace SDK workflow](local-traces.md) keeps original filters and one
 snapshot's first/previous/next positions, retention gaps and exact frame return
 context. It preserves correlation/source-time uncertainty without uploads,
 event polling, retries, commands or a hidden broader search.
+
+## Coherent private run-evidence inspection
+
+The [included-evidence SDK workflow](run-inspection.md) requests one original run
+with its private Inspection manifest. It separates recorded results, source
+inventory, recording completeness and qualified gate, without report downloads,
+new grants or fallback after expiry.

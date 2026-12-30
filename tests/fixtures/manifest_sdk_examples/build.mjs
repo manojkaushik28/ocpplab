@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import esbuild from 'esbuild';
+const root = process.cwd(), out = path.resolve(process.argv[2] || '');
+if (!out.startsWith(root + '/.local/qualification/')) throw Error('OWNED_MANIFEST_EXAMPLE_OUTPUT_REQUIRED');
+const library = fs.realpathSync(root + '/node_modules/jsonschema');
+if (JSON.parse(fs.readFileSync(library + '/package.json', 'utf8')).version !== '1.5.0') throw Error('PINNED_LOCAL_SCHEMA_CHECKER_REQUIRED');
+const expected = ['packages/clients/examples/run_inspection.ts', 'packages/clients/typescript/src/index.ts', 'packages/clients/typescript/src/operations.ts', 'packages/clients/typescript/src/operation_limits.ts', 'packages/contracts/artifacts.ts', 'tests/fixtures/manifest_sdk_examples/tests.ts', ...['index', 'validator', 'attribute', 'helpers', 'scan'].map(name => path.relative(root, library + '/lib/' + name + '.js'))].sort();
+const result = await esbuild.build({entryPoints: ['tests/fixtures/manifest_sdk_examples/tests.ts'], outfile: out, bundle: true, platform: 'node', format: 'cjs', metafile: true, logLevel: 'silent'});
+if (JSON.stringify(Object.keys(result.metafile.inputs).sort()) !== JSON.stringify(expected)) throw Error('EXACT_SDK_CONTRACT_AND_LOCAL_SCHEMA_CHECKER_CLOSURE_REQUIRED');
+const sha = p => createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+fs.writeFileSync(out + '.meta.json', JSON.stringify(result.metafile, null, 2) + '\n');
+fs.writeFileSync(out + '.review.json', JSON.stringify({scope: 'ActualSDKExamplesAndReleasedResponseSchema_ControlledHTTP_NoServer', sourceTransforms: 0, sourcePins: Object.fromEntries(expected.map(p => [p, sha(path.resolve(root, p))])), bundleSha256: sha(out)}, null, 2) + '\n');
