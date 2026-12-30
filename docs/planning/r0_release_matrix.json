@@ -7,7 +7,7 @@
   "sources": {
     "docs/10_delivery_and_acceptance.md": "d6c57eed7f3c105f411af0b7fa2b1c4cb399ff8f872f360a995d6b38e96206e2",
     "docs/05_non_functional_requirements.md": "8078692be24f16470e542abffffe282103e82aa852982ba58cacaf676bcabfb5",
-    "docs/planning/tasks.json": "25e274053b4454616c97ddd8a4580f56e2a815f35e75287e66eaf351b9116ecd"
+    "docs/planning/tasks.json": "451638cc2244e9c9c4a519691394bf89863402872e22f861943c0f9087148e12"
   },
   "scenarioBranches": [
     {
@@ -84,6 +84,10 @@
         {
           "path": "docs/planning/evidence/dev019-dev042-editor-zoom.json",
           "sha256": "a947ba03111e2ed1a4f4691f2a4b58ff7b3e2227576c720ffc76a05fab2bc451"
+        },
+        {
+          "path": "docs/planning/evidence/dev019-dev081-suite-revisions.json",
+          "sha256": "756b0b74ca8c602d969627e3d70e709de26da118f4538a1de41b5a18031ff1e6"
         },
         {
           "path": "docs/planning/evidence/dev019-typed-suite-authoring.json",
