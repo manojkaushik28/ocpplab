@@ -6,7 +6,7 @@ Open **Virtual stations**, select a station and find **Station investigation**. 
 
 Expired evidence keeps the original run metadata and recorded gate. The current gate displays **Blocked** and the log link disappears. The panel also checks the seven-day deadline against the server observation time while open. If the link had keyboard focus when it expired, focus moves to the status message.
 
-Missing or incompatible model definitions show an unavailable configuration. A historical boot result does not imply a current connection or observed uptime. Viewers can inspect authorized evidence. The run admission link requires an eligible model, active station and current write role.
+An unsupported model schema within OCPP 1.6J shows an unavailable configuration. A station outside that protocol returns a missing-station response. A historical boot result does not imply a current connection or observed uptime. Viewers can inspect authorized evidence. The run admission link requires an eligible model, active station and current write role.
 
 ## Controlled checks
 
