@@ -1292,9 +1292,10 @@
         "docs/49_signed_in_workflow_and_rerun_contract.md",
         "docs/planning/evidence/dev028-console-workflow.json",
         "docs/planning/evidence/dev028-browser-review.json",
-        "docs/planning/evidence/dev016-dev028-dev039-dev047-dev081-workflows.json"
+        "docs/planning/evidence/dev016-dev028-dev039-dev047-dev081-workflows.json",
+        "docs/planning/evidence/dev071-dev073-guided-onboarding.json"
       ],
-      "implemented": "Reviewed new-run preparation preserves actual admitted defaults/cases/overrides/no-case input and exact source context; current source/authority/revision checks prevent silent substitution. Account-scoped drafts, safe sign-in return and current-session-only cross-tab recovery implemented. 124 affected tests and isolated real-account email/MFA/onboarding/station/run/repeat/mobile review passed. Six scoped return-route checks preserved station and site filters across the sign-in redirect without replaying a cursor. The checks used browser modules and controlled data.",
+      "implemented": "Reviewed new-run preparation preserves actual admitted defaults/cases/overrides/no-case input and exact source context; current source/authority/revision checks prevent silent substitution. Account-scoped drafts, safe sign-in return and current-session-only cross-tab recovery implemented. 124 affected tests and isolated real-account email/MFA/onboarding/station/run/repeat/mobile review passed. Six scoped return-route checks preserved station and site filters across the sign-in redirect without replaying a cursor. The checks used browser modules and controlled data. New accounts without memberships go directly to guided setup. The workflow retains the original request across MFA and retries. Existing members retain the chooser. Six route checks and 45 controlled Chrome checks passed.",
       "remaining": "Complete browser signup/recovery/enrollment and environment-switch/uncertain-admission/outage matrix, actual 200-percent zoom and full rendered/release acceptance.",
       "completion": "A new verified user completes the real local workflow and recovers from denied, unavailable and stale-state cases.",
       "gates": [],
@@ -1457,9 +1458,10 @@
         "docs/planning/evidence/dev029-public-css-activation.json",
         "docs/planning/evidence/dev027-dev033-dev078-integrated.json",
         "docs/planning/evidence/dev033-workspace-overview.json",
-        "docs/planning/evidence/dev033-live-workspace.json"
+        "docs/planning/evidence/dev033-live-workspace.json",
+        "docs/planning/evidence/dev071-dev073-guided-onboarding.json"
       ],
-      "implemented": "Shared pending/uncertain form controls and focus recovery, Viewer-safe station route, named code/table regions, measured neutral contrast and intermediate header reflow are implemented. 103 affected tests and recorded role/theme/responsive/native-result/error recovery browser observations pass within their stated limits. Separate finite administration phases now record actual native200%, genuine390px/light-dark/reduced-motion static usability, Settings/target/Health states, Team focus and recipient naming corrections, committed-write/list503 recovery and fresh Viewer restrictions. Read-only documentation-viewer14-group search/filter/detail/keyboard/390/theme/actual200/reduced-motion observations are separately pinned; all226 embedded documents have headings and explicit descriptions. Source-derived contrast review found readable stale-result text faded below4.5:1. Four container-opacity declarations were removed; measured muted-on-surface contrast is5.742 light and7.175 dark. A scoped authorization action rule prevents character-level wrapping. Four source-derived contrast regressions and separate finite actual component browser checks pass. Whole rendered/WCAG conformance remains open; static activation is tracked separately. The shared interface passed 126 controlled Chrome checks across three widths and two themes. The installed portal serves the new UI and Keycloak displays EV Lab. Eleven checks covered existing site and HTTP routes. The live UI includes grouped navigation, station status filters and page-scoped run history filters. The preview and installed-version stage each passed 240 controlled Chrome checks. The staged display matched anonymized connection and run states from one real workspace. The live portal passed 41 signed-in Chrome checks with a local MFA administrator. The registration theme guards deferred password fields. The checks covered real station and run filters, three overview widths, both themes and logout.",
+      "implemented": "Shared pending/uncertain form controls and focus recovery, Viewer-safe station route, named code/table regions, measured neutral contrast and intermediate header reflow are implemented. 103 affected tests and recorded role/theme/responsive/native-result/error recovery browser observations pass within their stated limits. Separate finite administration phases now record actual native200%, genuine390px/light-dark/reduced-motion static usability, Settings/target/Health states, Team focus and recipient naming corrections, committed-write/list503 recovery and fresh Viewer restrictions. Read-only documentation-viewer14-group search/filter/detail/keyboard/390/theme/actual200/reduced-motion observations are separately pinned; all226 embedded documents have headings and explicit descriptions. Source-derived contrast review found readable stale-result text faded below4.5:1. Four container-opacity declarations were removed; measured muted-on-surface contrast is5.742 light and7.175 dark. A scoped authorization action rule prevents character-level wrapping. Four source-derived contrast regressions and separate finite actual component browser checks pass. Whole rendered/WCAG conformance remains open; static activation is tracked separately. The shared interface passed 126 controlled Chrome checks across three widths and two themes. The installed portal serves the new UI and Keycloak displays EV Lab. Eleven checks covered existing site and HTTP routes. The live UI includes grouped navigation, station status filters and page-scoped run history filters. The preview and installed-version stage each passed 240 controlled Chrome checks. The staged display matched anonymized connection and run states from one real workspace. The live portal passed 41 signed-in Chrome checks with a local MFA administrator. The registration theme guards deferred password fields. The checks covered real station and run filters, three overview widths, both themes and logout. Four-step setup uses the EV Lab identity, scoped progress and shared themes. Tested in Chrome at 200% and 320 CSS pixels with keyboard and reduced motion.",
       "remaining": "Complete full screen-reader/assistive-technology and measured whole contrast/compositing, every applicable role/state/account/invitation and loading/network transition, full motion conformance, pointer source-link follow-up and whole release acceptance. Actual200%/reduced-motion results are finite named-screen observations, not a full matrix; original source/evidence backlinks were resolved on disk but not browser-followed outside the static copy.",
       "completion": "Loading, empty, error, success, focus and contrast checks pass on the complete screen matrix with recorded evidence.",
       "gates": [],
@@ -2914,9 +2916,10 @@
       "evidence": [
         "apps/console/login.ts",
         "apps/console/onboarding.ts",
-        "scripts/identity.py"
+        "scripts/identity.py",
+        "docs/planning/evidence/dev071-dev073-guided-onboarding.json"
       ],
-      "implemented": "Public email signup, verification/recovery and tenant creation work; social broker templates exist.",
+      "implemented": "Public email signup, verification/recovery and tenant creation work; social broker templates exist. The first local Keycloak account journey now collects organization and workspace details in separate steps, verifies MFA and confirms the returned workspace before proceeding. Controlled browser checks covered the handoff and a lost creation response.",
       "remaining": "Activate and qualify Google/GitHub, safe linking and provider failure/recovery after credentials arrive.",
       "completion": "All three real login paths create/access the correct account and tenant without email-only implicit merging.",
       "gates": [
@@ -2971,9 +2974,10 @@
       "evidence": [
         "apps/api/membership.ts",
         "apps/console/team.ts",
-        "apps/console/onboarding.ts"
+        "apps/console/onboarding.ts",
+        "docs/planning/evidence/dev071-dev073-guided-onboarding.json"
       ],
-      "implemented": "Recipient-bound invitations, role revisions, workspace switching and last-admin guards exist.",
+      "implemented": "Recipient-bound invitations, role revisions, workspace switching and last-admin guards exist. Optional team setup creates individual private links for Viewer or Operator recipients. A reload checks membership and does not recreate invitations. Controlled checks covered Viewer, skip and sign-out.",
       "remaining": "Complete invitation mail delivery, profile/session administration and full expiry/race/revocation coverage.",
       "completion": "Expired/reused invitations fail, changed roles apply promptly and the last active Administrator cannot be removed.",
       "gates": [
