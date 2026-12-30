@@ -1,0 +1,184 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "delivery": {
+    "report": ".local/qualification/dev040-zoom-ott3llev/report.json",
+    "sha256": "28ac08ca664a21e5b669866a3b1f597e56fb3d33a0e960b329216a17f4e734c8",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "ActualDeliveryOrSigning",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Mounted delivery history",
+      "Delivery list",
+      "No silent default destination",
+      "Credential failure preserves event history",
+      "History refresh focus",
+      "Stale links cleared during refresh",
+      "Newer history visible",
+      "Older empty list cannot overwrite current history",
+      "Exact delivery detail",
+      "Selected event and attempts",
+      "Wrong event denied",
+      "Wrong run denied",
+      "Expired payload omitted",
+      "Detail survives a list outage",
+      "List access restored",
+      "Explicit destination and grant",
+      "Changed approved revision blocked",
+      "Fresh destination choice available",
+      "Explicit destination and grant",
+      "Changed generation blocked",
+      "Current grant restored",
+      "Explicit destination and grant",
+      "Unconfirmed subscription locked",
+      "Unconfirmed creation focus",
+      "Original key retry focus",
+      "Wrong binding receipt rejected",
+      "Refresh preserves original request",
+      "Same-key result confirmed",
+      "Confirmed subscriptions",
+      "Uncertain PATCH locked",
+      "Uncertain update focus",
+      "Current subscription recovered",
+      "Replacement requires explicit credential",
+      "Replacement grant chosen",
+      "Old list cannot unlock confirmed replacement",
+      "Replacement receipt confirmed",
+      "Denied access clears all data",
+      "Access denial focus",
+      "Administrator access restored",
+      "Changed role refuses write",
+      "Current account restored",
+      "Lost MFA clears delivery history",
+      "Current MFA restored",
+      "Changed account refuses write"
+    ],
+    "samples": [
+      {
+        "label": "Delivery list",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 4,
+        "overflow": 0
+      },
+      {
+        "label": "History refresh focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Selected event and attempts",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 4,
+        "overflow": 0
+      },
+      {
+        "label": "Unconfirmed creation focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Original key retry focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Confirmed subscriptions",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 3,
+        "overflow": 0
+      },
+      {
+        "label": "Uncertain update focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Access denial focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "384b5f9d9e611599de3e7e141a2e6abf74ab9761",
+    "scope": "44 controlled Chrome checks at 200% zoom, 640 CSS pixels and reduced motion. 165 intercepted requests, three POSTs and two PATCHes, no live writes or delivery. All 89 source pins matched the integrated checkout."
+  },
+  "examples": {
+    "report": ".local/qualification/dev009-sdk-examples-18287bd30101/report.json",
+    "sha256": "9adbfab6fd759b3b6c7d93ea5876752523e4f8aed658186786bafd3070b7cd41",
+    "notRun": [
+      "CurrentIAMAndSQLImmutabilityNamespaceFiltering",
+      "PostgreSQLPersistenceOrDispatch",
+      "NativeBrowserOrInstalledPackages",
+      "TargetConnectionsAdmissionDispatchActivationAndProtocolExecution"
+    ],
+    "stages": [
+      "strict",
+      "build",
+      "typescript-controls",
+      "python-controls"
+    ],
+    "commit": "df906c9915e88d46aeaefb92d66cd0d05e23a8e1",
+    "scope": "Read-only SDK examples, released schemas and protocol-separated metadata checks. No admission or charger connection.",
+    "python": 12,
+    "typescript": 12
+  },
+  "namespace": {
+    "test": "tests/legacy_stored_namespace_test.py",
+    "cases": [
+      "test_webhook_list_and_attempts_filter_before_projection",
+      "test_wrong_version_webhook_detail_denied_before_attempts",
+      "test_legacy_webhook_detail_and_scoped_attempts_preserved"
+    ],
+    "scope": "Controlled stored-result projections. Separate isolated target namespace case 14 in tests/ocpp201_legacy_namespace_test.py."
+  },
+  "native": {
+    "scope": "Existing isolated Perry build with disposable PostgreSQL. Read-only Python example using a local fixture adapter verified one internal 1.6J list and exact detail and one separate OCPP 2.0.1 list and local selection. No live account or dispatch.",
+    "build": ".local/dev024-trace-gap-v1/report.json",
+    "binarySha256": "a84bcaa9b00e389e71494702f16995b22ddf6e5e7ca70f899d5f6c1a6ef5bd2f",
+    "changedNonApiInputs": [
+      "scripts/pages.py",
+      "scripts/website_content.py"
+    ]
+  }
+}

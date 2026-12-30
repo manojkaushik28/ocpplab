@@ -7,7 +7,7 @@
   "sources": {
     "docs/10_delivery_and_acceptance.md": "d6c57eed7f3c105f411af0b7fa2b1c4cb399ff8f872f360a995d6b38e96206e2",
     "docs/05_non_functional_requirements.md": "8078692be24f16470e542abffffe282103e82aa852982ba58cacaf676bcabfb5",
-    "docs/planning/tasks.json": "76965db9425e0c1ea442336cf6005f04195fac6ce9b841b49d6f00cec276cb4f"
+    "docs/planning/tasks.json": "20d5ed7f00d5825814095b734a686a9170b9bf47f41df7ea7e5cf52b50a0b126"
   },
   "scenarioBranches": [
     {
@@ -201,6 +201,10 @@
       "acceptanceSlot": "AC-05",
       "status": "Pending full local branch qualification",
       "candidateHistoricalEvidence": [
+        {
+          "path": "docs/planning/evidence/dev009-dev040-dev081-delivery-and-targets.json",
+          "sha256": "059ae81c0934626b69ce7809114951d55ef7671daa4b424c46099476540d80bc"
+        },
         {
           "path": "docs/planning/evidence/dev009-internal-targets.json",
           "sha256": "6db6fcfce84ca3cff2d109ff67c12a2c9c23dcb2b04b10847db9bb22136ba077"
