@@ -202,3 +202,10 @@ The [station investigation workflow](station-investigation.md) reads one origina
 virtual station with source-labelled configuration, current versus historical
 network observations and newest-ten run metadata. It preserves expiry and null
 telemetry, validates scoped links, and never follows a link or issues a command.
+
+## Independent local health observations
+
+The [internal health SDK workflow](local-health.md) preserves source times,
+unknown/degraded/historical status, bounded station/problem subsets and zero
+configured delivery. It constructs only local scoped references and performs no
+probe, notification, connection or command follow-up.
