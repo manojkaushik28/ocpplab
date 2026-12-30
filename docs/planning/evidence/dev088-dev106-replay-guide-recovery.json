@@ -1,0 +1,25 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "guide": {
+    "report": ".local/qualification/dev106-retained-guide-18eca2a842ef/report.json",
+    "sha256": "1433a921bbac44c694e8fd8ed0ee37736d0c8510322f5122bed512501f100373",
+    "notRun": [
+      "StaticSiteBuildOrBrowser",
+      "ActualHTTPCurrentIAMAndEntitlement",
+      "InstalledPackageOrOSMatrix"
+    ],
+    "commit": "9dca0b29181c5dfcd19069bf494451b2bb75ab9d",
+    "route": "/docs/offline-replay",
+    "scope": "Static rendered replay guide, exact SDK examples and links, consent and comparison labels, five guide cases with controlled SDK reads. No live publication."
+  },
+  "comparison": {
+    "test": "tests/trace_replay_comparison_test.py",
+    "cases": 17,
+    "scope": "Controlled offline fold, manifest and workspace tests without network transport."
+  },
+  "consent": {
+    "test": "tests/trace_payload_validation_ui_test.py",
+    "scope": "Unmounted controlled UI checks for opt-in consent and input lifecycle. No browser, raw server submission or real identity."
+  }
+}
