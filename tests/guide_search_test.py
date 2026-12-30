@@ -58,23 +58,26 @@ class GuideDirectory(HTMLParser):
 
 
 class PublicGuideSearch(unittest.TestCase):
-    def test_tariff_guide_has_exact_sdk_examples_and_links(self):
+    def test_guides_have_exact_sdk_examples_and_links(self):
         from session_history_guide_test import Guide
         pages = public_pages()
-        route = '/docs/test-tariffs'
-        guide = Guide(pages[route][2])
-        self.assertEqual(len(guide.ids), len(set(guide.ids)))
-        for key, extension in [('tariff-python', 'py'), ('tariff-typescript', 'ts')]:
-            source = ROOT / 'packages/clients/examples' / ('test_tariffs.' + extension)
-            self.assertEqual(guide.examples[key], source.read_text())
-        for link in guide.links:
-            target, _, anchor = link.partition('#')
-            self.assertIn(target, pages)
-            if anchor:
-                self.assertIn(anchor, Guide(pages[target][2]).ids)
         directory = GuideDirectory(pages['/docs'][2])
-        self.assertEqual([card['route'] for card in directory.cards
-                          if 'test tariffs' in card['h3'].lower()], [route])
+        for route, title, prefix, module in [
+                ('/docs/test-tariffs', 'test tariffs', 'tariff', 'test_tariffs'),
+                ('/docs/virtual-sites', 'virtual sites', 'sites', 'sites')]:
+            with self.subTest(route=route):
+                guide = Guide(pages[route][2])
+                self.assertEqual(len(guide.ids), len(set(guide.ids)))
+                for language, extension in [('python', 'py'), ('typescript', 'ts')]:
+                    source = ROOT / 'packages/clients/examples' / (module + '.' + extension)
+                    self.assertEqual(guide.examples[prefix + '-' + language], source.read_text())
+                for link in guide.links:
+                    target, _, anchor = link.partition('#')
+                    self.assertIn(target, pages)
+                    if anchor:
+                        self.assertIn(anchor, Guide(pages[target][2]).ids)
+                self.assertEqual([card['route'] for card in directory.cards
+                                  if title in card['h3'].lower()], [route])
 
     def test_metadata_and_links_in_built_site(self):
         routes = json.loads((ROOT / 'dist/routes.json').read_text())

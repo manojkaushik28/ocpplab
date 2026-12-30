@@ -196,6 +196,43 @@ def offline_replay_guide():
     )
 
 
+def virtual_sites_guide():
+    from pathlib import Path
+    examples = Path(__file__).resolve().parents[1] / 'packages/clients/examples'
+    return (
+        local_scope('Private virtual sites · Supplied coordinates')
+        + section('find', 'Find a site without a map pin',
+            '<p>Open <strong>Configuration → Sites</strong> in your workspace. Choose '
+            '<strong>Private virtual sites</strong>, enter part of a site name and select '
+            '<strong>Without coordinates</strong> under Supplied coordinates. Choose '
+            '<strong>Apply site query</strong> to find sites that appear only in the list.</p>'
+            '<p>Switch to <strong>With coordinates</strong> and apply the query again. The grid shows '
+            'only the current page. Use the cluster index or the list to identify individual sites. '
+            'A supplied latitude or longitude of zero is a valid coordinate.</p>')
+        + section('pages', 'Read the source and page together',
+            '<p>For a complete local count, select Private virtual sites. With All sources, the '
+            'unavailable managed inventory leaves the combined total unknown. Check each page’s '
+            'evaluation time and source before comparing counts.</p>'
+            '<p>Use <strong>Next sites</strong> to continue. If the server rejects the cursor, '
+            'choose <strong>Restart from first page</strong> to keep the filters and request a fresh '
+            'page. Check access separately if the server denies the read.</p>')
+        + section('sdk', 'Inspect the selected revision',
+            '<p>Use the <a href="/developers/sdk">local SDK setup</a> with the same workspace and '
+            'environment. Grant read access for <a href="/docs/api/reference#operation-sites-list">sites.list</a> '
+            'and <a href="/docs/api/reference#operation-sites-get">sites.get</a> in Developer access. '
+            'Personal favorites require a human account.</p>'
+            '<p>Call <code>read_site_page</code> or <code>readSitePage</code> with your client, scope '
+            'and filters. Pass the returned page to <code>next_site_page</code> or '
+            '<code>nextSitePage</code> to request one more page using the original query. '
+            'For detail, pass the selected site ID and revision to <code>inspect_site</code> or '
+            '<code>inspectSite</code>. If the revision changed, review the current site before continuing. '
+            'The service returns current detail only.</p>'
+            + example('sites-python', 'Python scoped site reads', (examples / 'sites.py').read_text())
+            + example('sites-typescript', 'TypeScript scoped site reads', (examples / 'sites.ts').read_text()))
+        + next_steps('Open Platform', '/platform', 'Review fleet tools', '/product/fleet-tools')
+    )
+
+
 def test_tariff_guide():
     from pathlib import Path
     examples = Path(__file__).resolve().parents[1] / 'packages/clients/examples'
@@ -379,6 +416,7 @@ print(lab.call("stations.list", query={"limit": 20}))'''
         ('/docs/quickstart','First workflow','Account to first result','Verify your account, configure a station and execute an internal charging test.','Read Quickstart'),
         ('/docs/session-history','Session evidence','Inspect a charging attempt','Filter retained attempts, check measurements and prepare a JSON run report.','Inspect a session'),
         ('/docs/test-tariffs','Test pricing','Preview a test tariff','Check rounded costs and distinguish missing data from a known zero.','Preview test costs'),
+        ('/docs/virtual-sites','Fleet organization','Find a virtual site','Filter the site list, inspect supplied coordinates and recover a rejected page.','Review sites'),
         ('/docs/offline-replay','Offline trace replay','Follow a recorded exchange and integrate SDK reads','Replay synthetic events, then inspect scoped retained envelopes with Python or TypeScript SDKs.','Replay and integrate'),
         ('/docs/api','API contract','Scoped control API','Discover operations, preserve request identity and interpret actual results.','Read the API guide'),
         ('/docs/ci','CI gates','One execution, one result','Submit explicit commit context and verify complete evidence.','Set up CI'),
@@ -392,6 +430,10 @@ print(lab.call("stations.list", query={"limit": 20}))'''
     add('/docs/offline-replay', 'Replay a trace offline.',
         'Replay a synthetic exchange, then integrate scoped retained-envelope reads and exports with Python or TypeScript SDKs.',
         offline_replay_guide(), 'Docs')
+
+    add('/docs/virtual-sites', 'Find and inspect virtual sites.',
+        'Use the coordinate grid and site list, then read scoped pages and current revisions with Python or TypeScript.',
+        virtual_sites_guide(), 'Docs')
 
     add('/docs/test-tariffs', 'Preview local test tariffs.',
         'Calculate a simulated charging cost and review retained session estimates with Python or TypeScript.',
