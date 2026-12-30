@@ -26,8 +26,8 @@ export async function suiteScreen(request: Request, viewer: boolean,supportsCata
   const [page,catalog] = await Promise.all([request(api + '/suites' + location.search),supportsCatalog?request(api+'/cases'):Promise.resolve(null)]);
   return heading('Test suites', 'Save an immutable workflow revision, then execute it against an internal station.') + notice + pagination(page, 'suites') +
     `<section class="card console-panel"><div class="panel-heading"><h2>Saved revisions</h2></div><div class="table-scroll"><table><caption class="sr-only">Saved suite revisions</caption><thead><tr><th>Name</th><th>Revision</th><th>Steps</th><th>Reference fixture</th></tr></thead><tbody>${page.items.map((s: any) => `<tr><td>${e(s.name)}</td><td class="mono">${e(s.revisionId)}</td><td>${s.definition.steps.length}${viewer?'':` <button class="button small suite-revise" data-id="${e(s.revisionId)}">Create revision</button>`}</td><td>${e(s.definition.reference?.revision || 'Legacy profile')}<small>Boot: ${e(s.definition.reference?.bootStatus || 'Accepted')} · Authorization: ${e(s.definition.reference?.authorizeStatus || 'Accepted')}</small><details><summary>Saved reference definition</summary><pre>${e(JSON.stringify(s.definition.reference || {},null,2))}</pre></details><button type="button" class="button small suite-export" data-id="${e(s.revisionId)}">Export definition</button></td></tr>`).join('')}</tbody></table></div></section>` + (catalog?catalogMarkup(catalog,viewer):'')+
-    (viewer ? '<div class="alert" style="margin-top:20px">Viewer access is read-only.</div><p id="suite-status" role="status" tabindex="-1"></p>' :
-      `<form id="suite-form" class="card form-card" style="margin-top:20px"><h2>Save a new revision</h2><input type="hidden" id="suite-parent"><p role="status" id="suite-parent-status">New suite family</p>${builderMarkup()}${referenceMarkup()}<div class="field"><label for="suite-import">Import original suite JSON (up to 16 KiB; draft only)</label><input type="file" id="suite-import" accept="application/json,.json"></div><label for="suite-json">Workflow JSON</label><textarea id="suite-json" spellcheck="false" aria-describedby="suite-hint" style="min-height:320px">${e(JSON.stringify(example, null, 2))}</textarea><p id="workflow-json-status" role="status" tabindex="-1"></p><p id="suite-hint" class="muted">Supported steps: connect, reconnect, plug, unplug, heartbeat, authorize, local-start, meter, assert-energy, wait, local-stop test-cache-reset (v4 only), and typed assert. Meter and energy assertions use absolute integer Wh registers. Local start accepts an optional starting Wh register; default 0. Explicit plug/unplug steps retain virtual connector progress. Unknown fields and invalid step order are rejected. Visual edits use local-suite@3, or local-suite@4 for synthetic authorization expectations and fixture-cache reset nodes. A v4 reset/expiry/concurrency workflow requires an exact catalog/alias selection at run admission. Earlier local-suite@2 files remain supported for assertions/parameters/cases: at most eight integer Wh/ms parameters and sixteen explicitly enumerated cases. One run selects one input set; no automatic fan-out.</p><details><summary>Typed format example</summary><pre>${e(JSON.stringify({name:'Registration proof',formatRevision:'local-suite@2',steps:[{kind:'connect'},{kind:'assert',assertion:{type:'payload',step:1,field:'status',equals:'Accepted'}}]},null,2))}</pre></details><div class="actions" style="margin:16px 0"><button type="button" class="button" id="suite-validate">Validate draft</button><button type="button" class="button" id="suite-export-draft">Export draft JSON</button></div><button class="button primary" type="submit">Save immutable revision</button><p id="suite-status" role="status" tabindex="-1"></p></form>`);
+    (viewer ? '<div class="alert" style="margin-top:20px">Viewer access is read-only.</div><p id="suite-status" role="status" tabindex="-1" style="overflow-wrap:anywhere"></p>' :
+      `<form id="suite-form" class="card form-card" style="margin-top:20px"><h2>Save a new revision</h2><input type="hidden" id="suite-parent"><p role="status" id="suite-parent-status">New suite family</p>${builderMarkup()}${referenceMarkup()}<div class="field"><label for="suite-import">Import original suite JSON (up to 16 KiB; draft only)</label><input type="file" id="suite-import" accept="application/json,.json"></div><label for="suite-json">Workflow JSON</label><textarea id="suite-json" spellcheck="false" aria-describedby="suite-hint" style="min-height:320px">${e(JSON.stringify(example, null, 2))}</textarea><p id="workflow-json-status" role="status" tabindex="-1"></p><p id="suite-hint" class="muted">Supported steps: connect, reconnect, plug, unplug, heartbeat, authorize, local-start, meter, assert-energy, wait, local-stop test-cache-reset (v4 only), and typed assert. Meter and energy assertions use absolute integer Wh registers. Local start accepts an optional starting Wh register; default 0. Explicit plug/unplug steps retain virtual connector progress. Unknown fields and invalid step order are rejected. Visual edits use local-suite@3, or local-suite@4 for synthetic authorization expectations and fixture-cache reset nodes. A v4 reset/expiry/concurrency workflow requires an exact catalog/alias selection at run admission. Earlier local-suite@2 files remain supported for assertions/parameters/cases: at most eight integer Wh/ms parameters and sixteen explicitly enumerated cases. One run selects one input set; no automatic fan-out.</p><details><summary>Typed format example</summary><pre>${e(JSON.stringify({name:'Registration proof',formatRevision:'local-suite@2',steps:[{kind:'connect'},{kind:'assert',assertion:{type:'payload',step:1,field:'status',equals:'Accepted'}}]},null,2))}</pre></details><div class="actions" style="margin:16px 0"><button type="button" class="button" id="suite-validate">Validate draft</button><button type="button" class="button" id="suite-export-draft">Export draft JSON</button></div><button class="button primary" type="submit">Save immutable revision</button><p id="suite-status" role="status" tabindex="-1" style="overflow-wrap:anywhere"></p></form>`);
 }
 
 export async function runsScreen(request:Request,viewer:boolean,stations:{id:string;name:string;modelRevisionId?:string;targetRevisionId?:string}[],supportsEmptySelection=false,supportsCatalog=false,supportsAuthorization=false):Promise<string>{
@@ -216,12 +216,40 @@ export function bindRuns(request: Request, refresh: () => Promise<void>,principa
   const tabDraft=bindWorkflowDraft(principal);
   const suiteForm=document.getElementById('suite-form') as HTMLFormElement|null;let draftGeneration=0,revisionLoad=0;
   for(const event of ['input','change','workflow-draft-change'])suiteForm?.addEventListener(event,change=>{if(change.target!==document.getElementById('suite-import'))draftGeneration++;});
+  const status=document.getElementById('suite-status');
+  const setStatus=(text:string,error=false)=>{if(status){status.className=error?'alert bad':'';status.textContent=text;status.focus();}};
+  const savedRevision=async(id:string)=>{
+    const suite=await request(api+'/suites/'+encodeURIComponent(id));
+    const definition=suite?.definition;
+    if(suite?.revisionId!==id || typeof definition?.name!=='string' || definition.name!==suite.name ||
+       !Array.isArray(definition.steps) || !definition.steps.length || definition.steps.length>32 ||
+       definition.steps.some((step:any)=>typeof step?.kind!=='string')){
+      throw new Error('The requested suite revision could not be verified. Refresh saved revisions before trying again.');
+    }
+    return definition;
+  };
   document.querySelectorAll<HTMLButtonElement>('.suite-revise').forEach(button=>button.addEventListener('click',async()=>{
-    if(suiteForm?.getAttribute('aria-busy')==='true')return;
-    const generation=draftGeneration,load=++revisionLoad;
-    try{const suite=await request(api+'/suites/'+button.dataset.id);if(!suiteForm?.isConnected || load!==revisionLoad)return;if(generation!==draftGeneration){document.getElementById('suite-status')!.textContent='The draft changed while the revision was loading. Your edits are retained; select the saved revision again to replace this draft.';return;}
-      (document.getElementById('suite-json') as HTMLTextAreaElement).value=JSON.stringify(suite.definition,null,2);(document.getElementById('suite-parent') as HTMLInputElement).value=suite.revisionId;document.getElementById('suite-parent-status')!.textContent='New revision based on '+suite.revisionId;document.getElementById('suite-json')!.dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('workflow-name')!.focus();
-    }catch(error){if(suiteForm?.isConnected && load===revisionLoad)document.getElementById('suite-status')!.textContent=error instanceof Error?error.message:'Revision unavailable.';}
+    if(!suiteForm?.isConnected || suiteForm.getAttribute('aria-busy')==='true')return;
+    const generation=draftGeneration,load=++revisionLoad,id=button.dataset.id!;
+    try{
+      const definition=await savedRevision(id);
+      if(!suiteForm.isConnected || load!==revisionLoad)return;
+      if(generation!==draftGeneration){
+        setStatus('The draft changed while the revision was loading. Your edits are retained; select the saved revision again to replace this draft.');
+        return;
+      }
+      const editor=document.getElementById('suite-json') as HTMLTextAreaElement;
+      const text=JSON.stringify(definition,null,2);
+      if(new TextEncoder().encode(text).byteLength>16384)throw new Error('The saved revision exceeds the 16 KiB editor limit.');
+      editor.value=text;
+      (document.getElementById('suite-parent') as HTMLInputElement).value=id;
+      document.getElementById('suite-parent-status')!.textContent='New revision based on '+id;
+      editor.dispatchEvent(new Event('change',{bubbles:true}));
+      status!.textContent='';status!.className='';
+      document.getElementById('workflow-name')!.focus();
+    }catch(error){
+      if(suiteForm.isConnected && load===revisionLoad)setStatus(authoringError(error)+' Your draft is unchanged.',true);
+    }
   }));
   const repeatAnchor=document.querySelector<HTMLAnchorElement>('#review-repeat');
   const updateRepeat=()=>{if(!repeatAnchor)return;const url=new URL(repeatAnchor.href),source=safeConsoleReturn(location.pathname+location.search+location.hash);if(source==='/platform')url.searchParams.delete('source');else url.searchParams.set('source',source);repeatAnchor.href=url.pathname+url.search;};
@@ -260,17 +288,41 @@ export function bindRuns(request: Request, refresh: () => Promise<void>,principa
       event.preventDefault();
       const button = document.querySelector<HTMLButtonElement>(formId + ' button[type=submit]')!;
       const status = document.querySelector<HTMLElement>(statusId)!;
-      button.disabled = true; status.textContent = 'Saving…';
+      if(button.disabled)return;
+      button.disabled = true; status.className=''; status.textContent = 'Saving…';
       try { await submit(); }
       catch (error) { status.className = 'alert bad'; status.textContent = authoringError(error);status.focus(); button.disabled = false; }
     });
   };
-  const status=document.getElementById('suite-status');
-  const setStatus=(text:string,error=false)=>{if(status){status.className=error?'alert bad':'';status.textContent=text;status.focus();}};
   const download=(value:unknown)=>{const body=JSON.stringify(value,null,2);if(new TextEncoder().encode(body).byteLength>16384)throw new Error('Suite JSON exceeds the 16 KiB local bound.');const url=URL.createObjectURL(new Blob([body],{type:'application/json'}));const anchor=document.createElement('a');anchor.href=url;anchor.download='ev-charging-lab-suite.json';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-  document.getElementById('suite-validate')?.addEventListener('click',async event=>{const button=event.currentTarget as HTMLButtonElement;button.disabled=true;try{const value=readSuiteDraft(),generation=draftGeneration;const result=await request(api+'/suites/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)});if(!suiteForm?.isConnected)return;if(generation!==draftGeneration){setStatus('The draft changed during validation. Validate the current text again.');return;}setStatus('Valid draft. '+Object.keys(result.defaultInputs).length+' parameter(s) and '+result.expandedCases.length+' explicit case(s). Nothing saved or dispatched.');}catch(error){setStatus(authoringError(error),true);}finally{button.disabled=false;}});
+  document.getElementById('suite-validate')?.addEventListener('click',async event=>{
+    const button=event.currentTarget as HTMLButtonElement;
+    const load=revisionLoad,generation=draftGeneration;
+    button.disabled=true;
+    try{
+      const value=readSuiteDraft();
+      const result=await request(api+'/suites/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)});
+      if(!suiteForm?.isConnected || load!==revisionLoad)return;
+      if(generation!==draftGeneration){setStatus('The draft changed during validation. Validate the current text again.');return;}
+      setStatus('Valid draft. '+Object.keys(result.defaultInputs).length+' parameter(s) and '+result.expandedCases.length+' explicit case(s). Nothing saved or dispatched.');
+    }catch(error){
+      if(suiteForm?.isConnected && load===revisionLoad)setStatus(generation===draftGeneration?authoringError(error):'The draft changed during validation. Validate the current text again.',true);
+    }finally{button.disabled=false;}
+  });
   document.getElementById('suite-export-draft')?.addEventListener('click',()=>{try{download(readSuiteDraft());setStatus('Draft JSON exported. It has not been saved or qualified.');}catch(error){setStatus(authoringError(error),true);}});
-  document.querySelectorAll<HTMLButtonElement>('.suite-export').forEach(button=>button.addEventListener('click',async()=>{try{const saved=await request(api+'/suites/'+button.dataset.id);download(saved.definition);setStatus('Saved immutable definition exported.');}catch(error){setStatus(authoringError(error),true);}}));
+  document.querySelectorAll<HTMLButtonElement>('.suite-export').forEach(button=>button.addEventListener('click',async()=>{
+    if(button.disabled || suiteForm?.getAttribute('aria-busy')==='true')return;
+    const load=revisionLoad,id=button.dataset.id!;
+    button.disabled=true;
+    try{
+      const definition=await savedRevision(id);
+      if(!button.isConnected || load!==revisionLoad)return;
+      download(definition);
+      setStatus('Saved immutable definition exported for '+id+'.');
+    }catch(error){
+      if(button.isConnected && load===revisionLoad)setStatus(authoringError(error),true);
+    }finally{button.disabled=false;}
+  }));
   document.getElementById('suite-import')?.addEventListener('change',async event=>{
     const input=event.currentTarget as HTMLInputElement,file=input.files?.[0];
     if(!file || !suiteForm || suiteForm.getAttribute('aria-busy')==='true')return;
@@ -307,16 +359,40 @@ export function bindRuns(request: Request, refresh: () => Promise<void>,principa
     revisionLoad++;
     const pending=formSubmission(suiteForm!,suiteForm!.querySelector<HTMLButtonElement>('button[type=submit]')!);pending.begin();
     try{
-      const saved=await post(parent?'suites/'+parent+'/revisions':'suites',value);
+      const saved=await post(parent?'suites/'+parent+'/revisions':'suites',value).catch(error=>{
+        if(error?.status>=400 && error.status<500)throw error;
+        throw new Error('The save could not be confirmed. Your draft remains available. Retry the unchanged draft in this tab or check saved revisions before editing.');
+      });
       if(!suiteForm?.isConnected)return;
+      const previous=/^(.+)@([1-9][0-9]*)$/.exec(parent);
+      const expected=previous?previous[1]+'@'+(BigInt(previous[2])+1n):null;
       if(typeof saved?.revisionId!=='string' || !/^[A-Za-z0-9@_.-]+@[1-9][0-9]*$/.test(saved.revisionId)
-        || saved.revisionId.length>128 || saved.revisionId===parent){
+        || saved.revisionId.length>128 || saved.revisionId===parent
+        || expected!==null && saved.revisionId!==expected
+        || saved.name!==undefined && saved.name!==(value as {name:string}).name.trim()){
         throw new Error('The saved revision could not be confirmed. Your draft remains available. Check saved revisions before retrying.');
       }
       tabDraft.published();
       await refresh();
-      const status=document.getElementById('suite-status');
-      if(status){status.textContent='Saved '+saved.revisionId+' with its immutable reference fixture.';status.focus();}
+      const result=document.getElementById('suite-status');
+      if(result && document.getElementById('suite-form')){
+        result.textContent='Saved '+saved.revisionId+' with its immutable reference fixture. Select this revision in Test runs. ';
+        const runs=document.createElement('a');
+        runs.href=base+'/runs';
+        runs.textContent='Open test runs';
+        result.append(runs);
+        result.focus();
+      }else{
+        const screen=document.querySelector<HTMLElement>('[data-console-screen][data-load-state="error"]');
+        if(screen){
+          const confirmation=document.createElement('p');
+          confirmation.setAttribute('role','status');
+          confirmation.tabIndex=-1;
+          confirmation.textContent='The revision was saved. The refreshed list is unavailable. Check saved revisions before creating another.';
+          screen.prepend(confirmation);
+          confirmation.focus();
+        }
+      }
     }finally{pending.finish();}
   });
   const syncNone=()=>{const none=(document.getElementById('run-none') as HTMLInputElement|null)?.checked===true;const input=document.getElementById('run-case') as HTMLInputElement|null,overrides=document.getElementById('run-inputs') as HTMLTextAreaElement|null;if(input)input.disabled=none;if(overrides)overrides.disabled=none;const submit=document.querySelector<HTMLButtonElement>('#run-form button[type=submit]');if(submit)submit.textContent=none?'Record skipped run':submit.dataset.startLabel || 'Start test run';const hint=document.getElementById('run-admission-hint');if(hint)hint.textContent=none?'Record a skipped result without running this suite. Required checks remain unqualified.':'Creates a durable run against its private loopback reference CSMS. No physical or external endpoint is used.';};
