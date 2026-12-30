@@ -64,12 +64,23 @@ class OfflineReplayGuide(unittest.TestCase):
             'offline_trace.ts': ['Review locally', 'Raw NDJSON — omit bodies', 'Trace text',
                                  'Previous event', 'Next event', 'Reset playback', 'Clear trace'],
             'offline_trace_workspace.ts': ['Save sanitized review', 'Retry same sanitized upload',
-                                           'Acknowledge omissions and review', 'Export sanitized envelopes'],
+                                           'Acknowledge omissions and review', 'Export sanitized envelopes',
+                                           'Compare two replays', 'Download replay comparison',
+                                           'Verify a saved comparison manifest'],
+            'trace_payload_details.ts': ['Load safe fields and schema report',
+                                         'Review selected payload limitations', 'Export safe fields and report'],
         }.items():
             source = (ROOT / 'apps/console' / name).read_text()
             for label in labels:
                 self.assertIn(label, source)
                 self.assertIn(label, self.content)
+        consent = (ROOT / 'packages/ui/trace_payload_validation.ts').read_text()
+        for label in ['Optional local server validation', 'Validate on local server']:
+            self.assertIn(label, consent)
+            self.assertIn(label, self.content)
+        self.assertIn('Evidence → Offline trace replay', self.content)
+        self.assertIn('explicitly consent to transient processing', self.content)
+        self.assertIn('requires both reviews', self.content)
         operations = json.loads((ROOT / 'packages/clients/operations.json').read_text())
         current = {op['id']: op for op in operations['operations']}
         for name, capability in [('traceImports.list','read'),('traceImports.get','read'),('traceImports.export','export')]:

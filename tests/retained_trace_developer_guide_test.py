@@ -11,6 +11,8 @@ class RetainedTraceDeveloperGuide(unittest.TestCase):
         node=Path.home()/'.local/share/fnm/node-versions/v22.23.2/installation/bin/node';self.assertEqual(sha(node),NODE_SHA)
         output=ROOT/'.local/qualification'/('dev106-retained-guide-'+uuid.uuid4().hex[:12]);output.mkdir(parents=True)
         names=['scripts/website_content.py','scripts/pages.py','scripts/developer_reference.py','tests/offline_replay_guide_test.py','tests/session_history_guide_test.py','tests/guide_search_test.py','tests/fixtures/retained_trace_guide/runtime.mjs','tests/fixtures/sdk_trace_reads/sanitized.json','packages/clients/examples/retained_traces.py','packages/clients/examples/retained_traces.ts','packages/clients/python/evcharginglab/__init__.py','packages/clients/python/evcharginglab/operations.py','packages/clients/typescript/src/index.ts','packages/clients/typescript/src/operations.ts','packages/clients/typescript/src/operation_limits.ts','packages/contracts/imported_trace.ts','packages/clients/operations.json',str(helper.relative_to(ROOT)),str(Path(__file__).relative_to(ROOT))]
+        names.extend(['apps/console/offline_trace.ts', 'apps/console/offline_trace_workspace.ts',
+                      'apps/console/trace_payload_details.ts', 'packages/ui/trace_payload_validation.ts'])
         pins={name:sha(ROOT/name)for name in names};env={key:os.environ[key]for key in ['HOME','TMPDIR','LANG','LC_ALL']if key in os.environ};env['PATH']=str(node.parent)+':/usr/bin:/bin:/usr/sbin:/sbin'
         start=time.monotonic();result={};passed=False
         try:

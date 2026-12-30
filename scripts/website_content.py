@@ -113,7 +113,7 @@ def offline_replay_guide():
         + '<p>Already have a saved import? <a href="/docs/offline-replay#inspect">Use the retained-trace SDK workflow</a> '
           'with Python or TypeScript. It reads only sanitized envelopes; it does not upload raw input or dispatch.</p>'
         + section('replay', 'Replay a recorded exchange in your browser',
-            '<p>Open your signed-in workspace and choose <strong>Explore → Offline trace replay</strong>. '
+            '<p>Open your signed-in workspace and choose <strong>Evidence → Offline trace replay</strong>. '
             'Select <strong>Raw NDJSON — omit bodies</strong>, paste the entire sample into '
             '<strong>Trace text</strong> and choose <strong>Review locally</strong>. Keep the header '
             'and put each event on its own line. The five events are synthetic. Their empty bodies '
@@ -146,6 +146,34 @@ def offline_replay_guide():
             'limits. Review records an acknowledgement of missing data. It establishes neither schema '
             'validity nor test acceptance. <strong>Export sanitized envelopes</strong> requires a reviewed '
             'record, available content and current export access.</p>')
+        + section('compare', 'Compare two local replays',
+            '<p>Reopen the reviewed import while its evidence is available. Choose '
+            '<strong>Compare two replays</strong>. The browser processes the full sequence twice '
+            'in recorded order without moving the playback cursor. For the five-event sample, '
+            'expect one completed exchange, one pending call, one orphan, one duplicate and no errors. '
+            'A match means the final envelope states agree. The comparison cannot establish charger '
+            'behavior or payload validity.</p>'
+            '<p>With current export access, choose <strong>Download replay comparison</strong>. '
+            'To check the file later, reopen the same reviewed import and select it under '
+            '<strong>Verify a saved comparison manifest</strong>. The browser recomputes the comparison '
+            'locally. A changed trace or replay version can prevent a match. The manifest contains '
+            'the sanitized envelope digest and replay results. Keep it with the matching import.</p>')
+        + section('validation', 'Choose whether to send raw input to the local server',
+            '<p>For browser-only review, stop after <strong>Review locally</strong>. If your '
+            'workspace offers <strong>Optional local server validation</strong>, an Operator or '
+            'Administrator can separately check payloads against a locally installed baseline. '
+            'Check the displayed local destination and choose the matching protocol baseline. '
+            'Enter the original NDJSON, explicitly consent to transient processing and choose '
+            '<strong>Validate on local server</strong>.</p>'
+            '<p>This sends raw input to that local server for in-memory processing. EV Lab retains '
+            'only sanitized envelope data, selected fields and schema results. The validation flow '
+            'uses no model or third-party service. If the result is uncertain, check Saved imports '
+            'before resubmitting. To retry the same request, re-enter the original input with the '
+            'same baseline and request key and confirm consent again.</p>'
+            '<p>Open the saved import and choose <strong>Load safe fields and schema report</strong>. '
+            'Check omissions and select <strong>Review selected payload limitations</strong> after '
+            'acknowledging them. <strong>Export safe fields and report</strong> requires both reviews '
+            'and current export access. The schema report only covers the selected subset.</p>')
         + section('inspect', 'Integrate retained traces with Python or TypeScript',
             '<p>Use the <a href="/developers/sdk">local SDK setup</a> and supply an explicitly configured client '
             'named <code>lab</code> for the same workspace and environment. In Developer access, select exact '

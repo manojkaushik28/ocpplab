@@ -2,7 +2,7 @@
 
 Open `/docs/offline-replay` or search **offline replay** in `/docs`. The guide
 is also linked from **Developers**, **Local SDKs** and **Offline protocol
-playground**. Copy the sample into **Explore → Offline trace replay** in a
+playground**. Copy the sample into **Evidence → Offline trace replay** in a
 signed-in workspace. Select **Review locally**, then step through five events.
 
 The last event leaves one pending call, one completed exchange, one duplicate
@@ -11,6 +11,11 @@ replaces original IDs with aliases and omits all bodies. The sample needs
 neither a charger connection nor opt-in server payload validation.
 
 For an optional saved exercise, follow the guide's quarantine and review steps.
+Use **Compare two replays** on the reviewed import to check both final states.
+The guide covers downloading and verifying the comparison against the same
+import. The separate, optional payload-validation instructions identify the
+local destination, consent requirement, review layers and retry behavior.
+
 The Python example reads one reviewed import with `read` and `traceImports.get`
 in the selected workspace and environment. It counts correlations without
 writing anything or requiring export access.
