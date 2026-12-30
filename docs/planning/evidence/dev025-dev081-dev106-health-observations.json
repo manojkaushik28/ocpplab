@@ -1,0 +1,373 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "health": {
+    "report": ".local/qualification/dev025-zoom-7a0modg1/report.json",
+    "sha256": "afdc56a0c9058dc224811994a0b0ad5c5b10a91b66d0a2dd41f14475fa88f89a",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "WorkerExecution",
+      "RealStations",
+      "RealAuthorization",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Operator health observation",
+      "Current health with independent sources",
+      "Scoped station, run, frame and problem links",
+      "Disconnected station retains original boot",
+      "No navigation during pending read",
+      "Fresh authorized response restores navigation",
+      "Refresh preserves keyboard focus",
+      "Failed read retains historical observations only",
+      "Failure keeps keyboard focus",
+      "Unavailable historical observations",
+      "Authorized recovery restores current links",
+      "Authorized recovery restores current links focus",
+      "Stale preserves original negative signal",
+      "Stale preserves original negative signal focus",
+      "Negative response is degraded",
+      "Negative response is degraded focus",
+      "Withhold unverified frame",
+      "Withhold unverified frame focus",
+      "Withhold missingFrame frame",
+      "Withhold missingFrame frame focus",
+      "Missing measurements remain unknown",
+      "Missing measurements remain unknown focus",
+      "Missing owner does not prove readiness",
+      "Missing owner does not prove readiness focus",
+      "Elapsed station freshness is stale",
+      "Elapsed station freshness is stale focus",
+      "Unknown worker and empty station and problem records",
+      "Unknown worker and empty station and problem records focus",
+      "Unknown sources and no active stations",
+      "Authorized recovery restores current links",
+      "Authorized recovery restores current links focus",
+      "Reject wrongRevision response",
+      "Authorized recovery restores current links",
+      "Authorized recovery restores current links focus",
+      "Reject unsafeRun response",
+      "Authorized recovery restores current links",
+      "Authorized recovery restores current links focus",
+      "Remove protected values on foreignAlert",
+      "Denied refresh focus",
+      "Authorized recovery restores current links",
+      "Authorized recovery restores current links focus",
+      "Remove protected values on foreignScope",
+      "Denied refresh focus",
+      "Authorized recovery restores current links",
+      "Authorized recovery restores current links focus",
+      "Remove protected values on denied",
+      "Denied refresh focus",
+      "Authorized recovery restores current links",
+      "Authorized recovery restores current links focus",
+      "Remove protected values on missing",
+      "Denied refresh focus",
+      "Authorized recovery restores current links",
+      "Authorized recovery restores current links focus",
+      "Access recovery requires original principal",
+      "Different account cannot restore prior data",
+      "Different role must remount health",
+      "Viewer can inspect current scoped health",
+      "Viewer health observations"
+    ],
+    "samples": [
+      {
+        "label": "Current health with independent sources",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Refresh preserves keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Failure keeps keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Unavailable historical observations",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Authorized recovery restores current links focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Stale preserves original negative signal focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Negative response is degraded focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Withhold unverified frame focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Withhold missingFrame frame focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Missing measurements remain unknown focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Missing owner does not prove readiness focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Elapsed station freshness is stale focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Unknown worker and empty station and problem records focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Unknown sources and no active stations",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Authorized recovery restores current links focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Authorized recovery restores current links focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Authorized recovery restores current links focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Denied refresh focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Authorized recovery restores current links focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Denied refresh focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Authorized recovery restores current links focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Denied refresh focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Authorized recovery restores current links focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Denied refresh focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Authorized recovery restores current links focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Viewer health observations",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "26a8915ac47dfe3459554d417b96139392f7629d",
+    "scope": "Controlled mounted health panel at 200% zoom and reduced motion. All 89 pins matched the integrated tree. Stale navigation, access loss and recovery, unknown values, original observation keys and frame links. No browser writes.",
+    "nativeRegression": {
+      "test": "tests/health_observations_test.py",
+      "cases": [
+        "01",
+        "16"
+      ],
+      "source": "ff94264988937abb5ec4634d6a29628778f43f64",
+      "binary": {
+        "path": ".local/device-integrated-main-v12/control-api",
+        "sha256": "0f6ee08d8a1dbf27171ec6f41c087e137fa93275d8f5d8715252c58b7c7333e0"
+      },
+      "scope": "Disposable PostgreSQL and existing local-v1.34 executable. Two tests for missing observations and 50-of-51 station summaries, with the native responses passed to the Python example through a read-only fixture. No live account, deployment or dispatch."
+    }
+  },
+  "examples": {
+    "report": ".local/qualification/dev025-sdk-examples-034952a9bfa7/report.json",
+    "sha256": "bd05f4f33a1e6a0bd2ac37d9e76a88107bbb10f215c2475e27a046304a50b43a",
+    "notRun": [
+      "CurrentIAMDatabaseFreshnessAndReadinessProof",
+      "PostgreSQLPersistenceOrDispatch",
+      "NativeBrowserOrInstalledPackages",
+      "LiveStationsMetricsProvidersNotificationsAndUptime"
+    ],
+    "stages": [
+      "strict",
+      "build",
+      "typescript-controls",
+      "python-controls"
+    ],
+    "commit": "2199c92b91c019c7ebc338f21652fd32b146e7ce",
+    "scope": "Controlled real SDK and released schema checks. Current and recorded observations remain distinct. Scope labels and links are constructed by the client.",
+    "python": 12,
+    "typescript": 12
+  },
+  "guide": {
+    "report": ".local/qualification/dev106-health-guide-kg8jkskc/report.json",
+    "sha256": "e865ca6d7b477894fe0f9206901fa08402cb53908d8108b1103a1e460f33de93",
+    "notRun": [
+      "LiveAccount",
+      "Browser",
+      "InstalledSite",
+      "Publication"
+    ],
+    "commit": "a5040a10d84c7b08f3236708edba1ba4cad81c20",
+    "route": "/docs/health",
+    "scope": "Isolated static route and search render, four guide checks including exact SDK source and links, five DOM cases. No publication.",
+    "guides": 25
+  }
+}
