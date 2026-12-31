@@ -258,3 +258,10 @@ The [internal target SDK workflow](internal-target-reads.md) reads exact origina
 revisions under separate legacy and approved 201 namespaces. It verifies scoped
 metadata fingerprints and preserves inventory limits without connecting, admitting,
 activating or falling back between protocols.
+
+## Original retained session-cost reads
+
+The [session-cost SDK workflow](session-cost-reads.md) lists bounded original
+estimate metadata and reads an explicitly selected sealed test-cost observation.
+It preserves decimal strings and unavailable pricing without repricing, preview,
+export, writes or treating cost as a passing-run gate.
