@@ -21,7 +21,16 @@ npm run dev:local
 
 The selected private standards step prepares the already approved local OCPP 2.0.1 sources and AOT validator once, before Main is built. It fetches only the three exact receipt-bound archives when no validator cache exists, verifies their recorded hashes and schema vocabulary, and installs the separate locked build dependencies. An intact existing cache is verified and reused without generation or package installation. A partial, corrupt or unknown cache stops startup with explicit recovery guidance; it is never silently replaced. `npm run dev:local` also performs this step, while `--no-build` only verifies it. Source/package version changes do not regenerate the private cache. See [the selected standards bootstrap contract](docs/local_selected_standards_bootstrap.md). This step does not select new protocols, publish normative files or enable additional actions.
 
-Open [account access](http://127.0.0.1:8787/login). Create a real Keycloak account, verify its email in [local verification mail](http://127.0.0.1:8025), and create your organization/workspace. New Administrators enroll MFA before workspace access. Workspaces are isolated and use generated tenant IDs. Create a station, open **Test runs**, select **Internal charging lifecycle**, and inspect the actual result/evidence.
+Open [account access](http://127.0.0.1:8787/login), register with Keycloak and verify your email in [local verification mail](http://127.0.0.1:8025). If you already belong to a workspace, choose it at [Your workspaces](http://127.0.0.1:8787/platform). If you received an invitation, open the private link with the matching verified account.
+
+New accounts without a workspace go to [guided setup](http://127.0.0.1:8787/onboarding).
+
+1. **Organization** — Enter **Organization name**, choose **Entity type** and enter a two-letter **Country code**. Choose **Continue to workspace**.
+2. **Workspace** — Enter **Workspace name**. Complete two-factor verification when prompted, then choose **Create workspace**. If the response is interrupted, use **Retry original setup** in the same tab to reuse the original request.
+3. **Team** — Choose **Skip for now** or select **Viewer** or **Operator** access for each recipient and choose **Create invitation links**. Copy each link before leaving and share it privately with its recipient. Links expire after seven days. If an invitation is uncertain, check **Team** before creating another.
+4. **Finish** — Confirm the organization, workspace and environment, then choose **Open workspace**. The overview uses the generated workspace address.
+
+In **Virtual stations**, create a station with the saved model and internal target. Open **Test runs**, select **Internal charging lifecycle**, and inspect the actual assertions, frames and cleanup. See the [local quickstart](http://127.0.0.1:8787/docs/quickstart) for the full workflow.
 
 Google/GitHub use supported Keycloak providers. Enter your OAuth application credentials in the protected `.local/identity/providers.json` file to activate them. Exact callbacks and local setup are in [real accounts and tenant onboarding](docs/19_identity_and_tenant_onboarding.md). Do not paste secrets into chat.
 
