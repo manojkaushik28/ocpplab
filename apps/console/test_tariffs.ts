@@ -1,7 +1,7 @@
 import {onCurrentAuthUnavailable} from './auth.js';
 import {api,base} from './context.js';
-import type {TestTariff,TestTariffAssociation} from '../../packages/contracts/test_tariffs.js';
-import type {TestCostBreakdown} from '../../packages/contracts/test_tariff_math.js';
+import {estimateSelection,testTariffInput,type TestTariff,type TestTariffAssociation} from '../../packages/contracts/test_tariffs.js';
+import {calculateTestCost,type TestCostBreakdown} from '../../packages/contracts/test_tariff_math.js';
 
 type Request=(path:string,options?:RequestInit)=>Promise<any>;
 type Pending={resource:string;body:string;key:string;action:'save'|'retire'};
@@ -258,7 +258,7 @@ export function bindTestTariffs(request:Request,viewer:boolean,principal:string)
 }
 
 export function sessionCostMarkup(sessionId:string,viewer:boolean):string{
- return `<section class="card" id="session-test-cost" data-session="${e(sessionId)}"><h2>Retrospective test cost</h2><p>Simulated session attempt · ${e(sessionId)}. Select one exact association revision. This separate calculation does not replace original measurements, establish an agreed historical price or alter the run verdict.</p><form id="session-cost-form"><fieldset id="session-cost-fields"><legend class="sr-only">Explicit association selection</legend><div class="field"><label for="session-cost-association">Exact connector association revision</label><select id="session-cost-association"><option value="">No association selected · inspect Unknown</option></select></div><button class="button" type="button" id="session-cost-refresh">Load / retry current associations and saved estimates</button>${status('session-cost-sources','Loading exact association choices and original saved estimates…')}<div class="actions"><button class="button" type="submit" id="session-cost-preview">Preview selected association</button>${viewer?'':'<button class="button primary" type="button" id="session-cost-save" disabled>Seal this Known estimate</button>'}</div></fieldset>${viewer?'':'<button class="button" type="button" id="session-cost-resolve" hidden>Resolve exact original estimate save</button>'}${status('session-cost-status')}${status('session-cost-storage')}<div id="session-cost-preview-result"></div><div id="session-cost-pending"></div></form><h3>Original sealed estimates</h3><p class="hint">These are immutable retrospective test calculations. Detail and JSON download recheck current evidence authority and retention. Download additionally requires an explicit export entitlement.</p><div id="session-cost-records"></div><section id="session-cost-original" aria-label="Original sealed session estimate"></section><a href="${base}/test-tariffs">Inspect tariff and connector revisions</a></section>`;
+ return `<section class="card" id="session-test-cost" data-session="${e(sessionId)}" style="overflow-wrap:anywhere"><h2>Retrospective test cost</h2><p>Simulated session attempt · ${e(sessionId)}. Select one exact association revision. This separate calculation does not replace original measurements, establish an agreed historical price or alter the run verdict.</p><form id="session-cost-form"><fieldset id="session-cost-fields"><legend class="sr-only">Explicit association selection</legend><div class="field"><label for="session-cost-association">Exact connector association revision</label><select id="session-cost-association"><option value="">No association selected · inspect Unknown</option></select></div><div class="actions"><button class="button" type="submit" id="session-cost-preview">Preview selected association</button>${viewer?'':'<button class="button primary" type="button" id="session-cost-save" disabled>Seal this Known estimate</button>'}</div></fieldset><button class="button" type="button" id="session-cost-refresh">Load / retry current associations and saved estimates</button>${status('session-cost-sources','Loading exact association choices and original saved estimates…')}${viewer?'':'<button class="button" type="button" id="session-cost-resolve" hidden>Resolve exact original estimate save</button>'}${status('session-cost-status')}${status('session-cost-storage')}<div id="session-cost-preview-result"></div><div id="session-cost-pending"></div></form><h3>Original sealed estimates</h3><p class="hint">These are immutable retrospective test calculations. Detail and JSON download recheck current evidence authority and retention. Download additionally requires an explicit export entitlement.</p><div id="session-cost-records"></div><section id="session-cost-original" aria-label="Original sealed session estimate"></section><a href="${base}/test-tariffs">Inspect tariff and connector revisions</a></section>`;
 }
 function observationMarkup(value:any):string{
  const basis=value.basis??{},reasons:Record<string,string>={
@@ -277,49 +277,298 @@ function observationMarkup(value:any):string{
  };
  const codes=Array.isArray(value.reasonCodes)?value.reasonCodes.map(String):[],known=value.state==='Known';
  const reasonMarkup=codes.length?`<ul>${codes.map((code:string)=>`<li>${e(reasons[code]??code.replace(/_/g,' ').toLowerCase())}<small>Code: ${e(code)}</small></li>`).join('')}</ul>`:known?'':'<p>The retained source or exact tariff selection is insufficient for a definitive total.</p>';
- const result=known?`<p><strong>Known retrospective test estimate</strong></p>${breakdownMarkup(value.breakdown)}${reasonMarkup}`:`<div class="alert warn">${breakdownMarkup(null)}${reasonMarkup}</div>`;
- return `${result}<h4>Quantity and capture-time summary</h4><dl><div class="kv"><dt>Source / protocol</dt><dd>${e(value.source??basis.source??'Unknown')} · ${e(basis.protocol??'Unknown')}<small>${e(value.calculationKind??'RetrospectiveTest')}</small></dd></div><div class="kv"><dt>Qualified energy / elapsed time</dt><dd>${basis.energyWh===null || basis.energyWh===undefined?'Unknown':e(basis.energyWh)+' Wh'} · ${basis.elapsedMs===null || basis.elapsedMs===undefined?'Unknown':e(basis.elapsedMs)+' ms'}<small>Clock: ${e(basis.clock??'Unknown')}</small></dd></div><div class="kv"><dt>Original outbound captures</dt><dd>${e(basis.startedAt??'Unknown')} → ${e(basis.stoppedAt??'Unknown')}</dd></div><div class="kv"><dt>Exact association / tariff</dt><dd class="mono">${e(value.association?.revisionId??'Not selected / unavailable')}<small>${e(value.tariff?.revisionId??'Unavailable')}</small></dd></div></dl><p class="hint">${basis.clock==='ElapsedCaptureTime'?'ElapsedCaptureTime uses the original qualifying outbound request captures. Chart ranges, payload simulation clocks and reply latency do not replace this basis. ':''}This is a retrospective test calculation, not a bill or a price agreed when the run started. A cost result does not change the original run verdict.</p><details><summary>Inspect retained quantity and capture-time basis</summary><p>${e(value.meaning??'Original retained evidence for this separate test calculation.')}</p><p class="mono">Evidence fingerprint: ${e(value.evidenceFingerprint??'Unavailable')}</p>${json(value.basis??null,'Original retained quantity and capture-time basis')}</details><details><summary>Inspect configured component states</summary>${json(value.components??null,'Known, Unknown or NotConfigured component observations')}</details><details><summary>Inspect exact cost observation JSON</summary>${json(value,'Exact retained-session test-cost observation')}</details>`;
+ const partial=known?'':value.components.filter((line:any)=>line.state==='Known').map((line:any)=>
+  `<p>Partial component · ${e(line.kind)} · ${e(value.tariff?.definition.currency)} ${e(line.amount)}</p>`).join('');
+ const result=known?`<p><strong>Known retrospective test estimate</strong></p>${breakdownMarkup(value.breakdown)}${reasonMarkup}`:`<div class="alert warn">${breakdownMarkup(null)}${reasonMarkup}${partial}</div>`;
+ return `${result}<h4>Quantity and capture-time summary</h4><dl><div class="kv"><dt>Source / protocol</dt><dd>${e(value.source??basis.source??'Unknown')} · ${e(basis.protocol??'Unknown')}<small>${e(value.calculationKind??'RetrospectiveTest')}</small></dd></div><div class="kv"><dt>Qualified energy / elapsed time</dt><dd>${basis.energyWh===null || basis.energyWh===undefined?'Unknown':e(basis.energyWh)+' Wh'} · ${basis.elapsedMs===null || basis.elapsedMs===undefined?'Unknown':e(basis.elapsedMs)+' ms'}<small>Clock: ${e(basis.clock??'Unknown')}</small></dd></div><div class="kv"><dt>Original outbound captures</dt><dd>${e(basis.startedAt??'Unknown')} → ${e(basis.stoppedAt??'Unknown')}</dd></div><div class="kv"><dt>Exact association / tariff</dt><dd class="mono">${e(value.association?.revisionId??'Not selected / unavailable')}<small>${e(value.tariff?.revisionId??'Unavailable')}</small></dd></div></dl>${value.tariff?`<p>Tariff validity ${e(value.tariff.definition.validFrom)} → ${e(value.tariff.definition.validUntil??'No end date')} · ${e(value.tariff.definition.currency)}. Association validity ${e(value.association.definition.validFrom)} → ${e(value.association.definition.validUntil??'No end date')}.</p>`:''}<p class="hint">${basis.clock==='ElapsedCaptureTime'?'ElapsedCaptureTime uses the original qualifying outbound request captures. Chart ranges, payload simulation clocks and reply latency do not replace this basis. ':''}This is a retrospective test calculation, not a bill or a price agreed when the run started. A cost result does not change the original run verdict.</p><details><summary>Inspect retained quantity and capture-time basis</summary><p>${e(value.meaning??'Original retained evidence for this separate test calculation.')}</p><p class="mono">Evidence fingerprint: ${e(value.evidenceFingerprint??'Unavailable')}</p>${json(value.basis??null,'Original retained quantity and capture-time basis')}</details><details><summary>Inspect configured component states</summary>${json(value.components??null,'Known, Unknown or NotConfigured component observations')}</details><details><summary>Inspect exact cost observation JSON</summary>${json(value,'Exact retained-session test-cost observation')}</details>`;
 }
-export async function bindSessionCost(request:Request,session:{id:string;stationId:string},viewer:boolean,principal:string):Promise<void>{
- const root=document.getElementById('session-test-cost');if(!root || root.dataset.session!==session.id)return;
- const form=document.getElementById('session-cost-form') as HTMLFormElement,fields=document.getElementById('session-cost-fields') as HTMLFieldSetElement,choice=select('session-cost-association'),message=document.getElementById('session-cost-status')!,sourceStatus=document.getElementById('session-cost-sources')!,storageStatus=document.getElementById('session-cost-storage')!,result=document.getElementById('session-cost-preview-result')!,records=document.getElementById('session-cost-records')!,original=document.getElementById('session-cost-original')!,save=viewer?null:button('session-cost-save'),resolve=viewer?null:button('session-cost-resolve');
- const resource='session-history/'+encode(session.id)+'/cost-estimates',key=storageKey(principal,'session:'+session.id),pendingPattern=new RegExp('^'+resource.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$');
- let pending:Pending|null=null,busy=false,uncertain=false,previewGeneration=0,sourceGeneration=0,detailGeneration=0,preview:any=null,reviewedSelection:string|null=null,lastRecords:any=null;
- const controls=()=>{form.setAttribute('aria-busy',String(busy));fields.disabled=busy || uncertain;if(save)save.disabled=busy || uncertain || preview?.state!=='Known' || !reviewedSelection || choice.value!==reviewedSelection || !/^[a-f0-9]{64}$/.test(preview.evidenceFingerprint??'');if(resolve){resolve.hidden=!uncertain;resolve.disabled=busy;}document.getElementById('session-cost-pending')!.innerHTML=pending?`<details><summary>Retained exact original estimate save</summary><p>${e(pending.resource)}</p>${json(JSON.parse(pending.body),'Original estimate save request')}</details>`:'';};
- const persist=()=>{const ok=retain(key,{format:'local-session-test-cost-tab@1',sessionId:session.id,associationRevisionId:choice.value,pending});storageStatus.textContent=ok?'Selection and original save request retained in this principal/session tab.':'Scoped tab storage unavailable. A new estimate will not be dispatched until its exact original request can be retained.';return ok;};
- const retained=restore(key);if(retained?.format==='local-session-test-cost-tab@1' && retained.sessionId===session.id){if(typeof retained.associationRevisionId==='string' && (!retained.associationRevisionId || idPattern.test(retained.associationRevisionId))){if(retained.associationRevisionId)choice.add(new Option('Retained exact selection · '+retained.associationRevisionId,retained.associationRevisionId));choice.value=retained.associationRevisionId;}if(pendingValid(retained.pending,pendingPattern) && retained.pending.action==='save'){pending=retained.pending;uncertain=true;announce(message,viewer?'An unresolved original save is retained. Operational write authority is required to resolve it; this Viewer has not replayed it.':'Unresolved original estimate save restored. Resolve that exact body, resource and key before another calculation.');}}
- const clearPreview=()=>{previewGeneration++;preview=null;reviewedSelection=null;result.setAttribute('data-stale','true');message.textContent='Association selection changed. Previous preview is stale; explicitly preview this selection.';controls();persist();};choice.addEventListener('change',clearPreview);
- const load=async()=>{
-  const own=++sourceGeneration,selection=choice.value;sourceStatus.setAttribute('data-stale','true');records.setAttribute('data-stale','true');sourceStatus.textContent='Refreshing association choices and saved metadata. Previous observations are stale.';button('session-cost-refresh').disabled=true;
-  const values=await Promise.allSettled([request(api+'/test-tariff-associations?'+new URLSearchParams({store:'StationTest',stationId:session.stationId})),request(api+'/'+resource)]);if(own!==sourceGeneration || !root.isConnected)return;
-  const warnings:string[]=[];let associationObserved=false,estimatesObserved=false;const associations=values[0],estimates=values[1];
-  if(associations.status==='fulfilled' && Array.isArray(associations.value.items) && associations.value.source?.status==='Available'){associationObserved=true;
-   const page=associations.value,current=choice.value;choice.innerHTML='<option value="">No association selected · inspect Unknown</option>'+page.items.map((row:Revision)=>`<option value="${e(row.revisionId)}" ${row.availability.state!=='Active' || row.currentHead!==true?'disabled':''}>${e(row.definition.name)} · ${e(row.revisionId)} · ${e(row.availability.state)}${row.currentHead!==true?' · Historical / current head unavailable':''} · Tariff ${e(row.definition.tariffRevisionId)}</option>`).join('');if(current && !page.items.some((row:Revision)=>row.revisionId===current))choice.add(new Option('Retained exact selection · '+current+' · Not in current choices',current));choice.value=current;warnings.push(`${page.returnedCount??page.items.length} association revision(s) / ${page.matchedCount??'Unknown'} matching${page.truncated?' · Newest 200 only':''}. No automatic selection.`);if(page.source?.status && page.source.status!=='Available')warnings.push('Association source unavailable; count Unknown.');
-  }else warnings.push('Association choices stale / count Unknown. '+(associations.status==='rejected'?errorText(associations.reason):'Incomplete response.'));
-  if(estimates.status==='fulfilled' && Array.isArray(estimates.value.items)){estimatesObserved=true;
-   lastRecords=estimates.value;records.removeAttribute('data-stale');records.innerHTML=lastRecords.items.length?`<div class="table-scroll" role="region" tabindex="0" aria-label="Original sealed session estimates · Scrollable table"><table><caption class="sr-only">Original sealed session estimates</caption><thead><tr><th>Saved estimate / calculation time</th><th>Exact association / basis fingerprint</th><th>Action</th></tr></thead><tbody>${lastRecords.items.map((item:any)=>`<tr><td>${e(item.id)}<small>${e(item.createdAt)} · ${e(item.createdBy)}</small></td><td>${e(item.associationRevisionId)}<small class="mono">${e(item.evidenceFingerprint)}</small></td><td><button class="button small" type="button" data-cost-detail="${e(item.id)}">Inspect original estimate</button><button class="button small" type="button" data-cost-export="${e(item.id)}">Download entitled original JSON</button></td></tr>`).join('')}</tbody></table></div>`:'<p>No sealed estimate metadata returned for this retained attempt.</p>';warnings.push(`${lastRecords.returnedCount??lastRecords.items.length} saved estimate metadata record(s) returned${lastRecords.truncated?' · Bounded list truncated':''}.`);
-  }else warnings.push('Saved estimate metadata stale / count Unknown. '+(estimates.status==='rejected'?errorText(estimates.reason):'Incomplete response.'));
-  if(associationObserved && estimatesObserved)sourceStatus.removeAttribute('data-stale');sourceStatus.textContent=warnings.join(' ')+' Use Load / retry to refresh failed observations.';if(choice.value!==selection && preview)clearPreview();button('session-cost-refresh').disabled=false;controls();
+type SessionAttempt={id:string;stationId:string};
+type Estimate={id:string;sessionId:string;associationRevisionId:string;evidenceFingerprint:string;createdAt:string;createdBy:string;payloadState?:string};
+const fingerprint=(value:unknown)=>typeof value==='string' && /^[a-f0-9]{64}$/.test(value);
+function checkEstimateList(page:any,sessionId:string):Estimate[]{
+ if(page?.revision!=='local-session-cost-list@1'||page.source!=='Simulated'||page.sessionId!==sessionId||
+    page.limit!==200||!Array.isArray(page.items)||page.items.length>200||page.returnedCount!==page.items.length||
+    !Number.isSafeInteger(page.matchedCount)||page.matchedCount<page.returnedCount||
+    page.truncated!==(page.matchedCount>page.returnedCount)||page.truncated&&page.returnedCount!==200||
+    page.items.some((item:any)=>item?.revision!=='local-session-cost-estimate@1'||item.sessionId!==sessionId||
+     typeof item.id!=='string'||!idPattern.test(item.id)||typeof item.associationRevisionId!=='string'||!idPattern.test(item.associationRevisionId)||!fingerprint(item.evidenceFingerprint)||
+     !['Available','Unavailable'].includes(item.payloadState))||
+    new Set(page.items.map((item:Estimate)=>item.id)).size!==page.items.length){
+  throw new Error('The saved estimate list is incomplete or belongs to another attempt.');
+ }
+ return page.items;
+}
+function validateObservation(value:any,session:SessionAttempt,associationId:string|null,reviewed?:Revision){
+ const basis=value?.basis,association=value?.association,tariff=value?.tariff;
+ const invalid=()=>{throw new Error('The exact session cost observation could not be verified.');};
+ if(value?.revision!=='local-session-cost-preview@1'||value.source!=='Simulated'||value.calculationKind!=='RetrospectiveTest'||
+    value.sessionId!==session.id||basis?.sessionId!==session.id||basis.stationId!==session.stationId||!currentScope(basis.scope)||
+    basis.source!=='Simulated'||basis.protocol!=='OCPP 1.6J'||!fingerprint(value.evidenceFingerprint)||
+    !Array.isArray(value.reasonCodes)||!Array.isArray(value.components)||value.components.length!==3||
+    !['Known','Unknown'].includes(value.state))invalid();
+ if(associationId===null){
+  if(association!==null||tariff!==null||value.state!=='Unknown'||!value.reasonCodes.includes('NO_ASSOCIATION'))invalid();
+ }else{
+  checkRevision(association,'association');checkRevision(tariff,'tariff');
+  if(association.revisionId!==associationId||association.definition.stationId!==session.stationId||
+     association.definition.tariffRevisionId!==tariff.revisionId||
+     !fingerprint(association.fingerprint)||!fingerprint(tariff.fingerprint)||
+     association.binding?.tariffFingerprint!==tariff.fingerprint||
+     reviewed&&(association.fingerprint!==reviewed.fingerprint||tariff.revisionId!==reviewed.definition.tariffRevisionId))invalid();
+ }
+ if(value.state==='Unknown'){
+  if(value.breakdown!==null||!value.reasonCodes.length||value.components.some((line:any)=>
+   !['Known','Unknown','NotConfigured'].includes(line?.state)||line.state!=='Known'&&(line.amount!==null||line.amountMinor!==null)))invalid();
+  return;
+ }
+ if(value.reasonCodes.length||association.currentHead!==true||association.availability.state!=='Active'||
+    tariff.availability.state!=='Active'||basis.clock!=='ElapsedCaptureTime'||basis.wireIntegrity!=='Complete'||
+    basis.originalBinding?.state!=='Known'||!fingerprint(basis.inventoryFingerprint))invalid();
+ const definition=testTariffInput(tariff.definition);
+ const exact=calculateTestCost({currency:definition.currency,components:definition.components,basisPoints:definition.tax.basisPoints,
+  ...(basis.energyWh===null?{}:{energyWh:basis.energyWh}),...(basis.elapsedMs===null?{}:{elapsedMs:basis.elapsedMs})});
+ const amount=value.breakdown;
+ if(amount?.revision!==exact.revision||amount.currency!==exact.currency||amount.precision!==exact.precision||
+    amount.total!==exact.total||amount.totalMinor!==exact.totalMinor||amount.taxMinor!==exact.taxMinor||
+    amount.tax?.amount!==exact.tax.amount||amount.subtotal!==exact.subtotal||amount.subtotalMinor!==exact.subtotalMinor||
+    !Array.isArray(amount.components)||amount.components.length!==exact.components.length||
+    exact.components.some((expected,index)=>Object.entries(expected).some(([key,v])=>amount.components[index]?.[key]!==v)))invalid();
+}
+function verifiedRecord(record:any,session:SessionAttempt,expected:Pick<Estimate,'associationRevisionId'|'evidenceFingerprint'>,id?:string){
+ if(record?.revision!=='local-session-cost-estimate@1'||typeof record.id!=='string'||!idPattern.test(record.id)||
+    id&&record.id!==id||record.sessionId!==session.id||record.associationRevisionId!==expected.associationRevisionId||
+    record.evidenceFingerprint!==expected.evidenceFingerprint||record.observation?.evidenceFingerprint!==expected.evidenceFingerprint||
+    record.observation?.state!=='Known')throw new Error('The original sealed estimate could not be verified.');
+ validateObservation(record.observation,session,expected.associationRevisionId);
+}
+function estimateRows(items:Estimate[]){
+ if(!items.length)return '<p>No sealed estimate metadata returned for this retained attempt.</p>';
+ const rows=items.map(item=>`<tr><td>${e(item.id)}<small>${e(item.createdAt)} · ${e(item.createdBy)}</small></td>
+ <td>${e(item.associationRevisionId)}<small class="mono">${e(item.evidenceFingerprint)}</small></td><td>
+ ${item.payloadState==='Available'?`<button class="button small" type="button" data-cost-detail="${e(item.id)}">Inspect original estimate</button>
+ <button class="button small" type="button" data-cost-export="${e(item.id)}">Download entitled original JSON</button>`:'Original payload unavailable'}</td></tr>`).join('');
+ return `<div class="table-scroll" role="region" tabindex="0" aria-label="Original sealed session estimates · Scrollable table">
+ <table><caption class="sr-only">Original sealed session estimates</caption><thead><tr><th>Saved estimate / calculation time</th>
+ <th>Exact association / basis fingerprint</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function originalMarkup(record:any){
+ return `<h4 tabindex="-1">Original sealed estimate ${e(record.id)}</h4><p>Original calculation time ${e(record.createdAt)} · Created by ${e(record.createdBy)}.</p>
+ <p>Association ${e(record.associationRevisionId)} · Evidence fingerprint ${e(record.evidenceFingerprint)}</p>${observationMarkup(record.observation)}`;
+}
+export async function bindSessionCost(request:Request,session:SessionAttempt,viewer:boolean,principal:string):Promise<void>{
+ const root=document.getElementById('session-test-cost');
+ if(!root||root.dataset.session!==session.id)return;
+ const form=document.getElementById('session-cost-form') as HTMLFormElement;
+ const fields=document.getElementById('session-cost-fields') as HTMLFieldSetElement;
+ const choice=select('session-cost-association'),message=document.getElementById('session-cost-status')!;
+ const sourceStatus=document.getElementById('session-cost-sources')!,storageStatus=document.getElementById('session-cost-storage')!;
+ const result=document.getElementById('session-cost-preview-result')!,records=document.getElementById('session-cost-records')!;
+ const original=document.getElementById('session-cost-original')!,save=viewer?null:button('session-cost-save');
+ const resolve=viewer?null:button('session-cost-resolve'),refresh=button('session-cost-refresh');
+ const resource='session-history/'+encode(session.id)+'/cost-estimates',key=storageKey(principal,'session:'+session.id);
+ const params=new URLSearchParams({store:'StationTest',stationId:session.stationId});
+ let pending:Pending|null=null,busy=false,loading=false,detailGeneration=0,preview:any=null;
+ let choices:Revision[]=[],estimates:Estimate[]=[],role='',hasAccess=false;
+ const active=()=>root.isConnected&&!root.dataset.denied&&location.pathname===base+'/sessions/'+encode(session.id);
+ const unavailable=()=>{
+  if(!active())return;
+  root.dataset.denied='true';
+  root.innerHTML='<h2 tabindex="-1">Current session cost access is unavailable</h2><p>Reload this session after access is restored. An unresolved original request stays in its account’s tab storage.</p><a class="button" href="'+e(location.pathname+location.search)+'">Check current access</a>';
+  root.querySelector('h2')!.focus();
  };
- const previewCost=async()=>{
-  if(busy || uncertain)return;const own=++previewGeneration,selection=choice.value||null;busy=true;preview=null;reviewedSelection=null;controls();result.setAttribute('data-stale','true');message.textContent='Reading the full retained attempt and exact association. Measurement chart range is not used.';
-  try{const value=await post(request,'session-history/'+encode(session.id)+'/cost-preview',JSON.stringify({associationRevisionId:selection}));if(own!==previewGeneration || !root.isConnected || (choice.value||null)!==selection)return;if(value.sessionId!==session.id || !['Known','Unknown'].includes(value.state) || value.state==='Known' && !value.breakdown)throw new Error('The exact session cost observation was not returned.');preview=value;reviewedSelection=selection;result.innerHTML=observationMarkup(value);result.removeAttribute('data-stale');announce(message,value.state==='Known'?'Known retrospective test preview loaded. Sealing it is a separate explicit action.':'Unknown preview loaded. Definitive amounts remain null; inspect the reasons and original basis.');}
-  catch(error){if(own===previewGeneration && root.isConnected)announce(message,errorText(error)+' Current preview unavailable; previous result remains stale. Retry the same explicit selection.');}
-  finally{busy=false;controls();}
+ const unsubscribe=onCurrentAuthUnavailable(unavailable);
+ window.addEventListener('pagehide',unsubscribe,{once:true});
+ async function checkAccess(){
+  const [account,environment]=await Promise.all([request('/api/auth/session'),request(api)]);
+  if(!active())return;
+  if(!principal||account?.identity!==principal||!currentScope(environment)||
+     !(viewer?environment.role==='Viewer':['Operator','Administrator'].includes(environment.role))||
+     role&&environment.role!==role){
+   unavailable();return;
+  }
+  role=environment.role;hasAccess=true;
+ }
+ const available=()=>choices.find(row=>row.revisionId===choice.value&&row.availability.state==='Active'&&row.currentHead===true);
+ const controls=()=>{
+  if(!active())return;
+  form.setAttribute('aria-busy',String(busy||loading));
+  fields.disabled=busy||!!pending;
+  refresh.disabled=loading||busy;
+  choice.disabled=loading;
+  button('session-cost-preview').disabled=loading||!hasAccess||!!choice.value&&!available();
+  if(save)save.disabled=busy||loading||!!pending||!hasAccess||preview?.state!=='Known'||preview.association.revisionId!==choice.value||!available();
+  if(resolve){resolve.hidden=!pending;resolve.disabled=busy||loading||!hasAccess;}
+  document.getElementById('session-cost-pending')!.innerHTML=pending?
+   `<details><summary>Retained exact original estimate save</summary><p>${e(pending.resource)}</p>${json(JSON.parse(pending.body),'Original estimate save request')}</details>`:'';
  };
- const saveEstimate=async()=>{
-  if(viewer || busy)return;if(!pending){if(uncertain || preview?.state!=='Known' || !reviewedSelection || choice.value!==reviewedSelection || !/^[a-f0-9]{64}$/.test(preview.evidenceFingerprint??''))return;pending={resource,body:JSON.stringify({associationRevisionId:reviewedSelection,expectedEvidenceFingerprint:preview.evidenceFingerprint}),key:crypto.randomUUID(),action:'save'};}
-  if(!persist()){if(!uncertain)pending=null;controls();announce(message,uncertain?'The unresolved original save remains held in memory. Restore scoped tab storage before resolving it; no replay was dispatched.':'Exact original save request could not be retained. Nothing was dispatched. Restore tab storage before retrying.');return;}
-  const mutation=pending;detailGeneration++;busy=true;controls();announce(message,uncertain?'Resolving the retained original estimate save…':'Sealing the reviewed Known observation with its exact evidence fingerprint…');
-  try{const saved=await post(request,mutation.resource,mutation.body,mutation.key);if(!root.isConnected)return;if(saved.sessionId!==session.id || typeof saved.id!=='string' || !saved.observation)throw new Error('The service did not return the original sealed estimate receipt.');pending=null;uncertain=false;preview=null;reviewedSelection=null;persist();original.innerHTML=`<h4 tabindex="-1">Original sealed estimate ${e(saved.id)}</h4><p>Calculated ${e(saved.createdAt)} by ${e(saved.createdBy)}. The original record is displayed; this receipt is not a fresh recalculation.</p>${observationMarkup(saved.observation)}`;announce(message,'Original immutable estimate saved. A different explicit calculation creates another record, preserving this one.');void load();}
-  catch(error){if(!root.isConnected)return;uncertain=unknownOutcome(error);if(!uncertain){pending=null;preview=null;reviewedSelection=null;result.setAttribute('data-stale','true');}persist();announce(message,errorText(error)+(uncertain?' Outcome uncertain. Resolve the retained original request without changing its key or selection.':' No definitive save receipt. Selection retained; review a fresh preview before a new save.'));}
-  finally{busy=false;controls();}
+ const persist=()=>{
+  const ok=retain(key,{format:'local-session-test-cost-tab@1',sessionId:session.id,associationRevisionId:choice.value,pending});
+  storageStatus.textContent=ok?'Selection and original save request retained in this principal/session tab.':'Scoped tab storage unavailable. A new estimate will not be dispatched until its exact original request can be retained.';
+  return ok;
  };
- const inspectOriginal=async(id:string,exporting=false)=>{
-  const own=++detailGeneration;original.setAttribute('data-stale','true');message.textContent=exporting?'Rechecking export entitlement and original evidence retention…':'Reading the exact original sealed estimate…';
-  try{const record=await request(api+'/session-cost-estimates/'+encode(id)+(exporting?'/export':''));if(own!==detailGeneration || !root.isConnected)return;if(record.id!==id || record.sessionId!==session.id || !record.observation)throw new Error('The exact original estimate was not returned.');original.innerHTML=`<h4 tabindex="-1">Original sealed estimate ${e(record.id)}</h4><p>Original calculation time ${e(record.createdAt)} · Created by ${e(record.createdBy)}.</p><p>Association ${e(record.associationRevisionId)} · Evidence fingerprint ${e(record.evidenceFingerprint)}</p>${observationMarkup(record.observation)}`;original.removeAttribute('data-stale');
-   if(exporting){const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)+'\n'],{type:'application/json'}));try{const anchor=document.createElement('a');anchor.href=url;anchor.download='session-test-estimate-'+record.id+'.json';anchor.click();}finally{setTimeout(()=>URL.revokeObjectURL(url),1000);}announce(message,'Entitled original sealed-estimate JSON download requested. Displayed detail uses the same returned original record.');}else{announce(message,'Original sealed estimate loaded. Current evidence authority and retention were rechecked.');original.querySelector<HTMLElement>('h4')!.focus();}
-  }catch(error){if(own===detailGeneration && root.isConnected){announce(message,errorText(error)+' Original detail remains stale. Retry that exact record explicitly.');if([401,403,404,410].includes(Number((error as any)?.status)))original.textContent='Original estimate unavailable under current evidence authority or retention. No replacement was calculated.';}}
- };
- form.addEventListener('submit',event=>{event.preventDefault();void previewCost();});button('session-cost-refresh').addEventListener('click',()=>void load());save?.addEventListener('click',()=>void saveEstimate());resolve?.addEventListener('click',()=>void saveEstimate());records.addEventListener('click',event=>{const target=(event.target as Element).closest<HTMLButtonElement>('button');if(target?.dataset.costDetail)void inspectOriginal(target.dataset.costDetail);if(target?.dataset.costExport)void inspectOriginal(target.dataset.costExport,true);});controls();persist();await load();
+ const retained=restore(key);
+ if(retained?.format==='local-session-test-cost-tab@1'&&retained.sessionId===session.id){
+  const id=retained.associationRevisionId;
+  if(typeof id==='string'&&idPattern.test(id)){
+   choice.add(new Option('Retained exact selection · '+id,id));choice.value=id;
+  }
+  const original=retained.pending;
+  if(original?.resource===resource&&original.action==='save'&&typeof original.body==='string'&&original.body.length<1024&&
+     typeof original.key==='string'&&/^[a-f0-9-]{36}$/.test(original.key)){
+   try{
+    const input=estimateSelection(JSON.parse(original.body),true);
+    if(input.associationRevisionId===choice.value)pending=original;
+   }catch{/* A corrupt record cannot authorize replay. */}
+  }
+  if(pending)announce(message,viewer?'Unresolved original save retained. Viewer access cannot resolve it.':'Unresolved original estimate save restored. Resolve that exact body, resource and key before another calculation.',false);
+ }
+ const clearPreview=()=>{preview=null;result.replaceChildren();};
+ choice.addEventListener('change',()=>{
+  clearPreview();
+  message.textContent='Association selection changed. Preview this exact selection before saving.';
+  controls();persist();
+ });
+ async function load(keepOriginal=false){
+  if(!active()||busy||loading)return;
+  loading=true;hasAccess=false;detailGeneration++;
+  clearPreview();choices=[];estimates=[];records.replaceChildren();
+  if(!keepOriginal)original.replaceChildren();
+  controls();
+  sourceStatus.textContent='Refreshing association choices and saved metadata…';
+  try{
+   await checkAccess();if(!active())return;
+   const [associations,history]=await Promise.allSettled([
+    request(api+'/test-tariff-associations?'+params),request(api+'/'+resource)
+   ]);
+   if(!active())return;
+   if([associations,history].some(response=>response.status==='rejected'&&
+      (denied(response.reason)||[404,410].includes(response.reason?.status)))){unavailable();return;}
+   const warnings:string[]=[];
+   const current=choice.value;
+   try{
+    if(associations.status!=='fulfilled')throw new Error();
+    const page=associations.value;
+    checkPricePage(page,'association',params);
+    if(page.items.some((row:Revision)=>row.definition.stationId!==session.stationId||
+       !fingerprint(row.fingerprint)||!idPattern.test(row.definition.tariffRevisionId)))throw new Error();
+    choices=page.items;
+    warnings.push(`${page.returnedCount} association revision(s) / ${page.matchedCount} matching${page.truncated?' · Newest 200 only':''}. No automatic selection.`);
+   }catch{warnings.push('Association choices unavailable. Count Unknown.');}
+   choice.innerHTML='<option value="">No association selected · inspect Unknown</option>'+choices.map(row=>
+    `<option value="${e(row.revisionId)}" ${row.availability.state!=='Active'||row.currentHead!==true?'disabled':''}>${e(row.definition.name)} · ${e(row.revisionId)} · ${e(row.availability.state)}${row.currentHead!==true?' · Historical':''} · Tariff ${e(row.definition.tariffRevisionId)}</option>`).join('');
+   if(current&&!choices.some(row=>row.revisionId===current))choice.add(new Option('Retained exact selection · '+current+' · Not in current choices',current));
+   choice.value=current;
+   if(current&&!available())warnings.push('The selected revision is unavailable or retired. Choose an active association before calculating.');
+   try{
+    if(history.status!=='fulfilled')throw new Error();
+    estimates=checkEstimateList(history.value,session.id);
+    records.innerHTML=estimateRows(estimates);
+    warnings.push(`${estimates.length} saved estimate(s) returned${history.value.truncated?' · Newest 200 only':''}.`);
+   }catch{warnings.push('Saved estimate metadata unavailable. Count Unknown.');}
+   sourceStatus.textContent=warnings.join(' ')+' Use Load / retry to refresh failed observations.';
+  }catch(error){
+   if(!active())return;
+   if(denied(error)){unavailable();return;}
+   sourceStatus.textContent='Session cost access could not be verified. Use Load / retry.';
+  }finally{
+   loading=false;controls();
+   if(active()&&!keepOriginal&&document.activeElement===document.body)sourceStatus.focus();
+  }
+ }
+ async function previewCost(){
+  if(!active()||busy||loading||pending||!hasAccess)return;
+  const selected=choice.value||null,reviewed=available();
+  if(selected&&!reviewed)return;
+  busy=true;clearPreview();controls();
+  message.textContent='Reading the full retained attempt and exact association. Measurement chart range is not used.';
+  try{
+   await checkAccess();if(!active())return;
+   const value=await post(request,'session-history/'+encode(session.id)+'/cost-preview',JSON.stringify({associationRevisionId:selected}));
+   if(!active()||(choice.value||null)!==selected)return;
+   validateObservation(value,session,selected,reviewed);
+   result.innerHTML=observationMarkup(value);
+   preview=value;
+   announce(message,value.state==='Known'?'Known retrospective test preview loaded. Sealing it is a separate explicit action.':'Unknown preview loaded. Definitive amounts remain null. Inspect the reasons and original basis.');
+  }catch(error:any){
+   if(!active())return;
+   if(denied(error)||[404,410].includes(error?.status)){unavailable();return;}
+   announce(message,errorText(error)+' No current total is available. Retry the exact selection.');
+  }finally{busy=false;controls();}
+ }
+ async function saveEstimate(){
+  if(!active()||viewer||busy||loading||!hasAccess)return;
+  const resolving=!!pending;
+  if(!pending){
+   if(preview?.state!=='Known'||preview.association.revisionId!==choice.value||!available())return;
+   pending={resource,body:JSON.stringify({associationRevisionId:choice.value,expectedEvidenceFingerprint:preview.evidenceFingerprint}),key:crypto.randomUUID(),action:'save'};
+  }
+  if(!persist()){
+   if(!resolving)pending=null;
+   controls();announce(message,'Restore tab storage before retrying. No request was sent.');return;
+  }
+  const mutation=pending;
+  detailGeneration++;busy=true;controls();
+  announce(message,resolving?'Resolving the retained original estimate save…':'Sealing the reviewed Known observation…');
+  let dispatched=false;
+  try{
+   await checkAccess();if(!active())return;
+   dispatched=true;
+   const saved=await post(request,mutation.resource,mutation.body,mutation.key);
+   if(!active())return;
+   const input=JSON.parse(mutation.body);
+   verifiedRecord(saved,session,{associationRevisionId:input.associationRevisionId,evidenceFingerprint:input.expectedEvidenceFingerprint});
+   if(saved.createdBy!==principal)throw new Error('The original estimate owner could not be verified.');
+   pending=null;clearPreview();persist();
+   original.innerHTML=originalMarkup(saved);
+   announce(message,'Original immutable estimate saved. The displayed record is the sealed observation.');
+   busy=false;void load(true);
+  }catch(error:any){
+   if(!active())return;
+   if(denied(error)||[404,410].includes(error?.status)){unavailable();return;}
+   if(!resolving&&(!dispatched||!unknownOutcome(error))){
+    pending=null;clearPreview();persist();
+    announce(message,errorText(error)+' Review a fresh preview before a new save.');
+   }else announce(message,'Save outcome unconfirmed. Resolve the retained original request without changing its key or selection.');
+  }finally{busy=false;controls();}
+ }
+ async function inspectOriginal(id:string,exporting:boolean){
+  const expected=estimates.find(item=>item.id===id&&item.payloadState==='Available');
+  if(!active()||!expected||loading||busy)return;
+  const own=++detailGeneration;
+  original.replaceChildren();
+  message.textContent=exporting?'Rechecking export entitlement and original evidence retention…':'Reading the exact original sealed estimate…';
+  try{
+   await checkAccess();if(own!==detailGeneration||!active())return;
+   const record=await request(api+'/session-cost-estimates/'+encode(id)+(exporting?'/export':''));
+   if(own!==detailGeneration||!active())return;
+   verifiedRecord(record,session,expected,id);
+   if(record.createdAt!==expected.createdAt||record.createdBy!==expected.createdBy)throw new Error('The original estimate metadata changed.');
+   original.innerHTML=originalMarkup(record);
+   if(exporting){
+    const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)+'\n'],{type:'application/json'}));
+    try{
+     const anchor=document.createElement('a');anchor.href=url;anchor.download='session-test-estimate-'+id+'.json';anchor.click();
+    }finally{setTimeout(()=>URL.revokeObjectURL(url),1000);}
+    announce(message,'Entitled original sealed-estimate JSON download requested.');
+   }else{
+    announce(message,'Original sealed estimate loaded. Current evidence authority and retention were rechecked.',false);
+    original.querySelector<HTMLElement>('h4')!.focus();
+   }
+  }catch(error:any){
+   if(own!==detailGeneration||!active())return;
+   if(error?.status===403&&exporting)announce(message,'Current export entitlement is unavailable. No download was requested.');
+   else if(denied(error)||[404,410].includes(error?.status))unavailable();
+   else announce(message,'The original estimate could not be verified. No current amount is displayed. Retry that exact record.');
+  }
+ }
+ form.addEventListener('submit',event=>{event.preventDefault();void previewCost();});
+ refresh.addEventListener('click',()=>void load());
+ save?.addEventListener('click',()=>void saveEstimate());
+ resolve?.addEventListener('click',()=>void saveEstimate());
+ records.addEventListener('click',event=>{
+  const target=(event.target as Element).closest<HTMLButtonElement>('button');
+  if(target?.dataset.costDetail)void inspectOriginal(target.dataset.costDetail,false);
+  if(target?.dataset.costExport)void inspectOriginal(target.dataset.costExport,true);
+ });
+ controls();persist();await load();
 }
