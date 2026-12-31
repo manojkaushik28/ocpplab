@@ -66,6 +66,7 @@ class PublicGuideSearch(unittest.TestCase):
                 ('/docs/test-tariffs', 'test tariffs', 'tariff', 'test_tariffs'),
                 ('/docs/virtual-sites', 'virtual sites', 'sites', 'sites'),
                 ('/docs/health', 'internal health', 'health', 'health'),
+                ('/docs/scheduled-runs', 'scheduled runs', 'schedule', 'schedules'),
                 ('/docs/run-evidence', 'run evidence', 'inspection', 'run_inspection')]:
             with self.subTest(route=route):
                 guide = Guide(pages[route][2])

@@ -224,6 +224,40 @@ def offline_replay_guide():
     )
 
 
+def schedule_history_guide():
+    from pathlib import Path
+    examples = Path(__file__).resolve().parents[1] / 'packages/clients/examples'
+    return (
+        local_scope('Scheduled runs · OCPP 1.6J')
+        + section('history', 'Find the scheduled attempt',
+            '<p>Open <strong>Testing → Scheduled runs</strong>. In <strong>Recent ticks</strong>, '
+            'match the schedule name and ID to the time you expected. A tick records the '
+            'decision for one scheduled time. For an admitted tick, choose <strong>Inspect result</strong> '
+            'to check the linked run’s outcome, evidence and cleanup.</p>'
+            '<p>A pending tick is waiting for a decision. A skipped tick can indicate overlap with an earlier '
+            'queued or running test. A failed tick records an admission failure. An admitted tick can still '
+            'lead to a failed test. Check the reason and the original run before taking action.</p>')
+        + section('limits', 'Check the limits of this view',
+            '<p>EV Lab returns up to 100 schedules and 100 recent ticks independently. An older schedule '
+            'can fall outside the list while its tick remains visible. In that case the console shows the '
+            'schedule ID and leaves out the run link. A missing tick alone cannot establish a skip.</p>'
+            '<p>Use <strong>Refresh schedules and choices</strong> to read again. If the read fails, '
+            'use <strong>Retry schedule read</strong> after restoring access. If an update was interrupted, '
+            'check the current schedule state before changing it again.</p>')
+        + section('sdk', 'Read schedules and ticks together',
+            '<p>Use the <a href="/developers/sdk">local SDK setup</a> with read access to '
+            '<a href="/docs/api/reference#operation-schedules-list">schedules.list</a>. '
+            'Pass the configured client and its workspace and environment IDs to '
+            '<code>read_schedules</code> or <code>readSchedules</code>. '
+            'Both helpers make one read and return the original schedules, ticks and run references. '
+            'A reference marked <code>OutsideReturnedInventory</code> has no parent in the returned schedule list. '
+            'Inspect the run separately with current access before interpreting a result.</p>'
+            + example('schedule-python', 'Python schedule history', (examples / 'schedules.py').read_text())
+            + example('schedule-typescript', 'TypeScript schedule history', (examples / 'schedules.ts').read_text()))
+        + next_steps('Open Platform', '/platform', 'Inspect run evidence', '/docs/run-evidence')
+    )
+
+
 def run_inspection_guide():
     from pathlib import Path
     examples = Path(__file__).resolve().parents[1] / 'packages/clients/examples'
@@ -515,6 +549,7 @@ print(lab.call("stations.list", query={"limit": 20}))'''
         ('/docs/virtual-sites','Fleet organization','Find a virtual site','Filter the site list, inspect supplied coordinates and recover a rejected page.','Review sites'),
         ('/docs/health','Observations','Read internal health','Check a disconnected station, compare recorded and current evidence and refresh a stale snapshot.','Inspect health'),
         ('/docs/run-evidence','Run evidence','Inspect a run manifest','Review recording completeness, qualification and report access.','Review run evidence'),
+        ('/docs/scheduled-runs','Scheduled runs','Read schedule history','Find the original tick, understand admission and inspect the linked run.','Inspect schedules'),
         ('/docs/offline-replay','Offline trace replay','Follow a recorded exchange and integrate SDK reads','Replay synthetic events, then inspect scoped retained envelopes with Python or TypeScript SDKs.','Replay and integrate'),
         ('/docs/api','API contract','Scoped control API','Discover operations, preserve request identity and interpret actual results.','Read the API guide'),
         ('/docs/ci','CI gates','One execution, one result','Submit explicit commit context and verify complete evidence.','Set up CI'),
@@ -528,6 +563,10 @@ print(lab.call("stations.list", query={"limit": 20}))'''
     add('/docs/offline-replay', 'Replay a trace offline.',
         'Replay a synthetic exchange, then integrate scoped retained-envelope reads and exports with Python or TypeScript SDKs.',
         offline_replay_guide(), 'Docs')
+
+    add('/docs/scheduled-runs', 'Read scheduled runs and tick history.',
+        'Inspect an admission decision, find the original run and read the bounded schedule history with Python or TypeScript.',
+        schedule_history_guide(), 'Docs')
 
     add('/docs/run-evidence', 'Inspect run evidence and reports.',
         'Follow an original run from its recorded result to its evidence manifest and authorized report.',
