@@ -1,3 +1,5 @@
+import {parseDevice201Journal} from '../../packages/contracts/ocpp201_device_journal';
+import {operationResponseBytes} from '../../packages/contracts/operation_limits';
 import {schemaField} from './evidence';
 import { Validator } from 'jsonschema';
 import { ControlError, idempotencyKey } from '../../packages/contracts/local';
@@ -31,6 +33,10 @@ export function bodyContract(op:Operation,input:unknown):void{
 }
 export function responseContract(op:Operation,status:number,input:unknown):void{
  if(status>=400)return;
+ if(op.id==='deviceResults201.journal'){
+  if(new TextEncoder().encode(JSON.stringify(input)).byteLength>operationResponseBytes(op.id,0))throw new ControlError(503,'DEVICE_JOURNAL_LIMIT','The complete journal is unavailable.');
+  try{parseDevice201Journal(input);}catch{throw new ControlError(503,'DEVICE_JOURNAL_UNAVAILABLE','The complete journal is unavailable.');}
+ }
  const failures=validator.validate(input,op.response).errors;
  if(status!==op.successStatus || failures.length){
   console.error('Response contract failure',op.id,failures.map(e=>/^[A-Za-z0-9]{1,40}$/.test(e.name)?e.name:'validation').slice(0,10).join(','));

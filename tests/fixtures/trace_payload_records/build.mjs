@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {build} from 'esbuild';
+const out=path.resolve(process.argv[2]??'');if(!out.startsWith(path.resolve('.local/qualification/trace-payload-records-')))throw Error('OWNED_OUTPUT_REQUIRED');
+const shared=['packages/contracts/trace_payload_records.ts','packages/contracts/trace_payload_projection.ts','packages/contracts/imported_trace.ts','packages/contracts/trace_import_records.ts'];
+const browser=await build({entryPoints:[shared[0]],outfile:out+'/browser.js',platform:'browser',format:'esm',bundle:true,metafile:true,logLevel:'silent'});
+if(JSON.stringify(Object.keys(browser.metafile.inputs).sort())!==JSON.stringify([...shared].sort()))throw Error('CLOSED_BROWSER_CONTRACT_REQUIRED');
+const runtime=await build({entryPoints:['tests/fixtures/trace_payload_records/runtime.ts'],outfile:out+'/runtime.cjs',platform:'node',format:'cjs',bundle:true,metafile:true,logLevel:'silent'});
+for(const name of Object.keys(runtime.metafile.inputs))if(!shared.includes(name)&&name!=='tests/fixtures/trace_payload_records/runtime.ts'&&!name.startsWith('node_modules/jsonschema/'))throw Error('CLOSED_NODE_CONTRACT_REQUIRED');
+fs.writeFileSync(out+'/metafiles.json',JSON.stringify({browser:browser.metafile,runtime:runtime.metafile},null,2)+'\n');

@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import esbuild from 'esbuild';
+const root = process.cwd(), out = path.resolve(process.argv[2] || '');
+if (!out.startsWith(root + '/.local/qualification/')) throw Error('OWNED_TARIFF_EXAMPLE_OUTPUT_REQUIRED');
+const result = await esbuild.build({entryPoints: ['tests/fixtures/tariff_sdk_examples/tests.ts'], outfile: out, bundle: true, platform: 'node', format: 'cjs', metafile: true, logLevel: 'silent'});
+const expected = ['packages/clients/examples/test_tariffs.ts', 'packages/clients/typescript/src/index.ts', 'packages/clients/typescript/src/operations.ts', 'packages/clients/typescript/src/operation_limits.ts', 'packages/contracts/test_tariffs.ts', 'packages/contracts/test_tariff_math.ts', 'packages/contracts/local.ts', 'tests/fixtures/tariff_sdk_examples/tests.ts'].sort();
+if (JSON.stringify(Object.keys(result.metafile.inputs).sort()) !== JSON.stringify(expected)) throw Error('EXACT_SDK_AND_PURE_TARIFF_CONTRACT_CLOSURE_REQUIRED');
+const sha = p => createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+fs.writeFileSync(out + '.meta.json', JSON.stringify(result.metafile, null, 2) + '\n');
+fs.writeFileSync(out + '.review.json', JSON.stringify({scope: 'ActualSDKExamplesAndOriginalPureTariffArithmetic_ControlledHTTP_NoServer', sourceTransforms: 0, sourcePins: Object.fromEntries(expected.map(p => [p, sha(root + '/' + p)])), bundleSha256: sha(out)}, null, 2) + '\n');

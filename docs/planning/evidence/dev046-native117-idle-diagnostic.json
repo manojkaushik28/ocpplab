@@ -1,0 +1,114 @@
+{
+  "format": "native117-genuine-idle-startup-diagnostic@1",
+  "status": "FailedBeforeReady",
+  "classification": "ActualOwnedNativeMainRealMFAAndGenuineHTTPDeviceResourcesNoControls",
+  "catalogRevision": "local-v1.30",
+  "operationCount": 117,
+  "schemaMigrations": 52,
+  "mainBinarySha256": "1ec66b6c0a8cae2cef1748f3656b663b0e8ff4b58706ca0e15cbb2750edba293",
+  "compiledSourceInputCount": 404,
+  "ownerSourcePinCount": 419,
+  "ownerSeconds": 29.126,
+  "ownerLimitSeconds": 600,
+  "consumerLimitSeconds": 120,
+  "originalReadyBudgetSeconds": 30,
+  "rpcDeadlineChanged": false,
+  "fixedDiagnosticHelperSha256": "b5d3b563fbb002e298eea03c26060be1a82d559e73813c151f577310b6316f63",
+  "diagnostic": [
+    {
+      "phase": "OriginalSupervisorStartup",
+      "fault": "Unavailable"
+    }
+  ],
+  "diagnosticMeaning": "CoarseOriginalSupervisorStartupFailure;NoInnerGuardOrNativeErrorClassIdentified",
+  "invalidMarkers": 0,
+  "actualConsumerChecks": [
+    "Actual native Main real MFA human",
+    "Actual own IN organization and current owner",
+    "Genuine HTTP model station and fixture-only source suite",
+    "Actual profile authored one-command plan and assessed admission202"
+  ],
+  "httpStatuses": [
+    {
+      "purpose": "ActualHTTP",
+      "status": 200
+    },
+    {
+      "purpose": "ActualOrgOnboarding",
+      "status": 201
+    },
+    {
+      "purpose": "ActualModel201",
+      "status": 201
+    },
+    {
+      "purpose": "ActualSuite201",
+      "status": 201
+    },
+    {
+      "purpose": "ActualStation201",
+      "status": 201
+    },
+    {
+      "purpose": "ActualDeviceProfileInitialize",
+      "status": 201
+    },
+    {
+      "purpose": "ActualImmutablePlan",
+      "status": 201
+    },
+    {
+      "purpose": "ActualAssessedSession",
+      "status": 202
+    },
+    {
+      "purpose": "ActualOwnerMetadata",
+      "status": 200
+    },
+    {
+      "purpose": "ActualOwnerMetadata",
+      "status": 200
+    },
+    {
+      "purpose": "ActualOwnerMetadata",
+      "status": 200
+    }
+  ],
+  "readonlyTerminalSQLFactsReached": false,
+  "reports": {
+    "owner": {
+      "path": ".local/dev046-journal-iam-qualification/round-4b0622bd3bd4/report.json",
+      "sha256": "52271054b9989cff76170e1680bd74f61ed5a48def3c2c0d4e4377fefb08df9c"
+    },
+    "consumer": {
+      "path": ".local/dev046-journal-iam-qualification/round-4b0622bd3bd4/genuine-idle-consumer-report.json",
+      "sha256": "799024b99e014afc367358bc7b845077176d83b58b4ab6ee96c309f099da873a"
+    },
+    "independentCleanup": {
+      "path": ".local/dev046-journal-iam-qualification/round-4b0622bd3bd4/independent-cleanup.json",
+      "sha256": "c30b0d1badffae9aa0dad750274878142b9c8006ed91602ec7142b462158d32e"
+    }
+  },
+  "source404And419OwnerInputsUnchangedAtCleanup": true,
+  "protected164Unchanged": true,
+  "cleanup": {
+    "mainGroupGone": true,
+    "allOwnedListenersAbsent": true,
+    "postgresStatus3BeforeDataDeletion": true,
+    "dataAndSocketAbsent": true,
+    "identityContainerVolumeNetworkLabelsZero": true,
+    "privateHumanViewerBearerAndDescriptorRemoved": true
+  },
+  "parserControlledTests": 9,
+  "historical113MarkerUnavailableUnchanged": true,
+  "notRun": [
+    "Ready",
+    "IdleFinish",
+    "RetainedJournal",
+    "InvitedViewerAndManualJournalReader",
+    "AnyControlDispatch",
+    "NativeControlPerformance",
+    "PersistentRuntimeCleanupOrSlotReleaseProof",
+    "FullAcceptance"
+  ]
+}

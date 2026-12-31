@@ -1,0 +1,97 @@
+{
+  "format": "evlab-report-controls-zoom@1",
+  "source": "e2740015ffb61462868bcfaa56599e997b1b3460",
+  "initialPatch": "2ce8182c29dc1018b58a12b999d025b16bb7cad1",
+  "status": "PassedScopedControls",
+  "scope": "Mounted run details with controlled HTTP and the original local report controls. The disposable browser saved fixture JSON and JUnit files into its own output directory. Both files matched the exact response bytes.",
+  "report": {
+    "path": ".local/qualification/dev026-report-zoom-hgqukip4/report.json",
+    "sha256": "dbce2b624f7fd2e2bf98680830cd7192e59deea0321299662292ccd56d74cb25"
+  },
+  "browser": "159.0.8154.113",
+  "screen": [
+    1280,
+    900
+  ],
+  "zoomPercent": 200,
+  "checks": [
+    "Original report controls in scope",
+    "Run report controls",
+    "Both formats locked during the first download",
+    "Access denial keeps feedback beside the action",
+    "Keyboard can retry from the report notice",
+    "Wrong-run report refused",
+    "Original JSON download requested",
+    "Saved JSON bytes match the original controlled response",
+    "JUnit download requested",
+    "Saved JUnit matches the original controlled response",
+    "Pending download at navigation",
+    "Changed report source is not saved",
+    "Pending download before removing the controls",
+    "Detached report controls did not produce another file"
+  ],
+  "samples": [
+    {
+      "label": "Run report controls",
+      "width": 640,
+      "outer": 1280,
+      "dpr": 2,
+      "scale": 1,
+      "document": 640,
+      "motion": true,
+      "controls": 1,
+      "overflow": 0
+    },
+    {
+      "label": "Keyboard can retry from the report notice",
+      "focused": true,
+      "keyboard": true,
+      "outline": "solid",
+      "outlineWidth": "3px",
+      "shadow": "none",
+      "inside": true
+    }
+  ],
+  "requestResults": [
+    {
+      "format": "json",
+      "status": 403
+    },
+    {
+      "format": "json",
+      "status": 200
+    },
+    {
+      "format": "json",
+      "status": 200
+    },
+    {
+      "format": "junit",
+      "status": 200
+    },
+    {
+      "format": "json",
+      "status": 200
+    },
+    {
+      "format": "json",
+      "status": 200
+    }
+  ],
+  "protectedBehavior": [
+    "Both formats share the pending lock. No duplicate request followed a second activation.",
+    "HTTP 403 kept the status beside the links. A mismatched run ID produced no file.",
+    "A changed target or detached original control could not produce a third file."
+  ],
+  "sourceUnchanged": true,
+  "profileRemoved": true,
+  "portsClosed": true,
+  "notRun": [
+    "NativeApi",
+    "Database",
+    "RealIdentity",
+    "LiveRunExecution",
+    "CleanupEffects",
+    "FullAccessibility"
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "format": "evlab-reviewed-workflows@1",
+  "status": "PassedScopedControls",
+  "results": {
+    "browser": "159.0.8154.113",
+    "sourceStable": true,
+    "profileRemoved": true,
+    "portsClosed": true,
+    "zoomPercent": 200,
+    "reducedMotion": true,
+    "screen": [
+      1280,
+      900
+    ],
+    "checks": [
+      "Mounted run result",
+      "Separate execution and cleanup outcomes",
+      "Original cause preserved",
+      "Unrecorded comparison stays planned",
+      "Interrupted cleanup and assertion results",
+      "Named planned-check region",
+      "Planned checks keyboard focus",
+      "Recorded assertions keyboard focus",
+      "Original meter evidence link",
+      "Expected and observed values distinct",
+      "Correct frame expanded and targeted",
+      "Original frame disclosure focus",
+      "Opened retained evidence",
+      "Refresh restores exact frame and focus",
+      "Refreshed result",
+      "Missing original frame exposes explicit notice",
+      "Unavailable evidence status",
+      "Missing assertion evidence cannot navigate to an absent frame",
+      "Unavailable retained evidence"
+    ],
+    "samples": [
+      {
+        "label": "Assertion table regions",
+        "tables": [
+          {
+            "label": "Planned required checks without recorded results · Scrollable table",
+            "role": "region",
+            "tabIndex": 0,
+            "width": 556,
+            "scrollWidth": 556
+          },
+          {
+            "label": "Run assertion results · Scrollable table",
+            "role": "region",
+            "tabIndex": 0,
+            "width": 598,
+            "scrollWidth": 598
+          }
+        ]
+      },
+      {
+        "label": "Interrupted cleanup and assertion results",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Planned checks keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Recorded assertions keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Original meter evidence link",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Frame activation",
+        "open": true,
+        "hash": "#frame-6",
+        "focused": true,
+        "action": true
+      },
+      {
+        "label": "Original frame disclosure focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Opened retained evidence",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Refreshed result",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Unavailable evidence status",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Unavailable retained evidence",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      }
+    ],
+    "report": {
+      "path": "../ocpplab-result-zoom/.local/qualification/dev021-zoom-nrfaqgv7/report.json",
+      "sha256": "c3b66871bfa18143bb66dcf81b23515c8a2c0f6784ebe544c34c36a4c83a6b6b"
+    },
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "LiveRunExecution",
+      "CleanupEffects",
+      "FullAccessibility"
+    ],
+    "source": "5007a40ecf0a4b32456da6bc7eb4bb82a65165e0",
+    "integratedCommit": "83136b8d1ac7532a3641d102df544ab22a46a1bb",
+    "scope": "Controlled run response with a failed comparison, planned-only stop and uncertain cleanup. The mounted console preserved its historical result when the original frame disappeared. The unavailable frame label replaced the prior evidence link.",
+    "serviceWrites": 0
+  },
+  "offlineTrace": {
+    "browser": "159.0.8154.113",
+    "sourceStable": true,
+    "profileRemoved": true,
+    "portsClosed": true,
+    "zoomPercent": 200,
+    "reducedMotion": true,
+    "screen": [
+      1280,
+      900
+    ],
+    "checks": [
+      "Mounted scoped workspace",
+      "Initial viewport",
+      "Available Review locally",
+      "Local review clears raw text",
+      "Available Save sanitized review",
+      "Unconfirmed upload blocks another creation",
+      "Unconfirmed upload",
+      "Available Review locally",
+      "Local review cannot replace original upload",
+      "Retry has visible focus",
+      "Confirmed original survives failed list read",
+      "Receipt retained",
+      "Available Refresh saved imports",
+      "Only one saved import",
+      "Reviewed local scope before acknowledgment",
+      "Available Acknowledge omissions and review",
+      "Revision two confirmed",
+      "Open reviewed envelopes",
+      "Available Next event",
+      "Available Next event",
+      "Available Compare two replays",
+      "Local replay state matched",
+      "Reviewed trace and local replay",
+      "No original marker in DOM or session storage"
+    ],
+    "samples": [
+      {
+        "label": "Initial viewport",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 6,
+        "overflow": 0
+      },
+      {
+        "label": "Unconfirmed upload",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 6,
+        "overflow": 0
+      },
+      {
+        "label": "Retry has visible focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Receipt retained",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 6,
+        "overflow": 0
+      },
+      {
+        "label": "Reviewed trace and local replay",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 15,
+        "overflow": 0
+      }
+    ],
+    "report": {
+      "path": ".local/qualification/dev088-recovery-zoom-t6ealrbs/report.json",
+      "sha256": "6ac2d3cac7d7c1ab4287465bf8642695c168816d1560bf8cbb0692cd5529bd39"
+    },
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "PrivateSchemaExecution",
+      "FullAccessibility"
+    ],
+    "source": "63fa2c31f3d4aef507b399125b73cd3ad3e2666f",
+    "scope": "Mounted console with synthetic raw text and controlled HTTP. Only the sanitized envelope was submitted. Original input marker was absent from the DOM, console, transport and session storage after local review.",
+    "workspaceControls": 42,
+    "bodyReaderControls": 7,
+    "comparisonControls": 17,
+    "requests": [
+      {
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "status": 503
+      },
+      {
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "status": 503
+      },
+      {
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "status": 200
+      }
+    ],
+    "observations": [
+      "The first upload response was unavailable. The explicit retry sent the exact original body and idempotency key.",
+      "The next list read failed. The confirmed receipt remained visible and an explicit refresh reopened one quarantined import.",
+      "Revision-bound review and reopening succeeded. Two steps and the local comparison sent no further requests.",
+      "Digest or identity mismatches block opening, export and misleading mutation receipts."
+    ]
+  },
+  "measurementExport": {
+    "source": "9e3c8c448a17e499a6bff9d4b15ca90047e9376e",
+    "receipt": {
+      "path": ".local/qualification/dev078-measurement-download-148c06067466/report.json",
+      "sha256": "d5b36d7d4b0bfe580005396b9f0d91f2d71a4d5fd67249f8c311944afc28061c"
+    },
+    "controls": {
+      "python": 10,
+      "typescript": 12,
+      "existingSessionAndReport": 45
+    },
+    "scope": "Typed session measurement downloads using the existing sessionhistory.export operation. Controlled transport, strict TypeScript, package emit and isolated imports. Exact bytes, 5 MiB limit, gaps, truncation, selected range, current access errors and no fallback.",
+    "notRun": [
+      "ActualHTTPCurrentIAMOrEntitlement",
+      "InstalledWheelOrNpm",
+      "AllRuntimeOSCombinations"
+    ]
+  }
+}

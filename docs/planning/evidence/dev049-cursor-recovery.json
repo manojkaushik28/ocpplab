@@ -1,0 +1,105 @@
+{
+  "format": "evlab-session-cursor-recovery@1",
+  "source": "f3f3a295568b22b780e164cacc0567602a4eff53",
+  "status": "PassedScopedChecks",
+  "scope": "Actual list and browser handlers with controlled clock, database, authority, DOM and HTTP.",
+  "stateControls": 29,
+  "legacyControls": 20,
+  "receipts": [
+    {
+      "path": ".local/qualification/dev049-states-bd445dbc2143/report.json",
+      "sha256": "4a36a83fabc495a8d806bdaf586d0d10532e77cca6b6e2edc05390678c9a4c19"
+    },
+    {
+      "path": ".local/qualification/dev049-filters-c5f49e244a16/report.json",
+      "sha256": "50de8e0fd3a409b246390f4e1741105390ab606ea7f61f02aa4e09609a835cf9"
+    }
+  ],
+  "cases": [
+    "One millisecond before the one-hour expiry and exactly at expiry.",
+    "Eviction of the oldest entry after 1,001 cursor issuances.",
+    "Explicit page-one restart on a rejected cursor with the original filters.",
+    "Non-cursor errors preserve the exact original query."
+  ],
+  "notRun": [
+    "Native PostgreSQL capacity pressure",
+    "Full release acceptance"
+  ],
+  "browser": {
+    "report": {
+      "path": ".local/qualification/dev049-zoom-uep5hgrr/report.json",
+      "sha256": "85743bf6af5c29ce08c3dadfd3bf3a1d4cf29702eb5288d4db10c7802ea093c9"
+    },
+    "browser": "159.0.8154.113",
+    "screen": [
+      1280,
+      900
+    ],
+    "zoomPercent": 200,
+    "checks": [
+      "Scoped session list",
+      "Initial viewport",
+      "Stale count after expired cursor",
+      "Rejected page",
+      "Visible keyboard focus on restart",
+      "Fresh denominator and same state filters",
+      "Reopened first page"
+    ],
+    "samples": [
+      {
+        "label": "Initial viewport",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 10,
+        "overflow": 0
+      },
+      {
+        "label": "Rejected page",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 10,
+        "overflow": 0
+      },
+      {
+        "label": "Visible keyboard focus on restart",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reopened first page",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 9,
+        "overflow": 0
+      }
+    ],
+    "sourceUnchanged": true,
+    "profileRemoved": true,
+    "portsClosed": true,
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "LiveCursorExpiry",
+      "FullAccessibility"
+    ],
+    "scope": "Mounted console with controlled HTTP, original run and observed state filters. The first page read returned 200, a rejected page returned 400 and an explicit keyboard restart returned 200 with the original filters and a fresh count.",
+    "initialFixture": "The first test host lacked the requested filtered route and station inventory response. These local fixture inputs were added before repeating the check."
+  }
+}

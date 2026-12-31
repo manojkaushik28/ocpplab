@@ -1,0 +1,20 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "guide": {
+    "commit": "fe1971f23ecf0fd61c899c776ac0d61d9ea026e1",
+    "report": ".local/qualification/dev106-schedule-guide-9v4cowvo/report.json",
+    "sha256": "70556b67be29f767cda66fcc73cf595c3991a9fd0756829495051a5ce2af7437",
+    "route": "/docs/scheduled-runs",
+    "guides": 27,
+    "staticCases": 4,
+    "domCases": 5,
+    "scope": "Isolated static site, exact Python and TypeScript source, generated API reference and links, five console labels and schedules.list read-only operation. An initial evidence script used an undefined local name after the tests completed. The corrected script passed and recorded the source pins.",
+    "notRun": [
+      "LiveAccount",
+      "Browser",
+      "InstalledSite",
+      "Publication"
+    ]
+  }
+}

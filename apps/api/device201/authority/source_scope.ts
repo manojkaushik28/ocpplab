@@ -11,15 +11,22 @@ function fail(code:string):never{throw new SourceFault(code);}
 export function retainedSourceScope(original:Transaction,ticket:Ticket,life:TransactionLifetime):Readonly<{source:Transaction;client:Client;recheck:()=>Promise<void>}> {
  if(original.classification!=='RetainedPort'||original.authority.kind!=='PostgreSQL')fail('SAME_TRANSACTION_REQUIRED');
  const client=original.authority.client,keys=[ticket.context.workspaceId,ticket.context.environmentId,ticket.context.runId],seen=new Map<string,StoredRow>();
+ const tuple=(row:StoredRow)=>row.kind+':'+row.id;
+ // Later reads must agree with the first verified row in this transaction.
+ // Keep that witness even when the caller catches a conflicting read.
+ const remember=(row:StoredRow)=>{
+  const key=tuple(row),prior=seen.get(key);
+  if(!prior)seen.set(key,row);
+  else if(!sameStoredRow(prior,row))life.violate('ORIGINAL_SOURCE_CHANGED');
+ };
  const lock=async(row:StoredRow)=>{
   const original=copyStoredRow(row);
   const rows=(await client.query(`SELECT m.kind,m.id,m.epoch,m.fingerprint,m.semantics,m.byte_length AS bytes,p.payload
    FROM evlab.device201_entry_metadata m JOIN evlab.device201_entry_payloads p USING(workspace_id,environment_id,run_id,kind,id)
    WHERE(m.workspace_id,m.environment_id,m.run_id,m.kind,m.id)=($1,$2,$3,$4,$5) FOR SHARE OF m,p`,[...keys,row.kind,row.id])).rows;
   if(rows.length!==1)fail('ORIGINAL_SOURCE_MISSING');const r=rows[0],current:StoredRow={kind:r.kind,id:r.id,epoch:r.epoch,fingerprint:r.fingerprint,semantics:r.semantics,byteLength:Number(r.bytes),payload:r.payload};
-  const retained=copyStoredRow(current);if(!sameStoredRow(retained,original))fail('ORIGINAL_SOURCE_CHANGED');seen.set(row.kind+':'+row.id,retained);return retained;
+  const retained=copyStoredRow(current);if(!sameStoredRow(retained,original))fail('ORIGINAL_SOURCE_CHANGED');remember(retained);return retained;
  };
- const tuple=(row:StoredRow)=>row.kind+':'+row.id;
  const snapshot=(rows:StoredRow[])=>{
   if(rows.length>8193)fail('ORIGINAL_SOURCE_LIMIT');const expected=new Map<string,StoredRow>();
   for(const row of rows){const retained=copyStoredRow(row),key=tuple(retained);if(expected.has(key))fail('ORIGINAL_SOURCE_CHANGED');expected.set(key,retained);}
@@ -54,7 +61,13 @@ export function retainedSourceScope(original:Transaction,ticket:Ticket,life:Tran
   for(const raw of rows){const row:StoredRow={kind:raw.kind,id:raw.id,epoch:raw.epoch,fingerprint:raw.fingerprint,semantics:raw.semantics,byteLength:Number(raw.bytes),payload:raw.payload},key=tuple(row),original=expected.get(key);
    if(!original||current.has(key))fail('ORIGINAL_SOURCE_CHANGED');if(row.payload===null||row.payload===undefined)fail('ORIGINAL_SOURCE_MISSING');const retained=copyStoredRow(row);if(!sameStoredRow(retained,original))fail('ORIGINAL_SOURCE_CHANGED');current.set(key,retained);
   }
-  for(const [key,row] of current)seen.set(key,row);
+  // The final recheck already compares directly with a snapshot of seen.
+  if('kind' in selection){
+   for(const [key,prior] of seen){
+    if((selection.kind===null||prior.kind===selection.kind)&&!current.has(key))life.violate('ORIGINAL_SOURCE_CHANGED');
+   }
+   for(const row of current.values())remember(row);
+  }
   return [...expected.keys()].map(key=>current.get(key)!);
  };
  const wire:Transaction['wireIdentity']=async(rawId,epoch)=>{
@@ -67,7 +80,12 @@ export function retainedSourceScope(original:Transaction,ticket:Ticket,life:Tran
  };
  const facade=life.client(client);
  const wrapped:Transaction=Object.freeze<Transaction>({classification:original.classification,authority:Object.freeze({kind:'PostgreSQL',client:facade}),loadAdmission:()=>life.run(false,()=>original.loadAdmission()),loadRunGuard:()=>life.run(false,()=>original.loadRunGuard()),
-  get:(kind,id)=>life.run(false,async()=>{const row=await original.get(kind,id);return row===null?null:lock(row);}),list:kind=>life.run(false,async()=>{const expected=snapshot(await original.list(kind));return batch(expected,{kind:kind??null});}),
+  get:(kind,id)=>life.run(false,async()=>{
+   const row=await original.get(kind,id);
+   if(row!==null)return lock(row);
+   if(seen.has(kind+':'+id))life.violate('ORIGINAL_SOURCE_CHANGED');
+   return null;
+  }),list:kind=>life.run(false,async()=>{const expected=snapshot(await original.list(kind));return batch(expected,{kind:kind??null});}),
   insert:row=>life.run(true,async()=>{await original.insert(row);await lock(row);}),appendFrame:frame=>life.run(true,async()=>lock(await original.appendFrame(frame))),
   wireIdentity:(...a)=>life.run(false,()=>wire(...a)),putWireIdentity:(...a)=>life.run(true,()=>original.putWireIdentity(...a)),command:(...a)=>life.run(false,()=>original.command(...a)),
   privateRpc:(rawId,epoch)=>life.run(false,async()=>{const w=await wire(rawId,epoch);return w?.controlAlias?{rpcAlias:w.rpcAlias,controlAlias:w.controlAlias,action:w.action as any,epoch:w.epoch}:null;}),putPrivateRpc:(...a)=>life.run(true,()=>original.putPrivateRpc(...a))});

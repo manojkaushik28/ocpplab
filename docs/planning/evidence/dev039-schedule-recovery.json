@@ -1,0 +1,152 @@
+{
+  "format": "evlab-local-schedule-recovery@1",
+  "focused": {
+    "path": ".local/qualification/dev039-recovery-e71112f5e9bf/report.json",
+    "sha256": "4ef8aadc23ce449b7569879f6f31e6ebfb338acc64535548070224aee7e2f148"
+  },
+  "controls": 29,
+  "source": "3d5bd6b676774245201d8f39b7c81711c5efa68b",
+  "sources": [
+    {
+      "path": "apps/console/client.ts",
+      "sha256": "6fbb0ab57f6ee3818e21368f77ba561102ede49401be98a5f0ba9212c5c19980"
+    },
+    {
+      "path": "apps/console/schedules.ts",
+      "sha256": "1bb3e4602be6a4832c4233eb2b1a857c7f4fdd7f0ac5339fdf58ce4cd71878e3"
+    }
+  ],
+  "scope": "Actual local-v1.33 whole Main under Node test tooling. Disposable schema 054, real Keycloak MFA, Chrome and one administrator. Runner, scheduler and external integrations off.",
+  "apiCatalog": "local-v1.33",
+  "site": {
+    "path": "../ocpplab-dev039/dist/site-manifest.json",
+    "sha256": "fcd9069713bcb974a74b7e30a2c00e2ed36fbcf1df53c773fe42428abdd8e23d"
+  },
+  "main": {
+    "path": ".local/dev039-native-browser/current-main.cjs",
+    "sha256": "f21430cdb494ee1dc3298634105393c7e9a61c53dfbacd81b918ff1babe1a678"
+  },
+  "owner": {
+    "path": ".local/dev039-native-browser/round-54b5e5e7b93e/report.json",
+    "sha256": "7510b9ebfc9a3b84e36388910bfb31c372192a2d1c6babd94fd03d6fd7a39b86"
+  },
+  "browser": {
+    "path": ".local/dev039-native-browser/round-54b5e5e7b93e/browser-report.json",
+    "sha256": "334d99c55a283ff95c439b5f55cabd9dc9689e1ca905abf04fff583d76bfa67f"
+  },
+  "fixtureSources": [
+    {
+      "path": ".local/dev039-native-browser/owner.py",
+      "sha256": "4ffe80925b0bed814f1bb59c9fae80ab4910def66b9d172dba47064305019c5a"
+    },
+    {
+      "path": ".local/dev039-native-browser/browser.mjs",
+      "sha256": "d76eefce4db3ef1c69dddd4b4149809fe2d08bb892576e2bfd4cb4d8950ac786"
+    }
+  ],
+  "sourcePins": 976,
+  "seconds": 43.282,
+  "http": [
+    [
+      "POST",
+      201
+    ],
+    [
+      "POST",
+      201
+    ],
+    [
+      "PATCH",
+      200
+    ]
+  ],
+  "replay": "Same original serialized POST and Idempotency-Key. First 201 response and only PATCH 200 were replaced with 503 after real commit by the test preview.",
+  "browserChecks": [
+    "owned sign-in #username",
+    "owned sign-in #password",
+    "owned sign-in input[name=otp]",
+    "MFA administrator sees independent schedule list",
+    "station outage blocks only authoring",
+    "available #schedule-name",
+    "available #schedule-inventory-retry",
+    "recovered draft and only eligible grant",
+    "available #schedule-create",
+    "committed response lost, original draft locked",
+    "available #schedule-resolve",
+    "same key recovery, single enabled schedule",
+    "375px schedule layout and table region",
+    "natural Tab reaches toggle",
+    "lost disable response, further change blocked",
+    "available #refresh-schedules",
+    "explicit current read shows disabled at revision 2"
+  ],
+  "result": [
+    "Owned administrator, one virtual station, one scheduling grant and one read-only grant",
+    "Original POST body/key twice, one schedule, one disable PATCH, revision 2, zero ticks and zero runs",
+    "Both fixture grants revoked"
+  ],
+  "cleanup": {
+    "node": true,
+    "chrome": true,
+    "preview": true,
+    "api": true,
+    "identity": true,
+    "database": true
+  },
+  "protected164Unchanged": true,
+  "priorAttempts": [
+    {
+      "receipt": {
+        "path": ".local/dev039-native-browser/round-cef3e4005f24/report.json",
+        "sha256": "d2ba25f037538e25bd26bd5ae89f6d961e7e9091f1ff5ea7d22d4a655bde0fd5"
+      },
+      "browser": {
+        "path": ".local/dev039-native-browser/round-cef3e4005f24/browser-report.json",
+        "sha256": "10ed64a6cbfded7fffccb113218c0d69a9ae46df84484904526b05775427f96b"
+      },
+      "scope": "Native v1.32 account setup reached initial browser sign-in only. The site requires local-v1.33. No schedule request."
+    },
+    {
+      "receipt": {
+        "path": ".local/dev039-native-browser/round-7fd9d3c44a2d/report.json",
+        "sha256": "956ffde317917d7dd7e8f98af6122a136527ead96dca65be2fafe8ff8e38fb60"
+      },
+      "browser": {
+        "path": ".local/dev039-native-browser/round-7fd9d3c44a2d/browser-report.json",
+        "sha256": "b41d4327dbe93510ee96a08aa792dcfb4ed604f0de0a53d3dedd9fc78b812a91"
+      },
+      "scope": "Matching whole Main under Node. Browser did not reach the second factor. No schedule request."
+    },
+    {
+      "receipt": {
+        "path": ".local/dev039-native-browser/round-5127a1ed4015/report.json",
+        "sha256": "71564198c7c67e4e86bd0133bbb106a0d678faed175636768d49ecc914875121"
+      },
+      "browser": {
+        "path": ".local/dev039-native-browser/round-5127a1ed4015/browser-report.json",
+        "sha256": "0dcca0c38e4e69d1092a6d466c3271938cf484c7faf99856ce096df0de29e58d"
+      },
+      "scope": "Actual second-factor form reached. Fixture missed its OTP handoff. No schedule request."
+    },
+    {
+      "receipt": {
+        "path": ".local/dev039-native-browser/round-c28aba3ead77/report.json",
+        "sha256": "6d7463d378c1dcd352049edabc0a8091dd23a4108b9902040d533ca5268d3dc1"
+      },
+      "browser": {
+        "path": ".local/dev039-native-browser/round-c28aba3ead77/browser-report.json",
+        "sha256": "5fc415d9e6b972fcf489ffbcdffb751b2a790f83d385bce103163b5a84913ece"
+      },
+      "scope": "Two identical create requests returned 201. Keyboard driver did not send the activation character. No PATCH reached the server. The successor adds the missing Enter character event."
+    }
+  ],
+  "notRun": [
+    "SchedulerTick",
+    "HostedCI",
+    "CurrentNativeLocalV1.33",
+    "EveryRole",
+    "Actual200PercentZoom",
+    "FullAssistiveTechnology",
+    "FullReleaseAcceptance"
+  ]
+}

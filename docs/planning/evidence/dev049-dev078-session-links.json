@@ -1,0 +1,139 @@
+{
+  "format": "evlab-session-typed-clients-and-return@1",
+  "status": "PassedScopedWorkflow",
+  "source": "ff94264988937abb5ec4634d6a29628778f43f64",
+  "catalog": "local-v1.34",
+  "operations": 133,
+  "migrations": 54,
+  "native": {
+    "compile": {
+      "path": ".local/device-integrated-main-v12/compile-round1/report.json",
+      "sha256": "2afb1179572756ec74afa424fdf3ab122c8cd9da82524d256e03d0f329a2eda3"
+    },
+    "binary": {
+      "path": ".local/device-integrated-main-v12/control-api",
+      "sha256": "0f6ee08d8a1dbf27171ec6f41c087e137fa93275d8f5d8715252c58b7c7333e0"
+    },
+    "sourceManifest": {
+      "path": ".local/device-integrated-main-v12/source-pins.json",
+      "sha256": "069c0a29de9d600f82c0b5afe8486d423d06214c0b4204efae19fcb8ecb0bf90"
+    },
+    "nativeImports": 361,
+    "sourcePins": 597,
+    "sameBinaryAsV11": true
+  },
+  "site": {
+    "path": "../ocpplab-session-return/dist/site-manifest.json",
+    "sha256": "6751a89e2d0a0fb1857da365e5b0ca1de20cbb6006d8139d7a345f650e73a65e"
+  },
+  "controls": {
+    "typedHistory": {
+      "path": ".local/qualification/dev078-typed-sessions-9f24952c62cd/report.json",
+      "sha256": "58015b537a5c0a81b7fe2ed3de1c23298980778149ed233cbc6b629eb55931f6"
+    },
+    "typedCases": 24,
+    "downloads": {
+      "path": ".local/qualification/dev078-report-6cc3c3a28c67/report.json",
+      "sha256": "812255d3fedc8cd4a162946f983b230b5f2d3ac7176a1f1646fddac92325a55a"
+    },
+    "downloadCases": 21,
+    "browserModuleTests": 5
+  },
+  "scopedGrant": [
+    "sessionhistory.list",
+    "sessionhistory.get",
+    "runs.report"
+  ],
+  "workflow": {
+    "path": ".local/dev049-typed-links-v12d/round-bc03a302cdf8/report.json",
+    "sha256": "9af7abaecf830bc956f7a67d162b281199d3f9a428f338be69c34e89cc2451d5"
+  },
+  "browser": {
+    "path": ".local/dev049-typed-links-v12d/round-bc03a302cdf8/browser-report.json",
+    "sha256": "9e1583c0c91e19d33f08f7337b7844e785b8c423dac552de85fe0d42d035eb89"
+  },
+  "checkpoints": [
+    "ExactNativeArtifactsKiriAndCachedImages",
+    "ActualOwnedDurable54AndNative133",
+    "ActualMFAAndCatalog133",
+    "OwnedMFAWorkspace",
+    "TwentyOriginalFrames",
+    "ActualOriginalStateAndPriorShape",
+    "PythonListPagesDetailAndRange",
+    "PythonAndTypeScriptReportAndSessionFilter",
+    "BothClientsDenyRevokedGrant",
+    "BrowserTransactionFilter",
+    "OneRunAndOriginalFramesPreserved"
+  ],
+  "observations": [
+    "Disposable native Perry, Keycloak MFA, PostgreSQL, one internal run, 20 original frames and a 123 Wh summary.",
+    "Python and TypeScript read a single matching page and the same attempt from its original start capture. Both read the JSON report. Both detail and report access returned HTTP 401 after revocation.",
+    "Chrome at native 200% zoom restored the exact detail link and range after MFA, followed the scoped list return, verified zero failed stops and one acknowledged stop and reset the query."
+  ],
+  "reads": [
+    {
+      "kind": "attempt",
+      "status": 200,
+      "filter": "exact"
+    },
+    {
+      "kind": "cost-estimates",
+      "status": 200,
+      "filter": "none"
+    },
+    {
+      "kind": "list",
+      "status": 200,
+      "filter": "Stop acknowledged"
+    },
+    {
+      "kind": "list",
+      "status": 200,
+      "filter": "Stop failed"
+    },
+    {
+      "kind": "list",
+      "status": 200,
+      "filter": "Stop acknowledged"
+    },
+    {
+      "kind": "list",
+      "status": 200,
+      "filter": "none"
+    }
+  ],
+  "priorFixtureFailures": [
+    {
+      "path": ".local/dev049-typed-links-v12/round-6efcedce9c74/report.json",
+      "sha256": "6e013ae836455ca8ec3c6425e8085a9d24d8e9d995ecd6e2c8b799051faa0113"
+    },
+    {
+      "path": ".local/dev049-typed-links-v12b/round-653889b2d197/report.json",
+      "sha256": "8f03e7f9cb558543482c1f9aef4be7b9ad57970b0bbee5bd58f2fcc1f63ebc77"
+    },
+    {
+      "path": ".local/dev049-typed-links-v12c/round-2de2f2484884/report.json",
+      "sha256": "8c2640795e00ac8b49ae4668fb097a6665d4b0ca54d57caf12fd2d8a76bbf9f7"
+    }
+  ],
+  "fixtureCorrection": "The initial browser checks counted only the history reads. The detail also loads scoped test-cost metadata. The final run waited for that request to complete before following the return link and verified all six successful reads by type.",
+  "cleanup": {
+    "portsAbsent": true,
+    "groupsGone": true,
+    "identityLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "databaseDataAbsent": true,
+    "socketAbsent": true
+  },
+  "normal164Unchanged": true,
+  "notRun": [
+    "Live multi-page history",
+    "All roles and runtimes",
+    "Full accessibility",
+    "Release acceptance",
+    "Normal activation"
+  ]
+}

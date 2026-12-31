@@ -46,11 +46,26 @@ async function read(client:Client,scope:Scope,id:unknown,requestId:string,valida
   const final=await requireCurrentDeviceResourceAccess(client,current,operation,catalog);first.checkFresh();final.checkFresh();
   if(queued){try{await queued.recheck();}catch(error){if(error instanceof ControlError&&[401,403,404].includes(error.status))throw error;invalid(503,'DEVICE_RESULT_SOURCE_UNAVAILABLE','Original queued execution absence changed.');}}
   if(original){try{original.checkFresh();}catch(error){if(error instanceof ControlError&&[401,403,404].includes(error.status))throw error;if((error as any)?.code==='RESULT_SOURCE_EXPIRED'&&operation==='deviceResults201.get')value=metadata(row,'Expired','RESULT_SOURCE_EXPIRED');else if((error as any)?.code==='RESULT_SOURCE_EXPIRED')invalid(410,'DEVICE_RESULT_SOURCE_EXPIRED','Original result evidence expired.');else invalid(503,'DEVICE_RESULT_SOURCE_UNAVAILABLE','Original result evidence changed.');}}
-  if(expired()){if(completeResource)invalid(410,'DEVICE_RESULT_SOURCE_EXPIRED','Original result evidence expired.');value=metadata(row,'Expired','RESULT_SOURCE_EXPIRED');}first.checkFresh();final.checkFresh();committing=true;await client.query('COMMIT');return operation==='deviceResults201.report'?reportValue:operation==='deviceResults201.journal'?journalValue:value;
+  if(expired()){if(completeResource)invalid(410,'DEVICE_RESULT_SOURCE_EXPIRED','Original result evidence expired.');value=metadata(row,'Expired','RESULT_SOURCE_EXPIRED');}first.checkFresh();final.checkFresh();const output=operation==='deviceResults201.report'?reportValue:operation==='deviceResults201.journal'?journalValue:value;
+  // Internal transport metadata only. Original public wrappers unwrap output.
+  const lifecycle=operation==='deviceResults201.journal'?{observedAt:Math.max(observed,last),expiresAt:expiry,serverClockSample:last}:null;
+  committing=true;await client.query('COMMIT');return {output,lifecycle};
  }catch(error){if(!committing)await client.query('ROLLBACK').catch(()=>{});else invalid(503,'DEVICE_RESULT_READ_COMMIT_UNCONFIRMED','The result read/export transaction receipt is uncertain.');throw error;}
 }
-export function getDeviceResult(client:Client,scope:Scope,id:unknown,validation:Device201Validation,catalog:ResultReadCatalog=compiledDeviceResourceCatalog,now:()=>number=Date.now){return read(client,scope,id,'',validation,'deviceResults201.get',catalog,now);}
-export function reportDeviceResult(client:Client,scope:Scope,id:unknown,requestId:string,validation:Device201Validation,catalog:ResultReadCatalog=compiledDeviceResourceCatalog,now:()=>number=Date.now){return read(client,scope,id,requestId,validation,'deviceResults201.report',catalog,now);}
+export function getDeviceResult(client:Client,scope:Scope,id:unknown,validation:Device201Validation,catalog:ResultReadCatalog=compiledDeviceResourceCatalog,now:()=>number=Date.now){return read(client,scope,id,'',validation,'deviceResults201.get',catalog,now).then(read=>read.output);}
+export function reportDeviceResult(client:Client,scope:Scope,id:unknown,requestId:string,validation:Device201Validation,catalog:ResultReadCatalog=compiledDeviceResourceCatalog,now:()=>number=Date.now){return read(client,scope,id,requestId,validation,'deviceResults201.report',catalog,now).then(read=>read.output);}
 
 /** Separate exact read operation: never borrows get/report or export grants. */
-export function getDeviceJournal(client:Client,scope:Scope,id:unknown,validation:Device201Validation,catalog:ResultReadCatalog=compiledDeviceResourceCatalog,now:()=>number=Date.now){return read(client,scope,id,'',validation,'deviceResults201.journal',catalog,now);}
+export function getDeviceJournal(client:Client,scope:Scope,id:unknown,validation:Device201Validation,catalog:ResultReadCatalog=compiledDeviceResourceCatalog,now:()=>number=Date.now){return read(client,scope,id,'',validation,'deviceResults201.journal',catalog,now).then(read=>read.output);}
+
+/** Internal HTTP transport only: unchanged document plus original source lifetime.
+ * No second read, source grant, new TTL or public DTO field. */
+export async function getDeviceJournalHttpRead(client:Client,scope:Scope,id:unknown,validation:Device201Validation,catalog:ResultReadCatalog=compiledDeviceResourceCatalog,now:()=>number=Date.now){
+ const retained=await read(client,scope,id,'',validation,'deviceResults201.journal',catalog,now),life=retained.lifecycle,tick=now();
+ if(!life||!Number.isFinite(tick)||tick<life.serverClockSample||!Number.isFinite(life.observedAt)||life.expiresAt===null||!Number.isFinite(life.expiresAt))invalid(503,'DEVICE_RESULT_CLOCK_UNAVAILABLE','Current result time is unavailable.');
+ // ceil(observed) can only shorten the client's original remaining lifetime.
+ const observedAt=Math.ceil(Math.max(life.observedAt,tick)),expiresAt=life.expiresAt;
+ if(!Number.isFinite(observedAt)||Math.abs(observedAt)>8640000000000000||Math.abs(expiresAt)>8640000000000000||expiresAt-observedAt>7*86400000)invalid(503,'DEVICE_RESULT_CLOCK_UNAVAILABLE','Current result time is unavailable.');
+ if(observedAt>=expiresAt)invalid(410,'DEVICE_RESULT_SOURCE_EXPIRED','Original result evidence expired.');
+ return Object.freeze({document:retained.output,lifecycle:Object.freeze({observedAt:new Date(observedAt).toISOString(),expiresAt:new Date(expiresAt).toISOString()})});
+}

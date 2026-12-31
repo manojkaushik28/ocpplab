@@ -1,7 +1,15 @@
+import {HISTORY_RESPONSE_SCHEMAS} from './assistant_history_schema';
+import {DEPLOYMENT_RESPONSES} from './fleet_deployment_schemas';
+import {TRACE_IMPORT_RESPONSE_SCHEMAS} from './trace_import_records';
+import {TRACE_PAYLOAD_RESPONSE_SCHEMAS} from './trace_payload_records';
+import {DEVICE_WORKFLOW_RESPONSE_SCHEMAS} from './ocpp201_device_workflow_schema';
+import {DEVICE_JOURNAL_RESPONSE_SCHEMA} from './ocpp201_device_journal_schema';
+import {DEVICE_JOURNAL_CAPABILITY_SCHEMA} from './ocpp201_device_journal_capability';
 import {TEST_PRICE_RESPONSE_SCHEMAS} from './test_price_schemas';
 import {OCPP201_RESPONSE_SCHEMAS} from './ocpp201_schemas';
 import {OCPP201_CAPABILITY_SCHEMA} from './ocpp201_capability';
 import {CI_TRIGGER_SCHEMA} from './triggers';
+import {transactionStates} from './session_states';
 // Original control-API DTOs. No normative OCPP schema bodies are embedded here.
 import {REFERENCE_ACTIONS,REFERENCE_ERRORS,REFERENCE_REVISION} from './reference';
 export type JsonSchema = Record<string, any>;
@@ -116,7 +124,13 @@ const stationInvestigationSchema=obj({revision:{const:'local-station-investigati
  history:obj({matchedCount:integer,returnedCount:{type:'integer',minimum:0,maximum:10},limit:{const:10},truncated:boolean,items:{type:'array',maxItems:10,items:obj({id:str,state:{enum:runStates},cleanup:str,gate:str,recordedGate:str,captureIntegrity:str,evidenceState:str,createdAt:str,finishedAt:nullableString,runHref:str,logsHref:nullableString},undefined,false)},meaning:str},undefined,false),
  sessions:obj({href:str,meaning:str},undefined,false),unavailable:{type:'array',minItems:5,maxItems:5,items:obj({id:str,title:str,meaning:str},undefined,false)},commands:obj({state:{const:'NotImplemented'},actionIds:{type:'array',maxItems:0},runAdmissionHref:nullableString,meaning:str},undefined,false)},undefined,false);
 export const OPERATION_RESPONSE_SCHEMAS:Record<string,JsonSchema>={
+ ...HISTORY_RESPONSE_SCHEMAS,
+ ...DEPLOYMENT_RESPONSES,
  ...TEST_PRICE_RESPONSE_SCHEMAS,
+ ...DEVICE_WORKFLOW_RESPONSE_SCHEMAS,
+ ...TRACE_IMPORT_RESPONSE_SCHEMAS,
+ ...TRACE_PAYLOAD_RESPONSE_SCHEMAS,
+ 'deviceResults201.journal':DEVICE_JOURNAL_RESPONSE_SCHEMA,
  'authorizationcatalog.list':obj({revision:{const:'local-authorization-catalog@1'},query:obj({store:{enum:['StationTest','ProxyTest','RoamingTest']},q:str},undefined,false),source:obj({store:str,status:{enum:['Available','NotImplemented']},meaning:str},undefined,false),items:{type:'array',maxItems:200,items:authorizationResourceSchema},matchedCount:{type:['integer','null'],minimum:0},returnedCount:{type:'integer',minimum:0,maximum:200},limit:{const:200},truncated:boolean},undefined,false),
  'authorizationcatalog.get':authorizationResourceSchema,'authorizationcatalog.create':authorizationResourceSchema,'authorizationcatalog.revise':authorizationResourceSchema,
  'authorizationcatalog.validate':obj({valid:{const:true},definition:authorizationBody,persisted:{const:false},dispatched:{const:false}},undefined,false),
@@ -125,7 +139,7 @@ export const OPERATION_RESPONSE_SCHEMAS:Record<string,JsonSchema>={
  'fleet.stations':fleetInventorySchema,
  'cases.list':caseCatalogSchema,
  'cases.results':obj({catalogRevision:{const:'evlab-original-regressions@1'},caseId:str,latestRun:{anyOf:[runSummary,{type:'null'}]},historicalRuns:{type:'array',maxItems:19,items:runSummary},truncated:boolean,historyLimit:{const:20},meaning:str},undefined,false),
- 'environment.get':obj({workspaceName:str,environmentName:str,authMode:{enum:['development','keycloak']},workspaceId:str,environmentId:str,role:str,mode:{const:'local'},protocolExecution:str,runnerEnabled:boolean,supportsEmptySelection:boolean,supportsTraceSnapshots:boolean,supportsHealthObservations:boolean,supportsReportManifests:boolean,supportsOfflineForms:boolean,canExport:boolean,ocpp201:OCPP201_CAPABILITY_SCHEMA},['workspaceName','environmentName','authMode','workspaceId','environmentId','role','mode','protocolExecution','runnerEnabled','supportsEmptySelection','supportsTraceSnapshots','supportsHealthObservations','supportsReportManifests','supportsOfflineForms','canExport']),
+ 'environment.get':obj({workspaceName:str,environmentName:str,authMode:{enum:['development','keycloak']},workspaceId:str,environmentId:str,role:str,mode:{const:'local'},protocolExecution:str,runnerEnabled:boolean,supportsEmptySelection:boolean,supportsTraceSnapshots:boolean,supportsHealthObservations:boolean,supportsReportManifests:boolean,supportsOfflineForms:boolean,supportsTracePayloadValidation:boolean,canExport:boolean,ocpp201:OCPP201_CAPABILITY_SCHEMA,deviceJournal:DEVICE_JOURNAL_CAPABILITY_SCHEMA},['workspaceName','environmentName','authMode','workspaceId','environmentId','role','mode','protocolExecution','runnerEnabled','supportsEmptySelection','supportsTraceSnapshots','supportsHealthObservations','supportsReportManifests','supportsOfflineForms','canExport']),
  'stations.list':page(stationSchema),'stations.get':stationSchema,'stations.create':stationSchema,
  'stations.update':obj({id:str,revision:integer,siteId:nullableString,tags:arr(str),archivedAt:nullableString}),
  'modelcatalog.list':obj({revision:{const:'evlab-original-models@1'},source:modelCatalogSource,query:obj({q:str,kind:str,connectorType:str,publisher:str,protocol:str},undefined,false),items:{type:'array',maxItems:3,items:modelCatalogItem},total:{type:'integer',minimum:0,maximum:3},inventoryMeaning:str},undefined,false),
@@ -148,7 +162,7 @@ export const OPERATION_RESPONSE_SCHEMAS:Record<string,JsonSchema>={
  'operations.get':obj({id:str,state:{enum:['Pending','Running','Succeeded','Failed','TimedOut','Cancelled']},terminal:boolean,runId:str,outcome:{enum:runStates},cleanup:str,gate:str,resultUrl:str}),
  'analytics.get':obj({asOf:str,summary:{type:'object'},days:arr(obj({day:str,runs:integer,failed:integer})),fleet:{type:'object'},source:str,period:str,billing:{const:false}}),
  'sessions.list':page(sessionSummarySchema),
- 'sessionhistory.list':obj({...sessionHistoryCommon,query:obj({stationId:str,runId:str,from:str,to:str,limit:integer},undefined,false),items:arr(sessionHistorySummary),nextCursor:nullableString,matchedCount:integer,returnedCount:integer,denominator:obj({scope:str,matched:integer,loaded:integer,clock:str,paging:str},undefined,false)},undefined,false),
+ 'sessionhistory.list':obj({...sessionHistoryCommon,query:obj({stationId:str,runId:str,from:str,to:str,limit:integer,runState:{enum:runStates},transactionState:{enum:transactionStates}},['stationId','runId','from','to','limit'],false),items:arr(sessionHistorySummary),nextCursor:nullableString,matchedCount:integer,returnedCount:integer,denominator:obj({scope:str,matched:integer,loaded:integer,clock:str,paging:str},undefined,false)},undefined,false),
  'sessionhistory.get':sessionHistoryDetail,
  'sessionhistory.export':sessionHistoryDetail,
  'health.get':obj({revision:{const:'local-health-observation@1'},observedAt:str,controlApi:healthSource,database:healthSource,runner:obj({...healthSource.properties,enabled:boolean},['status','observedAt','meaning','enabled']),protocol:healthProtocol,stations:arr(healthStation),stationsLimit:{const:50},stationsTruncated:boolean,workloads:{type:'object'},alerts:arr(obj({id:str,runId:str,state:str,code:str,observedAt:nullableString,dedupKey:str,delivery:alertDelivery},['id','runId','state','code','observedAt','dedupKey','delivery'])),alertsTruncated:boolean,delivery:alertDelivery,alertDelivery:str,uiStream:str,capacity:obj({limits:obj({executing:{const:2},online:{const:10}}),workspaceReservations:obj({queued:integer,executing:integer,online:integer,quarantined:integer}),workspacePeaks:obj({executing:integer,online:integer}),environmentUsage:obj({uncertainRecords:integer,executingSeconds:number,onlineReservedSeconds:number}),meaning:str})},['observedAt','controlApi','database','runner','protocol','workloads','alerts','alertDelivery','uiStream']),

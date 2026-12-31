@@ -30,6 +30,14 @@ Status: Account/organization implementation brought forward for local delivery b
 - Dependencies: [development roadmap](../96_development_roadmap.md), affected approved standards and contracts; verification via SCN-34 in the [acceptance register](../10_delivery_and_acceptance.md).
 - Acceptance: A member with access to one workspace cannot enumerate another through organization pages; removing the last administrator is denied; a promoted administrator must satisfy required MFA before administrative access is granted.
 
+### Local guided setup
+
+The first signed-in visit without a workspace opens Organization, Workspace, Team and Finish. Existing workspace members keep their workspace chooser. Invitation acceptance and explicit sign-in return destinations take priority over onboarding.
+
+Organization and Workspace collect the existing four fields. A single authenticated, idempotent request creates the organization, first workspace and Local lab environment after administrator MFA. Verify the returned membership before showing Team. The service generates workspace identifiers. Finish shows the real address. Hosted organization slug metadata and commercial plan selection have separate release dependencies.
+
+Team supports optional recipient-bound links for Viewer and Operator roles. Reject duplicates before submission. Show each successful link individually and let the user skip invitations. A refresh must not repeat a create request or regenerate a link. A failed or uncertain invitation must remain distinguishable from a confirmed result. Never persist invitation secrets in the draft.
+
 ## FR-ACC-003 — Roaming party business identity
 
 - Description: Maintain the business metadata and party roles used by version-specific sandbox roaming credentials.

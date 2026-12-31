@@ -154,3 +154,9 @@ Read [original model catalog and immutable prefill](70_original_model_catalog_an
 - [Approved local2.0.1 reset, availability and settings controls](specs/ocpp201_device_controls.md): detailed four-action implementation, response/effect separation and remaining native/durable/product proof.
 
 - [Exact developer operation selection](specs/developer_operation_selection.md): manual and native consent fields, fixed permission ceilings, expiry checkpoints and unconfirmed-outcome recovery.
+
+- [Validate a recorded trace on your local EVLab server](95_local_trace_validation_workflow.md): source117/schema52 opt-in API/client/console workflow, exact consent and two-layer review, finite qualification and remaining release limits.
+- [Integrated local trace-validation evidence](planning/evidence/local-trace-validation-integration.json): nativeHTTP13/PG23/migration21/MFA12/pre-upgrade113→11710/finalV5browser10 scopes, preserved normal95 and explicit NotRun gates.
+
+- [Private conversation history and job quotas](63_conversation_history.md)
+- [Local fleet deployment](implementation-dev091-local-fleet.md)

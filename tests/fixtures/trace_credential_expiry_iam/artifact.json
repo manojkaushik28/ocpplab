@@ -1,0 +1,14 @@
+{
+  "format": "trace-credential-expiry-native-artifact@1",
+  "status": "RootReviewedFreshNativeArtifact",
+  "binary": ".local/validated-trace-main-v3/control-api",
+  "binarySha256": "9105fcd63f2064c0eb39f1eb49bad86524ab36db17dfa6ff85bd5195441fad89",
+  "buildMetadata": ".local/validated-trace-main-v3/control-api.build.json",
+  "buildMetadataSha256": "0ab768060fba8eca83aebaf1b187e548dc5c38a0f2c7ec1c6a348f83298a1255",
+  "sourceManifest": ".local/validated-trace-main-v3/source-pins.json",
+  "sourceManifestSha256": "71c57633cd8eef5faf87e17425c4aa686876d1090b4bc47fdd59cae06685f7ce",
+  "authoritySha256": "cd1b5734b9c60fed713e4fab43ef5b50f19ee6454023c7d11ee8a9859e00bd85",
+  "catalogRevision": "local-v1.30",
+  "operations": 117,
+  "migrationCount": 52
+}

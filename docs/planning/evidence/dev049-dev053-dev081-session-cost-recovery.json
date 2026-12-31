@@ -1,0 +1,497 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "cost": {
+    "report": ".local/qualification/dev053-cost-zoom-uoxcsev4/report.json",
+    "sha256": "98d25237cb6f42287363252215b4fe0252d578ce487422d5d5bb5238d0a00c20",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "WorkerExecution",
+      "RealStations",
+      "RealAuthorization",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Mounted session cost",
+      "Session investigation",
+      "No association yields Unknown",
+      "Unknown preview focus",
+      "Explicit zero-price tariff available",
+      "Qualified zero is a Known amount",
+      "Original association available",
+      "Reviewed exact amount",
+      "Verified amount",
+      "Refreshing removes the old total",
+      "Current association refreshed",
+      "Refresh completion focus",
+      "Retired association cannot seal",
+      "Wrong station rejected",
+      "Active exact association restored",
+      "Wrong scope hides amount",
+      "Incorrect amount rejected",
+      "Partial components stay Unknown",
+      "Partial amount",
+      "Exact estimate reviewed again",
+      "Lost receipt keeps original key",
+      "Uncertain receipt focus",
+      "Original request restored",
+      "Pending save survives refreshed metadata",
+      "Wrong receipt keeps original key",
+      "Original estimate sealed",
+      "Original saved document",
+      "Original verified",
+      "Original estimate heading",
+      "Wrong original hides amount",
+      "Mismatched export refused",
+      "Denied export refused",
+      "Exact entitled export prepared",
+      "Export uses only the returned original record",
+      "Wrong list clears controls",
+      "Stale detail cannot reappear",
+      "Fresh list recovered",
+      "Expired evidence cleared",
+      "Expired evidence focus",
+      "Viewer inspection only",
+      "Viewer sees original",
+      "Role change clears original",
+      "Operator access recovered",
+      "Changed identity blocked"
+    ],
+    "samples": [
+      {
+        "label": "Session investigation",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 4,
+        "overflow": 0
+      },
+      {
+        "label": "Unknown preview focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Verified amount",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 5,
+        "overflow": 0
+      },
+      {
+        "label": "Refresh completion focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Partial amount",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 4,
+        "overflow": 0
+      },
+      {
+        "label": "Uncertain receipt focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Original saved document",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 4,
+        "overflow": 0
+      },
+      {
+        "label": "Original estimate heading",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Expired evidence focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "c549f9fafaa09b859095ee5d6a5b32919e8d0130",
+    "scope": "44 controlled Chrome checks at 200% zoom, 640 CSS pixels and reduced motion. 138 intercepted requests, seven previews and three same-key attempts for a simulated save. Memory-only export. All 91 source pins matched the integrated checkout."
+  },
+  "tariffs": {
+    "report": ".local/qualification/dev053-zoom-rz69g05s/report.json",
+    "sha256": "4bb31110ef65d209c90f3af78946c1920beb1bfdf5ae4b512e60e878abf28dd7",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "WorkerExecution",
+      "RealStations",
+      "RealAuthorization",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Operator tariff editor",
+      "Mounted local test-price editors",
+      "Exact revision review",
+      "Review moves to exact revision",
+      "Elapsed input after energy",
+      "Preview after quantities",
+      "Exact authored total",
+      "Exact selected-revision arithmetic",
+      "Edited quantity clears prior total",
+      "Incomplete arithmetic has no total",
+      "Missing calculation status",
+      "Failed detail read removes stale retirement",
+      "Detail error focus",
+      "Wrong revision rejected",
+      "Exact revision review",
+      "Review moves to exact revision",
+      "Current selections allow a draft save",
+      "Changed revision requires adoption",
+      "Changed revision requires adoption focus",
+      "Station choice reachable after refresh",
+      "Reviewed revision keyboard path",
+      "Explicit adoption control",
+      "Explicitly adopted station revision",
+      "Revised station binding",
+      "Block retired choices",
+      "Block retired choices focus",
+      "Block missingTariff choices",
+      "Block missingTariff choices focus",
+      "Block incomplete choices",
+      "Block incomplete choices focus",
+      "Block count choices",
+      "Block count choices focus",
+      "Block scope choices",
+      "Block scope choices focus",
+      "Fresh observations do not replace the draft",
+      "Fresh observations do not replace the draft focus",
+      "Matching revisions ready again",
+      "Tariff list retirement disables the existing association choice",
+      "Incomplete list removes old detail and rows",
+      "Incomplete list focus",
+      "Reverse Tab reaches exact retry",
+      "Exact query restored",
+      "Denied access removes both editors",
+      "Access loss focuses recovery",
+      "Access recovery link",
+      "Viewer can only review",
+      "Exact revision review",
+      "Review moves to exact revision",
+      "Viewer review"
+    ],
+    "samples": [
+      {
+        "label": "Mounted local test-price editors",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 36,
+        "overflow": 0
+      },
+      {
+        "label": "Review moves to exact revision",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Elapsed input after energy",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Preview after quantities",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Exact selected-revision arithmetic",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 40,
+        "overflow": 0
+      },
+      {
+        "label": "Missing calculation status",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Detail error focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Review moves to exact revision",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Changed revision requires adoption focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Station choice reachable after refresh",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Reviewed revision keyboard path",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Explicit adoption control",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Revised station binding",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 41,
+        "overflow": 0
+      },
+      {
+        "label": "Block retired choices focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Block missingTariff choices focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Block incomplete choices focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Block count choices focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Block scope choices focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Fresh observations do not replace the draft focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Incomplete list focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reverse Tab reaches exact retry",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Access loss focuses recovery",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Access recovery link",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Review moves to exact revision",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Viewer review",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 10,
+        "overflow": 0
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "scope": "49 controlled browser regression checks for the shared tariff editor."
+  },
+  "examples": {
+    "report": ".local/qualification/dev053-cost-reads-sdk-examples-d46403d788af/report.json",
+    "sha256": "599cf30ca46766df67bb8061d2b48f07bdd9303c826cdb9dbfcaaf698a4fe08d",
+    "notRun": [
+      "CurrentIAMAndSQLRetainedSealsExpiryImmutability",
+      "PostgreSQLPersistenceOrDispatch",
+      "NativeBrowserOrInstalledPackages",
+      "CapturedSourceEligibilityPreviewCreateExportProviderAndBilling"
+    ],
+    "stages": [
+      "strict",
+      "build",
+      "typescript-controls",
+      "python-controls"
+    ],
+    "commit": "e1f02fe200022b0f8574bb3b9f1da850b0402fa5",
+    "scope": "Read-only SDK examples and released list/detail schemas. Exact decimals, metadata binding, missing payload and unused quantities.",
+    "python": 12,
+    "typescript": 12
+  },
+  "native": {
+    "scope": "Existing isolated Perry build with disposable PostgreSQL. Original seal, known zero versus Unknown, missing payload. A separate Python Viewer adapter retrieved and compared the original saved estimates and exact totals 2.42 and 0.00. No live account or billing.",
+    "test": "tests/tariff_cost_test.py",
+    "cases": [
+      "07",
+      "08",
+      "18"
+    ],
+    "build": ".local/dev024-trace-gap-v1/report.json",
+    "binarySha256": "a84bcaa9b00e389e71494702f16995b22ddf6e5e7ca70f899d5f6c1a6ef5bd2f",
+    "changedNonApiInputs": [
+      "scripts/pages.py",
+      "scripts/website_content.py"
+    ]
+  }
+}

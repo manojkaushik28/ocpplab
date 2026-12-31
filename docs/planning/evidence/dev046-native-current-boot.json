@@ -1,0 +1,122 @@
+{
+  "format": "evlab-native-current-startup@1",
+  "status": "FailedBeforeReady",
+  "source": "4689557ff50daefd7dea9b2444fcbf1e8b67d27c",
+  "catalog": "local-v1.33",
+  "operations": 133,
+  "schema": 54,
+  "previous": "docs/planning/evidence/dev046-boot-observation.json",
+  "scope": "Current production runtime, real disposable Keycloak MFA and one assessed ReadIndicator session. The owner included a read-only first source-fault and metadata count after failure.",
+  "compile": {
+    "path": ".local/device-integrated-main-v9/compile-round1/report.json",
+    "sha256": "f02f71ab724a90b400d34f41c1992b6dc456d8782a782339cc734b99dab3dec3"
+  },
+  "compileReview": {
+    "path": ".local/device-integrated-main-v9/review.json",
+    "sha256": "371ced0b3e368adc4be7f5610c9cb249da463e45afee53b83cd25605ecef8219"
+  },
+  "tools": {
+    "path": ".local/device-current-v9/tools/package-review.json",
+    "sha256": "65d21305e126a2c80b5398de6202bc343fc870abf9bb5908dc67bcd365f9a075"
+  },
+  "sourceCount": 593,
+  "actualImports": 360,
+  "compileSeconds": 150.444,
+  "artifacts": {
+    ".local/device-integrated-main-v9/source-closure.cjs": "bb9e5c0e89eb1eb3def06b64878edc019e7bf3a60612dc1d28523415d78d8943",
+    ".local/device-integrated-main-v9/source-closure.meta.json": "57b91e3a026c453c61b607120b6e8298b7617247b8904ef368dc2a2eb11dc08c",
+    ".local/device-integrated-main-v9/source-pins.json": "d058b425b2b2c9eacf97e2a1335d89d73015e79a541e1b6bfc81c25c7b679818",
+    ".local/device-integrated-main-v9/control-api": "51cccd2d96a8f590352380be7b2c23d67ad42f3a0fb958b965bde84cb8f2c65b",
+    ".local/device-integrated-main-v9/control-api.build.json": "0e7e5f14453e4848dc53d0456346e161270684bdae1f9ff4aea1df99ea307156"
+  },
+  "readPreparation": {
+    "path": ".local/native-integrated-read-v9/review.json",
+    "sha256": "1b193e1fcab9ff888d850622c0a471208faae373cc004f0e37fea0a60122c857"
+  },
+  "preflight": {
+    "path": ".local/native-integrated-read-v9/preflight-report.json",
+    "sha256": "48eec26294f949899418687b485982043f67659a653f476f6eac1628c7ef78a3"
+  },
+  "latch": {
+    "path": ".local/native-integrated-read-v9/latch.py",
+    "sha256": "726726028cdf7f6db49ec66f66d75f5018a71a15455c5ff26e69b9f467e32c43"
+  },
+  "latchControls": 8,
+  "owner": {
+    "path": ".local/native-integrated-read-v9/round-b3e87de1225e/report.json",
+    "sha256": "ffc17b1b6f250ff0f49878b0a9b280610fbf2d807960ed3549fa6f165721b82e"
+  },
+  "consumer": {
+    "path": ".local/native-integrated-read-v9/round-b3e87de1225e/read-command-consumer-report.json",
+    "sha256": "f2f27a52452c8885a06f73b281ae59dc72726edd347dabb5af0aef994ad62c65"
+  },
+  "launch": {
+    "path": ".local/device-current-v9/actual-launch.json",
+    "sha256": "0d43f0935fb5800ffe1a967db399c6a9ede8bfeb891bbf8f2e9ec351451020d0"
+  },
+  "ownerSeconds": 40.08,
+  "ownerReturnCode": 1,
+  "limits": {
+    "ownerSeconds": 600,
+    "consumerSeconds": 120,
+    "HTTPSeconds": 10,
+    "readyObservationSeconds": 30,
+    "caseSeconds": 30,
+    "RPCSeconds": 3,
+    "runSeconds": 300
+  },
+  "admission": 202,
+  "ready": false,
+  "getVariables": "NotRun",
+  "finish": "NotRun",
+  "journal": "NotRun",
+  "marker": {
+    "phase": "RuntimeBoot",
+    "fault": "RuntimeMessageTimeout"
+  },
+  "latchObservation": {
+    "status": "Observed",
+    "frameMetadata": 4,
+    "wireAllocations": 1,
+    "executionStarted": true,
+    "firstSourceFault": "Other"
+  },
+  "interpretation": "One wire allocation and four retained frame metadata rows were visible in a scoped read after startup failed. Other means the stored source-fault code fell outside the closed allowlist. Counts do not establish a peer return, reply guard completion, frame contents, elapsed RPC time or a successful command.",
+  "cleanup": {
+    "main": {
+      "groupGone": true,
+      "listenerAbsent": true
+    },
+    "identity": {
+      "containersRemoved": true,
+      "volumesRemoved": true,
+      "networksRemoved": true,
+      "listenersAbsent": true,
+      "privateIdentitySettingsRemoved": true,
+      "ownDockerConfigRemoved": true
+    },
+    "pgStatusBeforeDelete": 3,
+    "database": {
+      "stopped": true,
+      "dataRemoved": true,
+      "socketRemoved": true,
+      "listenerAbsent": true
+    }
+  },
+  "independentCleanup": {
+    "portsAbsent": true,
+    "identityLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "mainGroupGone": true,
+    "databaseDataAbsent": true,
+    "socketAbsent": true
+  },
+  "privateInputsAbsent": true,
+  "protected164Unchanged": true,
+  "sourceAndExternalPinsUnchanged": true,
+  "ownerSourcePins": 617,
+  "normalActivated": false
+}

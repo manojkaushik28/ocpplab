@@ -18,14 +18,28 @@ export function bindOffline(request:Request,retry:()=>Promise<void>):void{
  const editor=document.querySelector<HTMLTextAreaElement>('#offline-json')!,result=document.getElementById('offline-result')!;
  let revision=0,busy=false;
  const action=():Action=>catalog.items.find((a:Action)=>a.action===selector.value);
- const changed=()=>{revision++;result.className='';result.textContent='Draft changed. Validate again to obtain a current schema verdict.';document.querySelectorAll('[aria-invalid="true"]').forEach(el=>el.removeAttribute('aria-invalid'));};
- const message=(text:string,bad=false)=>{result.className=bad?'alert bad':'alert';result.textContent=text;if(bad)result.focus();};
+ const clearErrors=()=>document.querySelectorAll('#offline-fields [aria-invalid="true"], #offline-json[aria-invalid="true"]').forEach(el=>{
+  el.removeAttribute('aria-invalid');
+  el.removeAttribute('aria-errormessage');
+ });
+ const changed=()=>{revision++;clearErrors();result.className='';result.textContent='Draft changed. Validate again to obtain a current schema verdict.';};
+ const message=(text:string,bad=false)=>{clearErrors();result.className=bad?'alert bad':'alert';result.textContent=text;if(bad)result.focus();};
  const diagnostics=(items:any[],json=false)=>{
-  result.className='alert bad';result.innerHTML='<strong>Input needs attention</strong><ul>'+items.slice(0,32).map(d=>{
+  clearErrors();
+  result.className='alert bad';result.innerHTML='<strong>Input needs attention</strong><ul>'+items.slice(0,32).map((d,index)=>{
    const top=String(d.field || '$').replace(/^\$\.?/,'').split(/[.\[]/)[0],field=action().fields.find(f=>f.name===top),id=!json && field?'offline-field-'+field.name:'offline-json';
-   return `<li><a href="#${e(id)}" data-offline-field="${e(id)}">${e(d.field || '$')}: ${e(d.message || 'Check this value.')}</a></li>`;
+   return `<li><a id="offline-error-${index}" href="#${e(id)}" data-offline-field="${e(id)}">${e(d.field || '$')}: ${e(d.message || 'Check this value.')}</a></li>`;
   }).join('')+'</ul>';result.focus();
-  result.querySelectorAll<HTMLAnchorElement>('a[data-offline-field]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const field=document.getElementById(link.dataset.offlineField!);field?.setAttribute('aria-invalid','true');field?.focus();}));
+  result.querySelectorAll<HTMLAnchorElement>('a[data-offline-field]').forEach(link=>link.addEventListener('click',event=>{
+   event.preventDefault();
+   const field=document.getElementById(link.dataset.offlineField!);
+   if(!field)return;
+   const disclosure=field.closest('details');
+   if(disclosure)disclosure.open=true;
+   field.setAttribute('aria-invalid','true');
+   field.setAttribute('aria-errormessage',link.id);
+   field.focus();
+  }));
  };
  const control=(f:Field,value:any):string=>{
   const id='offline-field-'+f.name,attrs=`id="${e(id)}" data-offline-name="${e(f.name)}" aria-describedby="${e(id)}-hint"`;
@@ -56,7 +70,12 @@ export function bindOffline(request:Request,retry:()=>Promise<void>):void{
    for(const f of action().fields){if(!f.required && !document.querySelector<HTMLInputElement>('[data-offline-include="'+f.name+'"]')!.checked)continue;
     const field=document.getElementById('offline-field-'+f.name) as HTMLInputElement;
     if(field.value===''){errors.push({field:f.name,message:f.required?'This field is required.':'Provide a value or exclude this optional field.'});continue;}
-    try{payload[f.name]=['object','array','boolean','integer','number'].includes(f.type)?JSON.parse(field.value):field.value;if(['integer','number'].includes(f.type) && (typeof payload[f.name]!=='number' || !Number.isFinite(payload[f.name]) || f.type==='integer' && !Number.isInteger(payload[f.name])))throw new Error();}
+    try{
+     const value=['object','array','boolean','integer','number'].includes(f.type)?JSON.parse(field.value):field.value;
+     if(f.type==='array' && !Array.isArray(value) || f.type==='object' && (!value || Array.isArray(value) || typeof value!=='object'))throw new Error();
+     if(['integer','number'].includes(f.type) && (typeof value!=='number' || !Number.isFinite(value) || f.type==='integer' && !Number.isInteger(value)))throw new Error();
+     payload[f.name]=value;
+    }
     catch{errors.push({field:f.name,message:'Use valid '+f.type+' input.'});}
    }
    if(errors.length){diagnostics(errors);return;}

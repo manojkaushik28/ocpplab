@@ -1,3 +1,4 @@
+import {recordStartupBoundary,forwardStartupBoundary} from './startup-boundary';
 import {RuntimeNewWorkSeal} from './runtime-new-work';
 import {negativeDiagnosticInput} from './runtime-negative-diagnostic';
 import {OriginalCommandCompletions} from './results/command-completion';
@@ -20,6 +21,7 @@ import {Device201Validation,DEVICE_PROTOCOL,DEVICE_BASELINE,CONTROL_ACTIONS} fro
 import {openDevicePair} from './owned-pair';
 import {DeviceConnectionReference as Reference201State} from './reference-state';
 import {Ocpp201TransportFault} from '../ocpp201_transport';
+import {SourceFault} from './source/types';
 import type {DevicePeerHooks,DeviceIncoming,DeviceCallResult} from './transport-types';
 import type {Ocpp201InternalAction,Ocpp201WireObservation} from '../../../packages/contracts/ocpp201_runtime';
 import type {BindingRef} from './source/types';
@@ -56,6 +58,17 @@ export class AsyncDeviceRuntime{
  /** Monotonic denial only. It grants no cleanup, source or traffic authority. */
  private readonly newWork=new RuntimeNewWorkSeal();
  sealNewWork():void{this.newWork.seal();}
+ /** Exact same-process idle cut, not a current grant, effect, closure or result proof.
+  * All observations and denial seals occur synchronously, with no awaited gap.
+  * The original close path still drains real callbacks and proves terminal closure. */
+ sealIdleForFactoryFinish():void{
+  this.ready();const transaction=this.tx?.snapshot(),station=this.station?.snapshot();
+  if(this.ports.clock.monotonicNowMs()>=this.t().runDeadlineMonotonicMs||this.state!=='Ready'||this.blocked!==null||this.closingRequested||this.closed||this.terminalClose||!transaction||!station||transaction.active||transaction.queuedCores.length||station.pending||this.commandBusy||this.commandCases.active()||this.pending.size||this.work.size||this.activeEffect||this.liveBirthSteps.size||this.preparedBirths.size||this.liveReplayBirths.size||this.offlineMeter||this.disposingPair||this.opening||this.transitionScope||this.heartbeat.snapshot().inFlight||[...this.received.values()].some(value=>value.release!==null))throw new DeviceFault('RUNTIME_FINISH_BUSY');
+  this.lane.assertIdleForFinish();this.p().station.assertIdleForFinish();this.p().csms.assertIdleForFinish();
+  // No callback can interleave between the successful private frontier checks
+  // and these monotonic denials. A queued heartbeat observes stop's generation.
+  this.heartbeat.stop();this.newWork.seal();this.closingRequested=true;this.lane.close();
+ }
  /** Private factory composition check; never supplies an authority grant. */
  assertNewWorkForFactory():void{this.requireNewWork();}
  private requireNewWork():void{this.newWork.assertOpen();}
@@ -138,17 +151,17 @@ export class AsyncDeviceRuntime{
  }
  ownedTransition(original:RuntimeTicket):OwnedRuntimeTransition{if(original!==this.ticket)throw new DeviceFault('ORIGINAL_RUNTIME_REFERENCE_REQUIRED');if(!this.transitionScope)throw new DeviceFault('OWNED_TRANSITION_INTENT_REQUIRED');this.transitionScope.assertLive();return this.transitionScope;}
  private async transition(phase:'Connecting'|'Ready'|'Disconnected'){const intent=this.beginTransition(phase);try{const proof=await this.ports.execution.transition(this.t(),this.revision,{phase,wireEpoch:this.epoch,reason:'OWNED_RUNTIME_TRANSITION'});intent.assertLive();requireSourceRef(proof.source,this.t().classification);if(proof.source.kind!=='RuntimeTransition'||!Number.isSafeInteger(proof.revision)||proof.revision<this.revision||proof.revision>this.revision+1)throw new DeviceFault('RUNTIME_TRANSITION_RECEIPT_INVALID');this.revision=proof.revision;this.state=phase;}finally{if(this.transitionScope===intent)this.transitionScope=null;}}
- start(){return this.trackWork('Startup',()=>this.startWork(),true);}
+ start(){try{return this.trackWork('Startup',()=>this.startWork(),true);}catch(error){recordStartupBoundary(error,'RuntimeStartCall');throw error;}}
  private async startWork(){
   this.requireNewWork();if(this.state!=='NotStarted')throw new DeviceFault('EXECUTION_ALREADY_STARTED');this.state='Connecting';
-  try{const ticket=await this.ports.execution.claimFirstExecution();this.requireNewWork();if(this.closingRequested||this.state!=='Connecting')throw new DeviceFault('RUNTIME_DISPOSED');this.ticket=ticket;this.revision=ticket.runtimeRevision;
+  try{let ticket:RuntimeTicket;try{ticket=await this.ports.execution.claimFirstExecution();}catch(error){recordStartupBoundary(error,'RuntimeFirstExecution');throw error;}this.requireNewWork();if(this.closingRequested||this.state!=='Connecting')throw new DeviceFault('RUNTIME_DISPOSED');this.ticket=ticket;this.revision=ticket.runtimeRevision;
    if(ticket.initialControlOrdinal!==0||ticket.initialWireEpoch!==0||ticket.baseFixture.identities.length<1||ticket.identityAliases.length<1||hash(ticket.baseFixture.identities.map(x=>x.alias))!==hash(ticket.identityAliases))throw new DeviceFault('SOURCE_IDENTITY_UNAVAILABLE');
    this.validation.recheck();const actual=this.validation.provenance.original;if(actual.buildId!==ticket.validator.buildId||actual.manifestSha256!==ticket.validator.manifestSha256)throw new DeviceFault('VALIDATOR_SOURCE_CHANGED');
-   const seed=(ticket.source as any)?.seed;if(!Number.isSafeInteger(seed)||seed<0||seed>2147483647)throw new DeviceFault('EXECUTION_SEED_INVALID');this.reconnectJitter=seed%2147483646+1;const identity=await this.ports.identity.bind(ticket);this.requireNewWork();this.identity=identity;await this.ports.identity.assertBound(ticket,this.identity);this.requireNewWork();this.reference=new Reference201State(ticket.baseFixture,this.ports.clock,this.id().identities,ticket.context,'async-device-station');this.ports.clock.start();await this.open({kind:'Initial'});
+   const seed=(ticket.source as any)?.seed;if(!Number.isSafeInteger(seed)||seed<0||seed>2147483647)throw new DeviceFault('EXECUTION_SEED_INVALID');this.reconnectJitter=seed%2147483646+1;let identity:PrivateIdentityBinding;try{identity=await this.ports.identity.bind(ticket);}catch(error){recordStartupBoundary(error,'RuntimeIdentityBind');throw error;}this.requireNewWork();this.identity=identity;try{await this.ports.identity.assertBound(ticket,this.identity);}catch(error){recordStartupBoundary(error,'RuntimeIdentityCurrent');throw error;}this.requireNewWork();this.reference=new Reference201State(ticket.baseFixture,this.ports.clock,this.id().identities,ticket.context,'async-device-station');this.ports.clock.start();try{await this.open({kind:'Initial'});}catch(error){recordStartupBoundary(error,'RuntimeInitialPair');throw error;}
    const startup=Math.min(ticket.runDeadlineMonotonicMs,this.ports.clock.monotonicNowMs()+30000);let boot:Awaited<ReturnType<AsyncDeviceRuntime['boot']>>|null=null;
-   for(let n=0;n<ticket.baseFixture.bootResponses.length;n++){boot=await this.boot('PowerUp');if(boot.registration==='Accepted')break;if(n+1<ticket.baseFixture.bootResponses.length){const wait=Math.max(1,boot.interval)*1000;if(this.ports.clock.monotonicNowMs()+wait>=startup)throw new DeviceFault('BOOT_STARTUP_BUDGET_EXHAUSTED');await delay(wait);await this.ensure('AfterAwait');}}
-   if(boot?.registration!=='Accepted')throw new DeviceFault('REGISTRATION_NOT_ACCEPTED');if(boot.interval<1)throw new DeviceFault('ACCEPTED_ZERO_INTERVAL_UNSUPPORTED');await this.status('Available',this.automaticBirth('InitialStatus'));await this.createActors();await this.transition('Ready');this.enableHeartbeat();
-  }catch(error){await this.block(error);throw fault(error);}
+   for(let n=0;n<ticket.baseFixture.bootResponses.length;n++){try{boot=await this.boot('PowerUp');}catch(error){recordStartupBoundary(error,'RuntimeBoot');throw error;}if(boot.registration==='Accepted')break;if(n+1<ticket.baseFixture.bootResponses.length){const wait=Math.max(1,boot.interval)*1000;if(this.ports.clock.monotonicNowMs()+wait>=startup)throw new DeviceFault('BOOT_STARTUP_BUDGET_EXHAUSTED');try{await delay(wait);}catch(error){recordStartupBoundary(error,'RuntimeBootRetryWait');throw error;}try{await this.ensure('AfterAwait');}catch(error){recordStartupBoundary(error,'RuntimeBootRetryCurrent');throw error;}}}
+   if(boot?.registration!=='Accepted')throw new DeviceFault('REGISTRATION_NOT_ACCEPTED');if(boot.interval<1)throw new DeviceFault('ACCEPTED_ZERO_INTERVAL_UNSUPPORTED');try{await this.status('Available',this.automaticBirth('InitialStatus'));}catch(error){recordStartupBoundary(error,'RuntimeInitialStatus');throw error;}try{await this.createActors();}catch(error){recordStartupBoundary(error,'RuntimeCreateActors');throw error;}try{await this.transition('Ready');}catch(error){recordStartupBoundary(error,'RuntimeReadyTransition');throw error;}this.enableHeartbeat();
+  }catch(error){recordStartupBoundary(error,'RuntimeStartWork');try{await this.block(error);}catch(blockError){recordStartupBoundary(blockError,'RuntimeFailureBlock');throw blockError;}let forwarded:unknown;try{forwarded=fault(error);}catch(translationError){recordStartupBoundary(translationError,'RuntimeFailureTranslation');throw translationError;}forwardStartupBoundary(error,forwarded);recordStartupBoundary(forwarded,'RuntimeStartWork');throw forwarded;}
  }
  /** One actual pre-open branch. The execution owner separately authorizes every original and predecessor. */
  private beginOpening(purpose:RuntimeOpeningIntent):OwnedOpeningIntent{this.requireNewWork();
@@ -215,7 +228,53 @@ export class AsyncDeviceRuntime{
    await this.scopedEffects.assertCurrent(this.t(),effect,'BeforeOpen',nextEpoch);await this.transition('Connecting');await this.open({kind:'Reset',effect});const boot=await this.boot('RemoteReset',effect);if(boot.registration==='Accepted'&&boot.interval>0){const status=await this.status(this.actor().status(),this.commandBirth(meta,effect));const intent=await this.ports.source.requireEntry('ResetStarted',meta.coreId+':reset-start');await this.scopedEffects.observeApplied(this.t(),effect,{kind:'RebootObserved',intent:intent.source,actualState:{wireEpoch:this.epoch,registration:boot.registration,status:this.actor().status()},actualStateFingerprint:hash({wireEpoch:this.epoch,registration:boot.registration,status:this.actor().status()}),sources:[boot.source,status],wireEpoch:this.epoch});}return {context:this.t().context,epoch:this.epoch,registration:boot.registration as 'Accepted'|'Pending'|'Rejected',source:boot.source};
   }},this.tx,{assertReady:()=>this.ready()},this.t().runDeadlineMonotonicMs,this.scopedConnection,this.newWork);
   this.controller=new CommandReference(this.t().context,clock,journal,authority,schema,{context:this.t().context,profile:PROFILE,get epoch(){return runtime.epoch;},get isOpen(){return !!runtime.pair?.csms.isOpen;},call:async(action,payload,meta,options)=>{
-   let binding:BindingRef|null=null;const request=this.wireRequest(payload),birth=this.commandBirth(meta);try{const result=await this.p().csms.call(action,request,{deadlineMonotonicMs:options.deadline,beforeDispatch:async()=>{await options.beforeWrite();await this.ensure('BeforeCall',meta);},onAllocated:async raw=>{const core=await this.ports.source.requireEntry('ControlCore',meta.coreId);await this.births.wire(raw,action,'CSMS',meta.epoch,request,birth.cause,birth.check,()=>this.ports.source.registerAllocatedWire(raw,action,meta.epoch,'CSMS',request,commandAuthorityBinding({coreId:meta.coreId,epoch:meta.epoch})));this.requireNewWork();binding=await this.ports.source.bindAllocatedControl(core.source,raw,action,request);this.requireNewWork();},onWritten:async proof=>{if(!binding)throw new DeviceFault('ORIGINAL_BINDING_MISSING',true);const actual=await this.ports.source.requireWrittenControl(binding,this.sequence(proof.captureSequence));this.requireNewWork();await options.onWritten({context:this.t().context,epoch:actual.epoch,coreId:actual.coreId,source:actual.source});}});if(!binding)throw new DeviceFault('ORIGINAL_BINDING_MISSING',true);const actual=await this.ports.source.requireReceivedResponse(binding,result.responseSource,result.payload);return {payload:result.payload,context:this.t().context,epoch:actual.epoch,coreId:actual.coreId,source:actual.source};}catch(error){throw fault(error);}
+   let binding:BindingRef|null=null;
+   const request=this.wireRequest(payload),birth=this.commandBirth(meta);
+   const ticket=this.t();
+   const writeProof:{pending?:Promise<void>}={};
+   try{
+    const result=await this.p().csms.call(action,request,{
+     deadlineMonotonicMs:options.deadline,
+     beforeDispatch:async()=>{await options.beforeWrite();await this.ensure('BeforeCall',meta);},
+     onAllocated:async raw=>{
+      const core=await this.ports.source.requireEntry('ControlCore',meta.coreId);
+      await this.births.wire(raw,action,'CSMS',meta.epoch,request,birth.cause,birth.check,()=>
+       this.ports.source.registerAllocatedWire(raw,action,meta.epoch,'CSMS',request,
+        commandAuthorityBinding({coreId:meta.coreId,epoch:meta.epoch})));
+      this.requireNewWork();
+      binding=await this.ports.source.bindAllocatedControl(core.source,raw,action,request);
+      this.requireNewWork();
+     },
+     onWritten:proof=>{
+      const original=binding;
+      if(!original)throw new DeviceFault('ORIGINAL_BINDING_MISSING',true);
+      const pending=(async()=>{
+       const actual=await this.ports.source.requireWrittenControl(original,this.sequence(proof.captureSequence));
+       this.requireNewWork();
+       await options.onWritten({context:ticket.context,epoch:actual.epoch,coreId:actual.coreId,source:actual.source});
+      })();
+      writeProof.pending=pending;
+      return pending;
+     }
+    });
+    if(!binding)throw new DeviceFault('ORIGINAL_BINDING_MISSING',true);
+    const actual=await this.ports.source.requireReceivedResponse(binding,result.responseSource,result.payload);
+    return {payload:result.payload,context:ticket.context,epoch:actual.epoch,coreId:actual.coreId,source:actual.source};
+   }catch(error){
+    // The RPC is settled. Finish an already-started outbound proof before
+    // recording uncertainty, without reopening the call or accepting a reply.
+    const pending=writeProof.pending;
+    if(pending){
+     try{
+      await this.within(()=>pending,this.commandCases.deadlineFor(ticket));
+      this.requireNewWork();
+      this.commandCases.checkCurrent(ticket);
+     }catch{
+      throw new SourceFault('CONTROL_WRITE_PROOF_UNCONFIRMED',true);
+     }
+    }
+    throw fault(error);
+   }
   }},this.t().runDeadlineMonotonicMs,this.newWork);const runtime=this;
  }
  private async recordApplied(r:Received,before:ReturnType<DeviceStation['snapshot']>,step:AdmittedStep|null=null){if(!r.effect)return;const observe=(source:SourceRef)=>{if(step)this.stepScopes.record(this.t(),step,'Effect',source);};const after=this.actor().snapshot();
@@ -277,7 +336,7 @@ const step=originalStep.step;let result:boolean|void=undefined;if(step.kind!=='R
   if(this.terminalClose?.settled){this.lateWork++;this.workVersion++;return Promise.reject(new DeviceFault('RUNTIME_DISPOSED'));}
   const id=++this.workOrdinal,started=this.ports.clock.monotonicNowMs();this.workVersion++;
   const promise=Promise.resolve().then(()=>{if(application)this.requireNewWork();return body();});this.work.set(id,{kind,started,promise});
-  return promise.then(value=>{this.work.delete(id);this.workVersion++;return value;},error=>{this.work.delete(id);this.workVersion++;if(this.terminalClose&&!this.terminalClose.settled)this.terminalClose.workRejected++;throw error;});
+  return promise.then(value=>{this.work.delete(id);this.workVersion++;return value;},error=>{this.work.delete(id);this.workVersion++;if(this.terminalClose&&!this.terminalClose.settled)this.terminalClose.workRejected++;if(kind==='Startup')recordStartupBoundary(error,'RuntimeStartTrackedWork');throw error;});
  }
  private trackedHooks(hooks:DevicePeerHooks):DevicePeerHooks{return {...hooks,
   beforeDispatch:()=>this.trackWork('Dispatch',()=>hooks.beforeDispatch!()),

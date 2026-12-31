@@ -26,7 +26,7 @@ TEXT_PAIRS = [
     ('good badge', 'success', 'success-bg'), ('warning status', 'warning', 'warning-bg'),
     ('error status', 'danger', 'danger-bg'), ('field error', 'danger', 'surface'),
 ]
-FOCUS_SURFACES = ['surface', 'bg', 'soft', 'code', 'success-bg', 'warning-bg', 'danger-bg']
+FOCUS_SURFACES = ['surface', 'bg', 'raised', 'sidebar', 'soft', 'code', 'success-bg', 'warning-bg', 'danger-bg']
 
 
 def token_sets(path=TOKENS):
@@ -94,12 +94,12 @@ class StaticContrast(unittest.TestCase):
 
     def test_named_field_and_focus_indicators(self):
         for theme, values in token_sets().items():
-            for background in ['surface', 'bg']:
+            for background in ['surface', 'bg', 'raised']:
                 with self.subTest(theme=theme, fieldBoundary=background):
                     self.assertGreaterEqual(contrast(rgb(values['field-border']), rgb(values[background])), 3)
             for background in FOCUS_SURFACES:
                 with self.subTest(theme=theme, outlineAdjacentTo=background):
-                    self.assertGreaterEqual(contrast(rgb(values['accent']), rgb(values[background])), 3)
+                    self.assertGreaterEqual(contrast(rgb(values['focus']), rgb(values[background])), 3)
 
     def test_stale_enabled_metadata_remains_readable(self):
         for selector in STALE_SELECTORS:

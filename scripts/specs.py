@@ -42,7 +42,7 @@ def specification(task,contract,register,requirements):
     if task['status']=='Done':gate_state='Specified; existing bounded engineering closure retained'
     if task['status']=='Deferred':gate_state='Specified; hosting execution remains explicitly deferred'
     lines=['# '+ident+' — '+task['title'],'', '**Description:** '+task['description'],'',
-           'Specification state: **'+gate_state+'**. Implementation state: **'+task['status']+'**. Reviewed: '+register['reviewedOn']+'. Owner: '+task['owner']+'. Release/package: '+task['release']+' / '+task['package']+'.', '',
+           'Specification state: **'+gate_state+'**. Implementation state: **'+task['status']+'**. Reviewed: '+task.get('evidenceUpdatedOn',register['reviewedOn'])+'. Owner: '+task['owner']+'. Release/package: '+task['release']+' / '+task['package']+'.', '',
            'This specification defines the full original task. Preparing it does not implement the feature, approve an external effect or accept a release. Existing evidence stays historical; execution updates belong in the task/evidence register.', '',
            '## Outcome and scope','',task['completion'],'',
            'Current implementation: '+task['implemented'],'',

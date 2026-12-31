@@ -1,0 +1,207 @@
+{
+  "report": {
+    "path": "../ocpplab-workflow-zoom/.local/qualification/dev042-zoom-fp6ht78f/report.json",
+    "sha256": "2e7521d59586dbb1c993ed66e9520603d2b2c73c08f99804e10dfbde537f1917"
+  },
+  "browser": "159.0.8154.113",
+  "screen": [
+    1280,
+    900
+  ],
+  "zoomPercent": 200,
+  "checks": [
+    "Mounted suite editor",
+    "Initial viewport",
+    "Native quota refusal",
+    "Quota refusal retained edits",
+    "Quota refusal",
+    "Retry at quota limit",
+    "Repeated refusal retains focus",
+    "Quota released and retry persisted",
+    "Recovery status after retry hides",
+    "Recovered quota",
+    "Single controlled read refusal",
+    "Retry after controlled denial",
+    "Regrant reveals earlier record for review",
+    "Explicit review",
+    "Editing preserves previous tab draft",
+    "Explicit restore control",
+    "Restored original text and parent",
+    "Restored editor focus",
+    "Restored original draft",
+    "Discard stored draft",
+    "Discard transfers focus without changing editor",
+    "Discard status focus",
+    "Discarded tab record",
+    "Full JSON selection",
+    "Malformed JSON retained",
+    "Malformed draft requires explicit restore",
+    "Invalid text and original disabled canvas",
+    "Invalid restored draft"
+  ],
+  "samples": [
+    {
+      "label": "Initial viewport",
+      "width": 640,
+      "outer": 1280,
+      "dpr": 2,
+      "scale": 1,
+      "document": 640,
+      "motion": true,
+      "controls": 39,
+      "overflow": 0
+    },
+    {
+      "fillChars": 5242863,
+      "refusals": 11,
+      "refusal": "QuotaExceededError"
+    },
+    {
+      "label": "Quota refusal",
+      "width": 640,
+      "outer": 1280,
+      "dpr": 2,
+      "scale": 1,
+      "document": 640,
+      "motion": true,
+      "controls": 40,
+      "overflow": 0
+    },
+    {
+      "label": "Retry at quota limit",
+      "focused": true,
+      "keyboard": true,
+      "outline": "solid",
+      "outlineWidth": "3px",
+      "shadow": "none",
+      "inside": true
+    },
+    {
+      "label": "Recovery status after retry hides",
+      "focused": true,
+      "keyboard": true,
+      "outline": "auto",
+      "outlineWidth": "1px",
+      "shadow": "none",
+      "inside": true
+    },
+    {
+      "label": "Recovered quota",
+      "width": 640,
+      "outer": 1280,
+      "dpr": 2,
+      "scale": 1,
+      "document": 640,
+      "motion": true,
+      "controls": 40,
+      "overflow": 0
+    },
+    {
+      "label": "Retry after controlled denial",
+      "focused": true,
+      "keyboard": true,
+      "outline": "solid",
+      "outlineWidth": "3px",
+      "shadow": "none",
+      "inside": true
+    },
+    {
+      "label": "Explicit review",
+      "width": 640,
+      "outer": 1280,
+      "dpr": 2,
+      "scale": 1,
+      "document": 640,
+      "motion": true,
+      "controls": 41,
+      "overflow": 0
+    },
+    {
+      "label": "Explicit restore control",
+      "focused": true,
+      "keyboard": true,
+      "outline": "solid",
+      "outlineWidth": "3px",
+      "shadow": "none",
+      "inside": true
+    },
+    {
+      "label": "Restored editor focus",
+      "focused": true,
+      "keyboard": true,
+      "outline": "solid",
+      "outlineWidth": "3px",
+      "shadow": "none",
+      "inside": true
+    },
+    {
+      "label": "Restored original draft",
+      "width": 640,
+      "outer": 1280,
+      "dpr": 2,
+      "scale": 1,
+      "document": 640,
+      "motion": true,
+      "controls": 40,
+      "overflow": 0
+    },
+    {
+      "label": "Discard stored draft",
+      "focused": true,
+      "keyboard": true,
+      "outline": "solid",
+      "outlineWidth": "3px",
+      "shadow": "none",
+      "inside": true
+    },
+    {
+      "label": "Discard status focus",
+      "focused": true,
+      "keyboard": true,
+      "outline": "auto",
+      "outlineWidth": "1px",
+      "shadow": "none",
+      "inside": true
+    },
+    {
+      "label": "Discarded tab record",
+      "width": 640,
+      "outer": 1280,
+      "dpr": 2,
+      "scale": 1,
+      "document": 640,
+      "motion": true,
+      "controls": 39,
+      "overflow": 0
+    },
+    {
+      "label": "Invalid restored draft",
+      "width": 640,
+      "outer": 1280,
+      "dpr": 2,
+      "scale": 1,
+      "document": 640,
+      "motion": true,
+      "controls": 40,
+      "overflow": 0
+    }
+  ],
+  "sourceUnchanged": true,
+  "profileRemoved": true,
+  "portsClosed": true,
+  "notRun": [
+    "NativeApi",
+    "Database",
+    "RealIdentity",
+    "LiveStoragePolicyChange",
+    "FullAccessibility"
+  ],
+  "format": "evlab-workflow-editor-quota@1",
+  "source": "64bcffc40cac08fee3436111fb63efb541dc4dc4",
+  "integratedCommit": "a5cf493ad5f57e90947aecb1128c76f794657f89",
+  "status": "PassedScopedChecks",
+  "scope": "Actual suite editor with controlled HTTP, native sessionStorage quota exhaustion and a separate controlled read refusal. No writes to the service.",
+  "nativeQuota": true,
+  "controlledReadRefusal": true,
+  "releasedSpaceRecovery": "Keyboard retry saved the preserved text after space was released. Recovery transferred visible focus to status. The original parent survived a separate read refusal."
+}

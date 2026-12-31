@@ -66,7 +66,7 @@ export function bindOcpp201Workspace(root:HTMLElement,context:Ocpp201WorkspaceCo
  const host=root.matches(`[data-ocpp201-workspace="${context.namespace}"]`)?root:root.querySelector<HTMLElement>(`[data-ocpp201-workspace="${context.namespace}"]`);
  if(!host)throw new Error('Mount the matching original workspace before binding.');
  const events=new AbortController(),on={signal:events.signal};let disposed=false,busy=false,blocked=false,stored=false,accessLost=false,pending:WorkspacePending201|null=null,expiryAnnounced=false;
- let stations:any[]=[],models:any[]=[],targets:any[]=[],suites:any[]=[],stationChoicesReady=false,runChoicesReady=false,stationGeneration=0,runGeneration=0,detailGeneration=0,runDetailGeneration=0,capGeneration=0,selectedStation:any=null,selectedRun='';
+ let stations:any[]=[],models:any[]=[],targets:any[]=[],suites:any[]=[],stationChoicesReady=false,runChoicesReady=false,readingFrames=false,stationGeneration=0,runGeneration=0,detailGeneration=0,runDetailGeneration=0,capGeneration=0,selectedStation:any=null,selectedRun='';
  const draft:Draft&{rebindStation:string;rebindRevision:string;rebindModel:string;rebindTarget:string}={identity:'',model:'',target:'',runStation:'',suite:'',seed:'0',rebindStation:'',rebindRevision:'',rebindModel:'',rebindTarget:''};
  const storage='evlab:ocpp201-workspace:'+context.namespace+':'+encodeURIComponent(context.principal)+':'+context.apiBase;
  const guardedRequest:Request=async(path,options)=>{if(!active())throw new Error('This workspace was disposed. Original request identity remains retained.');const signal=options?.signal?AbortSignal.any([events.signal,options.signal]):events.signal;const value=await rawRequest(path,{...options,signal});if(!active())throw new Error('This workspace was disposed. Resolve any retained original request after returning.');return value;};
@@ -101,7 +101,15 @@ export function bindOcpp201Workspace(root:HTMLElement,context:Ocpp201WorkspaceCo
   host.querySelectorAll<HTMLFieldSetElement>('[data-write-fields]').forEach(fieldset=>{const form=fieldset.closest('form'),kind=form?.hasAttribute('data-create-station')?'stations201.create':form?.hasAttribute('data-create-run')?'runs201.create':'stations201.rebind';fieldset.disabled=locked||!(kind==='runs201.create'?runChoicesReady:stationChoicesReady)||!permit(kind)||(kind==='runs201.create'&&!context.capability.runnerEnabled);});
   find<HTMLButtonElement>('[data-resolve]').hidden=!pending;const pendingOperation=pending?({'station-create':'stations201.create','station-rebind':'stations201.rebind','station-archive':'stations201.archive','run-create':'runs201.create','run-cancel':'runs201.cancel'}[pending.kind]):'';find<HTMLButtonElement>('[data-resolve]').disabled=busy||blocked||!stored||accessLost||!cap||!!pending&&!permit(pendingOperation)||pending?.kind==='run-create'&&!context.capability.runnerEnabled;
   find<HTMLButtonElement>('[data-storage-retry]').disabled=busy||blocked;
-  host.querySelectorAll<HTMLButtonElement>('[data-archive],[data-cancel]').forEach(button=>{button.disabled=locked||!permit(button.hasAttribute('data-archive')?'stations201.archive':'runs201.cancel');});
+  const staleResult=find('[data-run-detail]').hasAttribute('data-stale');
+  host.querySelectorAll<HTMLButtonElement>('[data-archive],[data-cancel]').forEach(button=>{
+   const archive=button.hasAttribute('data-archive');
+   button.disabled=locked||!permit(archive?'stations201.archive':'runs201.cancel')||!archive&&staleResult;
+  });
+  host.querySelectorAll<HTMLButtonElement>('[data-frames],[data-report]').forEach(button=>{
+   const frames=button.hasAttribute('data-frames');
+   button.disabled=staleResult||accessLost||!permitted201(context,frames?'runs201.frames':'runs201.report')||frames&&readingFrames;
+  });
   if(pending)find('[data-pending]').innerHTML=`<p><strong>Original request retained: ${e(pending.kind)}</strong></p><p class="mono" style="overflow-wrap:anywhere">${e(pending.resource)}${pending.ifMatch?' · If-Match '+e(pending.ifMatch):''}</p><details><summary>Inspect exact original body and request identity</summary>${json(pending,'Retained original request; no credentials')}</details>`;else find('[data-pending]').textContent='';
  };
  const forgetProtected=()=>{clearJournal();readDraft();accessLost=true;message('cap-status','Current operation access or scope is unavailable. Protected observations were removed; refresh current access explicitly.',true);stationChoicesReady=false;runChoicesReady=false;stations=[];models=[];targets=[];suites=[];selectedStation=null;selectedRun='';for(const key of ['model','target','runStation','suite','rebindModel','rebindTarget']){const field=input(key);if(field){field.innerHTML='<option value="">Current access unavailable</option>';field.value='';}}stationGeneration++;runGeneration++;detailGeneration++;runDetailGeneration++;for(const selector of ['[data-stations]','[data-station-detail]','[data-runs]','[data-run-detail]','[data-run-frames]','[data-run-download]'])find(selector).textContent='Current access unavailable. Protected observations were removed.';controls();};
@@ -122,6 +130,7 @@ export function bindOcpp201Workspace(root:HTMLElement,context:Ocpp201WorkspaceCo
   const labels:[string,string][]=[['[data-run-gate-label]','Previously observed evidence gate (stale)'],['[data-run-evaluation-label]','Previously evaluated'],['[data-run-check-label]','Previously observed status / reason (stale)'],['[data-run-source-label]','Previously observed source (stale; current availability unverified)'],['[data-run-capture-label]','Previously observed capture (stale)']];
   for(const [selector,text] of labels){const label=panel.querySelector<HTMLElement>(selector);if(label)label.textContent=text;}
   markFramesStale();
+  controls();
   const notice=panel.querySelector<HTMLElement>('[data-run-observation-status]');if(notice){notice.hidden=false;notice.textContent='This previous result observation is stale. Refresh this exact run to evaluate current evidence. Recorded historical outcomes are unchanged.';}
  };
  const failed=(error:any,name:string,text:string)=>{const unavailable=denied(error);if(unavailable)forgetProtected();else markRunStale();message(name,reason(error)+' '+(unavailable?'Protected observations were removed. Refresh current access before retrying.':text),true);controls();};
@@ -176,25 +185,50 @@ export function bindOcpp201Workspace(root:HTMLElement,context:Ocpp201WorkspaceCo
    find('[data-runs]').removeAttribute('data-stale');find('[data-runs]').querySelectorAll<HTMLButtonElement>('[data-run]').forEach(button=>button.addEventListener('click',()=>void inspectRun(button.dataset.run!),on));message('runs-status','Recorded metadata loaded. Open a run to evaluate its current evidence gate.');
   }catch(error){if(active()&&own===runGeneration)failed(error,'runs-status','Prior metadata remains stale; retry the exact inventory.');}
  };
+ const currentRun=(runId:string,selection:number)=>active()&&!accessLost&&selection===runDetailGeneration&&runId===selectedRun;
+ const currentEvidence=(runId:string,selection:number)=>currentRun(runId,selection)&&availableCapability201(context)&&!find('[data-run-detail]').hasAttribute('data-stale');
+ const bindRetry=(runId:string)=>find('[data-run-retry]').addEventListener('click',()=>{
+  if(active()&&!accessLost&&selectedRun===runId)void inspectRun(runId);
+ },on);
  const inspectRun=async(runId:string)=>{
-  const sameRun=selectedRun===runId,own=++runDetailGeneration;clearJournal();selectedRun=runId;markRunStale();if(!sameRun)find('[data-run-frames]').textContent='';find('[data-run-download]').textContent='';message('runs-status','Verifying original run '+runId+'…');
+  const sameRun=selectedRun===runId,own=++runDetailGeneration;
+  clearJournal();selectedRun=runId;readingFrames=false;
+  if(!sameRun){
+   find('[data-run-frames]').textContent='';
+   find('[data-run-detail]').innerHTML=`<h3 tabindex="-1">Run ${e(runId)}</h3><p>Current result is unavailable until this run is verified.</p><button type="button" class="button" data-run-retry>Retry this exact run</button>`;
+   bindRetry(runId);
+  }
+  markRunStale();find('[data-run-download]').textContent='';message('runs-status','Verifying original run '+runId+'…');
   try{const value:any=await request(url('runs/'+runId));if(!active()||own!==runDetailGeneration)return;if(value.id!==runId)throw new Error('The exact requested run identity changed.');
    find('[data-run-detail]').innerHTML=workspaceRunMarkup201(value)+`<div class="actions"><button type="button" class="button" data-run-retry>Refresh this current result</button>${permitted201(context,'runs201.frames')&&value.result.source?.state!=='Expired'?'<button type="button" class="button" data-frames>Inspect retained original frames</button>':''}${permitted201(context,'runs201.report')&&value.result.source?.state==='Available'&&value.result.source?.integrity==='Verified'&&value.result.provenance?.wholeInventoryVerified?'<button type="button" class="button" data-report>Export entitled JSON report</button>':''}${permit('runs201.cancel')&&['Queued','Running'].includes(value.result.recorded?.state)?'<button type="button" class="button" data-cancel>Request cancellation</button>':''}</div>`;
    if(value.result.source?.state==='Expired'){find('[data-run-frames]').textContent='Original frame evidence expired. No cached frame payload is displayed.';find('[data-run-download]').textContent='Report access is unavailable because this run evidence expired.';}
-   find('[data-run-detail]').removeAttribute('data-stale');if(!availableCapability201(context))markRunStale();find('[data-run-detail]').querySelector<HTMLElement>('h3')?.focus();find('[data-run-retry]').addEventListener('click',()=>void inspectRun(runId),on);host.querySelector('[data-frames]')?.addEventListener('click',()=>void loadFrames(runId,own),on);host.querySelector('[data-report]')?.addEventListener('click',()=>void download(runId,own),on);host.querySelector('[data-cancel]')?.addEventListener('click',()=>void mutate('run-cancel',url('runs/'+runId+'/cancel'),{}),on);if(value.result.source?.state!=='Expired')mountJournal(runId);message('runs-status','Current result evaluated. Recorded outcomes, current gate and cleanup remain separate.');controls();
+   find('[data-run-detail]').removeAttribute('data-stale');if(!availableCapability201(context))markRunStale();find('[data-run-detail]').querySelector<HTMLElement>('h3')?.focus();bindRetry(runId);
+   host.querySelector('[data-frames]')?.addEventListener('click',()=>void loadFrames(runId,own),on);
+   host.querySelector('[data-report]')?.addEventListener('click',()=>void download(runId,own),on);
+   host.querySelector('[data-cancel]')?.addEventListener('click',()=>{if(currentEvidence(runId,own))void mutate('run-cancel',url('runs/'+runId+'/cancel'),{});},on);if(value.result.source?.state!=='Expired')mountJournal(runId);message('runs-status','Current result evaluated. Recorded outcomes, current gate and cleanup remain separate.');controls();
   }catch(error){if(active()&&own===runDetailGeneration){if(Number((error as any)?.status)===410){expireSelectedRun(runId,own);return;}failed(error,'runs-status','Prior result remains stale. Select this exact run again to retry.');}}
  };
  const loadFrames=async(runId:string,selection:number)=>{
+  if(!currentEvidence(runId,selection)||readingFrames)return;
+  readingFrames=true;controls();
   const panel=find('[data-run-frames]');markFramesStale();message('runs-status','Loading original redacted frames…');
-  try{const value:any=await request(url('runs/'+runId+'/frames'));if(!active()||selection!==runDetailGeneration||runId!==selectedRun)return;
+  try{const value:any=await request(url('runs/'+runId+'/frames'));if(!currentEvidence(runId,selection))return;
    if(!exact(value)||value.format!=='local-ocpp201-frame-document@1'||value.runId!==runId||!Array.isArray(value.items)||value.items.length>4096||value.returnedCount!==value.items.length||!['Available','Incomplete'].includes(value.availability))throw new Error('Original frame inventory is unrecognized.');
    panel.innerHTML=workspaceFramesMarkup201(value,context,runId);
    panel.removeAttribute('data-stale');panel.querySelector<HTMLElement>('h3')?.focus();message('runs-status','Original frame inventory loaded with its exact availability label.');
-  }catch(error){if(active()&&selection===runDetailGeneration&&runId===selectedRun){if(Number((error as any)?.status)===410){expireSelectedRun(runId,selection);return;}failed(error,'runs-status','Prior frames remain stale. Use the same frame action to retry.');}}
+  }catch(error){
+   if(!currentRun(runId,selection))return;
+   if(Number((error as any)?.status)===410){expireSelectedRun(runId,selection);return;}
+   if(denied(error)){forgetProtected();return;}
+   message('runs-status',reason(error)+' Prior frames remain stale. Use the same frame action to retry.',true);
+  }finally{
+   if(currentRun(runId,selection)){readingFrames=false;controls();}
+  }
  };
  const download=async(runId:string,selection:number)=>{
+  if(!currentEvidence(runId,selection))return;
   message('runs-status','Requesting a current entitled original JSON report…');
-  try{const value:any=await request(url('runs/'+runId+'/report'));if(!active()||selection!==runDetailGeneration||runId!==selectedRun)return;if(!exact(value)||value.format!=='local-ocpp201-report@1'||value.run?.id!==runId||value.frames?.runId!==runId||value.frames?.availability!=='Available')throw new Error('The report did not identify complete original evidence for this run.');
+  try{const value:any=await request(url('runs/'+runId+'/report'));if(!currentEvidence(runId,selection))return;if(!exact(value)||value.format!=='local-ocpp201-report@1'||value.run?.id!==runId||value.frames?.runId!==runId||value.frames?.availability!=='Available')throw new Error('The report did not identify complete original evidence for this run.');
    const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'}),href=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=href;anchor.download='ocpp201-run-'+runId+'.json';anchor.click();URL.revokeObjectURL(href);find('[data-run-download]').textContent='Report download requested. The service recorded this export.';message('runs-status','The exact original report was prepared. Check your browser for download completion.',true);
   }catch(error){if(active()&&selection===runDetailGeneration&&runId===selectedRun){if(Number((error as any)?.status)===410){expireSelectedRun(runId,selection);return;}find('[data-run-download]').textContent='No report downloaded.';failed(error,'runs-status','Current export entitlement and retained evidence are required; retry only this explicit export.');}}
  };

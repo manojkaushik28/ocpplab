@@ -28,7 +28,45 @@ class ClientDiscovery(unittest.TestCase):
     self.assertIn(row['ui']['renderer'],routes);self.assertTrue(row['ui']['route'].startswith('/w/{workspaceId}/e/{environmentId}/'))
     if row['ui']['renderer'].endswith(('/station-detail','/run-detail','/session-detail')):self.assertTrue(row['ui']['route'].endswith('/{sessionId}' if op['id'].startswith('sessioncost.') else '/{id}'))
    else:self.assertIsNone(row['ui']['route']);self.assertIsNone(row['ui']['renderer']);self.assertTrue(row['ui']['description'])
-   self.assertEqual(row['mcp']=='excluded: read-only MCP',op['capability']=='write')
+   if op['id'] in {'traceImports.validateCreate','traceImports.projection','traceImports.reviewProjection','traceImports.exportProjection'}:self.assertEqual(row['mcp'],'excluded: local payload privacy')
+   elif op['id'].startswith('assistantHistory.'):self.assertEqual(row['mcp'],'excluded: private human conversation')
+   elif op['id'].startswith('fleetDeployments.'):self.assertEqual(row['mcp'],'excluded: human fleet deployment')
+   else:self.assertEqual(row['mcp']=='excluded: read-only MCP',op['capability']=='write')
+ def test_session_run_filter_is_optional_and_list_only(self):
+  entries={op['id']:op for op in self.catalog['operations']}
+  listing=entries['sessionhistory.list']
+  states=listing['querySchema']['properties']['runState']['enum']
+  self.assertEqual(states,['Queued','Running','Passed','Failed','TimedOut','Cancelled','InfrastructureError','Skipped'])
+  echoed=listing['response']['properties']['query']
+  self.assertEqual(echoed['properties']['runState']['enum'],states)
+  self.assertNotIn('runState',echoed['required'])
+  self.assertEqual(set(echoed['required']),{'stationId','runId','from','to','limit'})
+  for key in ['sessionhistory.get','sessionhistory.export']:
+   self.assertNotIn('runState',entries[key]['query'])
+  openapi=json.loads((ROOT/'packages/clients/openapi.json').read_text())
+  operation=openapi['paths']['/v1/workspaces/{workspaceId}/environments/{environmentId}/session-history']['get']
+  param=next(value for value in operation['parameters'] if value['name']=='runState')
+  self.assertEqual(param['schema'],listing['querySchema']['properties']['runState'])
+  self.assertIn('local-v1.32',self.catalog['supportedClientRevisions'])
+  self.assertIn('local-v1.33',self.catalog['supportedClientRevisions'])
+  transaction=listing['querySchema']['properties']['transactionState']
+  self.assertEqual(transaction['enum'],[
+   'Start failed','Start rejected','Start unconfirmed','Start acknowledged',
+   'Stop failed','Stop unconfirmed','Stop acknowledged','No retained stop acknowledgment'])
+  self.assertEqual(echoed['properties']['transactionState']['enum'],transaction['enum'])
+  self.assertNotIn('transactionState',echoed['required'])
+  for key in ['sessionhistory.get','sessionhistory.export']:
+   self.assertNotIn('transactionState',entries[key]['query'])
+  param=next(value for value in operation['parameters'] if value['name']=='transactionState')
+  self.assertEqual(param['schema'],transaction)
+
+ def test_composed_tombstone_response_requires_closed_complete_variants(self):
+  response=copy.deepcopy(next(op for op in self.catalog['operations']if op['id']=='traceImports.validateCreate')['response'])
+  self.assertTrue(generator.complete_response(response))
+  missing=copy.deepcopy(response);missing['oneOf'][1].pop('required');self.assertFalse(generator.complete_response(missing))
+  opened=copy.deepcopy(response);opened['oneOf'][1]['additionalProperties']=True;self.assertFalse(generator.complete_response(opened))
+  inconsistent=copy.deepcopy(response);inconsistent['oneOf'][1]['required'].pop();self.assertFalse(generator.complete_response(inconsistent))
+  self.assertFalse(generator.complete_response({'required':'record','properties':{'record':{}}}))
  def test_actual_generation_detects_drift_without_rewriting_artifacts(self):
   with tempfile.TemporaryDirectory(prefix='evlab-discovery-') as name:
    root=Path(name);shutil.copytree(ROOT/'packages/contracts',root/'packages/contracts');(root/'node_modules').symlink_to(ROOT/'node_modules',target_is_directory=True)

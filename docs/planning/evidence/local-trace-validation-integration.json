@@ -1,0 +1,239 @@
+{
+  "format": "local-trace-validation-integrated-evidence@1",
+  "recordedOn": "2026-12-28",
+  "status": "PassedFiniteLocalWorkflow_WholeFeaturePartial_NormalNotActivated",
+  "currentSource": {
+    "catalogRevision": "local-v1.30",
+    "operations": 117,
+    "migrationCount": 52,
+    "nativeMain": {
+      "path": ".local/validated-trace-main-v2/control-api",
+      "sha256": "1ec66b6c0a8cae2cef1748f3656b663b0e8ff4b58706ca0e15cbb2750edba293"
+    },
+    "buildMetadata": {
+      "path": ".local/validated-trace-main-v2/control-api.build.json",
+      "sha256": "fb62652fc7c3d3d4f6d705d7df58f07521e8b9e3aafa0cfa730e63b1cf73c20b"
+    },
+    "sourceManifest": {
+      "path": ".local/validated-trace-main-v2/source-pins.json",
+      "sha256": "de9ba91bb7b67cebfef08e5caf4dcdd40d71ece388ccfdadd96fd1f53c269785"
+    },
+    "actualBundleInputs": 348,
+    "pinnedSourceInputs": 404,
+    "migration052Sha256": "588331edbb2e87644c0a9bacbaeae7de49cf658518d908f6c0fd87b5635ae180"
+  },
+  "normalInstallation": {
+    "catalogRevision": "local-v1.28",
+    "operations": 95,
+    "migrationCount": 49,
+    "newBuildActivated": false,
+    "preUpgrade95CredentialContinuity": "NotRun"
+  },
+  "operationScope": [
+    "traceImports.validateCreate",
+    "traceImports.projection",
+    "traceImports.reviewProjection",
+    "traceImports.exportProjection"
+  ],
+  "productBoundary": {
+    "default": "Browser-only envelope review; no raw request",
+    "optIn": "TransientLocalProcessing on trusted local server only with explicit selected baseline",
+    "saved": "Sanitized envelope, allowlisted projection and limited selected local schema report only",
+    "noRawPersistenceOrDigest": true,
+    "noModelOrThirdPartyTransport": true,
+    "newFourMCPDisposition": "ExcludedEvenWithAPIGrant",
+    "schemaSuccessIsNot": "Source authenticity, device effect, test acceptance or certification"
+  },
+  "checkpoints": {
+    "nativeHTTP13": {
+      "status": "Passed",
+      "conditions": 13,
+      "httpRequests": 43,
+      "seconds": 10.947,
+      "identityScope": "Development identities with actual current membership/export SQL",
+      "report": {
+        "path": ".local/qualification/dev007-j9g5pobb/mounted-validated-report.json",
+        "sha256": "b02c8644f3b95944059d7279ae0ff676a3c6ad19f70146ff6b2417f68ebfabca"
+      },
+      "independentCleanup": {
+        "path": ".local/qualification/dev007-j9g5pobb/independent-cleanup.json",
+        "sha256": "f966d7feafe0243ae4d286128a5c2c43d06a8cfb59aa742087ead9fc959402db"
+      },
+      "scope": [
+        "Both selected protocol Heartbeat examples",
+        "Complete cap+1 entity413",
+        "InvalidUTF8400",
+        "Restart and current access",
+        "Old/new key and review separation",
+        "Delete/expiry original-key tombstones",
+        "Owned DB/log privacy census"
+      ],
+      "expiryAttribution": "Declared copied sanitized product with permitted past birth crossing actual DB clock; not a second native-authored trace"
+    },
+    "retainedPG23": {
+      "status": "Passed",
+      "conditions": 23,
+      "report": {
+        "path": ".local/qualification/validated-trace-4v76dv1j/report.json",
+        "sha256": "6102aa459fcf04b8ddb68aaf5ef4eb29053771c93afd27518cfa707fe9c4eb86"
+      },
+      "scope": "Actual private selected schema adapters, original retained storage, digest/birth guards, rollback, exact-PID locks and old delete/expiry cascades; development current authority, no real IAM"
+    },
+    "migration21": {
+      "status": "Passed",
+      "conditions": 21,
+      "report": {
+        "path": ".local/qualification/validated-trace-upgrade-84c932902302/report.json",
+        "sha256": "6ed297673530612c25a45fbd1f5057f8b2a1575e8828de5bd4a990c1e64a8e11"
+      },
+      "scope": [
+        "Fresh52",
+        "49To52",
+        "51To52",
+        "Exact legacy rows and prior migration receipts",
+        "Repeated migration idempotency",
+        "Failed053 atomic rollback"
+      ],
+      "credentialBirthContinuity": "NotEstablishedByMigrationOnly"
+    },
+    "realMFAClients12": {
+      "status": "PassedWithSeparatelyRecordedSubsequentTypeScriptBoundsDelta",
+      "conditions": 12,
+      "typescriptActualConditions": 12,
+      "nativeCLIActualCalls": 9,
+      "manualCredentialsIssued": 3,
+      "manualCredentialsRevoked": 3,
+      "report": {
+        "path": ".local/dev046-journal-iam-qualification/round-95fc32d568d2/report.json",
+        "sha256": "7bd5e04f0d8de66448eb41618e7d7e1e463c5ee92055a505eae9ff02cc4ef394"
+      },
+      "consumer": {
+        "path": ".local/qualification/validated-clients-_ckhiipr/report.json",
+        "sha256": "d6891f64f345f08618fe2cd7f504481fa3a5cd1b12bf62c2cb7cbc7b6db626b6"
+      },
+      "permanentEvidence": "docs/planning/evidence/validated-trace-native-clients-iam.json",
+      "scope": "Actual local Keycloak PKCE/MFA/onboarding/manual grants, Python/current export revocation, TS/nativeCLI, denied new MCP tools and positive old envelope reads",
+      "legacyCredentialAttribution": "This client run minted old-only grants on117; actual pre-upgrade birth is the separate10-checkpoint run"
+    },
+    "actualPreUpgradeBirth10": {
+      "status": "Passed",
+      "conditions": 10,
+      "httpCalls": 22,
+      "seconds": 35.262,
+      "manualCredentialsIssued": 2,
+      "manualCredentialsRevoked": 2,
+      "report": {
+        "path": ".local/dev078-preupgrade-trace-credential/round-30f0c97916d0/report.json",
+        "sha256": "d38065d449f19c30a5565a2ce03d660ef6cd15b405b745d261c23e3ec8ff9340"
+      },
+      "independentCleanup": {
+        "path": ".local/dev078-preupgrade-trace-credential/round-30f0c97916d0/independent-cleanup.json",
+        "sha256": "abb98c20bac643e226ec6e637b12abb24cdf686b3ff74b7dd33baa64f0495033"
+      },
+      "completion": {
+        "path": ".local/dev078-preupgrade-trace-credential/completion.json",
+        "sha256": "9ec0d066c31af65bcc7e0c35872b8f3d008652c71521d7269b5b603ebba566f3"
+      },
+      "oldCatalog": "local-v1.29/113/schema51",
+      "newCatalog": "local-v1.30/117/schema52",
+      "scope": [
+        "Actual old113 six-operation credential birth",
+        "Same owned issuer/database/API port through old shutdown and migration052",
+        "Same literal token old get/list/original key",
+        "Old token new operations403 before malformed-body processing",
+        "Explicit new projection singleton200",
+        "Unchanged original rows/51 receipts and grant ceiling/generation",
+        "Actual provider disable durable revocation and restore old401"
+      ],
+      "ownerDisableAttribution": "Disposable actual local IdP admin-management fixture, not product self-disable UI",
+      "notRun": [
+        "Normal95CredentialBirthContinuity",
+        "EveryOSOrClientCompatibility"
+      ]
+    },
+    "browserV5": {
+      "status": "PassedFinite",
+      "mandatoryPassed": 10,
+      "seconds": 9.257,
+      "delivery": {
+        "path": ".local/qualification/dev007-q3bukwla/delivery-receipt.json",
+        "sha256": "b8864e0e2fa6015c65d7a04f37b25fe628fa8495cffa582c143ed1cc312f83c8"
+      },
+      "resourceReport": {
+        "path": ".local/qualification/dev007-q3bukwla/validated-browser-redirect-resource-report.json",
+        "sha256": "9c1fd030b4e0c7f2c798daf55c5ad1099986715817dc30edfbfa13e8944619cc"
+      },
+      "bodyReport": {
+        "path": ".local/qualification/dev007-q3bukwla/validated-browser-redirect-report.json",
+        "sha256": "83e7537c913ae8b3a4731297fa55341a16cbdbb71d8535011c62c853e3304038"
+      },
+      "siteManifestSha256": "43425ecddf2f2599cc690eb7432372644a2bbb417cf1d3767e9f5b9f6576988c",
+      "identityScope": "Actual installed headless Chrome/frozen native117/freshPG52; development identities/current SQL",
+      "scope": [
+        "Default local review no raw request",
+        "Synthetic request-stage307 refused before native storage",
+        "Manual retry retains original key",
+        "Explicit consent/baseline/raw clear/quarantine",
+        "Actual saved report reopening",
+        "Keyboard both-layer review",
+        "375px and reduced-motion emulation",
+        "Sanitized download",
+        "Current export revoke403 clears",
+        "Deletion and original-key tombstone",
+        "Observed browser storage has no raw sentinel"
+      ],
+      "remoteObservedRequests": 0,
+      "rawOutsideExactOptInObservedWire": 0,
+      "observedModelOrMCPDispatches": 0,
+      "syntheticRedirectAttribution": "One request-stage synthetic307 fulfilled before native server, not a server redirect or OS-level interception proof",
+      "optional200PercentZoom": "NotRun; not included in ten passes",
+      "notRun": [
+        "BrowserRealIAM",
+        "FullATOrWCAG",
+        "FullRenderedContrastMatrix",
+        "OSWideEgressOrStorageCapture",
+        "WholeDiskOrRAMErasure",
+        "ActualProjectionExpiryClockPassage"
+      ]
+    }
+  },
+  "accounting": "Checkpoints overlap and use different declared fixtures; do not sum into a release score. All106 task states remain10Done/55Partial/39NotStarted/2Deferred.",
+  "cleanup": "Each accepted receipt preserves its own source/tool/normal164 checks and owned process, IdP/PG/browser, private-input cleanup. No normal binary/config/database upgrade or publication occurred.",
+  "deviceStartup": {
+    "status": "BlockedBeforeReady",
+    "evidence": "docs/planning/evidence/dev046-native117-idle-diagnostic.json",
+    "phase": "OriginalSupervisorStartup",
+    "fault": "Unavailable",
+    "innerCause": "Unproven",
+    "laterDeviceCommandsFinishJournal": "NotRunOnThatAttempt",
+    "nativeControlTiming": "StillUnqualifiedAtOriginal3s; no deadline increase"
+  },
+  "historicalEvidence": [
+    "docs/planning/evidence/local-trace-validation-preparation.json",
+    "docs/planning/evidence/device-offline-integration.json",
+    "Earlier V4 browser nine mandatory passes remain historical; final V5 ten mandatory passes include redirect denial",
+    "Initial HTTP constructor/incomplete-entity fixture failures and real-MFA client failures remain preserved in their original receipts",
+    "Pre-upgrade launcher syntax failure before any child/service remains preserved"
+  ],
+  "notRun": [
+    "Normal95CredentialBirthContinuity",
+    "NormalRuntimeActivation",
+    "Actual200PercentZoomForThisMountedValidationWorkflow",
+    "FullATOrWCAGAcceptance",
+    "OSWideEgressAndStorageCapture",
+    "EveryPayloadVariantOrProtocolConformance",
+    "AllConsentLifecycleAndOfferedOSClientMatrices",
+    "NativeDeviceCommandWorkflow",
+    "FullTaskOrReleaseAcceptance"
+  ],
+  "successorSourceBoundary": {
+    "evidence": "docs/planning/evidence/trace-credential-expiry.json",
+    "localTransport": "docs/planning/evidence/trace-local-transport.json",
+    "originalCurrentSourceObject": "HistoricalFunctionalV2Checkpoint",
+    "nativeV3": "9105fcd63f2064c0eb39f1eb49bad86524ab36db17dfa6ff85bd5195441fad89",
+    "wholeFunctionalMatrixRepeated": false,
+    "actualDelayedNativeExpiry": "PassedSelectedPostCommitFrontier",
+    "actualExpiryReportSha256": "f2dc9bf654d083cc80925ecd3665bdc3141860794f05dff7a054206f784ce8a6",
+    "earlierFixtureFailureRetained": true
+  }
+}

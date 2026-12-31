@@ -1,0 +1,76 @@
+{
+  "dockerHost": "unix:///Users/manojkaushik/.kiri/run/docker.sock",
+  "images": {
+    "ev-charging-lab-keycloak:26.8.4": "sha256:3104b89aee0b50f2538c9421c62781fc14250ef5eaef73f9ed23cd0c4ecdf4fe",
+    "postgres@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42": "sha256:500e6fec57b004d32e649abd2380a2c38081eb1de0393284fac6ad337f8aecf8",
+    "axllent/mailpit@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721": "sha256:4973fdca9c97d299c8c3698005020a6fb7eba584f766fb9503e101d83068d125"
+  },
+  "externalTools": {
+    "node": {
+      "path": "/Users/manojkaushik/.local/share/fnm/node-versions/v22.23.2/installation/bin/node",
+      "sha256": "18e387c90ab8a8400183e8bdd396376e1e875b91b4c874b894dcade7b35bf572"
+    },
+    "python": {
+      "path": "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11",
+      "sha256": "3cd9c793e46d0df807a7318decd886b28211f02647d3d25a2a337d73fea1e303"
+    },
+    "env": {
+      "path": "/usr/bin/env",
+      "sha256": "dd48d2912b68c69daf057c1ab13fec6001a072d58bad7d1f91e0687025b2b16a"
+    },
+    "docker": {
+      "path": "/Applications/Docker.app/Contents/Resources/bin/docker",
+      "sha256": "3afd9fef319616a55f4ee837ea6dfa3919f8696254c6a3ea421546dbdc9c1198"
+    },
+    "compose": {
+      "path": "/Applications/Docker.app/Contents/Resources/cli-plugins/docker-compose",
+      "sha256": "9849a621c88ece3680c45cda968e6bf75fa9dd38b5f93909338457d966cbcb5a"
+    }
+  },
+  "pgTools": {
+    "initdb": {
+      "path": "/opt/homebrew/Cellar/postgresql@18/18.6/bin/initdb",
+      "sha256": "fbc3a1583cdcf2c2374586b1ba2cf5770c6f6d07458a59abbeed8a32dfda060e"
+    },
+    "pg_ctl": {
+      "path": "/opt/homebrew/Cellar/postgresql@18/18.6/bin/pg_ctl",
+      "sha256": "72cb4f3fabb862716030001dace1ba8a0e52219793d2582f7167eb344fa76dfd"
+    },
+    "pg_dump": {
+      "path": "/opt/homebrew/Cellar/postgresql@18/18.6/bin/pg_dump",
+      "sha256": "a37efa83ffc87752e6e4646fcdcf710520b92d0b7af24f2390e15d1567c9c717"
+    },
+    "postgres": {
+      "path": "/opt/homebrew/Cellar/postgresql@18/18.6/bin/postgres",
+      "sha256": "db04623906717b3f12df02e2285e8f9990c8ebbb1c9be78a4b1f18afb2361425"
+    },
+    "psql": {
+      "path": "/opt/homebrew/Cellar/postgresql@18/18.6/bin/psql",
+      "sha256": "3bfbbf9630870013684bcdfff6b51f9ffa86a141c94e142a538557340f0017e0"
+    }
+  },
+  "inheritedQualifiedResources": {
+    "path": "tests/fixtures/native_journal_iam_http/qualified-resources.json",
+    "sha256": "556c30b38a96d6e8d43cd26614b91436da087994313d46dfd451f117ef310731"
+  },
+  "oldArtifact": {
+    "binary": ".local/device-offline-main/control-api",
+    "sha256": "a34f3d17c1a2cd9fdccbfd9b2077b531ea7aa9d365539bec5956bf02d5d0c5aa",
+    "metadataSha256": "92973d1ef33046505c1040c5f368423e1ef09255ee9814ba6064901d267a793a",
+    "sourceManifestSha256": "0997f9ac54f86f58e937993bb38b201028b8e45f165c6e82efbf073c920a6144",
+    "catalogRevision": "local-v1.29",
+    "operations": 113,
+    "migrations": 51,
+    "sourceManifest": ".local/device-offline-main/source-pins.json"
+  },
+  "newArtifact": {
+    "binary": ".local/validated-trace-main-v2/control-api",
+    "sha256": "1ec66b6c0a8cae2cef1748f3656b663b0e8ff4b58706ca0e15cbb2750edba293",
+    "metadataSha256": "fb62652fc7c3d3d4f6d705d7df58f07521e8b9e3aafa0cfa730e63b1cf73c20b",
+    "sourceManifestSha256": "de9ba91bb7b67cebfef08e5caf4dcdd40d71ece388ccfdadd96fd1f53c269785",
+    "catalogRevision": "local-v1.30",
+    "operations": 117,
+    "migrations": 52,
+    "sourceManifest": ".local/validated-trace-main-v2/source-pins.json"
+  }
+}

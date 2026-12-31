@@ -1,0 +1,372 @@
+{
+  "format": "evlab-controlled-workflows@1",
+  "status": "PassedScopedControls",
+  "reference": {
+    "browser": "159.0.8154.113",
+    "sourceStable": true,
+    "profileRemoved": true,
+    "portsClosed": true,
+    "zoomPercent": 200,
+    "reducedMotion": true,
+    "screen": [
+      1280,
+      900
+    ],
+    "checks": [
+      "Mounted reference fixture editor",
+      "Initial editor",
+      "Authorization selector keyboard focus",
+      "Logical origin keyboard focus",
+      "Logical tick keyboard focus",
+      "Required tick stays empty and invalid",
+      "Empty tick stored as an invalid draft",
+      "Draft awaits explicit review",
+      "Explicit review keyboard focus",
+      "Restored empty tick stays invalid",
+      "Restored editor keyboard focus",
+      "Invalid restored tick",
+      "Corrected logical tick updates JSON",
+      "Reference rules keyboard focus",
+      "Malformed rule marked and described",
+      "Invalid text remains in memory",
+      "Invalid rule text",
+      "Repaired rule updates the original draft",
+      "Selected rejection and timing round trip",
+      "Repaired fixture",
+      "Viewer cannot edit reference fixture",
+      "Retained reference state visible",
+      "Original fixture and state distinct",
+      "Read-only reference observation",
+      "Admitted fixture disclosure",
+      "Admitted fixture expands",
+      "Admitted fixture JSON keyboard region",
+      "Expanded admitted fixture"
+    ],
+    "samples": [
+      {
+        "label": "Initial editor",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 39,
+        "overflow": 0
+      },
+      {
+        "label": "Authorization selector keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Logical origin keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Logical tick keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Explicit review keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Restored editor keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Invalid restored tick",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 40,
+        "overflow": 0
+      },
+      {
+        "label": "Reference rules keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Invalid rule text",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 41,
+        "overflow": 0
+      },
+      {
+        "label": "Repaired fixture",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 41,
+        "overflow": 0
+      },
+      {
+        "label": "Read-only reference observation",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Admitted fixture disclosure",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Admitted fixture JSON keyboard region",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Expanded admitted fixture",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      }
+    ],
+    "report": {
+      "path": "../ocpplab-result-zoom/.local/qualification/dev016-zoom-nyzp34il/report.json",
+      "sha256": "86d2d79a46c612e1abe2e8c15639bd5bdc618bfae1abff477afc30a7fdfb2073"
+    },
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "ActualReferenceExecution",
+      "RealAuthorization",
+      "FullAccessibility"
+    ],
+    "source": "4fd602d02788d6f411c9893e793a8173dcbe802c",
+    "integratedCommit": "1b107282334c9a7f70596283f6eee1c32ff5ff13",
+    "draftRegression": {
+      "path": ".local/qualification/dev042-recovery-a98765bba474/report.json",
+      "sha256": "6a61f3da41672170b2dff4a5807d3fee7db566a132b8beeb9c096d6162785a4a"
+    },
+    "draftControls": 29,
+    "scope": "A blank required tick survived draft review. The editor linked invalid rules to a repair message. A viewer inspected the retained state and original fixture without a write."
+  },
+  "inventory": {
+    "browser": "159.0.8154.113",
+    "sourceStable": true,
+    "profileRemoved": true,
+    "portsClosed": true,
+    "zoomPercent": 200,
+    "reducedMotion": true,
+    "screen": [
+      1280,
+      900
+    ],
+    "checks": [
+      "Mounted scoped fleet list",
+      "Fleet and source summaries",
+      "Station link retains the inventory query",
+      "Rejected cursor marks prior inventory stale",
+      "Keyboard restart focus",
+      "Fresh page preserves filters and partial total",
+      "Refreshed inventory",
+      "Denied read clears earlier rows and source summaries"
+    ],
+    "samples": [
+      {
+        "label": "Fleet and source summaries",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 8,
+        "overflow": 0
+      },
+      {
+        "label": "Keyboard restart focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Refreshed inventory",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 8,
+        "overflow": 0
+      }
+    ],
+    "report": {
+      "path": ".local/qualification/dev047-zoom-_xbbn32z/report.json",
+      "sha256": "14b01d106f918e3c66f7916a2cec09394da0413631003a41cbb35135986b9130"
+    },
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "LiveCursorExpiry",
+      "FullAccessibility"
+    ],
+    "commit": "def16f701b976270491ab91e51009277a9940618",
+    "scope": "Station navigation retained the inventory query. A rejected cursor exposed explicit keyboard recovery. Refresh kept the original filters and a denied read cleared stale information.",
+    "handlerChecks": {
+      "test": "tests/site_cursor_test.py",
+      "fleet": 5,
+      "site": 6,
+      "controlledClockAndCapacity": true
+    },
+    "returnChecks": {
+      "test": "tests/ocpp201_console_return_test.py",
+      "moduleControls": 6,
+      "scope": "Scoped station and site query continuity, without resuming an old cursor. No live sign-in."
+    }
+  },
+  "ci": {
+    "browser": "159.0.8154.113",
+    "sourceStable": true,
+    "profileRemoved": true,
+    "portsClosed": true,
+    "zoomPercent": 200,
+    "reducedMotion": true,
+    "screen": [
+      1280,
+      900
+    ],
+    "checks": [
+      "Mounted run result",
+      "Caller provenance and verification boundary",
+      "Exact CI labels",
+      "Failed gate preserved",
+      "CI provenance with long metadata",
+      "Long metadata wraps without horizontal clipping"
+    ],
+    "samples": [
+      {
+        "label": "CI provenance with long metadata",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "fields": [
+          {
+            "width": 518,
+            "scroll": 518
+          },
+          {
+            "width": 518,
+            "scroll": 518
+          },
+          {
+            "width": 518,
+            "scroll": 518
+          },
+          {
+            "width": 518,
+            "scroll": 518
+          }
+        ]
+      }
+    ],
+    "report": {
+      "path": ".local/qualification/dev039-zoom-3pynybw2/report.json",
+      "sha256": "124939fbb985b40a3cc9a962d96e518f70fe3b39df55970ab2f2f14b0c547751"
+    },
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "LiveRunExecution",
+      "CleanupEffects",
+      "FullAccessibility"
+    ],
+    "source": "110a6c87cbdd71d33d0fb53c73d4ad7c0b47b5ea",
+    "scope": "Mounted run with controlled caller-supplied CI metadata and a failed gate. All four values were visible without clipping at 200% zoom. No writes.",
+    "exampleChecks": {
+      "report": {
+        "path": ".local/qualification/dev039-ci-examples-4f2f7a83bebd/report.json",
+        "sha256": "7b93e3a30bf7162d0b61502bcf51fc27b01eecc2ffeca9684bdcc7cf4c7eee27"
+      },
+      "test": "tests/local_ci_examples_test.py",
+      "pythonSdk": 8,
+      "typescriptSdk": 8,
+      "cliHelper": 3,
+      "publicGuide": 1,
+      "strictTypes": true,
+      "notRun": [
+        "NativeCLIExecution",
+        "ServerCIDeduplication",
+        "CurrentIAM",
+        "HostedCodeHostVerification",
+        "InstalledPackageOrOSMatrix"
+      ],
+      "scope": "Explicit replay compared request equality. The examples retain the original admission receipt and observe it without resubmission. No native runner or server deduplication was exercised."
+    }
+  }
+}

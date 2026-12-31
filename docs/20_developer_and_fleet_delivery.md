@@ -12,6 +12,10 @@ Only a token hash, display suffix, owner, environment, expiry, role ceiling, gra
 
 `GET /v1/catalog` describes implemented environment operations. `packages/contracts/catalog.ts` is canonical. Build generation produces `packages/clients/operations.json`, `openapi.json`, `parity.json` and operation definitions for the two SDKs. Account/membership administration and selected maintenance operations are deliberately excluded from generic machine clients. Planned protocols are not advertised as implemented operations.
 
+## Local quickstarts
+
+Start with the [Python and TypeScript clients](quickstarts/local-sdk.md), [read-only MCP](quickstarts/local-mcp.md) or [managed skill pack](quickstarts/local-skills.md). Each guide includes setup, access failure and cleanup steps.
+
 ## Python and TypeScript clients
 
 Local packages are in `packages/clients/python` and `packages/clients/typescript`; they have not been published to a package registry. Python 3.11 and the current local TypeScript/Node test environment were exercised. Other supported runtimes require qualification before a release claim.

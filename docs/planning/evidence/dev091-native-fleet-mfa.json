@@ -1,0 +1,190 @@
+{
+  "format": "evlab-native-fleet-mfa@1",
+  "scope": "One new disposable workspace with an actual Keycloak MFA administrator. Native Perry, PostgreSQL schema 054, worker enabled, scheduler, retention, assistant and webhook workers disabled.",
+  "status": "PassedScopedConfigurationCreation",
+  "source": "f0e85897ab8e6aa2f7c9f08418c9d9e4050f1280",
+  "nativeArtifact": {
+    "binary": ".local/device-integrated-main-v7/control-api",
+    "sha256": "d1a900d45af0b0b0e5b11774765cd7f9a16c8cae63b6d55a0318eaa9fc3afe7f",
+    "metadataSha256": "ed91a51692f8a6e8a3fdbfb3cabac0817f21cac889a24a19886ecbf7a9652934",
+    "sourceManifest": ".local/device-integrated-main-v7/source-pins.json",
+    "sourceManifestSha256": "933e67d3130e4f926370ef5cfdcfdf3637b37562481f2aa3fe5f5e0d77b54dc6",
+    "catalogRevision": "local-v1.32",
+    "operations": 133,
+    "migrationCount": 54
+  },
+  "owner": {
+    "path": ".local/dev091-native-fleet-auth/round-d5c8f755a7cd/report.json",
+    "sha256": "dcf31502825141d0aa3d85e0e2a9b05da68ed04edde1465fe790e2049f0637e9"
+  },
+  "preflight": {
+    "path": ".local/dev091-native-fleet-auth/preflight.json",
+    "sha256": "a30d92120c437a9ddb7263d9f258f0344fe1dd74c97f8b1790481824beb6b0ca"
+  },
+  "fixture": [
+    {
+      "path": ".local/dev091-native-fleet-auth/owner.py",
+      "sha256": "f41d422136ee44f798aa37281edb2e59f67ff7f7ca348247a1b2f464038a5d8b"
+    },
+    {
+      "path": ".local/dev091-native-fleet-auth/consumer.py",
+      "sha256": "be98a8703068dc41439a6ee24938a1677748865d6adc87b8ad9ce849c539475e"
+    },
+    {
+      "path": ".local/dev091-native-fleet-auth/resources.py",
+      "sha256": "d9daef8698b58d0cdae3f882fb964186ebdc5e117d2fcd7b4ba4ff7d7b1658cc"
+    }
+  ],
+  "sourcePins": 604,
+  "seconds": 35.153,
+  "cases": [
+    "ExactNativeArtifactsKiriAndCachedImages",
+    "ActualOwnedDurable54AndNative133",
+    "ActualMFAAndCatalog133",
+    "FreshVirtualSiteAndHuman",
+    "CapacityBoundAndPreview",
+    "SameKeyAndReservationConflict",
+    "CompleteThreeConfigurationsNoConnections",
+    "CompletedJobProtected"
+  ],
+  "http": [
+    {
+      "purpose": "ActualMFASession",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "NewCatalog133",
+      "status": 200,
+      "code": null
+    },
+    {
+      "action": "POST organizations",
+      "status": 201
+    },
+    {
+      "action": "POST sites",
+      "status": 201
+    },
+    {
+      "action": "POST preview",
+      "status": 400
+    },
+    {
+      "action": "POST preview",
+      "status": 200
+    },
+    {
+      "action": "POST deployments",
+      "status": 202
+    },
+    {
+      "action": "POST deployments",
+      "status": 202
+    },
+    {
+      "action": "POST deployments",
+      "status": 409
+    },
+    {
+      "action": "POST deployments",
+      "status": 409
+    },
+    {
+      "action": "GET detail",
+      "status": 200
+    },
+    {
+      "action": "GET detail",
+      "status": 200
+    },
+    {
+      "action": "GET detail",
+      "status": 200
+    },
+    {
+      "action": "GET detail",
+      "status": 200
+    },
+    {
+      "action": "GET detail",
+      "status": 200
+    },
+    {
+      "action": "GET detail",
+      "status": 200
+    },
+    {
+      "action": "GET detail",
+      "status": 200
+    },
+    {
+      "action": "GET detail",
+      "status": 200
+    },
+    {
+      "action": "POST preview",
+      "status": 200
+    },
+    {
+      "action": "POST stop",
+      "status": 409
+    }
+  ],
+  "result": {
+    "uniqueVirtualStations": 3,
+    "connectionState": "NeverConnected",
+    "onlineReservations": 0,
+    "runs": 0,
+    "originalReceiptReplay": true,
+    "conflictingRequests": 2,
+    "completedJobStopStatus": 409
+  },
+  "sourceInputsUnchanged": true,
+  "protected164Unchanged": true,
+  "toolsUnchanged": true,
+  "cleanup": {
+    "newApi": {
+      "groupGone": true,
+      "listenerAbsent": true
+    },
+    "identity": {
+      "containersRemoved": true,
+      "volumesRemoved": true,
+      "networksRemoved": true,
+      "listenersAbsent": true,
+      "privateIdentitySettingsRemoved": true,
+      "ownDockerConfigRemoved": true
+    },
+    "pgStatusBeforeDelete": 3,
+    "database": {
+      "stopped": true,
+      "dataRemoved": true,
+      "socketRemoved": true,
+      "listenerAbsent": true
+    }
+  },
+  "independentCleanup": {
+    "portsAbsent": true,
+    "groupsGone": true,
+    "identityLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "databaseDataAbsent": true,
+    "socketAbsent": true
+  },
+  "notRun": [
+    "NormalInPlaceUpgrade",
+    "PhysicalConnections",
+    "NativeDeviceActions",
+    "EveryAuthorityAndRetryState",
+    "FullReleaseAcceptance",
+    "NormalRuntimeReplacement",
+    "NativeLocalV1.33",
+    "BrowserOnThisArtifact",
+    "FullWorkerRecoveryMatrix",
+    "OnlineBoot"
+  ]
+}

@@ -1,0 +1,12 @@
+/** Parse and write two ignored diagnostic copies. Never execute an application. */
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {fileURLToPath} from 'node:url';
+import {instrumentRuntime} from './transform.mjs';import {instrumentMain} from './main_transform.mjs';
+const need=(v,c)=>{if(!v)throw Error(c);},sha=v=>crypto.createHash('sha256').update(v).digest('hex');
+const [baseRaw]=process.argv.slice(2),base=path.resolve(baseRaw??'');need(process.argv.length===3&&path.basename(base)==='device-integrated-main-boot-v8'&&path.basename(path.dirname(base))==='.local','OWN_DIAGNOSTIC_GRAPH_REQUIRED');
+const graph=path.join(base,'graph'),api=path.join(graph,'apps/api'),here=path.dirname(fileURLToPath(import.meta.url)),proof={};
+for(const [name,transform]of [['device201/runtime.ts',instrumentRuntime],['main.ts',instrumentMain]]){const p=path.join(api,name),before=fs.readFileSync(p,'utf8'),result=transform(before);fs.writeFileSync(p,result.text);proof[name]={...result.proof,manifest:result.manifest};}
+const observer=fs.readFileSync(path.join(here,'observer.ts'),'utf8'),rawExport=fs.readFileSync(path.join(here,'export.ts'),'utf8');need(rawExport.split("from './observer'").length===2,'ONE_OBSERVER_IMPORT_REQUIRED');const exported=rawExport.replace("from './observer'","from './boot-timing-observer'");
+for(const [name,text]of [['boot-timing-observer.ts',observer],['boot-timing-export.ts',exported]]){const p=path.join(api,'device201',name);need(!fs.existsSync(p),'FRESH_OBSERVER_LEAF_REQUIRED');fs.writeFileSync(p,text);proof[name]={sha256:sha(text),originalSha256:sha(name==='boot-timing-observer.ts'?observer:rawExport),fixtureOnly:true};}
+proof.singleton={runtime:path.join(api,'device201/boot-timing-observer.ts'),export:path.resolve(api,'device201','./boot-timing-observer.ts'),samePhysicalPath:true};need(proof.singleton.runtime===proof.singleton.export,'SAME_OBSERVER_SINGLETON_REQUIRED');
+proof.output={sink:'Existing owned0600 main-private.log',trigger:'Original closed RuntimeBoot/RuntimeMessageTimeout after original fixed log write',maximumMarkerBytes:4096,maximumLogBytes:1048576,successExport:'NotRun',inFlightBootLogging:false};
+fs.writeFileSync(path.join(base,'transformation-proof.json'),JSON.stringify(proof,null,2)+'\n',{flag:'wx',mode:0o600});console.log(JSON.stringify({status:'SourceCopiesOnly',changedOriginalModules:2,newObserverLeaves:2,sameSingleton:true}));

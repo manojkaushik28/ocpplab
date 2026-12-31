@@ -1,0 +1,117 @@
+{
+  "format": "evlab-local-guide-search-and-reviewed-replay@1",
+  "source": "b218b6a",
+  "sourceCatalog": "local-v1.33/133/schema054",
+  "runtime": "Whole local API under Node test tooling, Chrome, owned disposable Keycloak MFA Administrator and PostgreSQL. No device, model or worker used.",
+  "owner": {
+    "path": ".local/dev088-compare-browser/round-ce194c0b64b7/report.json",
+    "sha256": "9afab5c17a0b8c7e71fe16378ccce08c5c70f01d56c74ca6bcb92f74a85924dd"
+  },
+  "browser": {
+    "path": ".local/dev088-compare-browser/round-ce194c0b64b7/browser-report.json",
+    "sha256": "75a8526e7e756983a36f628024f2697749a625cf0e9e6640594f872cb7901b35"
+  },
+  "fixture": [
+    {
+      "path": ".local/dev088-compare-browser/owner.py",
+      "sha256": "dec2a5539e75970a9799926897745af993960ddcd3f5ee3245b5c20cdac58325"
+    },
+    {
+      "path": ".local/dev088-compare-browser/browser.mjs",
+      "sha256": "952d881a8763b5f6b78b2ae6b9e9dcdd3f64ed8b3b6f46451738699d9723b99e"
+    },
+    {
+      "path": ".local/dev088-compare-browser/current-main.cjs",
+      "sha256": "bb9e5c0e89eb1eb3def06b64878edc019e7bf3a60612dc1d28523415d78d8943"
+    }
+  ],
+  "site": {
+    "path": "../ocpplab-compare-integration/dist/site-manifest.json",
+    "sha256": "1c4a5f2e19b3a9722f462f3da99185e40a7e4c4615b17b3dda8b408d30ed0fba"
+  },
+  "assets": [
+    {
+      "path": "../ocpplab-compare-integration/dist/docs/index.html",
+      "sha256": "4308132567ba22e40d8e37ff574633ded1be07d19f76cdf41ffcc9b9ab9f7c7f"
+    },
+    {
+      "path": "../ocpplab-compare-integration/dist/assets/apps/website/src/guide_search.js",
+      "sha256": "2797f7ffca276588a20d63d830d5393497826af32acabb35ba01ccfe2bead671"
+    },
+    {
+      "path": "../ocpplab-compare-integration/dist/assets/apps/console/offline_trace_workspace.js",
+      "sha256": "51a058d195bbfe2d4e4b79c344659f27dc7abbd250ed9f64bf16e6c2ba4014cc"
+    },
+    {
+      "path": "../ocpplab-compare-integration/dist/assets/packages/contracts/trace_replay_comparison.js",
+      "sha256": "ea6d233a776d8f1e1504ed32758dc34e2736b3aa2de3428cece0ec2650b3a6a4"
+    }
+  ],
+  "sourcePins": 440,
+  "seconds": 52.615,
+  "search": {
+    "source": "95cb49cec70a4c7fbb39dff61717e7c23d7ac0a3",
+    "publicGuideCount": 20,
+    "staticChecks": 3,
+    "handlerCases": 5,
+    "browserChecks": [
+      "public guide search and twenty entries",
+      "available #guide-query",
+      "CLI matches its real guide link",
+      "result announcement focus",
+      "available [data-guide-reset]",
+      "reset restores guides and field focus",
+      "visible empty state",
+      "Escape clears the empty state",
+      "public guide mobile layout"
+    ],
+    "scope": "CLI match, keyboard focus, clear, empty and Escape, 375 px layout. No extra requests during filtering."
+  },
+  "replay": {
+    "source": "bcac4bf00c977413809581cd205bf0bc2914ae6a",
+    "focusedCases": 17,
+    "existingWorkspaceCases": 30,
+    "readerCases": 7,
+    "review": "Two recorded heartbeat events, prepared as a reviewed sanitized envelope in an owned workspace.",
+    "browserChecks": [
+      "real MFA and saved reviewed trace",
+      "available button[aria-label^=\"Open saved trace\"]",
+      "scoped reviewed record",
+      "available [aria-label=\"Offline replay comparison\"] button:first-of-type",
+      "same two complete final states",
+      "available [aria-label=\"Offline replay comparison\"] button:nth-of-type(2)",
+      "explicit scoped export complete",
+      "available button[aria-label^=\"Open saved trace\"]",
+      "reopened reviewed record has no previous result",
+      "mobile trace comparison layout",
+      "saved comparison recomputed and verified"
+    ],
+    "download": {
+      "path": ".local/dev088-compare-browser/round-ce194c0b64b7/comparison/trace-replay-comparison.json",
+      "sha256": "d2f74ae5c348a0ad9c04e884817f749319dfa4db516dd0dbe046e48de0126be2"
+    },
+    "exportRequests": 1,
+    "readRequests": 3,
+    "extraRequestsDuringSearchComparisonAndVerification": 0,
+    "actualDeviceRuns": 0,
+    "stations": 0,
+    "scope": "Local replays and manifest verification use no requests. Opening the trace and exporting the manifest require fresh scoped HTTP reads."
+  },
+  "cleanup": {
+    "node": true,
+    "chrome": true,
+    "preview": true,
+    "api": true,
+    "identity": true,
+    "database": true
+  },
+  "protected164Unchanged": true,
+  "sourceInputsUnchanged": true,
+  "notRun": [
+    "OSWideEgress",
+    "NativePerryWithNewSource",
+    "FullAssistiveTechnology",
+    "Actual200PercentZoom",
+    "FullReleaseAcceptance"
+  ]
+}

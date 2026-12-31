@@ -6,25 +6,28 @@ Status: Approved for implementation by the user in this conversation on 2026-12-
 
 ## Visual system
 
-The user's Codex screenshot direction on 2026-12-24 supersedes the earlier green primary palette. Apply **codex-neutral@1** across the public website, signed-in platform and offline documentation viewer. This is an original EV Lab interface using the supplied screenshot as a visual reference; keep our product name, routes, capabilities and terminology.
+The December 29 references guide spacing, type scale, navigation and account settings. The workspace uses linked summaries, visible filter counts and status labels to connect each observation to its source. EV Lab uses its own icon, system sans-serif lettering, station and evidence workflows. The supplied reference shows light mode. The dark palette below is an EV Lab design choice. The browser and offline viewer use the same base colors.
 
-| Token | Light | Dark | Purpose |
+| Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| Canvas / sidebar | #F9F9F9 | #181818 | Quiet neutral page and navigation surfaces |
-| Content surface | #FFFFFF | #212121 | Panels, inputs and dialogs |
-| Primary text / action | #202020 | #F0F0F0 | Text, icons and primary actions |
-| Secondary text | #666666 | #ADADAD | Supporting copy and section labels |
-| Subtle border | #DEDEDE | #3D3D3D | Panel boundaries and dividers |
-| Selected row | #E5E5E5 | #343434 | Active navigation and selection |
-| Hover / code | #F0F0F0 | #2B2B2B | Gentle feedback and code surfaces |
-| On primary | #FFFFFF | #181818 | Primary-button text with explicit paired contrast |
-| Input border | #898989 | #808080 | Visible control boundary independent of panel borders |
+| Canvas | #F7F8F9 | #181A1D | Background behind content |
+| Sidebar | #F2F3F4 | #1C1E21 | Navigation rail |
+| Surface | #FFFFFF | #222428 | Main content and fields |
+| Raised | #FFFFFF | #2B2E33 | Cards and dialogs |
+| Text | #1B1E22 | #F1F3F5 | Headings, labels and icons |
+| Secondary | #5D6166 | #B2B6BC | Help text and supporting values |
+| Divider | #E1E3E5 | #3C4046 | Rows and section boundaries |
+| Selected | #E4E6E8 | #383C42 | Current destination |
+| Hover | #EDEFF1 | #30343A | Pointer feedback |
+| Primary action | #212529 | #F0F2F4 | Buttons and links |
+| On primary | #FFFFFF | #1B1E22 | Button text |
+| Field edge | #7E8389 | #858B93 | Input boundary |
+| Keyboard focus | #3165A6 | #94BFFF | Outline on the focused control |
+| Code | #F2F4F6 | #1B1D21 | Payloads and examples |
 
-Green is reserved for meaningful success/charging states. Red and amber remain semantic error/warning colors; always include text. Do not use green for primary actions, ordinary links, navigation selection or focus. Use a three-pixel neutral focus ring with four-pixel offset. Links in running prose remain underlined.
+Use the system sans-serif stack for text and the EV Lab wordmark. Use monospace for payloads, code and identifiers. The single-line 22 px name uses weight 650 with tight letter spacing and sits next to the approved 30 px icon. At narrow widths use an 18 px name and 24 px icon. Reserve green, red and amber for status and pair each color with text. Use a 2 px focus outline with a 2 px offset, reduced to 1 px for form fields. The active invalid field uses the error color. Keep links in running text underlined.
 
-Use the system sans-serif stack for controls and body text, monospace for payloads/identifiers and a restrained system-serif product wordmark inspired by the screenshot's title. Public body text is 16–18 px; console body/navigation is 14–15 px. Use sentence case, regular-weight navigation and clear heading/description hierarchy. Spacing uses 4/8/12/16/24/32/48/64 px. Controls and selection rows have approximately 10 px corners; panels 12 px. Favor flat surfaces and thin dividers over tinted backgrounds, gradients and large shadows.
-
-The desktop platform has a roughly 264 px off-white sidebar: product identity, New station and Search evidence actions, grouped existing destinations, then a bottom-anchored account control. Use original 20 px line icons and 40–44 px navigation targets. Only available product screens appear. Sidebar navigation scrolls independently on short windows, while account access stays reachable. Workspace/environment context stays in the compact top bar. Preserve the existing mobile section selector and account link; do not copy Codex-specific library/plugins/subscription items that have no product equivalent.
+The desktop console has a 276 px rail with a station shortcut, grouped navigation and a bottom account control. Use 18 px line icons, 14 px labels and 38 px minimum rows. The active row has a soft blue background and a trailing vertical marker. Show the person's name and role on separate lines. Keep the name available to assistive technology when visually truncated. The navigation scrolls independently. At 801–1050 px use a 240 px rail. At 800 px and below keep the section selector, account and theme controls accessible in the top area.
 
 Share tokens, buttons, labeled fields, menus, tabs, badges, tables, alerts, dialogs, drawers, code panels and loading/empty/error/success states across public previews and the console. Shared components must not couple a public synthetic fixture to private APIs. Per-release capability labels come from a public allowlist, not from navigation presence.
 
@@ -60,11 +63,18 @@ Provide Play/Pause, Step and Reset. Stop on completion. Respect reduced-motion p
 
 ## Operational screen layouts
 
+Use the neutral canvas behind raised panels, subtle borders and restrained shadows. Keep the compact workspace header and visible environment switcher. Use blue for navigation selection and interactive emphasis, with #255C99 on #EDF5FF in light mode and #98C7FF on #23364B in dark mode. Reserve the dark primary action for the next task. Include text alongside status colors.
+
+The overview counts only the loaded virtual stations. Distinguish Ready, Connecting, Check connection and Idle. The station counts filter the table and combine with name or ID search. The connection bar summarizes the same loaded records. Expose the first-page limit when another page exists. A filtered empty list offers a clear route back to All stations. The full inventory keeps its own server filters.
+
+Run history filters the current page by execution state. Show the count per group and the number visible on this page. Keep cleanup and evidence gate separate from execution. A failed, timed-out or infrastructure-error run belongs in Needs review. The filter never changes the selected workspace or submits a run. Keep pagination and refresh available even for an empty filter.
+
+
 Private route prefix remains `/w/:workspace/e/:environment`; preserve workspace/environment/target context, filters and evidence selection. Desktop navigation collapses on mobile. Frame drawers become full detail routes with a return link. Do not expose Routing/Roaming as active R0 areas.
 
 | Screen | Content and action |
 | --- | --- |
-| Overview | Environment, connections, active/recent runs and Run seeded check; metrics link to records |
+| Overview | Workspace and environment, loaded station counts by connection, searchable station table, fleet inventory, test runs and evidence links |
 | Onboarding/create station | Environment → generic model/protocol → internal target → review; inline quota and field feedback |
 | Charging/stations | Shared inventory components, search/filter, source, connection, connector state, protocol and last seen; avoid duplicate unexplained destinations |
 | Station detail | Identity, connection/target, connectors, active/recent session and messages; run suite and filtered trace links |
@@ -95,13 +105,13 @@ Target WCAG 2.2 AA. Check keyboard first-run and evidence navigation, visible fo
 
 ## Screenshot-direction implementation checks
 
-Verify shared light/dark tokens, neutral primary buttons and selected rows, accessible control/focus contrast, sidebar groups and account placement. Review public homepage, real-data console and offline viewer at desktop and 390/320 px widths. Keep keyboard navigation, loading/error recovery, table/code scrolling and reduced-motion behavior. Actual 200% zoom remains a separate unexecuted acceptance item until verified in a browser; changing CSS dimensions does not establish zoom support.
+Verify shared light/dark tokens, neutral actions, keyboard focus, inline errors, sidebar groups and account placement. Review public homepage, real-data console and offline viewer at desktop and 390/320 px widths. Keep keyboard navigation, loading/error recovery, table/code scrolling and reduced-motion behavior. Actual 200% zoom remains a separate unexecuted acceptance item until verified in a browser; changing CSS dimensions does not establish zoom support.
 
 ## Offline protocol editing
 
 The signed-in playground uses schema-derived required fields, collapsible optional fields and labelled nested JSON editors. Field/JSON synchronization is explicit; edits clear stale verdicts. Error summaries focus and link to the edited source, and long nested paths wrap at 320 pixels. Saved synthetic examples state that user input is unredacted and do not claim captured evidence or execution. Keep the private 28-request schema catalog distinct from the seven-action internal runtime and the public envelope-only synthetic preview.
 
-DEV-033 tightens light secondary text from #686868 to #666666 so it also clears 4.5:1 on the selected #E5E5E5 surface; the neutral palette and semantic status colors remain unchanged. Token arithmetic is supplementary to rendered/state review.
+DEV-033 checks supporting text on the selected surface, keyboard focus and control edges in each theme. Token arithmetic is supplementary to rendered/state review.
 
 ## Fleet inventory query and source states
 
@@ -143,16 +153,26 @@ Tariff authoring, exact connector binding, authored arithmetic examples and reta
 
 Show the Known total and component breakdown before quantity/capture summaries. Collapse source-basis, component-state and exact-JSON inspectors by default. Keep long original fingerprints inside the 390px card, visually separate secondary summary text and keep wide arithmetic tables in named keyboard-scrollable regions. Use compact 20px panel headings, 24px desktop and 16px mobile padding and the existing neutral tokens. Focused actual 390px and 200% browser checks are recorded in DEV-053 evidence; complete AT/contrast/motion/roles/states acceptance remains open.
 
-## Shared component baseline: codex-neutral@2
+## Shared component baseline
 
 The owner-approved standalone icon `apps/website/public/brand/ev-lab-icon-v2.png` is the product mark and favicon. It contains no lettering. The adjacent EV Lab name is a separate accessible brand label. Render the original alpha silhouette through a current-color mask for light/dark themes; do not recreate or substitute another mark.
 
-The Codex screenshot supplies visual direction, not an exact proprietary component/font specification. Use the native system sans-serif stack for interface text, fields, menus and buttons; reserve monospace for code and explicitly marked JSON editors. Retain the restrained serif brand label visible in the reference. Do not claim an exact Codex font match or bundle an unlicensed font.
+Use the single EV Lab wordmark on the website, console, identity pages and offline viewer. The portal follows the system theme until the user selects a preference. Show a moon to switch to dark and a sun to switch to light. The separate Keycloak origin follows system appearance. The offline viewer stores its own preference.
+
+### Account and organization setup
+
+Sign-in combines a short product introduction, a dedicated access panel and links to the demo, the sample report and the quickstart. At widths up to 800 px, stack the access panel before the links. Show enabled providers only. Leave password entry and recovery to Keycloak. Use a single heading with a short introduction on workspace selection, invitations, organization setup and account settings. Center the content in a column up to 760 px wide. On the account page, group the signed-in name and email under Details and two-factor authentication under Security. Use thin row dividers, right-aligned values at desktop widths and stacked rows at 620 px and below. Keep profile edits and authenticator management in Keycloak. Use the current account response for all values.
+
+On `/onboarding` use a single 512 px column with the EV Lab mark, theme control and sign out. Show four labelled progress segments for Organization, Workspace, Team and Finish. Mark the current step with `aria-current="step"` and move focus to its heading. At widths up to 480 px, wrap the progress indicator into two rows and stack email and role fields. Use the shared light and dark tokens, a full-width primary action and quiet secondary controls.
+
+Keep labels visible above 44 px controls. Show errors beneath each associated field and focus the first invalid control. Validate names at 2–120 trimmed characters and accept two-letter country codes. Preserve the account-scoped draft and original request key across navigation and administrator MFA. After an uncertain create response, lock the submitted details and offer an explicit retry of the same request. On a confirmed validation error, return to the relevant step and allow corrections.
+
+The Team step offers optional private invitation links. Show the recipient and role, make each link individually copyable and explain that the sender shares it privately. Finish shows the workspace address returned by the service and an Open workspace action. Use the current lab access model. Commercial plan selection and payment depend on D06.
 
 Shared fields have 42px minimum height, 10px corners, visible neutral boundaries and labels; checkbox/radio controls remain compact rather than inheriting full-width text-input styling. Invalid fields pair semantic borders with text errors; disabled controls retain legible labels. Use native input/select/textarea/button elements, fieldset/legend for related choices, and associated labels/error descriptions. Placeholder text never replaces a label.
 
 Dialogs use native modal dialog/showModal, an accessible heading, explicit close control, contained scrolling, 18px corners (16px on narrow screens), quiet backdrop and compact spacing. Preserve Escape, focus containment and return to the opener. Forms keep primary/secondary actions grouped and avoid closing on failed submission. Narrow dialogs remain inset and readable; larger inspection workflows may use an explicitly labelled full-screen variant. Never replace semantic controls with clickable generic divs.
 
-Workspace navigation groups actual destinations into Workspace, Explore and Manage with consistent 20px decorative line icons, regular-weight labels, rounded selected rows and a bottom account control. Every available destination, including Offline trace replay, must appear in desktop and mobile navigation. Keep mobile/desktop labels and selected states aligned. No Codex-specific Plugins/Library destinations are invented.
+Workspace navigation groups actual destinations into Operations, Testing, Evidence, Configuration and Workspace with consistent 18px decorative line icons, regular-weight labels, rounded selected rows and a bottom account control. Every available destination, including Offline trace replay, must appear in desktop and mobile navigation. Keep mobile/desktop labels and selected states aligned. Use EV Lab destinations and permissions.
 
 Acceptance: inspect branded header/sidebar/favicon, representative text/JSON/checkbox fields, a modal open/close cycle, keyboard focus, light/dark themes and narrow layouts. Source/token checks are not a claim that every existing screen or assistive-technology combination is qualified.

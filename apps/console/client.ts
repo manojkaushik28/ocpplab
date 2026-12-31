@@ -1,4 +1,6 @@
-import {mountOfflineTrace,type OfflineTraceView} from './offline_trace.js';
+import {mountTraceWorkspace,type TraceWorkspaceView} from './offline_trace_workspace.js';
+import {deviceWorkflowScreen,bindDeviceWorkflow} from './device_workflow.js';
+import {deviceJournalParentScreen,bindDeviceJournalParent,type DeviceJournalParent} from './device_journal_parent.js';
 import {testTariffsScreen,bindTestTariffs} from './test_tariffs.js';
 import {authorizationScreen,bindAuthorizationCatalog} from './authorization_catalog.js';
 import {investigationShell,bindInvestigation} from './station_investigation.js';
@@ -11,7 +13,7 @@ import {formSubmission} from '../../packages/ui/form_submission.js';
 import {offlineScreen,bindOffline} from './playground.js';
 import {schedulesScreen,bindSchedules} from './schedules.js';
 import {analyticsScreen,sessionsScreen,bindInsights} from './insights.js';
-import { modelScreen, siteScreen, metadataForm, bindCatalog } from './catalog.js';
+import { modelScreen, siteScreen, metadataForm, bindCatalog, bindStationChoices } from './catalog.js';
 import { developerScreen, bindDevelopers } from './developers.js';
 import { teamScreen, bindTeam } from './team.js';
 import { authRequest, signOut, accountSecurity } from './auth.js';
@@ -21,20 +23,23 @@ import { sampleFrames } from '../../packages/test-fixtures/charging.js';
 import { suiteScreen, runsScreen, runScreen, bindRuns } from './runs.js';
 import { traceScreen, healthScreen, settingsScreen, bindOperations, disposeTraceScreen } from './operations.js';
 import {environmentSwitcher,workspaceSettings,bindWorkspaceSettings} from './workspaces.js';
-import {assistantScreen,bindAssistant} from './assistant.js';
+import {assistantScreen,bindAssistant,disposeAssistant} from './assistant.js';
 import {ocpp201ModelsScreen,bindOcpp201Models,availableCapability201,type Ocpp201AuthoringContext} from './ocpp201_models.js';
 import {ocpp201SuitesScreen,bindOcpp201Suites} from './ocpp201_suites.js';
 import {ocpp201WorkspaceScreen,bindOcpp201Workspace} from './ocpp201_workspace.js';
 import type {Ocpp201Capability} from '../../packages/contracts/ocpp201_capability.js';
 
 interface Station { id: string; name: string; protocol: string; state: string; created_at?: string;modelRevisionId?:string;targetRevisionId?:string;connectionEpoch?:string|null;registrationStatus?:string|null;lastBootAt?:string|null;lastHeartbeatAt?:string|null;heartbeatIntervalSeconds?:number|null;recordedConnectionState?:string;connectionFreshUntil?:string|null;connectionRunId?:string|null; }
-interface Environment { principal?: string; identity: string; role: string; workspace: string; environment: string; stations: Station[]; nextCursor?: string | null; canExport?: boolean; supportsCaseCatalog?:boolean;supportsFleetInventory?:boolean;supportsSessionHistory?:boolean;supportsModelCatalog?:boolean;supportsStationInvestigation?:boolean;supportsAuthorizationCatalog?:boolean;supportsTestTariffs?:boolean;supportsEmptySelection?:boolean; supportsTraceSnapshots?:boolean; supportsHealthObservations?:boolean; supportsReportManifests?:boolean;supportsOfflineForms?:boolean; }
+interface Environment { principal?: string; identity: string; role: string; workspace: string; environment: string; stations: Station[]; nextCursor?: string | null; canExport?: boolean; supportsCaseCatalog?:boolean;supportsFleetInventory?:boolean;supportsSessionHistory?:boolean;supportsModelCatalog?:boolean;supportsStationInvestigation?:boolean;supportsAuthorizationCatalog?:boolean;supportsTestTariffs?:boolean;supportsEmptySelection?:boolean; supportsTraceSnapshots?:boolean; supportsHealthObservations?:boolean; supportsReportManifests?:boolean;supportsOfflineForms?:boolean;supportsTracePayloadValidation?:boolean; }
 const main = document.querySelector<HTMLElement>('[data-console-screen]');
 const preview = location.pathname.startsWith('/demo/workspace/');
 let state: Environment;
 let mounted201:{dispose():void}|undefined;
-let mountedOffline:OfflineTraceView|undefined;
-window.addEventListener('pagehide',()=>{mountedOffline?.dispose();mountedOffline=undefined;mounted201?.dispose();mounted201=undefined;});
+let mountedOffline:TraceWorkspaceView|undefined;
+let mountedDeviceJournal:DeviceJournalParent|undefined;
+let deviceMountGeneration=0;
+let mountedDeviceWorkflow:{dispose():void}|undefined;
+window.addEventListener('pagehide',()=>{mountedOffline?.dispose();mountedOffline=undefined;mountedDeviceWorkflow?.dispose();mountedDeviceWorkflow=undefined;mountedDeviceJournal?.dispose();mountedDeviceJournal=undefined;mounted201?.dispose();mounted201=undefined;});
 let stationDraft='';
 document.addEventListener('input',event=>{const input=event.target;if(input instanceof HTMLInputElement && input.id==='station-name')stationDraft=input.value.slice(0,64);});
 const sampleStations: Station[] = [{ id: 'LAB-AC-001', name: 'LAB-AC-001', protocol: 'OCPP 1.6J', state: 'Configuration only' }];
@@ -45,7 +50,7 @@ const empty = (title: string, description: string, action = '') => `<div class="
 const panel = (title: string, content: string, action = '') => `<section class="card console-panel"><div class="panel-heading split"><h2>${title}</h2>${action}</div>${content}</section>`;
 const isViewer = () => state.role === 'Viewer';
 
-const request:typeof authRequest=(path,options={})=>{const headers=new Headers(options.headers);if(path.startsWith('/v1/'))headers.set('X-EVLab-API-Revision','local-v1.28');return authRequest(path,{...options,headers});};
+const request:typeof authRequest=(path,options={})=>{const headers=new Headers(options.headers);if(path.startsWith('/v1/'))headers.set('X-EVLab-API-Revision','local-v1.34');return authRequest(path,{...options,headers});};
 
 function stationRecord(value: any): Station {
   return { id: value.id, name: value.identity, protocol: 'OCPP 1.6J',
@@ -53,17 +58,100 @@ function stationRecord(value: any): Station {
     created_at: value.createdAt,modelRevisionId:value.modelRevisionId,targetRevisionId:value.targetRevisionId,connectionEpoch:value.connectionEpoch,registrationStatus:value.registrationStatus,lastBootAt:value.lastBootAt,lastHeartbeatAt:value.lastHeartbeatAt,heartbeatIntervalSeconds:value.heartbeatIntervalSeconds,recordedConnectionState:value.recordedConnectionState,connectionFreshUntil:value.connectionFreshUntil,connectionRunId:value.connectionRunId };
 }
 
-function stationTable(stations: Station[]): string {
-  if (!stations.length) return empty('No virtual stations yet', 'Create a configuration for the first internal-target station.', isViewer() ? 'Viewer access is read-only.' : link('stations/new', 'Create virtual station', true));
-  return `<div class="table-scroll"><table><caption class="sr-only">Virtual station configurations</caption><thead><tr><th>Station</th><th>Protocol target</th><th>Source</th><th>Connection</th><th></th></tr></thead><tbody>${stations.map(s => `<tr><td><a href="${base}/stations/${encodeURIComponent(s.id)}">${e(s.name)}</a><small class="mono">${e(s.id)}</small></td><td>${e(s.protocol)}</td><td>${badge('Simulated')}</td><td>${badge(s.state)}</td><td><a href="${base}/stations/${encodeURIComponent(s.id)}" aria-label="Open ${e(s.name)}">View →</a></td></tr>`).join('')}</tbody></table></div>`;
+const stationGroups = [
+  { id: 'ready', label: 'Ready', detail: 'Registered and available', tone: 'good' },
+  { id: 'connecting', label: 'Connecting', detail: 'Connection or boot pending', tone: 'info' },
+  { id: 'review', label: 'Check connection', detail: 'Rejected or unknown', tone: 'warn' },
+  { id: 'idle', label: 'Idle', detail: 'Offline or not yet connected', tone: 'idle' },
+];
+
+function stationGroup(station: Station): string {
+  if (station.state === 'Ready') return 'ready';
+  if (['Connecting', 'Connected', 'BootPending'].includes(station.state)) return 'connecting';
+  if (['Never connected', 'Disconnected', 'Configuration only'].includes(station.state)) return 'idle';
+  return 'review';
+}
+
+function stationTable(stations: Station[], filtered = false): string {
+  if (!stations.length) {
+    if (filtered) return empty('No matching stations', 'Select All stations to see the full loaded list.');
+    return empty('No virtual stations yet', 'Create a configuration for the first internal-target station.', isViewer() ? 'Viewer access is read-only.' : link('stations/new', 'Create virtual station', true));
+  }
+  const rows = stations.map(station => {
+    const group = stationGroups.find(g => g.id === stationGroup(station))!;
+    const id = encodeURIComponent(station.id);
+    const status = station.state === 'BootRejected' ? 'Boot rejected' : station.state === 'BootPending' ? 'Boot pending' : station.state;
+    return `<tr><th scope="row"><a href="${base}/stations/${id}">${e(station.name)}</a>${station.id === station.name ? '' : `<small class="mono">${e(station.id)}</small>`}</th>
+      <td>${e(station.protocol)}</td><td>${badge('Simulated')}</td>
+      <td>${badge(status, group.tone)}</td>
+      <td><a href="${base}/stations/${id}" aria-label="Open ${e(station.name)}">Details →</a></td></tr>`;
+  }).join('');
+  return `<div class="table-scroll" role="region" tabindex="0" aria-label="Virtual station configurations · Scrollable table">
+    <table class="station-table"><caption class="sr-only">Virtual station configurations</caption>
+    <thead><tr><th scope="col">Station</th><th scope="col">Protocol</th><th scope="col">Source</th><th scope="col">Connection</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
 }
 
 function overview(): string {
-  if (!preview) return heading('Your local engineering workspace.', 'Station configurations are persisted in PostgreSQL.') + warning +
-    `<div class="summary-grid"><div class="card summary-card"><small>Loaded station configurations</small><div class="number">${state.stations.length}</div><a href="${base}/stations">View stations →</a></div><div class="card summary-card"><small>Test execution</small><div class="number">Local</div><a href="${base}/runs">Open actual test runs →</a></div></div>` +
-    panel('Virtual stations', stationTable(state.stations), isViewer() ? '' : link('stations/new', 'Create station')) +
-    panel('Charging workflow', empty('Run the internal charging lifecycle', 'Connect a virtual station, execute the saved suite and inspect captured protocol evidence.', link('runs', 'Open test runs', true)));
-  return heading('Your charging test workspace.', 'Start with a station, then follow a sample result to its evidence.')+warning+`<div class="summary-grid"><div class="card summary-card"><small>Virtual station configurations</small><div class="number">${state.stations.length}</div><a href="${base}/stations">View stations →</a></div><div class="card summary-card"><small>Live connections</small><div class="number">0</div><small>Protocol execution pending</small></div><div class="card summary-card"><small>Runtime test runs</small><div class="number">0</div><a href="${base}/runs">Explore a sample result →</a></div></div><div class="next-action"><div class="next-icon">↗</div><div><h2>Follow the station-to-evidence workflow.</h2><p>The sample links a completed session to its checks and protocol frames.</p></div>${link('runs/sample-41', 'Inspect sample run', true)}</div>`+panel('Virtual stations',stationTable(state.stations),isViewer()?'':link('stations/new','Create station'))+panel('Test execution',empty('No runtime runs yet','The official protocol baseline must be pinned before the live runner is enabled.',link('runs/sample-41','Explore synthetic evidence')));
+  const stations = state.stations;
+  const total = stations.length;
+  const groups = stationGroups.map(group => ({
+    ...group, count: stations.filter(station => stationGroup(station) === group.id).length
+  }));
+  const summary = [{ id: 'all', label: 'All stations', detail: 'Loaded configurations', tone: '', count: total }, ...groups];
+  const metrics = summary.map(group => `<button type="button" class="overview-metric ${group.tone}" data-station-group="${group.id}" aria-pressed="${group.id === 'all'}" aria-controls="overview-stations">
+    <span>${group.label}</span><strong>${group.count}</strong><small>${group.detail}</small>
+  </button>`).join('');
+  const bar = groups.filter(group => group.count > 0).map(group =>
+    `<span class="${group.tone}" style="flex:${group.count}"></span>`).join('');
+  const title = preview ? 'Workspace preview' : e(state.workspace);
+  const description = preview ? 'Explore a simulated station and a sample test result.' : 'Review station connections and follow test runs to their evidence.';
+  const action = preview ? link('runs/sample-41', 'Inspect sample run', true) : link('runs', 'Test runs', true);
+  const scope = state.nextCursor ? 'First page only. Open fleet inventory to see more stations.' : 'Current loaded inventory';
+  return heading(title, description, action) + `
+    <section class="station-overview" aria-label="Virtual station summary">
+      <div class="overview-metrics" role="group" aria-label="Filter loaded stations by connection">${metrics}</div>
+      <div class="card station-summary">
+        <div class="panel-heading split">
+          <div><h2>Virtual stations</h2><p>${scope}</p></div>
+          <div class="actions">${link('stations','Fleet inventory')}${total && !isViewer() ? link('stations/new','New station') : ''}</div>
+        </div>
+        ${total ? `<div class="station-breakdown" aria-hidden="true">${bar}</div>` : ''}
+        <div class="station-filter">
+          <label for="overview-search">Search loaded stations</label>
+          <input id="overview-search" type="search" placeholder="Station name or ID" autocomplete="off">
+          <span id="overview-count" role="status">${total} of ${total} loaded</span>
+        </div>
+        <div id="overview-stations">${stationTable(stations)}</div>
+      </div>
+    </section>
+    <nav class="overview-links" aria-label="Testing and evidence">
+      <a href="${base}/suites"><strong>Test suites</strong><span>Review saved scenarios →</span></a>
+      <a href="${base}/traces"><strong>Protocol traces</strong><span>Inspect messages →</span></a>
+      <a href="${base}/health"><strong>Health</strong><span>Check the test environment →</span></a>
+    </nav>`;
+}
+
+function bindOverview() {
+  const search = document.querySelector<HTMLInputElement>('#overview-search');
+  if (!search) return;
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-station-group]'));
+  const results = document.getElementById('overview-stations')!;
+  const count = document.getElementById('overview-count')!;
+  let selected = 'all';
+  const update = () => {
+    const term = search.value.trim().toLowerCase();
+    const matches = state.stations.filter(station => (selected === 'all' || stationGroup(station) === selected)
+      && (station.name.toLowerCase().includes(term) || station.id.toLowerCase().includes(term)));
+    results.innerHTML = stationTable(matches, selected !== 'all' || Boolean(term));
+    count.textContent = `${matches.length} of ${state.stations.length} loaded`;
+  };
+  search.addEventListener('input', update);
+  buttons.forEach(button => button.addEventListener('click', () => {
+    selected = button.dataset.stationGroup!;
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    update();
+  }));
 }
 
 function stations(): string {
@@ -72,7 +160,7 @@ function stations(): string {
 
 function createStation(): string {
   if (isViewer()) return heading('Create virtual station','Viewer access is read-only.')+`<div class="alert">Ask an Administrator or Operator to create a station. ${link('stations','Return to stations')}</div>`;
-  return heading('Create a virtual station','Create a local configuration. This action does not open a protocol connection.')+warning+`<form class="card form-card" id="station-form" novalidate><div class="field"><label for="station-name">Station name</label><input id="station-name" name="name" required maxlength="64" placeholder="e.g. Lab AC station 01" aria-describedby="station-name-hint station-name-error"><div class="hint" id="station-name-hint">1–64 letters, numbers, dots, underscores or hyphens. Use the station protocol identity.</div><div class="field-error" id="station-name-error"></div></div><div class="field"><label for="station-model">Station model</label><select id="station-model" aria-describedby="model-revision-hint">${preview?'<option>Generic AC · One connector</option>':'<option value="">Loading model revisions…</option>'}</select><p class="hint" role="status" id="model-revision-hint">${preview?'':'Loading saved model revisions…'}</p></div><div class="grid2"><div class="field"><label for="station-protocol">Protocol target</label><select id="station-protocol"><option>${preview?'OCPP 1.6J · Qualification pending':'OCPP 1.6J · Internal subset'}</option></select></div><div class="field"><label for="station-target">Test target</label><select id="station-target" aria-describedby="target-revision-hint">${preview?'<option>Internal reference CSMS</option>':'<option value="">Loading target revisions…</option>'}</select><p class="hint" role="status" id="target-revision-hint">${preview?'':'Loading saved target revisions…'}</p></div></div><div class="alert" style="margin-bottom:20px">No external target or physical charger will be connected.${preview ? ' This preview stores the example only in this browser session.' : ''}</div><div role="status" aria-live="polite" id="station-form-status"></div><div class="actions"><button class="button primary" type="submit" ${preview?'':'disabled'}>Create configuration</button>${link('stations','Cancel')}</div></form>`;
+  return heading('Create a virtual station','Create a local configuration. This action does not open a protocol connection.')+warning+`<form class="card form-card" id="station-form" novalidate><div class="field"><label for="station-name">Station name</label><input id="station-name" name="name" required maxlength="64" placeholder="e.g. Lab AC station 01" aria-describedby="station-name-hint station-name-error"><div class="hint" id="station-name-hint">1–64 letters, numbers, dots, underscores or hyphens. Use the station protocol identity.</div><div class="field-error" id="station-name-error"></div></div><div class="field"><label for="station-model">Station model</label><select id="station-model" aria-describedby="model-revision-hint">${preview?'<option>Generic AC · One connector</option>':'<option value="">Loading model revisions…</option>'}</select><p class="hint" role="status" id="model-revision-hint">${preview?'':'Loading saved model revisions…'}</p></div><div class="grid2"><div class="field"><label for="station-protocol">Protocol target</label><select id="station-protocol"><option>${preview?'OCPP 1.6J · Qualification pending':'OCPP 1.6J · Internal subset'}</option></select></div><div class="field"><label for="station-target">Test target</label><select id="station-target" aria-describedby="target-revision-hint">${preview?'<option>Internal reference CSMS</option>':'<option value="">Loading target revisions…</option>'}</select><p class="hint" role="status" id="target-revision-hint">${preview?'':'Loading saved target revisions…'}</p></div></div><div class="alert" style="margin-bottom:20px">No external target or physical charger will be connected.${preview ? ' This preview stores the example only in this browser session.' : ''}</div><div role="status" aria-live="polite" id="station-form-status"></div>${preview ? "" : '<button type="button" class="button" id="retry-station-revisions" hidden>Retry saved revisions</button>'}<div class="actions"><button class="button primary" type="submit" ${preview?'':'disabled'}>Create configuration</button>${link('stations','Cancel')}</div></form>`;
 }
 
 function detail(id: string): string {
@@ -119,6 +207,7 @@ function settings(): string {
 }
 
 function bind(): void {
+  bindOverview();
   document.querySelector<HTMLButtonElement>('#load-stations')?.addEventListener('click', async event => {
     const button = event.currentTarget as HTMLButtonElement;
     const message = document.querySelector<HTMLElement>('#station-page-status')!;
@@ -231,12 +320,16 @@ function bind(): void {
 }
 
 async function boot(focusResult=false): Promise<void> {
+  disposeAssistant();
   if(!main)return;
   mountedOffline?.dispose();mountedOffline=undefined;
+  mountedDeviceWorkflow?.dispose();mountedDeviceWorkflow=undefined;
+  const deviceBoot=++deviceMountGeneration;mountedDeviceJournal?.dispose();mountedDeviceJournal=undefined;
   mounted201?.dispose();mounted201=undefined;
   let authoring201:Ocpp201AuthoringContext|undefined,selected201:Ocpp201Capability|undefined;
   const screen201=location.pathname.slice(base.length+1).replace(/\/$/,'');
   const is201=screen201==='ocpp201'||screen201.startsWith('ocpp201/');
+  const isDeviceJournal=screen201==='device-journal',isDeviceWorkflow=screen201==='device-commands';
   const trigger=document.activeElement;main.setAttribute('aria-busy','true');
   disposeTraceScreen();
   try {
@@ -247,11 +340,13 @@ async function boot(focusResult=false): Promise<void> {
     }else {
       const session = await request('/api/auth/session');
       const environment = await request(api);
-      // Version-specific screens resolve their own inventory. Never pass a
-      // 201 resource through the historical 1.6 station mapper or list request.
-      const page = is201?{items:[],nextCursor:null}:await request(api + '/stations');
+      // Screens with independent inventory recovery must mount even when a
+      // station read fails. Viewers of schedules do not need authoring choices.
+      const ownInventory = is201 || isDeviceJournal || isDeviceWorkflow ||
+        screen201 === 'trace-replay' || screen201 === 'schedules';
+      const page = ownInventory ? {items:[],nextCursor:null} : await request(api + '/stations');
       state = { principal:session.identity, identity: session.name || session.identity, role: environment.role, workspace: environment.workspaceName || environment.workspaceId,
-        environment: environment.environmentName || environment.environmentId, stations: page.items.map(stationRecord), nextCursor: page.nextCursor, canExport: environment.canExport === true,supportsCaseCatalog:environment.supportsCaseCatalog===true,supportsFleetInventory:environment.supportsFleetInventory===true,supportsSessionHistory:environment.supportsSessionHistory===true,supportsModelCatalog:environment.supportsModelCatalog===true,supportsStationInvestigation:environment.supportsStationInvestigation===true,supportsAuthorizationCatalog:environment.supportsAuthorizationCatalog===true,supportsTestTariffs:environment.supportsTestTariffs===true,supportsEmptySelection:environment.supportsEmptySelection===true,supportsTraceSnapshots:environment.supportsTraceSnapshots===true,supportsHealthObservations:environment.supportsHealthObservations===true,supportsReportManifests:environment.supportsReportManifests===true,supportsOfflineForms:environment.supportsOfflineForms===true };
+        environment: environment.environmentName || environment.environmentId, stations: page.items.map(stationRecord), nextCursor: page.nextCursor, canExport: environment.canExport === true,supportsCaseCatalog:environment.supportsCaseCatalog===true,supportsFleetInventory:environment.supportsFleetInventory===true,supportsSessionHistory:environment.supportsSessionHistory===true,supportsModelCatalog:environment.supportsModelCatalog===true,supportsStationInvestigation:environment.supportsStationInvestigation===true,supportsAuthorizationCatalog:environment.supportsAuthorizationCatalog===true,supportsTestTariffs:environment.supportsTestTariffs===true,supportsEmptySelection:environment.supportsEmptySelection===true,supportsTraceSnapshots:environment.supportsTraceSnapshots===true,supportsHealthObservations:environment.supportsHealthObservations===true,supportsReportManifests:environment.supportsReportManifests===true,supportsOfflineForms:environment.supportsOfflineForms===true,supportsTracePayloadValidation:environment.supportsTracePayloadValidation===true };
       if(is201){
         selected201=environment.ocpp201;
         authoring201={apiBase:api,principal:session.identity,role:environment.role,namespace:screen201==='ocpp201/models'?'ev201models':screen201==='ocpp201/suites'?'ev201suites':'ev201workspace',capability:selected201};
@@ -264,8 +359,10 @@ async function boot(focusResult=false): Promise<void> {
     document.querySelectorAll('[data-workspace-name]').forEach(el => el.textContent = state.workspace);
     document.querySelectorAll('[data-environment-name]').forEach(el => el.textContent = state.environment);
     if(!preview)await environmentSwitcher(request);
-    const createShortcut=document.querySelector<HTMLAnchorElement>('.sidebar-new');if(createShortcut)createShortcut.hidden=isViewer()||is201;
-    document.querySelector('#current-identity')!.textContent=`${state.identity} · ${state.role}`;
+    const createShortcut=document.querySelector<HTMLAnchorElement>('.sidebar-new');if(createShortcut)createShortcut.hidden=isViewer()||is201||isDeviceJournal||isDeviceWorkflow;
+    document.querySelector('#current-identity')!.textContent=state.identity;
+    const role = document.querySelector('#current-role');
+    if (role) role.textContent = state.role;
     document.querySelectorAll('[data-account-avatar]').forEach(el=>el.textContent=state.identity.trim().slice(0,1).toLocaleUpperCase() || 'E');
     const path=location.pathname.slice(base.length+1).replace(/\/$/,'');
     let content='';
@@ -277,6 +374,8 @@ async function boot(focusResult=false): Promise<void> {
       else content=heading('Page not found','This version-specific screen is unavailable.');
       if(!preview)content=`<nav class="actions" aria-label="OCPP 2.0.1 lab sections">${link('ocpp201','Stations and runs',false,path==='ocpp201')}${link('ocpp201/models','Models',false,path==='ocpp201/models')}${link('ocpp201/suites','Test suites',false,path==='ocpp201/suites')}</nav>`+content;
     }
+    else if(path==='device-commands')content=preview?heading('Local device commands','Sign in to use the original local device workflow. No preview command is dispatched.'):deviceWorkflowScreen();
+    else if(path==='device-journal')content=preview?heading('Retained device journal','Sign in to inspect genuinely retained device evidence. No preview journal is substituted.'):deviceJournalParentScreen();
     else if(path==='overview'||!path)content=overview();
     else if(path==='stations')content=!preview && state.supportsFleetInventory?fleetScreen(isViewer()):stations();
     else if(path==='stations/new')content=createStation();
@@ -286,7 +385,7 @@ async function boot(focusResult=false): Promise<void> {
     else if(preview && path==='runs/sample-41')content=runDetail();
     else if(!preview && path.startsWith('runs/'))content=await runScreen(request, decodeURIComponent(path.slice(5)), state.principal || state.identity, state.role, state.canExport === true,state.supportsReportManifests===true);
     else if(path==='traces')content=preview ? traces() : await traceScreen(request,state.supportsTraceSnapshots===true);
-    else if(path==='trace-replay')content=preview?heading('Offline trace replay','Open your signed-in workspace to review your own trace.'):heading('Offline trace replay','Review your recorded exchanges locally. Raw input stays in this browser; server quarantine and saved imports are being integrated.')+'<section class="card" data-offline-review></section>';
+    else if(path==='trace-replay')content=preview?heading('Offline trace replay','Open your signed-in workspace to review your own trace.'):heading('Offline trace replay','Review locally, save sanitized envelopes, or opt in to selected payload checks on your local server. Playback sends no protocol traffic.')+'<section class="card" data-offline-review></section>';
     else if(path==='playground')content=!preview && state.supportsOfflineForms?await offlineScreen(request):playground();
     else if(path==='health')content=preview ? health() : await healthScreen(request,state.supportsHealthObservations===true);
     else if(path==='webhooks')content=preview?heading('Result delivery','Approved destinations and actual delivery history are available after sign-in.'):state.role==='Administrator'?await webhooksScreen():heading('Result delivery administration','Use an Administrator account with MFA to manage approved result notifications.');
@@ -308,8 +407,11 @@ async function boot(focusResult=false): Promise<void> {
       const value=new URLSearchParams(location.search).get('inventoryReturn');
       if(value){try{const target=new URL(value,location.origin);if(target.origin===location.origin && target.pathname===base+'/stations' && !target.hash)content=`<p><a class="button" href="${e(target.pathname+target.search)}">Return to inventory query</a></p>`+content;}catch{}}
     }
+    if((isDeviceJournal||isDeviceWorkflow)&&deviceBoot!==deviceMountGeneration)return;
     main.innerHTML=content;main.dataset.loadState='ready';
-    if(!preview&&path==='trace-replay'){const captured=state,host=main.querySelector<HTMLElement>('[data-offline-review]')!;mountedOffline=mountOfflineTrace(host,()=>{if(state!==captured||!main.isConnected||location.pathname!==base+'/trace-replay')throw Error('Unavailable');});}
+    if(!preview&&isDeviceWorkflow){const principal=state.principal;if(!principal)throw new Error('Current account is unavailable.');mountedDeviceWorkflow=bindDeviceWorkflow(main,{apiBase:api,principal,role:state.role,currentPrincipal:()=>state.principal||''},request);}
+    if(!preview&&isDeviceJournal){const principal=state.principal;if(!principal)throw new Error('Current account is unavailable.');mountedDeviceJournal=bindDeviceJournalParent(main,{apiBase:api,principal,currentPrincipal:()=>state.principal||''},request);}
+    if(!preview&&path==='trace-replay'){const captured=state,host=main.querySelector<HTMLElement>('[data-offline-review]')!;const parts=/^\/v1\/workspaces\/([^/]+)\/environments\/([^/]+)$/.exec(api);if(!parts)throw Error('Trace workspace unavailable.');mountedOffline=mountTraceWorkspace(host,{apiBase:api,workspaceId:decodeURIComponent(parts[1]),environmentId:decodeURIComponent(parts[2]),role:captured.role,canExport:captured.canExport===true},request,()=>{if(state!==captured||!main.isConnected||location.pathname!==base+'/trace-replay')throw Error('Unavailable');},{localPayloadValidation:captured.supportsTracePayloadValidation===true,destination:new URL(api+'/trace-imports/validated',location.origin).href});}
     if(!preview&&is201){
       if(path==='ocpp201/models')mounted201=bindOcpp201Models(main,authoring201!,request);
       else if(path==='ocpp201/suites')mounted201=bindOcpp201Suites(main,authoring201!,request);
@@ -322,7 +424,7 @@ async function boot(focusResult=false): Promise<void> {
     main.querySelectorAll<HTMLElement>('pre').forEach((region,index)=>{region.tabIndex=0;region.classList.add('code-region');if(!region.hasAttribute('role'))region.setAttribute('role','region');if(!region.hasAttribute('aria-label'))region.setAttribute('aria-label',(main.querySelector('h1')?.textContent || 'Workspace')+' · Code '+(index+1));});
     if (!preview && path === 'playground' && !state.supportsOfflineForms) document.querySelector('#json-hint')!.textContent = 'Validates the CALL envelope and pinned official OCPP 1.6 action schema on the local API. No protocol message is sent.';
     document.title = `${main.querySelector('h1')?.textContent || 'Workspace'} · EV Lab`;
-    if(is201)return;
+    if(is201||isDeviceJournal||isDeviceWorkflow)return;
     if (!preview && path === 'stations/new' && document.querySelector('#station-form')) {
       document.querySelector('label[for="station-name"]')!.textContent = 'Station identity';
       document.querySelector('#station-name-hint')!.textContent = '1–64 letters, digits, underscores, dots or hyphens. Example: LAB-AC-001.';
@@ -330,49 +432,10 @@ async function boot(focusResult=false): Promise<void> {
     }
     if(!preview && path==='stations/new' && !isViewer() && document.querySelector('#station-form')){
       document.querySelector<HTMLInputElement>('#station-name')!.value=stationDraft;
-      const models=await request(api+'/models');const targets=await request(api+'/targets');
-      document.querySelector('#station-model')!.innerHTML=models.items.filter((m:any)=>m.runtimeCompatible===true).map((m:any)=>`<option value="${e(m.revisionId)}">${e(m.name)} · Revision ${m.revision || 1}</option>`).join('');
-      document.querySelector('#station-target')!.innerHTML=targets.items.map((t:any)=>`<option value="${e(t.revisionId)}">${e(t.name)}</option>`).join('');
-      const targetChoice=document.querySelector<HTMLSelectElement>('#station-target')!;
-      const targetHint=document.querySelector<HTMLElement>('#target-revision-hint')!;
-      const modelChoice=document.querySelector<HTMLSelectElement>('#station-model')!;
-      const modelHint=document.querySelector<HTMLElement>('#model-revision-hint')!;
-      const prefill=new URLSearchParams(location.search).getAll('modelRevisionId');
-      let prefillError='';
-      if(prefill.length){
-        if(prefill.length!==1 || !/^[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}$/.test(prefill[0]))prefillError='The requested model prefill is invalid. Select an authorized saved revision explicitly.';
-        else if(![...modelChoice.options].some(option=>option.value===prefill[0])){try{const exact=await request(api+'/models/'+encodeURIComponent(prefill[0]));if(!exact.runtimeCompatible)throw new Error('Requested model revision is unavailable for local execution.');modelChoice.add(new Option(exact.name+' · Revision '+exact.revision,exact.revisionId));}catch(error){prefillError=error instanceof Error?error.message:'Requested model prefill unavailable.';}}
-        if(prefillError){modelChoice.add(new Option('Requested model unavailable · Choose explicitly',''));modelChoice.value='';}else modelChoice.value=prefill[0];
-      }
-      let targetRequest=0,modelRequest=0,modelReady=false,targetReady=false;
-      const syncSubmit=()=>{document.querySelector<HTMLButtonElement>('#station-form button[type=submit]')!.disabled=!(modelReady && targetReady);};
-      const describeModel=async()=>{
-        const requestId=++modelRequest;modelReady=false;syncSubmit();
-        if(!modelChoice.value){modelHint.textContent=prefillError || 'No compatible model is available. Create an original revision in Station models.';return;}
-        modelHint.textContent='Checking immutable model revision…';
-        try{const model=await request(api+'/models/'+encodeURIComponent(modelChoice.value));
-          if(requestId!==modelRequest)return;
-          if(!model.runtimeCompatible)throw new Error('This model revision is unavailable for local execution. Choose a compatible revision.');
-          modelHint.textContent=`${model.name} · ${model.revisionId}. Simulated EVSE 1 / connector 1, ${model.configuration.maxPowerKw} kW. Existing stations keep this revision.`;
-          modelReady=true;syncSubmit();
-        }catch(error){if(requestId===modelRequest)modelHint.textContent=error instanceof Error?error.message:'Model revision is unavailable. Retry or choose another revision.';}
-      };
-      const describeTarget=async()=>{
-        const requestId=++targetRequest;
-        targetReady=false;syncSubmit();
-        if(!targetChoice.value){targetHint.textContent='No approved internal target is available in this environment.';return;}
-        targetHint.textContent='Checking saved target revision…';
-        try{const target=await request(api+'/targets/'+encodeURIComponent(targetChoice.value));
-          if(requestId!==targetRequest)return;
-          targetHint.textContent=`${target.name} · ${target.revisionId}. OCPP 1.6J internal reference only. This revision is preserved with each admitted run.`;
-          targetReady=true;syncSubmit();
-        }catch(error){if(requestId===targetRequest)targetHint.textContent=error instanceof Error?error.message:'Target revision is unavailable. Choose another target or reload.';}
-      };
-      modelChoice.addEventListener('change',()=>void describeModel());
-      targetChoice.addEventListener('change',()=>void describeTarget());await Promise.all([describeModel(),describeTarget()]);
+      bindStationChoices(document.querySelector<HTMLFormElement>('#station-form')!, request);
     }
     bind();
-    if(!preview && path==='stations' && state.supportsFleetInventory)bindFleet(request);
+    if(!preview && path==='stations' && state.supportsFleetInventory)bindFleet(request,state.principal || '');
     if(!preview && path==='playground' && state.supportsOfflineForms)bindOffline(request,boot);
     if(!preview){if(path==='test-tariffs' && state.supportsTestTariffs)bindTestTariffs(request,isViewer(),state.principal || state.identity);if(path==='test-authorizations' && state.supportsAuthorizationCatalog)bindAuthorizationCatalog(request,isViewer(),state.principal || state.identity);if(state.supportsStationInvestigation)bindInvestigation(request);bindCatalog(boot);bindInsights(boot);bindSchedules(boot);if(path==='models' && state.supportsModelCatalog)bindModelCatalog(isViewer(),boot);if(path==='sites')bindSiteManagement(isViewer());if(path==='sessions' && state.supportsSessionHistory)bindSessionHistory();if(path.startsWith('sessions/') && state.supportsSessionHistory)bindSessionDetail(state.supportsTestTariffs===true,isViewer(),state.principal || state.identity);}
     if (!preview && path === 'team') bindTeam(boot);
@@ -382,15 +445,20 @@ async function boot(focusResult=false): Promise<void> {
     if (!preview) bindOperations(request, boot);
     if (!preview && path==='settings')bindWorkspaceSettings(request,boot);
     if (!preview && path==='assistant')bindAssistant(request);
-  }catch(err){main.dataset.loadState='error';main.innerHTML=heading('Workspace unavailable','The local control service could not load this environment.')+`<div class="alert bad" role="alert">${e(err instanceof Error?err.message:'Unable to connect.')}</div><div class="actions" style="margin-top:20px"><button class="button" id="retry-workspace">Try again</button><a class="button" href="/platform">Choose another workspace</a></div>`;document.querySelector<HTMLButtonElement>('#retry-workspace')?.addEventListener('click',event=>{(event.currentTarget as HTMLButtonElement).disabled=true;void boot(true);});}
+  }catch(err){mountedDeviceWorkflow?.dispose();mountedDeviceWorkflow=undefined;mountedDeviceJournal?.dispose();mountedDeviceJournal=undefined;main.dataset.loadState='error';main.innerHTML=heading('Workspace unavailable','The local control service could not load this environment.')+`<div class="alert bad" role="alert">${e(err instanceof Error?err.message:'Unable to connect.')}</div><div class="actions" style="margin-top:20px"><button class="button" id="retry-workspace">Try again</button><a class="button" href="/platform">Choose another workspace</a></div>`;document.querySelector<HTMLButtonElement>('#retry-workspace')?.addEventListener('click',event=>{(event.currentTarget as HTMLButtonElement).disabled=true;void boot(true);});}
   finally{main.setAttribute('aria-busy','false');if(focusResult && (document.activeElement===document.body || document.activeElement===trigger)){const title=main.querySelector<HTMLElement>('h1');if(title){title.tabIndex=-1;title.focus();}}}
 }
 
 document.querySelector('#account-security')?.addEventListener('click', () => location.assign('/account'));
+// Clear device observations before a requested environment/navigation change,
+// even if the subsequent navigation is delayed or fails to unload this page.
+document.addEventListener('change',event=>{const target=event.target;if(!(target instanceof HTMLSelectElement)||!['environment-switch','console-nav-select'].includes(target.id))return;mountedOffline?.dispose();mountedOffline=undefined;deviceMountGeneration++;mountedDeviceWorkflow?.dispose();mountedDeviceWorkflow=undefined;mountedDeviceJournal?.dispose();mountedDeviceJournal=undefined;},true);
 document.querySelector<HTMLSelectElement>('#console-nav-select')?.addEventListener('change',event=>location.assign((event.target as HTMLSelectElement).value));
 if (preview) document.querySelector('#sign-out')!.textContent = 'Leave preview';
 document.querySelector('#sign-out')?.addEventListener('click',async()=>{
   mountedOffline?.dispose();mountedOffline=undefined;
+  mountedDeviceWorkflow?.dispose();mountedDeviceWorkflow=undefined;
+  mountedDeviceJournal?.dispose();mountedDeviceJournal=undefined;
   if(preview){location.assign('/');return;}
   try{await signOut();}catch{main!.insertAdjacentHTML('afterbegin','<div class="alert bad" role="alert">Sign-out could not be confirmed. Try again.</div>');}
 });

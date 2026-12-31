@@ -5,18 +5,20 @@ import {ControlError,mayWrite} from '../../../../packages/contracts/local';
 import {verifyScope,type Scope} from '../../store';
 import {checkAuthority,currentHumanAuthorityProof,assertServiceOwner} from '../../auth';
 import {credentialReference,referenceFingerprint} from '../authority/authority';
-export type DeviceResourceOperation='devicePlans201.create'|'devicePlans201.list'|'devicePlans201.get'|'deviceResults201.get'|'deviceResults201.report'|'deviceResults201.journal';
+export const DEVICE_WRITE_RESOURCE_OPERATIONS=['devicePlans201.create','deviceProfile201.initialize','deviceTests201.create','deviceRuns201.finish','deviceRuns201.cancel','deviceControls201.reset','deviceControls201.availability','deviceControls201.getVariables','deviceControls201.setVariables'] as const;
+const isDeviceWrite=(operation:string)=>(DEVICE_WRITE_RESOURCE_OPERATIONS as readonly string[]).includes(operation);
+export type DeviceResourceOperation='devicePlans201.create'|'devicePlans201.list'|'devicePlans201.get'|'deviceResults201.get'|'deviceResults201.report'|'deviceResults201.journal'|'deviceProfile201.initialize'|'deviceTests201.create'|'deviceRuns201.get'|'deviceRuns201.finish'|'deviceRuns201.cancel'|'deviceControls201.reset'|'deviceControls201.availability'|'deviceControls201.getVariables'|'deviceControls201.setVariables';
 export type DeviceResourceCatalog<T extends DeviceResourceOperation=DeviceResourceOperation>=Readonly<{classification:'CompiledCatalog'|'ControlledFixture';find:(operation:T)=>Readonly<{id:string;method:string;path:string;capability:string}>|null}>;
 export const compiledDeviceResourceCatalog:DeviceResourceCatalog=Object.freeze({classification:'CompiledCatalog',find:(operation:DeviceResourceOperation)=>OPERATIONS.find(op=>op.id===operation)??null});
 function fail(operation:DeviceResourceOperation,code:string):never{const actual=operation.startsWith('deviceResults201.')?code.replace(/^PLAN_/,'DEVICE_RESULT_'):code;throw new ControlError(403,actual,'Current resource access is unavailable.');}
 export function requireDeviceResourceOperation<T extends DeviceResourceOperation>(operation:T,catalog:DeviceResourceCatalog<T>=compiledDeviceResourceCatalog):void{
  if(catalog.classification==='CompiledCatalog'&&catalog!==compiledDeviceResourceCatalog)fail(operation,'PLAN_CATALOG_AUTHORITY_INVALID');
- if(!['devicePlans201.create','devicePlans201.list','devicePlans201.get','deviceResults201.get','deviceResults201.report','deviceResults201.journal'].includes(operation))throw new ControlError(403,'DEVICE_OPERATION_NOT_RELEASED','Operation unavailable.');
- const op=catalog.find(operation),write=operation==='devicePlans201.create';if(!op||op.id!==operation||op.method!==(write?'POST':'GET')||op.capability!==(operation==='deviceResults201.report'?'export':write?'write':'read')||!op.path.startsWith('ocpp201-device/')||operation==='deviceResults201.journal'&&op.path!=='ocpp201-device/runs/{id}/journal')fail(operation,'PLAN_OPERATION_NOT_RELEASED');
+ if(!['devicePlans201.list','devicePlans201.get','deviceResults201.get','deviceResults201.report','deviceResults201.journal','deviceRuns201.get',...DEVICE_WRITE_RESOURCE_OPERATIONS].includes(operation))throw new ControlError(403,'DEVICE_OPERATION_NOT_RELEASED','Operation unavailable.');
+ const op=catalog.find(operation),write=isDeviceWrite(operation);if(!op||op.id!==operation||op.method!==(write?'POST':'GET')||op.capability!==(operation==='deviceResults201.report'?'export':write?'write':'read')||!op.path.startsWith('ocpp201-device/')||operation==='deviceResults201.journal'&&op.path!=='ocpp201-device/runs/{id}/journal')fail(operation,'PLAN_OPERATION_NOT_RELEASED');
 }
 export type DeviceResourceAccess=Readonly<{scope:Scope;checkFresh:()=>void}>;
 export async function requireCurrentDeviceResourceAccess<T extends DeviceResourceOperation>(client:Client,server:Scope,operation:T,catalog:DeviceResourceCatalog<T>=compiledDeviceResourceCatalog):Promise<DeviceResourceAccess>{
- requireDeviceResourceOperation(operation,catalog);const current=await verifyScope(client,server.principal,server.workspaceId,server.environmentId,server.acr,server.authority),write=operation==='devicePlans201.create';
+ requireDeviceResourceOperation(operation,catalog);const current=await verifyScope(client,server.principal,server.workspaceId,server.environmentId,server.acr,server.authority),write=isDeviceWrite(operation);
  if(write&&!mayWrite(current.role))fail(operation,'ACCESS_DENIED');if(!current.authority)fail(operation,'PLAN_AUTHORITY_REQUIRED');const authority=current.authority,principal=current.principal;
  let fresh:()=>void;
  if(authority.startsWith('credential:')){

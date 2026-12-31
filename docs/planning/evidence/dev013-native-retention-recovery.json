@@ -1,0 +1,319 @@
+{
+  "format": "evlab-native-retention-recovery@1",
+  "status": "PassedScopedWorkflow",
+  "scope": "Disposable native Perry with Keycloak MFA administrator, PostgreSQL schema 054 and Chrome. The fixture inserted 5001 synthetic audit entries aged 91 days in a new disposable workspace. Automatic sweep disabled.",
+  "nativeSource": "4689557ff50daefd7dea9b2444fcbf1e8b67d27c",
+  "consoleSource": "43b29f0923bddf6648ed3b6d95004666fde79536",
+  "nativeArtifact": {
+    "binary": ".local/device-integrated-main-v9/control-api",
+    "sha256": "51cccd2d96a8f590352380be7b2c23d67ad42f3a0fb958b965bde84cb8f2c65b",
+    "metadataSha256": "0e7e5f14453e4848dc53d0456346e161270684bdae1f9ff4aea1df99ea307156",
+    "sourceManifest": ".local/device-integrated-main-v9/source-pins.json",
+    "sourceManifestSha256": "d058b425b2b2c9eacf97e2a1335d89d73015e79a541e1b6bfc81c25c7b679818",
+    "catalogRevision": "local-v1.33",
+    "operations": 133,
+    "migrationCount": 54
+  },
+  "controlled": {
+    "path": "../ocpplab-cleanup-recovery/.local/qualification/dev013-ui-ddffc16b8828/report.json",
+    "sha256": "4a5ad9aba5cae91d18f50ecbfee96d421cae8252ef1ca06abefc5f7546d90597"
+  },
+  "controlledCases": 25,
+  "owner": {
+    "path": ".local/dev013-native-retention/round-733f98cec1da/report.json",
+    "sha256": "257fdd39a22d684acee3ba612c7cfd934f95c84288cc50f2043921d8e41eaaee"
+  },
+  "browser": {
+    "path": ".local/dev013-native-retention/round-733f98cec1da/browser-report.json",
+    "sha256": "af12b78888471803e7824f7973559d13b7713928b2cc9ae910c161a24af5985a"
+  },
+  "siteManifest": {
+    "path": "../ocpplab-retention-integration/dist/site-manifest.json",
+    "sha256": "ff157c6641543d3d898adc89c443989f71add55f46ee13dce3c059373e17a25e"
+  },
+  "preflight": {
+    "path": ".local/dev013-native-retention/preflight.json",
+    "sha256": "d40b7952c0c76511dbe017a3ce4c5e3173c6d49275e8df3257aaed0dbe51c063"
+  },
+  "fixture": [
+    {
+      "path": ".local/dev013-native-retention/browser.mjs",
+      "sha256": "bfd9a1fc50a1a31eb8d0e35824232f610decdc36b24ee4286cc976bb42897188"
+    },
+    {
+      "path": ".local/dev013-native-retention/owner.py",
+      "sha256": "b7d0211da785f5c7d8d82752b2a8f5414498d2fdf752f59ce3275ce05b295f37"
+    },
+    {
+      "path": ".local/dev013-native-retention/resources.py",
+      "sha256": "6a7a5632fd08460baa42d155e3c3e7f50697706cb44714d7efbb9bb542dad844"
+    }
+  ],
+  "sourcePinCount": 801,
+  "browserChecks": [
+    "owned sign-in #username",
+    "owned sign-in #password",
+    "owned sign-in input[name=otp]",
+    "real MFA retention screen",
+    "available #sweep-retention",
+    "committed receipt survives failed counts read",
+    "available #read-retention",
+    "read only confirms one remaining audit record",
+    "mobile retention panel",
+    "available #sweep-retention",
+    "unknown batch prevents repeated write",
+    "available #read-retention",
+    "confirmed empty current counts"
+  ],
+  "failedFollowupReads": 1,
+  "interruptedResponsesAfterCommit": 1,
+  "explicitSweepRequests": 2,
+  "remainingEligibleAudit": 0,
+  "normalActivated": false,
+  "seconds": 48.619,
+  "cases": [
+    "ExactNativeArtifactsKiriAndCachedImages",
+    "ActualOwnedDurable54AndNative133",
+    "ActualMFAAndCatalog133",
+    "OwnedMFAWorkspace",
+    "EligibleAuditBatch",
+    "SweepReceiptAndReadOnlyRecovery",
+    "TwoBatchesNoDuplicateSweeps"
+  ],
+  "httpObservations": [
+    {
+      "purpose": "ActualMFASession",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "NewCatalog133",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "OwnedWorkspace",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "Eligibility",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "CurrentEligibility",
+      "status": 200,
+      "code": null
+    }
+  ],
+  "sweepReceipts": [
+    [
+      200,
+      5000
+    ],
+    [
+      200,
+      1
+    ]
+  ],
+  "cleanup": {
+    "browser": {
+      "node": true,
+      "chrome": true,
+      "preview": true,
+      "profileAbsent": true,
+      "port50215": true,
+      "port58119": true
+    },
+    "newApi": {
+      "groupGone": true,
+      "listenerAbsent": true
+    },
+    "identity": {
+      "containersRemoved": true,
+      "volumesRemoved": true,
+      "networksRemoved": true,
+      "listenersAbsent": true,
+      "privateIdentitySettingsRemoved": true,
+      "ownDockerConfigRemoved": true
+    },
+    "pgStatusBeforeDelete": 3,
+    "database": {
+      "stopped": true,
+      "dataRemoved": true,
+      "socketRemoved": true,
+      "listenerAbsent": true
+    }
+  },
+  "independentCleanup": {
+    "portsAbsent": true,
+    "groupsGone": true,
+    "identityLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "databaseDataAbsent": true,
+    "socketAbsent": true
+  },
+  "sourceInputsUnchanged": true,
+  "protected164Unchanged": true,
+  "privateInputsAbsent": true,
+  "zoomReview": {
+    "profile": "Fresh disposable Chrome profile with a default page zoom of 200 percent. No viewport emulation, CSS zoom or pinch scaling. The reduced-motion media query was set to reduce.",
+    "capability": {
+      "path": ".local/qualification/trace-zoom-pref-mrquuqd3/report.json",
+      "sha256": "a85d5240c84ae6d07484250f31f141fec92e02a391be11851b806f48d4f6a22a"
+    },
+    "capabilityMeasurements": {
+      "1": {
+        "dpr": 1,
+        "width": 1280,
+        "outer": 1280,
+        "visual": 1,
+        "document": 1280
+      },
+      "2": {
+        "dpr": 2,
+        "width": 640,
+        "outer": 1280,
+        "visual": 1,
+        "document": 640
+      }
+    },
+    "capabilitySources": [
+      {
+        "path": ".local/dev013-zoom-probe/owner.py",
+        "sha256": "4e0a198481ef6285f754c36b81eae2d3e8457042c0a090dd7ddcaad94ab6752c"
+      },
+      {
+        "path": ".local/dev013-zoom-probe/zoom.mjs",
+        "sha256": "f093fd0bb53ac315c61e5223691eb20f7fc675da6477e0b5d1549a810bfde0ed"
+      }
+    ],
+    "owner": {
+      "path": ".local/dev013-zoom-retention/round-775ec41f82ab/report.json",
+      "sha256": "4981614ffe9d4467a455d0d9bb15f9734e240b1ffb709fec50b2730e1e76c90f"
+    },
+    "browser": {
+      "path": ".local/dev013-zoom-retention/round-775ec41f82ab/browser-report.json",
+      "sha256": "77f023f71f97726fc6e245556f895280d510df3625e0affbc18f12aaf4e00c88"
+    },
+    "preflight": {
+      "path": ".local/dev013-zoom-retention/preflight.json",
+      "sha256": "9887d20822b439a076067a027deeb7207bab31ef2ad838eadd3e629e86e1ebaf"
+    },
+    "fixture": [
+      {
+        "path": ".local/dev013-zoom-retention/browser.mjs",
+        "sha256": "6225eac5a9f9db314310c144afd1392d9356836af4249dc6236acd7611063330"
+      },
+      {
+        "path": ".local/dev013-zoom-retention/owner.py",
+        "sha256": "88ed2907aa69f969c7ae0b320b56e724cf89ce65b19149b49aa56f8a7a17998e"
+      },
+      {
+        "path": ".local/dev013-zoom-retention/resources.py",
+        "sha256": "ee9ddb4df1481d2484207fa1fc9e57958ce4d97cb7cf9a6f0a4aa520f6c09bbd"
+      }
+    ],
+    "sourcePinCount": 802,
+    "checks": [
+      "owned sign-in #username",
+      "owned sign-in #password",
+      "owned sign-in input[name=otp]",
+      "real MFA retention screen",
+      "native page zoom 200 percent",
+      "available [data-theme-toggle]",
+      "dark theme",
+      "available [data-theme-toggle]",
+      "light restored",
+      "keyboard focus on refresh",
+      "available #sweep-retention",
+      "committed receipt survives failed counts read",
+      "available #read-retention",
+      "read only confirms one remaining audit record",
+      "available #sweep-retention",
+      "unknown batch prevents repeated write",
+      "available #read-retention",
+      "confirmed empty current counts"
+    ],
+    "samples": [
+      {
+        "label": "initial light",
+        "ratio": 2,
+        "width": 640,
+        "outer": 1280,
+        "visual": 1,
+        "scroll": 640,
+        "unsupported": 0,
+        "overflows": [],
+        "enabledTextSamples": 41,
+        "minimumContrast": 5.742
+      },
+      {
+        "label": "dark",
+        "ratio": 2,
+        "width": 640,
+        "outer": 1280,
+        "visual": 1,
+        "scroll": 640,
+        "theme": "dark",
+        "unsupported": 0,
+        "overflows": [],
+        "enabledTextSamples": 41,
+        "minimumContrast": 7.175
+      },
+      {
+        "label": "empty light",
+        "ratio": 2,
+        "width": 640,
+        "outer": 1280,
+        "visual": 1,
+        "scroll": 640,
+        "theme": "light",
+        "unsupported": 0,
+        "overflows": [],
+        "enabledTextSamples": 41,
+        "minimumContrast": 5.742
+      }
+    ],
+    "cleanup": {
+      "browser": {
+        "node": true,
+        "chrome": true,
+        "preview": true,
+        "profileAbsent": true,
+        "port50951": true,
+        "port65173": true
+      },
+      "newApi": {
+        "groupGone": true,
+        "listenerAbsent": true
+      },
+      "identity": {
+        "containersRemoved": true,
+        "volumesRemoved": true,
+        "networksRemoved": true,
+        "listenersAbsent": true,
+        "privateIdentitySettingsRemoved": true,
+        "ownDockerConfigRemoved": true
+      },
+      "pgStatusBeforeDelete": 3,
+      "database": {
+        "stopped": true,
+        "dataRemoved": true,
+        "socketRemoved": true,
+        "listenerAbsent": true
+      }
+    },
+    "sourceInputsUnchanged": true,
+    "protected164Unchanged": true,
+    "privateInputsAbsent": true,
+    "reference": [
+      "https://chromium.googlesource.com/chromium/src/+/lkgr/chrome/browser/ui/zoom/chrome_zoom_level_prefs.cc",
+      "https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/common/page/page_zoom.cc"
+    ]
+  }
+}

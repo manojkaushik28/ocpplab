@@ -39,4 +39,4 @@ Timeout precedence preserves the first atomically accepted terminal cause. When 
 
 Single-server Docker Compose was selected by the user on 2026-12-22. Maintenance or host failure can cause downtime; this is not a high-availability or uptime commitment. NFR-10 remains a proposed recovery target, and its backup/restore drill must demonstrate recovery after loss of the application server using off-host backups and available identity/application artifacts. The topology selection approves no new numerical capacity or recovery values.
 
-Shared HTML controls, dialogs, icons, navigation grouping and typography follow [codex-neutral@2 component rules](93_ui_ux_guidelines.md#shared-component-baseline-codex-neutral2). Preserve semantic HTML and native dialog keyboard/focus behavior across product screens.
+Shared HTML controls, dialogs, icons, navigation grouping and typography follow [EV Lab component rules](93_ui_ux_guidelines.md#shared-component-baseline). Preserve semantic HTML and native dialog keyboard/focus behavior across product screens.

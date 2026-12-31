@@ -1,0 +1,24 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "examples": {
+    "report": ".local/qualification/dev051-sdk-examples-23c8044b803e/report.json",
+    "sha256": "a2dad171097200a3edbe45ca693f6095efeda0661a033b6b44db6a374abafa28",
+    "notRun": [
+      "CurrentIAMAndDatabaseRetentionReadiness",
+      "PostgreSQLPersistenceOrDispatch",
+      "NativeBrowserOrInstalledPackages",
+      "ActualSocketReadinessPhysicalTelemetryAndDeviceCommands"
+    ],
+    "stages": [
+      "strict",
+      "build",
+      "typescript-controls",
+      "python-controls"
+    ],
+    "commit": "0dd155336420abdc493d9fb16faef0e798c49158",
+    "scope": "Controlled actual SDK reads using stationinvestigation.get with released response schema checks. Exact station and scope, bounded history ordering, expiry, missing telemetry and scoped links. No live authorization or follow-up commands.",
+    "python": 13,
+    "typescript": 13
+  }
+}

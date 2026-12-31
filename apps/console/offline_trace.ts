@@ -1,9 +1,9 @@
 /** Unmounted local envelope reviewer. No HTTP, storage, target or transport ports. */
-import {importTraceEnvelopes,decodeTraceEnvelopes,replayTraceEnvelopes,TraceImportFault,type SanitizedTrace} from '../../packages/contracts/imported_trace.js';
-export type OfflineTraceView=Readonly<{importText(input:unknown):void;reopenText(input:unknown):void;clear():void;dispose():void}>;
+import {importTraceEnvelopes,decodeTraceEnvelopes,canonicalTraceEnvelopes,replayTraceEnvelopes,TraceImportFault,type SanitizedTrace} from '../../packages/contracts/imported_trace.js';
+export type OfflineTraceView=Readonly<{importText(input:unknown):void;reopenText(input:unknown):void;sanitizedText():string|null;clear():void;dispose():void}>;
 const owners=new WeakMap<HTMLElement,()=>void>();
 /** A client current-access check is not server authorization or source authenticity. */
-export function mountOfflineTrace(host:HTMLElement,assertCurrent:()=>void):OfflineTraceView{
+export function mountOfflineTrace(host:HTMLElement,assertCurrent:()=>void,onClear?:()=>void):OfflineTraceView{
  owners.get(host)?.();const doc=host.ownerDocument,events=new AbortController();let disposed=false,trace:SanitizedTrace|null=null,cursor=0,generation=0;
  const node=<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
  const title=node('h2','Offline trace envelope review'),description=node('p','Review recorded exchange relationships locally. All message bodies and error descriptions are omitted. Protocol payloads, device effects and test acceptance are not evaluated.'),label=node('label','Trace text'),input=node('textarea'),kindLabel=node('label','Input format'),kind=node('select'),rawOption=node('option','Raw NDJSON — omit bodies'),bundleOption=node('option','Sanitized envelope bundle'),load=node('button','Review locally'),clearButton=node('button','Clear trace'),status=node('p','No trace loaded.'),panel=node('section'),previous=node('button','Previous event'),next=node('button','Next event'),reset=node('button','Reset playback'),controls=node('div');
@@ -13,7 +13,7 @@ export function mountOfflineTrace(host:HTMLElement,assertCurrent:()=>void):Offli
  status.setAttribute('role','status');status.setAttribute('tabindex','-1');panel.setAttribute('aria-label','Sanitized trace review');controls.setAttribute('class','actions');controls.append(previous,next,reset);
  host.setAttribute('data-offline-trace','');host.replaceChildren(title,description,label,kindLabel,load,clearButton,status,controls,panel);
  const active=()=>!disposed&&owners.get(host)===dispose&&host.isConnected;
- function erase(message:string){generation++;trace=null;cursor=0;input.value='';panel.replaceChildren();previous.disabled=true;next.disabled=true;reset.disabled=true;status.textContent=message;}
+ function erase(message:string){generation++;trace=null;cursor=0;input.value='';panel.replaceChildren();previous.disabled=true;next.disabled=true;reset.disabled=true;status.textContent=message;onClear?.();}
  function current(epoch:number){if(!active()||epoch!==generation)throw Error('UNAVAILABLE');if(assertCurrent()!==undefined||!active()||epoch!==generation)throw Error('UNAVAILABLE');}
  function focusStatus(){if(active())try{status.focus();}catch{/* Clearing private data does not depend on focus. */}}
  function render(epoch:number){
@@ -30,5 +30,5 @@ export function mountOfflineTrace(host:HTMLElement,assertCurrent:()=>void):Offli
  clearButton.addEventListener('click',()=>{if(active()){erase('Trace cleared.');focusStatus();}},{signal:events.signal});previous.addEventListener('click',()=>move(-1),{signal:events.signal});next.addEventListener('click',()=>move(1),{signal:events.signal});reset.addEventListener('click',()=>move(-cursor),{signal:events.signal});
  function dispose(){if(disposed||owners.get(host)!==dispose)return;erase('Trace view closed. Local input cleared.');events.abort();load.disabled=true;clearButton.disabled=true;input.disabled=true;kind.disabled=true;disposed=true;owners.delete(host);}
  owners.set(host,dispose);erase('No trace loaded.');doc.defaultView?.addEventListener('pagehide',dispose,{signal:events.signal});
- return Object.freeze({importText(input:unknown){review(input,false);},reopenText(input:unknown){review(input,true);},clear(){if(active()){erase('Trace cleared.');focusStatus();}},dispose});
+ return Object.freeze({importText(input:unknown){review(input,false);},reopenText(input:unknown){review(input,true);},sanitizedText(){if(!active()||!trace)return null;const epoch=generation;try{current(epoch);const text=canonicalTraceEnvelopes(trace);current(epoch);return text;}catch(error){if(active()&&epoch===generation)fail(error);return null;}},clear(){if(active()){erase('Trace cleared.');focusStatus();}},dispose});
 }

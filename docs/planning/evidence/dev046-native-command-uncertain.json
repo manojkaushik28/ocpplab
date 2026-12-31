@@ -1,0 +1,178 @@
+{
+  "format": "evlab-native-current-read-checkpoint@1",
+  "status": "FailedClosedAfterCommandAdmission",
+  "source": "22f6e73f1d5645c0d6b78fa10e370176361555d5",
+  "catalog": "local-v1.33",
+  "operations": 133,
+  "schema": 54,
+  "scope": "One disposable Keycloak MFA administrator, original assessed ReadIndicator session and one GetVariables request. Native Perry. Approved RPC 3 seconds, case 30 seconds and run 300 seconds. The two expanded diagnostic bins were used only in the owned fixture.",
+  "compile": {
+    "path": ".local/device-integrated-main-v10/compile-round1/report.json",
+    "sha256": "2a6eaef10661d10c036c86192cbea4706260a61761bf37da1e77a62c9e38517b"
+  },
+  "compileReview": {
+    "path": ".local/device-integrated-main-v10/review.json",
+    "sha256": "3ca121c2c510be9979a402f32eddbc945b5634772d40325ac807beef6cb1d709"
+  },
+  "packageReview": {
+    "path": ".local/device-current-v10/tools/package-review.json",
+    "sha256": "5abf22f3736167fedf375a866bf0b1d70571194b99d616db80c95660d0b930c0"
+  },
+  "ownerReview": {
+    "path": ".local/native-integrated-read-v10/review.json",
+    "sha256": "d809b8b9435bbf1cd007edacd03e1097d445035133f8aa14011d48aa8cac2c0a"
+  },
+  "preflight": {
+    "path": ".local/native-integrated-read-v10/preflight-report.json",
+    "sha256": "387374636e33de699d76bf422bfac89fdadef9c47791cc1acc8124d7ca6eb43c"
+  },
+  "owner": {
+    "path": ".local/native-integrated-read-v10/round-9621a0f7199d/report.json",
+    "sha256": "f9b2e7ffa6bac8b0aa31aaf6a75898030ba92d7fb775084adefad50753019b1b"
+  },
+  "consumer": {
+    "path": ".local/native-integrated-read-v10/round-9621a0f7199d/read-command-consumer-report.json",
+    "sha256": "fbba71233c1eba101a38b7700aff8bf4f33041e30f557f724ff6245c1d0cf3c3"
+  },
+  "sourceCount": 617,
+  "actualBundleInputs": 360,
+  "nativeSha256": "54a6019f6c011ec2b75531a02ad2cc2fea2897e261163539968bd1fc797e08d0",
+  "ready": true,
+  "sessionAdmissionHTTP": 202,
+  "getVariablesAdmissionHTTP": 202,
+  "commandCheckpoint": "FailedClosed",
+  "finish": "NotRun",
+  "journal": "NotRun",
+  "lastReadOnlyObservation": {
+    "steps": 0,
+    "effects": 0,
+    "commands": 1,
+    "resultRows": 0,
+    "ControlCore": 1,
+    "reservation": {
+      "state": "Executing",
+      "quality": "Observed",
+      "onlineReleased": true,
+      "executionReleased": false
+    },
+    "caseBindings": 1,
+    "runtimePhase": "Terminal",
+    "ControlWritten": 1,
+    "commandAliases": 1,
+    "runtimeCleanup": 1,
+    "ControlResponse": 0,
+    "caseCheckpoints": 0,
+    "ControlUncertain": 1,
+    "originalCommandLink": 0
+  },
+  "sqlObservations": 31,
+  "commandReceipt": "Admitted",
+  "response": "Unavailable",
+  "observedEffect": "Unconfirmed",
+  "interpretation": "The command reached the written stage. One uncertainty record and no response, checkpoint or result were retained. The terminal observation shows the online slot released and execution release still pending. This evidence cannot identify the command failure cause. The failure-only startup latch was inapplicable because Ready succeeded. Three scoped observations first showed uncertainty without a written row. A later read showed both records. These reads establish visibility order only.",
+  "controlledTimeoutTests": {
+    "source": "b7936bfe661fe727a8a5cb8d975b0456f2809f20",
+    "guide": "tests/fixtures/device_boot_latch/SPEC.md",
+    "pythonChecks": 9,
+    "startupTests": 4,
+    "transportExpiry": "MESSAGE_TIMEOUT",
+    "guardExpiry": "TIMEOUT",
+    "deadlineMs": 3000,
+    "beforeDeadlineMs": 2999,
+    "controlledOnly": true
+  },
+  "normalActivated": false,
+  "laterSourceChanges": [
+    "packages/contracts/console_workflow.ts",
+    "tests/fixtures/device_boot_latch/latch.py"
+  ],
+  "seconds": 46.629,
+  "actualFunctionalWitnesses": {
+    "admissionHTTPStatus": 202,
+    "queuedReceiptValidated": true,
+    "originalReadyValidated": true,
+    "finishHTTPStatus": null,
+    "finishReceiptValidated": false,
+    "journalHTTPStatus": null,
+    "journalTruthAndCleanupValidated": false,
+    "storedWitnessesAreNotSuccessFallback": true
+  },
+  "startupDiagnostics": {
+    "kind": "ClosedMarkers",
+    "markers": [],
+    "invalidMarkers": 0,
+    "nonDiagnosticLinesExcluded": true
+  },
+  "cleanup": {
+    "main": {
+      "groupGone": true,
+      "listenerAbsent": true
+    },
+    "identity": {
+      "containersRemoved": true,
+      "volumesRemoved": true,
+      "networksRemoved": true,
+      "listenersAbsent": true,
+      "privateIdentitySettingsRemoved": true,
+      "ownDockerConfigRemoved": true
+    },
+    "pgStatusBeforeDelete": 3,
+    "database": {
+      "stopped": true,
+      "dataRemoved": true,
+      "socketRemoved": true,
+      "listenerAbsent": true
+    }
+  },
+  "independentCleanup": {
+    "portsAbsent": true,
+    "identityLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "mainGroupGone": true,
+    "databaseDataAbsent": true,
+    "socketAbsent": true
+  },
+  "sourceInputsUnchanged": true,
+  "protected164Unchanged": true,
+  "privateInputFilesAbsent": true,
+  "observationOrder": [
+    {
+      "runtimePhase": "Ready",
+      "core": 0,
+      "uncertain": 0,
+      "written": 0,
+      "consecutiveReads": 6
+    },
+    {
+      "runtimePhase": "Ready",
+      "core": 1,
+      "uncertain": 0,
+      "written": 0,
+      "consecutiveReads": 18
+    },
+    {
+      "runtimePhase": "Ready",
+      "core": 1,
+      "uncertain": 1,
+      "written": 0,
+      "consecutiveReads": 3
+    },
+    {
+      "runtimePhase": "Ready",
+      "core": 1,
+      "uncertain": 1,
+      "written": 1,
+      "consecutiveReads": 3
+    },
+    {
+      "runtimePhase": "Terminal",
+      "core": 1,
+      "uncertain": 1,
+      "written": 1,
+      "consecutiveReads": 1
+    }
+  ]
+}

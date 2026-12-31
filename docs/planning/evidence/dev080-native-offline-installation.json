@@ -1,0 +1,41 @@
+{
+  "format": "evlab-offline-installation@1",
+  "status": "PassedLocalInstallation",
+  "controlled": {
+    "path": "../ocpplab-skill-install/.local/dev080-check/report.json",
+    "sha256": "6713d93a1ff7975f9ae11097092601249aad7f111f85fea37bf37c9fe7a805f3"
+  },
+  "native": {
+    "path": ".local/dev080-native-installer/report.json",
+    "sha256": "246ce19b6dd88742391e49f41290b27f3e454d6a98c71ff5626bd33315fbc992"
+  },
+  "build": {
+    "path": "../ocpplab-skill-install/.local/native/lab.build.json",
+    "sha256": "f2ef42db25b950104c1582c4150573b4b505e8bb7d794233f9b99d3d6ab0ec23"
+  },
+  "nativeSource": "fc4fbed40ea27671622fdfc7e0ecf09c1aacf393",
+  "nativeSha256": "366348812d8a86f643905376131539d2e3bdb2d16075f8d52bfcce853d8cca98",
+  "catalog": "local-v1.33",
+  "controlledCases": 21,
+  "nativeGenerationChecks": 3,
+  "scope": "Native CLI and offline installer with an explicit disposable project skills directory. First compile preflight lacked the LLVM path. The pinned LLVM 23.1.8 tools built the isolated CLI.",
+  "actions": [
+    "dry-run",
+    "install",
+    "update",
+    "remove"
+  ],
+  "installedFiles": 3,
+  "exactInstalledBytes": true,
+  "emptyAfterRemoval": true,
+  "apiRequests": 0,
+  "executesSkills": false,
+  "agentDiscovery": "NotRun",
+  "agentExecution": "NotRun",
+  "normalActivated": false,
+  "integrated": {
+    "path": ".local/dev080-native-installer/integrated.json",
+    "sha256": "cf4392d1ce8756061b1f0c78def03e8b5213d01ae51c8807384b0931628aeca0"
+  },
+  "initialControlledCases": 20
+}

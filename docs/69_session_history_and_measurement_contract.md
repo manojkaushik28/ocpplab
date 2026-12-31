@@ -43,3 +43,13 @@ The new `sessionhistory.list`, `sessionhistory.get` and entitled `sessionhistory
 The original scatter chart never connects or interpolates points. Chart/table/JSON use the same projection; an entitled download refreshes that exact displayed observation. Viewer can read but has no default export entitlement. The final UI preserves metric selection through refresh/download and selects Sessions in the mobile section navigator. Original frame navigation opens/focuses the inline capture.
 
 Current bounds are 4096 retained relevant frames and 2048 measurement points per detail. The finite projection reports truncation and incomplete capture. Native checks cover page ties, multiple attempts, current authority lost during source waits, retention, range/export equality and actual missing stop capture. Broader operational-state/source filtering, physical/proxy adapters, production power authoring beyond the current energy-only suite editor, actual cursor aging/capacity pressure and complete SCN-27/AC-27/client/AT/contrast/zoom/motion/role/state/release/performance acceptance remain unfinished.
+
+## Filter by the owning run
+
+In **Session history** at `/w/{workspaceId}/e/{environmentId}/sessions`, select **Owning run state** and apply the query. The filter is combined with station ID, run ID and the original start-capture interval. For example, `GET /v1/workspaces/{workspaceId}/environments/{environmentId}/session-history?runState=Passed&limit=25` requests attempts whose owning run is currently recorded as Passed.
+
+The eight permitted values are Queued, Running, Passed, Failed, TimedOut, Cancelled, InfrastructureError and Skipped. Omit the field to show every owning run state. An empty, repeated or unknown value returns HTTP 400. The detail and export routes keep their original time-range parameters.
+
+The server applies the state to retained attempts before counting and paging. A changed filter requires a new first page. A cursor cannot authorize another person, scope or filter. The response echoes `query.runState` only when the field was supplied. The **Inspect session** link keeps the list query for navigation back. Start and stop acknowledgments and missing measurements retain their original evidence rules.
+
+Catalog `local-v1.33` adds this optional list parameter to the existing operation. Earlier client revisions remain supported. The normal installation retains its separately qualified catalog. Check `GET /v1/catalog` before requesting the new parameter.

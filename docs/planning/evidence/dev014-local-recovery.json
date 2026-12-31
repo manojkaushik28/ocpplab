@@ -1,0 +1,121 @@
+{
+  "scope": "Model inventory, editor and station revision selection on isolated development Operator and PostgreSQL schema054.",
+  "controlled": {
+    "path": ".local/qualification/dev014-recovery-c30a7f71df51/report.json",
+    "sha256": "fd2870ecd9f05e3f7f195daff46590e108fa78a9d8b7729c50964a46707562f2"
+  },
+  "controlledCases": 27,
+  "previousFixtureFailure": {
+    "path": ".local/qualification/dev014-recovery-4bc92cdcccd9/report.json",
+    "sha256": "ff6ea855b63df0e6e90ad36fae19e06d8ddd2e1ec441d9e2a0a70aace7827a68"
+  },
+  "firstFailure": "Controlled DOM lacked form.elements. The replacement fixture passed all 27 controls.",
+  "browser": {
+    "path": ".local/qualification/dev091-http-22ebd39ccd31/browser-report.json",
+    "sha256": "a46e339a4bbd60bf50f4067e47c233f1f9056958efd91f6f069d9ebd130df1bc"
+  },
+  "host": {
+    "path": ".local/qualification/dev091-http-22ebd39ccd31/report.json",
+    "sha256": "b6996aaff4a67c799aa2b46d33515421a1e48b424c8a974116fec4c4f2367b86"
+  },
+  "siteManifest": {
+    "path": "dist/site-manifest.json",
+    "sha256": "1112d88b174eaf96351d62a670e62e888b2659f52252f2e1c0a6b10b34c87085"
+  },
+  "failedReads": 3,
+  "browserChecks": [
+    "available #local-login-form button[type=submit]",
+    "operator session",
+    "unavailable saved models",
+    "model mobile",
+    "available #model-name",
+    "visible keyboard focus",
+    "available #model-retry",
+    "retried inventory retains draft",
+    "available #model-save",
+    "immutable model receipt",
+    "station revision retry",
+    "available #station-name",
+    "available #retry-station-revisions",
+    "exact prefill lookup failed",
+    "available #retry-station-revisions",
+    "same revision and station draft",
+    "available #station-form button[type=submit]",
+    "created station for confirmed revision",
+    "available #deployment-panel summary",
+    "loaded fleet options",
+    "available #deployment-form [name=prefix]",
+    "available #deployment-form button[type=submit]",
+    "preview available",
+    "available #deployment-start",
+    "created station link",
+    "fleet mobile",
+    "available #history-new",
+    "private conversation",
+    "available #history-question",
+    "available #history-draft button[type=submit]",
+    "draft persisted",
+    "available #history-submit",
+    "admitted quota",
+    "history mobile",
+    "available #history-delete",
+    "history removed"
+  ],
+  "modelThemes": [
+    {
+      "theme": "light",
+      "contrast": [
+        16.29,
+        16.29,
+        16.29,
+        16.29
+      ]
+    },
+    {
+      "theme": "dark",
+      "contrast": [
+        14.13,
+        15.58,
+        14.13,
+        14.13
+      ]
+    }
+  ],
+  "contrastSamples": [
+    "model name input",
+    "save button",
+    "inventory status",
+    "name field label"
+  ],
+  "contrastScope": "Computed opaque text and background pairs for four specific elements in light and dark mode. No pixel or whole-app inference.",
+  "chrome": "Operator, reduced motion, 375 px model layout and visible keyboard focus. Failed GET inventory on editor and station creation, failed GET exact revision. Explicit retries preserve both drafts. PostgreSQL confirmed one model and one station bound to its exact revision, NeverConnected.",
+  "protected164Unchanged": true,
+  "notRun": [
+    "Real MFA for the model workflow",
+    "Full contrast and assistive-technology acceptance",
+    "Actual 200 percent browser zoom",
+    "Release acceptance"
+  ],
+  "sourcePins": [
+    {
+      "path": "apps/console/client.ts",
+      "sha256": "785e0ffe65d514c01d2ccb6d379633577a46192ccfdbadef22edd8248e6d7ee0"
+    },
+    {
+      "path": "apps/console/catalog.ts",
+      "sha256": "de3326f3583c91eb63bc3517d6fbea2f1404691c4cab91b3a6e8c93cd1420adf"
+    },
+    {
+      "path": "apps/console/model_catalog.ts",
+      "sha256": "16a720e9724e8e22102e7ea5a47f35bd22b6e043dc052ef97c1eb6c3f59b4b4f"
+    },
+    {
+      "path": "tests/fleet_deployment_http_test.py",
+      "sha256": "c785c9ba8cd2335940e24c20936acea38fe0fea029f45fd47202df35eda7a563"
+    },
+    {
+      "path": "tests/fixtures/fleet_deployment/history_fleet_browser.mjs",
+      "sha256": "3ff60b955df83390651f44e35b4533dea8544c4b25c201e11607886dae4688f6"
+    }
+  ]
+}

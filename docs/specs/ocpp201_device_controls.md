@@ -4,6 +4,25 @@
 
 **Status: Implementation authorized; integration and native qualification in progress.** The owner selected Reset, ChangeAvailability, GetVariables and SetVariables for the owned local virtual station/internal counterpart. The separate device-action receipt records this approval. The original five-action profile, baseline receipt, credentials and private validator artifacts retain their existing meaning. The controlled device actor/model/reference has a separate67-case controlled checkpoint; no native, retained-source, HTTP/client or rendered device-command support follows from that checkpoint. Physical/external targets and public normative redistribution remain unapproved.
 
+## Current source integration checkpoint
+
+As of28 December2026, source catalog local-v1.29/113 mounts the approved local
+profile, immutable comparison plans, assessed sessions, exact command writes,
+independent Finish and retained journal, with migrations050/051 and neutral
+console parents. Normal local-v1.28/95/schema049 remains unchanged. The detailed
+component chronology below preserves earlier inactive/proposal checkpoints;
+it is not the latest activation state.
+
+Eighteen controlled original-host checks pass. The actual current native attempt
+reaches Ready but first SetVariables submits at3716.143ms and times out under the
+unchanged three-second RPC budget. GetVariables, ChangeAvailability and Reset
+were not reached. Actual Main/host real-IAM control/idle-Finish/result acceptance
+is therefore still open. Source routes and admission202 cannot be presented as
+qualified effects. The separate native Main/offline HTTP, CLI and migration
+upgrade checks do not close this writer failure. See
+[current evidence](../planning/evidence/device-offline-integration.json) and the
+[workflow guide](../94_device_offline_local_workflows.md).
+
 ## Intended result and profile boundary
 
 An authorized operator can issue one bounded control inside an active owned device-test run, observe its actual protocol response, and separately verify its effect from retained original evidence. A response saying Accepted or Scheduled is never presented as a completed reset, changed availability or applied configuration.
@@ -46,7 +65,7 @@ The station receiver must belong to the exact run/workspace/environment/station/
 
 ## Lifecycle and independent outcomes
 
-Persist a closed logical control core before delivery. It contains the safe authored command, item aliases and selected profile/source/receipt/build/schema references. The current inactive command request has title, description and command only; it does not yet seal authored expectations. A future comparison resource must bind independently authored expectations before execution. Until that resource and its evaluator are implemented, observed action outcomes cannot become a Passed test gate. Raw RPC/transaction/token IDs belong only to the private run identity layer. Record actual Prepared/Written/ReplyReceived/TimedOut/Disconnected transitions with original frame references and timestamps; never upgrade Prepared to Written without a genuine transport receipt.
+Persist a closed logical control core before delivery. It contains the safe authored command, item aliases and selected profile/source/receipt/build/schema references. The early inactive command request contained title, description and command only. The current source comparison-plan resource independently binds authored expectations before execution; its existence does not qualify the native writer or establish a Passed test gate. Raw RPC/transaction/token IDs belong only to the private run identity layer. Record actual Prepared/Written/ReplyReceived/TimedOut/Disconnected transitions with original frame references and timestamps; never upgrade Prepared to Written without a genuine transport receipt.
 
 Response and effect are independent axes:
 
@@ -201,7 +220,7 @@ The later [26-case Node/native checkpoint](../planning/evidence/dev046-diagnosti
 
 ## Portable source and direct admission checkpoint
 
-The source store and inactive admission/private-identity adapters now live under `apps/api/device201/`; the SQL remains an unapplied proposal outside the normal migrator. Current73 controlled source cases preserve optional selected EVSE/cache context without adding cache-hit authority. A historical64-case graph passed10 native/SQL methods over69 invocations with synthetic captures and a membership-only guard. A separate actual native service probe passed16 checks for original queue admission, idempotency, shared queued reservation, unique first execution and private-source loss. Its initial artifact-file/directory fixture error remains preserved; no product source guard was loosened. These groups are separate from actual socket, real grant, retained effect/drain and HTTP acceptance. See [source/admission evidence](../planning/evidence/dev046-durable-source.json). The later [canonical15-method/100-invocation checkpoint](../planning/evidence/dev046-canonical-source.json) qualifies that projection and original private-source handling with synthetic observations. Real socket/current-grant/effect/drain integration remains separate.
+The source store and inactive admission/private-identity adapters now live under `apps/api/device201/`; the early checkpoint used an unapplied proposal outside the normal migrator. Those reviewed proposals are now packaged by source migration050 and qualified in isolated fresh/upgrade installations; the normal database remains unchanged. Current73 controlled source cases preserve optional selected EVSE/cache context without adding cache-hit authority. A historical64-case graph passed10 native/SQL methods over69 invocations with synthetic captures and a membership-only guard. A separate actual native service probe passed16 checks for original queue admission, idempotency, shared queued reservation, unique first execution and private-source loss. Its initial artifact-file/directory fixture error remains preserved; no product source guard was loosened. These groups are separate from actual socket, real grant, retained effect/drain and HTTP acceptance. See [source/admission evidence](../planning/evidence/dev046-durable-source.json). The later [canonical15-method/100-invocation checkpoint](../planning/evidence/dev046-canonical-source.json) qualifies that projection and original private-source handling with synthetic observations. Real socket/current-grant/effect/drain integration remains separate.
 
 ## Current original-user authority work
 
@@ -294,7 +313,7 @@ The proposed compact drain commitment must preserve all original allocations, in
 
 Common cleanup persists its first original30-second deadline before calling actual actor disposal. Actor disposal and complete async task drainage share the stricter existing2.5-second emergency limit; an absent current socket does not establish quiescence. Track the full original callback work, including final effect persistence and already active Step/control/capture operations. A private closed-actor observation must expose actual settled/failure/frontier facts and invalidate if later work appears. Advance the retained cursor to Cleaning/Terminal only through the qualified cleanup coordinator after closure; never forge an updated actor revision or reuse the old five-action result serializer.
 
-A separate future `deviceRuns201.finish` write closes a deliberately idle session. It requires its own exact grant and original owner/administrator authorization, Ready state, no active transaction, no queued event, pending effect, outstanding request or active mutation. An active session must complete its original Stop or use cancellation; Finish never manufactures Ended. Repeated Finish shares its original idempotent receipt and never opens a new cleanup budget. The current inactive API has no Finish route or result-comparison activation.
+A separate future `deviceRuns201.finish` write closes a deliberately idle session. It requires its own exact grant and original owner/administrator authorization, Ready state, no active transaction, no queued event, pending effect, outstanding request or active mutation. An active session must complete its original Stop or use cancellation; Finish never manufactures Ended. Repeated Finish shares its original idempotent receipt and never opens a new cleanup budget. The current source API mounts Finish and the original private idle seal, with controlled host checks. Actual Main/original-host idle Finish and result-comparison acceptance remain unqualified; the normal API is unchanged.
 
 
 ## Authored comparisons and terminal results
@@ -341,8 +360,24 @@ Use separate owned database, identity, mail and service ports and disposable rea
 Record binary/build/source/client/catalog/migration fingerprints, exact observations and owned-resource cleanup. Verify the normal local stack and protected configuration/artifacts are unchanged. This is a current integrated local installation check, not fresh-OS, external-device, certification or hosted acceptance. The older five-action fresh-install checkpoint is historical and cannot close this device-control installation gate. Until this sequence actually passes, report it as Not run rather than infer success from component tests or an older installed build.
 ## Public admission response boundary
 
-The next client integration uses a pure, unmounted response parser for the existing profile-initialization and session-admission receipts. Initialization describes the fixed virtual extension and keeps physical capability `Unverified`. Session admission is exactly `Queued` with `ready: false`; it cannot be parsed as startup, execution, delivery or charger readiness. An assessed request requires the original assessment binding; an exploratory request rejects one. A receipt's original `acceptedAt` is a recorded admission time, never a current-access evaluation or a freshness TTL.
+The initial client checkpoint used a pure, unmounted response parser; the current source console now mounts that boundary for the existing profile-initialization and session-admission receipts. Initialization describes the fixed virtual extension and keeps physical capability `Unverified`. Session admission is exactly `Queued` with `ready: false`; it cannot be parsed as startup, execution, delivery or charger readiness. An assessed request requires the original assessment binding; an exploratory request rejects one. A receipt's original `acceptedAt` is a recorded admission time, never a current-access evaluation or a freshness TTL.
 
 The parser accepts only bounded own enumerable data properties and closed keys. It rejects accessors without invoking them, unknown/private fields, foreign profiles/baselines, malformed identifiers/timestamps, missing or unexpected assessment bindings, and any Ready/Running/Passed substitution. It returns an immutable copy, without importing API/runtime/authentication modules or loading configuration. Parsing is shape/coherence checking only; current account, workspace, operation, source and original-process checks still belong to the later server/client integration. No route, catalog, credential vector, migration or normal runtime is activated by this contract.
 
 Verification must include both existing receipt forms, assessed/exploratory cross-use, immutable-copy behavior, accessor non-invocation, invalid calendar values, private-field contamination and a build dependency gate before execution. Actual admission-to-parser coupling, HTTP status/Location, real identity/grants and native whole-workflow qualification remain separate checkpoints.
+
+## Error-only original startup boundaries
+
+The [v4 startup-boundary checkpoint](../planning/evidence/dev046-startup-boundary-v4.json) records closed error phases in a module-private WeakMap. The first inner phase is retained without reading or copying error messages, stacks, bodies or arbitrary properties. The host distinguishes the synchronous supervisor start call from awaiting that same promise; runtime catches rethrow the same error, and existing fault conversion forwards only the closed phase. Class fields, startup awaits, queries, permissions and original lifecycle budgets remain unchanged.
+
+Canonical component checks passed 51 cases and strict TypeScript. The dedicated native Main compiled in 139.770 seconds with 405 source files and 349 imported inputs; the credential-expiry authority bytes and protected 164 inputs remained unchanged. Earlier 113/117 startup failures and their `Unavailable` markers remain historical.
+
+The separate owned v4 workflow failed after 30.394 seconds, before assessed admission: real MFA and catalog reads returned 200, organization and model creation returned 201, and suite creation returned 503 with closed code `Unavailable`. No startup diagnostic marker was emitted. The suite error remains unattributed. The attempt's exact reports and independent cleanup receipt are retained in the evidence; compiled sources, artifacts and protected 164 inputs remained unchanged, and owned resources and private inputs were removed.
+
+A second run on the same native build added three known HTTP error codes to the fixture’s reporting allowlist. Suite creation succeeded. The original owner received a validated queued admission (HTTP 202) and failed before Ready. The single marker, `RuntimeIdentityBind / Unavailable`, locates the failed call to the retained identity loader. Its underlying error remains unknown. Idle Finish, journal retrieval and device controls remain untested on this build. Both attempts ended with verified cleanup.
+
+## Original idle Finish and journal
+
+The current catalog releases `deviceTests201.create`. The execution transaction, diagnostic recorder and command reservation now use the same catalog selection as the original session authority. The stored session still has to match its own released operation. The first native run after this change reached Ready and returned `503 DEVICE_SOURCE_UNAVAILABLE` on Finish.
+
+The assessed factory now passes the result writer its required catalog adapter only for the original compiled catalog. The next native run passed admission, Ready, idle Finish and journal inspection in 39.858 seconds. The unattempted case remained `NotReached` with assessment `Blocked`. An invited Viewer and a separate journal credential both read the result. The credential was revoked. The [workflow evidence](../planning/evidence/dev046-native-idle-workflow.json) records both runs and cleanup. The four command effects and their timing remain open.

@@ -1,0 +1,430 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "catalog": {
+    "report": ".local/qualification/dev050-zoom-1mxrgcep/report.json",
+    "sha256": "f1d946659ff6f4ed6b192a5a502d213a1a4fecaef10b27a8af6fd0fb9b150cc1",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "WorkerExecution",
+      "RealStations",
+      "RealAuthorization",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Operator original catalog",
+      "Three original templates and authored form",
+      "Exact DC template reviewed",
+      "Review focuses exact title",
+      "Keyboard reaches provenance",
+      "Original provenance shows exact revision and digest",
+      "Reviewed original DC definition",
+      "Edited filters clear selection and disable stale rows",
+      "Exact DC filter",
+      "Exact DC template reviewed",
+      "Review focuses exact title",
+      "Reject wrongId detail",
+      "Review failure wrongId",
+      "Reject wrongRevision detail",
+      "Review failure wrongRevision",
+      "Reject wrongDigest detail",
+      "Review failure wrongDigest",
+      "Reject wrongPower detail",
+      "Review failure wrongPower",
+      "Reject wrongSource detail",
+      "Review failure wrongSource",
+      "Reject missing detail",
+      "Review failure missing",
+      "Exact DC template reviewed",
+      "Review focuses exact title",
+      "Draft replacement requires confirmation",
+      "Replacement warning focus",
+      "Confirm replacement reachable",
+      "Keep current draft reachable",
+      "Explicit keep preserves draft",
+      "Return to customize",
+      "Second replacement review",
+      "Late draft edit requires new confirmation",
+      "Explicit replacement copies only authored fields",
+      "Replacement focuses authored field",
+      "Authored copy of reviewed template",
+      "Reject wrongQuery catalog",
+      "Catalog failure wrongQuery",
+      "Reverse Tab reaches exact retry",
+      "Exact filters restored",
+      "Reject badCount catalog",
+      "Catalog failure badCount",
+      "Reverse Tab reaches exact retry",
+      "Exact filters restored",
+      "Reject omitted catalog",
+      "Catalog failure omitted",
+      "Reverse Tab reaches exact retry",
+      "Exact filters restored",
+      "Reject outage catalog",
+      "Catalog failure outage",
+      "Reverse Tab reaches exact retry",
+      "Exact filters restored",
+      "Denied access clears catalog and hides authored draft",
+      "Access loss focuses status",
+      "Check current access",
+      "Another account cannot recover original draft",
+      "Viewer cannot recover editor in place",
+      "Same principal and write role restore current draft",
+      "Exact DC template reviewed",
+      "Review focuses exact title",
+      "Viewer gets read-only catalog",
+      "Exact DC template reviewed",
+      "Review focuses exact title",
+      "No materialization actions for Viewer",
+      "Viewer provenance"
+    ],
+    "samples": [
+      {
+        "label": "Three original templates and authored form",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 18,
+        "overflow": 0
+      },
+      {
+        "label": "Review focuses exact title",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Keyboard reaches provenance",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reviewed original DC definition",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 20,
+        "overflow": 0
+      },
+      {
+        "label": "Review focuses exact title",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Review failure wrongId",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Review failure wrongRevision",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Review failure wrongDigest",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Review failure wrongPower",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Review failure wrongSource",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Review failure missing",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Review focuses exact title",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Replacement warning focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Confirm replacement reachable",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Keep current draft reachable",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Return to customize",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Replacement focuses authored field",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Authored copy of reviewed template",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 18,
+        "overflow": 0
+      },
+      {
+        "label": "Catalog failure wrongQuery",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reverse Tab reaches exact retry",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Catalog failure badCount",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reverse Tab reaches exact retry",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Catalog failure omitted",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reverse Tab reaches exact retry",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Catalog failure outage",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reverse Tab reaches exact retry",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Access loss focuses status",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Check current access",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Review focuses exact title",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Review focuses exact title",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Viewer provenance",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 9,
+        "overflow": 0
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "143cc78ec2b1477a39da9474757f921c61fd7260",
+    "scope": "Controlled mounted station model catalog in isolated Chrome at 200% zoom and reduced motion. All 88 source pins matched the integrated tree. Stale selections, incomplete lists, changed provenance and access loss are handled before prefill. The same-account draft is preserved and replacement requires confirmation.",
+    "nativeRegression": {
+      "test": "tests/model_catalog_test.py",
+      "cases": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "08"
+      ],
+      "source": "ff94264988937abb5ec4634d6a29628778f43f64",
+      "binary": {
+        "path": ".local/device-integrated-main-v12/control-api",
+        "sha256": "0f6ee08d8a1dbf27171ec6f41c087e137fa93275d8f5d8715252c58b7c7333e0"
+      },
+      "scope": "Disposable PostgreSQL and existing local-v1.34 native API using development fixtures. Finite catalog, original materialization and provenance, concurrent idempotency, scope and role restrictions, invalid filters and no side effects of reviewing a template. No live account or station dispatch."
+    }
+  },
+  "recovery": {
+    "report": ".local/qualification/dev014-recovery-3351efe0ae9b/report.json",
+    "sha256": "0b8e43afb96cbf6d61e9c36f6d91b55d30720d161552398e4dfe553f7a3127eb",
+    "notRun": [
+      "ActualHTTPBackendOutage",
+      "RealBrowserAccessibilityAndZoom",
+      "StationSelectionInSharedClient",
+      "NativeBackend"
+    ],
+    "stages": [
+      "build",
+      "controls"
+    ],
+    "commit": "143cc78ec2b1477a39da9474757f921c61fd7260",
+    "scope": "27 controlled existing handler tests with complete original catalog DTOs and production definitions."
+  },
+  "examples": {
+    "report": ".local/qualification/dev050-sdk-examples-717c68a62b4f/report.json",
+    "sha256": "a3a91bd30dbf6934ca50c850a0368ba442cec207d0e9be2dc854730fb4809c5a",
+    "notRun": [
+      "CurrentIAMAndScopedCatalogHandler",
+      "PostgreSQLPersistenceOrDispatch",
+      "NativeBrowserOrInstalledPackages",
+      "BroaderDEV050AcceptanceAndPhysicalOrProtocolQualification"
+    ],
+    "stages": [
+      "strict",
+      "build",
+      "typescript-controls",
+      "python-controls"
+    ],
+    "commit": "edb023c5e65c400e3a1b34a7cb77c93749c5f30a",
+    "scope": "Read-only Python and TypeScript modelcatalog.list and modelcatalog.get calls with controlled responses, exact original selection, source and definition checks.",
+    "python": 11,
+    "typescript": 11
+  }
+}

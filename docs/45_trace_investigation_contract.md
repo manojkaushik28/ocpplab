@@ -42,6 +42,10 @@ Open and focus the exact retained frame disclosure after asynchronous rendering.
 
 Only a unique same-run/epoch/direction/action/message request may receive an automatic related-request link. Mark ambiguous or legacy/unverified associations explicitly and withhold definitive latency when original ordering/provenance is unavailable. A CALLERROR association explains an error exchange; it cannot imply an acknowledged successful effect.
 
+## Protocol-bound searches
+
+New OCPP 1.6J searches bind the selected protocol into the query fingerprint. Every continuation still checks current access, the exact filters and the protocol of each surviving member. A removed member of a protocol-bound search produces a gap at its original position. The selected count stays fixed. An older cursor without a protocol-specific binding requires every original member to remain verifiable. Mixed or unverifiable inventories require a fresh search with the same filters.
+
 ## Loading and recovery
 
 The observed one-off loading stall from the DEV-023 browser review remains an investigation item: reload recovered it and repeated navigation passed, but no cause was established. Add bounded, accessible loading/retry behavior where the current implementation can wait indefinitely. Preserve failed-request drafts/context and never automatically replay a mutation. If a module-loading watchdog is needed, keep existing content security protections and use a same-origin external script rather than weakening script policy.

@@ -1,10 +1,16 @@
+import {HISTORY_EMPTY,HISTORY_REVISION_BODY,HISTORY_TURN_BODY,HISTORY_DRAFT_BODY} from './assistant_history_schema';
+import {deploymentPlanBody, deploymentCreateBody, deploymentChangeBody} from './fleet_deployment_schemas';
+import {traceImportCreateBody,traceImportReviewBody,traceImportIfMatchHeaders} from './trace_import_records';
+import {tracePayloadCreateBody,tracePayloadReviewBody} from './trace_payload_records';
+import {DEVICE_WORKFLOW_BODY_SCHEMAS} from './ocpp201_device_workflow_schema';
 import {testTariffBody,testAssociationBody,priceRetirementBody,authoredPricePreviewBody,costPreviewBody,costCreateBody} from './test_price_schemas';
 import {CI_TRIGGER_SCHEMA} from './triggers';
 import {ocpp201ModelBody,ocpp201SuiteBody,ocpp201StationBody,ocpp201StationRebindBody,ocpp201RunBody,ocpp201EmptyBody,ocpp201ValidationBody,ocpp201IfMatchHeaders} from './ocpp201_schemas';
 // This catalog describes implemented environment operations, not planned features.
-import { OPERATION_RESPONSE_SCHEMAS, ERROR_SCHEMA, suiteBody,modelBody,inputValues,catalogCaseInput,siteCreateBody,siteUpdateBody,siteAssignmentBody,authorizationBody,type JsonSchema } from './operation_schemas';
-export const CATALOG_REVISION = 'local-v1.28';
-export const SUPPORTED_CLIENT_REVISIONS = ['v1','local-v1.2','local-v1.3','local-v1.4','local-v1.5','local-v1.6','local-v1.7','local-v1.8','local-v1.9','local-v1.10','local-v1.11','local-v1.12','local-v1.13','local-v1.14','local-v1.15','local-v1.16','local-v1.17','local-v1.18','local-v1.19','local-v1.20','local-v1.21','local-v1.22','local-v1.23','local-v1.24','local-v1.25','local-v1.26','local-v1.27',CATALOG_REVISION];
+import { OPERATION_RESPONSE_SCHEMAS, ERROR_SCHEMA, runStates, suiteBody,modelBody,inputValues,catalogCaseInput,siteCreateBody,siteUpdateBody,siteAssignmentBody,authorizationBody,type JsonSchema } from './operation_schemas';
+import { transactionStates } from './session_states';
+export const CATALOG_REVISION = 'local-v1.34';
+export const SUPPORTED_CLIENT_REVISIONS = ['v1','local-v1.2','local-v1.3','local-v1.4','local-v1.5','local-v1.6','local-v1.7','local-v1.8','local-v1.9','local-v1.10','local-v1.11','local-v1.12','local-v1.13','local-v1.14','local-v1.15','local-v1.16','local-v1.17','local-v1.18','local-v1.19','local-v1.20','local-v1.21','local-v1.22','local-v1.23','local-v1.24','local-v1.25','local-v1.26','local-v1.27','local-v1.28','local-v1.29','local-v1.30','local-v1.31','local-v1.32','local-v1.33',CATALOG_REVISION];
 export type Capability = 'read' | 'write' | 'export';
 export type Operation = { id: string; method: string; path: string; capability: Capability;
   title: string; paginated?: boolean; idempotency?: boolean; body?: Record<string, unknown>; query?: string[];
@@ -13,6 +19,45 @@ export type Operation = { id: string; method: string; path: string; capability: 
 const object = (properties: Record<string,unknown>, required: string[] = []) => ({ type: 'object', properties, required, additionalProperties: false });
 const text = { type: 'string', minLength: 1, maxLength: 128 };
 const RELEASED: Omit<Operation,'successStatus'|'response'|'errors'|'querySchema'|'asynchronous'>[] = [
+ {id:'assistantHistory.status',method:'GET',path:'assistant/conversations/status',capability:'read',title:'Read private history configuration availability'},
+ {id:'assistantHistory.budget',method:'GET',path:'assistant/conversations/budget',capability:'read',title:'Read your explicitly configured admitted-job quota'},
+ {id:'assistantHistory.list',method:'GET',path:'assistant/conversations',capability:'read',title:'List your recent conversations in this scope'},
+ {id:'assistantHistory.create',method:'POST',path:'assistant/conversations',capability:'write',title:'Create an owner-only conversation under configured retention',body:HISTORY_EMPTY,idempotency:true},
+ {id:'assistantHistory.get',method:'GET',path:'assistant/conversations/{id}',capability:'read',title:'Read your redacted history with current citation authorization'},
+ {id:'assistantHistory.draft',method:'POST',path:'assistant/conversations/{id}/draft',capability:'write',title:'Save a redacted question at the expected revision',body:HISTORY_DRAFT_BODY,idempotency:true},
+ {id:'assistantHistory.submit',method:'POST',path:'assistant/conversations/{id}/submit',capability:'write',title:'Admit the original draft under configured job quota and current source guards',body:HISTORY_TURN_BODY,idempotency:true},
+ {id:'assistantHistory.cancel',method:'POST',path:'assistant/conversations/{id}/cancel',capability:'write',title:'Cancel your original draft or pending job without refund fiction',body:HISTORY_TURN_BODY},
+ {id:'assistantHistory.delete',method:'POST',path:'assistant/conversations/{id}/delete',capability:'write',title:'Tombstone your conversation and clear retained content',body:HISTORY_REVISION_BODY},
+ {id:'fleetDeployments.preview',method:'POST',path:'fleet/deployments/preview',capability:'read',title:'Preview a local fleet deployment',body:deploymentPlanBody},
+ {id:'fleetDeployments.create',method:'POST',path:'fleet/deployments',capability:'write',title:'Create a local fleet deployment',body:deploymentCreateBody,idempotency:true},
+ {id:'fleetDeployments.get',method:'GET',path:'fleet/deployments/{id}',capability:'read',title:'Get a local fleet deployment'},
+ {id:'fleetDeployments.pause',method:'POST',path:'fleet/deployments/{id}/pause',capability:'write',title:'Pause a local fleet deployment',body:deploymentChangeBody},
+ {id:'fleetDeployments.resume',method:'POST',path:'fleet/deployments/{id}/resume',capability:'write',title:'Resume a local fleet deployment',body:deploymentChangeBody},
+ {id:'fleetDeployments.stop',method:'POST',path:'fleet/deployments/{id}/stop',capability:'write',title:'Stop a local fleet deployment',body:deploymentChangeBody},
+ {id:'fleetDeployments.retry',method:'POST',path:'fleet/deployments/{id}/retry',capability:'write',title:'Retry a local fleet deployment',body:deploymentChangeBody},
+ {id:'traceImports.validateCreate',method:'POST',path:'trace-imports/validated',capability:'write',title:'Validate a transient local trace and quarantine sanitized fields',idempotency:true,body:tracePayloadCreateBody},
+ {id:'traceImports.projection',method:'GET',path:'trace-imports/{id}/projection',capability:'read',title:'Read selected sanitized fields and local payload checks'},
+ {id:'traceImports.reviewProjection',method:'POST',path:'trace-imports/{id}/projection/review',capability:'write',title:'Acknowledge selected fields and limited local payload checks',body:tracePayloadReviewBody,headers:traceImportIfMatchHeaders},
+ {id:'traceImports.exportProjection',method:'GET',path:'trace-imports/{id}/projection/export',capability:'export',title:'Export reviewed sanitized fields and local payload checks'},
+ {id:'traceImports.create',method:'POST',path:'trace-imports',capability:'write',title:'Quarantine a sanitized offline trace envelope',idempotency:true,body:traceImportCreateBody},
+ {id:'traceImports.list',method:'GET',path:'trace-imports',capability:'read',title:'List scoped sanitized offline trace imports'},
+ {id:'traceImports.get',method:'GET',path:'trace-imports/{id}',capability:'read',title:'Read a retained sanitized offline trace import'},
+ {id:'traceImports.review',method:'POST',path:'trace-imports/{id}/review',capability:'write',title:'Acknowledge envelope-only offline trace review',body:traceImportReviewBody,headers:traceImportIfMatchHeaders},
+ {id:'traceImports.delete',method:'DELETE',path:'trace-imports/{id}',capability:'write',title:'Delete scoped offline trace payload',headers:traceImportIfMatchHeaders},
+ {id:'traceImports.export',method:'GET',path:'trace-imports/{id}/export',capability:'export',title:'Export sanitized offline trace envelope only'},
+
+ {id:'deviceProfile201.initialize',method:'POST',path:'ocpp201-device/profile/initialize',capability:'write',title:'Initialize the original approved local device profile',body:DEVICE_WORKFLOW_BODY_SCHEMAS['deviceProfile201.initialize'],idempotency:true},
+ {id:'devicePlans201.create',method:'POST',path:'ocpp201-device/plans',capability:'write',title:'Save an immutable authored device comparison plan',body:DEVICE_WORKFLOW_BODY_SCHEMAS['devicePlans201.create'],idempotency:true},
+ {id:'devicePlans201.list',method:'GET',path:'ocpp201-device/plans',capability:'read',title:'List scoped original device comparison plans'},
+ {id:'devicePlans201.get',method:'GET',path:'ocpp201-device/plans/{id}',capability:'read',title:'Read an original immutable device comparison plan'},
+ {id:'deviceTests201.create',method:'POST',path:'ocpp201-device/tests',capability:'write',title:'Admit a local device session bound to an authored command plan',body:DEVICE_WORKFLOW_BODY_SCHEMAS['deviceTests201.create'],idempotency:true},
+ {id:'deviceRuns201.get',method:'GET',path:'ocpp201-device/runs/{id}',capability:'read',title:'Read recorded local device session metadata, separate from proof'},
+ {id:'deviceRuns201.finish',method:'POST',path:'ocpp201-device/runs/{id}/finish',capability:'write',title:'Close the original local device session and independently evaluate retained evidence',body:DEVICE_WORKFLOW_BODY_SCHEMAS['deviceRuns201.finish']},
+ {id:'deviceControls201.reset',method:'POST',path:'ocpp201-device/runs/{id}/controls/reset',capability:'write',title:'Confirm and dispatch an original local Reset case',body:DEVICE_WORKFLOW_BODY_SCHEMAS['deviceControls201.reset'],idempotency:true},
+ {id:'deviceControls201.availability',method:'POST',path:'ocpp201-device/runs/{id}/controls/availability',capability:'write',title:'Confirm and dispatch an original local ChangeAvailability case',body:DEVICE_WORKFLOW_BODY_SCHEMAS['deviceControls201.availability'],idempotency:true},
+ {id:'deviceControls201.getVariables',method:'POST',path:'ocpp201-device/runs/{id}/controls/get-variables',capability:'write',title:'Confirm and dispatch an original local GetVariables case',body:DEVICE_WORKFLOW_BODY_SCHEMAS['deviceControls201.getVariables'],idempotency:true},
+ {id:'deviceControls201.setVariables',method:'POST',path:'ocpp201-device/runs/{id}/controls/set-variables',capability:'write',title:'Confirm and dispatch an original local SetVariables case',body:DEVICE_WORKFLOW_BODY_SCHEMAS['deviceControls201.setVariables'],idempotency:true},
+ {id:'deviceResults201.journal',method:'GET',path:'ocpp201-device/runs/{id}/journal',capability:'read',title:'Read the complete retained device journal under current exact access'},
  { id:'environment.get',method:'GET',path:'',capability:'read',title:'Read workspace environment and current access' },
  { id:'fleet.stations',method:'GET',path:'inventory/stations',capability:'read',title:'Query source-separated fleet inventory and availability',paginated:true,query:['source','q','connection','modelRevisionId','targetRevisionId','siteId','tag','sort','limit','cursor'] },
  { id:'stations.list',method:'GET',path:'stations',capability:'read',title:'List virtual stations',paginated:true,query:['limit','cursor','identity'] },
@@ -82,7 +127,7 @@ const RELEASED: Omit<Operation,'successStatus'|'response'|'errors'|'querySchema'
  { id:'operations.get',method:'GET',path:'operations/{id}',capability:'read',title:'Poll an admitted run operation' },
  { id:'analytics.get',method:'GET',path:'analytics',capability:'read',title:'Read actual run outcomes, current gates and daily activity' },
  { id:'sessions.list',method:'GET',path:'sessions',capability:'read',title:'Read retained virtual charging-session evidence' },
- { id:'sessionhistory.list',method:'GET',path:'session-history',capability:'read',title:'Page retained original virtual session attempts with explicit denominators',paginated:true,query:['stationId','runId','from','to','limit','cursor'] },
+ { id:'sessionhistory.list',method:'GET',path:'session-history',capability:'read',title:'Page retained original virtual session attempts with explicit denominators',paginated:true,query:['stationId','runId','runState','transactionState','from','to','limit','cursor'] },
  { id:'sessionhistory.get',method:'GET',path:'session-history/{id}',capability:'read',title:'Inspect one original session attempt and acknowledged measurements',query:['from','to'] },
  { id:'sessionhistory.export',method:'GET',path:'session-history/{id}/export',capability:'export',title:'Export entitled original session measurements as JSON',query:['from','to'] },
  { id:'health.get',method:'GET',path:'health',capability:'read',title:'Read observed worker and protocol health' },
@@ -129,8 +174,12 @@ export const OPERATIONS:Operation[]=RELEASED.map(source=>{
   for(const name of ['q','countryCode','operatorLabel','cursor'])properties[name]={type:'string',maxLength:name==='countryCode'?12:name==='cursor'?64:120,pattern:'^[^\\u0000-\\u001f\\u007f]*$'};
  }
  if(op.id.startsWith('sessionhistory.')){for(const name of op.query || [])properties[name]={type:'string',maxLength:['from','to'].includes(name)?30:name==='limit'?3:64,pattern:'^[^\\u0000-\\u001f\\u007f]*$'};if(op.id==='sessionhistory.list')properties.limit={type:'string',pattern:'^(?:[1-9]|[1-9][0-9]|1[0-9]{2}|200)$'};}
- return {...op,successStatus:['runs.create','runs201.create'].includes(op.id)?202:op.id.endsWith('.create') || op.id.endsWith('.revise')?201:200,
-  response,errors:ERROR_SCHEMA,querySchema:{type:'object',properties,additionalProperties:false},asynchronous:['runs.create','runs201.create'].includes(op.id)};
+ if(op.id==='sessionhistory.list'){
+  properties.runState={type:'string',enum:runStates};
+  properties.transactionState={type:'string',enum:transactionStates};
+ }
+ return {...op,successStatus:(['runs.create','runs201.create','deviceTests201.create','fleetDeployments.create','assistantHistory.submit'].includes(op.id)||op.id.startsWith('deviceControls201.'))?202:op.id==='traceImports.validateCreate'||op.id==='deviceProfile201.initialize'||op.id.endsWith('.create') || op.id.endsWith('.revise')?201:200,
+  response,errors:ERROR_SCHEMA,querySchema:{type:'object',properties,additionalProperties:false},asynchronous:['runs.create','runs201.create','deviceTests201.create','fleetDeployments.create','assistantHistory.submit'].includes(op.id)||op.id.startsWith('deviceControls201.')};
 });
 export function operationFor(method: string, suffix: string): Operation | undefined {
  return OPERATIONS.find(op => op.method === method && new RegExp('^'+op.path.replace('{id}','[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}')+'$').test(suffix));

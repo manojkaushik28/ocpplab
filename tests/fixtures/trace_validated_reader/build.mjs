@@ -1,0 +1,15 @@
+import {createRequire} from 'node:module';
+import {existsSync,lstatSync,realpathSync,writeFileSync} from 'node:fs';
+import path from 'node:path';
+const root=process.cwd(),args=process.argv.slice(2);
+if(args.length!==1||!path.isAbsolute(args[0]))throw Error('OWNED_READER_TEST_OUTPUT_REQUIRED');
+const out=args[0],stat=lstatSync(out);
+if(realpathSync(out)!==out||!stat.isDirectory()||stat.isSymbolicLink()||stat.uid!==process.getuid()||(stat.mode&0o077)!==0)throw Error('OWNED_PRIVATE_READER_DIRECTORY_REQUIRED');
+if(['runtime.cjs','metafile.json'].some(n=>existsSync(out+'/'+n)))throw Error('FRESH_READER_OUTPUTS_REQUIRED');
+const require=createRequire(root+'/package.json');
+const result=await require('esbuild').build({entryPoints:['tests/fixtures/trace_validated_reader/runtime.ts'],outfile:out+'/runtime.cjs',bundle:true,platform:'node',format:'cjs',metafile:true,logLevel:'silent'});
+const expected=['apps/api/offline_trace/validated_reader.ts','packages/contracts/imported_trace.ts','packages/contracts/local.ts','tests/fixtures/trace_validated_reader/runtime.ts'].sort();
+if(JSON.stringify(Object.keys(result.metafile.inputs).sort())!==JSON.stringify(expected))throw Error('EXACT_TRANSIENT_READER_CLOSURE_REQUIRED');
+for(const row of Object.values(result.metafile.inputs))for(const edge of row.imports??[])if(edge.external&&!['node:assert/strict','node:events'].includes(edge.path))throw Error('UNEXPECTED_READER_EXTERNAL');
+for(const row of Object.values(result.metafile.outputs))for(const edge of row.imports??[])if(!edge.external||!['node:assert/strict','node:events'].includes(edge.path))throw Error('UNEXPECTED_EMITTED_READER_EDGE');
+writeFileSync(out+'/metafile.json',JSON.stringify(result.metafile,null,2)+'\n');

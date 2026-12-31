@@ -15,6 +15,6 @@ class OfflineTraceUI(unittest.TestCase):
     target=out/(name+'.js');meta=out/(name+'.meta.json');run(['-e',script,entry,target,meta,platform]);m=json.loads(meta.read_text());self.assertEqual({(ROOT/p).resolve()for p in m['inputs']},expected)
     for value in m['outputs'].values():
      for edge in value['imports']:self.assertEqual(platform,'node');self.assertTrue(edge['external']);self.assertEqual(edge['path'],'node:assert/strict')
-   env['EVLAB_TRACE_IMPORT_AUDIT_OUTPUT']=str(out/'attempts.json');observed=json.loads(run(['--require',fixture/'no_transport.cjs',out/'controlled.js']));self.assertEqual(observed['checks'],22);self.assertFalse(observed['browser']);self.assertEqual(json.loads((out/'attempts.json').read_text())['attempts'],0)
+   env['EVLAB_TRACE_IMPORT_AUDIT_OUTPUT']=str(out/'attempts.json');observed=json.loads(run(['--require',fixture/'no_transport.cjs',out/'controlled.js']));self.assertEqual(observed['checks'],24);self.assertFalse(observed['browser']);self.assertEqual(json.loads((out/'attempts.json').read_text())['attempts'],0)
   self.assertEqual(before,{str(p):sha(p)for p in sources})
 if __name__=='__main__':unittest.main()

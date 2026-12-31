@@ -1,0 +1,224 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "suite": {
+    "report": ".local/qualification/dev019-zoom-qml0d8mf/report.json",
+    "sha256": "90e05290ea42405ef5c785e341945a23a3152dca88126d654fa38b1289e94786",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "ActualPublicationOrExecution",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Mounted suite editor",
+      "Initial suite editor",
+      "Mismatched detail rejected",
+      "Mismatch recovery focus",
+      "Mismatched export rejected",
+      "Exact parent loaded",
+      "Revision editor focus",
+      "Scoped draft persisted",
+      "Edited original revision",
+      "Validation in progress",
+      "Ambiguous save retained",
+      "Save failure focus",
+      "Late validation settled",
+      "Late validation cannot hide a failed save",
+      "Wrong family receipt retained",
+      "Unverified receipt",
+      "Confirmed save with exact revision",
+      "Confirmed save focus",
+      "Confirmed revision",
+      "Open test runs link",
+      "Mounted run preparation",
+      "Explicit saved revision selected",
+      "Run preparation",
+      "Controlled admission refusal",
+      "Admission failure focus",
+      "Fresh suite editor",
+      "Saved despite failed refresh",
+      "Refresh recovery focus"
+    ],
+    "samples": [
+      {
+        "label": "Initial suite editor",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 39,
+        "overflow": 0
+      },
+      {
+        "label": "Mismatch recovery focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Revision editor focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Edited original revision",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 22,
+        "overflow": 0
+      },
+      {
+        "label": "Save failure focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Unverified receipt",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 22,
+        "overflow": 0
+      },
+      {
+        "label": "Confirmed save focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Confirmed revision",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 40,
+        "overflow": 0
+      },
+      {
+        "label": "Open test runs link",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Run preparation",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 6,
+        "overflow": 0
+      },
+      {
+        "label": "Admission failure focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Refresh recovery focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "8409a20f2f349cb2583636c3a7364e6ab3a4e760",
+    "scope": "28 controlled mounted Chrome checks at 200% zoom, 640 CSS pixels and reduced motion. Six intercepted POSTs, including simulated saves and a refused run. All 89 source pins matched the integrated checkout."
+  },
+  "draft": {
+    "report": ".local/qualification/dev042-recovery-a3051b13ee96/report.json",
+    "sha256": "a6c99a241caca4f3cc9d39b4bfb9d1479a44756d36be0adf6b91abade29a6c2e",
+    "notRun": [
+      "PostgreSQL",
+      "Browser",
+      "NativeBackend",
+      "RealAccountAccess",
+      "FullAccessibility"
+    ],
+    "stages": [
+      "strict",
+      "bundle",
+      "controls"
+    ],
+    "scope": "29 draft recovery controls."
+  },
+  "examples": {
+    "report": ".local/qualification/dev019-sdk-examples-5a6bba227f28/report.json",
+    "sha256": "c50899ec36fc54a4c8ecceefcb99b8dc7b0e87c553b679efe31eb4d96fd6d664",
+    "notRun": [
+      "CurrentIAMAndPostgreSQLPagingOrRestart",
+      "PostgreSQLPersistenceOrDispatch",
+      "NativeBrowserOrInstalledPackages",
+      "AuthoringRunSubmissionActivationAndProtocolExecution"
+    ],
+    "stages": [
+      "strict",
+      "build",
+      "typescript-controls",
+      "python-controls"
+    ],
+    "commit": "b82e4f2b58944936f0f509ca9358eec796761259",
+    "scope": "Controlled read-only SDK examples and released schemas. Earlier fixture annotation and URL expectation failures were corrected before integration.",
+    "python": 12,
+    "typescript": 12
+  },
+  "native": {
+    "scope": "Existing isolated Perry build with disposable PostgreSQL. Authoring validation, bounds, immutable revision roundtrip and same-key retry. An additional Viewer read through the Python example with a local HTTP fixture adapter verified two pages and four details. No live identity or execution.",
+    "test": "tests/suite_authoring_test.py",
+    "cases": [
+      "01",
+      "10",
+      "11",
+      "14",
+      "17"
+    ],
+    "build": ".local/dev024-trace-gap-v1/report.json",
+    "binarySha256": "a84bcaa9b00e389e71494702f16995b22ddf6e5e7ca70f899d5f6c1a6ef5bd2f",
+    "changedNonApiInputs": [
+      "scripts/pages.py",
+      "scripts/website_content.py"
+    ]
+  }
+}

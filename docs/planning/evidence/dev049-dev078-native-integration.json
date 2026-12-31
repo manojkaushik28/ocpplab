@@ -1,0 +1,255 @@
+{
+  "format": "evlab-session-and-report-integration@1",
+  "status": "PassedScopedWorkflow",
+  "scope": "Disposable native Perry with Keycloak MFA administrator, PostgreSQL schema 054, internal OCPP 1.6J run, explicit scoped read/export client grant and Chrome at native 200 percent zoom.",
+  "nativeSource": "4ec0137076eb8448bcdb44a080a9ad052f1e80ee",
+  "consoleSource": "a153640685cd3b921a0a83ca560d0868b56a4efa",
+  "nativeArtifact": {
+    "binary": ".local/device-integrated-main-v11/control-api",
+    "sha256": "0f6ee08d8a1dbf27171ec6f41c087e137fa93275d8f5d8715252c58b7c7333e0",
+    "metadataSha256": "29ffddb448dc50f8a82b3308efce80c45962921007fc3868c89bf935d1730264",
+    "sourceManifest": ".local/device-integrated-main-v11/source-pins.json",
+    "sourceManifestSha256": "30e442507faf4da38a3100a38ff414e43af74c22f24ee7c4b98a753653ca9317",
+    "catalogRevision": "local-v1.34",
+    "operations": 133,
+    "migrationCount": 54
+  },
+  "controlled": [
+    {
+      "path": ".local/qualification/dev049-states-723e6bd92015/report.json",
+      "sha256": "d4b4f7c19e6e67563dbb8f1f86a1afe0f9d9c92f6203f8082775bc45f0bc7782"
+    },
+    {
+      "path": ".local/qualification/dev078-report-7b8566aab298/report.json",
+      "sha256": "ace19b3cc099fdfdd7047511bfedd7e0b99f97c49b4656f8e6841c47b8347a9d"
+    }
+  ],
+  "sessionControls": 25,
+  "existingSessionControls": 20,
+  "sdkControls": 21,
+  "owner": {
+    "path": ".local/dev049-native-sessions/round-cbc253faac2d/report.json",
+    "sha256": "3f0db1e08aa2e71c927b45a0bffd1461cbfa69ffe63bf73369b15daa34b7aa10"
+  },
+  "browser": {
+    "path": ".local/dev049-native-sessions/round-cbc253faac2d/browser-report.json",
+    "sha256": "43950012b9c3c54e064a729109137bec9ca178da25f586e496b93d33ae7d77df"
+  },
+  "siteManifest": {
+    "path": "../ocpplab-session-integrated/dist/site-manifest.json",
+    "sha256": "50ba18a43e44c0e4774a8b61f0a76b4fcfadb5c9c6fb6b852758b10ed2c8d9f2"
+  },
+  "preflight": {
+    "path": ".local/dev049-native-sessions/preflight.json",
+    "sha256": "227c126b2d10c2ea0e23e4e49dbcceb85afefd788b26cc715ef2c0d9f920a19d"
+  },
+  "fixture": [
+    {
+      "path": ".local/dev049-native-sessions/browser.mjs",
+      "sha256": "2a5cfb33f437c68d68fe5d43db8aaf7e9c01f6e9b6cc0229bbd8a0dbdcd8f51e"
+    },
+    {
+      "path": ".local/dev049-native-sessions/owner.py",
+      "sha256": "f87e75efc61caeb28b51b58ca6293712091c46b0fa48de8de2aaab31ab3e66c3"
+    },
+    {
+      "path": ".local/dev049-native-sessions/resources.py",
+      "sha256": "fd34aaf85d98d43376db0e1912f5e89db4d302788ca6b5bd67dbd956904e3c23"
+    },
+    {
+      "path": ".local/dev049-native-sessions/sdk.cjs",
+      "sha256": "19fd4a39a2f885ef34c20df163c7f074f67d2c02fa2264092063194f6740c508"
+    },
+    {
+      "path": ".local/dev049-native-sessions/sdk.mjs",
+      "sha256": "78b610469a105854bae5cedbcc22e68f334e768f7a98432a4ac2bc3599d74506"
+    }
+  ],
+  "sourcePinCount": 818,
+  "browserChecks": [
+    "owned sign-in #username",
+    "owned sign-in #password",
+    "owned sign-in input[name=otp]",
+    "real MFA session screen",
+    "native page zoom 200 percent",
+    "available #history-query button[type=submit]",
+    "zero matching failed stop attempts",
+    "available #history-query button[type=submit]",
+    "one matching acknowledged stop attempt",
+    "zoomed layout and keyboard table",
+    "available #history-reset",
+    "reset retains original attempt"
+  ],
+  "transactionState": {
+    "Stop acknowledged": 1,
+    "Stop failed": 0
+  },
+  "priorClientRevision": "local-v1.33",
+  "unfilteredQueryOmittedNewField": true,
+  "clientDownloads": [
+    "Python",
+    "TypeScript"
+  ],
+  "revokedDownloadStatuses": [
+    401,
+    401
+  ],
+  "runs": 1,
+  "frames": 20,
+  "normalActivated": false,
+  "seconds": 52.319,
+  "cases": [
+    "ExactNativeArtifactsKiriAndCachedImages",
+    "ActualOwnedDurable54AndNative133",
+    "ActualMFAAndCatalog133",
+    "OwnedMFAWorkspace",
+    "TwentyOriginalFrames",
+    "ActualOriginalStateAndPriorShape",
+    "PythonAndTypeScriptReportAndSessionFilter",
+    "BothClientsDenyRevokedGrant",
+    "BrowserTransactionFilter",
+    "OneRunAndOriginalFramesPreserved"
+  ],
+  "httpObservations": [
+    {
+      "purpose": "ActualMFASession",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "NewCatalog133",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "OwnedWorkspace",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "OwnedSuite",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "OwnedStation",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "InternalRun",
+      "status": 202,
+      "code": null
+    },
+    {
+      "purpose": "CurrentRun",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "CurrentRun",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "CurrentRun",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "CurrentRun",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "CurrentRun",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "RunFrames",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "FilteredObserved",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "NoMatch",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "EarlierQuery",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "InvalidState",
+      "status": 400,
+      "code": "VALIDATION_FAILED"
+    },
+    {
+      "purpose": "ListOnly",
+      "status": 400,
+      "code": "VALIDATION_FAILED"
+    },
+    {
+      "purpose": "IssueSelectedExport",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "RevokeGrant",
+      "status": 200,
+      "code": null
+    }
+  ],
+  "cleanup": {
+    "browser": {
+      "node": true,
+      "chrome": true,
+      "preview": true,
+      "profileAbsent": true,
+      "port55335": true,
+      "port64018": true
+    },
+    "newApi": {
+      "groupGone": true,
+      "listenerAbsent": true
+    },
+    "identity": {
+      "containersRemoved": true,
+      "volumesRemoved": true,
+      "networksRemoved": true,
+      "listenersAbsent": true,
+      "privateIdentitySettingsRemoved": true,
+      "ownDockerConfigRemoved": true
+    },
+    "pgStatusBeforeDelete": 3,
+    "database": {
+      "stopped": true,
+      "dataRemoved": true,
+      "socketRemoved": true,
+      "listenerAbsent": true
+    }
+  },
+  "independentCleanup": {
+    "portsAbsent": true,
+    "groupsGone": true,
+    "identityLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "databaseDataAbsent": true,
+    "socketAbsent": true
+  },
+  "sourceInputsUnchanged": true,
+  "protected164Unchanged": true,
+  "privateInputsAbsent": true,
+  "issuedCount": 1,
+  "revokedCount": 1
+}

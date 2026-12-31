@@ -1,0 +1,243 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "workspace": {
+    "report": ".local/qualification/dev045-zoom-mb2fzpfa/report.json",
+    "sha256": "693a2e93c1f500cefde6a99422553bdc1cee169cdea120747a119a4f96c0e77a",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "ProtocolExecution",
+      "RealEvidence",
+      "RealAuthorization",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Mounted scoped workspace",
+      "Viewer workspace",
+      "Runs tab access",
+      "Runs panel and heading",
+      "Run list keyboard region",
+      "Original run selection",
+      "Current result and historic outcome",
+      "Selected run result",
+      "Retained frame request",
+      "Original frame inventory",
+      "Frame inventory keyboard region",
+      "Frame provenance disclosure",
+      "Exact frame disclosure",
+      "Original redacted JSON",
+      "Expanded original frame",
+      "Failed frame read retains stale observation",
+      "Frame error announcement",
+      "Explicit frame retry",
+      "Overlapping frame read blocked",
+      "Different run failed without prior controls",
+      "Obsolete frame ignored after selection change",
+      "Failed selection and recovery",
+      "Retry this exact run",
+      "New run verified after retry",
+      "Second run original frame",
+      "Same run stays visibly stale",
+      "Stale result",
+      "Result refresh does not freshen frames",
+      "Expired frames clear private content",
+      "Expired evidence",
+      "Fresh selection after expiry",
+      "Denial clears protected rows",
+      "Explicit access recovery restores metadata only",
+      "Recovered inventory"
+    ],
+    "samples": [
+      {
+        "label": "Viewer workspace",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 5,
+        "overflow": 0
+      },
+      {
+        "label": "Runs tab access",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Run list keyboard region",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Original run selection",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Selected run result",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 9,
+        "overflow": 0
+      },
+      {
+        "label": "Retained frame request",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Frame inventory keyboard region",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Frame provenance disclosure",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Original redacted JSON",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Expanded original frame",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 9,
+        "overflow": 0
+      },
+      {
+        "label": "Frame error announcement",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Failed selection and recovery",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 8,
+        "overflow": 0
+      },
+      {
+        "label": "Retry this exact run",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Stale result",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 8,
+        "overflow": 0
+      },
+      {
+        "label": "Expired evidence",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 8,
+        "overflow": 0
+      },
+      {
+        "label": "Recovered inventory",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 7,
+        "overflow": 0
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "98a1ce30c60a80dc0987a03da6955356b2796372",
+    "scope": "Mounted OCPP 2.0.1 workspace with controlled viewer responses at 200% zoom and reduced motion. Run switches clear stale result actions. Failed reads allow the exact retry. Overlapping frame reads, expiry, denial and explicit recovery tested.",
+    "pureTests": 26
+  },
+  "retainedTraces": {
+    "report": ".local/qualification/dev088-sdk-reads-b37fec6816cd/report.json",
+    "sha256": "0dc143b07ee824029e761a10b6343c5b8a42a06100f6c86feda3a87131c6d5fa",
+    "notRun": [
+      "ActualHTTPCurrentIAMAndEntitlement",
+      "ServerPersistenceRetention",
+      "InstalledPackageOSMatrix",
+      "WirePayloadSchemaOrFullCorrelationValidation"
+    ],
+    "stages": [
+      "strict",
+      "package-strict",
+      "sdk_trace_reads-python",
+      "sdk_trace_reads-build",
+      "sdk_trace_reads-typescript",
+      "sdk_typed_sessions-python",
+      "sdk_typed_sessions-build",
+      "sdk_typed_sessions-typescript"
+    ],
+    "commit": "7d6d78ba0f6676a018fa6e42d26da39e29db48e6",
+    "scope": "Read-only Python and TypeScript examples use the bounded 200-record list, scoped detail and one explicitly authorized export. Checked canonical sanitized bytes and digest against the selected record. No current-revision claim, raw content or protocol dispatch.",
+    "newChecks": 19,
+    "typedRegressions": 24
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "format": "evlab-offline-replay-ui@1",
+  "status": "PassedScopedChecks",
+  "validation": {
+    "source": "0458b8b0cafc8c355d402db39cb0d6e61c4363f0",
+    "integratedCommit": "762142e7888e2f3ee20ea70b5de7806658121abe",
+    "receipt": {
+      "path": "../ocpplab-validation-zoom/.local/qualification/dev088-zoom-06n8c7yb/report.json",
+      "sha256": "0a6db60d7389064a914e49545a3b819599ad1e9a9573f4dd3d601debb5993ba6"
+    },
+    "scope": "Actual mounted console with controlled HTTP responses and synthetic inputs. The raw POST was intercepted by the owned browser harness.",
+    "zoomPercent": 200,
+    "screen": [
+      1280,
+      900
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": 24,
+    "samples": [
+      {
+        "label": "Initial viewport",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 6,
+        "overflow": 0
+      },
+      {
+        "label": "Optional form",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 11,
+        "overflow": 0
+      },
+      {
+        "label": "Raw keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Consent keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Submit keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Quarantined result",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 15,
+        "overflow": 0
+      },
+      {
+        "label": "Retained fields",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 18,
+        "overflow": 0
+      },
+      {
+        "label": "Review keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reviewed fields",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 20,
+        "overflow": 0
+      }
+    ],
+    "rawPosts": 1,
+    "rawEscapes": 0,
+    "offOriginRequests": 0,
+    "consoleLeaks": 0,
+    "exceptions": 0,
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "PrivateSchemaExecution",
+      "FullAccessibility"
+    ]
+  },
+  "publicGuide": {
+    "source": "68dadd905ccb0b24a2163305e703b4a71ead6a00",
+    "route": "/docs/offline-replay",
+    "site": {
+      "path": "../ocpplab-offline-guide-integrated/dist/site-manifest.json",
+      "sha256": "a1a583f175e23a9d83cdb2d5bf5ec6af12ae79867113e1e3b8ead377218e25ec"
+    },
+    "publishedGuide": {
+      "path": "../ocpplab-offline-guide-integrated/dist/docs/offline-replay/index.html",
+      "sha256": "f88280e4b2a4c3fb9882739b9bbc41e42ad68e824cbad680e2f8c94dce85378c"
+    },
+    "indexCount": 22,
+    "siteRoutes": 67,
+    "assets": 178,
+    "moduleImports": 164,
+    "receipt": {
+      "path": ".local/qualification/guide-zoom-etec7623/report.json",
+      "sha256": "1d845394c1ee1c2fde939b0b30548d391407dc5d22ca4cd86deee5990414f7cf"
+    },
+    "measurements": {
+      "1": {
+        "dpr": 1,
+        "width": 1280,
+        "outer": 1280,
+        "visual": 1,
+        "document": 1280,
+        "codeBlocks": 2
+      },
+      "2": {
+        "dpr": 2,
+        "width": 640,
+        "outer": 1280,
+        "visual": 1,
+        "document": 640,
+        "codeBlocks": 2
+      }
+    },
+    "checks": [
+      "Search for offline replay and open the guide at 100% and 200% zoom.",
+      "Three guide tests and four session guide regressions passed. The five-event example exercised all six replay cursor positions."
+    ],
+    "notRun": [
+      "Live SDK authorization for the public example",
+      "Public release acceptance"
+    ]
+  }
+}

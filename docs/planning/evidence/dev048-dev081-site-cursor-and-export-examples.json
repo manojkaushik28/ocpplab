@@ -1,0 +1,96 @@
+{
+  "format": "evlab-site-recovery-and-export-examples@1",
+  "status": "PassedScopedChecks",
+  "sites": {
+    "source": "0ef59df6ef242383d30461437b0231b5828ce582",
+    "controls": 6,
+    "projectionTests": 2,
+    "scope": "Controlled query, authority, database, DOM and HTTP ports. The actual site handler rejected a one-hour cursor before querying and evicted the oldest cursor after 1,001 issues. The same query preserved its scope, source, name and ordering on restart. A confirmed favorite followed by a failed list read did not repeat the mutation.",
+    "browser": {
+      "report": {
+        "path": ".local/qualification/dev048-zoom-zn_0yvk4/report.json",
+        "sha256": "379c177fdea7e49c98bd54c496446ffd789917510a5d64b07cf11124ff59ea8f"
+      },
+      "version": "159.0.8154.113",
+      "zoomPercent": 200,
+      "checks": [
+        "Scoped sites grid and map",
+        "Original site map and list",
+        "Expired cursor marks map, rows and sources stale",
+        "Stale map and list",
+        "Keyboard restart focus",
+        "Fresh page preserves partial source and original query",
+        "Fresh list and coordinate grid"
+      ],
+      "samples": [
+        {
+          "label": "Original site map and list",
+          "width": 640,
+          "outer": 1280,
+          "dpr": 2,
+          "scale": 1,
+          "document": 640,
+          "motion": true,
+          "controls": 13,
+          "overflow": 0
+        },
+        {
+          "label": "Stale map and list",
+          "width": 640,
+          "outer": 1280,
+          "dpr": 2,
+          "scale": 1,
+          "document": 640,
+          "motion": true,
+          "controls": 10,
+          "overflow": 0
+        },
+        {
+          "label": "Keyboard restart focus",
+          "focused": true,
+          "keyboard": true,
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "shadow": "none",
+          "inside": true
+        },
+        {
+          "label": "Fresh list and coordinate grid",
+          "width": 640,
+          "outer": 1280,
+          "dpr": 2,
+          "scale": 1,
+          "document": 640,
+          "motion": true,
+          "controls": 12,
+          "overflow": 0
+        }
+      ],
+      "profileRemoved": true,
+      "portsClosed": true,
+      "scope": "Mounted console and controlled site inventory. The map and list retained the original partial-source filter and stale results until keyboard restart."
+    },
+    "notRun": [
+      "PostgreSQL and real account cursor pressure",
+      "Live browser favorite failure",
+      "Managed site or third-party integration",
+      "Full accessibility"
+    ]
+  },
+  "examples": {
+    "source": "52ee1a79afdd50b8a2961933f29179027a67a19e",
+    "report": {
+      "path": ".local/qualification/dev081-session-examples-ad9cc5ff7a15/report.json",
+      "sha256": "ccb8e6a62721a72ecf794c061939fb76f40f382eddcee5e984a287f69945d6c3"
+    },
+    "pythonControls": 12,
+    "typescriptControls": 12,
+    "guideRegressions": 4,
+    "scope": "Executable Python and TypeScript examples using the typed measurement export operations. Explicit from/to and original attempt, separate entitlement, null and truncation metadata and denial handling. Controlled transports and package imports only.",
+    "notRun": [
+      "ActualHTTPCurrentIAM",
+      "PublishedWheelOrNpmInstall",
+      "AllSupportedRuntimeOSCombinations"
+    ]
+  }
+}

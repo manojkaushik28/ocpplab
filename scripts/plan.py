@@ -33,6 +33,8 @@ def validate(data):
     if set(membership) != expected or any(n != 1 for n in membership.values()):
         raise ValueError('Every task must belong to one execution wave.')
     for task in tasks:
+        if task.get('evidenceUpdatedOn') and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', task['evidenceUpdatedOn']):
+            raise ValueError(task['id'] + ': invalid evidence review date')
         for field in ('title', 'description', 'owner', 'size', 'implemented', 'remaining', 'completion', 'requirements'):
             if not task[field].strip():
                 raise ValueError(task['id'] + ': missing ' + field)
@@ -99,6 +101,7 @@ def render(data):
         + ('This is a planning/source-inspection update, not a new runtime test run. ' if data['planningOnly'] else
            'Bounded task closures reference executed engineering evidence; they do not promote whole release, SCN/AC or DX acceptance. ')
         + 'Start with the [master execution plan](14_development_execution_plan.md).', '',
+        'Latest scoped evidence update: ' + data.get('lastEvidenceUpdatedOn', data['reviewedOn']) + '. Individual task briefs retain their own review dates; historical receipts are not promoted to current-source acceptance.', '',
         'Generated from [the machine-readable task register](planning/tasks.json) by `python3 scripts/plan.py`. Edit that register and regenerate this document and the backlog status cells together. The [backlog](15_development_backlog.md) retains original deliverables, requirement mappings, dependencies and relative sizes.', '',
         '## Current task accounting', '',
         '| State | Tasks | Meaning |', '| --- | --- | --- |',

@@ -86,3 +86,48 @@ The approved hosted policy requires MFA for administrators and permits voluntary
 Queued/active work captures membership and account assurance at admission. Monotonic revisions prevent removal/restoration or an MFA preference toggle from reviving that authorization. Membership transitions revoke existing developer grants in the workspace; MFA-policy transitions revoke that account’s grants across workspaces. Fresh grants require a human MFA session. Exact generation, expiry, operation, role ceiling and workspace/environment are checked before new machine dispatch.
 
 A dedicated Keycloak client with realm `view-users` read permission checks only the exact service-credential owner on each request/dispatch. It cannot write users and holds no master/bootstrap credentials. Observed disabled/deleted/unverified owners cause durable credential revocation; transient status failures fail closed without revoking valid grants. There is no positive owner-status cache. Commands already sent cannot be recalled. See [the detailed lifecycle and limitations](30_authority_lifecycle_qualification.md).
+
+## Explicit local trace-processing permission
+
+Raw trace processing requires a separate per-submission consent and selected
+approved baseline. Its dedicated authenticated reader accepts only the local
+deployment and an actual loopback socket, never a claimed Host/Forwarded header.
+The current operation is checked before raw admission and again in the scoped
+transaction; raw text is excluded from request/idempotency snapshots, logs,
+audit bodies and persisted content. Only the server constructs validation results.
+
+| Exact operation | Current permission | Content boundary |
+| --- | --- | --- |
+| `traceImports.validateCreate` | Operator/Administrator plus explicit consent | Transient local input; sanitized product committed atomically |
+| `traceImports.projection` | Scoped read; Viewer needs both reviews | Selected fields and original bounded payload-check report |
+| `traceImports.reviewProjection` | Operator/Administrator, explicit acknowledgement and current quoted revision | Both review layers; no validation/effect acceptance implied |
+| `traceImports.exportProjection` | Exact export scope and current export entitlement; both reviews | Safe fields/report only |
+
+Credentials with old-only operation ceilings do not inherit these operations.
+The current-MFA SDK evidence uses genuinely issued exact ceilings; actual
+pre-upgrade credential birth continuity remains separately tracked. All four new
+operations are excluded from MCP discovery/calls even when an API credential
+names them. Fleet-chat evidence selection does not ingest these tables. The
+confirmed MCP-write decision remains independent and unselected. Client redirects
+must be denied for this sensitive path; no raw input may follow a redirect to a
+third-party destination.
+
+Manual trace credentials retain a conservative DB-clock expiry receipt sampled
+before each original grant query. The same wall/monotonic elapsed checks run at
+the existing transaction tails, including after acknowledged COMMIT. Invalid,
+expired or regressing receipts deny content with a fixed access error; a later
+read cannot revive an earlier receipt. This supplements rather than caches or
+replaces current generation, exact operation, membership, owner and export-grant
+checks. An acknowledged commit is not reported as rolled back merely because
+the subsequent authority tail withholds the response. See the separately scoped
+[expiry evidence](planning/evidence/trace-credential-expiry.json); actual native
+HTTP now proves the selected real-MFA projection-read post-COMMIT expiry tail.
+The original transaction was already idle while its final ReadyForQuery response
+was held across actual DB-clock expiry; the API withheld projection/report with403.
+This does not prove natural row-lock tails, write-expiry paths, all IAM lifecycle
+cases or device execution. The earlier setup-only failed attempt remains separate.
+
+The raw-validation SDK operation must reject remote base URLs before credential
+lookup, body serialization or dispatch, even if the URL uses HTTPS. Other
+operations' remote-HTTPS support does not grant raw local-processing permission.
+Exact loopback destination admission and redirect refusal are independent guards.

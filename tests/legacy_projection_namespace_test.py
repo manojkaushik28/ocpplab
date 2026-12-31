@@ -32,10 +32,42 @@ function query(fn){client={query:async(sql,args=[])=>{queries.push({sql,args});r
   event.state='Sending';event.attempts=1;
   query(sql=>{if(sql.includes('FROM evlab.webhook_subscriptions'))return {rows:[subscription]};if(sql.includes('FROM evlab.developer_credentials'))return {rows:[{role:'Administrator',scopes:['read'],allowed_operations:['runs.get']}]};if(sql.startsWith('SELECT *,lease_until'))return {rows:[event]};if(sql.startsWith('SELECT 1 FROM evlab.runs r')){assert.ok(sql.includes(runPolicy)&&sql.includes('FOR SHARE'));return {rows:[]};}if(sql.startsWith('SELECT lease_until'))return {rows:[{live:true}]};return {rows:[],rowCount:1};});
   await load('apps/api/webhook_worker.ts').dispatchWebhookEvent(event);assert.equal(httpCalls,0);const saved=queries.find(q=>q.sql.startsWith('UPDATE evlab.webhook_events SET state=$3'));assert.equal(saved.args[2],'Blocked');assert.equal(saved.args[3],'WEBHOOK_PROTOCOL_UNAVAILABLE');
- }else if(mode==='trace-mixed'||mode==='trace-legacy'){
-  const mixed=mode==='trace-mixed',ids=['11','22'];
-  query(sql=>{if(sql.includes('FROM evlab.trace_cursors c'))return {rows:[{id:'owned-query',page_offset:0,sequence_ids:ids,truncated:false,created_at:new Date(),expires_at:new Date(Date.now()+10000)}]};if(sql.includes('SELECT count(*)::integer AS count FROM evlab.frames f')){assert.ok(sql.includes(runPolicy));return {rows:[{count:mixed?1:2}]};}if(sql.startsWith('SELECT f.sequence::text AS sequence,f.run_id')){assert.ok(sql.includes(runPolicy));return {rows:[{runId:'legacy-run',sequence:'22'},{runId:'legacy-run',sequence:'11'}]};}if(sql.startsWith('INSERT INTO evlab.trace_cursors'))return {rows:[{id:token}]};if(sql.startsWith('SELECT expires_at'))return {rows:[{valid:true}]};return {rows:[],rowCount:1};});
-  try{const page=await load('apps/api/traces.ts').searchTraces(client,scope,new URL('http://owned/traces?cursor='+token));assert.equal(mixed,false);assert.equal(page.querySnapshot.selectedCount,2);assert.equal(projections,2);}catch(error){if(!mixed)throw error;assert.equal(error.code,'TRACE_CURSOR_UNAVAILABLE');assert.equal(projections,0);}
+ }else if(mode.startsWith('trace-')){
+  const ids=['11','22'],bound=mode.startsWith('trace-bound-');
+  const missing=mode.endsWith('-gap'),mixed=mode.endsWith('-mixed');
+  const allowed=!mixed && (!missing || bound);
+  query((sql,args)=>{
+   if(sql.includes('FROM evlab.trace_cursors c')){
+    assert.ok(sql.includes('q.query_fingerprint IN ($7,$10)'));
+    assert.notEqual(args[6],args[9]);
+    return {rows:[{id:'owned-query',page_offset:0,sequence_ids:ids,query_fingerprint:bound?args[6]:args[9],
+     truncated:false,created_at:new Date(),expires_at:new Date(Date.now()+10000)}]};
+   }
+   if(sql.includes('SELECT count(*)::integer AS count,')){
+    assert.ok(sql.includes(runPolicy));
+    assert.ok(sql.includes('LEFT JOIN evlab.runs'));
+    return {rows:[{count:missing?1:2,compatible:mixed||missing?1:2}]};
+   }
+   if(sql.startsWith('SELECT f.sequence::text AS sequence,f.run_id')){
+    assert.ok(sql.includes(runPolicy));
+    return {rows:(missing?['11']:['22','11']).map(sequence=>({runId:'legacy-run',sequence}))};
+   }
+   if(sql.startsWith('INSERT INTO evlab.trace_cursors'))return {rows:[{id:token}]};
+   if(sql.startsWith('SELECT expires_at'))return {rows:[{valid:true}]};
+   return {rows:[],rowCount:1};
+  });
+  try{
+   const page=await load('apps/api/traces.ts').searchTraces(client,scope,new URL('http://owned/traces?cursor='+token));
+   assert.ok(allowed);
+   assert.equal(page.querySnapshot.selectedCount,2);
+   assert.equal(page.querySnapshot.missingOnPage,missing?1:0);
+   assert.equal(page.querySnapshot.gap,missing);
+   assert.equal(projections,missing?1:2);
+  }catch(error){
+   if(allowed)throw error;
+   assert.equal(error.code,'TRACE_CURSOR_UNAVAILABLE');
+   assert.equal(projections,0);
+  }
  }else if(mode==='events-resume'||mode==='events-bootstrap'){
   const resume=mode==='events-resume';query(sql=>{if(sql.startsWith('SELECT positions'))return {rows:[{positions:{'legacy-run':'1','later-run':'2'}}]};if(sql.startsWith('SELECT r.id FROM evlab.runs r')){assert.ok(sql.includes(runPolicy));return {rows:[{id:'legacy-run'}]};}if(sql.includes('FROM evlab.event_heads')){assert.ok(sql.includes(runPolicy));return {rows:[]};}if(sql.startsWith('SELECT id::text')){assert.ok(sql.includes(runPolicy));return {rows:[]};}if(sql.startsWith('SELECT EXISTS(SELECT 1 FROM evlab.events')){assert.ok(sql.includes(runPolicy));return {rows:[{gap:false}]};}return {rows:[],rowCount:1};});
   const page=await load('apps/api/events.ts').eventPage(client,scope,new URL('http://owned/events?'+(resume?'cursor='+token:'after=now')));assert.equal(page.gap,false);const saved=queries.find(q=>q.sql.startsWith('INSERT INTO evlab.event_cursors'));const positions=JSON.parse(saved.args[6]);assert.ok(!Object.hasOwn(positions,'later-run'));if(resume)assert.equal(positions['legacy-run'],'1');
@@ -69,6 +101,9 @@ class ControlledLegacyProjections(unittest.TestCase):
     def test_wrong_version_owned_webhook_is_blocked_before_dispatch(self):self.run_mode('webhook-dispatch')
     def test_mixed_trace_cursor_never_projects_or_shrinks_inventory(self):self.run_mode('trace-mixed')
     def test_compatible_legacy_trace_cursor_keeps_its_inventory(self):self.run_mode('trace-legacy')
+    def test_missing_member_of_old_trace_cursor_is_unverifiable(self):self.run_mode('trace-legacy-gap')
+    def test_bound_trace_cursor_preserves_removed_member_as_gap(self):self.run_mode('trace-bound-gap')
+    def test_bound_trace_cursor_still_rejects_mixed_protocols(self):self.run_mode('trace-bound-mixed')
     def test_event_resume_scrubs_other_version_positions(self):self.run_mode('events-resume')
     def test_event_bootstrap_and_gap_selectors_are_legacy(self):self.run_mode('events-bootstrap')
     def test_assistant_fresh_rows_and_totals_are_legacy(self):self.run_mode('assistant')

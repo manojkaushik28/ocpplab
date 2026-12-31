@@ -39,7 +39,25 @@ class StationInvestigation(unittest.TestCase):
  def test_05_viewer_can_read_but_has_no_admission_control_and_foreign_unknown_invalid_queries_fail(self):
   station=self.station();row=self.inspect(station,'viewer');self.assertIsNone(row['commands']['runAdmissionHref']);self.call('GET','/v1/workspaces/foreign/environments/local/stations/'+station['id']+'/investigation',status=404);self.call('GET',self.base+'/stations/unknown/investigation',status=404);self.call('GET',self.base+'/stations/'+station['id']+'/investigation?token=unexpected',status=400)
  def test_06_unapproved_saved_model_cannot_fall_back_to_generic_or_another_protocol(self):
-  station=self.station();self.lab.sql("INSERT INTO evlab.models(workspace_id,environment_id,revision_id,name,protocol,configuration,model_id,revision,kind,schema_revision) SELECT workspace_id,environment_id,'fixture-incompatible@1','Owned incompatible fixture','OCPP 2.0.1',configuration,'fixture-incompatible',1,kind,schema_revision FROM evlab.models WHERE workspace_id='pilot' AND environment_id='local' AND revision_id='generic-ac@1';UPDATE evlab.stations SET model_revision_id='fixture-incompatible@1' WHERE id='"+station['id']+"';");row=self.inspect(station);self.assertEqual(row['configuration']['state'],'Unavailable');self.assertIsNone(row['configuration']['protocol']);self.assertIsNone(row['configuration']['evses']);self.assertIsNone(row['commands']['runAdmissionHref'])
+  station=self.station()
+  # A station from another protocol is outside this operation's namespace.
+  # An unsupported model schema on an in-scope station must still be inspectable.
+  self.lab.sql("""INSERT INTO evlab.models(workspace_id,environment_id,revision_id,name,protocol,configuration,model_id,revision,kind,schema_revision)
+   SELECT workspace_id,environment_id,'fixture-incompatible@1','Owned incompatible fixture','OCPP 2.0.1',configuration,'fixture-incompatible',1,kind,schema_revision
+   FROM evlab.models WHERE workspace_id='pilot' AND environment_id='local' AND revision_id='generic-ac@1'
+   UNION ALL
+   SELECT workspace_id,environment_id,'fixture-unapproved@1','Owned unapproved fixture','OCPP 1.6J',configuration,'fixture-unapproved',1,kind,'fixture-unsupported@1'
+   FROM evlab.models WHERE workspace_id='pilot' AND environment_id='local' AND revision_id='generic-ac@1';""")
+  self.lab.sql("UPDATE evlab.stations SET model_revision_id='fixture-incompatible@1' WHERE id='"+station['id']+"';")
+  missing=self.call('GET',self.base+'/stations/'+station['id']+'/investigation',status=404)
+  self.assertEqual(missing['error']['code'],'NOT_FOUND')
+  self.lab.sql("UPDATE evlab.stations SET model_revision_id='fixture-unapproved@1' WHERE id='"+station['id']+"';")
+  row=self.inspect(station)
+  self.assertEqual(row['configuration']['state'],'Unavailable')
+  self.assertEqual(row['configuration']['modelRevisionId'],'fixture-unapproved@1')
+  self.assertIsNone(row['configuration']['protocol'])
+  self.assertIsNone(row['configuration']['evses'])
+  self.assertIsNone(row['commands']['runAdmissionHref'])
  def test_07_archived_configuration_remains_inspectable_without_run_admission_link(self):
   station=self.station();self.call('PATCH',self.base+'/stations/'+station['id'],{'revision':station['revision'],'archived':True});row=self.inspect(station);self.assertIsNotNone(row['station']['archivedAt']);self.assertIsNone(row['commands']['runAdmissionHref'])
  def test_08_source_failure_is_sanitized_recoverable_and_projection_omits_target_secrets(self):

@@ -5,6 +5,14 @@ import re
 ICONS = {
  'bolt':'M13 2 3 14h8l-1 8 11-13h-8l1-7Z',
  'arrow':'M5 12h14m-5-5 5 5-5 5',
+ 'sun':'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z',
+ 'trace':'M3 6h18M3 12h13M3 18h8M18 17l2 2 3-4',
+ 'replay':'M4 5v5h5M4 10a8 8 0 1 1 1 7M11 9l5 3-5 3Z',
+ 'location':'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+ 'chart':'M4 20V4m0 16h17M9 16v-5m5 5V7m5 9V4',
+ 'key':'M13 11a5 5 0 1 1 0-7 5 5 0 0 1 0 7ZM6 11l-4 4v6h4v-3h3v-3l2-2',
+ 'book':'M4 4h16v16H4zM8 4v16m4-11h4m-4 4h4',
+
  'station':'M6 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M4 21h14M8 6h6v5H8zM18 7l2 2v7a2 2 0 0 1-4 0',
  'grid':'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  'check':'m5 12 4 4L19 6',
@@ -38,11 +46,14 @@ def button(label, href, primary=False, small=False):
  return f'''<a class="button{" primary" if primary else ""}{" small" if small else ""}" href="{href}">{label}</a>'''
 
 def brand():
- return f'''<a class="brand" href="/" aria-label="EV Lab home"><span class="brand-mark ev-lab-icon" aria-hidden="true"></span><span>EV Lab<small>Engineering workspace</small></span></a>'''
+ return f'''<a class="brand" href="/" aria-label="EV Lab home"><span class="brand-mark ev-lab-icon" aria-hidden="true"></span><span>EV Lab</span></a>'''
+
+def theme_button():
+ return f'''<button type="button" class="button quiet theme-toggle" aria-label="Switch color theme" data-theme-toggle>{icon('moon',18)}{icon('sun',18)}</button>'''
 
 def header(active=''):
  nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if active==name else '')+f'>{name}</a>' for name,url in [('Product','/product'),('Protocols','/protocols'),('Developers','/developers'),('Docs','/docs')])
- return f'''<a class="skip" href="#main-content">Skip to content</a><header class="site-header"><div class="container header-inner">{brand()}<nav class="public-nav" id="public-navigation" aria-label="Main navigation">{nav}<a class="mobile-signin" href="/login">Sign in</a></nav><div class="header-actions"><button class="button quiet theme-toggle" aria-label="Switch color theme" data-theme-toggle>{icon('moon',17)}</button>{button('Open Platform','/platform',True,True)}<button class="button mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="public-navigation" id="menu-toggle">{icon('menu',18)}</button></div></div></header>'''
+ return f'''<a class="skip" href="#main-content">Skip to content</a><header class="site-header"><div class="container header-inner">{brand()}<nav class="public-nav" id="public-navigation" aria-label="Main navigation">{nav}<a class="mobile-signin" href="/login">Sign in</a></nav><div class="header-actions">{theme_button()}{button('Open Platform','/platform',True,True)}<button class="button mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="public-navigation" id="menu-toggle">{icon('menu',18)}</button></div></div></header>'''
 
 def footer():
  return f'''<footer class="site-footer"><div class="container"><div class="footer-inner"><div>{brand()}<p style="margin:12px 0 0;font-size:11px">A focused workspace for charging validation.</p></div><nav class="footer-links" aria-label="Footer"><a href="/product">Product</a><a href="/protocols">Protocol coverage</a><a href="/docs/quickstart">Quickstart</a><a href="/sample-report">Sample report</a><a href="/developers">Developer tools</a><a href="/changelog">Changelog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></nav></div><div class="footer-bottom"><span>EV Lab · Local installation</span><span>Selected internal OCPP subsets · Full release acceptance pending.</span></div></div></footer>'''
@@ -61,8 +72,11 @@ def document(title, description, body, active='', console=False, demo=False):
  if 'id="account-access"' in body: scripts += '<script type="module" src="/assets/apps/console/login.js"></script>'
  if 'id="platform-access"' in body: scripts += '<script type="module" src="/assets/apps/console/onboarding.js"></script>'
  if 'id="developer-consent"' in body: scripts += '<meta name="referrer" content="no-referrer"><script type="module" src="/assets/apps/console/developer_consent.js"></script>'
+ # Guided setup has its own account controls and no public navigation.
+ guided = 'id="setup-shell"' in body
+ content = body if console else ('' if guided else header(active))+'<main id="main-content" tabindex="-1">'+body+'</main>'+('' if guided else footer())
  # The bridge module loads the generated Perry engine only after installing FFI.
- return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(description,quote=True)}"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><title>{escape(title)} · EV Lab</title><link rel="icon" href="/assets/brand/ev-lab-icon.png" type="image/png"><link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="/assets/site.css">{scripts}</head><body{' class="console-body"' if console else ''}>{body if console else header(active)+'<main id="main-content" tabindex="-1">'+body+'</main>'+footer()}<dialog id="frame-dialog" aria-labelledby="frame-dialog-title"><div class="dialog-head split"><h2 id="frame-dialog-title">Message detail</h2><button class="button quiet small" data-close-dialog aria-label="Close message detail">{icon('close')}</button></div><div class="dialog-body" id="frame-dialog-body"></div></dialog></body></html>'''
+ return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(description,quote=True)}"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><title>{escape(title)} · EV Lab</title><link rel="icon" href="/assets/brand/ev-lab-icon.png" type="image/png"><link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="/assets/site.css">{scripts}</head><body{' class="console-body"' if console else ''}>{content}<dialog id="frame-dialog" aria-labelledby="frame-dialog-title"><div class="dialog-head split"><h2 id="frame-dialog-title">Message detail</h2><button class="button quiet small" data-close-dialog aria-label="Close message detail">{icon('close')}</button></div><div class="dialog-body" id="frame-dialog-body"></div></dialog></body></html>'''
 
 def preview(expanded=False):
  steps=''.join(f'<button disabled class="step-button" data-demo-action="{10+i}" aria-label="Show {name.lower()} step"'+(' aria-current="step"' if i==0 else '')+f'><span class="step-number">{i+1}</span>{name}</button>' for i,name in enumerate(['Connect','Authorize','Start','Meter','Stop','Inspect']))
@@ -101,7 +115,7 @@ def report():
  return page_heading('The finding and its evidence.','An illustrative report for one virtual station, one transaction and three checks. All data and outcomes below are synthetic.','Sample report')+f'''<section class="section" style="padding-top:32px"><div class="container"><div class="split" style="margin-bottom:24px"><div class="actions">{badge("Synthetic example","accent")}{badge("Not certification")}</div><button class="button no-print" data-print>Print report</button></div><h2 class="sr-only">Sample scope</h2><div class="grid3"><div class="card"><span class="eyebrow">Scope</span><h3 style="margin:12px 0 6px">OCPP 1.6J sample</h3><small>Generic AC · Connector 1</small></div><div class="card"><span class="eyebrow">Counterpart</span><h3 style="margin:12px 0 6px">Reference CSMS</h3><small>Illustrative data · No connection</small></div><div class="card"><span class="eyebrow">Session</span><h3 style="margin:12px 0 6px">Transaction 41</h3><small>01:04 logical time · 123 Wh</small></div></div><div class="card" style="margin-top:24px">{sample_results()}<p class="muted" style="font-size:12px;margin:20px 0 0">Select a finding to inspect its sample frame. Schema validation and runtime acceptance are not claimed.</p></div><div class="actions" style="margin-top:24px">{button('Replay the demo','/demo',True)}{button('Read Quickstart','/docs/quickstart')}</div></div></section>'''
 
 CONSOLE_PREFIX='/w/pilot/e/local'
-CONSOLE_NAV=[('overview','Overview','grid'),('stations','Virtual stations','station'),('suites','Test suites','layers'),('runs','Test runs','play'),('traces','Protocol traces','code'),('playground','Playground','code'),('trace-replay','Offline trace replay','code'),('health','Health','activity'),('settings','Settings','settings'),('team','Team','grid'),('developer-access','Developer access','code'),('webhooks','Result delivery','activity'),('models','Station models','layers'),('test-authorizations','Test authorization','code'),('test-tariffs','Test tariffs','layers'),('sites','Sites','grid'),('sessions','Sessions','activity'),('analytics','Analytics','activity'),('schedules','Scheduled runs','play'),('assistant','Fleet insight','activity'),('ocpp201','OCPP 2.0.1 lab','station')]
+CONSOLE_NAV=[('overview','Overview','grid'),('stations','Virtual stations','station'),('suites','Test suites','layers'),('runs','Test runs','play'),('traces','Protocol traces','trace'),('playground','Playground','code'),('trace-replay','Offline trace replay','replay'),('health','Health','activity'),('settings','Settings','settings'),('team','Team','grid'),('developer-access','Developer access','key'),('webhooks','Result delivery','activity'),('models','Station models','layers'),('test-authorizations','Test authorization','shield'),('test-tariffs','Test tariffs','layers'),('sites','Sites','location'),('sessions','Sessions','activity'),('analytics','Analytics','chart'),('schedules','Scheduled runs','play'),('assistant','Fleet insight','activity'),('ocpp201','OCPP 2.0.1 lab','station'),('device-journal','Device journal','book'),('device-commands','Local device commands','station')]
 
 def console_page(screen, prefix=CONSOLE_PREFIX):
  active='sessions' if screen=='session-detail' else 'runs' if screen=='run-detail' else 'stations' if screen=='station-detail' else screen.split('/')[0]
@@ -109,13 +123,48 @@ def console_page(screen, prefix=CONSOLE_PREFIX):
  def nav_link(item):
   slug,name,ico=item
   return f'<a href="{prefix}/{slug}"'+(' aria-current="page"' if active==slug else '')+f'>{icon(ico,20)}<span>{name}</span></a>'
- groups=[('Workspace',['overview','stations','suites','runs','sessions','health','ocpp201']),('Explore',['traces','playground','trace-replay','models','test-authorizations','test-tariffs','sites','analytics','schedules','assistant']),('Manage',['team','developer-access','webhooks','settings'])]
- nav=''.join('<div class="console-nav-group"><span class="nav-group-label">'+label+'</span>'+''.join(nav_link(item) for item in navigation if item[0] in slugs)+'</div>' for label,slugs in groups)
- options=''.join(f'<option value="{prefix}/{slug}"'+(' selected' if active==slug else '')+f'>{name}</option>' for slug,name,_ in navigation)
- return f'''<a class="skip" href="#main-content">Skip to content</a><div class="console-layout"><aside class="console-sidebar">{brand()}<div class="sidebar-actions"><a class="sidebar-new" hidden href="{prefix}/stations/new">{icon('plus',22)}<span>New station</span></a><a href="{prefix}/traces">{icon('search',22)}<span>Search evidence</span></a></div><nav class="console-nav" aria-label="Workspace">{nav}</nav><div class="sidebar-footer"><a class="sidebar-guide" href="/docs/quickstart">{icon('file',18)}<span>Quickstart guide</span></a><button class="sidebar-account" id="account-security" aria-label="Open account"><span class="account-avatar" data-account-avatar aria-hidden="true">E</span><span><span id="current-identity">Checking access…</span><small>Local installation</small></span><span aria-hidden="true">⌄</span></button></div></aside><div class="console-main"><header class="console-topbar"><div class="context-switch"><a href="/platform" data-workspace-name>Workspaces</a><span>/</span><span data-environment-name>Environment</span>{badge('Development','warn')}</div><div class="actions"><span class="workspace-role">Internal reference target</span><button class="button quiet small" data-theme-toggle aria-label="Switch color theme">{icon('moon',16)}</button><a class="button small mobile-account" href="/account">Account</a><button class="button small" id="sign-out">Sign out</button></div></header><div class="mobile-console-nav"><label for="console-nav-select">Workspace section</label><select id="console-nav-select">{options}</select></div><main class="console-content" id="main-content" tabindex="-1" data-console-screen="{screen}"><div class="console-page-heading"><div><h1>{dict((slug,name) for slug,name,_ in CONSOLE_NAV).get(active,'Workspace')}</h1><p>Loading your workspace…</p></div></div><div class="card" aria-busy="true"><span class="sr-only">Loading workspace</span><div class="skeleton"></div><div class="skeleton"></div></div><noscript><div class="alert">The console requires JavaScript. <a href="/sample-report">Read the static sample report</a>.</div></noscript></main></div></div>'''
+ groups=[
+  ('Operations', ['overview','stations','sessions','runs','health','analytics']),
+  ('Testing', ['suites','playground','ocpp201','device-commands','schedules']),
+  ('Evidence', ['traces','trace-replay','device-journal','assistant']),
+  ('Configuration', ['sites','models','test-authorizations','test-tariffs']),
+  ('Workspace', ['team','developer-access','webhooks','settings'])
+ ]
+ links={item[0]:item for item in navigation}
+ grouped=[(title,[links[slug] for slug in slugs if slug in links]) for title,slugs in groups]
+ nav=''.join('<div class="console-nav-group"><span class="nav-group-label">'+label+'</span>'+''.join(nav_link(item) for item in items)+'</div>' for label,items in grouped if items)
+ options=''.join(f'<optgroup label="{label}">'+''.join(f'<option value="{prefix}/{slug}"'+(' selected' if active==slug else '')+f'>{name}</option>' for slug,name,_ in items)+'</optgroup>' for label,items in grouped if items)
+ return f'''<a class="skip" href="#main-content">Skip to content</a><div class="console-layout"><aside class="console-sidebar">{brand()}<div class="sidebar-actions"><a class="sidebar-new" hidden href="{prefix}/stations/new">{icon('plus',18)}<span>New station</span></a></div><nav class="console-nav" aria-label="Workspace">{nav}</nav><div class="sidebar-footer"><a class="sidebar-guide" href="/docs/quickstart">{icon('book',18)}<span>Quickstart guide</span></a><button class="sidebar-account" id="account-security" aria-labelledby="account-label current-identity current-role"><span class="account-avatar" data-account-avatar aria-hidden="true">E</span><span><span id="account-label" class="sr-only">Open account</span><span id="current-identity">Checking access…</span><small id="current-role"></small></span>{icon('arrow',16)}</button></div></aside><div class="console-main"><header class="console-topbar"><div class="context-switch"><a href="/platform" data-workspace-name>Workspaces</a><span>/</span><span data-environment-name>Environment</span>{badge('Preview' if prefix.startswith('/demo/') else 'Local')}</div><div class="actions"><a class="workspace-role" href="/protocols">Protocol scope</a>{theme_button()}<a class="button small mobile-account" href="/account">Account</a><button class="button small" id="sign-out">Sign out</button></div></header><div class="mobile-console-nav"><label for="console-nav-select">Workspace section</label><select id="console-nav-select">{options}</select></div><main class="console-content" id="main-content" tabindex="-1" data-console-screen="{screen}"><div class="console-page-heading"><div><h1>{dict((slug,name) for slug,name,_ in CONSOLE_NAV).get(active,'Workspace')}</h1><p>Loading your workspace…</p></div></div><div class="card" aria-busy="true"><span class="sr-only">Loading workspace</span><div class="skeleton"></div><div class="skeleton"></div></div><noscript><div class="alert">The console requires JavaScript. <a href="/sample-report">Read the static sample report</a>.</div></noscript></main></div></div>'''
+
+def account_layout(title, description, target='platform-access'):
+ return f'''<section class="account-layout">
+ <header><h1>{escape(title)}</h1><p>{escape(description)}</p></header>
+ <div id="{target}"><p role="status">Loading account access…</p></div>
+ </section>'''
+
+def onboarding_layout():
+ return f'''<section id="setup-shell" class="account-layout">
+ <div class="setup-bar">{brand()}<div class="setup-tools">{theme_button()}
+ <button type="button" class="button quiet" id="setup-signout" disabled>Sign out</button></div></div>
+ <div id="platform-access"><h1>Set up EV Lab</h1><p role="status">Checking your account…</p></div>
+ </section>'''
 
 def login():
- return page_heading('Your charging lab starts here.','Sign in, create your organization, and open your private workspace.','EV Lab')+'<section class="section" style="padding-top:32px"><div class="container"><div class="login-panel"><div id="account-access" aria-live="polite"><p>Connecting to secure account access…</p></div></div></div></section>'
+ return f'''<section class="access-entry">
+ <header class="access-intro">
+   <h1>Test a charging session.<br><span>Trace every message.</span></h1>
+   <p>EV Lab connects virtual stations to a local test system so your team can reproduce failures and review the evidence.</p>
+ </header>
+ <section class="access-panel" aria-labelledby="access-heading">
+   <h2 id="access-heading">Sign in to EV Lab</h2>
+   <div id="account-access"><p role="status">Checking sign-in options…</p></div>
+ </section>
+ <nav class="access-explore" aria-label="Explore EV Lab">
+   <a href="/demo">{icon('play',22)}<span>Try a charging session<small>Step through a simulated charge.</small></span>{icon('arrow')}</a>
+   <a href="/sample-report">{icon('file',22)}<span>Inspect a sample report<small>Follow a check back to its protocol message.</small></span>{icon('arrow')}</a>
+   <a href="/docs/quickstart">{icon('book',22)}<span>Set up your workspace<small>Start with a virtual station and a test suite.</small></span>{icon('arrow')}</a>
+ </nav>
+ </section>'''
 
 def account_page(title, description, target='platform-access'):
  return page_heading(title, description, 'EV Lab')+f'<section class="section" style="padding-top:32px"><div class="container"><div class="card" id="{target}" aria-live="polite"><p>Loading account access…</p></div></div></section>'
@@ -136,9 +185,9 @@ def public_pages():
  '/login':('Sign in','Sign in or create your EV Lab account.',login(),'',False),
  '/auth/callback':('Completing sign-in','Return securely to EV Lab.',account_page('Completing sign-in.','Verifying your account.','account-access'),'',False),
  '/developer/authorize':('Authorize local CLI','Review the exact workspace and permissions requested by your native CLI.',account_page('Authorize local CLI access.','Review and explicitly approve or deny the CLI you started.','developer-consent'),'',False),
- '/platform':('Your workspaces','Choose your organization and workspace.',account_page('Your workspaces.','Open a workspace or create your organization.'),'',False),
- '/onboarding':('Create organization','Set up your entity and first private workspace.',account_page('Set up your organization.','Create an organization and your first engineering workspace.'),'',False),
- '/account':('Account and security','Manage optional account MFA and your identity settings.',account_page('Your account.','Manage profile, authenticators and sessions.'),'',False),
- '/invite':('Accept invitation','Join an explicitly assigned workspace.',account_page('Join your workspace.','Accept your private invitation with your verified account.'),'',False),
+ '/platform':('Your workspaces','Choose your organization and workspace.',account_layout('Workspaces','Choose a workspace or create an organization.'),'',False),
+ '/onboarding':('Set up EV Lab','Create your organization and first private workspace.',onboarding_layout(),'',False),
+ '/account':('Account and security','Manage optional account MFA and your identity settings.',account_layout('Account','Manage your profile and security settings.'),'',False),
+ '/invite':('Accept invitation','Join an explicitly assigned workspace.',account_layout('Join a workspace','Accept an invitation with your verified email address.'),'',False),
  '/dev-login':('Developer fixtures','Explicit developer mode only.',account_page('Developer fixture access.','Only available when the developer identity mode is explicitly enabled.','local-access'),'',False),
  }

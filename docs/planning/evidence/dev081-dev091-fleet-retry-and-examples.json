@@ -1,0 +1,235 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "fleet": {
+    "report": ".local/qualification/dev091-zoom-rrgaj22k/report.json",
+    "sha256": "161c453b71fc47fa4ae8798c4c4bde70541f397e94b0bac6eba83ff0f06516d1",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "WorkerExecution",
+      "RealStations",
+      "RealAuthorization",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Operator fleet inventory",
+      "Deployment choices loaded",
+      "Mounted deployment panel",
+      "Current partial observation fleet-lost",
+      "Open deployment moves focus to observation",
+      "Exact review and created station",
+      "Inventory refresh keeps review visible",
+      "Partial deployment review",
+      "Refresh deployment keyboard access",
+      "Created station link",
+      "Focused retry action",
+      "Lost retry response is unresolved",
+      "Lost receipt recovery focus",
+      "No automatic write or read after lost response",
+      "Explicit read following lost receipt",
+      "Fresh GET finds queued original",
+      "Background failure retains keyboard location",
+      "Stale observation after polling failure",
+      "Explicit GET finds created configurations",
+      "Completed configurations",
+      "Current partial observation fleet-confirmed",
+      "Confirmed receipt survives failed read-back",
+      "Failed read-back preserves keyboard recovery",
+      "Older GET cannot unlock retry",
+      "Refreshed acknowledged deployment preserves receipt",
+      "Confirmed receipt and completed review",
+      "Viewer-only fleet inventory",
+      "Viewer fleet inventory"
+    ],
+    "samples": [
+      {
+        "label": "Mounted deployment panel",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 16,
+        "overflow": 0
+      },
+      {
+        "label": "Open deployment moves focus to observation",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Partial deployment review",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 18,
+        "overflow": 0
+      },
+      {
+        "label": "Refresh deployment keyboard access",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Created station link",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Focused retry action",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Lost receipt recovery focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Explicit read following lost receipt",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Stale observation after polling failure",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 17,
+        "overflow": 0
+      },
+      {
+        "label": "Completed configurations",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 17,
+        "overflow": 0
+      },
+      {
+        "label": "Failed read-back preserves keyboard recovery",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Confirmed receipt and completed review",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 17,
+        "overflow": 0
+      },
+      {
+        "label": "Viewer fleet inventory",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 7,
+        "overflow": 0
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "f0fed4d248e66280ce5ca601cef8f40b1bc36ceb",
+    "scope": "Mounted operator and viewer workflows with controlled responses at 200% zoom. A lost retry response was recovered using a read. A confirmed receipt survived stale and failed reads. The failed-item review survived inventory refresh. Background polling preserved unrelated keyboard focus.",
+    "interceptedRetries": 2,
+    "retryControls": 26,
+    "retryProof": {
+      "report": ".local/qualification/dev091-retry-364d706b1aa9/report.json",
+      "sha256": "5d14dfa14aee256259bafeeb29ff502debc224b43dec8c689fc9a83e0c6266f1",
+      "notRun": [
+        "PostgreSQL",
+        "Browser",
+        "NativeBackend",
+        "RealAccountAccess",
+        "FullAccessibility"
+      ],
+      "stages": [
+        "strict",
+        "bundle",
+        "controls"
+      ]
+    },
+    "recoveryControls": 32,
+    "recoveryProof": {
+      "report": ".local/qualification/dev091-recovery-08de1e626ca0/report.json",
+      "sha256": "bd3893a26d5f3147704b785a713b3b8e4b137e5050be785e9ebf4b424a8ece28",
+      "notRun": [
+        "ActualHTTPCurrentIAM",
+        "DeploymentWorkerRecovery",
+        "RealBrowserAccessibilityAndZoom",
+        "NativeBackend"
+      ],
+      "stages": [
+        "build",
+        "controls"
+      ]
+    }
+  },
+  "examples": {
+    "report": ".local/qualification/dev091-client-examples-d6d73aa9bac9/report.json",
+    "sha256": "61dc823d7c91244768a44b406d9f98c91caae31e703bf0541e843af06ad5b71b",
+    "notRun": [
+      "CurrentHumanMFAAndOriginalSessionAuthority",
+      "ServerIdempotencyAndWorkerExecution",
+      "BrowserNativeOrInstalledSDK"
+    ],
+    "stages": [
+      "strict",
+      "python-controls",
+      "build",
+      "typescript-controls"
+    ],
+    "commit": "767ace124b81e0453912defd2b68621b731737d8",
+    "scope": "Controlled Python and TypeScript calls retained the preview body and creation key, inspected the original receipt, rejected stale revisions and used an explicit revision-only retry. Human authorization and server execution remain separate.",
+    "python": 8,
+    "typescript": 9
+  }
+}

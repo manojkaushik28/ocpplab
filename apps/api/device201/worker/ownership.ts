@@ -1,3 +1,6 @@
+import type {Scope} from '../../store';
+import {ControlError} from '../../../../packages/contracts/local';
+import {parseDeviceCommandIntent,type DeviceControlOperation,type DeviceCommandAdmission} from '../../../../packages/contracts/ocpp201_device_command_http';
 /** Ignored B+C composition: one private original factory registry, ownership and cleanup-only SQL. */
 import{randomUUID}from'node:crypto';import type{Client}from'pg';
 import{createAssessedRetainedDeviceSession,type AssessedRetainedDeviceRuntimeOptions}from'../results/assessed-factory';
@@ -54,7 +57,7 @@ export class PgOriginalWorkerLeases{
 
 export type OriginalFactoryLifetime=Readonly<Record<never,never>>;
 type Session=ReturnType<typeof createAssessedRetainedDeviceSession>;
-type FactoryRecord={store:PgOriginalWorkerLeases;handle:OwnershipHandle;identity:OriginalLeaseIdentity;session:Session;phase:'Constructed'|'Starting'|'Live'|'Closing'|'Closed'|'Uncertain';start:Promise<void>|null;stop:Promise<void>|null;close:Promise<void>|null;reason:string|null;sealed:boolean;cleanup:CleanupOwnershipStore;intent:CleanupIntent|null};
+type FactoryRecord={store:PgOriginalWorkerLeases;handle:OwnershipHandle;identity:OriginalLeaseIdentity;session:Session;phase:'Constructed'|'Starting'|'Live'|'Closing'|'Closed'|'Uncertain';start:Promise<void>|null;stop:Promise<void>|null;close:Promise<void>|null;reason:string|null;sealed:boolean;cleanup:CleanupOwnershipStore;intent:CleanupIntent|null;result:'NotAttempted'|'Sealed'|'Unavailable';resultAttempt:Promise<void>|null;finishPrepared:boolean};
 const originals=new WeakMap<object,FactoryRecord>();
 const safe=(e:unknown)=>typeof(e as any)?.code==='string'&&/^[A-Z][A-Z0-9_]{0,79}$/.test((e as any).code)?(e as any).code:'ORIGINAL_FACTORY_UNCERTAIN';
 function original(cap:OriginalFactoryLifetime){const r=cap&&typeof cap==='object'?originals.get(cap):null;if(!r)fail('ORIGINAL_FACTORY_CAPABILITY_REQUIRED');return r;}
@@ -63,28 +66,97 @@ export function createOriginalFactoryLifetime(store:PgOriginalWorkerLeases,handl
  const identity=store.consumeForFactory(handle,options.database),input=freeze({context:identity.context,executionFence:identity.executionFence,sourceFingerprint:identity.sourceFingerprint});
  const cap=Object.freeze({}),cleanup=new CleanupOwnershipStore(store,options.database);
  const session=createAssessedRetainedDeviceSession({...options,input,beginCommonCleanup:async(args,outcome,reason)=>cleanup.metadata(await cleanup.begin(cap,args,outcome,reason))});
- originals.set(cap,{store,handle,identity,session,phase:'Constructed',start:null,stop:null,close:null,reason:null,sealed:false,cleanup,intent:null});store.attachFactory(handle,cap);return cap;
+ originals.set(cap,{store,handle,identity,session,phase:'Constructed',start:null,stop:null,close:null,reason:null,sealed:false,cleanup,intent:null,result:'NotAttempted',resultAttempt:null,finishPrepared:false});store.attachFactory(handle,cap);return cap;
 }
 export function assertOriginalFactory(cap:OriginalFactoryLifetime,store:PgOriginalWorkerLeases,handle:OwnershipHandle):void{const r=original(cap);if(r.store!==store||r.handle!==handle||store.identity(handle)!==r.identity)fail('ORIGINAL_FACTORY_BINDING_MISMATCH');}
-export function originalFactoryView(cap:OriginalFactoryLifetime){const r=original(cap);return freeze({phase:r.phase,reason:r.reason,startupSealed:r.sealed,cleanup:'NotEvaluated' as const,cleanupOwnership:r.intent?.state??'NotStarted',proof:'ActualFactoryConstructionControlledLifetime' as const});}
+/** Private API attachment to an EXISTING original actor, never another worker.
+ * Every admission/replay invokes original current/source admission again. This
+ * map only suppresses duplicate dispatch of the same recorded resource. */
+type CommandAttempt={operation:DeviceControlOperation;intentHash:string;authorityHash:string;reference:import('../authority/ports').ResourceRef|null;admission:Promise<import('../authority/ports').ResourceRef>;work:Promise<unknown>|null;completed:boolean};
+const originalCommandDispatches=new WeakMap<object,{entries:Map<string,CommandAttempt>;pending:number}>();
+export async function admitOriginalFactoryCommand(cap:OriginalFactoryLifetime,store:PgOriginalWorkerLeases,handle:OwnershipHandle,scope:Scope,operation:DeviceControlOperation,raw:unknown,key:string,requestId:string):Promise<DeviceCommandAdmission>{
+ assertOriginalFactory(cap,store,handle);const r=original(cap),context=r.identity.context;
+ if(scope.workspaceId!==context.workspaceId||scope.environmentId!==context.environmentId)throw new ControlError(404,'NOT_FOUND','Original local session unavailable.');
+ if(typeof key!=='string'||/^[A-Za-z0-9_.:-]{1,128}$/.exec(key)?.[0]!==key||typeof scope.principal!=='string'||!scope.principal)throw new ControlError(400,'VALIDATION_FAILED','Use an exact command request key.');
+ const intent=parseDeviceCommandIntent(operation,raw),fingerprint=hash(intent),authorityHash=hash(scope.authority??null),requestKey=JSON.stringify([scope.principal,operation,key]);
+ await r.session.assertCommandCaller(scope,operation);assertOriginalFactory(cap,store,handle);
+ let lane=originalCommandDispatches.get(cap);if(!lane){lane={entries:new Map,pending:0};originalCommandDispatches.set(cap,lane);}const prior=lane.entries.get(requestKey);
+ if(prior){
+  if(prior.operation!==operation||prior.intentHash!==fingerprint||prior.authorityHash!==authorityHash)throw new ControlError(409,'IDEMPOTENCY_CONFLICT','The original command key has different input or authority.');
+  const reference=await prior.admission;
+  // Fresh current caller + retained originals on EVERY receipt replay. This does
+  // not re-admit, recheck the historical author's live grant or redispatch.
+  await r.session.replaySelectedCommand(scope,operation,intent,reference,prior.completed);
+  return commandReceipt(reference.id,context.runId,operation);
+ }
+ if(r.sealed||r.phase!=='Live')throw new ControlError(409,'DEVICE_SESSION_NOT_ACTIVE','The original local device session is not active.');
+ if(lane.entries.size>=64)throw new ControlError(409,'DEVICE_COMMAND_ATTEMPT_LIMIT','Original command attempts are exhausted.');
+ if(lane.pending>=8)throw new ControlError(409,'DEVICE_COMMAND_PENDING_LIMIT','Original command admission lane is full.');
+ lane.pending++;
+ const entry:CommandAttempt={operation,intentHash:fingerprint,authorityHash,reference:null,admission:null!,work:null,completed:false};
+ // Register before any admission await, retaining failed/uncertain attempts.
+ entry.admission=Promise.resolve().then(async()=>{
+  if(r.sealed||r.phase!=='Live')throw new SourceFault('RUNTIME_NEW_WORK_SEALED');
+  const reference=await r.session.admitSelectedCommand(scope,operation,intent,key,requestId);
+  assertOriginalFactory(cap,store,handle);if(r.sealed||r.phase!=='Live')throw new SourceFault('RUNTIME_NEW_WORK_SEALED');
+  entry.reference=reference;
+  const work=Promise.resolve().then(()=>{if(r.sealed||r.phase!=='Live')throw new SourceFault('RUNTIME_NEW_WORK_SEALED');return r.session.dispatchAdmittedCommand(reference);});entry.work=work;
+  void work.then(()=>{entry.completed=true;},()=>{const supervisor=supervisorOwners.get(cap);return supervisor?supervisor.stop({cause:'InfrastructureError',reason:'LOCAL_DEVICE_COMMAND_UNCONFIRMED'}):stopOriginalFactory(cap,{cause:'InfrastructureError',reason:'LOCAL_DEVICE_COMMAND_UNCONFIRMED'});}).catch(()=>{});
+  return reference;
+ }).finally(()=>{lane!.pending--;});
+ lane.entries.set(requestKey,entry);
+ const reference=await entry.admission;return commandReceipt(reference.id,context.runId,operation);
+}
+function commandReceipt(id:string,runId:string,operation:DeviceControlOperation):DeviceCommandAdmission{return freeze({format:'local-device201-command-admission@1',id,runId,operation,admission:'OriginalResourceRecorded',delivery:'NotReportedByAdmission',effect:'NotReportedByAdmission'});}
+
+export function originalFactoryView(cap:OriginalFactoryLifetime){const r=original(cap);return freeze({phase:r.phase,reason:r.reason,startupSealed:r.sealed,cleanup:'NotEvaluated' as const,cleanupOwnership:r.intent?.state??'NotStarted',result:r.result,proof:'ActualFactoryConstructionControlledLifetime' as const});}
 /** Immutable cleanup dates only; never a grant or retained Complete proof. */
 export function originalCleanupMetadata(cap:OriginalFactoryLifetime){const r=original(cap);if(r.intent?.state!=='Acknowledged'||!r.intent.handle)fail('ORIGINAL_CLEANUP_HANDLE_REQUIRED');return r.cleanup.metadata(r.intent.handle);}
 function launchOriginalFactory(cap:OriginalFactoryLifetime):Promise<void>{const r=original(cap);if(r.sealed)return Promise.reject(new SourceFault('ORIGINAL_FACTORY_STARTUP_SEALED'));if(r.start)return r.start;if(r.phase!=='Constructed')return Promise.reject(new SourceFault('ORIGINAL_FACTORY_STARTUP_SEALED'));r.phase='Starting';
  r.start=(async()=>{try{await r.session.runtime.start();if(r.sealed)fail('ORIGINAL_FACTORY_STARTUP_SEALED');r.phase='Live';}catch(error){r.reason??=safe(error);if(!r.sealed)r.phase='Uncertain';throw error;}})();return r.start;
 }
+/** Normal requested finish is NOT a Passed result. The retained writer derives
+ * the assessment independently after actual terminal closure/cut. */
+/** Synchronous actual idle seal BEFORE supervisor phase/timer mutation. No
+ * snapshot, caller boolean, new cleanup deadline or authority is accepted. */
+function prepareOriginalFactoryFinish(cap:OriginalFactoryLifetime,store:PgOriginalWorkerLeases,handle:OwnershipHandle):void{
+ assertOriginalFactory(cap,store,handle);const r=original(cap);if(r.finishPrepared)return;
+ if(r.stop||r.sealed||r.phase!=='Live')throw new SourceFault('ORIGINAL_FACTORY_NOT_LIVE');
+ r.session.sealIdleForFinish();r.finishPrepared=true;
+}
+export async function assertOriginalFactoryFinishCaller(cap:OriginalFactoryLifetime,store:PgOriginalWorkerLeases,handle:OwnershipHandle,scope:Scope):Promise<()=>void>{assertOriginalFactory(cap,store,handle);const r=original(cap);if(scope.workspaceId!==r.identity.context.workspaceId||scope.environmentId!==r.identity.context.environmentId)throw new ControlError(404,'NOT_FOUND','Original local session unavailable.');const check=await r.session.assertFinishCaller(scope);assertOriginalFactory(cap,store,handle);check();return check;}
+export function finishOriginalFactory(cap:OriginalFactoryLifetime,store:PgOriginalWorkerLeases,handle:OwnershipHandle,requestId:string):Promise<void>{
+ assertOriginalFactory(cap,store,handle);const r=original(cap);if(r.stop){if(!r.finishPrepared)throw new SourceFault('ORIGINAL_FINISH_ATTEMPT_UNAVAILABLE');return r.stop;}
+ prepareOriginalFactoryFinish(cap,store,handle);
+ r.sealed=true;r.session.sealNewWork();r.phase='Closing';
+ try{r.intent=makeCleanupIntent(r,{cause:'Passed',reason:null});}catch(error){r.phase='Uncertain';return Promise.reject(error);}
+ r.stop=(async()=>{try{const closed=await r.session.terminate({outcome:'Passed',reason:null});await sealOriginalResult(cap,requestId);r.phase=closed.cleanup==='Complete'?'Closed':'Uncertain';}
+ catch(error){r.phase='Uncertain';r.reason='LOCAL_DEVICE_FINISH_UNCONFIRMED';throw error;}
+ finally{if(r.intent&&r.intent.state==='Open')r.intent.state='Expired';}})();return r.stop;
+}
+
 /** Same actor's idempotent actual close; never allocates another deadline or claims Complete. */
 export function emergencyCloseOriginalFactory(cap:OriginalFactoryLifetime):Promise<void>{const r=original(cap);r.sealed=true;r.session.sealNewWork();r.store.invalidate(r.handle);if(r.close)return r.close;r.phase='Closing';r.close=(async()=>{try{await r.session.runtime.close();if(r.reason===null)r.phase='Closed';else r.phase='Uncertain';}catch(error){r.reason??=safe(error);r.phase='Uncertain';throw error;}})();return r.close;}
+/** Same original cleanup window only. A missing/currently unusable cut or creator
+ * authority remains Unavailable; there is no blocked-only synthetic finalizer. */
+function sealOriginalResult(cap:OriginalFactoryLifetime,requestId:string):Promise<void>{const r=original(cap);if(r.resultAttempt)return r.resultAttempt;
+ r.resultAttempt=(async()=>{try{originalCleanupMetadata(cap);await r.session.sealAndFinish(requestId);r.result='Sealed';}catch(error){r.result='Unavailable';throw error;}})();return r.resultAttempt;
+}
 export function stopOriginalFactory(cap:OriginalFactoryLifetime,request:StopIntent):Promise<void>{const r=original(cap);if(r.stop)return r.stop;if(!request||Reflect.ownKeys(request).length!==2||!['Failed','Cancelled','TimedOut','InfrastructureError'].includes(request.cause)||!/^[A-Z][A-Z0-9_]{0,79}$/.test(request.reason))fail('WORKER_STOP_INTENT_INVALID');r.sealed=true;r.session.sealNewWork();r.store.invalidate(r.handle);r.phase='Closing';r.reason=request.reason;
  try{r.intent=makeCleanupIntent(r,request);}catch(error){r.reason=safe(error);r.intent=null;}
- r.stop=(async()=>{try{await r.session.terminate({outcome:request.cause,reason:request.reason});}catch(error){r.reason=safe(error);}finally{try{await emergencyCloseOriginalFactory(cap);}finally{if(r.intent&&r.intent.state==='Open')r.intent.state='Expired';r.phase='Uncertain';}}})();return r.stop;
+ r.stop=(async()=>{let closeFailure:unknown=null;try{await r.session.terminate({outcome:request.cause,reason:request.reason});}catch(error){r.reason=safe(error);}finally{
+  try{await emergencyCloseOriginalFactory(cap);}catch(error){closeFailure=error;}
+  try{await sealOriginalResult(cap,randomUUID());}catch(error){r.reason??=safe(error);}
+  finally{if(r.intent&&r.intent.state==='Open')r.intent.state='Expired';r.phase='Uncertain';}
+ }if(closeFailure)throw closeFailure;})();return r.stop;
 }
 
 /** Actual registered factory binding; controlled timers/SQL remain separate proof. */
 
-const supervised=new WeakSet<object>();
+const supervised=new WeakSet<object>();const supervisorOwners=new WeakMap<object,OriginalFactorySupervisor>();
 export class OriginalFactorySupervisor{
  private phase:SupervisorView['phase']='Idle';private pollTimer:unknown=null;private deadlineTimer:unknown=null;private emergencyTimer:unknown=null;private polling=false;private polls=0;private generation=0;private requested:StopIntent|null=null;private reason:string|null=null;private cleanup:SupervisorView['cleanup']='NotEvaluated';private stopAttempt:Promise<void>|null=null;private emergencyAttempt:Promise<void>|null=null;private lastMono=0;private lastWall=0;
- constructor(private leases:PgOriginalWorkerLeases,private handle:OwnershipHandle,private original:OriginalFactoryLifetime,private clock:LeaseClock=HOST_LEASE_CLOCK,private timers:SupervisorTimers=HOST_SUPERVISOR_TIMERS){if(!(leases instanceof PgOriginalWorkerLeases))fail('ORIGINAL_LEASE_STORE_REQUIRED');if(!['HostTimers','ControlledFixture'].includes(timers.classification)||timers.classification==='HostTimers'&&timers!==HOST_SUPERVISOR_TIMERS)fail('WORKER_TIMERS_REQUIRED');leases.assertClock(handle,clock);assertOriginalFactory(original,leases,handle);if(supervised.has(original))fail('ORIGINAL_FACTORY_ALREADY_SUPERVISED');supervised.add(original);}
+ constructor(private leases:PgOriginalWorkerLeases,private handle:OwnershipHandle,private original:OriginalFactoryLifetime,private clock:LeaseClock=HOST_LEASE_CLOCK,private timers:SupervisorTimers=HOST_SUPERVISOR_TIMERS){if(!(leases instanceof PgOriginalWorkerLeases))fail('ORIGINAL_LEASE_STORE_REQUIRED');if(!['HostTimers','ControlledFixture'].includes(timers.classification)||timers.classification==='HostTimers'&&timers!==HOST_SUPERVISOR_TIMERS)fail('WORKER_TIMERS_REQUIRED');leases.assertClock(handle,clock);assertOriginalFactory(original,leases,handle);if(supervised.has(original))fail('ORIGINAL_FACTORY_ALREADY_SUPERVISED');supervised.add(original);supervisorOwners.set(original,this);}
  snapshot():SupervisorView{return freeze({format:'local-device201-ownership-supervisor@1',phase:this.phase,reason:this.reason,pollInFlight:this.polling,polls:this.polls,requested:this.requested,cleanup:this.cleanup,proof:'ControlledLifetimePolicy'});}
  private now(){const mono=this.clock.monotonicNowMs(),wall=this.clock.wallNowMs();if(!Number.isFinite(mono)||mono<0||!Number.isFinite(wall)||wall<0||mono<this.lastMono||wall<this.lastWall)fail('WORKER_CLOCK_UNAVAILABLE');this.lastMono=mono;this.lastWall=wall;return{mono,wall};}
  private due(){const c=this.now(),b=this.leases.bounds(this.handle);return c.mono>=b.deadlineMonotonicMs||c.wall>=b.runDeadlineWallMs;}
@@ -97,6 +169,8 @@ export class OriginalFactorySupervisor{
  private armPoll(){if(this.phase!=='Watching'||this.polling)return;const generation=this.generation;this.pollTimer=this.timers.set(()=>{this.pollTimer=null;void this.poll(generation);},OWNERSHIP_LIMITS.pollMs);}
  private async poll(generation:number){if(this.phase!=='Watching'||generation!==this.generation||this.polling)return;this.polling=true;this.polls++;try{factoryRenewalTail(this.original,this.leases);if(this.due()){void this.stop({cause:'TimedOut',reason:'RUN_TIMEOUT'});return;}const observed=await this.leases.poll(this.handle);if(this.phase!=='Watching'||generation!==this.generation)return;assertOriginalFactory(this.original,this.leases,this.handle);factoryRenewalTail(this.original,this.leases);if(this.due()){void this.stop({cause:'TimedOut',reason:'RUN_TIMEOUT'});return;}if(observed.kind==='Stop')void this.stop(observed.stop!);}catch(error){if(this.phase==='Watching'&&generation===this.generation)void this.stop({cause:'InfrastructureError',reason:safe(error)});}finally{this.polling=false;if(this.phase==='Watching'&&generation===this.generation)this.armPoll();}}
  /** No DTO entry point. Caller can only request owner shutdown, never a protocol action or Complete. */
+ finish(requestId:string):Promise<void>{if(this.stopAttempt){prepareOriginalFactoryFinish(this.original,this.leases,this.handle);return this.stopAttempt;}prepareOriginalFactoryFinish(this.original,this.leases,this.handle);this.phase='Stopping';this.reason=null;this.generation++;if(this.pollTimer!==null)this.timers.clear(this.pollTimer);if(this.deadlineTimer!==null)this.timers.clear(this.deadlineTimer);this.pollTimer=this.deadlineTimer=null;
+  this.stopAttempt=finishOriginalFactory(this.original,this.leases,this.handle,requestId).then(()=>{this.phase='Stopped';},async(error)=>{this.reason='LOCAL_DEVICE_FINISH_UNCONFIRMED';await this.emergency();this.phase='Stopped';throw error;});return this.stopAttempt;}
  stop(request:StopIntent):Promise<void>{if(this.stopAttempt)return this.stopAttempt;if(!request||!['Failed','Cancelled','TimedOut','InfrastructureError'].includes(request.cause)||!/^[A-Z][A-Z0-9_]{0,79}$/.test(request.reason))fail('WORKER_STOP_INTENT_INVALID');assertOriginalFactory(this.original,this.leases,this.handle);this.phase='Stopping';this.requested=freeze({...request});this.reason=request.reason;this.generation++;if(this.pollTimer!==null)this.timers.clear(this.pollTimer);if(this.deadlineTimer!==null)this.timers.clear(this.deadlineTimer);this.pollTimer=this.deadlineTimer=null;this.leases.invalidate(this.handle);
   // 250 ms is watch cadence; physical close retains one nonrenewable 2500 ms budget.
   let resolveStop!:()=>void;this.stopAttempt=new Promise<void>(resolve=>{resolveStop=resolve;});
@@ -115,8 +189,9 @@ function factoryRenewalTail(cap:OriginalFactoryLifetime,store:PgOriginalWorkerLe
  const state=r.session.runtime.snapshot().status.state;
  if(!['Connecting','Ready','Resetting','Disconnecting','Disconnected'].includes(state))fail('FACTORY_ACTOR_NOT_LIVE');
 }
-type CleanupIntent={request:StopIntent;proof:OriginalOwnershipStop;clock:LeaseClock;startedMono:number;startedWall:number;deadlineMono:number;deadlineWall:number;state:'Open'|'Acknowledged'|'Expired'|'Uncertain';attempt:Promise<CleanupOwnershipHandle>|null;handle:CleanupOwnershipHandle|null};
-function makeCleanupIntent(r:FactoryRecord,request:StopIntent):CleanupIntent{
+type NormalFinishIntent=Readonly<{cause:'Passed';reason:null}>;
+type CleanupIntent={request:StopIntent|NormalFinishIntent;proof:OriginalOwnershipStop;clock:LeaseClock;startedMono:number;startedWall:number;deadlineMono:number;deadlineWall:number;state:'Open'|'Acknowledged'|'Expired'|'Uncertain';attempt:Promise<CleanupOwnershipHandle>|null;handle:CleanupOwnershipHandle|null};
+function makeCleanupIntent(r:FactoryRecord,request:StopIntent|NormalFinishIntent):CleanupIntent{
  const proof=r.store.beginOriginalStop(r.handle),s=r.store.assertOriginalStop(proof,r.handle),mono=s.clock.monotonicNowMs(),wall=s.clock.wallNowMs();
  if(!Number.isFinite(mono)||mono<0||!Number.isFinite(wall)||wall<0)fail('WORKER_CLOCK_UNAVAILABLE');
  return {request:freeze({...request}),proof,clock:s.clock,startedMono:mono,startedWall:wall,deadlineMono:mono+250,deadlineWall:wall+250,state:'Open',attempt:null,handle:null};
@@ -156,6 +231,21 @@ export const CLEANUP_HANDOFF_SQL=`UPDATE evlab.runs SET execution_phase='Cleanup
  RETURNING to_char(cleanup_started_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS started,
  to_char(cleanup_deadline AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS deadline,termination_state AS state,termination_reason AS reason,
  to_char(termination_recorded_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS recorded`;
+/** Additive normal-finish handoff: absent first cause stays absent. Existing
+ * failure/cancel wins, original timestamp is never overwritten. Old stop SQL above
+ * remains byte-identical. Same original250ms intent and fixed30s cleanup window. */
+export const NORMAL_CLEANUP_HANDOFF_SQL=`UPDATE evlab.runs SET execution_phase='Cleanup',
+ termination_state=coalesce(termination_state,CASE WHEN cancel_requested THEN 'Cancelled' ELSE NULL END),
+ termination_reason=coalesce(termination_reason,CASE WHEN cancel_requested THEN 'RUN_CANCELLED' ELSE NULL END),
+ termination_recorded_at=CASE WHEN termination_state IS NOT NULL THEN termination_recorded_at WHEN cancel_requested THEN clock_timestamp() ELSE NULL END,
+ cleanup_started_at=statement_timestamp(),cleanup_deadline=statement_timestamp()+INTERVAL '30 seconds',
+ lease_until=greatest(lease_until,statement_timestamp()+INTERVAL '30 seconds')
+ WHERE(workspace_id,environment_id,id,fence)=($1,$2,$3,$4) AND state='Running' AND execution_phase='Executing'
+ AND started_at=$5::timestamptz AND lease_until=$6::timestamptz AND $6::timestamptz>clock_timestamp()
+ AND cleanup_started_at IS NULL AND cleanup_deadline IS NULL
+ RETURNING to_char(cleanup_started_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS started,
+ to_char(cleanup_deadline AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS deadline,termination_state AS state,termination_reason AS reason,
+ to_char(termination_recorded_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS recorded`;
 type CleanupMeta={failure:string|null;lastMono:number;lastWall:number;cap:OriginalFactoryLifetime;clock:LeaseClock;createdMono:number;createdWall:number;deadlineMono:number;deadlineWall:number;startedExact:string;deadlineExact:string;state:string|null;reason:string|null};
 export class CleanupOwnershipStore{
  private handles=new WeakMap<object,CleanupMeta>();
@@ -165,12 +255,12 @@ export class CleanupOwnershipStore{
  begin(cap:OriginalFactoryLifetime,args:string[],outcome:string,reason:string|null):Promise<CleanupOwnershipHandle>{try{const r=this.bound(cap),i=r.intent;if(args.length!==4||args[0]!==r.identity.context.workspaceId||args[1]!==r.identity.context.environmentId||args[2]!==r.identity.context.runId||args[3]!==r.identity.executionFence||!i||outcome!==i.request.cause||reason!==i.request.reason)fail('ORIGINAL_CLEANUP_REQUEST_REQUIRED');if(i.state==='Acknowledged'&&i.handle){this.metadata(i.handle);return Promise.resolve(i.handle);}if(i.attempt)return i.attempt;this.intent(cap);i.attempt=this.run(cap,args);return i.attempt;}catch(error){return Promise.reject(error);}}
  metadata(handle:CleanupOwnershipHandle){const m=handle&&typeof handle==='object'?this.handles.get(handle):null;if(!m)fail('ORIGINAL_CLEANUP_HANDLE_REQUIRED');this.bound(m.cap);if(m.failure)fail(m.failure);const mono=m.clock.monotonicNowMs(),wall=m.clock.wallNowMs();if(!Number.isFinite(mono)||!Number.isFinite(wall)||mono<m.lastMono||wall<m.lastWall){m.failure='CLEANUP_CLOCK_UNAVAILABLE';fail(m.failure);}m.lastMono=mono;m.lastWall=wall;if(mono>=m.deadlineMono||wall>=m.deadlineWall){m.failure='CLEANUP_WINDOW_EXPIRED';fail(m.failure);}return freeze({deadline:m.deadlineWall,state:m.state,reason:m.reason});}
  private async originalSource(client:Client,r:FactoryRecord,check:()=>void){const id=r.identity,k=[id.context.workspaceId,id.context.environmentId,id.context.runId];if((await client.query(preparedSourcePresence(k))).rows.length!==1)fail('ORIGINAL_CLEANUP_SOURCE_MISSING');check();const tx=new PgHistoricalSource(client,id.context,check),rows=await tx.loadAdmission();check();const seal=admissionSealRows(rows,id.context);if((rows.sourceFaultCode===null)!==(rows.sourceFaultFence===null)||rows.sourceFaultCode!==null&&rows.sourceFaultFence!==id.executionFence)fail('ORIGINAL_CLEANUP_SOURCE_FAULT_CHANGED');if(hash(seal)!==id.sourceFingerprint||rows.fence!==id.executionFence||!rows.execution||rows.execution.fence!==id.executionFence||rows.execution.sourceFingerprint!==id.sourceFingerprint||rows.execution.startedAt!==id.startedAt||rows.runtime?.executionFence!==id.executionFence)fail('ORIGINAL_CLEANUP_SOURCE_CHANGED');const ticket=freeze({context:id.context,executionFence:id.executionFence,sourceFingerprint:id.sourceFingerprint});if(!await new PgHistoricalAuthority(client,ticket,tx,check).session(id.context))fail('ORIGINAL_CLEANUP_SESSION_MISSING');check();}
- private async run(cap:OriginalFactoryLifetime,args:string[]):Promise<CleanupOwnershipHandle>{const initial=this.intent(cap),i=initial.i,r=initial.r;let committing=false,oldLeaseExact:string|null=null,oldLeaseMs=0,oldAnchorMono=0,oldRemaining=0,dates:{started:string;deadline:string;state:string|null;reason:string|null;recorded:string}|null=null,finalNow=0,finalQueryStarted=0;
+ private async run(cap:OriginalFactoryLifetime,args:string[]):Promise<CleanupOwnershipHandle>{const initial=this.intent(cap),i=initial.i,r=initial.r;let committing=false,oldLeaseExact:string|null=null,oldLeaseMs=0,oldAnchorMono=0,oldRemaining=0,dates:{started:string;deadline:string;state:string|null;reason:string|null;recorded:string|null}|null=null,finalNow=0,finalQueryStarted=0;
   const check=()=>{const c=this.intent(cap);if(oldLeaseExact&&(c.wall>=oldLeaseMs||c.mono-oldAnchorMono>=oldRemaining))fail('CLEANUP_ORIGINAL_LEASE_EXPIRED');};
   try{await this.database(async client=>{check();await client.query('BEGIN');try{
    for(const sql of ["SET LOCAL lock_timeout='750ms'","SET LOCAL statement_timeout='1500ms'","SET LOCAL transaction_timeout='3000ms'",'SET LOCAL join_collapse_limit=1']){await client.query(sql);check();}
    await client.query('SELECT id FROM evlab.workspaces WHERE id=$1 FOR UPDATE',[args[0]]);check();const headerRows=(await client.query(CLEANUP_HEADER_SQL,args.slice(0,3))).rows as CleanupHeader[];check();if(headerRows.length!==1)fail('ORIGINAL_CLEANUP_HANDOFF_UNAVAILABLE');const h=headerRows[0],policy=cleanupHeaderPolicy(h,r.identity);oldLeaseExact=policy.oldLeaseExact;oldLeaseMs=policy.oldLeaseMs;oldAnchorMono=i.clock.monotonicNowMs();oldRemaining=oldLeaseMs-Math.max(Number(h.now_ms),i.clock.wallNowMs());check();await this.originalSource(client,r,check);
-   const changed=(await client.query(CLEANUP_HANDOFF_SQL,[...args,r.identity.startedAtExact,oldLeaseExact,i.request.cause,i.request.reason])).rows;check();if(changed.length!==1)fail('CLEANUP_HANDOFF_NOT_CURRENT');const d=changed[0];if(!exact(d.started)||!exact(d.deadline)||d.deadline!==plus30(d.started)||!exact(d.recorded))fail('CLEANUP_HANDOFF_DATES_INVALID');dates={started:d.started,deadline:d.deadline,state:d.state,reason:d.reason,recorded:d.recorded};const expectedState=h.termination_state??(h.cancel?'Cancelled':i.request.cause),expectedReason=h.termination_state!==null?h.termination_reason:h.cancel?'RUN_CANCELLED':i.request.reason;if(d.state!==expectedState||d.reason!==expectedReason||h.termination_recorded_exact!==null&&d.recorded!==h.termination_recorded_exact)fail('ORIGINAL_CLEANUP_CAUSE_CHANGED');
+   const normal=i.request.cause==='Passed',changed=(await client.query(normal?NORMAL_CLEANUP_HANDOFF_SQL:CLEANUP_HANDOFF_SQL,normal?[...args,r.identity.startedAtExact,oldLeaseExact]:[...args,r.identity.startedAtExact,oldLeaseExact,i.request.cause,i.request.reason])).rows;check();if(changed.length!==1)fail('CLEANUP_HANDOFF_NOT_CURRENT');const d=changed[0];if(!exact(d.started)||!exact(d.deadline)||d.deadline!==plus30(d.started)||(d.state===null?d.recorded!==null:!exact(d.recorded)))fail('CLEANUP_HANDOFF_DATES_INVALID');dates={started:d.started,deadline:d.deadline,state:d.state,reason:d.reason,recorded:d.recorded};const expectedState=h.termination_state??(h.cancel?'Cancelled':normal?null:i.request.cause),expectedReason=h.termination_state!==null?h.termination_reason:h.cancel?'RUN_CANCELLED':i.request.reason;if(d.state!==expectedState||d.reason!==expectedReason||h.termination_recorded_exact!==null&&d.recorded!==h.termination_recorded_exact)fail('ORIGINAL_CLEANUP_CAUSE_CHANGED');
    await this.originalSource(client,r,check);const last=(await client.query(CLEANUP_HEADER_SQL,args.slice(0,3))).rows as CleanupHeader[];check();if(last.length!==1)fail('ORIGINAL_CLEANUP_HANDOFF_UNAVAILABLE');cleanupHeaderPolicy(last[0],r.identity,dates);if(last[0].termination_state!==d.state||last[0].termination_reason!==d.reason||last[0].termination_recorded_exact!==d.recorded||last[0].cancel!==h.cancel)fail('ORIGINAL_CLEANUP_CAUSE_CHANGED');
    finalQueryStarted=i.clock.monotonicNowMs();const clock=(await client.query(`SELECT $4::timestamptz>clock_timestamp() AS old_live,extract(epoch FROM clock_timestamp())*1000 AS now_ms FROM evlab.runs WHERE(workspace_id,environment_id,id,fence)=($1,$2,$3,$5) AND state='Running' AND execution_phase='Cleanup' AND cleanup_started_at=$6::timestamptz AND cleanup_deadline=$7::timestamptz AND lease_until>=cleanup_deadline`,[...args.slice(0,3),oldLeaseExact,args[3],dates.started,dates.deadline])).rows;check();if(clock.length!==1||clock[0].old_live!==true||!Number.isFinite(Number(clock[0].now_ms)))fail('CLEANUP_ORIGINAL_LEASE_EXPIRED');finalNow=Number(clock[0].now_ms);const at=i.clock.monotonicNowMs();oldRemaining=Math.min(oldRemaining-(at-oldAnchorMono),oldLeaseMs-finalNow-(at-finalQueryStarted));oldAnchorMono=at;check();committing=true;await client.query('COMMIT');
   }catch(error){if(!committing)await client.query('ROLLBACK').catch(()=>{});throw error;}});

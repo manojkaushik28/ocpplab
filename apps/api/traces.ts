@@ -8,7 +8,7 @@ export const TRACE_QUERY_REVISION='local-trace-query@1';
 const bound=4096;
 const unavailable=()=>{throw new ControlError(400,'TRACE_CURSOR_UNAVAILABLE','This trace continuation is unavailable for the current access and filters. Start a new search with the same filters.');};
 
-function queryInput(url:URL):{values:string[];limit:number;fingerprint:string;cursor:string|null}{
+function queryInput(url:URL):{values:string[];limit:number;fingerprint:string;priorFingerprint:string;cursor:string|null}{
  const allowed=['runId','stationId','action','direction','messageId','epoch','from','to','schemaValid','limit','cursor'];
  for(const key of url.searchParams.keys())if(!allowed.includes(key) || url.searchParams.getAll(key).length!==1)
   throw new ControlError(400,'VALIDATION_FAILED','Unknown or duplicate trace filter.');
@@ -22,7 +22,11 @@ function queryInput(url:URL):{values:string[];limit:number;fingerprint:string;cu
  if(from && to && Date.parse(from)>Date.parse(to))bad();
  const raw=p.get('limit') || '50',limit=Number(raw);if(!/^\d{1,3}$/.test(raw) || limit<1 || limit>200)bad();
  const cursor=p.get('cursor');if(cursor && !/^[a-f0-9-]{36}$/.test(cursor))unavailable();
- return {values,limit,cursor,fingerprint:createHash('sha256').update(JSON.stringify([values,limit])).digest('hex')};
+ // New searches select only OCPP 1.6J runs. Keep the previous binding for
+ // existing cursors, which may predate that selection boundary.
+ const fingerprint=createHash('sha256').update(JSON.stringify(['OCPP 1.6J',values,limit])).digest('hex');
+ const priorFingerprint=createHash('sha256').update(JSON.stringify([values,limit])).digest('hex');
+ return {values,limit,cursor,fingerprint,priorFingerprint};
 }
 async function position(client:Client,queryId:string,offset:number):Promise<string>{
  return (await client.query(`INSERT INTO evlab.trace_cursors(id,query_id,page_offset) VALUES($1,$2,$3)
@@ -43,7 +47,7 @@ export async function searchTraces(client:Client,scope:Scope,url:URL):Promise<an
   if(input.cursor){
    snapshot=(await client.query(`SELECT q.*,c.page_offset FROM evlab.trace_cursors c JOIN evlab.trace_queries q ON q.id=c.query_id
     WHERE q.workspace_id=$1 AND q.environment_id=$2 AND q.principal=$3 AND q.authority=$4 AND q.membership_revision=$5 AND q.role=$6
-     AND q.query_fingerprint=$7 AND q.page_size=$8 AND c.id=$9 AND q.expires_at>clock_timestamp() FOR SHARE OF q`,[...args,input.cursor])).rows[0];
+     AND q.query_fingerprint IN ($7,$10) AND q.page_size=$8 AND c.id=$9 AND q.expires_at>clock_timestamp() FOR SHARE OF q`,[...args,input.cursor,input.priorFingerprint])).rows[0];
    if(!snapshot)unavailable();offset=snapshot.page_offset;
   }else{
    // Serialize only new checkpoint allocation, retaining the existing local 1,000-query bound.
@@ -73,12 +77,17 @@ export async function searchTraces(client:Client,scope:Scope,url:URL):Promise<an
   }
   const ids=snapshot.sequence_ids;
   if(!Array.isArray(ids) || ids.length>bound || ids.some((id:any)=>typeof id!=='string' || !/^[1-9][0-9]{0,18}$/.test(id)) || !Number.isInteger(offset) || offset<0 || offset>ids.length || new Set(ids).size!==ids.length)unavailable();
-  // A prior opaque cursor must prove its whole original inventory is legacy.
-  // Missing/mixed identities invalidate the cursor; do not shrink its denominator.
-  const namespace=(await client.query(`SELECT count(*)::integer AS count FROM evlab.frames f JOIN evlab.runs r
+  // Older searches must still prove every original member belongs to OCPP 1.6J.
+  // For a protocol-bound search, a removed frame is a gap. A surviving frame
+  // from a different protocol or without a matching run invalidates the cursor.
+  const namespace=(await client.query(`SELECT count(*)::integer AS count,
+   count(*) FILTER (WHERE r.id IS NOT NULL AND ${legacyRunSql('r')})::integer AS compatible
+   FROM evlab.frames f LEFT JOIN evlab.runs r
    ON(r.workspace_id,r.environment_id,r.id)=(f.workspace_id,f.environment_id,f.run_id)
-   WHERE f.workspace_id=$1 AND f.environment_id=$2 AND f.sequence=ANY($3::bigint[]) AND ${legacyRunSql('r')}`,[scope.workspaceId,scope.environmentId,ids])).rows[0];
-  if(namespace?.count!==ids.length)unavailable();
+   WHERE f.workspace_id=$1 AND f.environment_id=$2 AND f.sequence=ANY($3::bigint[])`,[scope.workspaceId,scope.environmentId,ids])).rows[0];
+  if(!namespace || !Number.isInteger(namespace.count) || namespace.count<0 ||
+    namespace.count>ids.length || namespace.count!==namespace.compatible ||
+    (snapshot.query_fingerprint!==input.fingerprint && namespace.count!==ids.length))unavailable();
   const selected=ids.slice(offset,offset+input.limit);
   const rows=(await client.query(`SELECT f.sequence::text AS sequence,f.run_id AS "runId",r.station_id AS "stationId",
    f.epoch,f.direction,f.action,f.wire,f.schema_valid AS "schemaValid",f.redaction_revision AS "redactionRevision",f.authored_step AS "authoredStep",

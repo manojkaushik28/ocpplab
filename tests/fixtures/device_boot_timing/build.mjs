@@ -1,0 +1,30 @@
+/** Controlled method mechanics + actual lexical/AST/binding recovery. No Main import. */
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
+import ts from '../../../node_modules/typescript/lib/typescript.js';
+import {build} from '../../../node_modules/esbuild/lib/main.js';
+import {instrumentRuntime,recoverRuntime} from './transform.mjs';
+const need=(v,c)=>{if(!v)throw Error(c);},sha=v=>crypto.createHash('sha256').update(v).digest('hex');
+const [rootRaw,outRaw]=process.argv.slice(2);need(process.argv.length===4,'EXACT_MECHANICS_ARGS_REQUIRED');const root=path.resolve(rootRaw),out=path.resolve(outRaw);need(out.startsWith(path.join(root,'.local')+path.sep)&&!fs.existsSync(out),'OWN_FRESH_MECHANICS_BUNDLE_REQUIRED');fs.mkdirSync(path.dirname(out),{recursive:true});
+const filename=path.join(root,'apps/api/device201/runtime.ts'),original=fs.readFileSync(filename,'utf8'),probe=instrumentRuntime(original);need(recoverRuntime(probe.text,probe.manifest)===original,'INDEPENDENT_BYTE_RECOVERY_REQUIRED');
+for(const prefix of ['// Unicode 🧪 café\n','// separators \u2028 \u2029\n']){const v=prefix+original,p=instrumentRuntime(v);need(recoverRuntime(p.text,p.manifest)===v,'UNICODE_RECOVERY_REQUIRED');}
+for(const [label,bad]of [['wrongOwner',original.replace('class AsyncDeviceRuntime','class OtherRuntime')],['duplicateAwait',original.replace('const result=await peer.call','const duplicate=await peer.call(action,request,{});const result=await peer.call')],['wrongFrame',original.replace('requireFrame(result.responseSource','requireFrame(other.responseSource')],['reservedBinding','const __bootCohort=0;\n'+original]]){let refused=false;try{instrumentRuntime(bad);}catch{refused=true;}need(refused,'NEGATIVE_SELECTOR_'+label);}
+
+// Independent TypeScript checker comparison of every original local reference.
+const observerPath=path.join(root,'apps/api/device201/boot-timing-observer.ts'),observerSource=fs.readFileSync(path.join(root,'tests/fixtures/device_boot_timing/observer.ts'),'utf8');
+const parsed=ts.getParsedCommandLineOfConfigFile(path.join(root,'tsconfig.json'),{}, {...ts.sys,onUnRecoverableConfigFileDiagnostic(){throw Error('CONFIG_PARSE_FAILED');}});need(parsed,'STRICT_CONFIG_REQUIRED');
+function bindingProof(text,isObserved){const host=ts.createCompilerHost(parsed.options),baseRead=host.readFile.bind(host),baseExists=host.fileExists.bind(host);host.readFile=p=>path.resolve(p)===filename?text:path.resolve(p)===observerPath?observerSource:baseRead(p);host.fileExists=p=>path.resolve(p)===observerPath||baseExists(p);const program=ts.createProgram([...parsed.fileNames,observerPath],{...parsed.options,noEmit:true},host),checker=program.getTypeChecker();need(ts.getPreEmitDiagnostics(program).length===0,'OBSERVED_FULL_SOURCE_STRICT_REQUIRED');const sf=program.getSourceFile(filename),entries=[];
+ const map=p=>{if(!isObserved)return p;let removed=0;for(const e of probe.manifest){if(p>=e.generatedStart&&p<e.generatedEnd)return null;if(e.generatedEnd<=p)removed+=e.text.length;}return p-removed;};
+ function visit(node){if(ts.isIdentifier(node)){const pos=map(node.getStart(sf));if(pos!==null){const symbol=checker.getSymbolAtLocation(node);const declarations=symbol?.declarations?.filter(d=>d.getSourceFile()===sf&&d.getStart(sf)>=sf.statements.find(n=>ts.isClassDeclaration(n)&&n.name?.text==='AsyncDeviceRuntime').getStart(sf))??[];if(declarations.length){entries.push({at:pos,name:node.text,declarations:declarations.map(d=>[d.kind,map(d.getStart(sf))])});}}}ts.forEachChild(node,visit);}visit(sf);return entries;}
+const beforeBindings=bindingProof(original,false),afterBindings=bindingProof(probe.text,true);need(JSON.stringify(beforeBindings)===JSON.stringify(afterBindings),'ORIGINAL_BINDINGS_CHANGED');
+
+const methodModule=method=>`import {DeviceFault} from ${JSON.stringify(path.join(root,'apps/api/device201/types.ts'))};\nexport function createProbe(__bootTiming){return class ProbeRuntime{constructor(options){Object.assign(this,options);}\n${method}\n};}\n`;
+const baselineTS=methodModule(probe.originalMethod),observedTS=methodModule(probe.observedMethod);
+for(const [name,text]of [['baseline',baselineTS],['observed',observedTS]]){const result=ts.transpileModule(text,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext},fileName:name+'.ts',reportDiagnostics:true});need(!result.diagnostics?.length,'CONTROLLED_SCAFFOLD_PARSE_REQUIRED');fs.writeFileSync(path.join(path.dirname(out),name+'.mjs'),result.outputText);}
+// These are ignored diagnostic outputs, never normal runtime inputs.
+fs.writeFileSync(path.join(path.dirname(out),'runtime.observed.ts'),probe.text);
+fs.writeFileSync(path.join(path.dirname(out),'boot-timing-observer.ts'),observerSource);
+fs.writeFileSync(path.join(path.dirname(out),'insertion-manifest.json'),JSON.stringify(probe.manifest,null,2)+'\n');
+fs.writeFileSync(path.join(path.dirname(out),'audit.json'),JSON.stringify({...probe.proof,originalBindingReferences:beforeBindings.length,bindingsEqual:true,unicodeRecoveryCases:2,negativeSelectors:4,normalRuntimeUnchanged:sha(fs.readFileSync(filename))===sha(Buffer.from(original)),scope:'Controlled method extraction; no original actor/Main/SQL/transport body executed'},null,2)+'\n');
+const result=await build({absWorkingDir:root,entryPoints:[path.join(root,'tests/fixtures/device_boot_timing/tests.ts')],bundle:true,platform:'node',format:'cjs',outfile:out,metafile:true,logLevel:'silent',alias:{'@boot/baseline':path.join(path.dirname(out),'baseline.mjs'),'@boot/observed':path.join(path.dirname(out),'observed.mjs')}});
+const allowed=new Set(['tests/fixtures/device_boot_timing/tests.ts','tests/fixtures/device_boot_timing/observer.ts','apps/api/device201/types.ts',path.relative(root,path.join(path.dirname(out),'baseline.mjs')),path.relative(root,path.join(path.dirname(out),'observed.mjs'))]);need(Object.keys(result.metafile.inputs).every(k=>allowed.has(k))&&Object.keys(result.metafile.inputs).length===allowed.size,'CLOSED_MECHANICS_IMPORTS_REQUIRED');
+fs.writeFileSync(out+'.meta.json',JSON.stringify(result.metafile,null,2)+'\n');

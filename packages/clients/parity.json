@@ -1,5 +1,575 @@
 [
   {
+    "operation": "assistantHistory.status",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/status",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.status\", ...)",
+    "python": "client.call(\"assistantHistory.status\", ...)",
+    "cli": "lab call --operation assistantHistory.status",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-status"
+  },
+  {
+    "operation": "assistantHistory.budget",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/budget",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.budget\", ...)",
+    "python": "client.call(\"assistantHistory.budget\", ...)",
+    "cli": "lab call --operation assistantHistory.budget",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-budget"
+  },
+  {
+    "operation": "assistantHistory.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.list\", ...)",
+    "python": "client.call(\"assistantHistory.list\", ...)",
+    "cli": "lab call --operation assistantHistory.list",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-list"
+  },
+  {
+    "operation": "assistantHistory.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.create\", ...)",
+    "python": "client.call(\"assistantHistory.create\", ...)",
+    "cli": "lab call --operation assistantHistory.create",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-create"
+  },
+  {
+    "operation": "assistantHistory.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.get\", ...)",
+    "python": "client.call(\"assistantHistory.get\", ...)",
+    "cli": "lab call --operation assistantHistory.get",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-get"
+  },
+  {
+    "operation": "assistantHistory.draft",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/{id}/draft",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.draft\", ...)",
+    "python": "client.call(\"assistantHistory.draft\", ...)",
+    "cli": "lab call --operation assistantHistory.draft",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-draft"
+  },
+  {
+    "operation": "assistantHistory.submit",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/{id}/submit",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.submit\", ...)",
+    "python": "client.call(\"assistantHistory.submit\", ...)",
+    "cli": "lab call --operation assistantHistory.submit",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-submit"
+  },
+  {
+    "operation": "assistantHistory.cancel",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/{id}/cancel",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.cancel\", ...)",
+    "python": "client.call(\"assistantHistory.cancel\", ...)",
+    "cli": "lab call --operation assistantHistory.cancel",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-cancel"
+  },
+  {
+    "operation": "assistantHistory.delete",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/assistant/conversations/{id}/delete",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "typescript": "client.call(\"assistantHistory.delete\", ...)",
+    "python": "client.call(\"assistantHistory.delete\", ...)",
+    "cli": "lab call --operation assistantHistory.delete",
+    "mcp": "excluded: private human conversation",
+    "docs": "/docs/api/reference#operation-assistantHistory-delete"
+  },
+  {
+    "operation": "fleetDeployments.preview",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments/preview",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Preview a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleetDeployments.preview\", ...)",
+    "python": "client.call(\"fleetDeployments.preview\", ...)",
+    "cli": "lab call --operation fleetDeployments.preview",
+    "mcp": "excluded: human fleet deployment",
+    "docs": "/docs/api/reference#operation-fleetDeployments-preview"
+  },
+  {
+    "operation": "fleetDeployments.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Create a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleetDeployments.create\", ...)",
+    "python": "client.call(\"fleetDeployments.create\", ...)",
+    "cli": "lab call --operation fleetDeployments.create",
+    "mcp": "excluded: human fleet deployment",
+    "docs": "/docs/api/reference#operation-fleetDeployments-create"
+  },
+  {
+    "operation": "fleetDeployments.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Get a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleetDeployments.get\", ...)",
+    "python": "client.call(\"fleetDeployments.get\", ...)",
+    "cli": "lab call --operation fleetDeployments.get",
+    "mcp": "excluded: human fleet deployment",
+    "docs": "/docs/api/reference#operation-fleetDeployments-get"
+  },
+  {
+    "operation": "fleetDeployments.pause",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments/{id}/pause",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Pause a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleetDeployments.pause\", ...)",
+    "python": "client.call(\"fleetDeployments.pause\", ...)",
+    "cli": "lab call --operation fleetDeployments.pause",
+    "mcp": "excluded: human fleet deployment",
+    "docs": "/docs/api/reference#operation-fleetDeployments-pause"
+  },
+  {
+    "operation": "fleetDeployments.resume",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments/{id}/resume",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Resume a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleetDeployments.resume\", ...)",
+    "python": "client.call(\"fleetDeployments.resume\", ...)",
+    "cli": "lab call --operation fleetDeployments.resume",
+    "mcp": "excluded: human fleet deployment",
+    "docs": "/docs/api/reference#operation-fleetDeployments-resume"
+  },
+  {
+    "operation": "fleetDeployments.stop",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments/{id}/stop",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Stop a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleetDeployments.stop\", ...)",
+    "python": "client.call(\"fleetDeployments.stop\", ...)",
+    "cli": "lab call --operation fleetDeployments.stop",
+    "mcp": "excluded: human fleet deployment",
+    "docs": "/docs/api/reference#operation-fleetDeployments-stop"
+  },
+  {
+    "operation": "fleetDeployments.retry",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/fleet/deployments/{id}/retry",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Retry a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "typescript": "client.call(\"fleetDeployments.retry\", ...)",
+    "python": "client.call(\"fleetDeployments.retry\", ...)",
+    "cli": "lab call --operation fleetDeployments.retry",
+    "mcp": "excluded: human fleet deployment",
+    "docs": "/docs/api/reference#operation-fleetDeployments-retry"
+  },
+  {
+    "operation": "traceImports.validateCreate",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports/validated",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Explicit opt-in raw processing on the local server only; sanitized fields/schema checks saved in quarantine, no device or test verdict"
+    },
+    "typescript": "client.call(\"traceImports.validateCreate\", ...)",
+    "python": "client.call(\"traceImports.validateCreate\", ...)",
+    "cli": "lab call --operation traceImports.validateCreate",
+    "mcp": "excluded: local payload privacy",
+    "docs": "/docs/api/reference#operation-traceImports-validateCreate"
+  },
+  {
+    "operation": "traceImports.projection",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports/{id}/projection",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Manually inspect selected sanitized fields and pinned local payload checks; no automatic agent/model exposure"
+    },
+    "typescript": "client.call(\"traceImports.projection\", ...)",
+    "python": "client.call(\"traceImports.projection\", ...)",
+    "cli": "lab call --operation traceImports.projection",
+    "mcp": "excluded: local payload privacy",
+    "docs": "/docs/api/reference#operation-traceImports-projection"
+  },
+  {
+    "operation": "traceImports.reviewProjection",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports/{id}/projection/review",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Explicit acknowledgement of BOTH envelope and payload limitations using the current parent revision"
+    },
+    "typescript": "client.call(\"traceImports.reviewProjection\", ...)",
+    "python": "client.call(\"traceImports.reviewProjection\", ...)",
+    "cli": "lab call --operation traceImports.reviewProjection",
+    "mcp": "excluded: local payload privacy",
+    "docs": "/docs/api/reference#operation-traceImports-reviewProjection"
+  },
+  {
+    "operation": "traceImports.exportProjection",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports/{id}/projection/export",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Explicit current export of BOTH reviewed sanitized layers; no raw trace or original identities"
+    },
+    "typescript": "client.call(\"traceImports.exportProjection\", ...)",
+    "python": "client.call(\"traceImports.exportProjection\", ...)",
+    "cli": "lab call --operation traceImports.exportProjection",
+    "mcp": "excluded: local payload privacy",
+    "docs": "/docs/api/reference#operation-traceImports-exportProjection"
+  },
+  {
+    "operation": "traceImports.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope create; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "typescript": "client.call(\"traceImports.create\", ...)",
+    "python": "client.call(\"traceImports.create\", ...)",
+    "cli": "lab call --operation traceImports.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-traceImports-create"
+  },
+  {
+    "operation": "traceImports.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope list; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "typescript": "client.call(\"traceImports.list\", ...)",
+    "python": "client.call(\"traceImports.list\", ...)",
+    "cli": "lab call --operation traceImports.list",
+    "mcp": "traceImports_list",
+    "docs": "/docs/api/reference#operation-traceImports-list"
+  },
+  {
+    "operation": "traceImports.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope get; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "typescript": "client.call(\"traceImports.get\", ...)",
+    "python": "client.call(\"traceImports.get\", ...)",
+    "cli": "lab call --operation traceImports.get",
+    "mcp": "traceImports_get",
+    "docs": "/docs/api/reference#operation-traceImports-get"
+  },
+  {
+    "operation": "traceImports.review",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports/{id}/review",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope review; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "typescript": "client.call(\"traceImports.review\", ...)",
+    "python": "client.call(\"traceImports.review\", ...)",
+    "cli": "lab call --operation traceImports.review",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-traceImports-review"
+  },
+  {
+    "operation": "traceImports.delete",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope delete; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "typescript": "client.call(\"traceImports.delete\", ...)",
+    "python": "client.call(\"traceImports.delete\", ...)",
+    "cli": "lab call --operation traceImports.delete",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-traceImports-delete"
+  },
+  {
+    "operation": "traceImports.export",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/trace-imports/{id}/export",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope export; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "typescript": "client.call(\"traceImports.export\", ...)",
+    "python": "client.call(\"traceImports.export\", ...)",
+    "cli": "lab call --operation traceImports.export",
+    "mcp": "traceImports_export",
+    "docs": "/docs/api/reference#operation-traceImports-export"
+  },
+  {
+    "operation": "deviceProfile201.initialize",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201-device/profile/initialize",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "typescript": "client.call(\"deviceProfile201.initialize\", ...)",
+    "python": "client.call(\"deviceProfile201.initialize\", ...)",
+    "cli": "lab call --operation deviceProfile201.initialize",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-deviceProfile201-initialize"
+  },
+  {
+    "operation": "devicePlans201.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201-device/plans",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "typescript": "client.call(\"devicePlans201.create\", ...)",
+    "python": "client.call(\"devicePlans201.create\", ...)",
+    "cli": "lab call --operation devicePlans201.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-devicePlans201-create"
+  },
+  {
+    "operation": "devicePlans201.list",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201-device/plans",
+    "ui": {
+      "state": "not-exposed",
+      "description": "Scoped plan read is available to exact API/client grants; the initial console creates a plan explicitly and does not provide a plan browser.",
+      "route": null,
+      "renderer": null
+    },
+    "typescript": "client.call(\"devicePlans201.list\", ...)",
+    "python": "client.call(\"devicePlans201.list\", ...)",
+    "cli": "lab call --operation devicePlans201.list",
+    "mcp": "devicePlans201_list",
+    "docs": "/docs/api/reference#operation-devicePlans201-list"
+  },
+  {
+    "operation": "devicePlans201.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201-device/plans/{id}",
+    "ui": {
+      "state": "not-exposed",
+      "description": "Scoped plan read is available to exact API/client grants; the initial console creates a plan explicitly and does not provide a plan browser.",
+      "route": null,
+      "renderer": null
+    },
+    "typescript": "client.call(\"devicePlans201.get\", ...)",
+    "python": "client.call(\"devicePlans201.get\", ...)",
+    "cli": "lab call --operation devicePlans201.get",
+    "mcp": "devicePlans201_get",
+    "docs": "/docs/api/reference#operation-devicePlans201-get"
+  },
+  {
+    "operation": "deviceTests201.create",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201-device/tests",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "typescript": "client.call(\"deviceTests201.create\", ...)",
+    "python": "client.call(\"deviceTests201.create\", ...)",
+    "cli": "lab call --operation deviceTests201.create",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-deviceTests201-create"
+  },
+  {
+    "operation": "deviceRuns201.get",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201-device/runs/{id}",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "typescript": "client.call(\"deviceRuns201.get\", ...)",
+    "python": "client.call(\"deviceRuns201.get\", ...)",
+    "cli": "lab call --operation deviceRuns201.get",
+    "mcp": "deviceRuns201_get",
+    "docs": "/docs/api/reference#operation-deviceRuns201-get"
+  },
+  {
+    "operation": "deviceRuns201.finish",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201-device/runs/{id}/finish",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "typescript": "client.call(\"deviceRuns201.finish\", ...)",
+    "python": "client.call(\"deviceRuns201.finish\", ...)",
+    "cli": "lab call --operation deviceRuns201.finish",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-deviceRuns201-finish"
+  },
+  {
+    "operation": "deviceControls201.reset",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201-device/runs/{id}/controls/reset",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "typescript": "client.call(\"deviceControls201.reset\", ...)",
+    "python": "client.call(\"deviceControls201.reset\", ...)",
+    "cli": "lab call --operation deviceControls201.reset",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-deviceControls201-reset"
+  },
+  {
+    "operation": "deviceControls201.availability",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201-device/runs/{id}/controls/availability",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "typescript": "client.call(\"deviceControls201.availability\", ...)",
+    "python": "client.call(\"deviceControls201.availability\", ...)",
+    "cli": "lab call --operation deviceControls201.availability",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-deviceControls201-availability"
+  },
+  {
+    "operation": "deviceControls201.getVariables",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201-device/runs/{id}/controls/get-variables",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "typescript": "client.call(\"deviceControls201.getVariables\", ...)",
+    "python": "client.call(\"deviceControls201.getVariables\", ...)",
+    "cli": "lab call --operation deviceControls201.getVariables",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-deviceControls201-getVariables"
+  },
+  {
+    "operation": "deviceControls201.setVariables",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201-device/runs/{id}/controls/set-variables",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "typescript": "client.call(\"deviceControls201.setVariables\", ...)",
+    "python": "client.call(\"deviceControls201.setVariables\", ...)",
+    "cli": "lab call --operation deviceControls201.setVariables",
+    "mcp": "excluded: read-only MCP",
+    "docs": "/docs/api/reference#operation-deviceControls201-setVariables"
+  },
+  {
+    "operation": "deviceResults201.journal",
+    "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}/ocpp201-device/runs/{id}/journal",
+    "ui": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-journal",
+      "renderer": "/w/pilot/e/local/device-journal",
+      "description": "Candidate scoped human journal entry. Explicit exact GET with current access refresh and original source lifetime; no history creation."
+    },
+    "typescript": "client.call(\"deviceResults201.journal\", ...)",
+    "python": "client.call(\"deviceResults201.journal\", ...)",
+    "cli": "lab call --operation deviceResults201.journal",
+    "mcp": "deviceResults201_journal",
+    "docs": "/docs/api/reference#operation-deviceResults201-journal"
+  },
+  {
     "operation": "environment.get",
     "api": "/v1/workspaces/{workspaceId}/environments/{environmentId}",
     "ui": {
@@ -996,7 +1566,7 @@
       "state": "implemented",
       "route": "/w/{workspaceId}/e/{environmentId}/sessions",
       "renderer": "/w/pilot/e/local/sessions",
-      "description": "Current retained-attempt query and original measurement detail, accessible chart/table/JSON and entitled audited export; whole release acceptance remains open."
+      "description": "Filter retained virtual session attempts by owning run state, station, run and original start-capture range. Detail and export remain separately scoped."
     },
     "typescript": "client.call(\"sessionhistory.list\", ...)",
     "python": "client.call(\"sessionhistory.list\", ...)",

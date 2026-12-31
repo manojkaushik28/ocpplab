@@ -1,0 +1,151 @@
+{
+  "format": "evlab-device-original-read-attempt@1",
+  "status": "FailedBeforeReady_CommandNotRun",
+  "scope": "One actual owned native v6 Main / real MFA / current catalog117 / schema052 attempt for the existing ReadIndicator GetVariables case",
+  "previous": "docs/planning/evidence/dev046-native-idle-workflow.json",
+  "binary": {
+    "path": ".local/device-result-main-v6/control-api",
+    "sha256": "e5ef9fb23d91e718cb0c780f7376332ef8b3bec783258b5f8bc20208afe8802c"
+  },
+  "buildMetadata": {
+    "path": ".local/device-result-main-v6/control-api.build.json",
+    "sha256": "ab41baaaa76742ba18599e0d099ab4410785afa3c7e4d3fd12612b17b96a6851"
+  },
+  "sourceManifest": {
+    "path": ".local/device-result-main-v6/source-pins.json",
+    "sha256": "62e0c4e80fc1f9802bc596e3391aec4ee1c1bdf1078785225fecb6eba08e94fc"
+  },
+  "sourceCount": 405,
+  "importCount": 349,
+  "preparationReview": {
+    "path": ".local/native-v6-read-command/review.json",
+    "sha256": "09d97f54c1b5995c8ebedcf79206e07a64c3632f05130a7082fe526ba7b112ab"
+  },
+  "descriptionOnlySuccessorReview": {
+    "path": ".local/native-v6-read-command/description-review-v2.json",
+    "sha256": "370b09c2a7da8d3dfae2f4e9082af3b7b9391620ba7c455fb1cc128a56349d40"
+  },
+  "purePreflight": {
+    "path": ".local/native-v6-read-command/preflight-report.json",
+    "sha256": "f3aab932623ff0ce17df54abd38c71edfd32f9415dc5add09c34e8dfd47b9859"
+  },
+  "descriptionOnlyPureCheck": {
+    "path": ".local/native-v6-read-command/description-v2-pure-report.json",
+    "sha256": "953a4a581de38af77e55321efc4f45ae07910c2aee7b91495eca167ac4159019"
+  },
+  "actualReport": {
+    "path": ".local/native-v6-read-command/round-c87d4638d0d0/report.json",
+    "sha256": "e28a9aa4040e4e70287a6949c6d613d4713ebf6746ea0f534edb3f1aead51a13"
+  },
+  "consumerReport": {
+    "path": ".local/native-v6-read-command/round-c87d4638d0d0/read-command-consumer-report.json",
+    "sha256": "620a8ac8779918792e84cd5e3b9e6c9e2f7a0315c78f84679fd2cde8a8cdb283"
+  },
+  "outerLaunch": {
+    "path": ".local/native-v6-read-command/actual-launch.json",
+    "sha256": "df29bdc56338fa7e7958135bac80b4c22fe05a71e3dfa0029c97bf0e297841f9"
+  },
+  "independentCleanup": {
+    "path": ".local/native-v6-read-command/round-c87d4638d0d0/independent-cleanup.json",
+    "sha256": "94802a89287c883a44ebc3fea350bca92270d05917607ac3e3afe03fec88c5cc"
+  },
+  "seconds": 35.533,
+  "outerSeconds": 36.171,
+  "observed": {
+    "realMFA": "Passed",
+    "currentCatalog117": "Passed",
+    "organizationResourcesAndPlanHTTP": "Passed",
+    "assessedAdmissionHTTPStatus": 202,
+    "queuedReceiptValidated": true,
+    "originalReady": "FailedClosed",
+    "diagnostic": {
+      "phase": "RuntimeBoot",
+      "fault": "Unavailable"
+    },
+    "getVariablesHTTP": "NotRun",
+    "commandOutcome": "NotRun",
+    "finishHTTP": "NotRun",
+    "journalHTTP": "NotRun",
+    "manualCredentialsIssued": 0
+  },
+  "expectedCommand": {
+    "operation": "deviceControls201.getVariables",
+    "caseKey": "ReadIndicator",
+    "commandKind": "ReadSettings",
+    "setting": "IndicatorEnabled",
+    "confirmation": "ExecuteOnOwnedLocalVirtualStation",
+    "admissionDoesNotProveDeliveryOrEffect": true,
+    "expectedReadValueSource": "Independent initial model definition, apps/api/device201/model.ts:5",
+    "expectedValue": "false",
+    "actualValue": "NotObserved"
+  },
+  "bounds": {
+    "ownerSeconds": 600,
+    "consumerSeconds": 120,
+    "HTTPSeconds": 10,
+    "readyObservationSeconds": 30,
+    "caseSeconds": 30,
+    "RPCSeconds": 3,
+    "runSeconds": 300,
+    "diskFloorBytes": 1073741824,
+    "forcedRetry": false
+  },
+  "preservation": {
+    "source405Unchanged": true,
+    "captured428Unchanged": true,
+    "protected164Unchanged": true,
+    "allOwnerAndMainGroupsGone": true,
+    "PGStatus3BeforeDeletionRecorded": true,
+    "dataAndSocketAbsent": true,
+    "allFourPortsRefused": true,
+    "dockerProjectLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "privateInputsAbsent": true,
+    "oldV6IdleSuccessUnchanged": true
+  },
+  "boundedSourceReview": {
+    "concreteCause": "NotEstablished",
+    "observedBoundary": "The original boot await rejected; no accepted Boot or Ready witness was retained by this fixture.",
+    "boundarySource": "apps/api/device201/runtime.ts:161",
+    "coveredPath": [
+      "runtime.ts:209 boot PowerUp calls callStation BootNotification",
+      "runtime.ts:206 checks current authority before establishing the original 3000ms deadline",
+      "transport.ts:103-116 dispatch hooks and actual allocated-wire persistence precede write",
+      "transport.ts:166-174 response awaits original write capture, validates and persists response before deadline check",
+      "runtime.ts:207 waits original reply guard and independently requires original response source"
+    ],
+    "knownClassificationGap": {
+      "source": "apps/api/device201/original-start-diagnostics.ts:19",
+      "fact": "Closed RuntimeUnavailable mapping includes RPC_TIMEOUT but not the actual transport MESSAGE_TIMEOUT nor runtime-forwarded TIMEOUT. Several transport recording/connection codes are also outside current categories.",
+      "translationSource": "apps/api/device201/runtime.ts:36",
+      "doesNotProveActualTimeout": true
+    },
+    "privateFixedLog": {
+      "bytes": 123,
+      "containsClosedMarker": true,
+      "rawMessagesExported": false,
+      "knownTimeoutRecordingConnectionLiteralOccurrences": 0
+    },
+    "historicalTimingBoundary": {
+      "report": {
+        "path": ".local/dev046-application-plan-node-native-attribution/REPORT.md",
+        "sha256": "ecfe3e1816b947f28a068a7ca0caa3c9eb3a0df3ffa8a3f9137ba578bc185026"
+      },
+      "fact": "The historical first SetVariables submit failed after3645.171ms with a1498.673ms inclusive receiver plan and many retained guard/journal awaits.",
+      "scopeLimit": "Different frozen source, action and selected interval; it did not measure this BootNotification. No current boot timing, CPU, SQL cause or native deadline-domain equivalence follows."
+    },
+    "necessaryMeasuredHypothesis": "If further investigation is approved, first distinguish an actual MESSAGE_TIMEOUT/TIMEOUT from closed recording/connection failures at RuntimeBoot using exact finite code categories; retain original thrown value/await and budgets. A boot timeout under current source/current proof workload is a candidate, not an observed diagnosis.",
+    "noProductEditsOrNewRuns": true
+  },
+  "notQualified": [
+    "Any actual device command",
+    "Any GetVariables reply or read value",
+    "Any command effect",
+    "Native3s deadline reliability",
+    "General device controls release",
+    "Normal-stack activation"
+  ]
+}

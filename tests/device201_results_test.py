@@ -8,8 +8,8 @@ import json, os, re, subprocess, tempfile, unittest
 SOURCE_ROOT=Path(__file__).resolve().parents[1]
 ROOT=Path(os.environ.get('EVLAB_DEVICE_RESULTS_PROJECT_ROOT',str(SOURCE_ROOT))).resolve()
 GROUPS=['controlled_tests','historical_tests','writer_tests','command_case_tests','model_normalize_tests','state_chain_tests','postgres_inventory_tests','case_order_source_tests','historical_settings_tests','terminal_normalize_tests','postgres_header_tests','command_completion_tests','runtime_completion_tests','state_original_tests','semantic_values_tests','case_admission_tests','final_state_tests','finalizer_writer_tests','cut_header_tests','reader_boundary_tests','default_composition_tests']
-EXPECTED_COUNTS={'command_completion_tests': 9, 'case_order_source_tests': 18, 'cut_header_tests': 16, 'state_chain_tests': 11, 'historical_settings_tests': 10, 'semantic_values_tests': 16, 'writer_tests': 17, 'terminal_normalize_tests': 10, 'case_admission_tests': 16, 'historical_tests': 14, 'default_composition_tests': 6, 'model_normalize_tests': 15, 'command_case_tests': 14, 'reader_boundary_tests': 11, 'final_state_tests': 15, 'postgres_inventory_tests': 9, 'runtime_completion_tests': 12, 'finalizer_writer_tests': 6, 'controlled_tests': 30, 'postgres_header_tests': 18, 'state_original_tests': 8}
-assert sum(EXPECTED_COUNTS.values())==281
+EXPECTED_COUNTS={'command_completion_tests': 9, 'case_order_source_tests': 18, 'cut_header_tests': 16, 'state_chain_tests': 11, 'historical_settings_tests': 10, 'semantic_values_tests': 16, 'writer_tests': 18, 'terminal_normalize_tests': 10, 'case_admission_tests': 16, 'historical_tests': 14, 'default_composition_tests': 6, 'model_normalize_tests': 15, 'command_case_tests': 14, 'reader_boundary_tests': 11, 'final_state_tests': 15, 'postgres_inventory_tests': 9, 'runtime_completion_tests': 12, 'finalizer_writer_tests': 6, 'controlled_tests': 30, 'postgres_header_tests': 18, 'state_original_tests': 8}
+assert sum(EXPECTED_COUNTS.values())==282
 class DeviceResultComponents(unittest.TestCase):
  @classmethod
  def setUpClass(cls):

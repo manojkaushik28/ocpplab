@@ -1,0 +1,367 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "investigation": {
+    "report": ".local/qualification/dev051-zoom-sb8tjkf8/report.json",
+    "sha256": "0ac0b7e8b616154f199d3299d04d4320c0ac4b687d2e764667e631d3a37563fd",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "WorkerExecution",
+      "RealStations",
+      "RealAuthorization",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Operator station investigation",
+      "Disconnected station with retained run",
+      "Saved topology and historical boot remain separate",
+      "Exact station, run, sessions and admission targets",
+      "Unavailable telemetry expanded",
+      "Telemetry prerequisites focus",
+      "In-flight refresh disables old navigation",
+      "Fresh links restored after successful read",
+      "Transient outage retains noninteractive stale observations",
+      "Outage status focus",
+      "Retry is next keyboard action",
+      "Fresh exact retry restores active links",
+      "Discard rejected wrongStation observation",
+      "Rejected wrongStation focus",
+      "Retry loads exact station",
+      "Retry focus",
+      "Discard rejected scope observation",
+      "Rejected scope focus",
+      "Retry loads exact station",
+      "Retry focus",
+      "Discard rejected incomplete observation",
+      "Rejected incomplete focus",
+      "Retry loads exact station",
+      "Retry focus",
+      "Discard rejected denied observation",
+      "Rejected denied focus",
+      "Retry loads exact station",
+      "Retry focus",
+      "Discard rejected missing observation",
+      "Rejected missing focus",
+      "Retry loads exact station",
+      "Retry focus",
+      "Mismatched destinations withheld",
+      "Mismatched destinations withheld focus",
+      "Expired run retains metadata and recorded gate",
+      "Expired run retains metadata and recorded gate focus",
+      "Exact seven-day boundary blocks log link",
+      "Exact seven-day boundary blocks log link focus",
+      "New evidence still has its exact log link",
+      "New evidence still has its exact log link focus",
+      "Log link before the retention deadline",
+      "Expiry removes focused log link and blocks gate",
+      "Expired focused link returns to status",
+      "Expired evidence and retained metadata",
+      "Missing model leaves telemetry unavailable",
+      "Missing model leaves telemetry unavailable focus",
+      "Unsupported model cannot inherit connector claims",
+      "Unsupported model cannot inherit connector claims focus",
+      "Archived station has no admission",
+      "Archived station has no admission focus",
+      "No current run and no observations",
+      "No current run and no observations focus",
+      "Empty network and history",
+      "Viewer can inspect retained evidence",
+      "Viewer station investigation"
+    ],
+    "samples": [
+      {
+        "label": "Disconnected station with retained run",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 5,
+        "overflow": 0
+      },
+      {
+        "label": "Telemetry prerequisites focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Outage status focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Retry is next keyboard action",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Rejected wrongStation focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Retry focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Rejected scope focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Retry focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Rejected incomplete focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Retry focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Rejected denied focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Retry focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Rejected missing focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Retry focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Mismatched destinations withheld focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Expired run retains metadata and recorded gate focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Exact seven-day boundary blocks log link focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "New evidence still has its exact log link focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Log link before the retention deadline",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Expired focused link returns to status",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Expired evidence and retained metadata",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 5,
+        "overflow": 0
+      },
+      {
+        "label": "Missing model leaves telemetry unavailable focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Unsupported model cannot inherit connector claims focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Archived station has no admission focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "No current run and no observations focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Empty network and history",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 5,
+        "overflow": 0
+      },
+      {
+        "label": "Viewer station investigation",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "e3c6a07c0729440dc367b7465f403d6524549391",
+    "scope": "Controlled station detail panel at 200% zoom and reduced motion. All 88 source pins matched the integrated tree. Exact links, stale navigation, expiry and denied reads. No browser writes.",
+    "nativeRegression": {
+      "test": "tests/station_investigation_test.py",
+      "commit": "04814bf3f6ff9a9d3497e8e733fa16db8fdaf28c",
+      "cases": [
+        "01",
+        "05",
+        "06",
+        "07",
+        "08"
+      ],
+      "source": "ff94264988937abb5ec4634d6a29628778f43f64",
+      "binary": {
+        "path": ".local/device-integrated-main-v12/control-api",
+        "sha256": "0f6ee08d8a1dbf27171ec6f41c087e137fa93275d8f5d8715252c58b7c7333e0"
+      },
+      "scope": "Disposable PostgreSQL and existing local-v1.34 native API with development fixtures. No dispatch or live accounts. Case 06 initially expected an in-scope response for a station outside the 1.6J namespace. The corrected fixture verifies 404 NOT_FOUND for the other protocol and an explicit unavailable configuration without admission for an unsupported 1.6J model schema. All five cases passed after correction.",
+      "namespaceChecks": {
+        "test": "tests/legacy_projection_namespace_test.py",
+        "cases": 13
+      }
+    }
+  },
+  "guide": {
+    "report": ".local/qualification/dev106-sites-guide-2kjadcsm/report.json",
+    "sha256": "8a8157566e0e256f3cd9ab75535da3a249350de37a236d12423315d0959f6b00",
+    "notRun": [
+      "LiveAccount",
+      "Browser",
+      "InstalledSite",
+      "Publication"
+    ],
+    "commit": "1e19f9e83381074d259cdace238ca26d92b73494",
+    "route": "/docs/virtual-sites",
+    "scope": "Isolated static route and search render, four guide checks including SDK source equality and links, five DOM cases. No publication.",
+    "guides": 24
+  }
+}

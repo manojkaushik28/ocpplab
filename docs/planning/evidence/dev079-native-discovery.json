@@ -1,0 +1,167 @@
+{
+  "format": "evlab-native-mcp-discovery@1",
+  "status": "PassedScopedReadOnlyDiscovery",
+  "scope": "Disposable native Perry with Keycloak MFA administrator, PostgreSQL schema 054 and two explicitly selected read grants. Only the isolated internal virtual station list was read through the Python example.",
+  "nativeSource": "22f6e73f1d5645c0d6b78fa10e370176361555d5",
+  "nativeArtifact": {
+    "binary": ".local/device-integrated-main-v10/control-api",
+    "sha256": "54a6019f6c011ec2b75531a02ad2cc2fea2897e261163539968bd1fc797e08d0",
+    "metadataSha256": "456a215f2eb04efe0a14892750ed8848660e1c093a85e04b11eb8e89a89c8ba8",
+    "sourceManifest": ".local/device-integrated-main-v10/source-pins.json",
+    "sourceManifestSha256": "3b5d999b037fd549e19d37c299d4a96a46c64016ed3d7fadbb346fd530d285a6",
+    "catalogRevision": "local-v1.33",
+    "operations": 133,
+    "migrationCount": 54
+  },
+  "build": {
+    "path": ".local/device-integrated-main-v10/compile-round1/report.json",
+    "sha256": "2a6eaef10661d10c036c86192cbea4706260a61761bf37da1e77a62c9e38517b"
+  },
+  "controlled": {
+    "path": "../ocpplab-mcp-discovery/.local/qualification/dev079-discovery-1fc29108e5ae/report.json",
+    "sha256": "aea62ab6c6ba382db0c2e1fa39fb328d457e4ca109bb97f5b35d6f7000e0c96b"
+  },
+  "controlledCases": 19,
+  "owner": {
+    "path": ".local/dev079-native-discovery/round-167f15ab4a15/report.json",
+    "sha256": "37593d41c189a56d43fe9de9cdc5a5715ef53645833cf191bc32e9faf5d72ebc"
+  },
+  "preflight": {
+    "path": ".local/dev079-native-discovery/preflight.json",
+    "sha256": "df9591664823025ca3c891303bc256e6ee4f3d54f4fe7d9b99f3e48ef292dac2"
+  },
+  "fixture": [
+    {
+      "path": ".local/dev079-native-discovery/owner.py",
+      "sha256": "48fc0455dfbfc9c397b1726734a602809b6e14cace264468c8c15b8180113000"
+    },
+    {
+      "path": ".local/dev079-native-discovery/resources.py",
+      "sha256": "b467b9fd14a7a61fdb47a55594813906841bc1d3728ec4b2a3e73479dbe38f28"
+    }
+  ],
+  "sourcePinCount": 620,
+  "toolPageSizes": [
+    25,
+    7
+  ],
+  "separateNarrowGrant": [
+    "stations.list"
+  ],
+  "foreignCursorError": -32602,
+  "revokedCursorStatus": 401,
+  "pythonReadCounts": [
+    0,
+    0
+  ],
+  "normalActivated": false,
+  "seconds": 33.767,
+  "cases": [
+    "ExactNativeArtifactsKiriAndCachedImages",
+    "ActualOwnedDurable54AndNative133",
+    "ActualMFAAndCatalog133",
+    "OwnedMFAWorkspace",
+    "ExplicitReadGrants",
+    "ExactPagedDiscoveryAndForeignCursorDenial",
+    "PublishedPythonExampleTwoGrants",
+    "BothGrantsRevokedAndCursorDenied"
+  ],
+  "httpObservations": [
+    {
+      "purpose": "ActualMFASession",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "NewCatalog133",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "OwnedWorkspace",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "IssueReadGrant",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "IssueReadGrant",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "ToolsList",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "ToolsList",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "ToolsList",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "ToolsList",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "RevokeGrant",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "RevokedDiscovery",
+      "status": 401
+    },
+    {
+      "purpose": "RevokeGrant",
+      "status": 200,
+      "code": null
+    }
+  ],
+  "cleanup": {
+    "newApi": {
+      "groupGone": true,
+      "listenerAbsent": true
+    },
+    "identity": {
+      "containersRemoved": true,
+      "volumesRemoved": true,
+      "networksRemoved": true,
+      "listenersAbsent": true,
+      "privateIdentitySettingsRemoved": true,
+      "ownDockerConfigRemoved": true
+    },
+    "pgStatusBeforeDelete": 3,
+    "database": {
+      "stopped": true,
+      "dataRemoved": true,
+      "socketRemoved": true,
+      "listenerAbsent": true
+    }
+  },
+  "independentCleanup": {
+    "portsAbsent": true,
+    "groupsGone": true,
+    "identityLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "databaseDataAbsent": true,
+    "socketAbsent": true
+  },
+  "issuedCount": 2,
+  "revokedCount": 2,
+  "sourceInputsUnchanged": true,
+  "protected164Unchanged": true,
+  "privateInputsAbsent": true
+}

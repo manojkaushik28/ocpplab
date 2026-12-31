@@ -4,7 +4,82 @@
 
 Status: Local charging execution slice implemented 2026-12-23 UTC. Full R0 acceptance remains pending. No cloud deployment, external charger connection, package publication or new Git push is included.
 
-## Current local checkpoint — 2026-12-27
+## Current source delivery — 2026-12-29
+
+The [fleet recovery check](planning/evidence/dev091-fleet-browser-recovery.json)
+passed 32 controlled cases and a Chrome workflow with real MFA. One original
+request created one job. The operator recovered its ID after an interrupted
+response, refreshed after a failed read and confirmed the paused state before
+stopping the job. The worker was off. PostgreSQL confirmed three stopped items
+and zero stations or runs.
+
+The [native Boot diagnostic](planning/evidence/dev046-boot-observation.json)
+compiled with 362 imports. The assessed session received HTTP 202, then failed
+before Ready with `RuntimeEvidenceUnavailable`. The timeout-only observer
+produced no record. Command execution, Finish and journal retrieval remain open
+for this workflow.
+
+## Previous source delivery — 2026-12-28
+
+[Native fleet deployment](planning/evidence/dev091-native-fleet-mfa.json)
+passed eight checkpoints on the local-v1.32 binary with real MFA. The worker
+created three virtual stations under one job despite an original-key replay.
+All three remained `NeverConnected`. The test verified zero runs and zero
+online reservations.
+
+[Schedule recovery](planning/evidence/dev039-schedule-recovery.json) passed
+29 controlled cases and a real-MFA browser workflow on local-v1.33 under Node
+test tooling. A station outage left the list readable. After two interrupted
+responses, the operator recovered one schedule and confirmed it disabled at
+revision 2. The scheduler was off and no run was admitted.
+
+[SDK observation recovery](planning/evidence/dev078-observation-recovery.json)
+passed 18 Python and 20 TypeScript controls, plus five clean package checks.
+Both clients reject late watch results. Python can stop cooperatively with
+`cancel_event` and TypeScript accepts an abort signal. Server cancellation
+requires a separate request.
+
+The local-v1.30 release candidate with 117 operations and schema 52 introduced the opt-in local trace
+validation workflow. Browser-only envelope review remains the default; raw NDJSON
+is processed only after explicit local consent and baseline selection. Persistence
+contains only the sanitized envelope, allowlisted fields and limited schema report.
+All four new operations are excluded from MCP even with API grants; no model,
+third-party validator, live effect or certification is introduced.
+
+[Integrated evidence](planning/evidence/local-trace-validation-integration.json)
+records separate nativeHTTP13, retainedPG23, migration21, real-MFA clients12,
+actual113-born credential continuity10 and final V5 browser10 mandatory checkpoints.
+The old credential keeps original access through the same owned issuer/DB/API port
+upgrade51→52 but cannot inherit new operations. The browser covers keyboard review,
+375px/reduced-motion, explicit raw submission, synthetic307 denial/recovery,
+current export denial, sanitized export and deletion/tombstone privacy boundaries.
+Actual200percent zoom for this mounted validation workflow remainsNotRun; historical
+component zoom checks do not replace it. Full AT/contrast, OS-egress/storage,
+every-client/lifecycle and release acceptance remain open.
+
+The local portal on port 8787 serves the updated [EV Lab interface](93_ui_ux_guidelines.md) for the wordmark, navigation, account pages and light and dark themes. Keycloak displays EV Lab on its sign-in page. The normal real-account installation
+remains **local-v1.28 /95 operations /schema49**, with its configuration and data
+preserved. The [disposable upgrade](planning/evidence/dev088-normal-credential-continuity.json)
+passed ten checkpoints for a station reader issued by that executable. It retained
+its original permission through schema 049→054 and native catalog 95→133. Trace
+access required a separate grant. Both credentials were revoked. The native v6
+idle session reached Ready and passed Finish and journal retrieval. The separate
+GetVariables attempt stopped at Boot before dispatch. Current task counts are
+**10 Done, 58 Partial, 36 Not started and 2 Deferred**. Follow the
+[local validation user guide](95_local_trace_validation_workflow.md) for exact
+operations, grants, limits, review and recovery.
+
+The combined source build has **133 operations in local-v1.33 and schema 54**.
+The [session history filter](planning/evidence/dev049-session-run-filter.json)
+was verified in development with an actual virtual charging run, PostgreSQL and
+Chrome. The native upgrade proof used the preceding local-v1.32 build.
+The [private history and fleet deployment checks](planning/evidence/local-history-fleet-integration.json)
+passed in disposable PostgreSQL and development-session fixtures. The new policy
+setup uses the approved 30-day retention and 50 jobs per person per environment
+per 30-day window. Fleet creation reserves identities and creates virtual
+configurations. Actual charger connections have their own run lifecycle.
+
+## Historical component checkpoint — 2026-12-27
 
 The [device journal contract](planning/evidence/dev046-journal-contract.json) and [read service](planning/evidence/dev046-journal-service.json) are integrated in source but are not mounted in the running application. The journal has its own read permission. Missing, expired or unverifiable evidence returns an error rather than an empty successful document. The contract passes 129 focused checks; the service passes 33 controlled checks and TypeScript.
 
@@ -450,6 +525,41 @@ The normal application remains local-v1.28, 95 operations and schema 049. DEV-04
 
 DEV-088 is now Partial. Its canonical [envelope importer, sanitized-bundle decoder and deterministic fold](specs/trace_import_replay.md) pass 87 controlled Node cases under transport/timer tripwires, with focused strict TypeScript checks. Its separate unmounted viewer passes 22 controlled DOM cases and finite actual mobile/keyboard checks. A durable native test compiles the canonical contract and passes 53 finite Perry cases including technical input/depth/node limits. The bundle omits all bodies and keeps correlation gaps and declared clock limitations explicit. API, persistence, mounting, exhaustive native/browser/assistive-technology acceptance, actual operating-system egress observation and full task acceptance remain open. See the [scoped evidence](planning/evidence/dev088-envelope-foundation.json).
 
-The current register contains **10 Done, 55 Partial, 39 Not started and 2 Deferred**. These component checks do not make the project release ready. Independent preparation continues in parallel; shared native/database qualifications and integration remain coordinated.
+That checkpoint recorded **10 Done, 55 Partial, 39 Not started and 2 Deferred**. These component checks do not make the project release ready. Independent preparation continues in parallel; shared native/database qualifications and integration remain coordinated.
 
 The latest isolated device-journal integration passes nine real-current-IAM checkpoints, including membership/owner revocation and source expiry. Its earlier six-of-nine failure remains historical with the exact failed sub-call unknown. A separate prepared-entry candidate passes twenty actual PostgreSQL correctness conditions with independent cleanup; it has no native performance qualification or canonical promotion. Normal operation count remains 95 while journal HTTP/client/console integration is prepared separately. See the [IAM evidence](planning/evidence/dev046-real-iam-journal.json) and [prepared-entry evidence](planning/evidence/dev046-entry-prepared-correctness.json).
+
+## Local-v1.33 delivery
+
+The [current register](planning/tasks.json) contains **10 Done, 58 Partial,
+36 Not started and 2 Deferred**. The preserved installation runs local-v1.28,
+95 operations and schema 049. The isolated local-v1.33 build has 133 operations
+and schema 054.
+
+[Private history recovery](implementation/DEV-098-recovery.md) passed with
+a disposable Keycloak MFA administrator and native Perry. Chrome recovered
+interrupted draft and admission receipts and verified deletion with one
+job charged. The [replay comparison and public guide search](planning/evidence/dev088-dev106-browser-delivery.json)
+passed separate browser checks.
+
+The [current device startup](planning/evidence/dev046-native-current-boot.json)
+timed out before Ready. One allocation and four frame records were present.
+GetVariables, Finish and journal retrieval remain unverified on this build.
+
+## Local-v1.34 station and report workflow
+
+The [current browser check](planning/evidence/dev017-dev018-dev023-station-report.json)
+started at **Create virtual station** in a disposable MFA workspace.
+After a failed model read, **Retry saved revisions** recovered the station
+draft. A lost creation response required **Retry original configuration**.
+The server received the same body and key twice and retained one station.
+
+From station details, **Start test run** opened the original configuration.
+**Refresh results** showed the completed internal run with 20 frames, a
+passing gate and completed cleanup. Chrome downloaded JSON and JUnit
+sequentially. Both reports matched the original run. The 200% zoom check
+covered the configuration, detail, run and report layouts.
+
+The [session guide and fleet retry update](planning/evidence/dev091-dev106-fleet-guides.json)
+added a searchable guide and a review of failed deployment identities.
+The fleet retry tests exercised controlled transaction ports.

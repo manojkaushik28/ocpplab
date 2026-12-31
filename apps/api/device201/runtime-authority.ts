@@ -10,7 +10,7 @@ import type {OwnedRuntimeBinding} from './owned-runtime';
 import type {RuntimeTicket,CommandAdmissionPort,CommandResourceRef,AdmittedCommand,StepAdmissionPort,OriginalStepRef,AdmittedStep,StepAuthorityPort,PrivateIdentityBinding} from './runtime-ports';
 import {DeviceAuthorityResources} from './authority/resources';
 import {PgAuthorityRepository,type CurrentEpochGuard} from './authority/postgres';
-import {compiledCatalog} from './authority/authority';
+import {compiledCatalog,compiledSessionOperation} from './authority/authority';
 import {requireCompiledWrite} from './authority/capture';
 import type {CatalogPort,Ticket,Stage} from './authority/ports';
 import {device201CommandInput,device201StepInput} from '../../../packages/contracts/ocpp201_device';
@@ -49,7 +49,7 @@ export class RetainedCommandAdmission implements CommandAdmissionPort{
  constructor(database:DatabaseFactory,owned:OwnedRuntimeBinding,private catalog:CatalogPort=compiledCatalog){this.owned=new OwnedResourceScope(database,owned,catalog);}
  async reserve(ticket:RuntimeTicket,original:CommandResourceRef,expectedAlias:string,wireEpoch:number):Promise<AdmittedCommand>{
   // The exact action is resolved from original storage below; the Session/default guard remains first.
-  requireCompiledWrite('deviceRuns201.create',this.catalog);const reference=ref(original);commandAuthorityBinding({coreId:expectedAlias,epoch:wireEpoch});const scope=this.owned.scope(ticket,wireEpoch);
+  requireCompiledWrite(compiledSessionOperation(this.catalog),this.catalog);const reference=ref(original);commandAuthorityBinding({coreId:expectedAlias,epoch:wireEpoch});const scope=this.owned.scope(ticket,wireEpoch);
   const value=await new DeviceAuthorityResources(scope.repository,this.catalog).reserveCommand(authorityTicket(ticket),reference,expectedAlias,scope.wireEpoch);return commandCopy(value);
  }
  async assertOriginal(ticket:RuntimeTicket,input:AdmittedCommand,binding:CommandAuthorityBinding):Promise<void>{

@@ -1,0 +1,95 @@
+{
+  "format": "validated-trace-native-clients-real-iam@1",
+  "classification": "ActualOwnedNativeMainAndCLIWithPythonAndNodeTypeScriptClientsRealMFAAndGenuineScopedManualCredentials",
+  "status": "PassedWithExplicitSubsequentTypeScriptBoundsDelta",
+  "catalog": "local-v1.30",
+  "operationCount": 117,
+  "schemaMigrations": 52,
+  "ownerSeconds": 31.651,
+  "ownerLimitSeconds": 600,
+  "consumerLimitSeconds": 120,
+  "pythonHTTPTimeoutSeconds": 10,
+  "typescriptRequestTimeoutMs": 5000,
+  "cliHTTPTimeoutMs": 5000,
+  "mainBinarySha256": "1ec66b6c0a8cae2cef1748f3656b663b0e8ff4b58706ca0e15cbb2750edba293",
+  "cliBinarySha256": "978fb383ba99be5f9406564bdb337ce02c1c05e24a81d0d5765fc62e802f0b20",
+  "actualCheckpoints": [
+    "ActualNative117RealMFAAndIndependentOrganization",
+    "ActualExactSevenOperationProjectionOnlyAndEnvelopeOnlyCredentials",
+    "ExplicitConsentAndSelectedBaselineRemainRequired",
+    "PythonActualPrivateValidationOriginalKeyAndRawOmissions",
+    "PythonIfMatchReviewExportAndExactNewReadGrant",
+    "GenuineOldOperationOnlyCeilingCannotInheritNewProjection",
+    "NewAPIReadAllowedMCPNewToolsDeniedAndOldMCPReadPositive",
+    "CurrentExistingExportEntitlementRevocationDeniedWithoutAudit",
+    "TypeScriptActualSevenOperationWorkflowFiveSecondRequests",
+    "DedicatedNativeCLIActualSevenOperationWorkflowNoOSCredentials",
+    "PythonRevisionConflictDeleteAndContentFreeOriginalKey",
+    "ActualManualRevocationAffectsAPIAndMCP"
+  ],
+  "typescriptActualChecks": 12,
+  "nativeCLIActualCalls": 9,
+  "manualCredentialsIssued": 3,
+  "manualCredentialsRevoked": 3,
+  "manualGrantKinds": [
+    "ExactNewFourAndOldGetListDelete",
+    "ProjectionOnlyViewerCeiling",
+    "OldEnvelopeGetListOnlyViewerCeiling"
+  ],
+  "authority": "ActualLocalKeycloakHumanMFAAndCurrentMainManualCredentialIssuance",
+  "legacyScope": "NewlyIssued117OldOperationOnlyCredentialNotPreUpgradeBirth",
+  "privacy": "OnlySanitizedEnvelopeAllowlistedProjectionAndLimitedLocalSchemaReportReturned;NewFourExcludedFromMCP",
+  "exportRevocation": "DisposableFixtureRevokedAndRestoredExistingAPISeededExportEntitlement;NoCredentialOrIdentityRowsMintedBySQL",
+  "reports": {
+    "owner": {
+      "path": ".local/dev046-journal-iam-qualification/round-95fc32d568d2/report.json",
+      "sha256": "7bd5e04f0d8de66448eb41618e7d7e1e463c5ee92055a505eae9ff02cc4ef394"
+    },
+    "consumer": {
+      "path": ".local/qualification/validated-clients-_ckhiipr/report.json",
+      "sha256": "d6891f64f345f08618fe2cd7f504481fa3a5cd1b12bf62c2cb7cbc7b6db626b6"
+    },
+    "independentCleanup": {
+      "path": ".local/dev046-journal-iam-qualification/round-95fc32d568d2/independent-cleanup.json",
+      "sha256": "69f83c43945b1e74756fee74db560b6c2ee659da29412c308f4669d13cb0fe61"
+    },
+    "currentTypeScriptDelta": {
+      "path": ".local/validated-trace-typescript-transport/current-source-delta.json",
+      "sha256": "ce2f74f3e8e42ef0dcc21acdcf78a46d3e41498eabff62aa58871dbf4d2db8a2"
+    }
+  },
+  "controlledChecks": {
+    "pythonActualSerializationAndEntityRead": 6,
+    "cliActualInputAndPrepareCall": 11,
+    "strictCredentialMetadata": 5,
+    "currentTypeScriptActualSerializationMockedFetch": 7
+  },
+  "currentTypeScriptQualification": "OriginalActual12RetainedAgainstArchivedSource;OnlyNewValidateCreateRequestGuardAddedAfterCleanup;InverseByteRecoveryAndCurrentTransport7Passed;NoNewHTTPRerun",
+  "cleanup": {
+    "allOwnedProcessGroupsGone": true,
+    "allOwnedListenersAbsent": true,
+    "postgresStatus3BeforeDataDelete": true,
+    "dataAndSocketAbsent": true,
+    "identityContainerVolumeNetworkLabelsZero": true,
+    "privateCredentialInputsRemoved": true,
+    "normalProtected164Unchanged": true
+  },
+  "preservedFailures": [
+    {
+      "purpose": "RequestOrderMetadataExpectation",
+      "ownerReportSha256": "f6e7c5ab0337d5d6e584cba20783f8ae18089c277813e9c90e2e1f16c4f9fabc"
+    },
+    {
+      "purpose": "NativeCLINewOperationInputGuard",
+      "ownerReportSha256": "b3038f9f091071e6c0ccb88216c20f8214b0c6e0fa1f85532d6d0f882c15aab6"
+    }
+  ],
+  "notRun": [
+    "ActualDeviceCommandExecution",
+    "NativeDeviceControlTimingResolution",
+    "PreUpgradeCredentialBirthContinuity",
+    "AIOrModelPayloadTransport",
+    "NormalIdentityOrDatabaseMutation",
+    "FullReleaseAcceptance"
+  ]
+}

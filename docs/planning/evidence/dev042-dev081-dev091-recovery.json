@@ -1,0 +1,120 @@
+{
+  "format": "evlab-drafts-examples-and-fleet-restart@1",
+  "source": "127cec15340ba9fd220915400562104c0a857fd9",
+  "status": "PassedScopedChecks",
+  "drafts": {
+    "source": "b1e3ca60212057a2638af6a632c20ff8bfdf5aad",
+    "controls": 29,
+    "report": {
+      "path": ".local/qualification/dev042-recovery-1191e2535e46/report.json",
+      "sha256": "71d90366c9d574cd4fb6bdb639ee346c6426f41837bcb9e463ac3112e178399e"
+    },
+    "scope": "Mounted suite handlers with controlled storage and HTTP. Failed initial reads, quota regrant, explicit review and discard, original parent recovery, focus return, confirmed publication, malformed receipt and late file handling.",
+    "notRun": [
+      "Browser quota regrant",
+      "Real authenticated publication",
+      "Server collaboration"
+    ]
+  },
+  "examples": {
+    "source": "9f1fa7077b45a1193b7f6bf99e50cd6793e72a6d",
+    "guideTestSource": "127cec15340ba9fd220915400562104c0a857fd9",
+    "cases": {
+      "python": 8,
+      "typescript": 8,
+      "guide": 4
+    },
+    "report": {
+      "path": ".local/qualification/dev081-session-examples-1b83206ee0b2/report.json",
+      "sha256": "7b1b148b7d912d9a980d0ac7f81115323ca49e9eafdfbac2822b17493bc67e02"
+    },
+    "scope": "Executable Python and TypeScript snippets with controlled SDK transport and package imports. The guide checks execute the actual copyable snippets.",
+    "notRun": [
+      "Live multi-page authorization for these examples",
+      "Distribution",
+      "Every OS"
+    ]
+  },
+  "fleet": {
+    "nativeSource": "ff94264988937abb5ec4634d6a29628778f43f64",
+    "panelSource": "ff94264988937abb5ec4634d6a29628778f43f64",
+    "currentPanelSource": "8e0a1243c3c15f0f19d3d1617919ff85780edc11",
+    "previousAttempt": {
+      "path": ".local/dev091-native-restart-v12/round-86b306af3c6b/report.json",
+      "sha256": "fdafcb35d7b93b9f1f45dc24a875581b98deb23c8c7ef0e76108792388b79471"
+    },
+    "previousOutcome": "The paused deployment survived restart. Resumption under a new process authority returned HTTP 409. The original fixture expected success. The next run verified the denial and used an explicit administrator stop.",
+    "workflow": {
+      "path": ".local/dev091-native-restart-v12b/round-9a6b8f3a5d79/report.json",
+      "sha256": "cf76588f344339b35e5ef52960072eddf6bfcf753037697170daf30f723882ed"
+    },
+    "browser": {
+      "path": ".local/dev091-native-restart-v12b/round-9a6b8f3a5d79/browser-report.json",
+      "sha256": "a4be3e2a58f4ffd711c85b4c823d8b722a163668d025768e067d23f0cb839a89"
+    },
+    "checkpoints": [
+      "ExactNativeArtifactsKiriAndCachedImages",
+      "ActualOwnedDurable54AndNative133",
+      "ActualMFAAndCatalog133",
+      "OwnedMFAWorkspace",
+      "PausedAndQueuedOriginalJobs",
+      "NativeMainAndPostgresRestart",
+      "PausedReplayAndStaleResumeRejection",
+      "WorkerCreatesOnlyFreshItems",
+      "OriginalSessionRejectsOriginalAuthorityRetry",
+      "BrowserConflictAndRefresh",
+      "NoDuplicatesOrConnections"
+    ],
+    "cleanup": {
+      "portsAbsent": true,
+      "groupsGone": true,
+      "identityLabelCounts": {
+        "containers": 0,
+        "volumes": 0,
+        "networks": 0
+      },
+      "databaseDataAbsent": true,
+      "socketAbsent": true
+    },
+    "protected164Unchanged": true,
+    "browserReadsAndWrite": [
+      {
+        "kind": "detail",
+        "status": 200
+      },
+      {
+        "kind": "retry",
+        "status": 409
+      },
+      {
+        "kind": "detail",
+        "status": 200
+      }
+    ],
+    "observations": [
+      "Disposable Keycloak MFA, native Perry and PostgreSQL 054. PostgreSQL restarted with fsync and synchronous commit enabled.",
+      "The paused job and original 202 receipt survived. A stale resume and a resume without the original authority returned 409. The administrator stopped the original job.",
+      "The queued job retained two failed identities with DISPATCH_REVOKED. The worker could no longer verify the original in-memory authority. A separate job created two unique virtual station configurations and zero connections or runs.",
+      "The original account and Chrome at native 200% zoom both received 409 attempting to retry the partial job. Refresh preserved both failures and the original revision.",
+      "The follow-up panel wording was qualified with controlled responses."
+    ],
+    "controls": {
+      "currentRetry": {
+        "path": ".local/qualification/dev091-retry-a22d9377f3c1/report.json",
+        "sha256": "f72f73dd38ce1b1c6c0a3d3d89b921e7ae284cff0663879e126f2228df3ebadf"
+      },
+      "retryCases": 26,
+      "recovery": {
+        "path": ".local/qualification/dev091-recovery-1e18e7def3aa/report.json",
+        "sha256": "877a843c253005ea719882d769de0780982688c4dd4c52ab240c7d157fb24797"
+      },
+      "recoveryCases": 32
+    },
+    "notRun": [
+      "Live successful failed-item retry",
+      "New wording in Chrome",
+      "Online lifecycle",
+      "Full accessibility"
+    ]
+  }
+}

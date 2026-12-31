@@ -1,0 +1,54 @@
+{
+  "format": "evlab-sdk-observation-recovery@1",
+  "source": "5373f5894cb765675961fa4575c1c5ed3b6760e2",
+  "report": {
+    "path": ".local/qualification/dev078-observation-b3af446ef6bd/report.json",
+    "sha256": "9df9d8416455062d1fd5a3fa8f93c675f92b840a622b72e19995e955d03b1284"
+  },
+  "scope": "ActualSDKs_ControlledHTTPStreamsClocks_NoNetworkOrCredentials",
+  "pythonControls": 18,
+  "typescriptControls": 20,
+  "packageChecks": [
+    "Isolated copied Python package import",
+    "Isolated emitted TypeScript package import"
+  ],
+  "strictChecks": [
+    "Global TypeScript",
+    "Fixture TypeScript"
+  ],
+  "sources": {
+    "packages/clients/python/evcharginglab/__init__.py": "44704320ecad8c4516cb9718a7514f120cf1783deb55a1e60515c9a24b5e28ff",
+    "packages/clients/typescript/src/index.ts": "f373796ffb96c84ff7289809d8ceda794cb2fc3de72b749ad09df468e521c40f"
+  },
+  "seconds": 2.269,
+  "limitations": [
+    "Python cancellation is cooperative during synchronous token acquisition or urllib.",
+    "TypeScript uses the event loop and a separate observation signal.",
+    "Stopping an observation never invokes runs.cancel."
+  ],
+  "notRun": [
+    "ActualHTTPCurrentIAM",
+    "PublishedWheelOrNpmInstall",
+    "AllSupportedRuntimeOSCombinations"
+  ],
+  "initialControlled": {
+    "path": "../ocpplab-dev078/.local/qualification/dev078-observation-c1b817321caf/report.json",
+    "sha256": "6618d56bbff27b3c57f54b956006e5b7d7177d867184dc8206ac099b0bcf16dc"
+  },
+  "integratedSource": "a43cf566887e920b8b0b4838dfc8002970e1adcf",
+  "followup": {
+    "localCatalog": "local-v1.33",
+    "operations": 133,
+    "generatedFilesChecked": 7,
+    "discoveryCases": 6,
+    "pythonTraceTransport": 8,
+    "typescriptTraceTransport": 10,
+    "pythonDeviceTransport": "Passed",
+    "cleanInstalledPackageChecks": 5,
+    "packageReport": {
+      "path": ".local/sdk-artifact-lp7k36dh/report.json",
+      "sha256": "c568f050420f4e95db9ba8523adf3dfb4dc26216e841654c7ccc57f52d5c13b3"
+    },
+    "packageScope": "Local archive builds, isolated consumers, controlled loopback examples. No registry or real-account SDK watch."
+  }
+}

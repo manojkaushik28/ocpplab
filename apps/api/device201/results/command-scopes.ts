@@ -13,6 +13,10 @@ export class RuntimeCommandCaseScopes{
  constructor(private owner:()=>RuntimeTicket|null,private state:()=>Readonly<{wireEpoch:number;fingerprint:string;local:unknown;runtime:State}>,private now:()=>number){}
  private alive(r:RecordValue){if(!r.active||this.current!==r||this.owner()!==r.ticket)fail('COMMAND_CASE_SCOPE_EXPIRED');const now=this.now();if(!Number.isFinite(now)||now<0||now>=r.deadline)fail('COMMAND_CASE_BUDGET_EXHAUSTED');}
  active(){return this.current!==null;}
+ deadlineFor(ticket:RuntimeTicket):number{
+  this.checkCurrent(ticket);
+  return this.current?.deadline ?? ticket.runDeadlineMonotonicMs;
+ }
  async open<T>(ticket:RuntimeTicket,resource:CommandResourceRef,body:()=>Promise<T>):Promise<T>{if(ticket!==this.owner()||this.current||this.used.has(resource.id)||this.used.size>=32)fail('COMMAND_CASE_UNAVAILABLE');const start=this.now();if(!Number.isFinite(start)||start<0||start>=ticket.runDeadlineMonotonicMs)fail('COMMAND_CASE_BUDGET_EXHAUSTED');const r:RecordValue={ticket,resource:freeze({...resource}),identity:Object.freeze({}),beforeEpoch:this.state().wireEpoch,beforeLocalState:caseLocalState(this.state().local),beforeRuntimeState:freeze(this.state().runtime),admitted:null,outcome:null,deadline:Math.min(ticket.runDeadlineMonotonicMs,start+30000),sources:[],effects:[],version:0,active:true};this.current=r;this.used.add(resource.id);try{this.alive(r);return await body();}finally{r.active=false;if(this.current===r)this.current=null;}}
  bind(ticket:RuntimeTicket,admitted:AdmittedCommand){const r=this.current;if(!r)return;this.alive(r);if(r.ticket!==ticket||r.admitted||admitted.resourceRef.id!==r.resource.id||admitted.resourceRef.fingerprint!==r.resource.fingerprint||admitted.originEpoch!==r.beforeEpoch||!Object.isFrozen(admitted))fail('COMMAND_CASE_ORIGINAL_ADMISSION_REQUIRED');r.admitted=admitted;r.version++;}
  complete(ticket:RuntimeTicket,outcome:ControlOutcome){const r=this.current;if(!r||r.ticket!==ticket||!r.admitted||r.outcome||!Object.isFrozen(outcome)||outcome.id!==r.admitted.alias)fail('COMMAND_CASE_ORIGINAL_OUTCOME_REQUIRED');this.alive(r);r.outcome=outcome;r.version++;}

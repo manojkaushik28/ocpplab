@@ -1,10 +1,48 @@
+import {transactionStates} from './session_states.js';
+
 // Original browser workflow policy. Route context never confers authorization.
 const id=/^[A-Za-z0-9][A-Za-z0-9@_.-]{0,127}$/;
 const cases=/^[A-Za-z][A-Za-z0-9_-]{0,31}$/;
-const screens=new Set(['overview','stations','suites','runs','traces','playground','health','settings','team','developer-access','models','test-authorizations','test-tariffs','sites','sessions','analytics','schedules','webhooks','assistant','ocpp201']);
-const traceKeys=new Set(['action','runId','stationId','messageId','epoch','direction','from','to','schemaValid','limit','cursor','live']);
+const screens=new Set(['overview','stations','suites','runs','traces','playground','health','settings','team','developer-access','models','test-authorizations','test-tariffs','sites','sessions','analytics','schedules','webhooks','assistant','ocpp201','device-journal','device-commands','trace-replay']);
+const sessionKeys=new Set(['stationId','runId','runState','transactionState','from','to','limit']);
+const fleetKeys=new Set(['source','q','connection','modelRevisionId','targetRevisionId','siteId','tag','sort','limit']);
+const siteKeys=new Set(['source','q','countryCode','operatorLabel','hasCoordinates','favoritesOnly','connection','includeArchived','sort','limit']);
+const traceKeys=new Set(['action','runId','stationId','messageId','epoch','direction','from','to','schemaValid','limit','cursor','live','mode']);
 function queryAllowed(search:URLSearchParams,allowed:Set<string>):boolean{
  const seen=new Set<string>();for(const [key,value]of search){if(!allowed.has(key) || seen.has(key) || value.length>4096 || /[\x00-\x1f\x7f]/.test(value))return false;seen.add(key);}return true;
+}
+function traceQueryAllowed(search:URLSearchParams):boolean{
+ const mode=search.get('mode');
+ return queryAllowed(search,traceKeys) && (mode===null || mode==='paused' || mode==='live');
+}
+function sessionQueryAllowed(params:URLSearchParams):boolean{
+ if(!queryAllowed(params,sessionKeys))return false;
+ const state=params.get('transactionState');
+ const runState=params.get('runState');
+ const limit=params.get('limit');
+ return (state===null || transactionStates.includes(state)) &&
+  (runState===null || ['Queued','Running','Passed','Failed','TimedOut','Cancelled','InfrastructureError','Skipped'].includes(runState)) &&
+  (limit===null || /^(?:[1-9]|[1-9][0-9]|1[0-9]{2}|200)$/.test(limit));
+}
+function inventoryQueryAllowed(params:URLSearchParams,sites:boolean):boolean{
+ if(!queryAllowed(params,sites?siteKeys:fleetKeys))return false;
+ const source=params.get('source'),sort=params.get('sort'),limit=params.get('limit');
+ const sources=sites?['Simulated','Managed','All']:['Simulated','Physical','Proxy','All'];
+ const sorts=sites?['created-asc','created-desc','name-asc','name-desc']:['created-asc','created-desc','identity-asc','identity-desc'];
+ if(source!==null&&!sources.includes(source) || sort!==null&&!sorts.includes(sort))return false;
+ if(limit!==null&&!/^(?:[1-9]|[1-9][0-9]|1[0-9]{2}|200)$/.test(limit))return false;
+ const connection=params.get('connection');
+ if(connection && !['NeverConnected','Connected','Connecting','BootPending','BootRejected','Ready','Disconnected','Unknown'].includes(connection))return false;
+ const lengths=sites?{q:120,operatorLabel:120}:{q:64,modelRevisionId:128,targetRevisionId:128,siteId:128,tag:32};
+ if(Object.entries(lengths).some(([key,max])=>(params.get(key)?.length??0)>max))return false;
+ if(!sites)return true;
+ const country=params.get('countryCode');
+ if(country && !/^(?:[A-Za-z]{2}|unknown)$/i.test(country))return false;
+ for(const key of ['hasCoordinates','favoritesOnly','includeArchived']){
+  const value=params.get(key);
+  if(value!==null && value!=='true' && value!=='false' && !(key==='hasCoordinates' && !value))return false;
+ }
+ return true;
 }
 export function safeConsoleReturn(value:unknown):string{
  if(typeof value!=='string' || value.length>8192 || !value.startsWith('/') || value.startsWith('//') || /[\\\x00-\x20\x7f]/.test(value))return '/platform';
@@ -12,12 +50,40 @@ export function safeConsoleReturn(value:unknown):string{
  if(url.origin!=='https://local.invalid')return '/platform';
  if(url.pathname==='/developer/authorize')return (!url.hash||url.hash==='#main-content')&&Array.from(url.searchParams.keys()).length===1&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(url.searchParams.get('request')||'')?url.pathname+url.search+url.hash:'/platform';
  if(['/platform','/onboarding','/invite','/account'].includes(url.pathname))return !url.search && !url.hash?url.pathname:'/platform';
+ const session=/^(\/w\/[A-Za-z0-9-]+\/e\/[A-Za-z0-9-]+\/sessions)(?:\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.[1-9][0-9]{0,18})?$/.exec(url.pathname);
+ if(session){
+  if(url.hash && url.hash!=='#main-content')return '/platform';
+  if(url.pathname===session[1]){
+   return sessionQueryAllowed(url.searchParams)?url.pathname+url.search+url.hash:'/platform';
+  }
+  if(!queryAllowed(url.searchParams,new Set(['from','to','sessionReturn'])))return '/platform';
+  const back=url.searchParams.get('sessionReturn');
+  if(back!==null){
+   const sameList=back===session[1] || back.startsWith(session[1]+'?');
+   if(!sameList || back.includes('#') || safeConsoleReturn(back)!==back)return '/platform';
+  }
+  return url.pathname+url.search+url.hash;
+ }
  const match=/^\/w\/[A-Za-z0-9-]+\/e\/[A-Za-z0-9-]+\/([a-z][a-z0-9-]*)(?:\/([A-Za-z0-9@_.-]{1,128}))?$/.exec(url.pathname);
  if(!match || !screens.has(match[1]) || match[2] && !(match[1]==='ocpp201'?['models','suites'].includes(match[2]):['stations','runs'].includes(match[1])))return '/platform';
+ if(match[1]==='stations'||match[1]==='sites'){
+  if(url.hash && url.hash!=='#main-content')return '/platform';
+  if(!match[2]){
+   return inventoryQueryAllowed(url.searchParams,match[1]==='sites')?url.pathname+url.search+url.hash:'/platform';
+  }
+  if(!queryAllowed(url.searchParams,new Set(['inventoryReturn'])))return '/platform';
+  const back=url.searchParams.get('inventoryReturn');
+  if(back!==null){
+   const list=url.pathname.slice(0,url.pathname.lastIndexOf('/'));
+   if(match[2]==='new' || (back!==list && !back.startsWith(list+'?')) || back.includes('#') || safeConsoleReturn(back)!==back)return '/platform';
+  }
+  return url.pathname+url.search+url.hash;
+ }
  const allowed=match[1]==='traces'?traceKeys:match[1]==='runs'?new Set(match[2]?['trace','health']:['cursor','limit','rerun','station','source']):match[1]==='suites'?new Set(['cursor','limit']):match[1]==='webhooks'?new Set(['event']):new Set<string>();
  if(!queryAllowed(url.searchParams,allowed)||match[1]==='webhooks'&&url.searchParams.has('event')&&!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(url.searchParams.get('event')||''))return '/platform';
  if(url.searchParams.has('source') && (!url.searchParams.has('rerun') || !/^\/w\/[A-Za-z0-9-]+\/e\/[A-Za-z0-9-]+\/runs\/[A-Za-z0-9@_.-]{1,128}(?:[?#]|$)/.test(url.searchParams.get('source')!) || safeConsoleReturn(url.searchParams.get('source'))==='/platform'))return '/platform';
- if(url.searchParams.has('trace') && !queryAllowed(new URLSearchParams(url.searchParams.get('trace')!),traceKeys))return '/platform';
+ if(match[1]==='traces' && !traceQueryAllowed(url.searchParams))return '/platform';
+ if(url.searchParams.has('trace') && !traceQueryAllowed(new URLSearchParams(url.searchParams.get('trace')!)))return '/platform';
  if(url.hash && url.hash!=='#main-content' && !(match[1]==='runs' && match[2] && /^#(?:captured-evidence|frame-[0-9]{1,20})$/.test(url.hash)))return '/platform';
  return url.pathname+url.search+url.hash;
 }

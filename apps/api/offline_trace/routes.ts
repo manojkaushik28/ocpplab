@@ -18,7 +18,7 @@ export function readTraceImportBody(request:IncomingMessage):Promise<unknown>{
  return new Promise((resolve,reject)=>{const chunks:Buffer[]=[];let bytes=0,failed=false;
   const fail=(status:number,code:string,message:string)=>{if(failed)return;failed=true;chunks.length=0;reject(new ControlError(status,code,message));};
   request.on('data',chunk=>{if(failed)return;const b=Buffer.isBuffer(chunk)?chunk:Buffer.from(String(chunk),'utf8');bytes+=b.length;if(bytes>TRACE_IMPORT_REQUEST_BYTES)fail(413,'TRACE_SIZE_LIMIT','Sanitized trace request exceeds its technical bound.');else chunks.push(b);});
-  request.on('end',()=>{if(failed)return;try{const value=JSON.parse(Buffer.concat(chunks).toString('utf8'));chunks.length=0;resolve(value);}catch{fail(400,'VALIDATION_FAILED','Use a JSON object containing only sanitized bundle text.');}});
+  request.on('end',()=>{if(failed)return;try{const bytes=Buffer.concat(chunks),text=bytes.toString('utf8');if(!Buffer.from(text,'utf8').equals(bytes)){fail(400,'VALIDATION_FAILED','Use valid UTF8 JSON containing only sanitized bundle text.');return;}const value=JSON.parse(text);chunks.length=0;resolve(value);}catch{fail(400,'VALIDATION_FAILED','Use a JSON object containing only sanitized bundle text.');}});
   request.on('aborted',()=>fail(400,'VALIDATION_FAILED','Sanitized trace request was interrupted.'));request.on('error',()=>fail(400,'VALIDATION_FAILED','Sanitized trace request could not be read.'));
  });
 }

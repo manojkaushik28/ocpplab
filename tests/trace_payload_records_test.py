@@ -1,0 +1,19 @@
+"""Pure shared DTO/strict decoder/schema checks; no API or private-source proof."""
+from pathlib import Path
+import json,os,signal,subprocess,tempfile,unittest
+ROOT=Path(__file__).resolve().parents[1]
+class TracePayloadRecords(unittest.TestCase):
+ def test_closed_contract(self):
+  env={k:v for k,v in os.environ.items() if k in {'PATH','HOME','TMPDIR','LANG','LC_ALL'}}
+  def run(args,extra=None):
+   child=subprocess.Popen([str(a) for a in args],cwd=ROOT,env={**env,**(extra or {})},stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
+   try:out,err=child.communicate(timeout=45)
+   except subprocess.TimeoutExpired:
+    os.killpg(child.pid,signal.SIGKILL);child.communicate(timeout=3);raise
+   self.assertEqual(child.returncode,0,out+err);self.assertEqual(err,'');return out
+  run(['node','node_modules/typescript/bin/tsc','--noEmit','--strict','--target','ES2022','--module','ES2022','--moduleResolution','bundler','--esModuleInterop','--skipLibCheck','packages/contracts/trace_payload_records.ts','tests/fixtures/trace_payload_records/runtime.ts'])
+  parent=ROOT/'.local/qualification';parent.mkdir(exist_ok=True)
+  with tempfile.TemporaryDirectory(prefix='trace-payload-records-',dir=parent) as temp:
+   folder=Path(temp);run(['node','tests/fixtures/trace_payload_records/build.mjs',folder]);audit=folder/'audit.json'
+   result=json.loads(run(['node','--require',ROOT/'tests/fixtures/offline_trace/no_transport.cjs',folder/'runtime.cjs'],{'EVLAB_TRACE_IMPORT_AUDIT_OUTPUT':str(audit)}));self.assertEqual(result['status'],'Passed');self.assertEqual(result['checks'],62);self.assertFalse(result['privateSourceProof']);self.assertFalse(result['API']);self.assertFalse(result['PG']);self.assertFalse(result['authority']);self.assertFalse(result['native']);self.assertEqual(json.loads(audit.read_text())['attempts'],0)
+if __name__=='__main__':unittest.main(verbosity=2)

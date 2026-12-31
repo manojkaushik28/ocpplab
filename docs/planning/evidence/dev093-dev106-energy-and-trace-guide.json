@@ -1,0 +1,267 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "energy": {
+    "report": ".local/qualification/dev093-zoom-3whfmpkb/report.json",
+    "sha256": "819947634bf36e7e96afaa4df9ff51f8d2d2a08ef237951c684731ab3aedca12",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "WorkerExecution",
+      "RealStations",
+      "RealAuthorization",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Operator fleet inventory",
+      "Current virtual sites available",
+      "Site selection by keyboard",
+      "Virtual site list",
+      "Operator virtual snapshot mounted",
+      "Operator simulation form",
+      "Decline partial snapshot",
+      "Decline partial snapshot focus",
+      "Decline unavailable snapshot",
+      "Decline unavailable snapshot focus",
+      "Decline count snapshot",
+      "Decline count snapshot focus",
+      "Decline filtered snapshot",
+      "Decline filtered snapshot focus",
+      "Decline stale snapshot",
+      "Decline stale snapshot focus",
+      "Role lost during a site read",
+      "Role lost during a site read focus",
+      "Reverse Tab reaches refresh after denial",
+      "Regrant requires explicit site choice",
+      "Denied inventory clears site names",
+      "Denied inventory clears site names focus",
+      "Inconsistent site list rejected",
+      "Inconsistent site list rejected focus",
+      "Unpaged missing site rejected",
+      "Unpaged missing site rejected focus",
+      "Current site choices restored",
+      "Role lost before a site read",
+      "Role lost before a site read focus",
+      "Viewer cannot open planner",
+      "Viewer fleet inventory",
+      "Administrator fleet inventory",
+      "Current virtual sites available",
+      "Site selection by keyboard",
+      "Administrator virtual snapshot mounted",
+      "Adding an EV focuses its identifier",
+      "EV input table",
+      "Local simulated delivery",
+      "Offline simulation result",
+      "Keyboard advances the timeline",
+      "Closing clears the plan and site choices"
+    ],
+    "samples": [
+      {
+        "label": "Site selection by keyboard",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Virtual site list",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 9,
+        "overflow": 0
+      },
+      {
+        "label": "Operator simulation form",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 15,
+        "overflow": 0
+      },
+      {
+        "label": "Decline partial snapshot focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Decline unavailable snapshot focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Decline count snapshot focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Decline filtered snapshot focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Decline stale snapshot focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Role lost during a site read focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reverse Tab reaches refresh after denial",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Denied inventory clears site names focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Inconsistent site list rejected focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Unpaged missing site rejected focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Role lost before a site read focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Viewer fleet inventory",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 7,
+        "overflow": 0
+      },
+      {
+        "label": "Site selection by keyboard",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Adding an EV focuses its identifier",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "EV input table",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 15,
+        "overflow": 0
+      },
+      {
+        "label": "Offline simulation result",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 18,
+        "overflow": 0
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "cd2c7c42b613b49c67439b2e941ce4adb2571420",
+    "scope": "Controlled mounted site planner at 200% zoom. Viewer, Operator and Administrator paths, incomplete and stale virtual inventory, loss and restoration of access and explicit site reselection. Two simulated intervals delivered 60,000 watt-seconds. No reads during simulation or writes.",
+    "simulationTest": "tests/energy_simulation_test.py"
+  },
+  "guide": {
+    "report": ".local/qualification/dev106-retained-guide-3a75d40b44a2/report.json",
+    "sha256": "83ea0a5cef6a62ac1b1ae847064b5ecb9cf4302c1abd513ff1db2c0846d69ef1",
+    "notRun": [
+      "StaticSiteBuildOrBrowser",
+      "ActualHTTPCurrentIAMAndEntitlement",
+      "InstalledPackageOrOSMatrix"
+    ],
+    "commit": "93b0ed3af764fa8191d37668e17761e10bb8def9",
+    "scope": "The guide at /docs/offline-replay preserves the browser walkthrough and includes the reviewed Python and TypeScript retained trace examples. Five guide cases and six controlled TypeScript SDK steps passed.",
+    "separateSiteChecks": {
+      "siteManifest": ".local/qualification/dev106-site-dyfh3z4y/dist/site-manifest.json",
+      "guideSearchCases": 3,
+      "domChecks": 5,
+      "siteAndHttpTests": 18,
+      "scope": "Public pages rendered into a disposable copy of the prior preview assets. The installed local-v1.28 site lacks the newer search module. No activation or live account checks."
+    }
+  }
+}

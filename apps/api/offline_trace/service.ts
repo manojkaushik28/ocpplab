@@ -5,7 +5,7 @@ import {ControlError,requireObject} from '../../../packages/contracts/local';
 import {decodeTraceEnvelopes,canonicalTraceEnvelopes,TraceImportFault,TRACE_IMPORT_LIMITS} from '../../../packages/contracts/imported_trace';
 import {TRACE_IMPORT_ACKNOWLEDGEMENT,type TraceImportOperation,type TraceImportRecord,type TraceImportList,type TraceImportDetail} from '../../../packages/contracts/trace_import_records';
 import type {Scope} from '../store';
-import {traceAuthority} from './authority';
+import {traceAuthority,tracePayloadAuthority,type TracePayloadAuthorityOperation} from './authority';
 const fields=`id,workspace_id AS "workspaceId",environment_id AS "environmentId",revision,state,protocol,created_by AS "createdBy",
  to_char(created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS "createdAt",to_char(expires_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS "expiresAt",
  reviewed_by AS "reviewedBy",to_char(reviewed_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS "reviewedAt",to_char(deleted_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS "deletedAt",to_char(expired_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS "expiredAt",
@@ -34,11 +34,15 @@ async function liveContent(client:Client,scope:Scope,id:string):Promise<()=>void
  const wall=Date.now(),mono=performance.now();const q=(await client.query(`SELECT floor(extract(epoch FROM(expires_at-clock_timestamp()))*1000)::bigint AS remaining FROM evlab.offline_trace_imports WHERE workspace_id=$1 AND environment_id=$2 AND id=$3 AND deleted_at IS NULL AND expired_at IS NULL`,[scope.workspaceId,scope.environmentId,id])).rows[0],remaining=Number(q?.remaining);
  const check=()=>{const elapsed=Math.max(Date.now()-wall,performance.now()-mono);if(!Number.isFinite(remaining)||!Number.isFinite(elapsed)||elapsed<0||remaining<=elapsed)error(410,'EVIDENCE_EXPIRED','Sanitized trace content is no longer available.');};check();return check;
 }
-async function transaction<T>(client:Client,scope:Scope,op:TraceImportOperation,body:(current:Scope)=>Promise<{value:T;contentId?:string}>):Promise<T>{
+async function transaction<T>(client:Client,scope:Scope,op:TraceImportOperation|TracePayloadAuthorityOperation,body:(current:Scope)=>Promise<{value:T;contentId?:string}>):Promise<T>{
+ const authorize=()=>{
+  if(op==='traceImports.validateCreate'||op==='traceImports.projection'||op==='traceImports.reviewProjection'||op==='traceImports.exportProjection')return tracePayloadAuthority(client,scope,op);
+  return traceAuthority(client,scope,op);
+ };
  await client.query('BEGIN');let committed=false;
  try{
-  await client.query('SELECT id FROM evlab.workspaces WHERE id=$1 FOR UPDATE',[scope.workspaceId]);const initial=await traceAuthority(client,scope,op);await expire(client,initial.scope);initial.checkFresh();
-  const result=await body(initial.scope),final=await traceAuthority(client,scope,op);if(final.scope.role!==initial.scope.role)error(403,'ACCESS_DENIED','Current role changed while preparing this trace import.');const content=result.contentId?await liveContent(client,final.scope,result.contentId):()=>{};final.checkFresh();content();await client.query('COMMIT');committed=true;final.checkFresh();content();return result.value;
+  await client.query('SELECT id FROM evlab.workspaces WHERE id=$1 FOR UPDATE',[scope.workspaceId]);const initial=await authorize();await expire(client,initial.scope);initial.checkFresh();
+  const result=await body(initial.scope),final=await authorize();if(final.scope.role!==initial.scope.role)error(403,'ACCESS_DENIED','Current role changed while preparing this trace import.');const content=result.contentId?await liveContent(client,final.scope,result.contentId):()=>{};final.checkFresh();content();await client.query('COMMIT');committed=true;final.checkFresh();content();return result.value;
  }catch(e){if(!committed)try{await client.query('ROLLBACK');}catch{}if(e instanceof ControlError)throw e;throw new ControlError(503,'TRACE_IMPORT_STORAGE_UNAVAILABLE','Trace storage is unavailable. Refresh current access and resolve the original operation before retrying.');}
 }
 export async function createTraceImport(client:Client,scope:Scope,raw:unknown,key:string,requestId:string):Promise<TraceImportRecord>{
@@ -67,3 +71,8 @@ export async function deleteTraceImport(client:Client,scope:Scope,id:string,expe
 export async function purgeExpiredTraceImports(client:Client,scope:Pick<Scope,'workspaceId'|'environmentId'>):Promise<number>{
  return expire(client,scope);
 }
+
+/** Internal lifecycle primitives shared with the separate opt-in projection
+ * service. Only transaction authorizes/commits, using closed exact operations;
+ * the remaining primitives require its current scope and transaction. */
+export const traceImportStorage=Object.freeze({metadata,row,available,sanitized,audit,expire,liveContent,revision,identifier,exact,transaction});

@@ -1,0 +1,51 @@
+{
+  "format": "evlab-retained-source-first-observation@1",
+  "scope": "Transaction-local original row verification. Repeated locked reads must agree with the first verified row. A disappearance or mismatch poisons the transaction even when caught. The final read still checks the original set.",
+  "source": [
+    {
+      "path": "apps/api/device201/authority/source_scope.ts",
+      "sha256": "d2a4f7c872386353cc2b31b590d6bb4d4a404aa97733132c42629f851b4abe5c"
+    },
+    {
+      "path": "tests/device201_source_batch_test.py",
+      "sha256": "a3a4b9e2f3aa0fe7993309c131aa84c24aa8109f9d39006c2f028b6b1f433fda"
+    },
+    {
+      "path": "tests/fixtures/device201_source_batch/tests.ts",
+      "sha256": "8b1b01c557a87fdb143478193359376a5ff1bac248c90109faacfa1f43866ed3"
+    }
+  ],
+  "before": {
+    "path": ".local/device-boot-v8-launch/source-batch-before.log",
+    "sha256": "1c78bfcd10de254b45745c570eb32161a899e5acae164eec224151fcabd4685d"
+  },
+  "initialResult": "26 existing cases passed; the four new repeated-read and disappearance cases showed missing rejections.",
+  "intermediate": {
+    "path": ".local/device-boot-v8-launch/source-batch-recheck.log",
+    "sha256": "30a2267fcf25af507853be5d4306fa675b756b8504d95775e9e8f12718f350bb"
+  },
+  "fixtureCorrection": "The lifetime rejects recheck synchronously after a latched denial. The last two controls now use assert.throws for the recheck.",
+  "controlsPassed": 30,
+  "newCases": 4,
+  "globalTypeScript": "Passed",
+  "ownedSourceBoundary": "Passed",
+  "postgres": {
+    "path": ".local/qualification/device201-source-batch-evidence-0cf6422543b0/report.json",
+    "sha256": "6dd829b27e44d4834569313a80993071fafb0af1e117740aaad329a2eccddb65"
+  },
+  "postgresCases": 8,
+  "cleanup": {
+    "path": ".local/qualification/device201-source-batch-evidence-0cf6422543b0/cleanup.json",
+    "sha256": "d41b6e37f8113e5bef86ff8cf5759692ff31282706650676309dc803057e9664"
+  },
+  "normalProtectedFiles": 164,
+  "normalPreserved": true,
+  "notRun": [
+    "NativePerryWithThisChange",
+    "CurrentIAM",
+    "FullDeviceWorkflow",
+    "BootTiming",
+    "NativePerformance"
+  ],
+  "relationshipToBoot": "Separate controlled regression. The v8 native startup category does not identify a repeated-row conflict."
+}

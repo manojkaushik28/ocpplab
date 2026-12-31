@@ -1,7 +1,7 @@
 import {evaluateDevice} from '../../../apps/api/device201/results/evaluate';
 /** Writer/query/fresh-tail behavior on an explicit controlled SQL/authority/loader fixture. No PG/IAM claim. */
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {DeviceResultWriter} from '../../../apps/api/device201/results/writer';import {FAMILIES} from '../../../apps/api/device201/results/inventory';import {Fixture} from '../device201_source/fixture';import {hash,canonical} from '../../../apps/api/device201/source/policy';import {ResultFault,type FamilyRows,type TerminalHeader,type OriginalRow} from '../../../apps/api/device201/results/types';
+import {DeviceResultWriter,actualResultCatalog} from '../../../apps/api/device201/results/writer';import {FAMILIES} from '../../../apps/api/device201/results/inventory';import {Fixture} from '../device201_source/fixture';import {hash,canonical} from '../../../apps/api/device201/source/policy';import {ResultFault,type FamilyRows,type TerminalHeader,type OriginalRow} from '../../../apps/api/device201/results/types';
 const clone=<T>(x:T):T=>JSON.parse(JSON.stringify(x));
 class WriterFixture{
  readonly original=new Fixture();readonly seal=this.original.repository.rows.payload as any;readonly context=this.seal.context;readonly fingerprint=hash(this.seal);dbCalls=0;loadCalls=0;guardCalls:string[]=[];queries:string[]=[];alive=true;sourceAlive=true;now=0;expiry=1000;commitUncertain=false;failTable:string|null=null;missingBody=false;finalHook:(()=>void)|null=null;records=new Map<string,any[]>();committed=false;
@@ -16,7 +16,26 @@ class WriterFixture{
  readonly catalog:any={classification:'ControlledFixture',find:(id:string)=>id==='deviceTests201.create'?{id,method:'POST',path:'ocpp201-device/tests/controlled',capability:'write'}:null};
  writer(){return new DeviceResultWriter(this.database,this.source,this.authority,this.catalog);}
 }
-test('actual current95 denies result writer before DB/load/authority',async()=>{const f=new WriterFixture(),writer=new DeviceResultWriter(f.database,f.source,f.authority);await assert.rejects(()=>writer.seal(f.ticket),{code:'RESULT_OPERATION_NOT_RELEASED'});assert.equal(f.dbCalls,0);assert.equal(f.loadCalls,0);assert.equal(f.guardCalls.length,0);});
+test('the released result catalog permits the original writer to check current authority',async()=>{
+ const f=new WriterFixture();
+ f.alive=false;
+ const writer=new DeviceResultWriter(f.database,f.source,f.authority,actualResultCatalog);
+ await assert.rejects(()=>writer.seal(f.ticket),{code:'CURRENT_RESULT_AUTHORITY_REVOKED'});
+ assert.equal(f.dbCalls,1);
+ assert.equal(f.loadCalls,0);
+});
+test('a missing operation or a copied compiled catalog cannot reach the database',async()=>{
+ const f=new WriterFixture();
+ for(const [catalog,code] of [
+  [{classification:'ControlledFixture' as const,find:()=>null},'RESULT_OPERATION_NOT_RELEASED'],
+  [{...actualResultCatalog},'RESULT_CATALOG_AUTHORITY_INVALID']
+ ] as const){
+  const writer=new DeviceResultWriter(f.database,f.source,f.authority,catalog);
+  await assert.rejects(()=>writer.seal(f.ticket),{code});
+ }
+ assert.equal(f.dbCalls,0);
+ assert.equal(f.loadCalls,0);
+});
 test('controlled exploratory seal retains NotEvaluated, full inventory and never caller Passed',async()=>{const f=new WriterFixture(),receipt=await f.writer().seal(f.ticket);assert.equal(receipt.gate,'NotEvaluated');assert(f.committed);assert.equal(f.records.get('device201_result_metadata')?.length,1);assert.equal(f.records.get('device201_terminal_inventory_sources')?.length,FAMILIES.reduce((n,g)=>n+g.required,0));assert.deepEqual(f.guardCalls,['Before','AfterRead','BeforeCommit']);});
 test('result cannot be retried/upgraded after same-instance seal attempt',async()=>{const f=new WriterFixture(),w=f.writer();await w.seal(f.ticket);await assert.rejects(()=>w.seal(f.ticket),{code:'RESULT_SEAL_ALREADY_ATTEMPTED'});assert.equal(f.dbCalls,1);});
 for(const table of ['device201_terminal_inventory_metadata','device201_terminal_inventory_sources','device201_result_metadata','device201_result_payloads'])test('controlled '+table+' failure rolls back complete output set',async()=>{const f=new WriterFixture();f.failTable=table;await assert.rejects(()=>f.writer().seal(f.ticket));assert.equal(f.records.size,0);assert(!f.committed);assert(f.queries.includes('ROLLBACK'));});

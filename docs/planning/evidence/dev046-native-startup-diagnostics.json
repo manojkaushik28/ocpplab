@@ -1,0 +1,140 @@
+{
+  "format": "dev046-native-startup-diagnostics@1",
+  "title": "Native original-device startup denial diagnostics",
+  "description": "Genuine current-MFA Main HTTP admission reaches supervised startup but fails closed before Ready. Fixed-category retention, native error reflection and later source-derived startup categories are separately qualified without reinterpreting the historical denial.",
+  "status": "GenuineMainStartupBlocked;ClosedDiagnosticAndNativeClassifierQualified",
+  "normalActivated": false,
+  "actualMain": {
+    "binarySha256": "83e7ac7fe0f485906dfd6bf7ae173ab7189141c9abb4802c0225e72b15d23bb6",
+    "catalogRevision": "local-v1.29",
+    "catalogOperations": 113,
+    "migrations": 51,
+    "seconds": 30.39,
+    "report": {
+      "path": ".local/dev046-journal-iam-qualification/round-7d6568221eb3/report.json",
+      "sha256": "d746016ae145b85136d8dfa7dc5a1bfbc510e5484025dbe8dee85d9f681f015b"
+    },
+    "consumerReport": {
+      "path": ".local/dev046-journal-iam-qualification/round-7d6568221eb3/genuine-idle-consumer-report.json",
+      "sha256": "c2fb7abaa9aafbffe94dd2d9130d161d2406e6742d5b465d7a5b4f4c368e0e3a"
+    },
+    "startupMarker": {
+      "phase": "OriginalSupervisorStartup",
+      "fault": "Unavailable"
+    },
+    "markerInvalidCount": 0,
+    "historicalMarkerReinterpreted": false,
+    "genuineHTTPPassed": [
+      "RealMFAHumanSession",
+      "OwnINOrganization",
+      "Model201Suite201Station201",
+      "ProfileInitialization",
+      "ImmutableOneCommandPlan",
+      "AssessedAdmission202"
+    ],
+    "readyObserved": false,
+    "controlDispatched": false,
+    "idleFinishAttempted": false,
+    "journalAttempted": false,
+    "innerFaultIdentified": false,
+    "noLegacyFallback": true,
+    "actualImportClosureInputs": 341,
+    "actualImportClosureEqualAtOriginalCleanup": true,
+    "fixtureInputs": 76,
+    "fixtureEqualAtOriginalCleanup": true
+  },
+  "serviceCleanup": {
+    "report": {
+      "path": ".local/dev046-journal-iam-qualification/round-7d6568221eb3/independent-cleanup.json",
+      "sha256": "e1209a3dcbe677ca16abbb9fdfc2840659dcfc3013072d20d9e3dada852e4cdf"
+    },
+    "postgresStatusBeforeDataDeletion": 3,
+    "ownedProcessGroupGone": true,
+    "ownedServicePortsRefused": true,
+    "ownedDockerContainersVolumesNetworks": 0,
+    "ownedDataSocketAndPrivateInputsRemoved": true,
+    "protected164Unchanged": true,
+    "runtimeCleanupCompleteClaimed": false
+  },
+  "contextCompatibility": {
+    "source": "apps/api/ocpp16-schema-context.ts",
+    "sourceSha256": "db84a5ed77457aff73a8834c83b0be35887f672fb10878251f214b00cf0071e0",
+    "nativeLeafReport": {
+      "path": ".local/ocpp16-context-compatibility/import-v2/body-report.json",
+      "sha256": "72cb93a3df4ab635fb49224708cce08f98e1013e795156b0a4c2999a9b3a6811"
+    },
+    "actualPinnedSchemas": 56,
+    "validHeartbeatResponse": true,
+    "negativeRules": [
+      "required",
+      "type",
+      "format",
+      "additionalProperties"
+    ],
+    "normativeSchemaIdsAndHashesUnchanged": true,
+    "genericReferenceSupportClaimed": false
+  },
+  "nativeReflection": {
+    "report": {
+      "path": ".local/native-original-start-reflection/body-report.json",
+      "sha256": "a3dfc62c2c6d8204abdbe02a528e2b2ab25851cb5c36f4a151105262832591d6"
+    },
+    "actualClasses": [
+      "SourceFault",
+      "DeviceFault",
+      "AuthorityFault",
+      "ControlError"
+    ],
+    "knownStaticCategoriesMatched": true,
+    "ownDataDescriptorsMatched": true,
+    "accessorGetterReads": 0,
+    "proxy": "NotRun",
+    "nativeReflectionShimAdded": false,
+    "servicesStarted": false,
+    "interpretation": "The sampled actual classes did not reproduce descriptor incompatibility. This does not identify the historical startup error."
+  },
+  "laterStaticStartupGroups": {
+    "helper": "apps/api/device201/original-start-diagnostics.ts",
+    "helperSha256": "b5d3b563fbb002e298eea03c26060be1a82d559e73813c151f577310b6316f63",
+    "sourceGuardMap": {
+      "path": ".local/native-original-start-reflection/source-groups-v2/source-guard-map.json",
+      "sha256": "1f61dd03756e973f75713eb94626bb19778227d4f3527c7f7acf48289fe03a25"
+    },
+    "pureCaseCount": 15,
+    "nativeReport": {
+      "path": ".local/native-original-start-reflection/source-groups-v2/body-report.json",
+      "sha256": "efe099a0234d9ec26139a4411b618a4f286642ed18c707b63820c0b940ae5638"
+    },
+    "nativeStaticGuardCount": 10,
+    "newCategories": [
+      "RuntimeSourceUnavailable",
+      "RuntimeSourceMismatch",
+      "RuntimeClockUnavailable",
+      "RuntimeRegistrationUnavailable",
+      "UnclassifiedRuntime"
+    ],
+    "unclassifiedRuntimeStaticCode": "RUNTIME_UNCERTAIN",
+    "unknownCodesStillUnavailable": true,
+    "actualMainRebuiltWithLaterGroups": false,
+    "serviceRerunWithLaterGroups": false,
+    "authorityBudgetOrBehaviorChanged": false
+  },
+  "boundsUnchanged": {
+    "rpcMs": 3000,
+    "stepMs": 30000,
+    "runMs": 300000,
+    "ownedFixtureSeconds": 600,
+    "consumerSeconds": 120,
+    "startupObservationSeconds": 30,
+    "cleanupMs": 30000
+  },
+  "priorFailuresPreserved": true,
+  "notRun": [
+    "Coherent117Catalog52SchemaMainCheckpoint",
+    "PositiveGenuineMainIdleFinishAndJournal",
+    "InvitedViewerAndSingletonJournalRead",
+    "NativeFourControlSuccessUnderOriginal3sBudget",
+    "CreatorLossBlockedFinalization",
+    "AutomaticRecoveryAndTerminalRetirement"
+  ]
+}

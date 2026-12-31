@@ -1,0 +1,207 @@
+{
+  "format": "evlab-native-trace-recovery@1",
+  "status": "PassedScopedWorkflow",
+  "scope": "Disposable Keycloak MFA administrator, native Perry, internal OCPP 1.6J suite, PostgreSQL schema 054 and Chrome. A fresh default zoom profile set 200% and reduced motion. One run completed with 20 frames.",
+  "nativeSource": "22f6e73f1d5645c0d6b78fa10e370176361555d5",
+  "consoleSource": "96d1a24334cce4f875eaaf24d95bc01dcec0ff04",
+  "nativeArtifact": {
+    "binary": ".local/device-integrated-main-v10/control-api",
+    "sha256": "54a6019f6c011ec2b75531a02ad2cc2fea2897e261163539968bd1fc797e08d0",
+    "metadataSha256": "456a215f2eb04efe0a14892750ed8848660e1c093a85e04b11eb8e89a89c8ba8",
+    "sourceManifest": ".local/device-integrated-main-v10/source-pins.json",
+    "sourceManifestSha256": "3b5d999b037fd549e19d37c299d4a96a46c64016ed3d7fadbb346fd530d285a6",
+    "catalogRevision": "local-v1.33",
+    "operations": 133,
+    "migrationCount": 54
+  },
+  "controlled": {
+    "path": "../ocpplab-trace-recovery/.local/qualification/dev024-ui-a9bfeacb2382/report.json",
+    "sha256": "7b9cb0c4122876d373adcdf080cda8b33151f05e7c7acedd9162a5695ad8eefe"
+  },
+  "controlledCases": 25,
+  "routePolicyChecks": 16,
+  "firstAttempt": {
+    "owner": {
+      "path": ".local/dev024-zoom-trace/round-8e22a4aeba61/report.json",
+      "sha256": "0683db673401e1057e1834d90eca0214124358dbb3c2fd4ea44ee0a9e9b4bc42"
+    },
+    "browser": {
+      "path": ".local/dev024-zoom-trace/round-8e22a4aeba61/browser-report.json",
+      "sha256": "266d139ea32d3be388884d5439349f66309dde6bc82645f00992ab9f62ccb205"
+    },
+    "status": "FailedBeforeTraceRead",
+    "reason": "The return validator rejected the paused mode and redirected to the platform. The fixture timed out waiting for an OTP prompt. The original account and actual run were verified separately. The repaired return policy passed a fresh browser workflow."
+  },
+  "owner": {
+    "path": ".local/dev024-zoom-trace-v2/round-1d0175b12a6b/report.json",
+    "sha256": "1d61bb0a907d491e3262b8d61179253e2accb4e82a272b3f4fc716c330285551"
+  },
+  "browser": {
+    "path": ".local/dev024-zoom-trace-v2/round-1d0175b12a6b/browser-report.json",
+    "sha256": "bed396046d2c875abfc7b3c47471d6f2b635f2580e24b1461f5b817cf1596b67"
+  },
+  "siteManifest": {
+    "path": "../ocpplab-trace-recovery/dist/site-manifest.json",
+    "sha256": "3c22fd69db1974088c707724da4f13648904a39471e7bdeae833923e38dcb058"
+  },
+  "preflight": {
+    "path": ".local/dev024-zoom-trace-v2/preflight.json",
+    "sha256": "e3ca7fd01932ec407bc34f49567fcefaa1d937e0c847c84ef64db5e1bcb82d1b"
+  },
+  "fixture": [
+    {
+      "path": ".local/dev024-zoom-trace-v2/browser.mjs",
+      "sha256": "755c80da3e1e879dd9f02b212624a69f02a35021a9d2fe8b189de1c621081085"
+    },
+    {
+      "path": ".local/dev024-zoom-trace-v2/owner.py",
+      "sha256": "b02e65b56cb23a03b690d91c2c1b700d9f1f7d657607a5303d2c005cf5b3d240"
+    },
+    {
+      "path": ".local/dev024-zoom-trace-v2/resources.py",
+      "sha256": "7bc12953eb3f382115d7a9126e60818441941e55240537f600179b10d7013cd9"
+    }
+  ],
+  "sourcePinCount": 805,
+  "browserChecks": [
+    "owned sign-in #username",
+    "owned sign-in #password",
+    "owned sign-in input[name=otp]",
+    "real MFA trace screen with initial read pending",
+    "native page zoom 200 percent",
+    "available #trace-interrupt",
+    "stop enables retry search",
+    "available #trace-retry",
+    "first five retained frames",
+    "late read cannot replace successful original search",
+    "zoomed layout with local table scroll",
+    "available #trace-results nav a:last-child",
+    "failed page preserves cursor and retry",
+    "available #trace-retry",
+    "original next page restored",
+    "keyboard ready on saved page"
+  ],
+  "traceReads": 4,
+  "interruptedReads": 2,
+  "exactRequestPairs": 2,
+  "frames": 20,
+  "runs": 1,
+  "zoomPercent": 200,
+  "originalStallCause": "Unknown",
+  "normalActivated": false,
+  "seconds": 39.205,
+  "cases": [
+    "ExactNativeArtifactsKiriAndCachedImages",
+    "ActualOwnedDurable54AndNative133",
+    "ActualMFAAndCatalog133",
+    "OwnedMFAWorkspace",
+    "TwentyOriginalFrames",
+    "StopAndRetryOriginalPage",
+    "OneRunAndOriginalFramesPreserved"
+  ],
+  "httpObservations": [
+    {
+      "purpose": "ActualMFASession",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "NewCatalog133",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "OwnedWorkspace",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "OwnedSuite",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "OwnedStation",
+      "status": 201,
+      "code": null
+    },
+    {
+      "purpose": "InternalRun",
+      "status": 202,
+      "code": null
+    },
+    {
+      "purpose": "CurrentRun",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "CurrentRun",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "CurrentRun",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "CurrentRun",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "CurrentRun",
+      "status": 200,
+      "code": null
+    },
+    {
+      "purpose": "RunFrames",
+      "status": 200,
+      "code": null
+    }
+  ],
+  "cleanup": {
+    "browser": {
+      "node": true,
+      "chrome": true,
+      "preview": true,
+      "profileAbsent": true,
+      "port65056": true,
+      "port54514": true
+    },
+    "newApi": {
+      "groupGone": true,
+      "listenerAbsent": true
+    },
+    "identity": {
+      "containersRemoved": true,
+      "volumesRemoved": true,
+      "networksRemoved": true,
+      "listenersAbsent": true,
+      "privateIdentitySettingsRemoved": true,
+      "ownDockerConfigRemoved": true
+    },
+    "pgStatusBeforeDelete": 3,
+    "database": {
+      "stopped": true,
+      "dataRemoved": true,
+      "socketRemoved": true,
+      "listenerAbsent": true
+    }
+  },
+  "independentCleanup": {
+    "portsAbsent": true,
+    "groupsGone": true,
+    "identityLabelCounts": {
+      "containers": 0,
+      "volumes": 0,
+      "networks": 0
+    },
+    "databaseDataAbsent": true,
+    "socketAbsent": true
+  },
+  "sourceInputsUnchanged": true,
+  "protected164Unchanged": true,
+  "privateInputsAbsent": true
+}

@@ -264,7 +264,7 @@
       "state": "implemented",
       "route": "/w/{workspaceId}/e/{environmentId}/sessions",
       "renderer": "/w/pilot/e/local/sessions",
-      "description": "Current retained-attempt query and original measurement detail, accessible chart/table/JSON and entitled audited export; whole release acceptance remains open."
+      "description": "Filter retained virtual session attempts by owning run state, station, run and original start-capture range. Detail and export remain separately scoped."
     },
     "sessionhistory.get": {
       "state": "implemented",
@@ -571,6 +571,234 @@
       "route": "/w/{workspaceId}/e/{environmentId}/ocpp201",
       "renderer": "/w/pilot/e/local/ocpp201",
       "description": "Explicit retained terminal journal with original cores, attempts, authored expected/actual comparisons and source references; separate exact grant."
+    },
+    "deviceResults201.journal": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-journal",
+      "renderer": "/w/pilot/e/local/device-journal",
+      "description": "Candidate scoped human journal entry. Explicit exact GET with current access refresh and original source lifetime; no history creation."
+    },
+    "deviceProfile201.initialize": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "devicePlans201.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "devicePlans201.list": {
+      "state": "not-exposed",
+      "description": "Scoped plan read is available to exact API/client grants; the initial console creates a plan explicitly and does not provide a plan browser.",
+      "route": null,
+      "renderer": null
+    },
+    "devicePlans201.get": {
+      "state": "not-exposed",
+      "description": "Scoped plan read is available to exact API/client grants; the initial console creates a plan explicitly and does not provide a plan browser.",
+      "route": null,
+      "renderer": null
+    },
+    "deviceTests201.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "deviceRuns201.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "deviceRuns201.finish": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "deviceControls201.reset": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "deviceControls201.availability": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "deviceControls201.getVariables": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "deviceControls201.setVariables": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/device-commands",
+      "renderer": "/w/pilot/e/local/device-commands",
+      "description": "Candidate authored local command workflow. Original admission, checkpoint metadata and verified terminal journal remain distinct; no effect or Passed result is inferred from202."
+    },
+    "traceImports.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope create; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "traceImports.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope list; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "traceImports.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope get; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "traceImports.review": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope review; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "traceImports.delete": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope delete; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "traceImports.export": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Scoped sanitized-envelope export; no wire-schema, device-effect or test-acceptance claim"
+    },
+    "traceImports.validateCreate": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Explicit opt-in raw processing on the local server only; sanitized fields/schema checks saved in quarantine, no device or test verdict"
+    },
+    "traceImports.projection": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Manually inspect selected sanitized fields and pinned local payload checks; no automatic agent/model exposure"
+    },
+    "traceImports.reviewProjection": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Explicit acknowledgement of BOTH envelope and payload limitations using the current parent revision"
+    },
+    "traceImports.exportProjection": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/trace-replay",
+      "renderer": "/w/pilot/e/local/trace-replay",
+      "description": "Explicit current export of BOTH reviewed sanitized layers; no raw trace or original identities"
+    },
+    "fleetDeployments.preview": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Preview a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "fleetDeployments.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Create a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "fleetDeployments.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Get a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "fleetDeployments.pause": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Pause a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "fleetDeployments.resume": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Resume a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "fleetDeployments.stop": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Stop a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "fleetDeployments.retry": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/stations",
+      "description": "Retry a local fleet deployment from Fleet inventory",
+      "renderer": "/w/pilot/e/local/stations"
+    },
+    "assistantHistory.status": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.budget": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.list": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.create": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.get": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.draft": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.submit": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.cancel": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
+    },
+    "assistantHistory.delete": {
+      "state": "implemented",
+      "route": "/w/{workspaceId}/e/{environmentId}/assistant",
+      "renderer": "/w/pilot/e/local/assistant",
+      "description": "Private human owner-scoped history and explicit admitted-job quota; no sharing/MCP/provider activation."
     }
   }
 }

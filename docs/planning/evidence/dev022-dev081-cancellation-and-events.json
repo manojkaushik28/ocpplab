@@ -1,0 +1,455 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "cancel": {
+    "report": ".local/qualification/dev022-cancel-zoom-xvzv3oto/report.json",
+    "sha256": "b6f2cd142b0bf0b513c6650c1af9402d6aec768145961eda2af819e955a5c703",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "LiveRunExecution",
+      "CleanupEffects",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Owner can review active cleanup",
+      "Original cause and cleanup deadline",
+      "Single request locks cancellation and refresh",
+      "Lost response stays unconfirmed",
+      "Unconfirmed outcome focuses status",
+      "Reverse Tab reaches explicit refresh",
+      "Fresh read confirms no cancellation",
+      "Fresh read confirms no cancellation focus",
+      "Lock after wrongRun",
+      "Cancellation feedback wrongRun",
+      "Explicit observation before another request",
+      "Explicit observation before another request focus",
+      "Lock after wrongCause",
+      "Cancellation feedback wrongCause",
+      "Explicit observation before another request",
+      "Explicit observation before another request focus",
+      "Lock after unconfirmed",
+      "Cancellation feedback unconfirmed",
+      "Explicit observation before another request",
+      "Explicit observation before another request focus",
+      "Lock after rejected",
+      "Cancellation feedback rejected",
+      "Explicit observation before another request",
+      "Explicit observation before another request focus",
+      "Lock after denied",
+      "Cancellation feedback denied",
+      "Explicit observation before another request",
+      "Explicit observation before another request focus",
+      "Role change blocks dispatch",
+      "Viewer who authored the run cannot cancel",
+      "Non-owner operator cannot cancel",
+      "Administrator may cancel an owned run",
+      "Lock after ambiguous",
+      "Cancellation feedback ambiguous",
+      "Current read confirms original request",
+      "Cleanup remains uncertain and preserves original cause",
+      "Historical failure and uncertain cleanup",
+      "Fresh active cleanup for acknowledged cancellation",
+      "Acknowledgement does not imply completed cleanup",
+      "Acknowledged result focus",
+      "Queued run can be cancelled",
+      "Queued cancellation has no pending cleanup",
+      "Running before a terminal race",
+      "Already-finished run is not labelled cancelled",
+      "Current execution before access loss",
+      "Missing resource clears protected detail",
+      "Access loss focuses recovery notice",
+      "Reload exact run reachable",
+      "Explicit re-entry reads current run",
+      "Identity change prevents posting"
+    ],
+    "samples": [
+      {
+        "label": "Original cause and cleanup deadline",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 2,
+        "overflow": 0
+      },
+      {
+        "label": "Unconfirmed outcome focuses status",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reverse Tab reaches explicit refresh",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Fresh read confirms no cancellation focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Cancellation feedback wrongRun",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Explicit observation before another request focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Cancellation feedback wrongCause",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Explicit observation before another request focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Cancellation feedback unconfirmed",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Explicit observation before another request focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Cancellation feedback rejected",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Explicit observation before another request focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Cancellation feedback denied",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Explicit observation before another request focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Cancellation feedback ambiguous",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Historical failure and uncertain cleanup",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Acknowledged result focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Access loss focuses recovery notice",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Reload exact run reachable",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "68bcd4a58b47d9052c9770ac65ee463947644afa",
+    "scope": "50 controlled mounted Chrome checks at 200% zoom, including interrupted responses, scope changes and explicit recovery. All 11 cancellation requests were intercepted."
+  },
+  "result": {
+    "report": ".local/qualification/dev021-zoom-znavz02f/report.json",
+    "sha256": "b1cc53c2167b36bbc22b5d29321cd89534e62890003582ce3eea5e860b5c0997",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "LiveRunExecution",
+      "CleanupEffects",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Mounted run result",
+      "Separate execution and cleanup outcomes",
+      "Original cause preserved",
+      "Unrecorded comparison stays planned",
+      "Interrupted cleanup and assertion results",
+      "Named planned-check region",
+      "Planned checks keyboard focus",
+      "Recorded assertions keyboard focus",
+      "Original meter evidence link",
+      "Expected and observed values distinct",
+      "Correct frame expanded and targeted",
+      "Original frame disclosure focus",
+      "Opened retained evidence",
+      "Refresh restores exact frame and focus",
+      "Refreshed result",
+      "Missing original frame exposes explicit notice",
+      "Unavailable evidence status",
+      "Missing assertion evidence cannot navigate to an absent frame",
+      "Unavailable retained evidence"
+    ],
+    "samples": [
+      {
+        "label": "Assertion table regions",
+        "tables": [
+          {
+            "label": "Planned required checks without recorded results · Scrollable table",
+            "role": "region",
+            "tabIndex": 0,
+            "width": 556,
+            "scrollWidth": 556
+          },
+          {
+            "label": "Run assertion results · Scrollable table",
+            "role": "region",
+            "tabIndex": 0,
+            "width": 598,
+            "scrollWidth": 598
+          }
+        ]
+      },
+      {
+        "label": "Interrupted cleanup and assertion results",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Planned checks keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Recorded assertions keyboard focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Original meter evidence link",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Frame activation",
+        "open": true,
+        "hash": "#frame-6",
+        "focused": true,
+        "action": true
+      },
+      {
+        "label": "Original frame disclosure focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Opened retained evidence",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Refreshed result",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      },
+      {
+        "label": "Unavailable evidence status",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Unavailable retained evidence",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 1,
+        "overflow": 0
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "scope": "19 controlled result checks with integrated page and style sources."
+  },
+  "draft": {
+    "report": ".local/qualification/dev042-recovery-f3db043cfdcf/report.json",
+    "sha256": "afd261494c677da4adeabe3f395912b38467062cd4627bb8cddb57f4e6e34230",
+    "notRun": [
+      "PostgreSQL",
+      "Browser",
+      "NativeBackend",
+      "RealAccountAccess",
+      "FullAccessibility"
+    ],
+    "stages": [
+      "strict",
+      "bundle",
+      "controls"
+    ],
+    "scope": "29 draft recovery controls."
+  },
+  "examples": {
+    "report": ".local/qualification/dev022-sdk-examples-8a5a60ada28e/report.json",
+    "sha256": "f3a5ca289d33c79b2c68d3a2f394d5e88898ef21bc67cfdc1782a782f5905a4f",
+    "notRun": [
+      "CurrentIAMRepeatableReadAndExpiryRaces",
+      "PostgreSQLPersistenceOrDispatch",
+      "NativeBrowserOrInstalledPackages",
+      "PollingCurrentRunInferenceActionsCancellationAndProtocolExecution"
+    ],
+    "stages": [
+      "strict",
+      "build",
+      "typescript-controls",
+      "python-controls"
+    ],
+    "commit": "f1ce9d4709273e751e4b64cdfcd02d66058d8bc5",
+    "scope": "Controlled read-only SDK examples using released schemas. No live account or worker.",
+    "python": 12,
+    "typescript": 12
+  },
+  "native": {
+    "scope": "Existing isolated Perry build with disposable PostgreSQL. Queued cancellation, single cause, duplicate handling, role and workspace restrictions. No interrupted worker or live cancellation.",
+    "test": "tests/run_termination_test.py",
+    "cases": [
+      "01",
+      "11"
+    ],
+    "build": ".local/dev024-trace-gap-v1/report.json",
+    "binarySha256": "a84bcaa9b00e389e71494702f16995b22ddf6e5e7ca70f899d5f6c1a6ef5bd2f",
+    "changedNonApiInputs": [
+      "scripts/pages.py",
+      "scripts/website_content.py"
+    ]
+  }
+}

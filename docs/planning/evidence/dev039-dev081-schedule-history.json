@@ -1,0 +1,193 @@
+{
+  "format": "evlab-integrated-controls@1",
+  "status": "PassedScopedControls",
+  "schedule": {
+    "report": ".local/qualification/dev039-zoom-si6zkosd/report.json",
+    "sha256": "ee07d132f9fadb1129a0af5434bdffee07877d0a29abf0b7f501829a0523878e",
+    "notRun": [
+      "NativeApi",
+      "Database",
+      "RealIdentity",
+      "ActualSchedulingOrExecution",
+      "FullAccessibility"
+    ],
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "Mounted schedule screen",
+      "Schedule editor and retained ticks",
+      "Only admitted tick links to its own run",
+      "In-place rotation requires explicit re-selection",
+      "Inventory refresh blocks stale authoring",
+      "Rotated grant requires explicit selection",
+      "Inventory recovery focus",
+      "Unavailable grant rejected before creation",
+      "Original grant field focus",
+      "Stale history loses run links",
+      "Failed list read offers explicit retry",
+      "Late response cannot restore stale links",
+      "Unavailable list and retained draft",
+      "Unknown tick parent rejected",
+      "Schedule read failure focus",
+      "Retry schedule read",
+      "Fresh tick link restored",
+      "Fresh list focus",
+      "Full inventory retains older tick without an unverified link",
+      "Current parent restores verified run link",
+      "Lost toggle response locks changes",
+      "Uncertain state focus",
+      "Retry failure stays locked",
+      "Fresh revision visible",
+      "Disabled schedule after explicit read",
+      "Denied list clears previous ticks",
+      "Recovered list after denial",
+      "Role change clears prior actions",
+      "Access change focus",
+      "Viewer read-only mount",
+      "Viewer refresh leaves no form",
+      "Administrator access restored",
+      "Changed principal blocks a new PATCH"
+    ],
+    "samples": [
+      {
+        "label": "Schedule editor and retained ticks",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 9,
+        "overflow": 0
+      },
+      {
+        "label": "Inventory recovery focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Original grant field focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Unavailable list and retained draft",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 10,
+        "overflow": 0
+      },
+      {
+        "label": "Schedule read failure focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Retry schedule read",
+        "focused": true,
+        "keyboard": true,
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "shadow": "rgba(23, 37, 54, 0.07) 0px 1px 2px 0px",
+        "inside": true
+      },
+      {
+        "label": "Fresh list focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Uncertain state focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      },
+      {
+        "label": "Disabled schedule after explicit read",
+        "width": 640,
+        "outer": 1280,
+        "dpr": 2,
+        "scale": 1,
+        "document": 640,
+        "motion": true,
+        "controls": 9,
+        "overflow": 0
+      },
+      {
+        "label": "Access change focus",
+        "focused": true,
+        "keyboard": true,
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "shadow": "none",
+        "inside": true
+      }
+    ],
+    "profileRemoved": true,
+    "portsClosed": true,
+    "commit": "8006c42f9a27f3a4366b3646d932e31743a723c1",
+    "scope": "33 controlled Chrome checks at 200% zoom, 640 CSS pixels and reduced motion. 99 intercepted requests, one PATCH, no live writes. All 89 source pins matched the integrated checkout. A full schedule list can omit a tick parent. That tick stays visible without an unverified run link."
+  },
+  "dom": {
+    "report": ".local/qualification/dev039-recovery-f7324f42fa1d/report.json",
+    "sha256": "21f0c8d8133f3727fd35c1ea322b3a80a0caff4e572e557ee8a1041c48602a57",
+    "notRun": [
+      "ActualHTTPCurrentIAM",
+      "SchedulerDispatchRecovery",
+      "RealBrowserAccessibilityAndZoom",
+      "NativeBackend"
+    ],
+    "stages": [
+      "build",
+      "controls"
+    ],
+    "scope": "35 controlled schedule recovery DOM tests."
+  },
+  "examples": {
+    "report": ".local/qualification/dev039-sdk-examples-305bf9c22a3e/report.json",
+    "sha256": "408b039c3b8580fafc9127793e41d6e06f9489f93d3fb17f516cf34ebdf8f740",
+    "notRun": [
+      "CurrentIAMAndPostgreSQLRepeatableRead",
+      "PostgreSQLPersistenceOrDispatch",
+      "NativeBrowserOrInstalledPackages",
+      "SchedulerLeasesRecoveryDispatchActivationAndProtocolExecution"
+    ],
+    "stages": [
+      "strict",
+      "build",
+      "typescript-controls",
+      "python-controls"
+    ],
+    "commit": "47fc1ecd08a08acbeef5043ca170389e9f7ac3c8",
+    "scope": "Read-only SDK examples, released item schemas and source-shaped tick and policy checks. No dispatch or live identity.",
+    "python": 12,
+    "typescript": 12
+  },
+  "namespace": {
+    "test": "tests/ocpp201_legacy_namespace_test.py",
+    "case": "test_10_schedule_list_and_ticks_have_resource_and_linked_run_filters",
+    "scope": "Isolated query construction with controlled database adapter."
+  }
+}

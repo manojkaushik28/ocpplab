@@ -36,6 +36,6 @@ export function generateSkills(destination:string,dryRun:boolean,update:boolean,
   void body;
  }
  const inventory=Object.fromEntries(Object.entries(files).map(([name,body])=>[name,digest(body)]));
- if(!dryRun){mkdirSync(root,{recursive:true});for(const [name,body]of Object.entries(files)){mkdirSync(dirname(join(root,name)),{recursive:true});writeFileSync(join(root,name),body,{flag:existsSync(join(root,name))?'w':'wx'});}writeFileSync(manifestPath,JSON.stringify({generator:'ev-charging-lab',revision:CATALOG_REVISION,files:inventory},null,2)+'\n');}
+ if(!dryRun){mkdirSync(root,{recursive:true});for(const [name,body]of Object.entries(files)){mkdirSync(dirname(join(root,name)),{recursive:true});writeFileSync(join(root,name),body,{flag:existsSync(join(root,name))?'w':'wx'});}writeFileSync(manifestPath,JSON.stringify({format:'evlab-workflow-skills@1',packageVersion:'1.0.0',generator:'ev-charging-lab',revision:CATALOG_REVISION,files:inventory,operations:Object.fromEntries(tasks.map(task=>[task.slug+'/SKILL.md',task.ops]))},null,2)+'\n');}
  return {action:update?'update':'create',dryRun,destination:root,revision:CATALOG_REVISION,files:Object.keys(files)};
 }

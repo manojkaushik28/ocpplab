@@ -1,0 +1,21 @@
+{
+  "format": "native-v6-idle-host-artifact@1",
+  "status": "RootReviewedCompiledNativeV6",
+  "binary": ".local/device-result-main-v6/control-api",
+  "binarySha256": "e5ef9fb23d91e718cb0c780f7376332ef8b3bec783258b5f8bc20208afe8802c",
+  "buildMetadata": ".local/device-result-main-v6/control-api.build.json",
+  "buildMetadataSha256": "ab41baaaa76742ba18599e0d099ab4410785afa3c7e4d3fd12612b17b96a6851",
+  "sourceManifest": ".local/device-result-main-v6/source-pins.json",
+  "sourceManifestSha256": "62e0c4e80fc1f9802bc596e3391aec4ee1c1bdf1078785225fecb6eba08e94fc",
+  "actualBundleInputs": 349,
+  "sourceCount": 405,
+  "catalogRevision": "local-v1.30",
+  "operations": 117,
+  "migrationCount": 52,
+  "diagnosticSourcePins": {
+    "apps/api/device201/startup-boundary.ts": "738b6987b218e44fa8f258c64a1d337bdf093a6926d5980fc17d21adc72e5448",
+    "apps/api/device201/original-start-diagnostics.ts": "ec8c30df4cb37a2dae4ccbf47040081a2ef1701ba744893ef69935739feed61b",
+    "apps/api/device201/runtime.ts": "a39c2f6e9df78cc7085d2ad18794da32567f24e40741217cc6cdde2642ce1065",
+    "apps/api/device201/command-http.ts": "ccbebb8b0782dfb3cd11086d4ca7ba441b5142d80390a18550a2ade9d5fd77a6"
+  }
+}

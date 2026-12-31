@@ -16,6 +16,8 @@ export class MutationLane{
  private held=false;private waiters:{resolve:(release:()=>void)=>void;reject:(error:unknown)=>void}[]=[];private disposed=false;
  acquire():Promise<()=>void>{if(this.disposed)return Promise.reject(new DeviceFault('RUNTIME_DISPOSED'));if(this.waiters.length>=8)return Promise.reject(new DeviceFault('MUTATION_QUEUE_LIMIT'));return new Promise((resolve,reject)=>{if(this.held)this.waiters.push({resolve,reject});else{this.held=true;resolve(this.releaseToken());}});}
  private releaseToken(){let released=false;return ()=>{if(released)return;released=true;const next=this.waiters.shift();if(next&&!this.disposed)next.resolve(this.releaseToken());else this.held=false;};}
+ /** Synchronous private-lane observation; never authority or closure proof. */
+ assertIdleForFinish():void{if(this.disposed||this.held||this.waiters.length)throw new DeviceFault('RUNTIME_FINISH_BUSY');}
  close(){this.disposed=true;for(const waiter of this.waiters)waiter.reject(new DeviceFault('RUNTIME_DISPOSED'));this.waiters=[];}
 }
 /** Original monotonic activity anchors survive asynchronous persistence waits. */
